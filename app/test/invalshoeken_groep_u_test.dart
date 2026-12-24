@@ -211,12 +211,14 @@ void main() {
       final text = await _today(t, _utrecht(contract: _dayNight),
           DateTime(2026, 11, 18, 9), _grey);
       expect(text, isNot(contains(no)));
-      expect(text, contains('Vandaag goedkoop: 23:00–07:00.'));
+      // Group A (24 Dec 2026): hours that begin in the night are
+      // "Vannacht goedkoop", as the head without panels says them.
+      expect(text, contains('Vannacht goedkoop: 23:00–07:00.'));
       // 23.13.1: a screen reader hears "van 23:00 tot 07:00", no dash.
       final label = t
           .widgetList<Semantics>(find.byType(Semantics))
           .map((w) => w.properties.label ?? '')
-          .firstWhere((l) => l.startsWith('Vandaag goedkoop'));
+          .firstWhere((l) => l.startsWith('Vannacht goedkoop'));
       expect(label, contains(S.tijdVanTot('23:00', '07:00')));
       expect(label, isNot(contains('–')));
       // The plan's rows on those hours stand under it.
@@ -234,7 +236,7 @@ void main() {
           DateTime(2026, 11, 18, 23, 30), _grey);
       expect(text, isNot(contains(no)));
       // Group P (round 4, P9): what is left of it, from now.
-      expect(text, contains('Vandaag goedkoop: 23:30–07:00.'));
+      expect(text, contains('Vannacht goedkoop: 23:30–07:00.'));
     });
 
     testWidgets('(fix) hourly prices with cheap hours to come: the same',

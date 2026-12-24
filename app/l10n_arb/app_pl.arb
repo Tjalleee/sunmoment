@@ -1,6 +1,17 @@
 {
   "@@locale": "pl",
   "@@x-source": "app/lib/l10n/strings_pl.dart",
+  "zonAlleenStil": "Słońce jest tylko w godzinach, w których aplikacja nic nie planuje ({van}–{tot}).",
+  "besteKansGeenBeter": "",
+  "@besteKansGeenBeter": {
+    "x-dart-only": true,
+    "x-dart-reason": "parameter isToday (bool)",
+    "x-dart": "String besteKansGeenBeter({required bool isToday}) =>\n      'Raczej nie będzie wyraźnie słoneczniej ${isToday ? 'w najbliższych dniach' : 'w kolejnych dniach'}.';"
+  },
+  "boilerZonderPanelenDal": "Bojler: niech grzeje w tanich godzinach ({hours}).",
+  "boilerZonderPanelenVenster": "Bojler: niech grzeje w najtańszych godzinach ({window}).",
+  "boilerZonderPanelen": "Bojler: niech grzeje w najtańszych godzinach.",
+  "boilerVoetZonderPanelen": "Nie ustawiaj bojlera poniżej 60 °C.",
   "pHerinneringMislukt": "Nie udało się ustawić przypomnienia. Spróbuj ponownie.",
   "vMeldingVervallen": "Start się przesunął: powiadomienie o {tijd} zostało anulowane.",
   "pHeroAllesGeregeld": "Na dziś wszystko załatwione.",
@@ -164,13 +175,13 @@
   "@boilerKlokDeels": {
     "x-dart-only": true,
     "x-dart-reason": "parameter today (bool)",
-    "x-dart": "String boilerKlokDeels({required bool today}) =>\n      '${today ? 'Dziś' : 'Jutro'} trochę słońca: reszta z sieci.';"
+    "x-dart": "String boilerKlokDeels({required bool today}) =>\n      '${today ? 'Dziś' : 'Jutro'} dla bojlera zostaje trochę słońca: reszta z sieci.';"
   },
   "boilerKlokWeinig": "",
   "@boilerKlokWeinig": {
     "x-dart-only": true,
     "x-dart-reason": "parameter today (bool)",
-    "x-dart": "String boilerKlokWeinig({required bool today}) =>\n      '${today ? 'Dziś' : 'Jutro'} mało słońca: bojler bierze prąd z sieci.';"
+    "x-dart": "String boilerKlokWeinig({required bool today}) =>\n      '${today ? 'Dziś' : 'Jutro'} dla bojlera zostaje mało słońca: bierze prąd z sieci.';"
   },
   "stapVan": "Krok {n} z {total}",
   "besparingKop": "Około {amount} rocznie",
@@ -217,7 +228,7 @@
   "@uren": {
     "x-dart-only": true,
     "x-dart-reason": "block body",
-    "x-dart": "String uren(Duration d) {\n    final h = d.inMinutes ~/ 60;\n    final m = d.inMinutes % 60;\n    if (m != 0) return '$h,5\\u00A0godziny';\n    return '$h\\u00A0${_plural(h, one: 'godzinę', few: 'godziny', many: 'godzin')}';\n  }"
+    "x-dart": "String uren(Duration d) {\n    final h = d.inMinutes ~/ 60;\n    final m = d.inMinutes % 60;\n    if (m != 0 && h == 0) return 'pół godziny';\n    if (m != 0) return '$h,5\\u00A0godziny';\n    return '$h\\u00A0${_plural(h, one: 'godzinę', few: 'godziny', many: 'godzin')}';\n  }"
   },
   "urenKort": "{h} godz.",
   "decimal": "",
@@ -625,7 +636,7 @@
   },
   "gratisVragenKnop": "Nie możesz teraz zapłacić? Używaj SunMoment za darmo.",
   "gratisVragenTitel": "Używaj SunMoment za darmo",
-  "gratisVragenUitleg": "Każdy zasługuje na to, by mądrze korzystać z własnego słońca lub tanich godzin, nawet gdy przez jakiś czas brakuje pieniędzy. Każde pranie na własnym prądzie ze słońca pomaga sieci i przejściu na czystą energię. Dlatego możesz też używać SunMoment za darmo. Dostajesz wszystko na tym telefonie i nie musisz niczego wyjaśniać.",
+  "gratisVragenUitleg": "Każdy zasługuje na to, by mądrze korzystać z własnego słońca lub tanich godzin, nawet gdy przez jakiś czas brakuje pieniędzy. Każdej kWh własnego prądu ze słońca, którą zużyjesz sam, nie musisz brać z sieci. Dlatego możesz też używać SunMoment za darmo. Dostajesz wszystko na tym telefonie i nie musisz niczego wyjaśniać.",
   "gratisVragenUitleg2": "Gdy twoja sytuacja się poprawi, zawsze możesz kupić aplikację albo dać napiwek. Tak pomagasz też innym, których na to nie stać.",
   "gratisVragenJa": "Używaj za darmo",
   "gratisGekozen": "Używasz SunMoment za darmo. Miło, że jesteś z nami.",
@@ -3800,7 +3811,7 @@
     "x-dart-reason": "parameter d (DateTime)",
     "x-dart": "String datumLang(DateTime d) =>\n      '${weekdagLang(d.weekday)}, ${d.day} ${const [\n        'stycznia', 'lutego', 'marca', 'kwietnia', 'maja', 'czerwca',\n        'lipca', 'sierpnia', 'września', 'października', 'listopada',\n        'grudnia'\n      ][d.month - 1]}';"
   },
-  "contractOnbekend": "Nie wiesz jeszcze, jak płacisz za prąd. Dlatego aplikacja nie podaje jeszcze godziny. Spójrz na rachunek: jeśli są na nim dwie stawki, masz tańsze godziny.",
+  "contractOnbekend": "Aplikacja nie wie jeszcze, jak płacisz za prąd. Dlatego nie podaje jeszcze godziny. Spójrz na rachunek: jeśli są na nim dwie stawki, masz tańsze godziny.",
   "ogBatterijCheck": "Czy to się zgadza? Na akumulatorze często podane są Ah. {ah} Ah przy {volt} V to {kwh} kWh.",
   "hintNachtGb": "Straż pożarna w Kornwalii odradza zostawianie pralki lub suszarki włączonej na noc. Wolisz nie w nocy?",
   "autoGoedkoopTraag": "Auto: ładuj od {from} do {to} prądem {amps} A na fazę. Wolne ładowanie utrzymuje twój najwyższy szczyt w miesiącu na niskim poziomie.",
@@ -4083,8 +4094,8 @@
   "klaarVoor": "Gotowe przed",
   "klaarVoorUitleg": "Musi skończyć na czas? Wtedy aplikacja wybiera najlepszą chwilę, która kończy się wcześniej.",
   "klaarVoorGeen": "Bez stałej godziny",
-  "klaarVoorKost": "{naam} gotowe przed {tijd}: około {kwh} mniej własnego słońca niż w najlepszej chwili.",
-  "klaarVoorPastNiet": "{naam} gotowe przed {tijd}: dziś to się nie mieści w twoim słońcu.",
+  "klaarVoorKost": "{naam} (godzina końca {tijd}): około {kwh} mniej własnego słońca niż w najlepszej chwili.",
+  "klaarVoorPastNiet": "{naam} (godzina końca {tijd}): dziś to się nie mieści w twoim słońcu.",
   "accuNetLaden": "Jutro słońce nie naładuje do pełna twojego magazynu energii. Chcesz go naładować tej nocy w tanich godzinach ({van}–{tot})? Wtedy wystarczy około {lo}–{hi} kWh. Tylko szacunek: aplikacja nie jest połączona z twoim magazynem energii, nie zna prawdziwego poziomu i niczym nie steruje.",
   "accuNetNiet": "Jutro słońce naładuje twój magazyn energii do pełna. Ładowanie z sieci tej nocy nie jest wtedy potrzebne. Tylko szacunek: aplikacja nie jest połączona z twoim magazynem energii, nie zna prawdziwego poziomu i niczym nie steruje.",
   "accuNetLadenGemeten": "Jutro słońce nie naładuje do pełna twojego magazynu energii. Chcesz go naładować tej nocy w tanich godzinach ({van}–{tot})? Wtedy wystarczy około {lo}–{hi} kWh. Szacunek na podstawie obecnego poziomu twojego połączonego magazynu energii. Aplikacja niczym nie steruje.",
@@ -4178,8 +4189,8 @@
   "geteldAls": "Liczone jako {bedrag} za kWh.",
   "ogGeneratorOok": "Ładujesz z prądu z lądu albo w czasie jazdy? Wpisz tu te godziny i kW.",
   "ecoDuurtLanger": "Trwa jednak dłużej.",
-  "klaarVoorPrijsDuurder": "{naam} gotowe przed {tijd}: to kosztuje więcej niż w najtańszej chwili.",
-  "klaarVoorPrijsPastNiet": "{naam} gotowe przed {tijd}: to się nie mieści. Bez tej godziny końca chwila by się znalazła.",
+  "klaarVoorPrijsDuurder": "{naam} (godzina końca {tijd}): to kosztuje więcej niż w najtańszej chwili.",
+  "klaarVoorPrijsPastNiet": "{naam} (godzina końca {tijd}): to się nie mieści. Bez tej godziny końca chwila by się znalazła.",
   "huisKoppelingHuisWeg": "",
   "@huisKoppelingHuisWeg": {
     "x-dart-only": true,

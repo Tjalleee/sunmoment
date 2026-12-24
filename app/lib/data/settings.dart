@@ -1939,6 +1939,16 @@ class Settings {
           ? boiler
           : BoilerKind.none;
 
+  /// Improvement round of 24 December 2026 (group A): no panels, on the
+  /// grid, and a price that changes in the day (fixed cheap hours, a
+  /// day/night contract or hourly prices). The boiler is then asked too,
+  /// and the boiler card names the cheap hours to heat it in
+  /// (core/boiler_price.dart). Before, a home without panels was never
+  /// asked about its boiler: the boiler only followed the sun. Not part
+  /// of [boilerInPlan]: no sum counts this boiler in a block.
+  bool get boilerOnPriceNoPanels =>
+      !hasPanels && offGrid == null && _priceVariesInDay;
+
   /// Whether exporting pays at least as much as the price, not more
   /// ([NoMoney.noGain]): the price plan then says "at least as much".
   bool get exportPaysSame =>

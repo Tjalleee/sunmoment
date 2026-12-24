@@ -1,6 +1,17 @@
 {
   "@@locale": "hu",
   "@@x-source": "app/lib/l10n/strings_hu.dart",
+  "zonAlleenStil": "Nap csak azokban az órákban süt, amikor az app nem tervez semmit ({van}–{tot}).",
+  "besteKansGeenBeter": "",
+  "@besteKansGeenBeter": {
+    "x-dart-only": true,
+    "x-dart-reason": "parameter isToday (bool)",
+    "x-dart": "String besteKansGeenBeter({required bool isToday}) =>\n      '${isToday ? 'A következő napokban' : 'Holnap után'} valószínűleg nem lesz érezhetően naposabb.';"
+  },
+  "boilerZonderPanelenDal": "Bojler: hagyd az olcsó óráidban fűteni ({hours}).",
+  "boilerZonderPanelenVenster": "Bojler: hagyd a legolcsóbb órákban fűteni ({window}).",
+  "boilerZonderPanelen": "Bojler: hagyd a legolcsóbb órákban fűteni.",
+  "boilerVoetZonderPanelen": "Ne állítsd a bojlert 60 °C alá.",
   "pHerinneringMislukt": "Az emlékeztetőt nem sikerült beállítani. Próbáld újra.",
   "vMeldingVervallen": "Az indítás időpontja változott, ezért törlődött az értesítésed ({tijd}).",
   "pHeroAllesGeregeld": "Mára minden el van intézve.",
@@ -164,13 +175,13 @@
   "@boilerKlokDeels": {
     "x-dart-only": true,
     "x-dart-reason": "parameter today (bool)",
-    "x-dart": "String boilerKlokDeels({required bool today}) =>\n      '${today ? 'Ma' : 'Holnap'} lesz némi napsütés: a többi a hálózatból jön.';"
+    "x-dart": "String boilerKlokDeels({required bool today}) =>\n      '${today ? 'Ma' : 'Holnap'} némi napsütés jut a bojlerre: a többi a hálózatból jön.';"
   },
   "boilerKlokWeinig": "",
   "@boilerKlokWeinig": {
     "x-dart-only": true,
     "x-dart-reason": "parameter today (bool)",
-    "x-dart": "String boilerKlokWeinig({required bool today}) =>\n      '${today ? 'Ma' : 'Holnap'} kevés a napsütés: a bojler a hálózatból kap áramot.';"
+    "x-dart": "String boilerKlokWeinig({required bool today}) =>\n      '${today ? 'Ma' : 'Holnap'} kevés napsütés marad a bojlerre: a hálózatból kap áramot.';"
   },
   "stapVan": "Lépés: {n} / {total}",
   "besparingKop": "Kb. {amount} évente",
@@ -217,7 +228,7 @@
   "@uren": {
     "x-dart-only": true,
     "x-dart-reason": "block body",
-    "x-dart": "String uren(Duration d) {\n    final h = d.inMinutes ~/ 60;\n    final m = d.inMinutes % 60;\n    if (m == 0) return '$h\\u00A0óra';\n    return '$h,5\\u00A0óra';\n  }"
+    "x-dart": "String uren(Duration d) {\n    final h = d.inMinutes ~/ 60;\n    final m = d.inMinutes % 60;\n    if (m == 0) return '$h\\u00A0óra';\n    if (h == 0) return 'fél óra';\n    return '$h,5\\u00A0óra';\n  }"
   },
   "urenKort": "{h} óra",
   "decimal": "",
@@ -620,7 +631,7 @@
   },
   "gratisVragenKnop": "Most nem tudod kifizetni? Használd ingyen a SunMomentet.",
   "gratisVragenTitel": "A SunMoment ingyenes használata",
-  "gratisVragenUitleg": "Mindenki megérdemli, hogy okosan használja a saját napenergiáját vagy az olcsó órákat, akkor is, ha épp szűkös a pénz. Minden mosás saját napenergiával segíti a hálózatot és az átállást a tiszta energiára. Ezért a SunMomentet ingyen is használhatod. Mindent megkapsz ezen a telefonon, kérdések nélkül.",
+  "gratisVragenUitleg": "Mindenki megérdemli, hogy okosan használja a saját napenergiáját vagy az olcsó órákat, akkor is, ha épp szűkös a pénz. Minden saját napelemes kWh-t, amit magad használsz el, nem kell a hálózatból venned. Ezért a SunMomentet ingyen is használhatod. Mindent megkapsz ezen a telefonon, kérdések nélkül.",
   "gratisVragenUitleg2": "Később jobban mennek a dolgok? Akkor bármikor megveheted vagy adhatsz borravalót. Így azoknak is segítesz, akik nem tudják megfizetni.",
   "gratisVragenJa": "Ingyenes használat",
   "gratisGekozen": "Ingyen használod a SunMomentet. Örülünk, hogy velünk vagy.",

@@ -42,12 +42,20 @@ class FlexCard extends StatefulWidget {
   /// [afterUtc] (u1price, C17): the end of the sun's window; the rest
   /// is searched from then on, so it never lies in the sun's hours.
   final String? Function(double restKwh, DateTime afterUtc)? evRest;
+
+  /// Group A (24 Dec 2026): the boiler in a home without panels on a
+  /// price that changes in the day ([Settings.boilerOnPriceNoPanels]):
+  /// its line with the cheap hours (today.dart, core/boiler_price.dart).
+  /// Null: the hours are not known, and the line says "the cheapest
+  /// hours" without them.
+  final String? boilerPrice;
   const FlexCard(
       {super.key,
       required this.data,
       required this.settings,
       this.evPrice,
       this.evRest,
+      this.boilerPrice,
       this.typical = false});
 
   /// 6.5.1: the ordinary day without a forecast: no sun status.
@@ -124,7 +132,11 @@ class _FlexCardState extends State<FlexCard> {
         settings.offGrid == null &&
         !settings.timingQuiet &&
         !priceOnly;
-    final kind = grid || priceOnly ? settings.boiler : BoilerKind.none;
+    // Group A (24 Dec 2026): no panels, a price that changes in the day:
+    // the boiler in the cheap hours ([FlexCard.boilerPrice]).
+    final noPanels = settings.boilerOnPriceNoPanels;
+    final kind =
+        grid || priceOnly || noPanels ? settings.boiler : BoilerKind.none;
     final ev = grid ? data.ev : null;
     final evPrice = widget.evPrice;
     String? boilerLine;
@@ -133,7 +145,7 @@ class _FlexCardState extends State<FlexCard> {
     if (kind != BoilerKind.none) {
       final mem = _mem?.kind == kind ? _mem : null;
       final offset = clockOffsetMinutes(today);
-      clock = priceOnly ? null : boilerClock(
+      clock = priceOnly || noPanels ? null : boilerClock(
           system: settings.toPvSystem(),
           latitude: settings.lat,
           longitude: settings.lon,
@@ -182,7 +194,9 @@ class _FlexCardState extends State<FlexCard> {
         // update 4 (#17): a heat pump keeps its own program (a night
         // block steers it to the coldest hours).
         // 6.20.1: a heat pump keeps its own program, on the price too.
-        boilerLine = kind == BoilerKind.heatPump
+        boilerLine = noPanels
+            ? widget.boilerPrice ?? S.boilerZonderPanelen
+            : kind == BoilerKind.heatPump
             ? S.warmtepompBoilerSeizoen
             : priceOnly
             ? settings.exportPaysSame
@@ -449,6 +463,9 @@ class _FlexCardState extends State<FlexCard> {
               Text(
                   kind == BoilerKind.heatPump
                       ? S.warmtepompBoilerVoet
+                      // Group A: no second block and no sun without panels.
+                      : noPanels
+                      ? S.boilerVoetZonderPanelen
                       : switch (boilerTimeFor(settings)) {
                           BoilerTime.cheapHours => S.boilerVoetDal,
                           BoilerTime.onePrice => S.boilerVoetEenPrijs,

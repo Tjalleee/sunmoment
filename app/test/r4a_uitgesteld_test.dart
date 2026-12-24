@@ -28,6 +28,7 @@ import 'package:sunmoment/core/weather_source.dart';
 import 'package:sunmoment/data/access.dart';
 import 'package:sunmoment/data/countries.dart';
 import 'package:sunmoment/data/forecast_cache.dart';
+import 'package:sunmoment/data/measure_log.dart';
 import 'package:sunmoment/data/places.dart';
 import 'package:sunmoment/data/settings.dart';
 import 'package:sunmoment/l10n/strings.dart';
@@ -103,6 +104,10 @@ void main() {
     usePlaceZone('Europe/Amsterdam');
     useLanguage(AppLanguage.nl);
     _freshPrefs();
+    // Today (§2.13) starts reading the measurements in its test's fake
+    // time; that read never ends once the test is over, and a later join
+    // (§13.6) waited for it for ever. Each test starts without it.
+    MeasureLog.debugReset();
   });
   tearDown(() => usePlaceZone(null));
 
@@ -488,6 +493,26 @@ void main() {
 
     testWidgets('the field, five tiles, the lock line; a tile picks',
         (t) async {
+      // The villages and postcodes are set here, not read from the assets:
+      // a read started inside a widget test only finishes while the test
+      // gives the real clock time, so the bar "still reading" could spin
+      // through every pumpAndSettle below (and a read left pending by an
+      // earlier test stayed pending for the rest of the file). The two
+      // Zwolles of the village file: the twin of the town in Overijssel,
+      // and the village in Gelderland.
+      debugSetVillages({
+        'NL': const [
+          Place('Zwolle', 52.51, 6.09, null, null, null, null, null,
+              'Overijssel'),
+          Place('Zwolle', 52.03, 6.66, null, null, null, null, null,
+              'Gelderland'),
+        ],
+      }, const {
+        '8011': (52.51, 6.09)
+      }, const {
+        '8011': 'Zwolle'
+      });
+      addTearDown(() => debugSetVillages(const {}));
       Place? picked;
       await t.pumpWidget(_app(Scaffold(
           body: StatefulBuilder(
@@ -511,10 +536,12 @@ void main() {
       // Typing searches; no hit says what to do.
       await t.enterText(find.byType(TextField), 'zwo');
       await t.pumpAndSettle();
-      // The town of the list comes first. Once an earlier test has read the
-      // villages (DORP, global), the village Zwolle in Gelderland follows
-      // it, with its province under it.
-      expect(find.text('Zwolle'), findsWidgets);
+      // The town of the list comes first; the village Zwolle in Gelderland
+      // follows it, with its province under it.
+      expect(find.text('Zwolle'), findsNWidgets(2));
+      expect(find.text('Overijssel'), findsOneWidget);
+      expect(find.text('Gelderland'), findsOneWidget);
+      expect(find.byKey(const ValueKey('plaats_laden')), findsNothing);
       await t.enterText(find.byType(TextField), 'qqqzzz');
       await t.pumpAndSettle();
       expect(find.text(S.geenPlaatsGevonden), findsOneWidget);

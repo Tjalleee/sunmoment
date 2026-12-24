@@ -35,8 +35,18 @@ Map<int, int> regsOf(Map<String, dynamic> f) => {
         int.parse(e.key as String): e.value as int,
     };
 
-/// Every Modbus request frame received in this file.
+/// Every Modbus request frame received during the current test (emptied
+/// before each test, checked after each one by [expectOnlyReads]).
 final allFrames = <Uint8List>[];
+
+/// Every frame in [frames] is a 12-byte read of holding (0x03) or input
+/// (0x04) registers: the app never writes to a device.
+void expectOnlyReads(List<Uint8List> frames) {
+  for (final f in frames) {
+    expect(f.length, 12);
+    expect(f[7], anyOf(0x03, 0x04));
+  }
+}
 
 /// A fake Modbus device: holding (0x03) and input (0x04) registers per
 /// unit. Absent register: 0x02; unknown unit: 0x0B; other function: 0x01.
@@ -163,6 +173,10 @@ void main() {
     useLanguage(AppLanguage.nl);
   });
   tearDown(() => debugAllowLoopback = false);
+  // Each test checks its own frames, so the check does not hang on which
+  // tests ran before it (a single test, or another order, saw none).
+  setUp(allFrames.clear);
+  tearDown(() => expectOnlyReads(allFrames));
 
   group('Modbus client: 0x04 and word order', () {
     test('readInputRegisters sends 0x04 and reads the answer', () async {
@@ -646,12 +660,29 @@ void main() {
     });
   });
 
-  test('every Modbus frame in this file was a 12-byte 0x03 or 0x04 read', () {
-    expect(allFrames, isNotEmpty);
-    for (final f in allFrames) {
-      expect(f.length, 12);
-      expect(f[7], anyOf(0x03, 0x04));
+  test('every Modbus frame in this file was a 12-byte 0x03 or 0x04 read',
+      () async {
+    // Its own reads, so it holds alone and in any order; the tests above
+    // are checked one by one after each of them.
+    final huawei =
+        FakeModbus2(holding: {1: regsOf(fixture('huawei_registers.json'))});
+    final sungrow = FakeModbus2(
+        input: {1: regsOf(fixture('sungrow_input_registers.json'))});
+    await huawei.start();
+    await sungrow.start();
+    try {
+      await HuaweiModbusReader('127.0.0.1',
+              port: huawei.port, settle: Duration.zero)
+          .read();
+      await SungrowModbusReader('127.0.0.1', port: sungrow.port).read();
+    } finally {
+      await huawei.close();
+      await sungrow.close();
     }
+    expect(huawei.frames, isNotEmpty);
+    expect(sungrow.frames, isNotEmpty);
+    expect(allFrames, hasLength(huawei.frames.length + sungrow.frames.length));
+    expectOnlyReads(allFrames);
   });
 }
 

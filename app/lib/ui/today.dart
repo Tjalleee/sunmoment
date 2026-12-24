@@ -21,6 +21,7 @@ import '../background/notifications.dart'
 import '../background/notification_actions.dart' show runActionLabel;
 import '../background/scheduler.dart';
 import '../background/widget_sync.dart';
+import '../core/boiler_price.dart' show boilerCheapWindow;
 import '../core/flex_load.dart';
 import '../core/ev_charge.dart';
 import '../core/off_grid.dart';
@@ -71,6 +72,7 @@ import 'share_text.dart';
 import 'home_connect_screen.dart' show HomeConnectScreen;
 import 'machine_screen.dart';
 import 'own_price_screen.dart' show TibberLoginLine;
+import 'cheap_hours_note.dart' show workdayCheapText;
 import 'theme.dart';
 import 'announce.dart';
 import 'away_sheet.dart';
@@ -939,6 +941,32 @@ class _TodayScreenState extends State<TodayScreen>
     return homeSaid || readyAfter ? ev.kwh : null;
   }
 
+  /// Group A (24 Dec 2026): the boiler in a home without panels on a
+  /// price that changes in the day ([Settings.boilerOnPriceNoPanels]).
+  /// Fixed cheap hours: the stretch of an ordinary working day
+  /// ([workdayCheapText]), as a time switch holds it for weeks. Hourly
+  /// prices: the cheapest heat-up from now ([boilerCheapWindow]), only
+  /// where the car's line on the price shows too ([tonight]). Null
+  /// otherwise: the card says "the cheapest hours" without hours.
+  String? _boilerPriceLine(TodayData loaded, {required bool tonight}) {
+    if (!s.boilerOnPriceNoPanels || s.boiler == BoilerKind.none) return null;
+    final t = s.tariffSchedule;
+    if (t != null) {
+      final now = placeNow();
+      final hours =
+          workdayCheapText(t, DateTime(now.year, now.month, now.day));
+      return hours == null ? null : S.boilerZonderPanelenDal(hours);
+    }
+    if (!s.dynamicContract || !tonight) return null;
+    final w = boilerCheapWindow(
+        slots: [for (final day in loaded.prices) ...day],
+        nowUtc: utcNow(),
+        heatUp: s.boilerProfileNow.duration);
+    return w == null
+        ? null
+        : S.boilerZonderPanelenVenster(windowText(w.fromUtc, w.toUtc));
+  }
+
   /// Set by [_evPriceLineBase]: its line says the time is too short.
   bool _evLineTooShort = false;
 
@@ -1515,7 +1543,8 @@ class _TodayScreenState extends State<TodayScreen>
             if (planShown)
               ..._noRoomText(day.plan,
                   tomorrow: _tomorrowPlan(loaded),
-                  lineDry: _lineDryAdvice(day, loaded)),
+                  lineDry: _lineDryAdvice(day, loaded),
+                  explained: _readyByNoFit(day)),
             // c5pkg6 (p3-B): what waits for someone at home, with the
             // next home day with sun in the forecast, never silent.
             if (planShown)
@@ -1612,6 +1641,18 @@ class _TodayScreenState extends State<TodayScreen>
   /// time costs, or that it does not fit on the sun today. A-17
   /// ([batteryGridAdviceEnabled]): on today's tab, the home battery and
   /// tonight's cheap hours ([batteryGridLine]).
+  /// A-15 ([readyByEnabled]): the appliances whose own end time keeps
+  /// them off [day]'s sun: [_gammaLines] says so for each
+  /// ([S.klaarVoorPastNiet]).
+  Set<String> _readyByNoFit(DayData day) => {
+        if (readyByEnabled && day.hasForecast)
+          for (final e in day.plan.readyByLossKwh.entries)
+            if (s.readyBy[e.key] != null &&
+                e.value > 0 &&
+                !day.plan.runs.any((r) => r.appliance.id == e.key))
+              e.key,
+      };
+
   List<String> _gammaLines(DayData day, TodayData loaded,
       {required bool planShown}) {
     final out = <String>[];
@@ -2038,8 +2079,23 @@ class _TodayScreenState extends State<TodayScreen>
       // R8 #7: without a forecast a grey day is a guess: no advice to
       // wait, only that the moment comes with the forecast.
       advice: unlocked && lowSun && !away && loaded.forecast.typical
-          ? Text(S.geenWeerberichtTekst,
-              key: const ValueKey('geen_weerbericht'))
+          // Group A (24 Dec 2026): with a way to try again, as the note
+          // of the typical day has (that note stays away here, SCEN #1):
+          // before, only pulling the screen down did it, and nothing
+          // said so; a screen reader or switch user had no way at all.
+          ? Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              mainAxisSize: MainAxisSize.min,
+              children: [
+                Text(S.geenWeerberichtTekst,
+                    key: const ValueKey('geen_weerbericht')),
+                TextButton(
+                    style: startEdgeLink(),
+                    key: const ValueKey('geen_weerbericht_opnieuw'),
+                    onPressed: () => _refresh(force: true),
+                    child: Text(S.opnieuw)),
+              ],
+            )
           // u2today (D35): netting said, or timing saves nothing: no
           // "Wacht tot dinsdag" above "Het tijdstip maakt niet uit" (as
           // the grab line, C6).
@@ -2211,7 +2267,8 @@ class _TodayScreenState extends State<TodayScreen>
           // R3-C (review 6, §8.1): today only, as the cheap hours.
           evRest: tonight && s.evPhases > 0 && s.offGrid == null
               ? (rest, after) => _evRestLine(loaded, rest, after) // u1price (C17)
-              : null);
+              : null,
+          boilerPrice: _boilerPriceLine(loaded, tonight: tonight));
     }
     // The last days of the trial: say so before notifications and the
     // widget stop (review of 26 October 2026).
@@ -2246,7 +2303,9 @@ class _TodayScreenState extends State<TodayScreen>
       // car's sun hours would say the opposite. Only the car's line on
       // the price stays, as without panels.
       (_noPanels || s.timingQuiet
-          ? s.evPhases > 0
+          // Group A (24 Dec 2026): the boiler in the cheap hours too.
+          ? s.evPhases > 0 ||
+              (s.boilerOnPriceNoPanels && s.boiler != BoilerKind.none)
           // Audit of 9 December 2026, error 2: the car's line on the
           // price, and the boiler in the cheap hours (flex_card.dart).
           : s.planOnPriceOnly
@@ -3848,10 +3907,16 @@ class _TodayScreenState extends State<TodayScreen>
   /// A grey day's advice: which day to wait for, or [tab]'s best chance
   /// (core/week_ahead.dart). [weekdayNames]: never "morgen" (the shared
   /// text is read later).
+  ///
+  /// [windowSaid] (group A, 24 Dec 2026): the line under the head "Beste
+  /// kans: 12:00–14:00.", which names the window already: only that no
+  /// sunnier day comes ([S.besteKansGeenBeter]). It said the window
+  /// twice in two lines.
   String _lowSunLine(WeekOutlook week, int tab,
       {required bool weekdayNames,
       bool roofTz = false,
       bool tooLittle = false,
+      bool windowSaid = false,
       OffGridOutlook? offGrid,
       List<PriceHour> hours = const []}) {
     final advice = week.lowSunAdvice(tab, utcNow());
@@ -3891,12 +3956,24 @@ class _TodayScreenState extends State<TodayScreen>
           venster: window(d),
           onzeker: d.uncertain,
         ),
+      LowSun.bestChance when windowSaid =>
+        S.besteKansGeenBeter(isToday: tab == 0),
       LowSun.bestChance => laundry
           ? S.besteKans(window(d!), isToday: tab == 0)
           : S.besteKansApparaten(window(d!), isToday: tab == 0),
       // update 4 (a50 #12): off-grid has no grid to fall back on.
       LowSun.generic => greyGenericLine(offGrid: s.offGrid != null),
     };
+  }
+
+  /// A cheap stretch of today that begins in the night: from
+  /// [kAwakeUntilHour] on, or after midnight (group A, 24 Dec 2026).
+  static bool _startsTonight(({DateTime fromUtc, DateTime toUtc}) w) {
+    final now = placeNow();
+    final from = placeTime(w.fromUtc);
+    return from.hour >= kAwakeUntilHour ||
+        DateTime(from.year, from.month, from.day)
+            .isAfter(DateTime(now.year, now.month, now.day));
   }
 
   /// A grey day: which day to wait for, or today's best chance. Shared
@@ -4080,7 +4157,12 @@ class _TodayScreenState extends State<TodayScreen>
         TextSpan(children: [
           TextSpan(
               text: cheapWindows != null
-                  ? '${S.prijsGoedkoopTitel(cheapWindows, isToday: _tab == 0)}'
+                  // Group A (24 Dec 2026): cheap hours that all begin in
+                  // the night ("23:00–07:00" seen at 19:00) are
+                  // "Vannacht goedkoop", as the head without panels, the
+                  // widget and the messages say it (Fixer 35, r94), not
+                  // "Vandaag goedkoop".
+                  ? '${_tab == 0 && cheapSpans!.every(_startsTonight) ? S.prijsVannachtTitel(cheapWindows) : S.prijsGoedkoopTitel(cheapWindows, isToday: _tab == 0)}'
                       '${S.zinPunt}'
                   // update 4 (a50 #5): no better day comes and this
                   // day's best hours reach the floor (often the day the
@@ -4111,7 +4193,7 @@ class _TodayScreenState extends State<TodayScreen>
                           offGrid: offGrid != null) !=
                       null))
             TextSpan(
-                text: '\n${_lowSunLine(week, _tab, weekdayNames: false, offGrid: offGrid, hours: hours)}'),
+                text: '\n${_lowSunLine(week, _tab, weekdayNames: false, windowSaid: bestChance, offGrid: offGrid, hours: hours)}'),
           // R5-B (user test, 4): what must run today anyway (the
           // dishes): the least bad moment, as one line.
           if (mustToday case final w? when !leastDear && !cheapIsPlan)
@@ -4891,19 +4973,35 @@ class _TodayScreenState extends State<TodayScreen>
   /// leaves out. Not the dryer on a line-dry day (the tip speaks for it),
   /// nor a run "uit je batterij" (its own row). With runs on the plan this
   /// is under "Meer details" (r5-g, review 5, §5.1).
+  ///
+  /// [explained]: appliances a line of their own already speaks for in
+  /// the same list (group A, 24 Dec 2026: an own end time that keeps a
+  /// run off the sun, [_readyByNoFit]). "Geen zonnig moment over" was
+  /// said next to "klaar vóór 11:00: dat past vandaag niet op je zon",
+  /// while the day had sun, only later.
   List<String> _noRoomText(DayPlan plan,
-      {DayPlan? tomorrow, bool lineDry = false}) {
+      {DayPlan? tomorrow,
+      bool lineDry = false,
+      Set<String> explained = const {}}) {
     final noRoom = [
       for (final id in plan.noRoomInSun)
         if (!(lineDry && id == Appliance.dryer.id) &&
             batteryRowText(plan, id) == null)
           id,
     ];
+    final unsaid = [
+      for (final id in noRoom)
+        if (!explained.contains(id)) id,
+    ];
     final overBattery = plan.overBattery, tooHeavy = plan.tooHeavy;
+    final asleep = _sunOnlyInQuiet(plan);
     return [
-      if (noRoom.isNotEmpty)
-        S.pastNietInZon(S.joinNames(noRoom.map(S.applianceName)),
+      if (unsaid.isNotEmpty)
+        S.pastNietInZon(S.joinNames(unsaid.map(S.applianceName)),
             isToday: _tab == 0),
+      // Group A (24 Dec 2026): why, when the sun shines only while the
+      // app plans nothing ("Niet plannen als je slaapt", asleep by day).
+      if (unsaid.isNotEmpty && asleep != null) asleep,
       // The dryer does not fit today, tomorrow it does: say when.
       if (noRoom.contains(Appliance.dryer.id))
         if (dryerTomorrowAt(tomorrow) case final at?) S.drogerMorgen(at),
@@ -4913,6 +5011,25 @@ class _TodayScreenState extends State<TodayScreen>
       if (tooHeavy.isNotEmpty)
         S.ogTeZwaar(S.joinNames(tooHeavy.map(S.applianceName))),
     ];
+  }
+
+  /// "Er is alleen zon in de uren waarin de app niets plant (09:00–17:00).":
+  /// [plan]'s sun window lies wholly in its quiet hours, so no run can
+  /// have a sunny moment (the plan keeps every run out of them). Null
+  /// otherwise, and with a second quiet block (one pair of hours to name).
+  String? _sunOnlyInQuiet(DayPlan plan) {
+    final quiet = plan.quiet;
+    final from = plan.windowStartUtc, to = plan.windowEndUtc;
+    if (quiet == null || quiet.also != null || from == null || to == null) {
+      return null;
+    }
+    const step = Duration(minutes: 15);
+    for (var t = from; t.isBefore(to); t = t.add(step)) {
+      if (!quiet.touches(t, t.add(step))) return null;
+    }
+    return S.zonAlleenStil(
+        hhmm(DateTime(2000, 1, 1, quiet.fromHour, quiet.fromMinute)),
+        hhmm(DateTime(2000, 1, 1, quiet.toHour, quiet.toMinute)));
   }
 
   /// c5pkg6 (concurrentie p3-B, [notHomeLineEnabled]): the appliances

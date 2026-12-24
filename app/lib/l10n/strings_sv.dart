@@ -16,6 +16,24 @@ String _plural(num n, {required String one, required String other}) =>
 /// Svenska. Informal "du", as in mainstream Swedish apps.
 final class StringsSv extends Strings {
   @override
+  String zonAlleenStil(String van, String tot) =>
+      'Det är bara sol under de timmar då appen inte planerar något ($van–$tot).';
+  @override
+  String besteKansGeenBeter({required bool isToday}) =>
+      'Det blir troligen inte tydligt soligare ${isToday ? 'de närmaste dagarna' : 'efter i morgon'}.';
+  @override
+  String boilerZonderPanelenDal(String hours) =>
+      "Varmvatten: låt det värmas under dina billiga timmar ($hours).";
+  @override
+  String boilerZonderPanelenVenster(String window) =>
+      "Varmvatten: låt det värmas under de billigaste timmarna ($window).";
+  @override
+  String get boilerZonderPanelen =>
+      "Varmvatten: låt det värmas under de billigaste timmarna.";
+  @override
+  String get boilerVoetZonderPanelen =>
+      "Ställ inte beredaren under 60\u00A0°C.";
+  @override
   String vMeldingVervallen(String tijd) =>
       "Starten har flyttats: din notis kl. $tijd är borttagen.";
   @override
@@ -276,10 +294,10 @@ final class StringsSv extends Strings {
       today ? 'Tillräckligt med sol i dag.' : 'Tillräckligt med sol i morgon.';
   @override
   String boilerKlokDeels({required bool today}) =>
-      'Delvis sol ${today ? 'i dag' : 'i morgon'}: resten kommer från nätet.';
+      'Delvis sol till beredaren ${today ? 'i dag' : 'i morgon'}: resten kommer från nätet.';
   @override
   String boilerKlokWeinig({required bool today}) =>
-      'Lite sol ${today ? 'i dag' : 'i morgon'}: beredaren värms med el från nätet.';
+      'Lite sol kvar till beredaren ${today ? 'i dag' : 'i morgon'}: den värms med el från nätet.';
   @override
   String stapVan(int n, int total) => 'Steg $n av $total';
   @override
@@ -924,7 +942,7 @@ final class StringsSv extends Strings {
       "Använd SunMoment gratis";
   @override
   String get gratisVragenUitleg =>
-      "Alla förtjänar att använda sin egen sol eller billiga timmar smart, även när det är ont om pengar ett tag. Varje tvätt på egen solel hjälper elnätet och omställningen till ren energi. Därför kan du också använda SunMoment gratis. Du får allt på den här telefonen, utan några frågor.";
+      "Alla förtjänar att använda sin egen sol eller billiga timmar smart, även när det är ont om pengar ett tag. Varje kWh egen solel som du använder själv behöver du inte ta från elnätet. Därför kan du också använda SunMoment gratis. Du får allt på den här telefonen, utan några frågor.";
   @override
   String get gratisVragenUitleg2 =>
       "Får du det bättre ställt längre fram? Då kan du alltid köpa appen eller ge dricks. Så hjälper du också andra som inte har råd.";
@@ -6881,11 +6899,11 @@ final class StringsSv extends Strings {
       ),
       (
         'Torktumlare: brandvarnare och rent filter',
-        'Enligt Bolius är en brandvarnare som fungerar det viktigaste skyddet mot brand. Rengör torktumlarens luddfilter efter varje körning.',
+        'Enligt Bolius kan en brandvarnare som fungerar rädda liv vid brand: testa den regelbundet. Rengör torktumlarens luddfilter efter varje körning.',
       ),
       (
-        'Timpris? Bara lite extra att spara',
-        'De flesta danskar betalar ett pris som ändras varje timme. Forbrugerrådet Tænk säger att det bara sparar några øre per kWh på marknadspriset att flytta förbrukningen till billiga timmar, om inte apparaterna startar automatiskt. På vintern gör nättariffen från kl. 17:00 till 21:00 en mycket större skillnad.',
+        'Nättariffen ändras under dygnet',
+        'Forbrugerrådet Tænk: med fast eller rörligt elpris ändras nättariffen ändå under dygnet. På vintern är den oftast högst kl. 17:00 till 21:00. Flytta det du kan till de billigaste timmarna.',
       ),
       // Denmark weetjes editor (27 November 2026): researched facts with official sources.
       (
@@ -6925,8 +6943,8 @@ final class StringsSv extends Strings {
         'I slutet av oktober 2026 fanns det 741\u00A0200 elbilar i Danmark: 24,9\u00A0% av alla personbilar. Nästan 9 av 10 ägs av hushåll.',
       ),
       (
-        'Ladda elbilen hemma: ingen förlängningssladd',
-        'Enligt Sikkerhedsstyrelsen får man inte använda förlängningssladd mellan bil och uttag. Belasta inte ett vanligt uttag med mer än 6\u00A0A under lång tid. En laddgrupp med egen jordfelsbrytare dras av en behörig elinstallatör.',
+        'Elbil i ett vanligt uttag: högst 6\u00A0A',
+        'Ett vanligt danskt uttag klarar bara 6\u00A0A under lång tid, säger Sikkerhedsstyrelsen. Bättre: en laddgrupp med egen jordfelsbrytare, dragen av en behörig elinstallatör (Bolius).',
       ),
       (
         'Avdrag för montering av solpaneler eller värmepump',

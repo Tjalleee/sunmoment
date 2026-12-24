@@ -15,6 +15,24 @@ String _plural(num n, {required String one, required String other}) =>
 
 class StringsFr extends Strings {
   @override
+  String zonAlleenStil(String van, String tot) =>
+      'Il n’y a du soleil que pendant les heures où l’app ne planifie rien ($van–$tot).';
+  @override
+  String besteKansGeenBeter({required bool isToday}) =>
+      'Il ne fera probablement pas nettement plus beau ${isToday ? 'dans les prochains jours' : 'les jours suivants'}.';
+  @override
+  String boilerZonderPanelenDal(String hours) =>
+      "Eau chaude\u00A0: laissez-la chauffer pendant vos heures creuses ($hours).";
+  @override
+  String boilerZonderPanelenVenster(String window) =>
+      "Eau chaude\u00A0: laissez-la chauffer aux heures les moins chères ($window).";
+  @override
+  String get boilerZonderPanelen =>
+      "Eau chaude\u00A0: laissez-la chauffer aux heures les moins chères.";
+  @override
+  String get boilerVoetZonderPanelen =>
+      "Ne réglez pas le ballon sous 60\u00A0°C.";
+  @override
   String vMeldingVervallen(String tijd) =>
       "Le départ a changé\u00A0: votre notification de $tijd est annulée.";
   @override
@@ -273,10 +291,10 @@ class StringsFr extends Strings {
       today ? 'Assez de soleil aujourd’hui.' : 'Assez de soleil demain.';
   @override
   String boilerKlokDeels({required bool today}) =>
-      'Un peu de soleil ${today ? 'aujourd’hui' : 'demain'} : le reste vient du réseau.';
+      'Un peu de soleil pour le ballon ${today ? 'aujourd’hui' : 'demain'} : le reste vient du réseau.';
   @override
   String boilerKlokWeinig({required bool today}) =>
-      'Peu de soleil ${today ? 'aujourd’hui' : 'demain'} : le ballon chauffe avec le courant du réseau.';
+      'Il reste peu de soleil pour le ballon ${today ? 'aujourd’hui' : 'demain'} : il chauffe avec le courant du réseau.';
   @override
   String stapVan(int n, int total) => 'Étape $n sur $total';
   @override
@@ -968,7 +986,7 @@ class StringsFr extends Strings {
       "Utiliser SunMoment gratuitement";
   @override
   String get gratisVragenUitleg =>
-      "Tout le monde mérite d’utiliser intelligemment son propre soleil ou les heures creuses, même quand l’argent manque un peu. Chaque lessive faite avec votre propre électricité solaire aide le réseau et le passage à une énergie propre. C’est pourquoi vous pouvez aussi utiliser SunMoment gratuitement. Vous avez accès à tout sur ce téléphone, sans avoir à vous justifier.";
+      "Tout le monde mérite d’utiliser intelligemment son propre soleil ou les heures creuses, même quand l’argent manque un peu. Chaque kWh solaire que vous utilisez vous-même est un kWh que vous ne prenez pas sur le réseau. C’est pourquoi vous pouvez aussi utiliser SunMoment gratuitement. Vous avez accès à tout sur ce téléphone, sans avoir à vous justifier.";
   @override
   String get gratisVragenUitleg2 =>
       "Si votre situation s’améliore, vous pourrez toujours acheter l’app ou laisser un pourboire. Vous aiderez ainsi d’autres personnes qui ne peuvent pas payer.";
@@ -6337,7 +6355,7 @@ class StringsFr extends Strings {
       ),
       (
         'Tarif capacitaire\u00A0: évitez les gros pics',
-        'Chaque mois, votre gestionnaire de réseau mesure le quart d’heure où vous prélevez le plus sur le réseau. Vous payez sur la moyenne de ces pics mensuels sur 12 mois, au moins 2,5\u00A0kW\u00A0: environ 50\u2060–\u206060\u00A0€ par kW et par an. Allumez les appareils l’un après l’autre, pas en même temps.',
+        'Chaque mois, votre gestionnaire de réseau mesure le quart d’heure où vous prélevez le plus sur le réseau. Vous payez sur la moyenne de ces pics mensuels sur 12 mois, au moins 2,5\u00A0kW. Allumez les appareils l’un après l’autre, pas en même temps.',
       ),
       (
         'Heures réseau bon marché de 11\u00A0h à 17\u00A0h',
@@ -6940,11 +6958,11 @@ class StringsFr extends Strings {
       ),
       (
         'Sèche-linge\u00A0: détecteur de fumée et filtre propre',
-        'Selon Bolius, un détecteur de fumée qui fonctionne compte le plus contre le feu. Nettoyez le filtre à peluches du sèche-linge après chaque cycle.',
+        'Selon Bolius, un détecteur de fumée qui fonctionne peut sauver des vies en cas d’incendie\u00A0: testez-le régulièrement. Nettoyez le filtre à peluches du sèche-linge après chaque cycle.',
       ),
       (
-        'Prix à l’heure\u00A0? Petites économies en plus',
-        'La plupart des Danois paient un prix qui change toutes les heures. Selon Forbrugerrådet Tænk, déplacer sa consommation vers les heures creuses n’économise que quelques øre par kWh sur le prix de marché, sauf si les appareils s’allument automatiquement. En hiver, le tarif réseau de 17\u00A0h à 21\u00A0h fait une bien plus grande différence.',
+        'Le tarif réseau change au fil de la journée',
+        'Selon Forbrugerrådet Tænk, le tarif réseau change au fil de la journée, avec un prix fixe comme avec un prix variable. En hiver, il est en général le plus élevé de 17\u00A0h à 21\u00A0h. Décalez ce que vous pouvez vers les heures les moins chères.',
       ),
       // Denmark weetjes editor (27 November 2026): researched facts with official sources.
       (
@@ -6984,8 +7002,8 @@ class StringsFr extends Strings {
         'Fin octobre 2026, le Danemark comptait 741\u00A0200 voitures électriques\u00A0: 24,9\u00A0% de toutes les voitures. Près de 9 sur 10 appartiennent à des ménages.',
       ),
       (
-        'Recharger sa voiture\u00A0: pas de rallonge',
-        'Selon Sikkerhedsstyrelsen, pas de rallonge entre la voiture et la prise. Ne chargez pas une prise ordinaire à plus de 6\u00A0A pendant longtemps. Un circuit de recharge avec son propre différentiel est posé par un électricien agréé.',
+        'Voiture sur une prise\u00A0: 6\u00A0A au plus',
+        'Une prise danoise ordinaire ne supporte que 6\u00A0A dans la durée, dit Sikkerhedsstyrelsen. Mieux\u00A0: un circuit de recharge avec son propre différentiel, posé par un électricien agréé (Bolius).',
       ),
       (
         'Déduction pour la pose de panneaux ou d’une pompe à chaleur',
@@ -7378,7 +7396,7 @@ class StringsFr extends Strings {
   // UK, slow car charging with a capacity tariff, Tempo in France.
   @override
   String get contractOnbekend =>
-      'Vous ne savez pas encore comment vous payez l’électricité. L’app ne donne donc pas encore d’heure. Regardez votre facture\u00A0: si elle montre deux tarifs, vous avez des heures creuses.';
+      'L’app ne sait pas encore comment vous payez l’électricité. Elle ne donne donc pas encore d’heure. Regardez votre facture\u00A0: si elle montre deux tarifs, vous avez des heures creuses.';
   @override
   String ogBatterijCheck(String ah, int volt, String kwh) =>
       'Est-ce juste\u00A0? Sur une batterie, on lit souvent des Ah. $ah\u00A0Ah à $volt\u00A0V font $kwh\u00A0kWh.';

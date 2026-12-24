@@ -1,6 +1,17 @@
 {
   "@@locale": "es",
   "@@x-source": "app/lib/l10n/strings_es.dart",
+  "zonAlleenStil": "Solo hay sol en las horas en que la app no planifica nada ({van}–{tot}).",
+  "besteKansGeenBeter": "",
+  "@besteKansGeenBeter": {
+    "x-dart-only": true,
+    "x-dart-reason": "parameter isToday (bool)",
+    "x-dart": "String besteKansGeenBeter({required bool isToday}) =>\n      'Probablemente no hará mucho más sol ${isToday ? 'en los próximos días' : 'en los días siguientes'}.';"
+  },
+  "boilerZonderPanelenDal": "Termo: deja que caliente en tus horas baratas ({hours}).",
+  "boilerZonderPanelenVenster": "Termo: deja que caliente en las horas más baratas ({window}).",
+  "boilerZonderPanelen": "Termo: deja que caliente en las horas más baratas.",
+  "boilerVoetZonderPanelen": "No pongas el termo por debajo de 60 °C.",
   "pHerinneringMislukt": "No se ha podido programar el recordatorio. Vuelve a intentarlo.",
   "vMeldingVervallen": "",
   "@vMeldingVervallen": {
@@ -189,13 +200,13 @@
   "@boilerKlokDeels": {
     "x-dart-only": true,
     "x-dart-reason": "parameter today (bool)",
-    "x-dart": "String boilerKlokDeels({required bool today}) =>\n      'Algo de sol ${today ? 'hoy' : 'mañana'}: el resto viene de la red.';"
+    "x-dart": "String boilerKlokDeels({required bool today}) =>\n      'Algo de sol para el termo ${today ? 'hoy' : 'mañana'}: el resto viene de la red.';"
   },
   "boilerKlokWeinig": "",
   "@boilerKlokWeinig": {
     "x-dart-only": true,
     "x-dart-reason": "parameter today (bool)",
-    "x-dart": "String boilerKlokWeinig({required bool today}) =>\n      'Poco sol ${today ? 'hoy' : 'mañana'}: el termo usa electricidad de la red.';"
+    "x-dart": "String boilerKlokWeinig({required bool today}) =>\n      'Queda poco sol para el termo ${today ? 'hoy' : 'mañana'}: usa electricidad de la red.';"
   },
   "stapVan": "Paso {n} de {total}",
   "besparingKop": "Unos {amount} al año",
@@ -676,7 +687,7 @@
   },
   "gratisVragenKnop": "¿No puedes pagarlo ahora? Usa SunMoment gratis.",
   "gratisVragenTitel": "Usar SunMoment gratis",
-  "gratisVragenUitleg": "Todo el mundo merece aprovechar bien su propio sol o las horas baratas, incluso cuando el dinero escasea durante un tiempo. Cada lavado con tu propia energía solar ayuda a la red eléctrica y al paso hacia la energía limpia. Por eso también puedes usar SunMoment gratis. Lo tienes todo en este teléfono, sin tener que dar explicaciones.",
+  "gratisVragenUitleg": "Todo el mundo merece aprovechar bien su propio sol o las horas baratas, incluso cuando el dinero escasea durante un tiempo. Cada kWh de tu propia energía solar que usas tú es un kWh que no tomas de la red. Por eso también puedes usar SunMoment gratis. Lo tienes todo en este teléfono, sin tener que dar explicaciones.",
   "gratisVragenUitleg2": "¿Más adelante te va mejor? Siempre podrás comprarlo o dejar una propina. Así también ayudas a quienes no pueden pagarlo.",
   "gratisVragenJa": "Usar gratis",
   "gratisGekozen": "Usas SunMoment gratis. Nos alegra contar contigo.",
@@ -1219,7 +1230,7 @@
   "voorbeeldKnop": "Así es un día (ejemplo)",
   "voorbeeldLabel": "Ejemplo, no tu casa",
   "voorbeeldDag": "Un día soleado. El mejor momento para tus aparatos es entre las {from} y las {to}.",
-  "voorbeeldRegel": "{name}: ponla a las {at}",
+  "voorbeeldRegel": "{name}: haz que arranque a las {at}",
   "voorbeeldUitleg": "Así es la pantalla Hoy. Una vez configurada, la app calcula con tu lugar, tus placas y tus aparatos. Los importes solo aparecen con tus propios datos.",
   "stekkerTitel": "Enchufe inteligente (Shelly)",
   "stekkerUitleg": "Enciende un aparato con un enchufe Shelly en tu propio wifi. Solo cuando pulsas el botón, nunca solo. No para la secadora. Deja funcionar un aparato solo cuando sea seguro. Solo funciona con un aparato que, tras un corte de luz, continúa solo con el programa ya elegido. Pruébalo antes.",
@@ -2381,13 +2392,13 @@
   "@prijsNietNiemand": {
     "x-dart-only": true,
     "x-dart-reason": "parameter isToday (bool)",
-    "x-dart": "String prijsNietNiemand(String naam, {bool isToday = true}) =>\n      (isToday\n          ? '$naam: hoy no hay nadie en casa para encenderlo.'\n          : '$naam: mañana no hay nadie en casa para encenderlo.');"
+    "x-dart": "String prijsNietNiemand(String naam, {bool isToday = true}) =>\n      (isToday\n          ? '$naam: hoy no hay nadie en casa para encender el electrodoméstico.'\n          : '$naam: mañana no hay nadie en casa para encender el electrodoméstico.');"
   },
   "prijsNietWakker": "",
   "@prijsNietWakker": {
     "x-dart-only": true,
     "x-dart-reason": "parameter isToday (bool)",
-    "x-dart": "String prijsNietWakker(String naam, String van, String tot,\n      {bool isToday = true}) =>\n      (isToday\n          ? \"$naam: hoy no cabe en las horas baratas durante el día. Ponlo cuando te venga bien.\"\n          : \"$naam: mañana no cabe en las horas baratas durante el día. Ponlo cuando te venga bien.\");"
+    "x-dart": "String prijsNietWakker(String naam, String van, String tot,\n      {bool isToday = true}) =>\n      (isToday\n          ? \"$naam: hoy no cabe en las horas baratas durante el día. Tú eliges cuándo.\"\n          : \"$naam: mañana no cabe en las horas baratas durante el día. Tú eliges cuándo.\");"
   },
   "prijsNietDuur": "",
   "@prijsNietDuur": {
@@ -4485,13 +4496,13 @@
   "@klaarVoorKost": {
     "x-dart-only": true,
     "x-dart-reason": "call to _las",
-    "x-dart": "String klaarVoorKost(String naam, String tijd, String kwh) =>\n      \"$naam listo antes de ${_las(tijd)}: unos $kwh menos de sol propio que en el mejor momento.\";"
+    "x-dart": "String klaarVoorKost(String naam, String tijd, String kwh) =>\n      \"$naam, para terminar antes de ${_las(tijd)}: unos $kwh menos de sol propio que en el mejor momento.\";"
   },
   "klaarVoorPastNiet": "",
   "@klaarVoorPastNiet": {
     "x-dart-only": true,
     "x-dart-reason": "call to _las",
-    "x-dart": "String klaarVoorPastNiet(String naam, String tijd) =>\n      \"$naam listo antes de ${_las(tijd)}: hoy no cabe en tu sol.\";"
+    "x-dart": "String klaarVoorPastNiet(String naam, String tijd) =>\n      \"$naam, para terminar antes de ${_las(tijd)}: hoy no cabe en tu sol.\";"
   },
   "accuNetLaden": "Mañana el sol no llenará tu batería. ¿Quieres cargarla esta noche en las horas baratas ({van}–{tot})? Entonces bastan unos {lo} a {hi} kWh. Solo una estimación: la app no está vinculada a tu batería, no conoce el nivel real y no controla nada.",
   "accuNetNiet": "Mañana el sol llena tu batería. Entonces no hace falta cargarla de la red esta noche. Solo una estimación: la app no está vinculada a tu batería, no conoce el nivel real y no controla nada.",
@@ -4590,13 +4601,13 @@
   "@klaarVoorPrijsDuurder": {
     "x-dart-only": true,
     "x-dart-reason": "call to _las",
-    "x-dart": "String klaarVoorPrijsDuurder(String naam, String tijd) =>\n      \"$naam listo antes de ${_las(tijd)}: cuesta más que en el momento más barato.\";"
+    "x-dart": "String klaarVoorPrijsDuurder(String naam, String tijd) =>\n      \"$naam, para terminar antes de ${_las(tijd)}: cuesta más que en el momento más barato.\";"
   },
   "klaarVoorPrijsPastNiet": "",
   "@klaarVoorPrijsPastNiet": {
     "x-dart-only": true,
     "x-dart-reason": "call to _las",
-    "x-dart": "String klaarVoorPrijsPastNiet(String naam, String tijd) =>\n      \"$naam listo antes de ${_las(tijd)}: no cabe. Sin esa hora de fin sí habría un momento.\";"
+    "x-dart": "String klaarVoorPrijsPastNiet(String naam, String tijd) =>\n      \"$naam, para terminar antes de ${_las(tijd)}: no cabe. Sin esa hora de fin sí habría un momento.\";"
   },
   "huisKoppelingHuisWeg": "",
   "@huisKoppelingHuisWeg": {

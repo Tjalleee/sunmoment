@@ -1,6 +1,17 @@
 {
   "@@locale": "sv",
   "@@x-source": "app/lib/l10n/strings_sv.dart",
+  "zonAlleenStil": "Det är bara sol under de timmar då appen inte planerar något ({van}–{tot}).",
+  "besteKansGeenBeter": "",
+  "@besteKansGeenBeter": {
+    "x-dart-only": true,
+    "x-dart-reason": "parameter isToday (bool)",
+    "x-dart": "String besteKansGeenBeter({required bool isToday}) =>\n      'Det blir troligen inte tydligt soligare ${isToday ? 'de närmaste dagarna' : 'efter i morgon'}.';"
+  },
+  "boilerZonderPanelenDal": "Varmvatten: låt det värmas under dina billiga timmar ({hours}).",
+  "boilerZonderPanelenVenster": "Varmvatten: låt det värmas under de billigaste timmarna ({window}).",
+  "boilerZonderPanelen": "Varmvatten: låt det värmas under de billigaste timmarna.",
+  "boilerVoetZonderPanelen": "Ställ inte beredaren under 60 °C.",
   "pHerinneringMislukt": "Påminnelsen kunde inte ställas in. Försök igen.",
   "vMeldingVervallen": "Starten har flyttats: din notis kl. {tijd} är borttagen.",
   "pHeroAllesGeregeld": "Allt är klart för i dag.",
@@ -164,13 +175,13 @@
   "@boilerKlokDeels": {
     "x-dart-only": true,
     "x-dart-reason": "parameter today (bool)",
-    "x-dart": "String boilerKlokDeels({required bool today}) =>\n      'Delvis sol ${today ? 'i dag' : 'i morgon'}: resten kommer från nätet.';"
+    "x-dart": "String boilerKlokDeels({required bool today}) =>\n      'Delvis sol till beredaren ${today ? 'i dag' : 'i morgon'}: resten kommer från nätet.';"
   },
   "boilerKlokWeinig": "",
   "@boilerKlokWeinig": {
     "x-dart-only": true,
     "x-dart-reason": "parameter today (bool)",
-    "x-dart": "String boilerKlokWeinig({required bool today}) =>\n      'Lite sol ${today ? 'i dag' : 'i morgon'}: beredaren värms med el från nätet.';"
+    "x-dart": "String boilerKlokWeinig({required bool today}) =>\n      'Lite sol kvar till beredaren ${today ? 'i dag' : 'i morgon'}: den värms med el från nätet.';"
   },
   "stapVan": "Steg {n} av {total}",
   "besparingKop": "Cirka {amount} per år",
@@ -630,7 +641,7 @@
   },
   "gratisVragenKnop": "Kan du inte betala just nu? Använd SunMoment gratis.",
   "gratisVragenTitel": "Använd SunMoment gratis",
-  "gratisVragenUitleg": "Alla förtjänar att använda sin egen sol eller billiga timmar smart, även när det är ont om pengar ett tag. Varje tvätt på egen solel hjälper elnätet och omställningen till ren energi. Därför kan du också använda SunMoment gratis. Du får allt på den här telefonen, utan några frågor.",
+  "gratisVragenUitleg": "Alla förtjänar att använda sin egen sol eller billiga timmar smart, även när det är ont om pengar ett tag. Varje kWh egen solel som du använder själv behöver du inte ta från elnätet. Därför kan du också använda SunMoment gratis. Du får allt på den här telefonen, utan några frågor.",
   "gratisVragenUitleg2": "Får du det bättre ställt längre fram? Då kan du alltid köpa appen eller ge dricks. Så hjälper du också andra som inte har råd.",
   "gratisVragenJa": "Använd gratis",
   "gratisGekozen": "Du använder SunMoment gratis. Kul att du är med.",

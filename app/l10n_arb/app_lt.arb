@@ -1,6 +1,17 @@
 {
   "@@locale": "lt",
   "@@x-source": "app/lib/l10n/strings_lt.dart",
+  "zonAlleenStil": "Saulės yra tik tomis valandomis, kai programėlė nieko neplanuoja ({van}–{tot}).",
+  "besteKansGeenBeter": "",
+  "@besteKansGeenBeter": {
+    "x-dart-only": true,
+    "x-dart-reason": "parameter isToday (bool)",
+    "x-dart": "String besteKansGeenBeter({required bool isToday}) =>\n      'Greičiausiai ${isToday ? 'artimiausiomis dienomis' : 'po rytojaus'} aiškiai saulėčiau nebus.';"
+  },
+  "boilerZonderPanelenDal": "Vandens šildytuvas: tegul šildo pigiomis valandomis ({hours}).",
+  "boilerZonderPanelenVenster": "Vandens šildytuvas: tegul šildo pigiausiomis valandomis ({window}).",
+  "boilerZonderPanelen": "Vandens šildytuvas: tegul šildo pigiausiomis valandomis.",
+  "boilerVoetZonderPanelen": "Nenustatykite vandens šildytuvo žemiau 60 °C.",
   "pHerinneringMislukt": "Priminimo nustatyti nepavyko. Bandykite dar kartą.",
   "vMeldingVervallen": "Pradžia pasikeitė: {tijd} pranešimas atšauktas.",
   "pHeroAllesGeregeld": "Šiandien viskas sutvarkyta.",
@@ -164,13 +175,13 @@
   "@boilerKlokDeels": {
     "x-dart-only": true,
     "x-dart-reason": "parameter today (bool)",
-    "x-dart": "String boilerKlokDeels({required bool today}) =>\n      '${today ? 'Šiandien' : 'Rytoj'} šiek tiek saulės: likusi dalis iš tinklo.';"
+    "x-dart": "String boilerKlokDeels({required bool today}) =>\n      '${today ? 'Šiandien' : 'Rytoj'} vandens šildytuvui lieka šiek tiek saulės: likusi dalis iš tinklo.';"
   },
   "boilerKlokWeinig": "",
   "@boilerKlokWeinig": {
     "x-dart-only": true,
     "x-dart-reason": "parameter today (bool)",
-    "x-dart": "String boilerKlokWeinig({required bool today}) =>\n      '${today ? 'Šiandien' : 'Rytoj'} mažai saulės: vandens šildytuvas naudos elektrą iš tinklo.';"
+    "x-dart": "String boilerKlokWeinig({required bool today}) =>\n      '${today ? 'Šiandien' : 'Rytoj'} vandens šildytuvui lieka mažai saulės: jis naudos elektrą iš tinklo.';"
   },
   "stapVan": "Žingsnis {n} iš {total}",
   "besparingKop": "Apie {amount} per metus",
@@ -625,7 +636,7 @@
   },
   "gratisVragenKnop": "Dabar negalite sumokėti? Naudokite SunMoment nemokamai.",
   "gratisVragenTitel": "Naudoti SunMoment nemokamai",
-  "gratisVragenUitleg": "Kiekvienas turėtų galėti protingai naudotis savo saulės elektra ar pigiomis valandomis, net kai kurį laiką trūksta pinigų. Kiekvienas skalbimas savo saulės elektra padeda elektros tinklui ir perėjimui prie švarios energijos. Todėl SunMoment galite naudotis ir nemokamai. Šiame telefone gaunate viską, be klausimų.",
+  "gratisVragenUitleg": "Kiekvienas turėtų galėti protingai naudotis savo saulės elektra ar pigiomis valandomis, net kai kurį laiką trūksta pinigų. Kiekvienos savo saulės elektros kWh, kurią sunaudojate patys, nereikia imti iš tinklo. Todėl SunMoment galite naudotis ir nemokamai. Šiame telefone gaunate viską, be klausimų.",
   "gratisVragenUitleg2": "Vėliau seksis geriau? Visada galėsite įsigyti programėlę arba palikti arbatpinigių. Taip padėsite ir kitiems, kurie negali sumokėti.",
   "gratisVragenJa": "Naudoti nemokamai",
   "gratisGekozen": "SunMoment naudojate nemokamai. Smagu, kad esate su mumis.",
@@ -3801,7 +3812,7 @@
     "x-dart-reason": "parameter d (DateTime)",
     "x-dart": "String datumLang(DateTime d) =>\n      '${const [\n        'sausio', 'vasario', 'kovo', 'balandžio', 'gegužės', 'birželio',\n        'liepos', 'rugpjūčio', 'rugsėjo', 'spalio', 'lapkričio', 'gruodžio'\n      ][d.month - 1]} ${d.day} d., ${weekdagLang(d.weekday)}';"
   },
-  "contractOnbekend": "Dar nežinote, kaip mokate už elektrą. Todėl programėlė dar neduoda laiko. Pažiūrėkite į sąskaitą: jei joje yra du tarifai, turite pigesnes valandas.",
+  "contractOnbekend": "Programėlė dar nežino, kaip mokate už elektrą. Todėl ji dar neduoda laiko. Pažiūrėkite į sąskaitą: jei joje yra du tarifai, turite pigesnes valandas.",
   "ogBatterijCheck": "Ar tikrai? Ant akumuliatoriaus dažnai nurodyta Ah. {ah} Ah esant {volt} V yra {kwh} kWh.",
   "hintNachtGb": "Kornvalio ugniagesiai pataria nepalikti skalbimo mašinos ar džiovyklės veikti naktį. Geriau ne naktį?",
   "autoGoedkoopTraag": "Automobilis: kraukite nuo {from} iki {to} {amps} A srove fazei. Lėtas krovimas padeda išlaikyti mažą didžiausią mėnesio galią.",

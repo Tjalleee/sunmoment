@@ -13,6 +13,24 @@ import 'strings.dart';
 /// "終了時刻".
 class StringsJa extends Strings {
   @override
+  String zonAlleenStil(String van, String tot) =>
+      '日差しがあるのは、アプリが何も予定を入れない時間帯（$van〜$tot）だけです。';
+  @override
+  String besteKansGeenBeter({required bool isToday}) =>
+      '${isToday ? 'この先数日' : 'あさって以降'}は、はっきり晴れる見込みは少なそうです。';
+  @override
+  String boilerZonderPanelenDal(String hours) =>
+      "温水器：安い時間帯（$hours）に沸き上げてください。";
+  @override
+  String boilerZonderPanelenVenster(String window) =>
+      "温水器：いちばん安い時間帯（$window）に沸き上げてください。";
+  @override
+  String get boilerZonderPanelen =>
+      "温水器：いちばん安い時間帯に沸き上げてください。";
+  @override
+  String get boilerVoetZonderPanelen =>
+      "温水器は60°C未満に設定しないでください。";
+  @override
   String vMeldingVervallen(String tijd) =>
       "開始時刻が変わったため、$tijdの通知は取り消されました。";
   @override
@@ -262,10 +280,10 @@ class StringsJa extends Strings {
       today ? '今日は日差しが十分です。' : '明日は日差しが十分です。';
   @override
   String boilerKlokDeels({required bool today}) =>
-      '${today ? '今日' : '明日'}は日差しが少しあります。残りは電力会社の電気です。';
+      '${today ? '今日' : '明日'}は温水器に回る日差しが少しあります。残りは電力会社の電気です。';
   @override
   String boilerKlokWeinig({required bool today}) =>
-      '${today ? '今日' : '明日'}は日差しがわずかです。温水器は電力会社の電気を使います。';
+      '${today ? '今日' : '明日'}は温水器に回る日差しがわずかです。電力会社の電気を使います。';
   @override
   String stapVan(int n, int total) => 'ステップ$n/$total';
   @override
@@ -332,6 +350,7 @@ class StringsJa extends Strings {
     final h = d.inMinutes ~/ 60;
     final m = d.inMinutes % 60;
     if (m == 0) return '$h時間';
+    if (h == 0) return '30分';
     return '$h.5時間';
   }
 
@@ -863,7 +882,7 @@ class StringsJa extends Strings {
       "SunMomentを無料で使う";
   @override
   String get gratisVragenUitleg =>
-      "お金に余裕がない時期でも、だれもが自宅の太陽光や安い時間帯を上手に使えるべきだと、私たちは考えています。自宅の太陽光で洗濯するたびに、電力網とクリーンなエネルギーへの移行を助けることになります。だからSunMomentは無料でも使えます。理由をお尋ねすることはありません。このスマートフォンですべての機能をお使いいただけます。";
+      "お金に余裕がない時期でも、だれもが自宅の太陽光や安い時間帯を上手に使えるべきだと、私たちは考えています。自宅の太陽光でつくった電気を自分で使えば、その分を電力網から取らずにすみます。だからSunMomentは無料でも使えます。理由をお尋ねすることはありません。このスマートフォンですべての機能をお使いいただけます。";
   @override
   String get gratisVragenUitleg2 =>
       "あとで余裕ができたら、いつでも購入したりチップを贈ったりできます。そうすれば、支払うのが難しいほかの方の助けにもなります。";
@@ -6786,11 +6805,11 @@ class StringsJa extends Strings {
       ),
       (
         '衣類乾燥機：火災警報器とフィルター掃除',
-        'Boliusによると、火災対策でいちばん大切なのは作動する火災警報器です。衣類乾燥機の糸くずフィルターは毎回掃除してください。',
+        'Boliusによると、作動する火災警報器は火災のときに命を救うことがあります。定期的にテストしてください。衣類乾燥機の糸くずフィルターは毎回掃除してください。',
       ),
       (
-        '時間別料金？上乗せの節約は小さめ',
-        'デンマークの多くの人は、1時間ごとに変わる料金を払っています。Forbrugerrådet Tænkによると、家電が自動でオンにならない限り、安い時間に使用を移しても、市場価格では1kWhあたり数オーレしか節約になりません。冬は、17:00〜21:00の送配電料金のほうがずっと大きな差になります。',
+        '送配電料金は一日の中で変わる',
+        'Forbrugerrådet Tænkによると、固定料金でも変動料金でも、送配電料金は一日の中で変わります。冬はふつう17:00〜21:00がいちばん高くなります。できることは、いちばん安い時間に移しましょう。',
       ),
       // Denmark weetjes editor (27 November 2026): researched facts with official sources.
       (
@@ -6830,8 +6849,8 @@ class StringsJa extends Strings {
         '2026年10月末、デンマークの電気乗用車は741,200台で、全乗用車の24.9%でした。その10台に9台近くが家庭のものです。',
       ),
       (
-        '自宅での充電：延長コードは使わない',
-        'Sikkerhedsstyrelsenによると、車とコンセントの間に延長コードを使うことは認められていません。普通のコンセントに6A超を長時間流さないでください。専用の漏電遮断器付き充電回路は、認定電気工事業者が設置します。',
+        'コンセントでの充電：最大6A',
+        'Sikkerhedsstyrelsenによると、デンマークの普通のコンセントが長時間耐えられるのは6Aまでです。よりよいのは、認定電気工事業者が設置する、専用の漏電遮断器付き充電回路です（Bolius）。',
       ),
       (
         'パネルやヒートポンプ設置の税控除',

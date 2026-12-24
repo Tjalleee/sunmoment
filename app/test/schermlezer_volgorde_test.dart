@@ -24,6 +24,7 @@
 // Run:            cd app && TZ=Europe/Amsterdam flutter test test/schermlezer_volgorde_test.dart
 // New transcript: cd app && TZ=Europe/Amsterdam flutter test --update-goldens test/schermlezer_volgorde_test.dart
 // and read the changed files in test/schermlezer/ before committing them.
+import 'dart:async';
 import 'dart:io';
 import 'dart:math';
 import 'dart:ui' as ui;
@@ -34,6 +35,7 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 import 'package:shared_preferences_platform_interface/in_memory_shared_preferences_async.dart';
 import 'package:shared_preferences_platform_interface/shared_preferences_async_platform_interface.dart';
+import 'package:sunmoment/billing/shop.dart';
 import 'package:sunmoment/core/day_plan.dart';
 import 'package:sunmoment/core/sun_week.dart';
 import 'package:sunmoment/core/tariff.dart';
@@ -53,6 +55,41 @@ import 'helpers_a11y_screens.dart';
 import 'helpers_clock.dart';
 import 'helpers_start.dart';
 
+/// The store as on a phone that has not answered yet: the purchase card
+/// says "a moment" (as the transcripts show). The real store would ask the
+/// plugin, whose answer comes in real time: under a busy machine it came
+/// before the screen was read, sometimes not, and the transcript of the
+/// screens with the card (Settings, the card to buy) changed with it.
+/// Everything else stays the app's own shop ([PlayShop]), so the screens
+/// offer what they offer on a phone (the code to redeem, the tip jar).
+class _StoreNotAnswering extends PlayShop {
+  @override
+  Future<String?> price() => Completer<String?>().future;
+  @override
+  Future<StorePrice?> priceInfo() => Completer<StorePrice?>().future;
+  @override
+  Future<bool> trialAvailable() => Completer<bool>().future;
+  @override
+  Future<TipOffer?> tipOffer() => Completer<TipOffer?>().future;
+  @override
+  Future<TipOffer?> bigTipOffer() => Completer<TipOffer?>().future;
+}
+
+/// The store answered without the product (no network, not signed in):
+/// the card says so and offers "Opnieuw proberen".
+class _StoreAway extends PlayShop {
+  @override
+  Future<String?> price() async => null;
+  @override
+  Future<StorePrice?> priceInfo() async => null;
+  @override
+  Future<bool> trialAvailable() async => false;
+  @override
+  Future<TipOffer?> tipOffer() async => null;
+  @override
+  Future<TipOffer?> bigTipOffer() async => null;
+}
+
 /// A fixed day (a Monday in June), so the transcripts do not change with
 /// the date the suite runs on.
 final _day = DateTime(2027, 6, 14);
@@ -64,8 +101,14 @@ class _Screen {
   final Future<void> Function(WidgetTester t)? interact;
   final double height;
   final Map<String, Object> Function()? prefs;
+
+  /// The store on this screen; by default one that has not answered yet.
+  final Shop Function() shop;
   const _Screen(this.name, this.build,
-      {this.interact, this.height = 2400, this.prefs});
+      {this.interact,
+      this.height = 2400,
+      this.prefs,
+      this.shop = _StoreNotAnswering.new});
 }
 
 Settings _settings(AppLanguage l) => a11ySettings()..language = l;
@@ -120,6 +163,18 @@ final _screens = <_Screen>[
               children: [PaywallCard(onUnlocked: () {})],
             ),
           ),
+      height: 1400),
+  // The same card once the store answered without the product.
+  _Screen(
+      'koopkaart_winkel_weg',
+      (_) => Scaffold(
+            appBar: AppBar(),
+            body: ListView(
+              padding: const EdgeInsets.all(16),
+              children: [PaywallCard(onUnlocked: () {})],
+            ),
+          ),
+      shop: _StoreAway.new,
       height: 1400),
   _Screen('koppelen', (_) => const HouseholdScreen(), height: 1400),
   _Screen('koppelen_code', (_) => const InviteJoinScreen(code: 'ABCD-EFGH'),
@@ -285,6 +340,7 @@ Future<void> _open(WidgetTester t, _Screen s, AppLanguage l,
   a11yView(t, s.height);
   // ignore: invalid_use_of_visible_for_testing_member
   SharedPreferences.setMockInitialValues({});
+  shop = s.shop();
   SharedPreferencesAsyncPlatform.instance = s.prefs == null
       ? InMemorySharedPreferencesAsync.empty()
       : InMemorySharedPreferencesAsync.withData(s.prefs!());
@@ -312,6 +368,8 @@ Future<void> _open(WidgetTester t, _Screen s, AppLanguage l,
 }
 
 void main() {
+  final appShop = shop;
+  tearDown(() => shop = appShop);
   tearDown(() {
     useLanguage(AppLanguage.nl);
     a11yTextScale.value = 1.0;

@@ -18,6 +18,24 @@ String _plural(num n, {required String one, required String other}) =>
 
 final class StringsDe extends Strings {
   @override
+  String zonAlleenStil(String van, String tot) =>
+      'Sonne gibt es nur in den Stunden, in denen die App nichts plant ($van–$tot).';
+  @override
+  String besteKansGeenBeter({required bool isToday}) =>
+      '${isToday ? 'In den nächsten Tagen' : 'Auch danach'} wird es wohl nicht deutlich sonniger.';
+  @override
+  String boilerZonderPanelenDal(String hours) =>
+      "Warmwasser: Lass es in deinen günstigen Stunden ($hours) aufheizen.";
+  @override
+  String boilerZonderPanelenVenster(String window) =>
+      "Warmwasser: Lass es in den günstigsten Stunden ($window) aufheizen.";
+  @override
+  String get boilerZonderPanelen =>
+      "Warmwasser: Lass es in den günstigsten Stunden aufheizen.";
+  @override
+  String get boilerVoetZonderPanelen =>
+      "Stell den Warmwasserspeicher nicht unter 60\u00A0°C.";
+  @override
   String vMeldingVervallen(String tijd) =>
       "Der Start hat sich verschoben: Deine Benachrichtigung um $tijd Uhr entfällt.";
   @override
@@ -271,10 +289,10 @@ final class StringsDe extends Strings {
       today ? 'Heute genug Sonne.' : 'Morgen genug Sonne.';
   @override
   String boilerKlokDeels({required bool today}) =>
-      '${today ? 'Heute' : 'Morgen'} teils Sonne: Der Rest kommt aus dem Netz.';
+      '${today ? 'Heute' : 'Morgen'} teils Sonne für den Warmwasserspeicher: Der Rest kommt aus dem Netz.';
   @override
   String boilerKlokWeinig({required bool today}) =>
-      '${today ? 'Heute' : 'Morgen'} wenig Sonne: Der Warmwasserspeicher heizt mit Strom aus dem Netz.';
+      '${today ? 'Heute' : 'Morgen'} bleibt wenig Sonne für den Warmwasserspeicher: Er heizt mit Strom aus dem Netz.';
   @override
   String stapVan(int n, int total) => 'Schritt $n von $total';
   @override
@@ -949,7 +967,7 @@ final class StringsDe extends Strings {
       "SunMoment kostenlos nutzen";
   @override
   String get gratisVragenUitleg =>
-      "Jeder verdient es, die eigene Sonne oder günstige Stunden klug zu nutzen, auch wenn das Geld gerade knapp ist. Jede Wäsche mit eigenem Solarstrom hilft dem Stromnetz und dem Umstieg auf saubere Energie. Darum kannst du SunMoment auch kostenlos nutzen. Du bekommst alles auf diesem Handy, ohne Wenn und Aber.";
+      "Jeder verdient es, die eigene Sonne oder günstige Stunden klug zu nutzen, auch wenn das Geld gerade knapp ist. Jede kWh eigenen Solarstrom, die du selbst nutzt, musst du nicht aus dem Netz holen. Darum kannst du SunMoment auch kostenlos nutzen. Du bekommst alles auf diesem Handy, ohne Wenn und Aber.";
   @override
   String get gratisVragenUitleg2 =>
       "Hast du später wieder mehr Spielraum? Dann kannst du die App immer noch kaufen oder ein Trinkgeld geben. So hilfst du auch anderen, die es sich nicht leisten können.";
@@ -4013,8 +4031,8 @@ final class StringsDe extends Strings {
   @override
   String prijsNietNiemand(String naam, {bool isToday = true}) =>
       (isToday
-          ? '$naam: Heute ist niemand zu Hause, der es einschaltet.'
-          : '$naam: Morgen ist niemand zu Hause, der es einschaltet.');
+          ? '$naam: Heute ist niemand zu Hause, der das Gerät einschaltet.'
+          : '$naam: Morgen ist niemand zu Hause, der das Gerät einschaltet.');
   @override
   String prijsNietWakker(String naam, String van, String tot,
       {bool isToday = true}) =>
@@ -6919,11 +6937,11 @@ final class StringsDe extends Strings {
       ),
       (
         'Trockner: Rauchmelder und sauberes Sieb',
-        'Laut Bolius ist ein funktionierender Rauchmelder der wichtigste Schutz vor Feuer. Reinige das Flusensieb des Trockners nach jedem Durchgang.',
+        'Laut Bolius kann ein funktionierender Rauchmelder bei einem Brand Leben retten: teste ihn regelmäßig. Reinige das Flusensieb des Trockners nach jedem Durchgang.',
       ),
       (
-        'Stundenpreis? Kleine Zusatzersparnis',
-        'Die meisten Dänen zahlen einen Preis, der sich jede Stunde ändert. Laut Forbrugerrådet Tænk bringt das Verschieben in günstige Stunden beim Marktpreis nur wenige Øre pro kWh, außer Geräte schalten automatisch. Im Winter macht das Netzentgelt von 17:00 bis 21:00 einen viel größeren Unterschied.',
+        'Das Netzentgelt ändert sich über den Tag',
+        'Laut Forbrugerrådet Tænk ändert sich das Netzentgelt über den Tag, mit festem wie mit variablem Preis. Im Winter ist es meist von 17:00 bis 21:00 am höchsten. Verschiebe, was geht, in die günstigsten Stunden.',
       ),
       // Denmark weetjes editor (27 November 2026): researched facts with official sources.
       (
@@ -6963,8 +6981,8 @@ final class StringsDe extends Strings {
         'Ende Oktober 2026 gab es in Dänemark 741.200 Elektroautos: 24,9\u00A0% aller Pkw. Fast 9 von 10 gehören Privathaushalten.',
       ),
       (
-        'E-Auto zu Hause laden: kein Verlängerungskabel',
-        'Laut Sikkerhedsstyrelsen ist kein Verlängerungskabel zwischen Auto und Steckdose erlaubt. Belaste eine normale Steckdose nicht lange mit mehr als 6\u00A0A. Einen Ladestromkreis mit eigenem FI-Schalter legt ein zugelassener Elektriker.',
+        'E-Auto an der Steckdose: höchstens 6\u00A0A',
+        'Eine normale dänische Steckdose verträgt auf Dauer nur 6\u00A0A, sagt Sikkerhedsstyrelsen. Besser: ein Ladestromkreis mit eigenem FI-Schalter, gelegt von einem zugelassenen Elektriker (Bolius).',
       ),
       (
         'Steuerabzug für Montage von Solarmodulen oder Wärmepumpe',
@@ -7356,7 +7374,7 @@ final class StringsDe extends Strings {
   // UK, slow car charging with a capacity tariff, Tempo in France.
   @override
   String get contractOnbekend =>
-      'Du weißt noch nicht, wie du deinen Strom bezahlst. Darum nennt die App noch keine Uhrzeit. Schau auf deine Rechnung: Stehen dort zwei Tarife, hast du günstige Stunden.';
+      'Die App weiß noch nicht, wie du deinen Strom bezahlst. Darum nennt sie noch keine Uhrzeit. Schau auf deine Rechnung: Stehen dort zwei Tarife, hast du günstige Stunden.';
   @override
   String ogBatterijCheck(String ah, int volt, String kwh) =>
       'Stimmt das? Auf einer Batterie steht oft Ah. $ah\u00A0Ah bei $volt\u00A0V sind $kwh\u00A0kWh.';

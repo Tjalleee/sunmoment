@@ -133,7 +133,8 @@ final faqNames = <String Function(Strings)>[
   (s) => s.teZonnig,
   (s) => s.klopte,
   (s) => s.teSomber,
-  (s) => s.allInTitel,
+  // allInTitel left on 24 December 2026: the FAQ no longer names that
+  // field (no hourly prices in euros or Danish kroner in the app now).
   (s) => s.anderDakVraag,
   (s) => s.anderDakJa,
   (s) => s.panelenVraag,

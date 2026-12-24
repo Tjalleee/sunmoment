@@ -4,7 +4,6 @@
 // short line.
 import 'dart:convert';
 
-import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:shared_preferences/shared_preferences.dart';
@@ -28,6 +27,18 @@ import 'auto_backup_test.dart' show FakeFolder, fakeFile;
 import 'huishouden_sync_test.dart' show FakeServer, Phone, sync;
 
 Settings _settings() => Settings(placeName: 'Utrecht', lat: 52.1, lon: 5.1);
+
+/// Gives the real clock time in small steps, with a frame after each, until
+/// [done] holds (at most about ten seconds). Work that waits on the real
+/// clock (files, plugins) moves one step per round: a single long wait
+/// would not run what follows each step inside the test's own zone.
+Future<void> _realUntil(WidgetTester t, bool Function() done) async {
+  for (var i = 0; i < 500 && !done(); i++) {
+    await t.runAsync(
+        () => Future<void>.delayed(const Duration(milliseconds: 20)));
+    await t.pump();
+  }
+}
 
 Widget _app(Widget child) => MaterialApp(
     home: Scaffold(body: SingleChildScrollView(child: child)));
@@ -234,30 +245,29 @@ void main() {
 
     // 17.12.1: once the backup is on, its row (and here the whole card)
     // goes.
+    // On Android (the variant sets the platform back itself, also when an
+    // expectation fails: set by hand, a failure here failed every later
+    // test of the file with "a foundation debug variable was changed").
     testWidgets('the backup switched on here: its row goes', (t) async {
-      debugDefaultTargetPlatformOverride = TargetPlatform.android;
       addTearDown(AutoBackup.resetForTest);
       final folder = FakeFolder();
       AutoBackup.folder = folder;
       AutoBackup.buildFile = () async => fakeFile('Utrecht');
       await SharedPreferencesAsync().setString(phoneMoveTodoKey, 'x');
       await t.pumpWidget(_app(const NewPhoneTodoCard()));
-      await t.runAsync(() => Future<void>.delayed(const Duration(milliseconds: 50)));
-      await t.pump();
-      expect(find.byKey(const ValueKey('nieuwe_telefoon_backup')),
-          findsOneWidget);
-      await t.runAsync(() async {
-        await t.tap(find.byKey(const ValueKey('backup_switch')));
-        await Future<void>.delayed(const Duration(milliseconds: 100));
-      });
-      await t.pump();
-      await t.runAsync(() => Future<void>.delayed(const Duration(milliseconds: 50)));
-      await t.pump();
+      // The card and the switch read their state on the real clock: wait
+      // until they did, not a fixed 50 ms (too short on a busy machine).
+      final row = find.byKey(const ValueKey('nieuwe_telefoon_backup'));
+      final toggle = find.byKey(const ValueKey('backup_switch'));
+      await _realUntil(t, () =>
+          toggle.evaluate().isNotEmpty &&
+          t.widget<SwitchListTile>(toggle).onChanged != null);
+      expect(row, findsOneWidget);
+      await t.tap(toggle);
+      await _realUntil(t, () => row.evaluate().isEmpty);
       expect((await t.runAsync(AutoBackup.load))!.on, isTrue);
-      expect(find.byKey(const ValueKey('nieuwe_telefoon_backup')),
-          findsNothing);
-      debugDefaultTargetPlatformOverride = null;
-    });
+      expect(row, findsNothing);
+    }, variant: TargetPlatformVariant.only(TargetPlatform.android));
 
     testWidgets('nothing left to do: no card', (t) async {
       await t.pumpWidget(_app(const NewPhoneTodoCard(

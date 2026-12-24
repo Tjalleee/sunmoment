@@ -130,9 +130,32 @@ class WhySheet extends StatelessWidget {
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
-            Semantics(
-              header: true,
-              child: Text(why.title, style: theme.textTheme.titleLarge),
+            // Improvement round of 24 December 2026 (group A): a visible
+            // way to close the sheet beside its title. Before, only the
+            // drag handle, a swipe down or a tap above the sheet closed
+            // it, which not everyone finds; the words are Flutter's own
+            // in every language ("Sluiten").
+            Row(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                Expanded(
+                  child: Padding(
+                    padding: const EdgeInsets.only(top: 8),
+                    child: Semantics(
+                      header: true,
+                      child:
+                          Text(why.title, style: theme.textTheme.titleLarge),
+                    ),
+                  ),
+                ),
+                IconButton(
+                  key: const ValueKey('sluit_waarom_blad'),
+                  tooltip:
+                      MaterialLocalizations.of(context).closeButtonTooltip,
+                  icon: const AppIcon(Icons.close),
+                  onPressed: () => Navigator.of(context).maybePop(),
+                ),
+              ],
             ),
             const SizedBox(height: 12),
             for (final l in why.lines) line(l),

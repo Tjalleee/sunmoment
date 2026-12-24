@@ -180,19 +180,44 @@ def country_currencies():
     return dict(re.findall(r"'([A-Z]{2})': '([A-Z]{3})'", text))
 
 
+# The place lists read once per process: each Book.load needs them (twice
+# for the towns), and reading the three files (some 1 million lines) took
+# most of a check's time. Keyed on the files' size and change time, so a
+# list written in between is read again.
+_ASSET_CACHE = {}
+
+
+def _from_assets(kind, names, build):
+    paths = [os.path.join(APP, "assets", n) for n in names]
+    key = (kind, tuple(
+        (p, st.st_size, st.st_mtime_ns) if (st := _stat(p)) else (p, None)
+        for p in paths))
+    if key not in _ASSET_CACHE:
+        _ASSET_CACHE[key] = frozenset(
+            build([p for p in paths if os.path.exists(p)]))
+    return _ASSET_CACHE[key]
+
+
+def _stat(path):
+    try:
+        return os.stat(path)
+    except OSError:
+        return None
+
+
 def known_areas():
     """Location facts (5 December 2026): (area, country code) of the
     villages (assets/places_world_villages.tsv, GeoNames admin-1 name),
     for "areas" and "not_areas" of a tariff."""
-    out = set()
-    path = os.path.join(APP, "assets", "places_world_villages.tsv")
-    if not os.path.exists(path):
+    def build(paths):
+        out = set()
+        for path in paths:
+            for line in read(path).splitlines():
+                cols = line.split("\t")
+                if len(cols) >= 7 and cols[6]:
+                    out.add((cols[6], cols[3]))
         return out
-    for line in read(path).splitlines():
-        cols = line.split("\t")
-        if len(cols) >= 7 and cols[6]:
-            out.add((cols[6], cols[3]))
-    return out
+    return _from_assets("areas", ("places_world_villages.tsv",), build)
 
 
 def known_towns():
@@ -200,17 +225,16 @@ def known_towns():
     (assets/places_world.tsv, places_villages.tsv and, cluster kappa,
     places_world_villages.tsv: "Henderson, NV"), for "towns" and
     "not_towns" of a tariff or another rule."""
-    out = set()
-    for name in ("places_world.tsv", "places_villages.tsv",
-                 "places_world_villages.tsv"):
-        path = os.path.join(APP, "assets", name)
-        if not os.path.exists(path):
-            continue
-        for line in read(path).splitlines():
-            cols = line.split("\t")
-            if len(cols) >= 4:
-                out.add((cols[0], cols[3]))
-    return out
+    def build(paths):
+        out = set()
+        for path in paths:
+            for line in read(path).splitlines():
+                cols = line.split("\t", 4)
+                if len(cols) >= 4:
+                    out.add((cols[0], cols[3]))
+        return out
+    return _from_assets("towns", ("places_world.tsv", "places_villages.tsv",
+                                  "places_world_villages.tsv"), build)
 
 
 def town_regions():

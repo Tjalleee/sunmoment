@@ -87,6 +87,24 @@ String _saat(int n) => _plural(n,
 /// mark "؟", and "←" in paths (the reading direction).
 class StringsAr extends Strings {
   @override
+  String zonAlleenStil(String van, String tot) =>
+      "لا توجد شمس إلا في الساعات التي لا يخطط فيها التطبيق لأي شيء (${_ltr('$van–$tot')}).";
+  @override
+  String besteKansGeenBeter({required bool isToday}) =>
+      'على الأرجح لن يصبح الجو أكثر إشراقًا بوضوح ${isToday ? 'في الأيام القادمة' : 'بعد الغد'}.';
+  @override
+  String boilerZonderPanelenDal(String hours) =>
+      "سخان الماء: دعه يسخّن في ساعاتك الرخيصة ($hours).";
+  @override
+  String boilerZonderPanelenVenster(String window) =>
+      "سخان الماء: دعه يسخّن في أرخص الساعات ($window).";
+  @override
+  String get boilerZonderPanelen =>
+      "سخان الماء: دعه يسخّن في أرخص الساعات.";
+  @override
+  String get boilerVoetZonderPanelen =>
+      "لا تضبط سخان الماء على أقل من \u206660 °C\u2069.";
+  @override
   String vMeldingVervallen(String tijd) =>
       "تغيّر وقت البدء: أُلغي الإشعار المحدد الساعة $tijd.";
   @override
@@ -345,10 +363,10 @@ class StringsAr extends Strings {
       today ? 'شمس كافية اليوم.' : 'شمس كافية غدًا.';
   @override
   String boilerKlokDeels({required bool today}) =>
-      'بعض الشمس ${today ? 'اليوم' : 'غدًا'}: الباقي من الشبكة.';
+      'بعض الشمس للسخان ${today ? 'اليوم' : 'غدًا'}: الباقي من الشبكة.';
   @override
   String boilerKlokWeinig({required bool today}) =>
-      'شمس قليلة ${today ? 'اليوم' : 'غدًا'}: يستخدم السخان كهرباء الشبكة.';
+      'يبقى قليل من الشمس للسخان ${today ? 'اليوم' : 'غدًا'}: يستخدم كهرباء الشبكة.';
   @override
   String stapVan(int n, int total) => 'الخطوة $n من $total';
   @override
@@ -982,7 +1000,7 @@ class StringsAr extends Strings {
       "استخدام SunMoment مجانًا";
   @override
   String get gratisVragenUitleg =>
-      "يستحق الجميع أن يستفيدوا بذكاء من شمسهم أو من الساعات الرخيصة، حتى عندما يكون المال قليلًا لفترة. كل غسلة بكهرباء شمسية من سطحك تساعد شبكة الكهرباء والانتقال إلى الطاقة النظيفة. لذلك يمكنك أيضًا استخدام SunMoment مجانًا. تحصل على كل شيء على هذا الهاتف، دون أسئلة.";
+      "يستحق الجميع أن يستفيدوا بذكاء من شمسهم أو من الساعات الرخيصة، حتى عندما يكون المال قليلًا لفترة. كل kWh من كهرباء سطحك الشمسية تستهلكه بنفسك لا تحتاج إلى أخذه من الشبكة. لذلك يمكنك أيضًا استخدام SunMoment مجانًا. تحصل على كل شيء على هذا الهاتف، دون أسئلة.";
   @override
   String get gratisVragenUitleg2 =>
       "تحسّنت الأحوال لاحقًا؟ يمكنك دائمًا الشراء أو ترك إكرامية. وبذلك تساعد أيضًا غيرك ممن لا يستطيعون الدفع.";
@@ -4038,7 +4056,7 @@ class StringsAr extends Strings {
           : '$naam: لا يتسع غدًا. لا تريد التخطيط لأي شيء بين $van و$tot.');
   @override
   String prijsNietNiemand(String naam, {bool isToday = true}) =>
-      (isToday ? '$naam: لا أحد في البيت اليوم لتشغيله.' : '$naam: لن يكون أحد في البيت غدًا لتشغيله.');
+      (isToday ? '$naam: لا أحد في البيت اليوم لتشغيل الجهاز.' : '$naam: لن يكون أحد في البيت غدًا لتشغيل الجهاز.');
   @override
   String prijsNietWakker(String naam, String van, String tot,
       {bool isToday = true}) =>
@@ -6930,11 +6948,11 @@ class StringsAr extends Strings {
       ),
       (
         'المجفف: كاشف دخان وفلتر نظيف',
-        'تقول Bolius إن كاشف الدخان الذي يعمل هو الأهم ضد الحريق. نظّف فلتر الوبر في المجفف بعد كل تشغيل.',
+        'تقول Bolius إن كاشف الدخان الذي يعمل قد ينقذ الأرواح عند الحريق، فاختبره بانتظام. نظّف فلتر الوبر في المجفف بعد كل تشغيل.',
       ),
       (
-        'سعر بالساعة؟ توفير إضافي صغير',
-        'معظم الدنماركيين يدفعون سعرًا يتغيّر كل ساعة. تقول Forbrugerrådet Tænk إن نقل الاستهلاك إلى الساعات الرخيصة لا يوفّر إلا بضعة øre لكل kWh من سعر السوق، ما لم تعمل الأجهزة تلقائيًا. في الشتاء تُحدث تعرفة الشبكة من 17:00 إلى 21:00 فرقًا أكبر بكثير.',
+        'تعرفة الشبكة تتغيّر خلال اليوم',
+        'تقول Forbrugerrådet Tænk إن تعرفة الشبكة تتغيّر خلال اليوم، بسعر ثابت أو متغيّر. في الشتاء تكون عادةً الأعلى من 17:00 إلى 21:00. انقل ما تستطيع إلى أرخص الساعات.',
       ),
       // Denmark weetjes editor (27 November 2026): researched facts with official sources.
       (
@@ -6974,8 +6992,8 @@ class StringsAr extends Strings {
         'في نهاية أكتوبر 2026 كان في الدنمارك \u2066741,200\u2069 سيارة كهربائية: \u206624.9%\u2069 من كل سيارات الركاب. ونحو 9 من كل 10 منها تملكها الأسر.',
       ),
       (
-        'شحن السيارة في البيت: بلا سلك تمديد',
-        'تقول Sikkerhedsstyrelsen: لا يُسمح بسلك تمديد بين السيارة والمقبس. لا تحمّل مقبسًا عاديًا أكثر من \u20666 A\u2069 لوقت طويل. دائرة الشحن بقاطع تسرّب خاص بها يركّبها كهربائي معتمد.',
+        'شحن السيارة من مقبس: \u20666 A\u2069 على الأكثر',
+        'تقول Sikkerhedsstyrelsen إن المقبس الدنماركي العادي لا يتحمّل لوقت طويل إلا \u20666 A\u2069. الأفضل: دائرة شحن بقاطع تسرّب خاص بها يركّبها كهربائي معتمد (Bolius).',
       ),
       (
         'خصم ضريبي لتركيب الألواح أو مضخة حرارية',
@@ -7370,7 +7388,7 @@ class StringsAr extends Strings {
   // UK, slow car charging with a capacity tariff, Tempo in France.
   @override
   String get contractOnbekend =>
-      'لم تتأكد بعد من طريقة دفعك ثمن الكهرباء. لذلك لا يقترح التطبيق وقتًا بعد. انظر إلى فاتورتك: إذا كان فيها سعران، فلديك ساعات أرخص.';
+      'لا يعرف التطبيق بعد كيف تدفع ثمن الكهرباء. لذلك لا يقترح وقتًا بعد. انظر إلى فاتورتك: إذا كان فيها سعران، فلديك ساعات أرخص.';
   @override
   String ogBatterijCheck(String ah, int volt, String kwh) =>
       'هل هذا صحيح؟ على البطارية يُكتب غالبًا Ah. ${_ltr('$ah\u00A0Ah')} عند ${_ltr('$volt\u00A0V')} تساوي ${_ltr('$kwh\u00A0kWh')}.';
@@ -7958,10 +7976,10 @@ class StringsAr extends Strings {
       "لا وقت محدد";
   @override
   String klaarVoorKost(String naam, String tijd, String kwh) =>
-      "$naam جاهز قبل $tijd: شمس خاصة أقل بنحو $kwh من أفضل وقت.";
+      "$naam (وقت الانتهاء $tijd): شمس خاصة أقل بنحو $kwh من أفضل وقت.";
   @override
   String klaarVoorPastNiet(String naam, String tijd) =>
-      "$naam جاهز قبل $tijd: هذا لا يتسع لشمسك اليوم.";
+      "$naam (وقت الانتهاء $tijd): هذا لا يتسع لشمسك اليوم.";
   @override
   String accuNetLaden(String van, String tot, String lo, String hi) =>
       "غدًا لن تملأ الشمس بطاريتك. هل تريد شحنها الليلة في الساعات الرخيصة (${_ltr('$van–$tot')})؟ عندها يكفي نحو ${_ltr('$lo–$hi\u00A0kWh')}. تقدير فقط: التطبيق غير مربوط ببطاريتك، ولا يعرف المستوى الحقيقي ولا يتحكم بشيء.";
@@ -8178,10 +8196,10 @@ class StringsAr extends Strings {
   // Cluster tester readyBy (30 Nov 2026): A-15 (kReadyBy) on the price.
   @override
   String klaarVoorPrijsDuurder(String naam, String tijd) =>
-      "$naam جاهز قبل $tijd: هذا أغلى من أرخص وقت.";
+      "$naam (وقت الانتهاء $tijd): هذا أغلى من أرخص وقت.";
   @override
   String klaarVoorPrijsPastNiet(String naam, String tijd) =>
-      "$naam جاهز قبل $tijd: هذا لا يتسع. بدون وقت الانتهاء هذا يوجد وقت مناسب.";
+      "$naam (وقت الانتهاء $tijd): هذا لا يتسع. بدون وقت الانتهاء هذا يوجد وقت مناسب.";
 
   // Tester kHouses, round 2 (30 Nov 2026): a link of a removed house.
   @override

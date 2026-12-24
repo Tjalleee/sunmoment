@@ -2728,6 +2728,12 @@ bool _chartsEnabled = kCharts;
 ///
 /// Empty: the whole feature is hidden. The owner registers the client and
 /// puts its id here (a client id is not a secret; there is no secret).
+///
+/// Registering a client means accepting Tibber's developer terms, and
+/// Tibber is an energy company, while the promise "Onafhankelijk" says
+/// "Geen afspraken met energiebedrijven" (belofteOnafhankelijkCheck, also
+/// on the website). Settle that wording first (product decision);
+/// test/belofte_onafhankelijk_test.dart fails until it is.
 const kTibberClientId = '';
 
 /// Where Tibber sends the browser back after the login: one exact HTTPS

@@ -55,6 +55,30 @@ export 'language.dart';
 /// translation is a compile error instead of an empty label. Never hardcode
 /// text in widgets: use [S].
 abstract class Strings {
+  /// Group A (24 Dec 2026): after [pastNietInZon] when the day's sun lies
+  /// wholly in the quiet hours ("Niet plannen als je slaapt", someone
+  /// asleep by day): why nothing has a sunny moment. [van] and [tot] are
+  /// the quiet hours.
+  String zonAlleenStil(String van, String tot);
+  /// Group A (24 Dec 2026): the first sentence of [besteKans] alone, under
+  /// the grey day's head "Beste kans: 12:00–14:00." that names the window
+  /// already.
+  String besteKansGeenBeter({required bool isToday});
+  /// Improvement round of 24 December 2026 (group A): a boiler in a home
+  /// without panels with fixed cheap hours ([hours]: "23:00–07:00").
+  String boilerZonderPanelenDal(String hours);
+
+  /// Group A (24 Dec 2026): a boiler in a home without panels with hourly
+  /// prices: the cheapest stretch of a heat-up ([window]: "02:00–04:00").
+  String boilerZonderPanelenVenster(String window);
+
+  /// Group A (24 Dec 2026): a boiler in a home without panels when the
+  /// hours are not known (yet).
+  String get boilerZonderPanelen;
+
+  /// Group A (24 Dec 2026): the boiler card's footnote without panels (the
+  /// last sentence of [boilerVoet]: no second block, no sun).
+  String get boilerVoetZonderPanelen;
   /// Group P (round 4): "Herinner me om 13:00" tapped, but the phone did not take the message (an error, or the moment passed meanwhile): said instead of nothing.
   String get pHerinneringMislukt;
 

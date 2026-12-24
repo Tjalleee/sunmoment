@@ -641,7 +641,10 @@ void main() {
         useLanguage(lang);
         final a = ask(faq, part).$2.join(' ');
         expect(a, contains(S.stroomEnPrijs), reason: lang.name);
-        expect(a, contains(S.allInTitel), reason: lang.name);
+        // Since 24 December 2026 the app has no hourly prices in EUR or
+        // DKK, so the own price per kWh is never there: the answer says
+        // it cannot yet (test/extra_v3o_faq_klopt_test.dart).
+        expect(a, isNot(contains(S.allInTitel)), reason: lang.name);
         // No supplier by name (the app names none).
         for (final brand in ['Tibber', 'Frank', 'Zonneplan']) {
           expect(a, isNot(contains(brand)), reason: lang.name);

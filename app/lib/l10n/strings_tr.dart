@@ -19,6 +19,24 @@ String _plural(num n, {required String one, required String other}) =>
 /// sentences are built to need none.
 class StringsTr extends Strings {
   @override
+  String zonAlleenStil(String van, String tot) =>
+      'Güneş yalnızca uygulamanın hiçbir şey planlamadığı saatlerde var ($van–$tot).';
+  @override
+  String besteKansGeenBeter({required bool isToday}) =>
+      '${isToday ? 'Önümüzdeki günlerde' : 'Yarından sonra'} hava muhtemelen belirgin şekilde daha güneşli olmayacak.';
+  @override
+  String boilerZonderPanelenDal(String hours) =>
+      "Termosifon: ucuz saatlerinizde ($hours) ısınmasına izin verin.";
+  @override
+  String boilerZonderPanelenVenster(String window) =>
+      "Termosifon: en ucuz saatlerde ($window) ısınmasına izin verin.";
+  @override
+  String get boilerZonderPanelen =>
+      "Termosifon: en ucuz saatlerde ısınmasına izin verin.";
+  @override
+  String get boilerVoetZonderPanelen =>
+      "Termosifonu 60\u00A0°C'nin altına ayarlamayın.";
+  @override
   String vMeldingVervallen(String tijd) =>
       "Başlangıç değişti: saat $tijd için kurulan bildirim iptal edildi.";
   @override
@@ -273,10 +291,10 @@ class StringsTr extends Strings {
       today ? 'Bugün yeterince güneş var.' : 'Yarın yeterince güneş var.';
   @override
   String boilerKlokDeels({required bool today}) =>
-      '${today ? 'Bugün' : 'Yarın'} biraz güneş var: gerisi şebekeden gelir.';
+      '${today ? 'Bugün' : 'Yarın'} termosifona biraz güneş kalıyor: gerisi şebekeden gelir.';
   @override
   String boilerKlokWeinig({required bool today}) =>
-      '${today ? 'Bugün' : 'Yarın'} az güneş var: termosifon şebeke elektriği kullanır.';
+      '${today ? 'Bugün' : 'Yarın'} termosifona az güneş kalıyor: şebeke elektriği kullanır.';
   @override
   String stapVan(int n, int total) => 'Adım $n / $total';
   @override
@@ -901,7 +919,7 @@ class StringsTr extends Strings {
       "SunMoment'i ücretsiz kullanın";
   @override
   String get gratisVragenUitleg =>
-      "Para bir süre kısıtlı olsa bile herkes kendi güneşini ya da ucuz saatleri akıllıca kullanmayı hak eder. Kendi güneş elektriğinizle yapılan her yıkama, elektrik şebekesine ve temiz enerjiye geçişe katkı sağlar. Bu yüzden SunMoment'i ücretsiz de kullanabilirsiniz. Hiçbir soru sorulmadan bu telefonda tüm özelliklere erişirsiniz.";
+      "Para bir süre kısıtlı olsa bile herkes kendi güneşini ya da ucuz saatleri akıllıca kullanmayı hak eder. Kendi güneş elektriğinizden kendiniz kullandığınız her kWh, şebekeden almanız gerekmeyen bir kWh'dir. Bu yüzden SunMoment'i ücretsiz de kullanabilirsiniz. Hiçbir soru sorulmadan bu telefonda tüm özelliklere erişirsiniz.";
   @override
   String get gratisVragenUitleg2 =>
       "İleride durumunuz düzelirse istediğiniz zaman satın alabilir ya da bahşiş bırakabilirsiniz. Böylece ödeyemeyen başkalarına da yardım etmiş olursunuz.";
@@ -6846,11 +6864,11 @@ class StringsTr extends Strings {
       ),
       (
         'Kurutma makinesi: duman dedektörü ve temiz filtre',
-        'Bolius\'a göre yangına karşı en önemli şey çalışan bir duman dedektörüdür. Kurutma makinesinin tüy filtresini her yüklemeden sonra temizleyin.',
+        'Bolius\'a göre çalışan bir duman dedektörü yangında hayat kurtarabilir: onu düzenli olarak test edin. Kurutma makinesinin tüy filtresini her yüklemeden sonra temizleyin.',
       ),
       (
-        'Saatlik fiyat mı? Küçük ek tasarruf',
-        'Danimarkalıların çoğu her saat değişen bir fiyat öder. Forbrugerrådet Tænk\'e göre tüketimi ucuz saatlere kaydırmak, cihazlar otomatik açılmadıkça piyasa fiyatında kWh başına yalnızca birkaç øre tasarruf sağlar. Kışın 17:00 ile 21:00 arasındaki şebeke tarifesi çok daha büyük fark yaratır.',
+        'Şebeke tarifesi gün içinde değişir',
+        'Forbrugerrådet Tænk\'e göre şebeke tarifesi, sabit ya da değişken fiyatla, gün içinde değişir. Kışın genellikle 17:00 ile 21:00 arasında en yüksektir. Yapabildiğinizi en ucuz saatlere kaydırın.',
       ),
       // Denmark weetjes editor (27 November 2026): researched facts with official sources.
       (
@@ -6890,8 +6908,8 @@ class StringsTr extends Strings {
         'Ekim 2026 sonunda Danimarka\'da 741.200 elektrikli otomobil vardı: tüm otomobillerin %24,9\'u. Neredeyse 10\'da 9\'u hanelere ait.',
       ),
       (
-        'Arabayı evde şarj etmek: uzatma kablosu yok',
-        'Sikkerhedsstyrelsen\'e göre araba ile priz arasında uzatma kablosu kullanmak yasak. Sıradan bir prizi uzun süre 6\u00A0A\'den fazla yüklemeyin. Kendi kaçak akım rölesi olan şarj hattını yetkili bir elektrikçi kurar.',
+        'Arabayı prizden şarj etmek: en fazla 6\u00A0A',
+        'Sıradan bir Danimarka prizi uzun süre yalnızca 6\u00A0A kaldırır, diyor Sikkerhedsstyrelsen. Daha iyisi: yetkili bir elektrikçinin kurduğu, kendi kaçak akım rölesi olan bir şarj hattı (Bolius).',
       ),
       (
         'Panel veya ısı pompası kurulumu için vergi indirimi',
@@ -7287,7 +7305,7 @@ class StringsTr extends Strings {
   // UK, slow car charging with a capacity tariff, Tempo in France.
   @override
   String get contractOnbekend =>
-      'Elektriği nasıl ödediğinizi henüz bilmiyorsunuz. Bu yüzden uygulama henüz bir saat vermiyor. Faturanıza bakın: iki tarife yazıyorsa daha ucuz saatleriniz var.';
+      'Uygulama elektriği nasıl ödediğinizi henüz bilmiyor. Bu yüzden henüz bir saat vermiyor. Faturanıza bakın: iki tarife yazıyorsa daha ucuz saatleriniz var.';
   @override
   String ogBatterijCheck(String ah, int volt, String kwh) =>
       'Doğru mu? Akünün üzerinde çoğu zaman Ah yazar. $ah\u00A0Ah, $volt\u00A0V ile $kwh\u00A0kWh eder.';

@@ -17,6 +17,24 @@ String _plural(num n, {required String one, required String other}) =>
 /// do. Hours follow the case of the sentence: [uren] gives "6,5 tuntia".
 class StringsFi extends Strings {
   @override
+  String zonAlleenStil(String van, String tot) =>
+      'Aurinkoa on vain tunteina, joille sovellus ei suunnittele mitään ($van–$tot).';
+  @override
+  String besteKansGeenBeter({required bool isToday}) =>
+      'Selvästi aurinkoisempaa ei luultavasti tule ${isToday ? 'lähipäivinä' : 'huomisen jälkeen'}.';
+  @override
+  String boilerZonderPanelenDal(String hours) =>
+      "Lämminvesivaraaja: anna sen lämmittää halvoilla tunneillasi ($hours).";
+  @override
+  String boilerZonderPanelenVenster(String window) =>
+      "Lämminvesivaraaja: anna sen lämmittää halvimmilla tunneilla ($window).";
+  @override
+  String get boilerZonderPanelen =>
+      "Lämminvesivaraaja: anna sen lämmittää halvimmilla tunneilla.";
+  @override
+  String get boilerVoetZonderPanelen =>
+      "Älä aseta varaajaa alle 60\u00A0°C:n.";
+  @override
   String vMeldingVervallen(String tijd) =>
       "Aloitus siirtyi: klo $tijd ilmoitus peruttiin.";
   @override
@@ -285,10 +303,10 @@ class StringsFi extends Strings {
       today ? 'Tänään riittävästi aurinkoa.' : 'Huomenna riittävästi aurinkoa.';
   @override
   String boilerKlokDeels({required bool today}) =>
-      '${today ? 'Tänään' : 'Huomenna'} jonkin verran aurinkoa: loput tulee verkosta.';
+      '${today ? 'Tänään' : 'Huomenna'} varaajalle jää jonkin verran aurinkoa: loput tulee verkosta.';
   @override
   String boilerKlokWeinig({required bool today}) =>
-      '${today ? 'Tänään' : 'Huomenna'} vähän aurinkoa: varaaja käyttää verkkosähköä.';
+      '${today ? 'Tänään' : 'Huomenna'} varaajalle jää vähän aurinkoa: se käyttää verkkosähköä.';
   @override
   String stapVan(int n, int total) => 'Vaihe $n/$total';
   @override
@@ -362,6 +380,7 @@ class StringsFi extends Strings {
     final h = d.inMinutes ~/ 60;
     final m = d.inMinutes % 60;
     if (m == 0) return _plural(h, one: '$h\u00A0tunti', other: '$h\u00A0tuntia');
+    if (h == 0) return 'puoli tuntia';
     return '$h,5\u00A0tuntia';
   }
 
@@ -915,7 +934,7 @@ class StringsFi extends Strings {
       "Käytä SunMomentia ilmaiseksi";
   @override
   String get gratisVragenUitleg =>
-      "Jokainen ansaitsee käyttää omaa aurinkoaan tai halpoja tunteja fiksusti, myös silloin, kun raha on hetkellisesti tiukalla. Jokainen omalla aurinkosähköllä pesty koneellinen auttaa sähköverkkoa ja siirtymää puhtaaseen energiaan. Siksi voit käyttää SunMomentia myös ilmaiseksi. Saat kaiken käyttöösi tässä puhelimessa, eikä mitään kysytä.";
+      "Jokainen ansaitsee käyttää omaa aurinkoaan tai halpoja tunteja fiksusti, myös silloin, kun raha on hetkellisesti tiukalla. Jokainen oman aurinkosähkön kilowattitunti, jonka käytät itse, on pois sähköverkosta otetusta. Siksi voit käyttää SunMomentia myös ilmaiseksi. Saat kaiken käyttöösi tässä puhelimessa, eikä mitään kysytä.";
   @override
   String get gratisVragenUitleg2 =>
       "Paraneeko tilanne myöhemmin? Voit aina ostaa sovelluksen tai antaa tipin. Näin autat myös muita, joilla ei ole siihen varaa.";
@@ -6274,7 +6293,7 @@ class StringsFi extends Strings {
       ),
       (
         'Tehomaksu: vältä suuria huippuja',
-        'Verkkoyhtiö mittaa joka kuukausi vartin, jolloin otat verkosta eniten sähköä. Maksat näiden kuukausihuippujen 12 kuukauden keskiarvon mukaan, vähintään 2,5\u00A0kW:sta: noin 50⁠–⁠60 € kilowatilta vuodessa. Käynnistä laitteet peräkkäin, ei yhtä aikaa.',
+        'Verkkoyhtiö mittaa joka kuukausi vartin, jolloin otat verkosta eniten sähköä. Maksat näiden kuukausihuippujen 12 kuukauden keskiarvon mukaan, vähintään 2,5\u00A0kW:sta. Käynnistä laitteet peräkkäin, ei yhtä aikaa.',
       ),
       (
         'Halvat verkkotunnit klo 11–17',
@@ -6877,11 +6896,11 @@ class StringsFi extends Strings {
       ),
       (
         'Kuivausrumpu: palovaroitin ja puhdas suodatin',
-        'Bolius sanoo, että toimiva palovaroitin on tärkein suoja tulipaloa vastaan. Puhdista kuivausrummun nukkasuodatin joka kerran jälkeen.',
+        'Boliusin mukaan toimiva palovaroitin voi pelastaa henkiä tulipalossa: testaa se säännöllisesti. Puhdista kuivausrummun nukkasuodatin joka kerran jälkeen.',
       ),
       (
-        'Tuntihinta? Pieniä lisäsäästöjä',
-        'Useimmat tanskalaiset maksavat hintaa, joka muuttuu joka tunti. Forbrugerrådet Tænkin mukaan käytön siirtäminen halpoihin tunteihin säästää markkinahinnassa vain muutaman äyrin kilowattitunnilta, ellei laitteet käynnisty automaattisesti. Talvella verkkomaksu klo 17:00\u2060–\u206021:00 tekee paljon suuremman eron.',
+        'Verkkomaksu vaihtelee päivän mittaan',
+        'Forbrugerrådet Tænkin mukaan verkkomaksu vaihtelee päivän mittaan, oli hinta kiinteä tai vaihtuva. Talvella se on yleensä korkein klo 17:00\u2060–\u206021:00. Siirrä halvimpiin tunteihin se, minkä voit.',
       ),
       // Denmark weetjes editor (27 November 2026): researched facts with official sources.
       (
@@ -6921,8 +6940,8 @@ class StringsFi extends Strings {
         'Lokakuun 2026 lopussa Tanskassa oli 741\u00A0200 sähköautoa: 24,9\u00A0% kaikista henkilöautoista. Lähes 9/10 niistä on kotitalouksien.',
       ),
       (
-        'Auton lataus kotona: ei jatkojohtoa',
-        'Sikkerhedsstyrelsenin mukaan auton ja pistorasian välissä ei saa käyttää jatkojohtoa. Älä kuormita tavallista pistorasiaa pitkään yli 6\u00A0A:lla. Oman vikavirtasuojan latausryhmän tekee valtuutettu sähköasentaja.',
+        'Auto pistorasiassa: enintään 6\u00A0A',
+        'Tavallinen tanskalainen pistorasia kestää pitkään vain 6\u00A0A, sanoo Sikkerhedsstyrelsen. Parempi: latausryhmä omalla vikavirtasuojalla, valtuutetun sähköasentajan tekemänä (Bolius).',
       ),
       (
         'Verovähennys paneelien tai lämpöpumpun asennuksesta',

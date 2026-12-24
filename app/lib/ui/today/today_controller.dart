@@ -588,8 +588,13 @@ class TodayController extends ChangeNotifier {
     final days = <DayData>[];
     for (var d = 0; d < 2; d++) {
       final p = planned[d];
-      final why = dayExplanation(
-          steps: p.steps, latitude: s.lat, longitude: s.lon);
+      // Group A (24 Dec 2026): not on the typical day (no forecast): its
+      // hours are made up from the season, so "waarschijnlijk egaal
+      // grijs (mist …)" under "Meer details" spoke of weather nobody
+      // forecast, below "Geen weerbericht".
+      final why = typical
+          ? null
+          : dayExplanation(steps: p.steps, latitude: s.lat, longitude: s.lon);
       final kind = why == null
           ? null
           // GROUP-O (angle 142): also under "Wisselend" on a cloudless

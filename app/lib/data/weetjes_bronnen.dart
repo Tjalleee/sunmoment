@@ -410,7 +410,13 @@ List<WeetjeInfo> weetjesInfo(Country c) => switch (c) {
           // 2026 price cap; it ends on 31 December 2026.
           WeetjeInfo([Bron('Ofgem', 'https://www.ofgem.gov.uk/news/changes-energy-price-cap-between-1-january-and-31-march-2027'), Bron('Which?', 'https://which.co.uk/news/article/smart-export-guarantee-rates-the-best-and-worst-seg-tariffs-for-solar-panel-owners-azICP0i78MD8')], {Region.greatBritain}, false, '2027-04-01'),
           WeetjeInfo([Bron('GOV.UK', 'https://www.gov.uk/government/publications/smart-export-guarantee-seg-earn-money-for-exporting-the-renewable-electricity-you-have-generated'), Bron('Ofgem', 'https://www.ofgem.gov.uk/environmental-and-social-schemes/smart-export-guarantee-seg/electricity-suppliers')], {Region.greatBritain}),
-          WeetjeInfo([Bron('Energy Saving Trust', 'https://energysavingtrust.org.uk/grants-and-loans/feed-in-tariff/')], {Region.greatBritain}),
+          // Deemed export: the Energy Saving Trust page refuses every
+          // check (403). Primary sources, read 24 December 2026: the FIT
+          // determinations for year 17 (1 April 2026 to 31 March 2027),
+          // "50% of the generation meter reading" for solar PV without an
+          // export meter; Ofgem's guidance for generators, 6.10: "calculated
+          // as a percentage of the electricity the installation generates".
+          WeetjeInfo([Bron('GOV.UK (DESNZ)', 'https://www.gov.uk/government/publications/feed-in-tariffs-fits-determinations'), Bron('Ofgem', 'https://www.ofgem.gov.uk/sites/default/files/2024-09/Guidance_for_FIT_Generators_V18.pdf')], {Region.greatBritain}),
           WeetjeInfo.ofRule('plug-gb', [Bron('pv magazine', 'https://www.pv-magazine.com/2026/08/27/plug-in-solar-panels-now-legal-in-the-uk/'), Bron('Homebuilding & Renovating', 'https://www.homebuilding.co.uk/eco-homes/solar-panels/plug-in-solar-panels-legalised-in-the-uk')], {Region.greatBritain}),
           WeetjeInfo([Bron('GOV.UK', 'https://www.gov.uk/government/publications/temporary-zero-rate-of-vat-for-domestic-electricity-in-great-britain/temporary-zero-rate-of-vat-in-great-britain-for-domestic-electricity'), Bron('HMRC', 'https://gov.uk/hmrc-internal-manuals/vat-energy-saving-materials-and-grant-funded-heating-supplies/vensav3210')], {Region.greatBritain}, false, '2027-04-01'),
           // Research of 24 November 2026: Power NI's export price 11.88p
@@ -479,11 +485,21 @@ List<WeetjeInfo> weetjesInfo(Country c) => switch (c) {
           WeetjeInfo([Bron('Folketinget', 'https://www.ft.dk/samling/20241/spoergsmaal/s1065/svar/2137587/3018414.pdf'), Bron('Ingeniøren', 'https://ing.dk/artikel/ikeas-nye-altansolceller-rives-vaek-bare-ikke-i-danmark')]),
           // Research of 24 November 2026: the text named Sikkerhedsstyrelsen,
           // but both sources are Bolius; the text now says what Bolius says.
-          WeetjeInfo([Bron('Bolius', 'https://www.bolius.dk/er-der-brandfare-ved-at-lade-vaskemaskinen-koere-om-natten-98659'), Bron('Bolius', 'https://www.bolius.dk/saadan-faar-du-din-toerretumbler-til-at-holde-laengere-97408')]),
+          // 24 December 2026: the Bolius answer about washing at night is
+          // gone (404). The smoke alarm sentence now follows Bolius's page
+          // on smoke alarms ("Det kan redde liv at have en røgalarm", "tjek
+          // jævnligt om de virker"); the filter sentence the dryer page
+          // ("Hver gang du har tumblet tøj, skal du rense fnugfiltret").
+          WeetjeInfo([Bron('Bolius', 'https://www.bolius.dk/roegalarmer-18404'), Bron('Bolius', 'https://www.bolius.dk/saadan-faar-du-din-toerretumbler-til-at-holde-laengere-97408')]),
           // The text names the winter grid peak 17:00–21:00 (added on 27
           // November 2026): the hours of the rule book's dk_net
           // (tariffs.json), so it is shown while that rule's hours are.
-          WeetjeInfo.ofRule('dk_net', [Bron('Forbrugerrådet Tænk', 'https://taenk.dk/forbrugerliv/bolig/skal-du-vaelge-fast-eller-variabel-elpris')]),
+          // 24 December 2026: the old Tænk address now leads to its article
+          // of 22 September 2026, which no longer says moving use saves only
+          // a few øre; it says the grid tariff changes during the day "uanset,
+          // om du har en elaftale med fast pris eller en variabel". The text
+          // now says only that (the 17:00-21:00 hours are the rule's).
+          WeetjeInfo.ofRule('dk_net', [Bron('Forbrugerrådet Tænk', 'https://taenk.dk/test/elselskaber/variabel-eller-fast-elpris')]),
           // Denmark weetjes editor, 27 November 2026: each quote re-read
           // on the source that day. Facts with a number that do not run
           // out by themselves (sun normals, Vindeby, a safety limit) end
@@ -499,7 +515,15 @@ List<WeetjeInfo> weetjesInfo(Country c) => switch (c) {
           WeetjeInfo([Bron('Energistyrelsen', 'https://ens.dk/energikilder/havvindmoeller')], null, false, kWeetjesHideAfter),
           WeetjeInfo([Bron('Energistyrelsen', 'https://ens.dk/media/8490/download')], null, false, '2027-07-01'),
           WeetjeInfo([Bron('Danmarks Statistik', 'https://www.dst.dk/nyt/53443')], null, false, '2027-07-01'),
-          WeetjeInfo([Bron('Sikkerhedsstyrelsen', 'https://www.sik.dk/erhverv/elinstallationer-og-elanlaeg/vejledninger/elinstallationer/elbiler/oplad-din-el-bil-sikkert')], null, false, kWeetjesHideAfter),
+          // 24 December 2026: sik.dk closed on 18 December 2026; its
+          // guidance on electrical installations is not yet on
+          // erhvervsstyrelsen.dk. Sources read that day: Sikkerhedsstyrelsen's
+          // press release (now under Erhvervsstyrelsen) "almindelige
+          // stikkontakter kun kan tåle gentagne varige belastninger på 6
+          // ampere", and Bolius: "et separat system med egen HPFI-afbryder"
+          // after advice from "en autoriseret elinstallatør". The extension
+          // cord line had no source left and is gone.
+          WeetjeInfo([Bron('Sikkerhedsstyrelsen', 'https://via.ritzau.dk/pressemeddelelse/13655004/sikkerhedsstyrelsen-advarer-kraftige-mormor-ladere-udgor-brandfare'), Bron('Bolius', 'https://www.bolius.dk/goer-din-bolig-klar-til-en-elbil-87529')], null, false, kWeetjesHideAfter),
           WeetjeInfo([Bron('Skattestyrelsen', 'https://skat.dk/borger/fradrag/servicefradrag/haandvaerkerfradrag')], null, false, '2028-01-01'),
           WeetjeInfo([Bron('Skattestyrelsen', 'https://skat.dk/borger/bolig-og-ejendomme/solceller-og-andre-vedvarende-energianlaeg/skat-af-solceller-og-andre-vedvarende-energianlaeg')], null, false, '2028-01-01'),
         ],

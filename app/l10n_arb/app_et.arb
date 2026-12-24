@@ -1,6 +1,17 @@
 {
   "@@locale": "et",
   "@@x-source": "app/lib/l10n/strings_et.dart",
+  "zonAlleenStil": "Päikest on ainult tundidel, mil äpp midagi ei planeeri ({van}–{tot}).",
+  "besteKansGeenBeter": "",
+  "@besteKansGeenBeter": {
+    "x-dart-only": true,
+    "x-dart-reason": "parameter isToday (bool)",
+    "x-dart": "String besteKansGeenBeter({required bool isToday}) =>\n      'Tõenäoliselt ei tule ${isToday ? 'lähipäevadel' : 'pärast homset'} märgatavalt päikesepaistelisemat päeva.';"
+  },
+  "boilerZonderPanelenDal": "Boiler: lase tal soojendada oma odavatel tundidel ({hours}).",
+  "boilerZonderPanelenVenster": "Boiler: lase tal soojendada kõige odavamatel tundidel ({window}).",
+  "boilerZonderPanelen": "Boiler: lase tal soojendada kõige odavamatel tundidel.",
+  "boilerVoetZonderPanelen": "Ära sea boilerit alla 60 °C.",
   "pHerinneringMislukt": "Meeldetuletust ei õnnestunud seada. Proovi uuesti.",
   "vMeldingVervallen": "Algus nihkus: teade kell {tijd} tühistati.",
   "pHeroAllesGeregeld": "Tänaseks on kõik korras.",
@@ -164,13 +175,13 @@
   "@boilerKlokDeels": {
     "x-dart-only": true,
     "x-dart-reason": "parameter today (bool)",
-    "x-dart": "String boilerKlokDeels({required bool today}) =>\n      '${today ? 'Täna' : 'Homme'} veidi päikest: ülejäänu tuleb võrgust.';"
+    "x-dart": "String boilerKlokDeels({required bool today}) =>\n      '${today ? 'Täna' : 'Homme'} jääb boilerile veidi päikest: ülejäänu tuleb võrgust.';"
   },
   "boilerKlokWeinig": "",
   "@boilerKlokWeinig": {
     "x-dart-only": true,
     "x-dart-reason": "parameter today (bool)",
-    "x-dart": "String boilerKlokWeinig({required bool today}) =>\n      '${today ? 'Täna' : 'Homme'} vähe päikest: boiler kasutab võrguelektrit.';"
+    "x-dart": "String boilerKlokWeinig({required bool today}) =>\n      '${today ? 'Täna' : 'Homme'} jääb boilerile vähe päikest: see kasutab võrguelektrit.';"
   },
   "stapVan": "Samm {n}/{total}",
   "besparingKop": "Umbes {amount} aastas",
@@ -217,7 +228,7 @@
   "@uren": {
     "x-dart-only": true,
     "x-dart-reason": "block body",
-    "x-dart": "String uren(Duration d) {\n    final h = d.inMinutes ~/ 60;\n    final m = d.inMinutes % 60;\n    if (m == 0) return _plural(h, one: '$h\\u00A0tund', other: '$h\\u00A0tundi');\n    return '$h,5\\u00A0tundi';\n  }"
+    "x-dart": "String uren(Duration d) {\n    final h = d.inMinutes ~/ 60;\n    final m = d.inMinutes % 60;\n    if (m == 0) return _plural(h, one: '$h\\u00A0tund', other: '$h\\u00A0tundi');\n    if (h == 0) return 'pool tundi';\n    return '$h,5\\u00A0tundi';\n  }"
   },
   "urenKort": "{h} h",
   "decimal": "",
@@ -626,7 +637,7 @@
   },
   "gratisVragenKnop": "Sa ei saa praegu maksta? Kasuta SunMomenti tasuta.",
   "gratisVragenTitel": "Kasuta SunMomenti tasuta",
-  "gratisVragenUitleg": "Igaüks väärib võimalust kasutada oma päikest või odavaid tunde targalt, ka siis, kui raha on parasjagu vähe. Iga pesu oma päikeseelektriga aitab elektrivõrku ja üleminekut puhtale energiale. Seepärast saad SunMomenti kasutada ka tasuta. Saad selles telefonis kõik, küsimusi esitamata.",
+  "gratisVragenUitleg": "Igaüks väärib võimalust kasutada oma päikest või odavaid tunde targalt, ka siis, kui raha on parasjagu vähe. Iga oma päikeseelektri kWh, mille ise ära kasutad, ei pea sa võrgust võtma. Seepärast saad SunMomenti kasutada ka tasuta. Saad selles telefonis kõik, küsimusi esitamata.",
   "gratisVragenUitleg2": "Kui sul läheb hiljem paremini, võid alati osta või jootraha anda. Nii aitad ka teisi, kellel pole selleks raha.",
   "gratisVragenJa": "Kasuta tasuta",
   "gratisGekozen": "Sa kasutad SunMomenti tasuta. Tore, et oled meiega.",

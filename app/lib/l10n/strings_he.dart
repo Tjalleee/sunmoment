@@ -54,6 +54,24 @@ String _panelim(int n) => _plural(n, one: 'פאנל אחד', other: '$n פאנל
 /// "←" in paths (the reading direction).
 class StringsHe extends Strings {
   @override
+  String zonAlleenStil(String van, String tot) =>
+      "יש שמש רק בשעות שבהן האפליקציה לא מתכננת כלום (${_ltr('$van–$tot')}).";
+  @override
+  String besteKansGeenBeter({required bool isToday}) =>
+      'כנראה לא יהיה הרבה יותר שמשי ${isToday ? 'בימים הקרובים' : 'אחרי מחר'}.';
+  @override
+  String boilerZonderPanelenDal(String hours) =>
+      "דוד: כדאי לחמם אותו בשעות הזולות ($hours).";
+  @override
+  String boilerZonderPanelenVenster(String window) =>
+      "דוד: כדאי לחמם אותו בשעות הזולות ביותר ($window).";
+  @override
+  String get boilerZonderPanelen =>
+      "דוד: כדאי לחמם אותו בשעות הזולות ביותר.";
+  @override
+  String get boilerVoetZonderPanelen =>
+      "לא לכוון את הדוד מתחת ל-\u206660\u00A0°C\u2069.";
+  @override
   String vMeldingVervallen(String tijd) =>
       "זמן ההפעלה השתנה: ההתראה של $tijd בוטלה.";
   @override
@@ -314,10 +332,10 @@ class StringsHe extends Strings {
       today ? 'מספיק שמש היום.' : 'מספיק שמש מחר.';
   @override
   String boilerKlokDeels({required bool today}) =>
-      'קצת שמש ${today ? 'היום' : 'מחר'}: השאר מגיע מהרשת.';
+      'קצת שמש לדוד ${today ? 'היום' : 'מחר'}: השאר מגיע מהרשת.';
   @override
   String boilerKlokWeinig({required bool today}) =>
-      'מעט שמש ${today ? 'היום' : 'מחר'}: הדוד משתמש בחשמל מהרשת.';
+      'נשארת מעט שמש לדוד ${today ? 'היום' : 'מחר'}: הוא משתמש בחשמל מהרשת.';
   @override
   String stapVan(int n, int total) => 'שלב $n מתוך $total';
   @override
@@ -937,7 +955,7 @@ class StringsHe extends Strings {
       "שימוש ב-SunMoment בחינם";
   @override
   String get gratisVragenUitleg =>
-      "לכל אחד מגיע לנצל בחוכמה את השמש שלו או את השעות הזולות, גם כשהכסף קצת חסר לתקופה. כל כביסה על חשמל סולארי משלך עוזרת לרשת החשמל ולמעבר לאנרגיה נקייה. לכן אפשר להשתמש ב-SunMoment גם בחינם. מקבלים הכול בטלפון הזה, בלי שאלות.";
+      "לכל אחד מגיע לנצל בחוכמה את השמש שלו או את השעות הזולות, גם כשהכסף קצת חסר לתקופה. כל קוט״ש מהחשמל הסולארי שלך שנצרך בבית לא צריך להגיע מהרשת. לכן אפשר להשתמש ב-SunMoment גם בחינם. מקבלים הכול בטלפון הזה, בלי שאלות.";
   @override
   String get gratisVragenUitleg2 =>
       "המצב השתפר בהמשך? תמיד אפשר לקנות או להשאיר טיפ. כך עוזרים גם לאחרים שלא יכולים לשלם.";
@@ -3995,8 +4013,8 @@ class StringsHe extends Strings {
   @override
   String prijsNietNiemand(String naam, {bool isToday = true}) =>
       (isToday
-          ? '$naam: היום אין אף אחד בבית שיפעיל אותו.'
-          : '$naam: מחר לא יהיה אף אחד בבית שיפעיל אותו.');
+          ? '$naam: היום אין אף אחד בבית שיפעיל את המכשיר.'
+          : '$naam: מחר לא יהיה אף אחד בבית שיפעיל את המכשיר.');
   @override
   String prijsNietWakker(String naam, String van, String tot,
       {bool isToday = true}) =>
@@ -6860,11 +6878,11 @@ class StringsHe extends Strings {
       ),
       (
         'מייבש: גלאי עשן ומסנן נקי',
-        'לפי Bolius, גלאי עשן תקין הוא הדבר החשוב ביותר נגד שריפה. לנקות את מסנן המוך של המייבש אחרי כל הפעלה.',
+        'לפי Bolius, גלאי עשן תקין יכול להציל חיים בשריפה: לבדוק אותו באופן קבוע. לנקות את מסנן המוך של המייבש אחרי כל הפעלה.',
       ),
       (
-        'מחיר שעתי? חיסכון נוסף קטן',
-        'רוב הדנים משלמים מחיר שמשתנה כל שעה. לפי Forbrugerrådet Tænk, העברת צריכה לשעות זולות חוסכת רק כמה øre לקוט״ש במחיר השוק, אלא אם המכשירים נדלקים אוטומטית. בחורף תעריף הרשת מ-17:00 עד 21:00 עושה הבדל גדול הרבה יותר.',
+        'תעריף הרשת משתנה במהלך היום',
+        'לפי Forbrugerrådet Tænk, תעריף הרשת משתנה במהלך היום, במחיר קבוע או משתנה. בחורף הוא בדרך כלל הגבוה ביותר מ-17:00 עד 21:00. להעביר את מה שאפשר לשעות הזולות ביותר.',
       ),
       // Denmark weetjes editor (27 November 2026): researched facts with official sources.
       (
@@ -6904,8 +6922,8 @@ class StringsHe extends Strings {
         'בסוף אוקטובר 2026 היו בדנמרק \u2066741,200\u2069 מכוניות חשמליות: \u206624.9%\u2069 מכל המכוניות הפרטיות. כמעט 9 מכל 10 שייכות למשקי בית.',
       ),
       (
-        'טעינת רכב בבית: בלי כבל מאריך',
-        'לפי Sikkerhedsstyrelsen אסור להשתמש בכבל מאריך בין הרכב לשקע. לא להעמיס שקע רגיל ביותר מ-\u20666 A\u2069 לאורך זמן. מעגל טעינה עם מפסק פחת משלו מתקין חשמלאי מורשה.',
+        'טעינת רכב משקע: לכל היותר \u20666 A\u2069',
+        'לפי Sikkerhedsstyrelsen, שקע דני רגיל עומד לאורך זמן רק ב-\u20666 A\u2069. עדיף: מעגל טעינה עם מפסק פחת משלו, שמתקין חשמלאי מורשה (Bolius).',
       ),
       (
         'ניכוי מס על התקנת פאנלים או משאבת חום',
@@ -7887,10 +7905,10 @@ class StringsHe extends Strings {
       "אין שעה קבועה";
   @override
   String klaarVoorKost(String naam, String tijd, String kwh) =>
-      "$naam מוכן לפני $tijd: בערך $kwh פחות שמש משלך מאשר ברגע הטוב ביותר.";
+      "$naam (שעת סיום $tijd): בערך $kwh פחות שמש משלך מאשר ברגע הטוב ביותר.";
   @override
   String klaarVoorPastNiet(String naam, String tijd) =>
-      "$naam מוכן לפני $tijd: היום זה לא נכנס בשמש שלך.";
+      "$naam (שעת סיום $tijd): היום זה לא נכנס בשמש שלך.";
   @override
   String accuNetLaden(String van, String tot, String lo, String hi) =>
       "מחר השמש לא תמלא את הסוללה שלך. רוצה לטעון אותה הלילה בשעות הזולות (${_ltr('$van–$tot')})? אז מספיקים בערך ${_ltr('$lo–$hi\u00A0kWh')}. הערכה בלבד: האפליקציה לא מחוברת לסוללה שלך, לא יודעת את המצב האמיתי ולא שולטת בשום דבר.";
@@ -8107,10 +8125,10 @@ class StringsHe extends Strings {
   // Cluster tester readyBy (30 Nov 2026): A-15 (kReadyBy) on the price.
   @override
   String klaarVoorPrijsDuurder(String naam, String tijd) =>
-      "$naam מוכן לפני $tijd: זה יקר יותר מהרגע הזול ביותר.";
+      "$naam (שעת סיום $tijd): זה יקר יותר מהרגע הזול ביותר.";
   @override
   String klaarVoorPrijsPastNiet(String naam, String tijd) =>
-      "$naam מוכן לפני $tijd: זה לא נכנס. בלי שעת הסיום הזו היה רגע מתאים.";
+      "$naam (שעת סיום $tijd): זה לא נכנס. בלי שעת הסיום הזו היה רגע מתאים.";
 
   // Tester kHouses, round 2 (30 Nov 2026): a link of a removed house.
   @override

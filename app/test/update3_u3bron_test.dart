@@ -113,7 +113,8 @@ void main() {
       final r = plugInRules.firstWhere((r) => r.meta.id == 'plug-gb-nir');
       expect(r.plug, isFalse);
       expect(r.meta.sourceUrl, startsWith('https://assets.publishing.service.gov.uk/'));
-      expect(r.meta.checked, '2026-11-21');
+      // Re-read on the source on 24 December 2026.
+      expect(r.meta.checked, '2026-12-24');
     });
 
     test('Victoria: first tariff period ends 30 June 2027', () {

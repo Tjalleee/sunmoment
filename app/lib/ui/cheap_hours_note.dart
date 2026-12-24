@@ -66,6 +66,26 @@ String _cheapOn(TariffSchedule t, DateTime day) {
   return spans.isEmpty ? '–' : spans.join(S.listSeparator);
 }
 
+/// Group A (24 Dec 2026): the cheap stretches of an ordinary working day
+/// after [today] (a day that is, as the day before it, outside
+/// [TariffSchedule.weekendDays], so no cheap weekend runs into it), for
+/// the boiler's time switch in a home without panels: one setting that
+/// holds for weeks. Null when that day has no cheap stretch, or is cheap
+/// all day.
+String? workdayCheapText(TariffSchedule t, DateTime today) {
+  var d = DateTime(today.year, today.month, today.day + 1);
+  for (var k = 0; k < 7; k++) {
+    final before = DateTime(d.year, d.month, d.day - 1);
+    if (!t.weekendDays.contains(d.weekday) &&
+        !t.weekendDays.contains(before.weekday)) {
+      break;
+    }
+    d = DateTime(d.year, d.month, d.day + 1);
+  }
+  final text = _cheapOn(t, d);
+  return text == '–' || text == S.heleDagUren ? null : text;
+}
+
 /// The note for [s]: a title, a line per day from [today] (a date on the
 /// town's clock; default: now) for seven days ("di 17 nov.: 23:00–07:00"),
 /// and where the hours come from. Null without a contract with fixed cheap

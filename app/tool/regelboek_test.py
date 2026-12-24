@@ -64,6 +64,26 @@ class RegelboekTest(unittest.TestCase):
         self.assertTrue(any(text in e for e in book.errors),
                         f"{text!r} not in {book.errors}")
 
+    # --- the place lists, read once per process
+
+    def test_the_place_lists_are_read_again_when_a_file_changes(self):
+        app = os.path.join(self.tmp, "app")
+        os.makedirs(os.path.join(app, "assets"))
+        path = os.path.join(app, "assets", "places_world.tsv")
+        with open(path, "w", encoding="utf-8") as f:
+            f.write("Alpha\t1\t2\tNL\tEurope/Amsterdam\t\t\n")
+        old_app, rb.APP = rb.APP, app
+        self.addCleanup(setattr, rb, "APP", old_app)
+        first = rb.known_towns()
+        self.assertEqual(first, {("Alpha", "NL")})
+        self.assertIs(rb.known_towns(), first, "read once")
+        with open(path, "w", encoding="utf-8") as f:
+            f.write("Alpha\t1\t2\tNL\tEurope/Amsterdam\t\t\n"
+                    "Beta\t1\t2\tBE\tEurope/Brussels\t\t\n")
+        os.utime(path, ns=(1, 2))
+        self.assertEqual(rb.known_towns(), {("Alpha", "NL"), ("Beta", "BE")})
+        self.assertEqual(rb.known_areas(), frozenset())
+
     # --- the real book
 
     def test_the_real_book_is_good_and_the_dart_file_is_current(self):

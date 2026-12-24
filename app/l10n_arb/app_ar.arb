@@ -1,6 +1,22 @@
 {
   "@@locale": "ar",
   "@@x-source": "app/lib/l10n/strings_ar.dart",
+  "zonAlleenStil": "",
+  "@zonAlleenStil": {
+    "x-dart-only": true,
+    "x-dart-reason": "call to _ltr",
+    "x-dart": "String zonAlleenStil(String van, String tot) =>\n      \"لا توجد شمس إلا في الساعات التي لا يخطط فيها التطبيق لأي شيء (${_ltr('$van–$tot')}).\";"
+  },
+  "besteKansGeenBeter": "",
+  "@besteKansGeenBeter": {
+    "x-dart-only": true,
+    "x-dart-reason": "parameter isToday (bool)",
+    "x-dart": "String besteKansGeenBeter({required bool isToday}) =>\n      'على الأرجح لن يصبح الجو أكثر إشراقًا بوضوح ${isToday ? 'في الأيام القادمة' : 'بعد الغد'}.';"
+  },
+  "boilerZonderPanelenDal": "سخان الماء: دعه يسخّن في ساعاتك الرخيصة ({hours}).",
+  "boilerZonderPanelenVenster": "سخان الماء: دعه يسخّن في أرخص الساعات ({window}).",
+  "boilerZonderPanelen": "سخان الماء: دعه يسخّن في أرخص الساعات.",
+  "boilerVoetZonderPanelen": "لا تضبط سخان الماء على أقل من ⁦60 °C⁩.",
   "pHerinneringMislukt": "تعذّر ضبط التذكير. حاول مرة أخرى.",
   "vMeldingVervallen": "تغيّر وقت البدء: أُلغي الإشعار المحدد الساعة {tijd}.",
   "pHeroAllesGeregeld": "كل شيء جاهز لليوم.",
@@ -176,13 +192,13 @@
   "@boilerKlokDeels": {
     "x-dart-only": true,
     "x-dart-reason": "parameter today (bool)",
-    "x-dart": "String boilerKlokDeels({required bool today}) =>\n      'بعض الشمس ${today ? 'اليوم' : 'غدًا'}: الباقي من الشبكة.';"
+    "x-dart": "String boilerKlokDeels({required bool today}) =>\n      'بعض الشمس للسخان ${today ? 'اليوم' : 'غدًا'}: الباقي من الشبكة.';"
   },
   "boilerKlokWeinig": "",
   "@boilerKlokWeinig": {
     "x-dart-only": true,
     "x-dart-reason": "parameter today (bool)",
-    "x-dart": "String boilerKlokWeinig({required bool today}) =>\n      'شمس قليلة ${today ? 'اليوم' : 'غدًا'}: يستخدم السخان كهرباء الشبكة.';"
+    "x-dart": "String boilerKlokWeinig({required bool today}) =>\n      'يبقى قليل من الشمس للسخان ${today ? 'اليوم' : 'غدًا'}: يستخدم كهرباء الشبكة.';"
   },
   "stapVan": "الخطوة {n} من {total}",
   "besparingKop": "نحو {amount} في السنة",
@@ -674,7 +690,7 @@
   },
   "gratisVragenKnop": "لا تستطيع الدفع الآن؟ استخدم SunMoment مجانًا.",
   "gratisVragenTitel": "استخدام SunMoment مجانًا",
-  "gratisVragenUitleg": "يستحق الجميع أن يستفيدوا بذكاء من شمسهم أو من الساعات الرخيصة، حتى عندما يكون المال قليلًا لفترة. كل غسلة بكهرباء شمسية من سطحك تساعد شبكة الكهرباء والانتقال إلى الطاقة النظيفة. لذلك يمكنك أيضًا استخدام SunMoment مجانًا. تحصل على كل شيء على هذا الهاتف، دون أسئلة.",
+  "gratisVragenUitleg": "يستحق الجميع أن يستفيدوا بذكاء من شمسهم أو من الساعات الرخيصة، حتى عندما يكون المال قليلًا لفترة. كل kWh من كهرباء سطحك الشمسية تستهلكه بنفسك لا تحتاج إلى أخذه من الشبكة. لذلك يمكنك أيضًا استخدام SunMoment مجانًا. تحصل على كل شيء على هذا الهاتف، دون أسئلة.",
   "gratisVragenUitleg2": "تحسّنت الأحوال لاحقًا؟ يمكنك دائمًا الشراء أو ترك إكرامية. وبذلك تساعد أيضًا غيرك ممن لا يستطيعون الدفع.",
   "gratisVragenJa": "استخدام مجاني",
   "gratisGekozen": "أنت تستخدم SunMoment مجانًا. يسعدنا أنك معنا.",
@@ -2549,7 +2565,7 @@
   "@prijsNietNiemand": {
     "x-dart-only": true,
     "x-dart-reason": "parameter isToday (bool)",
-    "x-dart": "String prijsNietNiemand(String naam, {bool isToday = true}) =>\n      (isToday ? '$naam: لا أحد في البيت اليوم لتشغيله.' : '$naam: لن يكون أحد في البيت غدًا لتشغيله.');"
+    "x-dart": "String prijsNietNiemand(String naam, {bool isToday = true}) =>\n      (isToday ? '$naam: لا أحد في البيت اليوم لتشغيل الجهاز.' : '$naam: لن يكون أحد في البيت غدًا لتشغيل الجهاز.');"
   },
   "prijsNietWakker": "",
   "@prijsNietWakker": {
@@ -4315,7 +4331,7 @@
     "x-dart-reason": "parameter d (DateTime)",
     "x-dart": "String datumLang(DateTime d) =>\n      '${weekdagLang(d.weekday)}، ${d.day} ${maandNaam(d.month)}';"
   },
-  "contractOnbekend": "لم تتأكد بعد من طريقة دفعك ثمن الكهرباء. لذلك لا يقترح التطبيق وقتًا بعد. انظر إلى فاتورتك: إذا كان فيها سعران، فلديك ساعات أرخص.",
+  "contractOnbekend": "لا يعرف التطبيق بعد كيف تدفع ثمن الكهرباء. لذلك لا يقترح وقتًا بعد. انظر إلى فاتورتك: إذا كان فيها سعران، فلديك ساعات أرخص.",
   "ogBatterijCheck": "",
   "@ogBatterijCheck": {
     "x-dart-only": true,
@@ -4638,8 +4654,8 @@
   "klaarVoor": "جاهز قبل",
   "klaarVoorUitleg": "هل يجب أن ينتهي في الوقت؟ عندها يختار التطبيق أفضل وقت ينتهي قبله.",
   "klaarVoorGeen": "لا وقت محدد",
-  "klaarVoorKost": "{naam} جاهز قبل {tijd}: شمس خاصة أقل بنحو {kwh} من أفضل وقت.",
-  "klaarVoorPastNiet": "{naam} جاهز قبل {tijd}: هذا لا يتسع لشمسك اليوم.",
+  "klaarVoorKost": "{naam} (وقت الانتهاء {tijd}): شمس خاصة أقل بنحو {kwh} من أفضل وقت.",
+  "klaarVoorPastNiet": "{naam} (وقت الانتهاء {tijd}): هذا لا يتسع لشمسك اليوم.",
   "accuNetLaden": "",
   "@accuNetLaden": {
     "x-dart-only": true,
@@ -4753,8 +4769,8 @@
   "geteldAls": "محسوب على أنه {bedrag} لكل kWh.",
   "ogGeneratorOok": "هل تشحن من كهرباء الرصيف أو أثناء القيادة؟ أدخل تلك الساعات والكيلوواط هنا.",
   "ecoDuurtLanger": "لكنه يستغرق وقتًا أطول.",
-  "klaarVoorPrijsDuurder": "{naam} جاهز قبل {tijd}: هذا أغلى من أرخص وقت.",
-  "klaarVoorPrijsPastNiet": "{naam} جاهز قبل {tijd}: هذا لا يتسع. بدون وقت الانتهاء هذا يوجد وقت مناسب.",
+  "klaarVoorPrijsDuurder": "{naam} (وقت الانتهاء {tijd}): هذا أغلى من أرخص وقت.",
+  "klaarVoorPrijsPastNiet": "{naam} (وقت الانتهاء {tijd}): هذا لا يتسع. بدون وقت الانتهاء هذا يوجد وقت مناسب.",
   "huisKoppelingHuisWeg": "",
   "@huisKoppelingHuisWeg": {
     "x-dart-only": true,

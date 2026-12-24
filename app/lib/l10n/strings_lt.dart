@@ -13,6 +13,24 @@ import 'strings.dart';
 /// ("Nustatykite").
 class StringsLt extends Strings {
   @override
+  String zonAlleenStil(String van, String tot) =>
+      'Saulės yra tik tomis valandomis, kai programėlė nieko neplanuoja ($van–$tot).';
+  @override
+  String besteKansGeenBeter({required bool isToday}) =>
+      'Greičiausiai ${isToday ? 'artimiausiomis dienomis' : 'po rytojaus'} aiškiai saulėčiau nebus.';
+  @override
+  String boilerZonderPanelenDal(String hours) =>
+      "Vandens šildytuvas: tegul šildo pigiomis valandomis ($hours).";
+  @override
+  String boilerZonderPanelenVenster(String window) =>
+      "Vandens šildytuvas: tegul šildo pigiausiomis valandomis ($window).";
+  @override
+  String get boilerZonderPanelen =>
+      "Vandens šildytuvas: tegul šildo pigiausiomis valandomis.";
+  @override
+  String get boilerVoetZonderPanelen =>
+      "Nenustatykite vandens šildytuvo žemiau 60\u00A0°C.";
+  @override
   String vMeldingVervallen(String tijd) =>
       "Pradžia pasikeitė: $tijd pranešimas atšauktas.";
   @override
@@ -276,10 +294,10 @@ class StringsLt extends Strings {
       today ? 'Šiandien saulės pakaks.' : 'Rytoj saulės pakaks.';
   @override
   String boilerKlokDeels({required bool today}) =>
-      '${today ? 'Šiandien' : 'Rytoj'} šiek tiek saulės: likusi dalis iš tinklo.';
+      '${today ? 'Šiandien' : 'Rytoj'} vandens šildytuvui lieka šiek tiek saulės: likusi dalis iš tinklo.';
   @override
   String boilerKlokWeinig({required bool today}) =>
-      '${today ? 'Šiandien' : 'Rytoj'} mažai saulės: vandens šildytuvas naudos elektrą iš tinklo.';
+      '${today ? 'Šiandien' : 'Rytoj'} vandens šildytuvui lieka mažai saulės: jis naudos elektrą iš tinklo.';
   @override
   String stapVan(int n, int total) => 'Žingsnis $n iš $total';
   @override
@@ -922,7 +940,7 @@ class StringsLt extends Strings {
       "Naudoti SunMoment nemokamai";
   @override
   String get gratisVragenUitleg =>
-      "Kiekvienas turėtų galėti protingai naudotis savo saulės elektra ar pigiomis valandomis, net kai kurį laiką trūksta pinigų. Kiekvienas skalbimas savo saulės elektra padeda elektros tinklui ir perėjimui prie švarios energijos. Todėl SunMoment galite naudotis ir nemokamai. Šiame telefone gaunate viską, be klausimų.";
+      "Kiekvienas turėtų galėti protingai naudotis savo saulės elektra ar pigiomis valandomis, net kai kurį laiką trūksta pinigų. Kiekvienos savo saulės elektros kWh, kurią sunaudojate patys, nereikia imti iš tinklo. Todėl SunMoment galite naudotis ir nemokamai. Šiame telefone gaunate viską, be klausimų.";
   @override
   String get gratisVragenUitleg2 =>
       "Vėliau seksis geriau? Visada galėsite įsigyti programėlę arba palikti arbatpinigių. Taip padėsite ir kitiems, kurie negali sumokėti.";
@@ -6361,7 +6379,7 @@ class StringsLt extends Strings {
               'Nuo 2026 m. savaitgalis pagal dienos ir nakties tarifą nebėra visas pigus. Ir šeštadienį bei sekmadienį elektra brangesnė nuo 07:00 iki 11:00 ir nuo 17:00 iki 22:00.',
             ),
             (
-              'Skaitmeninis skaitiklis: nemokamai ir visiems iki 2030 m.',
+              'Skaitmeninis skaitiklis: nemokamai ir visiems iki 2029 m. pabaigos',
               'Seno skaitiklio keitimas skaitmeniniu yra nemokamas. Iki 2029 m. gruodžio\u00A031\u00A0d. visi Valonijos skaitikliai turėtų būti skaitmeniniai.',
             ),
             (
@@ -6895,11 +6913,11 @@ class StringsLt extends Strings {
             ),
             (
               'Džiovyklė: dūmų detektorius ir švarus filtras',
-              'Pasak Bolius, veikiantis dūmų detektorius yra svarbiausia apsauga nuo gaisro. Po kiekvieno skalbinių krūvio išvalykite džiovyklės pūkų filtrą.',
+              'Pasak Bolius, veikiantis dūmų detektorius gaisro metu gali išgelbėti gyvybes: reguliariai jį patikrinkite. Po kiekvieno skalbinių krūvio išvalykite džiovyklės pūkų filtrą.',
             ),
             (
-              'Valandinė kaina? Nedidelis papildomas sutaupymas',
-              'Dauguma danų moka kainą, kuri keičiasi kas valandą. Forbrugerrådet Tænk teigia, kad dėl rinkos kainos perkėlus suvartojimą į pigias valandas sutaupoma tik keli øre už kWh, nebent prietaisai įsijungia automatiškai. Žiemą tinklo tarifas nuo 17:00 iki 21:00 lemia daug didesnį skirtumą.',
+              'Tinklo tarifas keičiasi per dieną',
+              'Pasak Forbrugerrådet Tænk, tinklo tarifas keičiasi per dieną, nesvarbu, ar kaina fiksuota, ar kintama. Žiemą jis paprastai didžiausias nuo 17:00 iki 21:00. Ką galite, perkelkite į pigiausias valandas.',
             ),
             // Denmark weetjes editor (27 November 2026): researched facts with official sources.
             (
@@ -6939,8 +6957,8 @@ class StringsLt extends Strings {
               '2026 m. spalio pabaigoje Danijoje buvo 741\u00A0200 elektromobilių: 24,9\u00A0% visų lengvųjų automobilių. Beveik 9 iš 10 priklauso namų ūkiams.',
             ),
             (
-              'Automobilio krovimas namie: be ilgintuvo',
-              'Pasak Sikkerhedsstyrelsen, tarp automobilio ir lizdo naudoti ilgintuvą draudžiama. Ilgai neapkraukite įprasto lizdo daugiau nei 6\u00A0A. Įkrovimo grandinę su savo nuotėkio srovės jungikliu įrengia atestuotas elektrikas.',
+              'Automobilis iš lizdo: ne daugiau kaip 6\u00A0A',
+              'Įprastas Danijos lizdas ilgai atlaiko tik 6\u00A0A, sako Sikkerhedsstyrelsen. Geriau: įkrovimo grandinė su savo nuotėkio srovės jungikliu, kurią įrengia atestuotas elektrikas (Bolius).',
             ),
             (
               'Lengvata už plokščių ar šilumos siurblio montavimą',
@@ -7348,7 +7366,7 @@ class StringsLt extends Strings {
   // UK, slow car charging with a capacity tariff, Tempo in France.
   @override
   String get contractOnbekend =>
-      'Dar nežinote, kaip mokate už elektrą. Todėl programėlė dar neduoda laiko. Pažiūrėkite į sąskaitą: jei joje yra du tarifai, turite pigesnes valandas.';
+      'Programėlė dar nežino, kaip mokate už elektrą. Todėl ji dar neduoda laiko. Pažiūrėkite į sąskaitą: jei joje yra du tarifai, turite pigesnes valandas.';
   @override
   String ogBatterijCheck(String ah, int volt, String kwh) =>
       'Ar tikrai? Ant akumuliatoriaus dažnai nurodyta Ah. $ah\u00A0Ah esant $volt\u00A0V yra $kwh\u00A0kWh.';

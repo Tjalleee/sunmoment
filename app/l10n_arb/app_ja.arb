@@ -1,6 +1,17 @@
 {
   "@@locale": "ja",
   "@@x-source": "app/lib/l10n/strings_ja.dart",
+  "zonAlleenStil": "日差しがあるのは、アプリが何も予定を入れない時間帯（{van}〜{tot}）だけです。",
+  "besteKansGeenBeter": "",
+  "@besteKansGeenBeter": {
+    "x-dart-only": true,
+    "x-dart-reason": "parameter isToday (bool)",
+    "x-dart": "String besteKansGeenBeter({required bool isToday}) =>\n      '${isToday ? 'この先数日' : 'あさって以降'}は、はっきり晴れる見込みは少なそうです。';"
+  },
+  "boilerZonderPanelenDal": "温水器：安い時間帯（{hours}）に沸き上げてください。",
+  "boilerZonderPanelenVenster": "温水器：いちばん安い時間帯（{window}）に沸き上げてください。",
+  "boilerZonderPanelen": "温水器：いちばん安い時間帯に沸き上げてください。",
+  "boilerVoetZonderPanelen": "温水器は60°C未満に設定しないでください。",
   "pHerinneringMislukt": "リマインダーを設定できませんでした。もう一度お試しください。",
   "vMeldingVervallen": "",
   "@vMeldingVervallen": {
@@ -216,13 +227,13 @@
   "@boilerKlokDeels": {
     "x-dart-only": true,
     "x-dart-reason": "parameter today (bool)",
-    "x-dart": "String boilerKlokDeels({required bool today}) =>\n      '${today ? '今日' : '明日'}は日差しが少しあります。残りは電力会社の電気です。';"
+    "x-dart": "String boilerKlokDeels({required bool today}) =>\n      '${today ? '今日' : '明日'}は温水器に回る日差しが少しあります。残りは電力会社の電気です。';"
   },
   "boilerKlokWeinig": "",
   "@boilerKlokWeinig": {
     "x-dart-only": true,
     "x-dart-reason": "parameter today (bool)",
-    "x-dart": "String boilerKlokWeinig({required bool today}) =>\n      '${today ? '今日' : '明日'}は日差しがわずかです。温水器は電力会社の電気を使います。';"
+    "x-dart": "String boilerKlokWeinig({required bool today}) =>\n      '${today ? '今日' : '明日'}は温水器に回る日差しがわずかです。電力会社の電気を使います。';"
   },
   "stapVan": "ステップ{n}/{total}",
   "besparingKop": "年間約{amount}",
@@ -284,7 +295,7 @@
   "@uren": {
     "x-dart-only": true,
     "x-dart-reason": "block body",
-    "x-dart": "String uren(Duration d) {\n    final h = d.inMinutes ~/ 60;\n    final m = d.inMinutes % 60;\n    if (m == 0) return '$h時間';\n    return '$h.5時間';\n  }"
+    "x-dart": "String uren(Duration d) {\n    final h = d.inMinutes ~/ 60;\n    final m = d.inMinutes % 60;\n    if (m == 0) return '$h時間';\n    if (h == 0) return '30分';\n    return '$h.5時間';\n  }"
   },
   "urenKort": "",
   "@urenKort": {
@@ -739,7 +750,7 @@
   },
   "gratisVragenKnop": "支払いが難しいですか？無料で使えます",
   "gratisVragenTitel": "SunMomentを無料で使う",
-  "gratisVragenUitleg": "お金に余裕がない時期でも、だれもが自宅の太陽光や安い時間帯を上手に使えるべきだと、私たちは考えています。自宅の太陽光で洗濯するたびに、電力網とクリーンなエネルギーへの移行を助けることになります。だからSunMomentは無料でも使えます。理由をお尋ねすることはありません。このスマートフォンですべての機能をお使いいただけます。",
+  "gratisVragenUitleg": "お金に余裕がない時期でも、だれもが自宅の太陽光や安い時間帯を上手に使えるべきだと、私たちは考えています。自宅の太陽光でつくった電気を自分で使えば、その分を電力網から取らずにすみます。だからSunMomentは無料でも使えます。理由をお尋ねすることはありません。このスマートフォンですべての機能をお使いいただけます。",
   "gratisVragenUitleg2": "あとで余裕ができたら、いつでも購入したりチップを贈ったりできます。そうすれば、支払うのが難しいほかの方の助けにもなります。",
   "gratisVragenJa": "無料で使う",
   "gratisGekozen": "SunMomentを無料で使っています。ご参加いただき、ありがとうございます。",

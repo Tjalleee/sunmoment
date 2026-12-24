@@ -110,6 +110,10 @@ void main() {
         for (final f in r.listSync(recursive: true).whereType<File>()) {
           if (f.path.endsWith('demovideo.yml')) continue;
           if (f.path.endsWith('.py') && f.path.contains('_test')) continue;
+          // Python's own cache (after a tool ran without -B) is not source
+          // and not text: reading it made this test fail on a developer's
+          // machine.
+          if (f.path.contains('__pycache__')) continue;
           final text = f.readAsStringSync();
           if (text.contains('STORE_PARITY')) setters.add(f.path);
         }

@@ -863,13 +863,19 @@ Future<SyncResult?> _sync({http.Client? client, required String url}) async {
       if (p['measure'] case final Map m when mateActive) {
         measureBy[d.key] = m.cast<String, Object?>();
       }
+      // A field of another form (a newer or broken block) counts as
+      // empty: a cast here stopped the whole sync, publishing included,
+      // for as long as that block was on the server.
+      final entries = p['entries'];
       byDevice[d.key] = [
-        for (final e in (p['entries'] as List? ?? const []))
-          // Our own runs that an older app version passed on: skip
-          // ([fromMate]).
-          if (e is String && SunLog.entryPattern.hasMatch(e)) ?mate(e)
+        if (entries is List)
+          for (final e in entries)
+            // Our own runs that an older app version passed on: skip
+            // ([fromMate]).
+            if (e is String && SunLog.entryPattern.hasMatch(e)) ?mate(e)
       ];
-      for (final k in (p['kwh'] as Map? ?? const {}).entries) {
+      final kwhOf = p['kwh'];
+      for (final k in (kwhOf is Map ? kwhOf : const {}).entries) {
         final id = mate('${k.key}');
         // An appliance known here by a local id has its kWh here.
         if (k.value is num && id != null && id.contains('@')) {

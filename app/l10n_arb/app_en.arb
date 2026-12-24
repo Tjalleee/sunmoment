@@ -1,6 +1,17 @@
 {
   "@@locale": "en",
   "@@x-source": "app/lib/l10n/strings_en.dart",
+  "zonAlleenStil": "There is only sun in the hours when the app plans nothing ({van}–{tot}).",
+  "besteKansGeenBeter": "",
+  "@besteKansGeenBeter": {
+    "x-dart-only": true,
+    "x-dart-reason": "parameter isToday (bool)",
+    "x-dart": "String besteKansGeenBeter({required bool isToday}) =>\n      \"It probably won't get clearly sunnier ${isToday ? 'in the coming days' : 'after tomorrow'}.\";"
+  },
+  "boilerZonderPanelenDal": "Water heater: let it heat up in your cheap hours ({hours}).",
+  "boilerZonderPanelenVenster": "Water heater: let it heat up in the cheapest hours ({window}).",
+  "boilerZonderPanelen": "Water heater: let it heat up in the cheapest hours.",
+  "boilerVoetZonderPanelen": "Do not set the water heater below 60 °C.",
   "pHerinneringMislukt": "The reminder couldn't be set. Please try again.",
   "vMeldingVervallen": "The start has moved: your notification at {tijd} was cancelled.",
   "pHeroAllesGeregeld": "All sorted for today.",
@@ -164,13 +175,13 @@
   "@boilerKlokDeels": {
     "x-dart-only": true,
     "x-dart-reason": "parameter today (bool)",
-    "x-dart": "String boilerKlokDeels({required bool today}) =>\n      'Some sun ${today ? 'today' : 'tomorrow'}: the rest comes from the grid.';"
+    "x-dart": "String boilerKlokDeels({required bool today}) =>\n      'Some sun for the water heater ${today ? 'today' : 'tomorrow'}: the rest comes from the grid.';"
   },
   "boilerKlokWeinig": "",
   "@boilerKlokWeinig": {
     "x-dart-only": true,
     "x-dart-reason": "parameter today (bool)",
-    "x-dart": "String boilerKlokWeinig({required bool today}) =>\n      'Little sun ${today ? 'today' : 'tomorrow'}: the water heater uses power from the grid.';"
+    "x-dart": "String boilerKlokWeinig({required bool today}) =>\n      'Little sun left for the water heater ${today ? 'today' : 'tomorrow'}: it uses power from the grid.';"
   },
   "stapVan": "Step {n} of {total}",
   "besparingKop": "About {amount} a year",
@@ -630,7 +641,7 @@
   },
   "gratisVragenKnop": "Can't pay for it right now? Use SunMoment for free.",
   "gratisVragenTitel": "Use SunMoment for free",
-  "gratisVragenUitleg": "Everyone deserves to make smart use of their own sun or cheap hours, even when money is tight for a while. Every wash on your own solar power helps the power grid and the move to clean energy. That's why you can also use SunMoment for free. You get everything on this phone, no questions asked.",
+  "gratisVragenUitleg": "Everyone deserves to make smart use of their own sun or cheap hours, even when money is tight for a while. Every kWh of your own solar power that you use yourself is one you do not take from the grid. That's why you can also use SunMoment for free. You get everything on this phone, no questions asked.",
   "gratisVragenUitleg2": "If things get better later, you can still buy it or leave a tip. That way you also help others who can't afford it.",
   "gratisVragenJa": "Use for free",
   "gratisGekozen": "You're using SunMoment for free. Glad you're part of it.",

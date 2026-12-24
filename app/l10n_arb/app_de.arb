@@ -1,6 +1,17 @@
 {
   "@@locale": "de",
   "@@x-source": "app/lib/l10n/strings_de.dart",
+  "zonAlleenStil": "Sonne gibt es nur in den Stunden, in denen die App nichts plant ({van}–{tot}).",
+  "besteKansGeenBeter": "",
+  "@besteKansGeenBeter": {
+    "x-dart-only": true,
+    "x-dart-reason": "parameter isToday (bool)",
+    "x-dart": "String besteKansGeenBeter({required bool isToday}) =>\n      '${isToday ? 'In den nächsten Tagen' : 'Auch danach'} wird es wohl nicht deutlich sonniger.';"
+  },
+  "boilerZonderPanelenDal": "Warmwasser: Lass es in deinen günstigen Stunden ({hours}) aufheizen.",
+  "boilerZonderPanelenVenster": "Warmwasser: Lass es in den günstigsten Stunden ({window}) aufheizen.",
+  "boilerZonderPanelen": "Warmwasser: Lass es in den günstigsten Stunden aufheizen.",
+  "boilerVoetZonderPanelen": "Stell den Warmwasserspeicher nicht unter 60 °C.",
   "pHerinneringMislukt": "Die Erinnerung konnte nicht gestellt werden. Versuch es bitte noch einmal.",
   "vMeldingVervallen": "Der Start hat sich verschoben: Deine Benachrichtigung um {tijd} Uhr entfällt.",
   "pHeroAllesGeregeld": "Für heute ist alles erledigt.",
@@ -159,13 +170,13 @@
   "@boilerKlokDeels": {
     "x-dart-only": true,
     "x-dart-reason": "parameter today (bool)",
-    "x-dart": "String boilerKlokDeels({required bool today}) =>\n      '${today ? 'Heute' : 'Morgen'} teils Sonne: Der Rest kommt aus dem Netz.';"
+    "x-dart": "String boilerKlokDeels({required bool today}) =>\n      '${today ? 'Heute' : 'Morgen'} teils Sonne für den Warmwasserspeicher: Der Rest kommt aus dem Netz.';"
   },
   "boilerKlokWeinig": "",
   "@boilerKlokWeinig": {
     "x-dart-only": true,
     "x-dart-reason": "parameter today (bool)",
-    "x-dart": "String boilerKlokWeinig({required bool today}) =>\n      '${today ? 'Heute' : 'Morgen'} wenig Sonne: Der Warmwasserspeicher heizt mit Strom aus dem Netz.';"
+    "x-dart": "String boilerKlokWeinig({required bool today}) =>\n      '${today ? 'Heute' : 'Morgen'} bleibt wenig Sonne für den Warmwasserspeicher: Er heizt mit Strom aus dem Netz.';"
   },
   "stapVan": "Schritt {n} von {total}",
   "besparingKop": "Etwa {amount} pro Jahr",
@@ -621,7 +632,7 @@
   },
   "gratisVragenKnop": "Kannst du es dir gerade nicht leisten? Nutze SunMoment kostenlos.",
   "gratisVragenTitel": "SunMoment kostenlos nutzen",
-  "gratisVragenUitleg": "Jeder verdient es, die eigene Sonne oder günstige Stunden klug zu nutzen, auch wenn das Geld gerade knapp ist. Jede Wäsche mit eigenem Solarstrom hilft dem Stromnetz und dem Umstieg auf saubere Energie. Darum kannst du SunMoment auch kostenlos nutzen. Du bekommst alles auf diesem Handy, ohne Wenn und Aber.",
+  "gratisVragenUitleg": "Jeder verdient es, die eigene Sonne oder günstige Stunden klug zu nutzen, auch wenn das Geld gerade knapp ist. Jede kWh eigenen Solarstrom, die du selbst nutzt, musst du nicht aus dem Netz holen. Darum kannst du SunMoment auch kostenlos nutzen. Du bekommst alles auf diesem Handy, ohne Wenn und Aber.",
   "gratisVragenUitleg2": "Hast du später wieder mehr Spielraum? Dann kannst du die App immer noch kaufen oder ein Trinkgeld geben. So hilfst du auch anderen, die es sich nicht leisten können.",
   "gratisVragenJa": "Kostenlos nutzen",
   "gratisGekozen": "Du nutzt SunMoment kostenlos. Schön, dass du dabei bist.",
@@ -2175,7 +2186,7 @@
   "@prijsNietNiemand": {
     "x-dart-only": true,
     "x-dart-reason": "parameter isToday (bool)",
-    "x-dart": "String prijsNietNiemand(String naam, {bool isToday = true}) =>\n      (isToday\n          ? '$naam: Heute ist niemand zu Hause, der es einschaltet.'\n          : '$naam: Morgen ist niemand zu Hause, der es einschaltet.');"
+    "x-dart": "String prijsNietNiemand(String naam, {bool isToday = true}) =>\n      (isToday\n          ? '$naam: Heute ist niemand zu Hause, der das Gerät einschaltet.'\n          : '$naam: Morgen ist niemand zu Hause, der das Gerät einschaltet.');"
   },
   "prijsNietWakker": "",
   "@prijsNietWakker": {
@@ -3802,7 +3813,7 @@
     "x-dart-reason": "parameter d (DateTime)",
     "x-dart": "String datumLang(DateTime d) =>\n      '${weekdagLang(d.weekday)}, ${d.day}. ${maandNaam(d.month)}';"
   },
-  "contractOnbekend": "Du weißt noch nicht, wie du deinen Strom bezahlst. Darum nennt die App noch keine Uhrzeit. Schau auf deine Rechnung: Stehen dort zwei Tarife, hast du günstige Stunden.",
+  "contractOnbekend": "Die App weiß noch nicht, wie du deinen Strom bezahlst. Darum nennt sie noch keine Uhrzeit. Schau auf deine Rechnung: Stehen dort zwei Tarife, hast du günstige Stunden.",
   "ogBatterijCheck": "Stimmt das? Auf einer Batterie steht oft Ah. {ah} Ah bei {volt} V sind {kwh} kWh.",
   "hintNachtGb": "Die Feuerwehr in Cornwall rät davon ab, Waschmaschine oder Trockner nachts laufen zu lassen. Lieber nicht nachts?",
   "autoGoedkoopTraag": "Auto: Lade von {from} bis {to} mit {amps} A pro Phase. Langsames Laden hält deine höchste Spitze im Monat niedrig.",

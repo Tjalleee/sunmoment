@@ -49,7 +49,9 @@ final _names = <String Function(Strings)>[
   (s) => s.teZonnig,
   (s) => s.klopte,
   (s) => s.teSomber,
-  (s) => s.allInTitel,
+  // allInTitel ("Je eigen prijs per kWh") is no longer quoted: the field
+  // is only there for hourly prices in EUR or DKK, and since 24 December
+  // 2026 the app has none (test/extra_v3o_faq_klopt_test.dart).
   (s) => s.anderDakVraag,
   (s) => s.anderDakJa,
   // "I have two homes": where a second home is added and switched.

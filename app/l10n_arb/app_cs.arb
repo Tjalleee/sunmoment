@@ -1,6 +1,17 @@
 {
   "@@locale": "cs",
   "@@x-source": "app/lib/l10n/strings_cs.dart",
+  "zonAlleenStil": "Slunce je jen v hodinách, kdy aplikace nic neplánuje ({van}–{tot}).",
+  "besteKansGeenBeter": "",
+  "@besteKansGeenBeter": {
+    "x-dart-only": true,
+    "x-dart-reason": "parameter isToday (bool)",
+    "x-dart": "String besteKansGeenBeter({required bool isToday}) =>\n      '${isToday ? 'V příštích dnech' : 'Po zítřku'} už asi o moc slunečněji nebude.';"
+  },
+  "boilerZonderPanelenDal": "Bojler: nechte ho ohřívat v levných hodinách ({hours}).",
+  "boilerZonderPanelenVenster": "Bojler: nechte ho ohřívat v nejlevnějších hodinách ({window}).",
+  "boilerZonderPanelen": "Bojler: nechte ho ohřívat v nejlevnějších hodinách.",
+  "boilerVoetZonderPanelen": "Bojler nenastavujte pod 60 °C.",
   "pHerinneringMislukt": "Připomenutí se nepodařilo nastavit. Zkuste to znovu.",
   "vMeldingVervallen": "Start se posunul: oznámení v {tijd} bylo zrušeno.",
   "pHeroAllesGeregeld": "Na dnešek je vše vyřízeno.",
@@ -169,13 +180,13 @@
   "@boilerKlokDeels": {
     "x-dart-only": true,
     "x-dart-reason": "parameter today (bool)",
-    "x-dart": "String boilerKlokDeels({required bool today}) =>\n      '${today ? 'Dnes' : 'Zítra'} trochu slunce: zbytek půjde ze sítě.';"
+    "x-dart": "String boilerKlokDeels({required bool today}) =>\n      '${today ? 'Dnes' : 'Zítra'} na bojler zbude trochu slunce: zbytek půjde ze sítě.';"
   },
   "boilerKlokWeinig": "",
   "@boilerKlokWeinig": {
     "x-dart-only": true,
     "x-dart-reason": "parameter today (bool)",
-    "x-dart": "String boilerKlokWeinig({required bool today}) =>\n      '${today ? 'Dnes' : 'Zítra'} málo slunce: bojler bere elektřinu ze sítě.';"
+    "x-dart": "String boilerKlokWeinig({required bool today}) =>\n      '${today ? 'Dnes' : 'Zítra'} na bojler zbude málo slunce: bere elektřinu ze sítě.';"
   },
   "stapVan": "Krok {n} z {total}",
   "besparingKop": "Asi {amount} ročně",
@@ -635,7 +646,7 @@
   },
   "gratisVragenKnop": "Teď nemůžete zaplatit? Používejte SunMoment zdarma.",
   "gratisVragenTitel": "Používat SunMoment zdarma",
-  "gratisVragenUitleg": "Každý si zaslouží chytře využívat vlastní slunce nebo levné hodiny, i když je zrovna peněz málo. Každé praní na vlastní solární elektřinu pomáhá síti a přechodu na čistou energii. Proto můžete SunMoment používat i zdarma. Dostanete na tomto telefonu všechno a na nic se vás nebudeme ptát.",
+  "gratisVragenUitleg": "Každý si zaslouží chytře využívat vlastní slunce nebo levné hodiny, i když je zrovna peněz málo. Každou kWh vlastní solární elektřiny, kterou sami spotřebujete, nemusíte brát ze sítě. Proto můžete SunMoment používat i zdarma. Dostanete na tomto telefonu všechno a na nic se vás nebudeme ptát.",
   "gratisVragenUitleg2": "Až na tom budete líp, můžete si ho kdykoli koupit nebo dát spropitné. Pomůžete tím i dalším, kteří si to zatím nemohou dovolit.",
   "gratisVragenJa": "Používat zdarma",
   "gratisGekozen": "SunMoment používáte zdarma. Jsme rádi, že jste s námi.",
@@ -4085,8 +4096,8 @@
   "klaarVoor": "Hotovo do",
   "klaarVoorUitleg": "Musí být hotovo včas? Aplikace pak vybere nejlepší chvíli, která skončí dřív.",
   "klaarVoorGeen": "Žádný pevný čas",
-  "klaarVoorKost": "{naam} hotovo do {tijd}: asi o {kwh} méně vlastního slunce než v nejlepší chvíli.",
-  "klaarVoorPastNiet": "{naam} hotovo do {tijd}: dnes se to do vašeho slunce nevejde.",
+  "klaarVoorKost": "{naam} (čas konce {tijd}): asi o {kwh} méně vlastního slunce než v nejlepší chvíli.",
+  "klaarVoorPastNiet": "{naam} (čas konce {tijd}): dnes se to do vašeho slunce nevejde.",
   "accuNetLaden": "Zítra slunce vaši baterii nenabije doplna. Chcete ji v noci nabít v levných hodinách ({van}–{tot})? Pak stačí asi {lo} až {hi} kWh. Jen odhad: aplikace není propojená s vaší baterií, nezná skutečný stav a nic neřídí.",
   "accuNetNiet": "Zítra slunce vaši baterii nabije doplna. Nabíjení ze sítě v noci pak není potřeba. Jen odhad: aplikace není propojená s vaší baterií, nezná skutečný stav a nic neřídí.",
   "accuNetLadenGemeten": "Zítra slunce vaši baterii nenabije doplna. Chcete ji v noci nabít v levných hodinách ({van}–{tot})? Pak stačí asi {lo} až {hi} kWh. Odhad podle současného stavu vaší propojené baterie. Aplikace nic neřídí.",
@@ -4180,8 +4191,8 @@
   "geteldAls": "Počítáno jako {bedrag} za kWh.",
   "ogGeneratorOok": "Nabíjíte z přípojky na břehu nebo za jízdy? Zadejte sem tyto hodiny a kW.",
   "ecoDuurtLanger": "Trvá ale déle.",
-  "klaarVoorPrijsDuurder": "{naam} hotovo do {tijd}: je to dražší než v nejlevnější chvíli.",
-  "klaarVoorPrijsPastNiet": "{naam} hotovo do {tijd}: to se nevejde. Bez tohoto času konce by se chvíle našla.",
+  "klaarVoorPrijsDuurder": "{naam} (čas konce {tijd}): je to dražší než v nejlevnější chvíli.",
+  "klaarVoorPrijsPastNiet": "{naam} (čas konce {tijd}): to se nevejde. Bez tohoto času konce by se chvíle našla.",
   "huisKoppelingHuisWeg": "",
   "@huisKoppelingHuisWeg": {
     "x-dart-only": true,

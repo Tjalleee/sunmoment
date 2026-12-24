@@ -1,6 +1,17 @@
 {
   "@@locale": "fi",
   "@@x-source": "app/lib/l10n/strings_fi.dart",
+  "zonAlleenStil": "Aurinkoa on vain tunteina, joille sovellus ei suunnittele mitään ({van}–{tot}).",
+  "besteKansGeenBeter": "",
+  "@besteKansGeenBeter": {
+    "x-dart-only": true,
+    "x-dart-reason": "parameter isToday (bool)",
+    "x-dart": "String besteKansGeenBeter({required bool isToday}) =>\n      'Selvästi aurinkoisempaa ei luultavasti tule ${isToday ? 'lähipäivinä' : 'huomisen jälkeen'}.';"
+  },
+  "boilerZonderPanelenDal": "Lämminvesivaraaja: anna sen lämmittää halvoilla tunneillasi ({hours}).",
+  "boilerZonderPanelenVenster": "Lämminvesivaraaja: anna sen lämmittää halvimmilla tunneilla ({window}).",
+  "boilerZonderPanelen": "Lämminvesivaraaja: anna sen lämmittää halvimmilla tunneilla.",
+  "boilerVoetZonderPanelen": "Älä aseta varaajaa alle 60 °C:n.",
   "pHerinneringMislukt": "Muistutusta ei voitu asettaa. Yritä uudelleen.",
   "vMeldingVervallen": "Aloitus siirtyi: klo {tijd} ilmoitus peruttiin.",
   "pHeroAllesGeregeld": "Kaikki on hoidettu tältä päivältä.",
@@ -164,13 +175,13 @@
   "@boilerKlokDeels": {
     "x-dart-only": true,
     "x-dart-reason": "parameter today (bool)",
-    "x-dart": "String boilerKlokDeels({required bool today}) =>\n      '${today ? 'Tänään' : 'Huomenna'} jonkin verran aurinkoa: loput tulee verkosta.';"
+    "x-dart": "String boilerKlokDeels({required bool today}) =>\n      '${today ? 'Tänään' : 'Huomenna'} varaajalle jää jonkin verran aurinkoa: loput tulee verkosta.';"
   },
   "boilerKlokWeinig": "",
   "@boilerKlokWeinig": {
     "x-dart-only": true,
     "x-dart-reason": "parameter today (bool)",
-    "x-dart": "String boilerKlokWeinig({required bool today}) =>\n      '${today ? 'Tänään' : 'Huomenna'} vähän aurinkoa: varaaja käyttää verkkosähköä.';"
+    "x-dart": "String boilerKlokWeinig({required bool today}) =>\n      '${today ? 'Tänään' : 'Huomenna'} varaajalle jää vähän aurinkoa: se käyttää verkkosähköä.';"
   },
   "stapVan": "Vaihe {n}/{total}",
   "besparingKop": "Noin {amount} vuodessa",
@@ -217,7 +228,7 @@
   "@uren": {
     "x-dart-only": true,
     "x-dart-reason": "block body",
-    "x-dart": "String uren(Duration d) {\n    final h = d.inMinutes ~/ 60;\n    final m = d.inMinutes % 60;\n    if (m == 0) return _plural(h, one: '$h\\u00A0tunti', other: '$h\\u00A0tuntia');\n    return '$h,5\\u00A0tuntia';\n  }"
+    "x-dart": "String uren(Duration d) {\n    final h = d.inMinutes ~/ 60;\n    final m = d.inMinutes % 60;\n    if (m == 0) return _plural(h, one: '$h\\u00A0tunti', other: '$h\\u00A0tuntia');\n    if (h == 0) return 'puoli tuntia';\n    return '$h,5\\u00A0tuntia';\n  }"
   },
   "urenKort": "{h} h",
   "decimal": "",
@@ -621,7 +632,7 @@
   },
   "gratisVragenKnop": "Etkö voi maksaa juuri nyt? Käytä SunMomentia ilmaiseksi.",
   "gratisVragenTitel": "Käytä SunMomentia ilmaiseksi",
-  "gratisVragenUitleg": "Jokainen ansaitsee käyttää omaa aurinkoaan tai halpoja tunteja fiksusti, myös silloin, kun raha on hetkellisesti tiukalla. Jokainen omalla aurinkosähköllä pesty koneellinen auttaa sähköverkkoa ja siirtymää puhtaaseen energiaan. Siksi voit käyttää SunMomentia myös ilmaiseksi. Saat kaiken käyttöösi tässä puhelimessa, eikä mitään kysytä.",
+  "gratisVragenUitleg": "Jokainen ansaitsee käyttää omaa aurinkoaan tai halpoja tunteja fiksusti, myös silloin, kun raha on hetkellisesti tiukalla. Jokainen oman aurinkosähkön kilowattitunti, jonka käytät itse, on pois sähköverkosta otetusta. Siksi voit käyttää SunMomentia myös ilmaiseksi. Saat kaiken käyttöösi tässä puhelimessa, eikä mitään kysytä.",
   "gratisVragenUitleg2": "Paraneeko tilanne myöhemmin? Voit aina ostaa sovelluksen tai antaa tipin. Näin autat myös muita, joilla ei ole siihen varaa.",
   "gratisVragenJa": "Käytä ilmaiseksi",
   "gratisGekozen": "Käytät SunMomentia ilmaiseksi. Kiva, että olet mukana.",

@@ -48,7 +48,7 @@
       "source": {
         "name": "Stedin, Wanneer geldt het laagtarief",
         "doc": "internal notes",
-        "checked": "2026-11-15",
+        "checked": "2026-12-24",
         "url": "https://www.stedin.net/klantenservice/veelgestelde-vragen/wanneer-geldt-het-laagtarief"
       },
       "review_by": "2027-11-01",
@@ -115,7 +115,7 @@
       "source": {
         "name": "BOE, Circular 3/2020 CNMC, art. 7.3; Real Decreto 2001/1983, art. 45",
         "doc": "internal notes",
-        "checked": "2026-11-15",
+        "checked": "2026-12-24",
         "url": "https://www.boe.es/buscar/act.php?id=BOE-A-2020-1066"
       },
       "review_by": "2027-11-01",
@@ -689,7 +689,7 @@
         "name": "2012. évi I. törvény a munka törvénykönyvéről, 102. § (net.jogtar.hu)",
         "url": "https://net.jogtar.hu/jogszabaly?docid=a1200001.tv",
         "doc": "internal notes",
-        "checked": "2026-11-29"
+        "checked": "2026-12-24"
       },
       "review_by": "2027-11-01",
       "note": "Mt. 102. § (1): \"Munkaszüneti nap: január 1., március 15., nagypéntek, húsvéthétfő, május 1., pünkösdhétfő, augusztus 20., október 23., november 1. és december 24–26.\" Easter and Whit Sunday are Sundays (already off-peak in hu_a2). Days the government moves (áthelyezett munkanap) are not in the set: they count as working days (the safe side)."

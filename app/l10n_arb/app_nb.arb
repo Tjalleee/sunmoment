@@ -1,6 +1,17 @@
 {
   "@@locale": "nb",
   "@@x-source": "app/lib/l10n/strings_nb.dart",
+  "zonAlleenStil": "Det er bare sol i timene da appen ikke planlegger noe ({van}–{tot}).",
+  "besteKansGeenBeter": "",
+  "@besteKansGeenBeter": {
+    "x-dart-only": true,
+    "x-dart-reason": "parameter isToday (bool)",
+    "x-dart": "String besteKansGeenBeter({required bool isToday}) =>\n      'Det blir trolig ikke tydelig mer sol ${isToday ? 'de neste dagene' : 'etter i morgen'}.';"
+  },
+  "boilerZonderPanelenDal": "Varmtvann: la det varme opp i de billige timene dine ({hours}).",
+  "boilerZonderPanelenVenster": "Varmtvann: la det varme opp i de billigste timene ({window}).",
+  "boilerZonderPanelen": "Varmtvann: la det varme opp i de billigste timene.",
+  "boilerVoetZonderPanelen": "Still ikke berederen under 60 °C.",
   "pHerinneringMislukt": "Påminnelsen kunne ikke settes. Prøv igjen.",
   "vMeldingVervallen": "Starten er flyttet: varselet ditt kl. {tijd} er avlyst.",
   "pHeroAllesGeregeld": "Alt er ordnet for i dag.",
@@ -164,13 +175,13 @@
   "@boilerKlokDeels": {
     "x-dart-only": true,
     "x-dart-reason": "parameter today (bool)",
-    "x-dart": "String boilerKlokDeels({required bool today}) =>\n      'Delvis sol ${today ? 'i dag' : 'i morgen'}: resten kommer fra nettet.';"
+    "x-dart": "String boilerKlokDeels({required bool today}) =>\n      'Delvis sol til berederen ${today ? 'i dag' : 'i morgen'}: resten kommer fra nettet.';"
   },
   "boilerKlokWeinig": "",
   "@boilerKlokWeinig": {
     "x-dart-only": true,
     "x-dart-reason": "parameter today (bool)",
-    "x-dart": "String boilerKlokWeinig({required bool today}) =>\n      'Lite sol ${today ? 'i dag' : 'i morgen'}: berederen varmer opp med strøm fra nettet.';"
+    "x-dart": "String boilerKlokWeinig({required bool today}) =>\n      'Lite sol igjen til berederen ${today ? 'i dag' : 'i morgen'}: den varmer opp med strøm fra nettet.';"
   },
   "stapVan": "Trinn {n} av {total}",
   "besparingKop": "Ca. {amount} i året",
@@ -620,7 +631,7 @@
   },
   "gratisVragenKnop": "Kan du ikke betale akkurat nå? Bruk SunMoment gratis.",
   "gratisVragenTitel": "Bruk SunMoment gratis",
-  "gratisVragenUitleg": "Alle fortjener å bruke sin egen sol eller billige timer smart, også når pengene er knappe en stund. Hver vask på egen solstrøm hjelper strømnettet og overgangen til ren energi. Derfor kan du også bruke SunMoment gratis. Du får alt på denne telefonen, uten spørsmål.",
+  "gratisVragenUitleg": "Alle fortjener å bruke sin egen sol eller billige timer smart, også når pengene er knappe en stund. Hver kWh egen solstrøm du bruker selv, trenger du ikke hente fra strømnettet. Derfor kan du også bruke SunMoment gratis. Du får alt på denne telefonen, uten spørsmål.",
   "gratisVragenUitleg2": "Får du bedre råd senere? Da kan du alltid kjøpe appen eller gi driks. Slik hjelper du også andre som ikke har råd.",
   "gratisVragenJa": "Bruk gratis",
   "gratisGekozen": "Du bruker SunMoment gratis. Fint at du er med.",
@@ -3802,7 +3813,7 @@
     "x-dart-reason": "parameter d (DateTime)",
     "x-dart": "String datumLang(DateTime d) =>\n      '${weekdagLang(d.weekday)} ${d.day}. ${maandNaam(d.month)}';"
   },
-  "contractOnbekend": "Du vet ennå ikke hvordan du betaler for strømmen. Derfor gir appen ennå ikke noe tidspunkt. Se på regningen: står det to priser, har du billige timer.",
+  "contractOnbekend": "Appen vet ennå ikke hvordan du betaler for strømmen. Derfor gir den ennå ikke noe tidspunkt. Se på regningen: står det to priser, har du billige timer.",
   "ogBatterijCheck": "Stemmer det? På et batteri står det ofte Ah. {ah} Ah ved {volt} V er {kwh} kWh.",
   "hintNachtGb": "Brannvesenet i Cornwall fraråder å la vaskemaskin eller tørketrommel gå om natten. Helst ikke om natten?",
   "autoGoedkoopTraag": "Bil: lad fra {from} til {to} med {amps} A per fase. Langsom lading holder den høyeste toppen din i måneden lav.",

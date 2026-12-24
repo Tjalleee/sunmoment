@@ -35,6 +35,24 @@ const _mesicGenitiv = [
 
 class StringsCs extends Strings {
   @override
+  String zonAlleenStil(String van, String tot) =>
+      'Slunce je jen v hodinách, kdy aplikace nic neplánuje ($van–$tot).';
+  @override
+  String besteKansGeenBeter({required bool isToday}) =>
+      '${isToday ? 'V příštích dnech' : 'Po zítřku'} už asi o moc slunečněji nebude.';
+  @override
+  String boilerZonderPanelenDal(String hours) =>
+      "Bojler: nechte ho ohřívat v levných hodinách ($hours).";
+  @override
+  String boilerZonderPanelenVenster(String window) =>
+      "Bojler: nechte ho ohřívat v nejlevnějších hodinách ($window).";
+  @override
+  String get boilerZonderPanelen =>
+      "Bojler: nechte ho ohřívat v nejlevnějších hodinách.";
+  @override
+  String get boilerVoetZonderPanelen =>
+      "Bojler nenastavujte pod 60 °C.";
+  @override
   String vMeldingVervallen(String tijd) =>
       "Start se posunul: oznámení v $tijd bylo zrušeno.";
   @override
@@ -286,10 +304,10 @@ class StringsCs extends Strings {
       today ? 'Dnes dost slunce.' : 'Zítra dost slunce.';
   @override
   String boilerKlokDeels({required bool today}) =>
-      '${today ? 'Dnes' : 'Zítra'} trochu slunce: zbytek půjde ze sítě.';
+      '${today ? 'Dnes' : 'Zítra'} na bojler zbude trochu slunce: zbytek půjde ze sítě.';
   @override
   String boilerKlokWeinig({required bool today}) =>
-      '${today ? 'Dnes' : 'Zítra'} málo slunce: bojler bere elektřinu ze sítě.';
+      '${today ? 'Dnes' : 'Zítra'} na bojler zbude málo slunce: bere elektřinu ze sítě.';
   @override
   String stapVan(int n, int total) => 'Krok $n z $total';
   @override
@@ -929,7 +947,7 @@ class StringsCs extends Strings {
       "Používat SunMoment zdarma";
   @override
   String get gratisVragenUitleg =>
-      "Každý si zaslouží chytře využívat vlastní slunce nebo levné hodiny, i když je zrovna peněz málo. Každé praní na vlastní solární elektřinu pomáhá síti a přechodu na čistou energii. Proto můžete SunMoment používat i zdarma. Dostanete na tomto telefonu všechno a na nic se vás nebudeme ptát.";
+      "Každý si zaslouží chytře využívat vlastní slunce nebo levné hodiny, i když je zrovna peněz málo. Každou kWh vlastní solární elektřiny, kterou sami spotřebujete, nemusíte brát ze sítě. Proto můžete SunMoment používat i zdarma. Dostanete na tomto telefonu všechno a na nic se vás nebudeme ptát.";
   @override
   String get gratisVragenUitleg2 =>
       "Až na tom budete líp, můžete si ho kdykoli koupit nebo dát spropitné. Pomůžete tím i dalším, kteří si to zatím nemohou dovolit.";
@@ -6890,11 +6908,11 @@ class StringsCs extends Strings {
             ),
             (
               'Sušička: hlásič kouře a čistý filtr',
-              'Podle Bolius je funkční hlásič kouře proti požáru nejdůležitější. Filtr na žmolky v sušičce vyčistěte po každém sušení.',
+              'Podle Bolius může funkční hlásič kouře při požáru zachránit život: pravidelně ho zkoušejte. Filtr na žmolky v sušičce vyčistěte po každém sušení.',
             ),
             (
-              'Hodinová cena? Malá úspora navíc',
-              'Většina Dánů platí cenu, která se mění každou hodinu. Podle Forbrugerrådet Tænk přesun spotřeby do levných hodin ušetří na tržní ceně jen pár øre za kWh, pokud se spotřebiče nezapínají automaticky. V zimě dělá distribuční tarif od 17:00 do 21:00 mnohem větší rozdíl.',
+              'Distribuční tarif se během dne mění',
+              'Podle Forbrugerrådet Tænk se distribuční tarif během dne mění, s pevnou i proměnnou cenou. V zimě bývá nejvyšší od 17:00 do 21:00. Co můžete, přesuňte do nejlevnějších hodin.',
             ),
             // Denmark weetjes editor (27 November 2026): researched facts with official sources.
             (
@@ -6934,8 +6952,8 @@ class StringsCs extends Strings {
               'Na konci října 2026 jezdilo v Dánsku 741\u00A0200 elektromobilů: 24,9\u00A0% všech osobních aut. Téměř 9 z 10 patří domácnostem.',
             ),
             (
-              'Nabíjení auta doma: bez prodlužovačky',
-              'Podle Sikkerhedsstyrelsen se mezi autem a zásuvkou nesmí použít prodlužovačka. Běžnou zásuvku dlouhodobě nezatěžujte víc než 6\u00A0A. Nabíjecí okruh s vlastním proudovým chráničem udělá autorizovaný elektrikář.',
+              'Auto ze zásuvky: nejvýš 6\u00A0A',
+              'Běžná dánská zásuvka vydrží dlouhodobě jen 6\u00A0A, říká Sikkerhedsstyrelsen. Lepší: nabíjecí okruh s vlastním proudovým chráničem od autorizovaného elektrikáře (Bolius).',
             ),
             (
               'Odpočet za montáž panelů nebo tepelného čerpadla',
@@ -7922,10 +7940,10 @@ class StringsCs extends Strings {
       "Žádný pevný čas";
   @override
   String klaarVoorKost(String naam, String tijd, String kwh) =>
-      "$naam hotovo do $tijd: asi o $kwh méně vlastního slunce než v nejlepší chvíli.";
+      "$naam (čas konce $tijd): asi o $kwh méně vlastního slunce než v nejlepší chvíli.";
   @override
   String klaarVoorPastNiet(String naam, String tijd) =>
-      "$naam hotovo do $tijd: dnes se to do vašeho slunce nevejde.";
+      "$naam (čas konce $tijd): dnes se to do vašeho slunce nevejde.";
   @override
   String accuNetLaden(String van, String tot, String lo, String hi) =>
       "Zítra slunce vaši baterii nenabije doplna. Chcete ji v noci nabít v levných hodinách ($van–$tot)? Pak stačí asi $lo až $hi\u00A0kWh. Jen odhad: aplikace není propojená s vaší baterií, nezná skutečný stav a nic neřídí.";
@@ -8142,10 +8160,10 @@ class StringsCs extends Strings {
   // Cluster tester readyBy (30 Nov 2026): A-15 (kReadyBy) on the price.
   @override
   String klaarVoorPrijsDuurder(String naam, String tijd) =>
-      "$naam hotovo do $tijd: je to dražší než v nejlevnější chvíli.";
+      "$naam (čas konce $tijd): je to dražší než v nejlevnější chvíli.";
   @override
   String klaarVoorPrijsPastNiet(String naam, String tijd) =>
-      "$naam hotovo do $tijd: to se nevejde. Bez tohoto času konce by se chvíle našla.";
+      "$naam (čas konce $tijd): to se nevejde. Bez tohoto času konce by se chvíle našla.";
 
   // Tester kHouses, round 2 (30 Nov 2026): a link of a removed house.
   @override

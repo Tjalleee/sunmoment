@@ -17,6 +17,24 @@ String _plural(num n, {required String one, required String other}) =>
 /// do. Hours follow the case of the sentence: [uren] gives "6,5 tundi".
 class StringsEt extends Strings {
   @override
+  String zonAlleenStil(String van, String tot) =>
+      'Päikest on ainult tundidel, mil äpp midagi ei planeeri ($van–$tot).';
+  @override
+  String besteKansGeenBeter({required bool isToday}) =>
+      'Tõenäoliselt ei tule ${isToday ? 'lähipäevadel' : 'pärast homset'} märgatavalt päikesepaistelisemat päeva.';
+  @override
+  String boilerZonderPanelenDal(String hours) =>
+      "Boiler: lase tal soojendada oma odavatel tundidel ($hours).";
+  @override
+  String boilerZonderPanelenVenster(String window) =>
+      "Boiler: lase tal soojendada kõige odavamatel tundidel ($window).";
+  @override
+  String get boilerZonderPanelen =>
+      "Boiler: lase tal soojendada kõige odavamatel tundidel.";
+  @override
+  String get boilerVoetZonderPanelen =>
+      "Ära sea boilerit alla 60\u00A0°C.";
+  @override
   String vMeldingVervallen(String tijd) =>
       "Algus nihkus: teade kell $tijd tühistati.";
   @override
@@ -290,10 +308,10 @@ class StringsEt extends Strings {
       today ? 'Täna piisavalt päikest.' : 'Homme piisavalt päikest.';
   @override
   String boilerKlokDeels({required bool today}) =>
-      '${today ? 'Täna' : 'Homme'} veidi päikest: ülejäänu tuleb võrgust.';
+      '${today ? 'Täna' : 'Homme'} jääb boilerile veidi päikest: ülejäänu tuleb võrgust.';
   @override
   String boilerKlokWeinig({required bool today}) =>
-      '${today ? 'Täna' : 'Homme'} vähe päikest: boiler kasutab võrguelektrit.';
+      '${today ? 'Täna' : 'Homme'} jääb boilerile vähe päikest: see kasutab võrguelektrit.';
   @override
   String stapVan(int n, int total) => 'Samm $n/$total';
   @override
@@ -365,6 +383,7 @@ class StringsEt extends Strings {
     final h = d.inMinutes ~/ 60;
     final m = d.inMinutes % 60;
     if (m == 0) return _plural(h, one: '$h\u00A0tund', other: '$h\u00A0tundi');
+    if (h == 0) return 'pool tundi';
     return '$h,5\u00A0tundi';
   }
 
@@ -914,7 +933,7 @@ class StringsEt extends Strings {
       "Kasuta SunMomenti tasuta";
   @override
   String get gratisVragenUitleg =>
-      "Igaüks väärib võimalust kasutada oma päikest või odavaid tunde targalt, ka siis, kui raha on parasjagu vähe. Iga pesu oma päikeseelektriga aitab elektrivõrku ja üleminekut puhtale energiale. Seepärast saad SunMomenti kasutada ka tasuta. Saad selles telefonis kõik, küsimusi esitamata.";
+      "Igaüks väärib võimalust kasutada oma päikest või odavaid tunde targalt, ka siis, kui raha on parasjagu vähe. Iga oma päikeseelektri kWh, mille ise ära kasutad, ei pea sa võrgust võtma. Seepärast saad SunMomenti kasutada ka tasuta. Saad selles telefonis kõik, küsimusi esitamata.";
   @override
   String get gratisVragenUitleg2 =>
       "Kui sul läheb hiljem paremini, võid alati osta või jootraha anda. Nii aitad ka teisi, kellel pole selleks raha.";
@@ -6872,11 +6891,11 @@ class StringsEt extends Strings {
       ),
       (
         'Kuivati: suitsuandur ja puhas filter',
-        'Bolius ütleb, et töötav suitsuandur on tulekahju vastu kõige tähtsam. Puhasta kuivati ebemefiltrit pärast iga kasutust.',
+        'Boliuse sõnul võib töötav suitsuandur tulekahju korral elusid päästa: kontrolli seda regulaarselt. Puhasta kuivati ebemefiltrit pärast iga kasutust.',
       ),
       (
-        'Tunnihind? Väike lisasääst',
-        'Enamik taanlasi maksab hinda, mis muutub iga tund. Forbrugerrådet Tænki sõnul säästab tarbimise nihutamine odavatele tundidele turuhinnas vaid mõne eeri kWh kohta, kui seadmed ise automaatselt sisse ei lülitu. Talvel teeb võrgutasu kell 17–21 palju suurema vahe.',
+        'Võrgutasu muutub päeva jooksul',
+        'Forbrugerrådet Tænki sõnul muutub võrgutasu päeva jooksul, olgu hind fikseeritud või muutuv. Talvel on see tavaliselt kõrgeim kell 17–21. Nihuta, mida saad, kõige odavamatele tundidele.',
       ),
       // Denmark weetjes editor (27 November 2026): researched facts with official sources.
       (
@@ -6916,8 +6935,8 @@ class StringsEt extends Strings {
         '2026. aasta oktoobri lõpus oli Taanis 741\u00A0200 elektriautot: 24,9% kõigist sõiduautodest. Peaaegu 9 kümnest kuuluvad leibkondadele.',
       ),
       (
-        'Auto laadimine kodus: ilma pikendusjuhtmeta',
-        'Sikkerhedsstyrelseni järgi ei tohi auto ja pistikupesa vahel kasutada pikendusjuhet. Ära koorma tavalist pistikupesa kaua üle 6\u00A0A. Oma rikkevoolukaitsmega laadimisahela paigaldab volitatud elektrik.',
+        'Auto pistikupesast: kõige rohkem 6\u00A0A',
+        'Tavaline Taani pistikupesa talub kaua ainult 6\u00A0A, ütleb Sikkerhedsstyrelsen. Parem: oma rikkevoolukaitsmega laadimisahel, mille paigaldab volitatud elektrik (Bolius).',
       ),
       (
         'Maksusoodustus paneelide või soojuspumba paigalduse eest',

@@ -26,6 +26,24 @@ String _zile(int n) =>
 /// Română. Informal "tu", as in most Romanian consumer apps.
 class StringsRo extends Strings {
   @override
+  String zonAlleenStil(String van, String tot) =>
+      'Soare este doar în orele în care aplicația nu planifică nimic ($van–$tot).';
+  @override
+  String besteKansGeenBeter({required bool isToday}) =>
+      'Probabil că ${isToday ? 'în zilele următoare' : 'după mâine'} nu va fi vizibil mai însorit.';
+  @override
+  String boilerZonderPanelenDal(String hours) =>
+      "Boiler: lasă-l să încălzească în orele tale ieftine ($hours).";
+  @override
+  String boilerZonderPanelenVenster(String window) =>
+      "Boiler: lasă-l să încălzească în orele cele mai ieftine ($window).";
+  @override
+  String get boilerZonderPanelen =>
+      "Boiler: lasă-l să încălzească în orele cele mai ieftine.";
+  @override
+  String get boilerVoetZonderPanelen =>
+      "Nu seta boilerul sub 60\u00A0°C.";
+  @override
   String vMeldingVervallen(String tijd) =>
       "Pornirea s-a mutat: notificarea de la $tijd a fost anulată.";
   @override
@@ -281,10 +299,10 @@ class StringsRo extends Strings {
       today ? 'Destul soare azi.' : 'Destul soare mâine.';
   @override
   String boilerKlokDeels({required bool today}) =>
-      'Ceva soare ${today ? 'azi' : 'mâine'}: restul vine din rețea.';
+      'Ceva soare pentru boiler ${today ? 'azi' : 'mâine'}: restul vine din rețea.';
   @override
   String boilerKlokWeinig({required bool today}) =>
-      'Puțin soare ${today ? 'azi' : 'mâine'}: boilerul folosește curent din rețea.';
+      'Rămâne puțin soare pentru boiler ${today ? 'azi' : 'mâine'}: folosește curent din rețea.';
   @override
   String stapVan(int n, int total) => 'Pasul $n din $total';
   @override
@@ -360,6 +378,7 @@ class StringsRo extends Strings {
     final h = d.inMinutes ~/ 60;
     final m = d.inMinutes % 60;
     if (m == 0) return _plural(h, one: '$h\u00A0oră', few: '$h\u00A0ore', other: '$h\u00A0de ore');
+    if (h == 0) return 'o jumătate de oră';
     return '$h,5\u00A0ore';
   }
 
@@ -944,7 +963,7 @@ class StringsRo extends Strings {
       "Folosește SunMoment gratuit";
   @override
   String get gratisVragenUitleg =>
-      "Oricine merită să-și folosească inteligent propriul soare sau orele ieftine, chiar și când banii sunt puțini o vreme. Fiecare spălare cu propria energie solară ajută rețeaua și trecerea la energie curată. De aceea poți folosi SunMoment și gratuit. Primești totul pe acest telefon, fără întrebări.";
+      "Oricine merită să-și folosească inteligent propriul soare sau orele ieftine, chiar și când banii sunt puțini o vreme. Fiecare kWh din propria energie solară pe care îl folosești tu nu mai trebuie luat din rețea. De aceea poți folosi SunMoment și gratuit. Primești totul pe acest telefon, fără întrebări.";
   @override
   String get gratisVragenUitleg2 =>
       "O duci mai bine mai târziu? Poți oricând să cumperi aplicația sau să lași un bacșiș. Așa îi ajuți și pe alții care nu și-o permit.";
@@ -4002,8 +4021,8 @@ class StringsRo extends Strings {
   @override
   String prijsNietNiemand(String naam, {bool isToday = true}) =>
       (isToday
-          ? '$naam: azi nu e nimeni acasă să-l pornească.'
-          : '$naam: mâine nu va fi nimeni acasă să-l pornească.');
+          ? '$naam: azi nu e nimeni acasă să pornească aparatul.'
+          : '$naam: mâine nu va fi nimeni acasă să pornească aparatul.');
   @override
   String prijsNietWakker(String naam, String van, String tot,
       {bool isToday = true}) =>
@@ -6922,11 +6941,11 @@ class StringsRo extends Strings {
             ),
             (
               'Uscător: detector de fum și filtru curat',
-              'Potrivit Bolius, un detector de fum care funcționează contează cel mai mult împotriva incendiului. Curăță filtrul de scame al uscătorului după fiecare încărcătură.',
+              'Potrivit Bolius, un detector de fum care funcționează poate salva vieți la un incendiu: testează-l des. Curăță filtrul de scame al uscătorului după fiecare încărcătură.',
             ),
             (
-              'Preț pe oră? Economii mici în plus',
-              'Majoritatea danezilor plătesc un preț care se schimbă în fiecare oră. Forbrugerrådet Tænk spune că mutarea consumului în orele ieftine economisește din prețul pieței doar câteva øre pe kWh, dacă aparatele nu pornesc automat. Iarna, tariful de rețea între 17:00 și 21:00 face o diferență mult mai mare.',
+              'Tariful de rețea se schimbă în cursul zilei',
+              'Potrivit Forbrugerrådet Tænk, tariful de rețea se schimbă în cursul zilei, cu preț fix sau variabil. Iarna este de obicei cel mai mare între 17:00 și 21:00. Mută ce poți în orele cele mai ieftine.',
             ),
             // Denmark weetjes editor (27 November 2026): researched facts with official sources.
             (
@@ -6966,8 +6985,8 @@ class StringsRo extends Strings {
               'La sfârșitul lui octombrie 2026, Danemarca avea 741.200 de mașini electrice: 24,9% din toate autoturismele. Aproape 9 din 10 sunt ale gospodăriilor.',
             ),
             (
-              'Încărcarea mașinii acasă: fără prelungitor',
-              'Potrivit Sikkerhedsstyrelsen, nu e voie cu prelungitor între mașină și priză. Nu încărca mult timp o priză obișnuită cu peste 6\u00A0A. Un circuit de încărcare cu diferențial propriu îl face un electrician autorizat.',
+              'Mașina la o priză: cel mult 6\u00A0A',
+              'O priză daneză obișnuită suportă mult timp doar 6\u00A0A, spune Sikkerhedsstyrelsen. Mai bine: un circuit de încărcare cu diferențial propriu, făcut de un electrician autorizat (Bolius).',
             ),
             (
               'Deducere pentru montarea panourilor sau a pompei de căldură',
@@ -7368,7 +7387,7 @@ class StringsRo extends Strings {
   // UK, slow car charging with a capacity tariff, Tempo in France.
   @override
   String get contractOnbekend =>
-      'Încă nu știi cum plătești curentul. De aceea aplicația nu dă încă o oră. Uită-te pe factură: dacă are două tarife, ai ore mai ieftine.';
+      'Aplicația nu știe încă cum plătești curentul. De aceea nu dă încă o oră. Uită-te pe factură: dacă are două tarife, ai ore mai ieftine.';
   @override
   String ogBatterijCheck(String ah, int volt, String kwh) =>
       'Corect? Pe baterie scrie adesea Ah. $ah\u00A0Ah la $volt\u00A0V înseamnă $kwh\u00A0kWh.';
@@ -7725,7 +7744,7 @@ class StringsRo extends Strings {
       'O setezi mai târziu? Alege setarea cu care e gata pe la $tijd.';
   @override
   String avondLaatRond(String name, String tijd) =>
-      '$name: pornește-o mâine pe la $tijd.';
+      '$name: pornire mâine pe la $tijd.';
   @override
   String get prijsVanafKosten =>
       'Se schimbă și costurile pentru energia trimisă în rețea? Modifică-le chiar tu în acea zi.';

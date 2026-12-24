@@ -46,6 +46,24 @@ const _napra = [
 
 class StringsHu extends Strings {
   @override
+  String zonAlleenStil(String van, String tot) =>
+      'Nap csak azokban az órákban süt, amikor az app nem tervez semmit ($van–$tot).';
+  @override
+  String besteKansGeenBeter({required bool isToday}) =>
+      '${isToday ? 'A következő napokban' : 'Holnap után'} valószínűleg nem lesz érezhetően naposabb.';
+  @override
+  String boilerZonderPanelenDal(String hours) =>
+      "Bojler: hagyd az olcsó óráidban fűteni ($hours).";
+  @override
+  String boilerZonderPanelenVenster(String window) =>
+      "Bojler: hagyd a legolcsóbb órákban fűteni ($window).";
+  @override
+  String get boilerZonderPanelen =>
+      "Bojler: hagyd a legolcsóbb órákban fűteni.";
+  @override
+  String get boilerVoetZonderPanelen =>
+      "Ne állítsd a bojlert 60 °C alá.";
+  @override
   String vMeldingVervallen(String tijd) =>
       "Az indítás időpontja változott, ezért törlődött az értesítésed ($tijd).";
   @override
@@ -297,10 +315,10 @@ class StringsHu extends Strings {
       today ? 'Ma elég a napsütés.' : 'Holnap elég a napsütés.';
   @override
   String boilerKlokDeels({required bool today}) =>
-      '${today ? 'Ma' : 'Holnap'} lesz némi napsütés: a többi a hálózatból jön.';
+      '${today ? 'Ma' : 'Holnap'} némi napsütés jut a bojlerre: a többi a hálózatból jön.';
   @override
   String boilerKlokWeinig({required bool today}) =>
-      '${today ? 'Ma' : 'Holnap'} kevés a napsütés: a bojler a hálózatból kap áramot.';
+      '${today ? 'Ma' : 'Holnap'} kevés napsütés marad a bojlerre: a hálózatból kap áramot.';
   @override
   String stapVan(int n, int total) => 'Lépés: $n / $total';
   @override
@@ -374,6 +392,7 @@ class StringsHu extends Strings {
     final h = d.inMinutes ~/ 60;
     final m = d.inMinutes % 60;
     if (m == 0) return '$h\u00A0óra';
+    if (h == 0) return 'fél óra';
     return '$h,5\u00A0óra';
   }
 
@@ -940,7 +959,7 @@ class StringsHu extends Strings {
       "A SunMoment ingyenes használata";
   @override
   String get gratisVragenUitleg =>
-      "Mindenki megérdemli, hogy okosan használja a saját napenergiáját vagy az olcsó órákat, akkor is, ha épp szűkös a pénz. Minden mosás saját napenergiával segíti a hálózatot és az átállást a tiszta energiára. Ezért a SunMomentet ingyen is használhatod. Mindent megkapsz ezen a telefonon, kérdések nélkül.";
+      "Mindenki megérdemli, hogy okosan használja a saját napenergiáját vagy az olcsó órákat, akkor is, ha épp szűkös a pénz. Minden saját napelemes kWh-t, amit magad használsz el, nem kell a hálózatból venned. Ezért a SunMomentet ingyen is használhatod. Mindent megkapsz ezen a telefonon, kérdések nélkül.";
   @override
   String get gratisVragenUitleg2 =>
       "Később jobban mennek a dolgok? Akkor bármikor megveheted vagy adhatsz borravalót. Így azoknak is segítesz, akik nem tudják megfizetni.";
@@ -6902,11 +6921,11 @@ class StringsHu extends Strings {
             ),
             (
               'Szárítógép: füstjelző és tiszta szűrő',
-              'A Bolius szerint a tűz ellen egy működő füstjelző a legfontosabb. Minden szárítás után tisztítsd ki a szárítógép szöszszűrőjét.',
+              'A Bolius szerint egy működő füstjelző tűz esetén életet menthet: rendszeresen próbáld ki. Minden szárítás után tisztítsd ki a szárítógép szöszszűrőjét.',
             ),
             (
-              'Óránkénti ár? Kis plusz megtakarítás',
-              'A legtöbb dán óránként változó árat fizet. A Forbrugerrådet Tænk szerint a fogyasztás olcsó órákra tolása a piaci áron csak néhány øre-t spórol kWh-nként, hacsak a gépek nem kapcsolnak be maguktól. Télen a 17:00 és 21:00 közötti hálózati díj sokkal nagyobb különbséget jelent.',
+              'A hálózati díj napközben változik',
+              'A Forbrugerrådet Tænk szerint a hálózati díj napközben változik, fix és változó ár mellett is. Télen általában 17:00 és 21:00 között a legmagasabb. Amit tudsz, tedd a legolcsóbb órákra.',
             ),
             // Denmark weetjes editor (27 November 2026): researched facts with official sources.
             (
@@ -6946,8 +6965,8 @@ class StringsHu extends Strings {
               '2026 október végén Dániában 741\u00A0200 elektromos személyautó volt: az összes autó 24,9%-a. Közel 10-ből 9 háztartásoké.',
             ),
             (
-              'Autótöltés otthon: hosszabbító nélkül',
-              'A Sikkerhedsstyrelsen szerint az autó és a konnektor között nem szabad hosszabbítót használni. Egy sima konnektort ne terhelj tartósan 6\u00A0A-nél jobban. Saját áramvédő kapcsolós töltőkört jogosult villanyszerelő épít ki.',
+              'Autó konnektorról: legfeljebb 6\u00A0A',
+              'Egy sima dán konnektor tartósan csak 6\u00A0A-t bír, mondja a Sikkerhedsstyrelsen. Jobb: saját áramvédő kapcsolós töltőkör, amelyet jogosult villanyszerelő épít ki (Bolius).',
             ),
             (
               'Adókedvezmény napelem vagy hőszivattyú szereléséért',

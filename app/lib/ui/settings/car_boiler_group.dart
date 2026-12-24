@@ -333,7 +333,9 @@ class CarBoilerGroup extends StatelessWidget {
               ],
               ],
             )),
-        if (s.hasPanels) ...[
+        // Group A (24 Dec 2026): also without panels with a price that
+        // changes in the day ([Settings.boilerOnPriceNoPanels]).
+        if (boilerAsked(s)) ...[
         settingsGap,
         QuestionText(S.boilerVraag),
         const SizedBox(height: 8),
@@ -472,17 +474,18 @@ class CarBoilerGroup extends StatelessWidget {
         // R3-C (§8.3): the charger that picks its own hours.
         if (s.evPhases == 0 && s.evSelf) S.autoZelf,
       ],
-      if (s.hasPanels && s.boiler == BoilerKind.electric) S.boilerElektrisch,
-      if (s.hasPanels && s.boiler == BoilerKind.heatPump) S.boilerWarmtepomp,
-      if (s.hasPanels && s.boiler == BoilerKind.solarElectric) S.boilerZonne,
+      if (boilerAsked(s) && s.boiler == BoilerKind.electric) S.boilerElektrisch,
+      if (boilerAsked(s) && s.boiler == BoilerKind.heatPump) S.boilerWarmtepomp,
+      if (boilerAsked(s) && s.boiler == BoilerKind.solarElectric) S.boilerZonne,
       // Review 5, §7 (r5-f): the heat pump too, once its size is known.
       if (_heatPumpAsked && s.heatPumpKw != null)
         S.warmtepompKort(S.decimalShort(s.heatPumpKw!)),
     ];
     // Without panels the boiler is not asked: "Geen auto", not "Geen
-    // auto of boiler" under "Elektrische auto" (review 4, #22).
+    // auto of boiler" under "Elektrische auto" (review 4, #22); group A
+    // (24 Dec 2026): unless the price changes in the day.
     return parts.isEmpty
-        ? (s.hasPanels ? S.geenAutoBoiler : S.geenAuto)
+        ? (boilerAsked(s) ? S.geenAutoBoiler : S.geenAuto)
         : S.joinNames(parts);
   }
 }
@@ -492,6 +495,11 @@ class CarBoilerGroup extends StatelessWidget {
 /// where Settings asks it (with panels).
 bool twoCarsInSummary(Settings s) => s.hasPanels && s.ev2LoadPhases > 0;
 
+/// Whether Settings asks about the boiler: with panels, or (group A, 24
+/// December 2026) without them on a price that changes in the day
+/// ([Settings.boilerOnPriceNoPanels]).
+bool boilerAsked(Settings s) => s.hasPanels || s.boilerOnPriceNoPanels;
+
 /// r5-a (review 5, §6.3): the heat pump is asked with panels on the grid.
 bool heatPumpAsked(Settings s) => s.hasPanels && s.offGrid == null;
 
@@ -499,7 +507,7 @@ bool heatPumpAsked(Settings s) => s.hasPanels && s.offGrid == null;
 /// can name the way to it.
 String carBoilerTitle(Settings s) => heatPumpAsked(s)
     ? S.autoBoilerWarmtepompTitel
-    : S.autoBoilerTitel(car: true, boiler: s.hasPanels);
+    : S.autoBoilerTitel(car: true, boiler: boilerAsked(s));
 
 /// The name of [kind] as its choice says it.
 String _boilerName(BoilerKind kind) => switch (kind) {

@@ -18,6 +18,24 @@ String _plural(num n, {required String one, required String other}) =>
 /// Spanish washing-machine displays); "op eigen zon" is "con tu sol".
 class StringsEs extends Strings {
   @override
+  String zonAlleenStil(String van, String tot) =>
+      'Solo hay sol en las horas en que la app no planifica nada ($van–$tot).';
+  @override
+  String besteKansGeenBeter({required bool isToday}) =>
+      'Probablemente no hará mucho más sol ${isToday ? 'en los próximos días' : 'en los días siguientes'}.';
+  @override
+  String boilerZonderPanelenDal(String hours) =>
+      "Termo: deja que caliente en tus horas baratas ($hours).";
+  @override
+  String boilerZonderPanelenVenster(String window) =>
+      "Termo: deja que caliente en las horas más baratas ($window).";
+  @override
+  String get boilerZonderPanelen =>
+      "Termo: deja que caliente en las horas más baratas.";
+  @override
+  String get boilerVoetZonderPanelen =>
+      "No pongas el termo por debajo de 60\u00A0°C.";
+  @override
   String vMeldingVervallen(String tijd) =>
       "El inicio ha cambiado: se ha cancelado tu notificación de ${_las(tijd)}.";
   @override
@@ -274,10 +292,10 @@ class StringsEs extends Strings {
       today ? 'Hoy hay sol suficiente.' : 'Mañana habrá sol suficiente.';
   @override
   String boilerKlokDeels({required bool today}) =>
-      'Algo de sol ${today ? 'hoy' : 'mañana'}: el resto viene de la red.';
+      'Algo de sol para el termo ${today ? 'hoy' : 'mañana'}: el resto viene de la red.';
   @override
   String boilerKlokWeinig({required bool today}) =>
-      'Poco sol ${today ? 'hoy' : 'mañana'}: el termo usa electricidad de la red.';
+      'Queda poco sol para el termo ${today ? 'hoy' : 'mañana'}: usa electricidad de la red.';
   @override
   String stapVan(int n, int total) => 'Paso $n de $total';
   @override
@@ -923,7 +941,7 @@ class StringsEs extends Strings {
       "Usar SunMoment gratis";
   @override
   String get gratisVragenUitleg =>
-      "Todo el mundo merece aprovechar bien su propio sol o las horas baratas, incluso cuando el dinero escasea durante un tiempo. Cada lavado con tu propia energía solar ayuda a la red eléctrica y al paso hacia la energía limpia. Por eso también puedes usar SunMoment gratis. Lo tienes todo en este teléfono, sin tener que dar explicaciones.";
+      "Todo el mundo merece aprovechar bien su propio sol o las horas baratas, incluso cuando el dinero escasea durante un tiempo. Cada kWh de tu propia energía solar que usas tú es un kWh que no tomas de la red. Por eso también puedes usar SunMoment gratis. Lo tienes todo en este teléfono, sin tener que dar explicaciones.";
   @override
   String get gratisVragenUitleg2 =>
       "¿Más adelante te va mejor? Siempre podrás comprarlo o dejar una propina. Así también ayudas a quienes no pueden pagarlo.";
@@ -1910,7 +1928,7 @@ class StringsEs extends Strings {
       "Un día soleado. El mejor momento para tus aparatos es entre las $from y las $to.";
   @override
   String voorbeeldRegel(String name, String at) =>
-      "$name: ponla a las $at";
+      "$name: haz que arranque a las $at";
   @override
   String get voorbeeldUitleg =>
       "Así es la pantalla Hoy. Una vez configurada, la app calcula con tu lugar, tus placas y tus aparatos. Los importes solo aparecen con tus propios datos.";
@@ -3981,14 +3999,14 @@ class StringsEs extends Strings {
   @override
   String prijsNietNiemand(String naam, {bool isToday = true}) =>
       (isToday
-          ? '$naam: hoy no hay nadie en casa para encenderlo.'
-          : '$naam: mañana no hay nadie en casa para encenderlo.');
+          ? '$naam: hoy no hay nadie en casa para encender el electrodoméstico.'
+          : '$naam: mañana no hay nadie en casa para encender el electrodoméstico.');
   @override
   String prijsNietWakker(String naam, String van, String tot,
       {bool isToday = true}) =>
       (isToday
-          ? "$naam: hoy no cabe en las horas baratas durante el día. Ponlo cuando te venga bien."
-          : "$naam: mañana no cabe en las horas baratas durante el día. Ponlo cuando te venga bien.");
+          ? "$naam: hoy no cabe en las horas baratas durante el día. Tú eliges cuándo."
+          : "$naam: mañana no cabe en las horas baratas durante el día. Tú eliges cuándo.");
   @override
   String prijsNietDuur(String naam, {bool isToday = true}) =>
       (isToday
@@ -6890,11 +6908,11 @@ class StringsEs extends Strings {
       ),
       (
         'Secadora: detector de humo y filtro limpio',
-        'Según Bolius, un detector de humo que funcione es lo más importante contra el fuego. Limpia el filtro de pelusas de la secadora después de cada ciclo.',
+        'Según Bolius, un detector de humo que funcione puede salvar vidas en un incendio: pruébalo con regularidad. Limpia el filtro de pelusas de la secadora después de cada ciclo.',
       ),
       (
-        '¿Precio por horas? Pequeños ahorros extra',
-        'La mayoría de los daneses paga un precio que cambia cada hora. Según Forbrugerrådet Tænk, pasar el consumo a las horas baratas solo ahorra unos øre por kWh en el precio de mercado, salvo que los aparatos se enciendan solos. En invierno, la tarifa de red de 17:00 a 21:00 marca una diferencia mucho mayor.',
+        'La tarifa de red cambia a lo largo del día',
+        'Según Forbrugerrådet Tænk, la tarifa de red cambia a lo largo del día, con precio fijo o variable. En invierno suele ser más alta de 17:00 a 21:00. Pasa lo que puedas a las horas más baratas.',
       ),
       // Denmark weetjes editor (27 November 2026): researched facts with official sources.
       (
@@ -6934,8 +6952,8 @@ class StringsEs extends Strings {
         'A finales de octubre de 2026 había en Dinamarca 741.200 coches eléctricos: el 24,9\u00A0% de todos los turismos. Casi 9 de cada 10 son de hogares.',
       ),
       (
-        'Cargar el coche en casa: sin alargador',
-        'Según Sikkerhedsstyrelsen, no se permite un alargador entre el coche y el enchufe. No cargues un enchufe normal con más de 6\u00A0A durante mucho tiempo. Un circuito de carga con su propio diferencial lo instala un electricista autorizado.',
+        'Coche en un enchufe: como mucho 6\u00A0A',
+        'Un enchufe danés normal solo aguanta 6\u00A0A durante mucho tiempo, dice Sikkerhedsstyrelsen. Mejor: un circuito de carga con su propio diferencial, instalado por un electricista autorizado (Bolius).',
       ),
       (
         'Deducción por instalar placas o bomba de calor',
@@ -7920,10 +7938,10 @@ class StringsEs extends Strings {
       "Sin hora fija";
   @override
   String klaarVoorKost(String naam, String tijd, String kwh) =>
-      "$naam listo antes de ${_las(tijd)}: unos $kwh menos de sol propio que en el mejor momento.";
+      "$naam, para terminar antes de ${_las(tijd)}: unos $kwh menos de sol propio que en el mejor momento.";
   @override
   String klaarVoorPastNiet(String naam, String tijd) =>
-      "$naam listo antes de ${_las(tijd)}: hoy no cabe en tu sol.";
+      "$naam, para terminar antes de ${_las(tijd)}: hoy no cabe en tu sol.";
   @override
   String accuNetLaden(String van, String tot, String lo, String hi) =>
       "Mañana el sol no llenará tu batería. ¿Quieres cargarla esta noche en las horas baratas ($van–$tot)? Entonces bastan unos $lo a $hi\u00A0kWh. Solo una estimación: la app no está vinculada a tu batería, no conoce el nivel real y no controla nada.";
@@ -8140,10 +8158,10 @@ class StringsEs extends Strings {
   // Cluster tester readyBy (30 Nov 2026): A-15 (kReadyBy) on the price.
   @override
   String klaarVoorPrijsDuurder(String naam, String tijd) =>
-      "$naam listo antes de ${_las(tijd)}: cuesta más que en el momento más barato.";
+      "$naam, para terminar antes de ${_las(tijd)}: cuesta más que en el momento más barato.";
   @override
   String klaarVoorPrijsPastNiet(String naam, String tijd) =>
-      "$naam listo antes de ${_las(tijd)}: no cabe. Sin esa hora de fin sí habría un momento.";
+      "$naam, para terminar antes de ${_las(tijd)}: no cabe. Sin esa hora de fin sí habría un momento.";
 
   // Tester kHouses, round 2 (30 Nov 2026): a link of a removed house.
   @override

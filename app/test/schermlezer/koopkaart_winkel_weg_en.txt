@@ -1,0 +1,15 @@
+[kop] Your free trial has ended
+[tekst] Stays free: today's sunniest moment.
+[tekst] Buy once and you also get:
+[tekst] Your plan with timer settings
+[tekst] Notifications
+[tekst] Tomorrow and the coming days
+[tekst] The widget
+[tekst] Car and water heater
+[tekst] You pay once, through Google Play. There are no recurring charges.
+[tekst] Not happy? You get your money back within 14 days. Send us a message via Settings → Help and info → Feedback & help.
+[tekst] The Play Store cannot be reached right now. Open the Play Store, check that you are signed in, then try again.
+[knop] Try again
+[knop; uitgeschakeld] Buy
+[knop] Bought before? Restore your purchase.
+[uitklapper] More about buying (hint: Collapsed)

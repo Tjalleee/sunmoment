@@ -354,13 +354,13 @@
       "high": 0.75,
       "currency": "PLN",
       "source": {
-        "name": "TAURON Dystrybucja, Taryfa dla usług dystrybucji energii elektrycznej na rok 2026 (archive)",
-        "url": "https://www.tauron-dystrybucja.pl/-/media/offer-documents/dystrybucja/archiwum-taryf/2026/taryfa-tauron-dystrybucja-2026.ashx",
+        "name": "TAURON Dystrybucja, Informacja o stawkach brutto usług dystrybucji (Taryfa na rok 2027)",
+        "url": "https://www.tauron-dystrybucja.pl/-/media/offer-documents/dystrybucja/aktualna-taryfa/stawki-brutto-w-grupach-g-na-rok-2027.ashx",
         "doc": "internal notes",
-        "checked": "2026-11-29"
+        "checked": "2026-12-24"
       },
       "review_by": "2027-04-25",
-      "note": "Export value is RCE × 1.23; Tauron G11 grid cost 0.357 PLN gross. Cross-check with a second distributor: Energa-Operator, Informacja o stawkach brutto, Taryfa 2026 (from 1 February 2026), opened 4 December 2026 (https://www.energa.pl/dam/jcr:3bbfdd70-d001-4439-8250-cb47f6a8c614/2026_02_01_informacja_o_stawkach_brutto_taryfa_eop_2026.pdf): G11 variable network rate 0.4287, quality rate 0.0408, OZE 8.98 and cogeneration 3.69 PLN/MWh, so about 0.48 PLN/kWh, some 0.12 above Tauron; the gap stays inside the 0.4-0.75 range. The factor 1.23: Ministerstwo Klimatu i Środowiska, 28.11.2024 (\"zmianę wartości depozytu prosumenckiego dotyczącego danego miesiąca kalendarzowego o współczynnik korekcyjny 1,23\"), https://www.gov.pl/web/klimat/parlament-przyjal-nowelizacje-ustawy-o-odnawialnych-zrodlach-energii (opened 2026-12-04). Link check 24 December 2026: the 2026 gross-rate sheet is gone (404; the 2027 sheet replaced it). The source is now the archived 2026 tariff itself (net rates, a scanned PDF): table 7.1 gives G11 variable network rate 0.2464 PLN/kWh net (0.3031 gross); the 0.357 gross total above was not recomputed from it, so \"checked\" stays. For 2027 (sheet of 2027): G11 0.2903 gross plus quality 0.044, OZE 0.0079, cogeneration 0.0042 = 0.3464 PLN/kWh gross."
+      "note": "Export value is RCE × 1.23; Tauron G11 grid cost 0.3464 PLN/kWh gross in 2027 (re-derived 24 December 2026 from Tauron's own 2027 gross-rate sheet, valid \"od 1 stycznia 2027 r. do 31 grudnia 2027 r.\": G11 variable network rate 0.2903 + quality rate 0.044 + OZE 0.0079 + cogeneration 0.0042 PLN/kWh; the fixed and capacity charges are per month, not per kWh; Tauron bills the net rates plus 23% VAT, so a bill can differ in the last digit). 2026 was 0.357 (old sheet, no longer online). Cross-check with a second distributor: Energa-Operator, Informacja o stawkach brutto, Taryfa 2026 (from 1 February 2026), opened 4 December 2026 (https://www.energa.pl/dam/jcr:3bbfdd70-d001-4439-8250-cb47f6a8c614/2026_02_01_informacja_o_stawkach_brutto_taryfa_eop_2026.pdf): G11 variable network rate 0.4287, quality rate 0.0408, OZE 8.98 and cogeneration 3.69 PLN/MWh, so about 0.48 PLN/kWh, some 0.12 above Tauron; the gap stays inside the 0.4-0.75 range. The factor 1.23: Ministerstwo Klimatu i Środowiska, 28.11.2024 (\"zmianę wartości depozytu prosumenckiego dotyczącego danego miesiąca kalendarzowego o współczynnik korekcyjny 1,23\"), https://www.gov.pl/web/klimat/parlament-przyjal-nowelizacje-ustawy-o-odnawialnych-zrodlach-energii (opened 2026-12-04). Link check 24 December 2026: the 2026 gross-rate sheet is gone (404); the archived 2026 tariff (net rates, a scanned PDF, https://www.tauron-dystrybucja.pl/-/media/offer-documents/dystrybucja/archiwum-taryf/2026/taryfa-tauron-dystrybucja-2026.ashx) gives a G11 variable network rate of 0.2464 PLN/kWh net (0.3031 gross); the 0.357 was never recomputed from it and is not used any more. Against 0.357 the 2027 grid part is about 0.01 PLN/kWh lower, small against the 0.4-0.75 range; Energa's 2026 figure (about 0.48) is some 0.13 above it. The energy price and RCE were not re-read for this check."
     },
     {
       "id": "gap-hu",
@@ -574,7 +574,7 @@
         "name": "Energy Commission / SEDA, Guidelines for Solar ATAP (GP/ST/No. 60/2025)",
         "url": "https://www.seda.gov.my/reportal/wp-content/uploads/2025/12/GUIDELINES-FOR-SOLAR-ACCELERATED.pdf",
         "doc": "internal notes",
-        "checked": "2026-11-29"
+        "checked": "2026-12-24"
       },
       "review_by": "2027-05-01",
       "note": "Solar ATAP: export credits the energy charge only; capacity + network 17.4 sen. Guidelines: for Domestic Consumers \"the unit price shall be based on the applicable Energy Charge\"; the credit \"cannot be used to offset the Automatic Fuel Adjustment (AFA)\". Peninsular Malaysia. Not Sabah (MY-12): Solar Rakyat Sabah credits kWh at the energy rate (everyone-nets-my-12), which overrides this amount there. Sarawak (MY-13) not known. Cluster kappa (29 November 2026): Solar ATAP is \"IN PENINSULAR MALAYSIA\" (title of the guidelines), so the amount is not for the towns and villages of Sarawak, Sabah and Labuan in the app (not_towns; Sabah nets: everyone-nets-my-12). For Sarawak no rule was found (Sarawak Energy gave 403): no amount there. Location facts (5 December 2026): also by state (not_adm: Sabah MY-12, Sarawak MY-13, Labuan MY-15), so a village there is left out by its GeoNames state as well.",
@@ -729,10 +729,10 @@
         "url": "https://www.dker.bg/uploads/reshenia/2026/res-c-8-2026.pdf",
         "official": true,
         "doc": "internal notes",
-        "checked": "2026-11-29"
+        "checked": "2026-12-24"
       },
       "review_by": "2027-05-01",
-      "note": "KEVR Ц-13 (day rate + grid, 20% VAT) against Ц-8 (€54.57/MWh, ≤30 kWp). Second source: https://www.dker.bg/uploads/reshenia/2026/res-c-13-2026.pdf (Ц-13: \"Дневна 0,09297\" EUR/kWh)."
+      "note": "KEVR Ц-13 (day rate + grid, 20% VAT) against Ц-8 (€54.57/MWh, ≤30 kWp). Second source: https://www.dker.bg/uploads/reshenia/2026/res-c-13-2026.pdf (Ц-13: \"Дневна 0,09297\" EUR/kWh). Both decisions read again on 24 December 2026: Ц-8 54,57 EUR/MWh (PV up to 30 kWp on roofs), Ц-13 0,09297 EUR/kWh from 01.07.2026."
     },
     {
       "id": "gap-sk",
@@ -851,7 +851,7 @@
       "source": {
         "name": "SERA, Support Schemes (ERRA, Istanbul 2024): net billing",
         "doc": "internal notes",
-        "checked": "2026-11-29",
+        "checked": "2026-12-24",
         "url": "https://erranet.org/wp-content/uploads/2024/03/Almutairi_Saudi-Arabia_Support-Schemes_Istanbul_2024.pdf"
       },
       "review_by": "2027-05-01",
@@ -869,7 +869,7 @@
         "name": "Saudi Energy Company, tariffs from 1 January 2027 (Saudi Gazette, 26 October 2026; ARY News, 27 October 2026)",
         "url": "https://saudigazette.com.sa/article/665754/saudi-arabia/saudi-arabia-announces-revised-electricity-water-and-wastewater-tariffs-effective-january-1-2027",
         "doc": "internal notes",
-        "checked": "2026-11-29"
+        "checked": "2026-12-24"
       },
       "review_by": "2027-02-01",
       "note": "Households: \"21 halalas per kWh, up from 18 halalas\" up to 6,000 kWh a month and 33 above, \"scheduled to take effect on January 1, 2027\". With 15% VAT minus the 7 halala net-billing credit: 0.17–0.31. Second source (29 November 2026): Saudi Gazette, \"21 halalas per kilowatt-hour (kWh) for monthly consumption ranging from 1 kWh to 6,000 kWh, rising to 33 halalas per kWh for consumption exceeding 6,000 kWh\"; residential fixed charge SR70 (20-99 A), SR80 (100-199 A), SR90 (200-299 A), SR100 (300 A and up). Not confirmed at the company's own page: the VAT and the credit of 7 halala in 2027 (ARY News: https://arynews.tv/saudi-arabia-announces-new-electricity-water-and-wastewater-charges). Review in January 2027."
@@ -885,7 +885,7 @@
         "name": "Energy (Net-Metering) Regulations, 2024 (Legal Notice 104 of 2024), reg. 10",
         "url": "https://www.epra.go.ke/sites/default/files/2024-11/LN104_2024.%20Net%20Metering%20Regulations.pdf",
         "doc": "internal notes",
-        "checked": "2026-11-29"
+        "checked": "2026-12-24"
       },
       "review_by": "2027-05-01",
       "note": "Reg. 10(3): \"The credit referred to in sub regulation shall be fifty percent of the exported unit.\" Reg. 10(6): unused credits \"forfeited at the end of the licensee's financial year\". Domestic systems at most 4 kW single phase, 10 kW three phase (reg. 6(1)(a)). Amount range unchanged (research of 1 November 2026; official page added from afrika.md of 29 November 2026)."
@@ -901,7 +901,7 @@
         "name": "ANRE, tarif de l'excédent 1 mars 2026 - 28 février 2027",
         "url": "https://anre.ma/actualites/lanre-fixe-le-tarif-de-lexcedent-de-lenergie-electrique-pour-la-periode-de-regulation-allant-du-1er-mars-2026-au-28-fevrier-2027/",
         "doc": "internal notes",
-        "checked": "2026-11-29"
+        "checked": "2026-12-24"
       },
       "review_by": "2027-03-01",
       "note": "Low-voltage households get no export tariff yet (ANRE): the gap is the avoided retail price (Redal, excl. VAT). ANRE: \"Le tarif applicable au réseau de la basse tension sera fixé par l'ANRE après la mise en place du cadre réglementaire et technique adéquat.\" The period ends on 28 February 2027. Redal, Grille tarifaire hors TVA (en vigueur depuis le 1er janvier 2023), opened 4 December 2026 (https://www.redal.ma/sites/g/files/dvc3366/files/document/2023/01/%D8%AC%D8%AF%D9%88%D9%84%20%D8%A7%D9%84%D8%AA%D8%B9%D8%B1%D9%8A%D9%81%D8%A9%202023%20.pdf): domestic Tranche 1 (1-100 kWh) 0,81476 to Tranche 6 (plus de 510 kWh) 1,47872 DH/kWh, so 0.81-1.48. Redal (Rabat-Salé) is the reference; other distributors not checked."
@@ -917,7 +917,7 @@
         "name": "ECB, Schedule of Approved Tariffs, City of Windhoek (valid from 09/2026)",
         "url": "https://www.ecb.org.na/wp-content/uploads/2026/09/CoW-2026.pdf",
         "doc": "internal notes",
-        "checked": "2026-11-29"
+        "checked": "2026-12-24"
       },
       "review_by": "2027-08-01",
       "note": "City of Windhoek from September 2026 (ECB schedule): residential postpaid 1.6616 and prepaid 2.4298 N$/kWh plus ECB levy 0.0212, NEF levy 0.0160 and local authority surcharge 0.1100 (residential zero-rated for VAT); NET METERING FLAT 1.2400 N$/kWh (\"Net metering tariffs will only be used to offset net metering customer's energy consumption\"). Gap 1.81–1.24 = 0.57 to 2.58–1.24 = 1.34. Other distributors not checked."
@@ -1264,7 +1264,7 @@
         "name": "Entergy Louisiana, Net Metering (Rider Schedule DG avoided cost $0.0259331/kWh)",
         "url": "https://www.entergylouisiana.com/net-metering",
         "doc": "internal notes",
-        "checked": "2026-11-29"
+        "checked": "2026-12-24"
       },
       "review_by": "2027-05-01",
       "note": "Systems after 31 December 2019: surplus \"credited on the customer's bill at the current Avoided Cost rate of $0.0259331 per kWh, effective April 1, 2025\" (updated yearly; the page still showed it on 29 November 2026). EIA Electric Power Monthly table 5.6.A: residential average Louisiana 13.33 ¢ (September 2026). Entergy Louisiana only."
@@ -1296,7 +1296,7 @@
         "name": "Jacana Energy, Residential pricing (electricity pricing order, 1 July 2026 to 30 June 2027)",
         "url": "https://jacanaenergy.com.au/residential/pricing",
         "doc": "internal notes",
-        "checked": "2026-11-29"
+        "checked": "2026-12-24"
       },
       "review_by": "2027-06-01",
       "note": "NT Government prices (\"set by the Northern Territory Government through the electricity pricing order\"), valid 1 July 2026 to 30 June 2027, incl. GST: flat 31.6788 c, time of use 25.8294 c (9–15 h) and 33.2165 c (other times). Feed-in: \"Anytime FiT\" 9.33 c; \"Super FiT\" 18.66 c from 15 to 21 h with a smart meter. Low end: 31.68 − 18.66; high end: 31.68 − 9.33."

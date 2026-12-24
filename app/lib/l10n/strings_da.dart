@@ -15,6 +15,24 @@ String _plural(num n, {required String one, required String other}) =>
 
 final class StringsDa extends Strings {
   @override
+  String zonAlleenStil(String van, String tot) =>
+      'Der er kun sol i de timer, hvor appen ikke planlægger noget ($van–$tot).';
+  @override
+  String besteKansGeenBeter({required bool isToday}) =>
+      'Det bliver nok ikke tydeligt mere solrigt ${isToday ? 'de næste dage' : 'efter i morgen'}.';
+  @override
+  String boilerZonderPanelenDal(String hours) =>
+      "Varmt vand: lad det varme op i dine billige timer ($hours).";
+  @override
+  String boilerZonderPanelenVenster(String window) =>
+      "Varmt vand: lad det varme op i de billigste timer ($window).";
+  @override
+  String get boilerZonderPanelen =>
+      "Varmt vand: lad det varme op i de billigste timer.";
+  @override
+  String get boilerVoetZonderPanelen =>
+      "Sæt ikke varmtvandsbeholderen under 60 °C.";
+  @override
   String vMeldingVervallen(String tijd) =>
       "Starten er flyttet: din besked kl. $tijd er annulleret.";
   @override
@@ -266,10 +284,10 @@ final class StringsDa extends Strings {
       today ? 'Nok sol i dag.' : 'Nok sol i morgen.';
   @override
   String boilerKlokDeels({required bool today}) =>
-      'Delvis sol ${today ? 'i dag' : 'i morgen'}: resten kommer fra nettet.';
+      'Delvis sol til varmtvandsbeholderen ${today ? 'i dag' : 'i morgen'}: resten kommer fra nettet.';
   @override
   String boilerKlokWeinig({required bool today}) =>
-      'Lidt sol ${today ? 'i dag' : 'i morgen'}: varmtvandsbeholderen varmer op med strøm fra nettet.';
+      'Lidt sol tilbage til varmtvandsbeholderen ${today ? 'i dag' : 'i morgen'}: den varmer op med strøm fra nettet.';
   @override
   String stapVan(int n, int total) => 'Trin $n af $total';
   @override
@@ -940,7 +958,7 @@ final class StringsDa extends Strings {
       "Brug SunMoment gratis";
   @override
   String get gratisVragenUitleg =>
-      "Alle fortjener at bruge deres egen sol eller billige timer klogt, også når der er stramt med pengene i en periode. Hver vask på egen solstrøm hjælper elnettet og overgangen til ren energi. Derfor kan du også bruge SunMoment gratis. Du får det hele på denne telefon, uden spørgsmål.";
+      "Alle fortjener at bruge deres egen sol eller billige timer klogt, også når der er stramt med pengene i en periode. Hver kWh egen solstrøm, du selv bruger, skal du ikke hente fra elnettet. Derfor kan du også bruge SunMoment gratis. Du får det hele på denne telefon, uden spørgsmål.";
   @override
   String get gratisVragenUitleg2 =>
       "Går det bedre senere? Så kan du altid købe eller give drikkepenge. Sådan hjælper du også andre, der ikke har råd.";
@@ -6902,11 +6920,11 @@ final class StringsDa extends Strings {
       ),
       (
         'Tørretumbler: røgalarm og rent filter',
-        'Ifølge Bolius er en røgalarm, der virker, det vigtigste mod brand. Rens tørretumblerens fnugfilter efter hver tur.',
+        'Ifølge Bolius kan en røgalarm, der virker, redde liv ved brand: test den jævnligt. Rens tørretumblerens fnugfilter efter hver tur.',
       ),
       (
-        'Timepris? Kun lidt ekstra at spare',
-        'De fleste danskere betaler en pris, der skifter hver time. Forbrugerrådet Tænk siger, at det kun sparer få øre pr. kWh på markedsprisen at flytte forbruget til billige timer, medmindre apparaterne tænder automatisk. Om vinteren gør nettariffen fra kl. 17:00 til 21:00 en langt større forskel.',
+        'Nettariffen skifter i løbet af døgnet',
+        'Forbrugerrådet Tænk: med fast eller variabel elpris skifter nettariffen stadig i løbet af døgnet. Om vinteren er den som regel højest fra kl. 17:00 til 21:00. Flyt det, du kan, til de billigste timer.',
       ),
       // Denmark weetjes editor (27 November 2026): researched facts with official sources.
       (
@@ -6946,8 +6964,8 @@ final class StringsDa extends Strings {
         'Ved udgangen af oktober 2026 var der 741.200 elbiler i Danmark: 24,9\u00A0% af alle personbiler. Næsten 9 ud af 10 ejes af husholdninger.',
       ),
       (
-        'Opladning af elbil: ingen forlængerledning',
-        'Sikkerhedsstyrelsen siger: ingen forlængerledning mellem bil og stikkontakt. Belast ikke en almindelig stikkontakt med mere end 6\u00A0A i længere tid. En ladegruppe med egen RCD laves af en autoriseret elinstallatør.',
+        'Elbil i stikkontakten: højst 6\u00A0A',
+        'En almindelig dansk stikkontakt kan kun tåle 6\u00A0A i længere tid, siger Sikkerhedsstyrelsen. Bedre: en ladegruppe med egen HPFI-afbryder, lavet af en autoriseret elinstallatør (Bolius).',
       ),
       (
         'Fradrag for montering af solceller eller varmepumpe',
@@ -7339,7 +7357,7 @@ final class StringsDa extends Strings {
   // UK, slow car charging with a capacity tariff, Tempo in France.
   @override
   String get contractOnbekend =>
-      'Du ved endnu ikke, hvordan du betaler for strøm. Derfor giver appen endnu ikke et tidspunkt. Se på din regning: står der to priser, har du billige timer.';
+      'Appen ved endnu ikke, hvordan du betaler for strøm. Derfor giver den endnu ikke et tidspunkt. Se på din regning: står der to priser, har du billige timer.';
   @override
   String ogBatterijCheck(String ah, int volt, String kwh) =>
       'Passer det? På et batteri står der ofte Ah. $ah\u00A0Ah ved $volt\u00A0V er $kwh\u00A0kWh.';

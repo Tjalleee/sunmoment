@@ -66,11 +66,11 @@
         "official": true,
         "name": "BOE, Circular 3/2020 CNMC, art. 7.3",
         "doc": "internal notes",
-        "checked": "2026-11-15",
+        "checked": "2026-12-24",
         "url": "https://www.boe.es/buscar/act.php?id=BOE-A-2020-1066"
       },
       "review_by": "2027-05-02",
-      "note": "Every connection up to 15 kW. Mon–Fri P1 10–14 and 18–22, P2 8–10, 14–18 and 22–24, P3 0–8; weekend and national holidays P3 all day."
+      "note": "Every connection up to 15 kW. Mon–Fri P1 10–14 and 18–22, P2 8–10, 14–18 and 22–24, P3 0–8; weekend and national holidays P3 all day. Read again 24 December 2026 (BOE, consolidated text): \"Se consideran como horas del periodo 3 (valle) todas las horas de los sábados, domingos, el 6 de enero y los días festivos de ámbito nacional\"."
     },
     {
       "id": "es_20td_ceuta",
@@ -136,11 +136,11 @@
         "official": true,
         "name": "BOE, Circular 3/2020 CNMC, art. 7.3",
         "doc": "internal notes",
-        "checked": "2026-11-15",
+        "checked": "2026-12-24",
         "url": "https://www.boe.es/buscar/act.php?id=BOE-A-2020-1066"
       },
       "review_by": "2027-05-02",
-      "note": "Ceuta and Melilla: the peak hours an hour later."
+      "note": "Ceuta and Melilla: the peak hours an hour later. BOE, read 24 December 2026: \"Ceuta y Melilla\" P1 11–15 and 19–23, P2 8–11, 15–19 and 23–24, P3 0–8."
     },
     {
       "id": "it_f123",
@@ -216,11 +216,11 @@
         "official": true,
         "name": "ARERA, Fasce orarie",
         "doc": "internal notes",
-        "checked": "2026-11-15",
+        "checked": "2026-12-24",
         "url": "https://www.arera.it/atlante-per-il-consumatore/elettricita/il-mercato-dellenergia/le-offerte-commerciali/cosa-sono-i-prezzi-per-fasce"
       },
       "review_by": "2027-05-02",
-      "note": "F1 Mon–Fri 8–19; F2 Mon–Fri 7–8 and 19–23, Sat 7–23; F3 Mon–Sat 0–7 and 23–24, Sunday and holidays."
+      "note": "F1 Mon–Fri 8–19; F2 Mon–Fri 7–8 and 19–23, Sat 7–23; F3 Mon–Sat 0–7 and 23–24, Sunday and holidays. ARERA page read again 24 December 2026: \"Fascia F1: dalle 8 alle 19 nei giorni dal lunedì al venerdì, escluse le festività nazionali\"; the same F2 and F3."
     },
     {
       "id": "it_f1f23",
@@ -274,11 +274,11 @@
         "official": true,
         "name": "ARERA, Fasce orarie",
         "doc": "internal notes",
-        "checked": "2026-11-15",
+        "checked": "2026-12-24",
         "url": "https://www.arera.it/atlante-per-il-consumatore/elettricita/il-mercato-dellenergia/le-offerte-commerciali/cosa-sono-i-prezzi-per-fasce"
       },
       "review_by": "2027-05-02",
-      "note": "Households \"in tutela\": F23 = F2 + F3."
+      "note": "Households \"in tutela\": F23 = F2 + F3. ARERA, read 24 December 2026: \"la fascia F23, che ricomprende le ore che vanno dalle 19 alle 8 nei giorni dal lunedì al venerdì e tutte le ore dei giorni di sabato, domenica e festività nazionali\"."
     },
     {
       "id": "pt_bi",
@@ -904,7 +904,7 @@
         "name": "OEB, Electricity rates",
         "url": "https://www.oeb.ca/consumer-information-and-protection/electricity-rates",
         "doc": "internal notes",
-        "checked": "2026-11-29"
+        "checked": "2026-12-24"
       },
       "review_by": "2027-10-15",
       "note": "Winter 1 November to 30 April: on-peak Mon–Fri 7–11 and 17–19, mid-peak 11–17; summer the other way round; off-peak 19–7, weekends and holidays. Prices from 1 November 2026 to 31 October 2027; the OEB sets them once a year on 1 November (\"The Ontario Energy Board sets rates once a year on November 1.\"; Hydro One: \"Effective November 1, 2026 to October 31, 2027\")."
@@ -1004,7 +1004,7 @@
         "name": "OEB, Electricity rates",
         "url": "https://www.oeb.ca/consumer-information-and-protection/electricity-rates",
         "doc": "internal notes",
-        "checked": "2026-11-29"
+        "checked": "2026-12-24"
       },
       "review_by": "2027-10-15",
       "note": "23–7 every day ultra-low; on-peak Mon–Fri 16–21; weekends and holidays 7–23 \"Weekend Off-Peak\"; the other weekday hours mid-peak. Prices 3.7 / 9.1 / 14.6 / 37.7 ¢ from 1 November 2026 to 31 October 2027 (OEB; Hydro One, https://www.hydroone.com/rates-and-billing/rates-and-charges/electricity-pricing-and-costs, checked 29 November 2026)."
@@ -1058,7 +1058,7 @@
         "name": "Energy Made Easy (AER), Solar Sharer Offer: what you need to know",
         "url": "https://www.energymadeeasy.gov.au/hot-topics/solar-sharer-offer-what-you-need-to-know",
         "doc": "internal notes",
-        "checked": "2026-11-29"
+        "checked": "2026-12-24"
       },
       "review_by": "2027-05-15",
       "note": "Three free hours every day, 11–14, from 1 July 2026: New South Wales and south-east Queensland (AER) and, by the QCA decision, regional Queensland too (tariff 12F, \"the same tariff structure, rates and conditions as the SSO determined by the AER for SEQ\"). \"Customers can receive up to 24 kWh of electricity per day free of charge during this period\"; above it the day rate. The regulated version has a peak 16–21 (44.456 c/kWh without GST) and a night rate; the app counts the other hours as the user's one price. Opt-in, advanced digital meter. The AER may adjust the offer from 1 July 2027. Cluster kappa (29 November 2026): Queensland has its own rule (au_sharer_qld, with the peak 16–21 of the QCA decision). Energy Made Easy (re-read 29 November 2026): \"the first 24 kilowatt-hours (kWh) of electricity you use is free\"; \"If you use more than this in the free period, the extra usage is charged at a set rate. That set rate will be the cheapest rate charged for usage at other times of the day.\"; \"Outside the free period: electricity is charged at elevated time-of-use rates (for example, peak, shoulder or off-peak)\". The hours of those rates in New South Wales were not opened (aer.gov.au refused the connection), so here only the free hours.",
@@ -1119,7 +1119,7 @@
         "name": "QCA, Solar sharer offer for regional Queensland, decision notice of 30 June 2026 (tariff 12F)",
         "url": "https://www.qca.org.au/wp-content/uploads/2025/12/sso-final-determination-june-2026.pdf",
         "doc": "internal notes",
-        "checked": "2026-11-29"
+        "checked": "2026-12-24"
       },
       "review_by": "2027-05-15",
       "note": "Queensland (south-east by the AER, regional by the QCA, the same structure). QCA, Table 1 (re-read 29 November 2026): \"The SSO includes a free usage period between 11 am and 2 pm. Customers can receive up to 24 kWh of electricity per day free of charge during this period.\"; \"Once a customer has consumed 24 kWh during the free usage period, any additional consumption between 11 am and 2 pm is charged at the day period rate.\"; \"Day period usage charge (2 pm – 4 pm and usage above the cap) 7.365 c/kWh\"; \"Peak period usage charge (4 pm – 9 pm) 44.456 c/kWh\"; \"Night period usage charge (all other times) 24.011 c/kWh\" (GST-exclusive); \"Tariff 12F adopts the same tariff structure, rates and conditions as the SSO determined by the AER for SEQ.\" Rows: free 11–14 (low), peak 16–21 (peak), the rest mid (the day period 14–16 is cheaper than the night, but both are the \"other hours\" here, so the summary stays the free hours). No prices in the app besides the free hours: retailers set their own SSO prices; the user types the peak price, or the one price counts for it too (core/tariff.dart). Since 29 November 2026 a rule of its own; before, au_sharer_nsw held in Queensland too (stored choices move, kPresetMoved).",
@@ -1365,11 +1365,11 @@
       "source": {
         "name": "Stedin, Wanneer geldt het laagtarief; Liander",
         "doc": "internal notes",
-        "checked": "2026-11-15",
+        "checked": "2026-12-24",
         "url": "https://www.stedin.net/klantenservice/veelgestelde-vragen/wanneer-geldt-het-laagtarief"
       },
       "review_by": "2027-05-02",
-      "note": "As most grid operators have it: working days 23:00–07:00, the weekend from Friday 23:00 to Monday 07:00, and the holidays; \"meestal\" (Liander: in some regions it differs). A proposal the user confirms. Enexis (own page, 4 December 2026): the same hours in Groningen, Drenthe and Overijssel; in Noord-Brabant and Limburg from 21:00 (nl_dubbel_zuid)."
+      "note": "As most grid operators have it: working days 23:00–07:00, the weekend from Friday 23:00 to Monday 07:00, and the holidays; \"meestal\" (Liander: in some regions it differs). A proposal the user confirms. Stedin, read again 24 December 2026: \"Op werkdagen tussen 23:00 uur en 07:00 uur\", \"In het weekend van vrijdag 23.00 uur tot maandag 07.00 uur\" and nine holidays. Enexis (own page, 4 December 2026): the same hours in Groningen, Drenthe and Overijssel; in Noord-Brabant and Limburg from 21:00 (nl_dubbel_zuid)."
     },
     {
       "id": "nl_dubbel_zuid",
@@ -1585,11 +1585,11 @@
         "name": "4/2011. (I. 31.) NFM rendelet, 1. melléklet (net.jogtar.hu, hatály 2026.VIII.29.–)",
         "url": "https://net.jogtar.hu/jogszabaly?docid=a1100004.nfm",
         "doc": "internal notes",
-        "checked": "2026-11-29",
+        "checked": "2026-12-24",
         "official": true
       },
       "review_by": "2027-06-01",
-      "note": "Annex 1: völgyidőszak \"22–06 óra között\" (téli időszámítás) and \"23–07 óra között\" (nyári időszámítás); \"Nem munkanapnak számító napokon a csúcsidőszak is völgyidőszaknak minősül.\" Summer time (nyári időszámítás) runs from the last Sunday of March to the last Sunday of October (EU Directive 2000/84/EC). So April–September use 23–07, November–February 22–06; in March and October, which hold both clock times, only 23–06 is cheap in both (the safe side). Holidays: the set \"hu\" (Mt. 102. §, munkaszüneti nap), off-peak all day. Whether Saturday is a non-working day (\"nem munkanap\") was not confirmed, so Saturday counts as a working day here (the safe side; rule book import of 29 November 2026): check with the supplier. Only with an A2 meter; the regulated price holds up to 2523 kWh a year per tariff.",
+      "note": "Annex 1: völgyidőszak \"22–06 óra között\" (téli időszámítás) and \"23–07 óra között\" (nyári időszámítás); \"Nem munkanapnak számító napokon a csúcsidőszak is völgyidőszaknak minősül.\" Summer time (nyári időszámítás) runs from the last Sunday of March to the last Sunday of October (EU Directive 2000/84/EC). So April–September use 23–07, November–February 22–06; in March and October, which hold both clock times, only 23–06 is cheap in both (the safe side). Holidays: the set \"hu\" (Mt. 102. §, munkaszüneti nap), off-peak all day. Whether Saturday is a non-working day (\"nem munkanap\") was not confirmed, so Saturday counts as a working day here (the safe side; rule book import of 29 November 2026): check with the supplier. Only with an A2 meter; the regulated price holds up to 2523 kWh a year per tariff. Read again on 24 December 2026, also the version in force from 1 January 2027 (timeshift=20270101): the same völgyidőszak hours and the same 2523 kWh limit.",
       "holidays": "hu"
     },
     {
@@ -1751,10 +1751,10 @@
         "name": "Elektrilevi, võrguteenuse hinnakiri (kehtib alates 1. juuni 2026)",
         "url": "https://public-docs.elektrilevi.ee/2/7/vorguteenuse_kehtiv_hinnakiri_71ed51b53d.pdf",
         "doc": "internal notes",
-        "checked": "2026-11-29"
+        "checked": "2026-12-24"
       },
       "review_by": "2027-03-01",
-      "note": "\"Päevahind … kehtib esmaspäevast reedeni, v.a riiklik püha kell 7.00-22.00\"; \"Ööhind … kehtib tööpäevadel kell 22.00-7.00 ja laupäevadel, pühapäeval ning riiklikul pühal\". Grid fee Võrk 2: day 6.07, night 3.51 c/kWh excl. VAT; the same in the price list from 1 February 2027 (https://public-docs.elektrilevi.ee/2/7/vorguteenuse_hinnakiri_alates_01_02_2027_0bdb09e311.pdf). Only Elektrilevi (the largest grid company), not other grid companies. Holidays: the set \"ee\" (PTS § 2), night price all day.",
+      "note": "\"Päevahind … kehtib esmaspäevast reedeni, v.a riiklik püha kell 7.00-22.00\"; \"Ööhind … kehtib tööpäevadel kell 22.00-7.00 ja laupäevadel, pühapäeval ning riiklikul pühal\" (price list \"Kehtib alates 1. juuni 2026\", read again 24 December 2026: the same hours). Grid fee Võrk 2: day 6.07, night 3.51 c/kWh excl. VAT; the same in the price list from 1 February 2027 (https://public-docs.elektrilevi.ee/2/7/vorguteenuse_hinnakiri_alates_01_02_2027_0bdb09e311.pdf). Only Elektrilevi (the largest grid company), not other grid companies. Holidays: the set \"ee\" (PTS § 2), night price all day.",
       "holidays": "ee"
     },
     {
@@ -1862,10 +1862,10 @@
         "name": "Premier Energy, Informații privind prețurile diferențiate",
         "url": "https://premierenergy.md/informatii-privind-preturile-diferentiate/",
         "doc": "internal notes",
-        "checked": "2026-11-29"
+        "checked": "2026-12-24"
       },
       "review_by": "2027-05-01",
-      "note": "Approved by ANRE, \"au intrat în vigoare în data de 2 aprilie 2026\". \"Interval orar cu preț redus (23:00 – 07:00)\": 294 bani/kWh; \"(7:00 – 23:00)\": 375 bani/kWh (joasă tensiune), the same in winter and summer. Optional, needs a meter that records per interval; 12 months before switching back (Legea Nr. 164 din 26.06.2025). Page of the largest supplier; the northern supplier not checked."
+      "note": "Approved by ANRE; the page read on 24 December 2026 says the current prices \"au intrat în vigoare în data de 27 noiembrie 2026\" (before: 2 April 2026, 294 and 375 bani/kWh). \"Interval orar cu preț redus (23:00 – 07:00)\": 396 bani/kWh; \"Interval orar cu preț mărit (7:00 – 23:00)\": 477 bani/kWh (joasă tensiune), \"cu 19 de bani mai mult față de prețul universal\" (4,58 lei/kWh); the same in winter and summer. The hours did not change. Optional, needs a meter that records per interval; 12 months before switching back (Legea Nr. 164 din 26.06.2025). Page of the largest supplier; the northern supplier not checked."
     },
     {
       "id": "mk_nt",
@@ -1921,10 +1921,10 @@
         "name": "EVN Home, Фактури (Invoices)",
         "url": "https://www.evn.mk/Invoices.aspx",
         "doc": "internal notes",
-        "checked": "2026-11-29"
+        "checked": "2026-12-24"
       },
       "review_by": "2027-03-01",
-      "note": "\"Ниската тарифа е од 13:00 до 15:00 часот и од 22:00 до 07:00 часот секој ден, како и од 22:00 часот (сабота) до 07:00 часот (понеделник) преку викенд.\" Low tariff 2.1893 den/kWh; high-tariff use is billed in blocks per 30 days (0–210, 211–630, 631–1050, above 1051 kWh: 4.7074 to 19.1904 den), so shifting to low hours also lowers the block (https://www.evn.mk/AboutInvoices/TariffSystem.aspx). Universal supplier, prices set by the regulator (ERC)."
+      "note": "\"Ниската тарифа е од 13:00 до 15:00 часот и од 22:00 до 07:00 часот секој ден, како и од 22:00 часот (сабота) до 07:00 часот (понеделник) преку викенд.\" Low tariff 2.1893 den/kWh; high-tariff use is billed in blocks per 30 days (0–210, 211–630, 631–1050, above 1051 kWh: 4.7074 to 19.1904 den), so shifting to low hours also lowers the block (https://www.evn.mk/AboutInvoices/TariffSystem.aspx). Universal supplier, prices set by the regulator (ERC). Read again 24 December 2026 (English page): the same hours and prices, \"applied starting from 01.01.2026\"."
     },
     {
       "id": "th_tou",
@@ -2226,7 +2226,7 @@
         "name": "myTNB, Tariff (Time of Use)",
         "url": "https://www.mytnb.com.my/tariff",
         "doc": "internal notes",
-        "checked": "2026-11-29"
+        "checked": "2026-12-24"
       },
       "review_by": "2027-06-01",
       "note": "TNB: \"On Monday to Friday Peak : 2 PM to 10 PM Off-Peak : 10 PM to 2 PM On Saturday and Sunday Off-Peak throughout the day (24 hours)\" plus 15 selected public holidays (no Malaysian holiday set in the app: counted as working days). Peninsular Malaysia only (TNB): not in the towns of Sabah (SESB) and Sarawak (Sarawak Energy), deelgebieden.md. Voluntary, smart meter needed. Energy charge peak 28.52 / off-peak 24.43 sen up to 1,500 kWh (TNB news clip of The Sun, 4 Jul 2025): no prices given here. Cluster kappa (29 November 2026): also not in the villages of Sarawak, Sabah and Labuan in the app."
@@ -2690,7 +2690,7 @@
         "name": "Eskom, Tariffs and Charges Booklet 2026/2027 (Homeflex p. 28, Gen-offset p. 43, TOU periods Appendix A p. 45)",
         "url": "https://www.eskom.co.za/distribution/wp-content/uploads/2026/07/Eskom-Tariff-booklet_Final.pdf",
         "doc": "internal notes",
-        "checked": "2026-11-29"
+        "checked": "2026-12-24"
       },
       "review_by": "2027-03-15",
       "note": "Only households supplied directly by Eskom on Homeflex (mandatory for grid-tied solar: \"For grid-tied generation a TOU tariff is mandatory.\"); never chosen at once. High-demand season June–August: weekdays peak 06–08 and 17–20, standard 08–17 and 20–22, off-peak 22–06; Saturday standard 07–12 and 17–19; Sunday standard 17–19. Low-demand season September–May: weekdays peak 07–09 and 18–21, standard 06–07, 09–18 and 21–22; Saturday standard 07–12 and 18–20; Sunday standard 18–20; rest off-peak. Hours read from the TOU wheels (Appendix A, p. 45). Public holidays: \"treated as the day of the week on which it falls\" (p. 45 of the PDF, holiday rules). Prices: energy charge incl. VAT (847.10/259.19/190.83 and 394.55/245.51/190.83 c/kWh) plus the per-kWh network demand 32.98, legacy 28.50 and ancillary 0.52 c; fixed daily charges not included. Eskom changes prices every 1 April (NERSA: +8.83% announced for 1 April 2027, SAnews 9 February 2026)."
@@ -2960,7 +2960,7 @@
         "name": "APS, Solar Transition (rate plan options for solar customers)",
         "url": "https://www.aps.com/en/Residential/Service-Plans/Understanding-Solar/Solar-Transition",
         "doc": "internal notes",
-        "checked": "2026-11-29"
+        "checked": "2026-12-24"
       },
       "review_by": "2027-05-01",
       "note": "\"As a solar customer, you can choose one of these: Time-of-Use 4pm-7pm Weekdays; Time-of-Use 4pm-7pm Weekdays with Demand Charge; EV Overnight Charging 11pm-5am Weekdays\". Hours from the plan name only; the tariff sheet (holidays, seasons) not opened. No prices."
@@ -3074,7 +3074,7 @@
         "name": "Jacana Energy, Residential pricing (electricity pricing order, 1 July 2026 to 30 June 2027)",
         "url": "https://jacanaenergy.com.au/residential/pricing",
         "doc": "internal notes",
-        "checked": "2026-11-29"
+        "checked": "2026-12-24"
       },
       "review_by": "2027-06-01",
       "note": "\"Best suited if you mostly use electricity between 9am to 3pm daily. You will need to have a smart meter before signing up to a time of use tariff.\" Incl. GST: 25.8294 c (9am-3pm daily), 30.19681 c ex GST / 33.2165 c (all other times). Prices set by the NT Government's electricity pricing order. Opt-in."
@@ -4422,7 +4422,7 @@
         "name": "Agencija za energijo, Akt o spremembah in dopolnitvah Akta o metodologiji za obračunavanje omrežnine za elektrooperaterje (29 September 2025), Priloga 2, poglavje 3",
         "url": "https://www.agen-rs.si/documents/10926/554036/Sprejeti+akt_20251006/893bdb24-a92b-4596-a044-df93eb81b186",
         "doc": "internal notes",
-        "checked": "2026-11-29"
+        "checked": "2026-12-24"
       },
       "review_by": "2027-06-01",
       "note": "Grid charge (omrežnina), not the energy price; national, for everyone who takes power from the grid. Act, art. 8: the amended chapter 3 of Annex 2 \"se začne uporabljati 1. januarja 2027\". Hour table in the act: higher season (November–February), working day 0–5 block 3, 6–11 block 1, 12–16 block 2, 17–19 block 1, 20–21 block 2, 22–23 block 3; non-working day 4, 3, 4, 3, 4 (0–6, 6–12, 12–17, 17–22, 22–24). Lower season, working day 0–6 5, 6–12 3, 12–17 4, 17–22 3, 22–24 5; non-working day 5, 4, 5, 4, 5. Same as URO (https://www.uro.si/prenova-omre%C5%BEnine/%C4%8Dasovni-bloki/2027). Bands are ranked within each season: higher season 1 peak, 2 mid, 3 offPeak, 4 low; lower season 3 mid, 4 offPeak, 5 low. Public holidays count as non-working days: the set \"si\" (dela prosti dnevi). 2026 hours differ: no period before 2027-01-01. Rule dates 2027 only (the table of the act is for 2027): before and after, no preset, never the dear-side fallback.",

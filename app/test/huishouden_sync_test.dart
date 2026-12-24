@@ -226,6 +226,33 @@ void main() {
     expect(p!['entries'], ['${day(0)}|wasmachine']);
   });
 
+  test('a housemate block of another form does not stop the sync',
+      () async {
+    final server = FakeServer();
+    Phone(_settings()).use();
+    final h = await startHousehold();
+    final b = Household.join(h.pairingCode)!;
+    final c = Household.join(h.pairingCode)!;
+    server.store[h.id] = {
+      // Lists and maps in another form (a newer version, a broken block).
+      b.deviceId: await seal(h, b.deviceId, {
+        'v': 1,
+        'entries': {'${day(0)}|wasmachine': true},
+        'kwh': ['vaatwasser'],
+      }),
+      c.deviceId: await seal(h, c.deviceId, {
+        'v': 1,
+        'entries': ['${day(0)}|vaatwasser'],
+        'kwh': {},
+      }),
+    };
+    final r = await sync(server);
+    expect(r!.ok, isTrue);
+    // This phone published, and the other housemate's run came in.
+    expect(server.store[h.id]!.containsKey(h.deviceId), isTrue);
+    expect((await SunLog.load()).entries, ['${day(0)}|vaatwasser']);
+  });
+
   test('a full household, a block too big, no network: said so', () async {
     final a = Phone(_settings());
     a.use();

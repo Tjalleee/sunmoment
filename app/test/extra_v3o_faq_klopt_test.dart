@@ -71,8 +71,8 @@ void main() {
   });
 
   test('"Mijn energie-app noemt andere uren of prijzen": no Dutch hourly '
-      'prices in the app, and the own price field in euro and Danish kroner '
-      'only', () {
+      'prices in the app, and no own price field for the hourly prices the '
+      'app has now', () {
     expect(kNlPrices, isFalse,
         reason: 'with Dutch hourly prices the answer must change');
     expect(kPriceEstimate, isFalse);
@@ -88,7 +88,48 @@ void main() {
     expect(priceZoneFor(nl), isNull);
     final a = _answers('Mijn energie-app noemt andere uren of prijzen');
     expect(a.first, contains('Nederlandse uurprijzen zitten nog niet in de app'));
+    // The own price per kWh is only for hourly prices in EUR or DKK.
+    // Since 24 December 2026 every European zone is off (Energinet,
+    // kNlPrices, the estimate), so the app has hourly prices only outside
+    // Europe, none of them in EUR or DKK: the answer says it cannot yet.
     expect(allInCurrencies, {'EUR', 'DKK'});
-    expect(a.join(' '), contains('in euro of Deense kronen'));
+    expect(kEnerginetPrices, isFalse);
+    energinetPricesEnabled = kEnerginetPrices;
+    for (final z in PriceZone.values) {
+      if (z.europeanDay) {
+        expect(z.energinetBased || z == PriceZone.nl, isTrue, reason: z.name);
+      } else {
+        expect(allInCurrencies, isNot(contains(z.currency)), reason: z.name);
+      }
+    }
+    expect(a.join(' '), isNot(contains('in euro of Deense kronen')));
+    expect(a.join(' '), contains('allemaal buiten Europa, kan dat nog niet'));
+  });
+
+  test('"Mijn energie-app noemt andere uren of prijzen": hourly prices in '
+      'Germany, Luxembourg, Denmark, Sweden and Norway stopped, in every '
+      'language', () {
+    expect(kEnerginetPrices, isFalse,
+        reason: 'with Energinet prices back the answer must change');
+    energinetPricesEnabled = kEnerginetPrices;
+    for (final c in [Country.de, Country.lu, Country.dk]) {
+      final p = c.defaultPlace;
+      final s = Settings(
+          language: AppLanguage.nl,
+          country: c,
+          placeName: p.name,
+          lat: p.lat,
+          lon: p.lon);
+      expect(priceZoneFor(s), isNull, reason: c.name);
+      expect(energinetPricesStopped(s), isTrue, reason: c.name);
+    }
+    expect(_answers('Mijn energie-app noemt andere uren of prijzen'),
+        contains(startsWith('Had je uurprijzen in Duitsland, Luxemburg, '
+            'Denemarken, Zweden of Noorwegen?')));
+    final i = _index('Mijn energie-app noemt andere uren of prijzen');
+    final n = faqByLanguage[AppLanguage.nl]![i].$2.length;
+    for (final MapEntry(key: l, value: faq) in faqByLanguage.entries) {
+      expect(faq[i].$2, hasLength(n), reason: '$l');
+    }
   });
 }

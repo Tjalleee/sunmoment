@@ -18,6 +18,24 @@ String _plural(num n, {required String one, required String other}) =>
 /// washing-machine displays); "op eigen zon" is "con il tuo sole".
 class StringsIt extends Strings {
   @override
+  String zonAlleenStil(String van, String tot) =>
+      'C’è sole solo nelle ore in cui l’app non pianifica nulla ($van–$tot).';
+  @override
+  String besteKansGeenBeter({required bool isToday}) =>
+      'Probabilmente non ci sarà molto più sole ${isToday ? 'nei prossimi giorni' : 'nei giorni successivi'}.';
+  @override
+  String boilerZonderPanelenDal(String hours) =>
+      "Scaldabagno: lascialo scaldare nelle tue ore economiche ($hours).";
+  @override
+  String boilerZonderPanelenVenster(String window) =>
+      "Scaldabagno: lascialo scaldare nelle ore più economiche ($window).";
+  @override
+  String get boilerZonderPanelen =>
+      "Scaldabagno: lascialo scaldare nelle ore più economiche.";
+  @override
+  String get boilerVoetZonderPanelen =>
+      "Non impostare lo scaldabagno sotto i 60 °C.";
+  @override
   String vMeldingVervallen(String tijd) =>
       "La partenza è cambiata: la notifica delle $tijd è stata annullata.";
   @override
@@ -297,10 +315,10 @@ class StringsIt extends Strings {
       today ? 'Abbastanza sole oggi.' : 'Abbastanza sole domani.';
   @override
   String boilerKlokDeels({required bool today}) =>
-      'Un po’ di sole ${today ? 'oggi' : 'domani'}: il resto viene dalla rete.';
+      'Un po’ di sole per lo scaldabagno ${today ? 'oggi' : 'domani'}: il resto viene dalla rete.';
   @override
   String boilerKlokWeinig({required bool today}) =>
-      'Poco sole ${today ? 'oggi' : 'domani'}: lo scaldabagno usa corrente dalla rete.';
+      'Resta poco sole per lo scaldabagno ${today ? 'oggi' : 'domani'}: usa corrente dalla rete.';
   @override
   String stapVan(int n, int total) => 'Passo $n di $total';
   @override
@@ -940,7 +958,7 @@ class StringsIt extends Strings {
       "Usare SunMoment gratis";
   @override
   String get gratisVragenUitleg =>
-      "Tutti meritano di usare con intelligenza il proprio sole o le ore economiche, anche quando per un periodo i soldi scarseggiano. Ogni lavatrice fatta con la tua energia solare aiuta la rete elettrica e il passaggio all’energia pulita. Per questo puoi usare SunMoment anche gratis. Hai accesso a tutto su questo telefono, senza che ti chiediamo nulla.";
+      "Tutti meritano di usare con intelligenza il proprio sole o le ore economiche, anche quando per un periodo i soldi scarseggiano. Ogni kWh della tua energia solare che usi tu è un kWh che non prendi dalla rete. Per questo puoi usare SunMoment anche gratis. Hai accesso a tutto su questo telefono, senza che ti chiediamo nulla.";
   @override
   String get gratisVragenUitleg2 =>
       "Più avanti le cose vanno meglio? Puoi sempre acquistare la versione completa o lasciare una mancia. Così aiuti anche chi non può permettersela.";
@@ -3998,8 +4016,8 @@ class StringsIt extends Strings {
   @override
   String prijsNietNiemand(String naam, {bool isToday = true}) =>
       (isToday
-          ? '$naam: oggi non c’è nessuno a casa per accenderlo.'
-          : '$naam: domani non c’è nessuno a casa per accenderlo.');
+          ? '$naam: oggi non c’è nessuno a casa per accendere l’elettrodomestico.'
+          : '$naam: domani non c’è nessuno a casa per accendere l’elettrodomestico.');
   @override
   String prijsNietWakker(String naam, String van, String tot,
       {bool isToday = true}) =>
@@ -6906,11 +6924,11 @@ class StringsIt extends Strings {
       ),
       (
         'Asciugatrice: rilevatore di fumo e filtro pulito',
-        'Secondo Bolius, un rilevatore di fumo funzionante è la cosa più importante contro gli incendi. Pulisci il filtro dell’asciugatrice dopo ogni ciclo.',
+        'Secondo Bolius, un rilevatore di fumo funzionante può salvare vite in caso di incendio: provalo spesso. Pulisci il filtro dell’asciugatrice dopo ogni ciclo.',
       ),
       (
-        'Prezzo orario? Piccoli risparmi in più',
-        'La maggior parte dei danesi paga un prezzo che cambia ogni ora. Secondo Forbrugerrådet Tænk, spostare i consumi nelle ore economiche fa risparmiare solo pochi øre per kWh sul prezzo di mercato, a meno che gli elettrodomestici non si accendano da soli. In inverno la tariffa di rete dalle 17:00 alle 21:00 fa una differenza molto più grande.',
+        'La tariffa di rete cambia durante il giorno',
+        'Secondo Forbrugerrådet Tænk, la tariffa di rete cambia durante il giorno, con prezzo fisso o variabile. In inverno di solito è più alta dalle 17:00 alle 21:00. Sposta quello che puoi nelle ore più economiche.',
       ),
       // Denmark weetjes editor (27 November 2026): researched facts with official sources.
       (
@@ -6950,8 +6968,8 @@ class StringsIt extends Strings {
         'A fine ottobre 2026 in Danimarca c’erano 741.200 auto elettriche: il 24,9% di tutte le auto. Quasi 9 su 10 sono di famiglie.',
       ),
       (
-        'Ricaricare l’auto a casa: niente prolunga',
-        'Secondo Sikkerhedsstyrelsen non è ammessa una prolunga tra auto e presa. Non caricare a lungo una presa normale con più di 6\u00A0A. Un circuito di ricarica con il suo differenziale lo posa un elettricista autorizzato.',
+        'Auto su una presa: al massimo 6\u00A0A',
+        'Una normale presa danese regge a lungo solo 6\u00A0A, dice Sikkerhedsstyrelsen. Meglio: un circuito di ricarica con il suo differenziale, posato da un elettricista autorizzato (Bolius).',
       ),
       (
         'Detrazione per installare pannelli o pompa di calore',
@@ -7348,7 +7366,7 @@ class StringsIt extends Strings {
   // UK, slow car charging with a capacity tariff, Tempo in France.
   @override
   String get contractOnbekend =>
-      'Non sai ancora come paghi la corrente. Per questo l’app non dà ancora un orario. Guarda la bolletta: se ci sono due prezzi, hai fasce più economiche.';
+      'L’app non sa ancora come paghi la corrente. Per questo non dà ancora un orario. Guarda la bolletta: se ci sono due prezzi, hai fasce più economiche.';
   @override
   String ogBatterijCheck(String ah, int volt, String kwh) =>
       'È giusto? Sulla batteria spesso c’è scritto Ah. $ah\u00A0Ah a $volt\u00A0V sono $kwh\u00A0kWh.';
@@ -7705,7 +7723,7 @@ class StringsIt extends Strings {
       'Lo imposti più tardi? Scegli l’impostazione che lo fa finire verso le $tijd.';
   @override
   String avondLaatRond(String name, String tijd) =>
-      '$name: fallo partire domani verso le $tijd.';
+      '$name: avvio domani verso le $tijd.';
   @override
   String get prijsVanafKosten =>
       'Cambiano anche i costi di immissione? Modificali tu quel giorno.';
@@ -7935,10 +7953,10 @@ class StringsIt extends Strings {
       "Nessun orario fisso";
   @override
   String klaarVoorKost(String naam, String tijd, String kwh) =>
-      "$naam pronto entro le $tijd: circa $kwh di sole tuo in meno rispetto al momento migliore.";
+      "$naam, per finire entro le $tijd: circa $kwh di sole tuo in meno rispetto al momento migliore.";
   @override
   String klaarVoorPastNiet(String naam, String tijd) =>
-      "$naam pronto entro le $tijd: oggi non ci sta nel tuo sole.";
+      "$naam, per finire entro le $tijd: oggi non ci sta nel tuo sole.";
   @override
   String accuNetLaden(String van, String tot, String lo, String hi) =>
       "Domani il sole non riempirà la tua batteria. Vuoi caricarla stanotte nelle ore economiche ($van–$tot)? Allora bastano circa $lo–$hi\u00A0kWh. Solo una stima: l’app non è collegata alla tua batteria, non conosce il livello reale e non comanda nulla.";
@@ -8155,10 +8173,10 @@ class StringsIt extends Strings {
   // Cluster tester readyBy (30 Nov 2026): A-15 (kReadyBy) on the price.
   @override
   String klaarVoorPrijsDuurder(String naam, String tijd) =>
-      "$naam pronto entro le $tijd: costa più che nel momento più economico.";
+      "$naam, per finire entro le $tijd: costa più che nel momento più economico.";
   @override
   String klaarVoorPrijsPastNiet(String naam, String tijd) =>
-      "$naam pronto entro le $tijd: non ci sta. Senza quest’orario di fine ci sarebbe un momento.";
+      "$naam, per finire entro le $tijd: non ci sta. Senza quest’orario di fine ci sarebbe un momento.";
 
   // Tester kHouses, round 2 (30 Nov 2026): a link of a removed house.
   @override

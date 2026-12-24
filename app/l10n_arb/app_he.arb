@@ -1,6 +1,22 @@
 {
   "@@locale": "he",
   "@@x-source": "app/lib/l10n/strings_he.dart",
+  "zonAlleenStil": "",
+  "@zonAlleenStil": {
+    "x-dart-only": true,
+    "x-dart-reason": "call to _ltr",
+    "x-dart": "String zonAlleenStil(String van, String tot) =>\n      \"יש שמש רק בשעות שבהן האפליקציה לא מתכננת כלום (${_ltr('$van–$tot')}).\";"
+  },
+  "besteKansGeenBeter": "",
+  "@besteKansGeenBeter": {
+    "x-dart-only": true,
+    "x-dart-reason": "parameter isToday (bool)",
+    "x-dart": "String besteKansGeenBeter({required bool isToday}) =>\n      'כנראה לא יהיה הרבה יותר שמשי ${isToday ? 'בימים הקרובים' : 'אחרי מחר'}.';"
+  },
+  "boilerZonderPanelenDal": "דוד: כדאי לחמם אותו בשעות הזולות ({hours}).",
+  "boilerZonderPanelenVenster": "דוד: כדאי לחמם אותו בשעות הזולות ביותר ({window}).",
+  "boilerZonderPanelen": "דוד: כדאי לחמם אותו בשעות הזולות ביותר.",
+  "boilerVoetZonderPanelen": "לא לכוון את הדוד מתחת ל-⁦60 °C⁩.",
   "pHerinneringMislukt": "לא ניתן היה לקבוע את התזכורת. כדאי לנסות שוב.",
   "vMeldingVervallen": "זמן ההפעלה השתנה: ההתראה של {tijd} בוטלה.",
   "pHeroAllesGeregeld": "הכול מסודר להיום.",
@@ -179,13 +195,13 @@
   "@boilerKlokDeels": {
     "x-dart-only": true,
     "x-dart-reason": "parameter today (bool)",
-    "x-dart": "String boilerKlokDeels({required bool today}) =>\n      'קצת שמש ${today ? 'היום' : 'מחר'}: השאר מגיע מהרשת.';"
+    "x-dart": "String boilerKlokDeels({required bool today}) =>\n      'קצת שמש לדוד ${today ? 'היום' : 'מחר'}: השאר מגיע מהרשת.';"
   },
   "boilerKlokWeinig": "",
   "@boilerKlokWeinig": {
     "x-dart-only": true,
     "x-dart-reason": "parameter today (bool)",
-    "x-dart": "String boilerKlokWeinig({required bool today}) =>\n      'מעט שמש ${today ? 'היום' : 'מחר'}: הדוד משתמש בחשמל מהרשת.';"
+    "x-dart": "String boilerKlokWeinig({required bool today}) =>\n      'נשארת מעט שמש לדוד ${today ? 'היום' : 'מחר'}: הוא משתמש בחשמל מהרשת.';"
   },
   "stapVan": "שלב {n} מתוך {total}",
   "besparingKop": "בערך {amount} בשנה",
@@ -692,7 +708,7 @@
   },
   "gratisVragenKnop": "לא יכולים לשלם כרגע? אפשר להשתמש ב-SunMoment בחינם.",
   "gratisVragenTitel": "שימוש ב-SunMoment בחינם",
-  "gratisVragenUitleg": "לכל אחד מגיע לנצל בחוכמה את השמש שלו או את השעות הזולות, גם כשהכסף קצת חסר לתקופה. כל כביסה על חשמל סולארי משלך עוזרת לרשת החשמל ולמעבר לאנרגיה נקייה. לכן אפשר להשתמש ב-SunMoment גם בחינם. מקבלים הכול בטלפון הזה, בלי שאלות.",
+  "gratisVragenUitleg": "לכל אחד מגיע לנצל בחוכמה את השמש שלו או את השעות הזולות, גם כשהכסף קצת חסר לתקופה. כל קוט״ש מהחשמל הסולארי שלך שנצרך בבית לא צריך להגיע מהרשת. לכן אפשר להשתמש ב-SunMoment גם בחינם. מקבלים הכול בטלפון הזה, בלי שאלות.",
   "gratisVragenUitleg2": "המצב השתפר בהמשך? תמיד אפשר לקנות או להשאיר טיפ. כך עוזרים גם לאחרים שלא יכולים לשלם.",
   "gratisVragenJa": "שימוש בחינם",
   "gratisGekozen": "השימוש שלך ב-SunMoment הוא בחינם. שמחים שהצטרפת אלינו.",
@@ -2547,7 +2563,7 @@
   "@prijsNietNiemand": {
     "x-dart-only": true,
     "x-dart-reason": "parameter isToday (bool)",
-    "x-dart": "String prijsNietNiemand(String naam, {bool isToday = true}) =>\n      (isToday\n          ? '$naam: היום אין אף אחד בבית שיפעיל אותו.'\n          : '$naam: מחר לא יהיה אף אחד בבית שיפעיל אותו.');"
+    "x-dart": "String prijsNietNiemand(String naam, {bool isToday = true}) =>\n      (isToday\n          ? '$naam: היום אין אף אחד בבית שיפעיל את המכשיר.'\n          : '$naam: מחר לא יהיה אף אחד בבית שיפעיל את המכשיר.');"
   },
   "prijsNietWakker": "",
   "@prijsNietWakker": {
@@ -4626,8 +4642,8 @@
   "klaarVoor": "מוכן לפני",
   "klaarVoorUitleg": "צריך לסיים בזמן? אז האפליקציה בוחרת את הרגע הטוב ביותר שמסתיים לפני כן.",
   "klaarVoorGeen": "אין שעה קבועה",
-  "klaarVoorKost": "{naam} מוכן לפני {tijd}: בערך {kwh} פחות שמש משלך מאשר ברגע הטוב ביותר.",
-  "klaarVoorPastNiet": "{naam} מוכן לפני {tijd}: היום זה לא נכנס בשמש שלך.",
+  "klaarVoorKost": "{naam} (שעת סיום {tijd}): בערך {kwh} פחות שמש משלך מאשר ברגע הטוב ביותר.",
+  "klaarVoorPastNiet": "{naam} (שעת סיום {tijd}): היום זה לא נכנס בשמש שלך.",
   "accuNetLaden": "",
   "@accuNetLaden": {
     "x-dart-only": true,
@@ -4741,8 +4757,8 @@
   "geteldAls": "נספר כ־{bedrag} לקוט״ש.",
   "ogGeneratorOok": "טוענים מחשמל חוף או בזמן נסיעה? אפשר להזין כאן את השעות ואת ה־kW.",
   "ecoDuurtLanger": "אבל זה לוקח יותר זמן.",
-  "klaarVoorPrijsDuurder": "{naam} מוכן לפני {tijd}: זה יקר יותר מהרגע הזול ביותר.",
-  "klaarVoorPrijsPastNiet": "{naam} מוכן לפני {tijd}: זה לא נכנס. בלי שעת הסיום הזו היה רגע מתאים.",
+  "klaarVoorPrijsDuurder": "{naam} (שעת סיום {tijd}): זה יקר יותר מהרגע הזול ביותר.",
+  "klaarVoorPrijsPastNiet": "{naam} (שעת סיום {tijd}): זה לא נכנס. בלי שעת הסיום הזו היה רגע מתאים.",
   "huisKoppelingHuisWeg": "",
   "@huisKoppelingHuisWeg": {
     "x-dart-only": true,

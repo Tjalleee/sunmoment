@@ -1,6 +1,17 @@
 {
   "@@locale": "ro",
   "@@x-source": "app/lib/l10n/strings_ro.dart",
+  "zonAlleenStil": "Soare este doar în orele în care aplicația nu planifică nimic ({van}–{tot}).",
+  "besteKansGeenBeter": "",
+  "@besteKansGeenBeter": {
+    "x-dart-only": true,
+    "x-dart-reason": "parameter isToday (bool)",
+    "x-dart": "String besteKansGeenBeter({required bool isToday}) =>\n      'Probabil că ${isToday ? 'în zilele următoare' : 'după mâine'} nu va fi vizibil mai însorit.';"
+  },
+  "boilerZonderPanelenDal": "Boiler: lasă-l să încălzească în orele tale ieftine ({hours}).",
+  "boilerZonderPanelenVenster": "Boiler: lasă-l să încălzească în orele cele mai ieftine ({window}).",
+  "boilerZonderPanelen": "Boiler: lasă-l să încălzească în orele cele mai ieftine.",
+  "boilerVoetZonderPanelen": "Nu seta boilerul sub 60 °C.",
   "pHerinneringMislukt": "Mementoul nu a putut fi setat. Încearcă din nou.",
   "vMeldingVervallen": "Pornirea s-a mutat: notificarea de la {tijd} a fost anulată.",
   "pHeroAllesGeregeld": "Totul e rezolvat pentru azi.",
@@ -164,13 +175,13 @@
   "@boilerKlokDeels": {
     "x-dart-only": true,
     "x-dart-reason": "parameter today (bool)",
-    "x-dart": "String boilerKlokDeels({required bool today}) =>\n      'Ceva soare ${today ? 'azi' : 'mâine'}: restul vine din rețea.';"
+    "x-dart": "String boilerKlokDeels({required bool today}) =>\n      'Ceva soare pentru boiler ${today ? 'azi' : 'mâine'}: restul vine din rețea.';"
   },
   "boilerKlokWeinig": "",
   "@boilerKlokWeinig": {
     "x-dart-only": true,
     "x-dart-reason": "parameter today (bool)",
-    "x-dart": "String boilerKlokWeinig({required bool today}) =>\n      'Puțin soare ${today ? 'azi' : 'mâine'}: boilerul folosește curent din rețea.';"
+    "x-dart": "String boilerKlokWeinig({required bool today}) =>\n      'Rămâne puțin soare pentru boiler ${today ? 'azi' : 'mâine'}: folosește curent din rețea.';"
   },
   "stapVan": "Pasul {n} din {total}",
   "besparingKop": "Cam {amount} pe an",
@@ -217,7 +228,7 @@
   "@uren": {
     "x-dart-only": true,
     "x-dart-reason": "block body",
-    "x-dart": "String uren(Duration d) {\n    final h = d.inMinutes ~/ 60;\n    final m = d.inMinutes % 60;\n    if (m == 0) return _plural(h, one: '$h\\u00A0oră', few: '$h\\u00A0ore', other: '$h\\u00A0de ore');\n    return '$h,5\\u00A0ore';\n  }"
+    "x-dart": "String uren(Duration d) {\n    final h = d.inMinutes ~/ 60;\n    final m = d.inMinutes % 60;\n    if (m == 0) return _plural(h, one: '$h\\u00A0oră', few: '$h\\u00A0ore', other: '$h\\u00A0de ore');\n    if (h == 0) return 'o jumătate de oră';\n    return '$h,5\\u00A0ore';\n  }"
   },
   "urenKort": "{h} h",
   "decimal": "",
@@ -630,7 +641,7 @@
   },
   "gratisVragenKnop": "Nu poți plăti acum? Folosește SunMoment gratuit.",
   "gratisVragenTitel": "Folosește SunMoment gratuit",
-  "gratisVragenUitleg": "Oricine merită să-și folosească inteligent propriul soare sau orele ieftine, chiar și când banii sunt puțini o vreme. Fiecare spălare cu propria energie solară ajută rețeaua și trecerea la energie curată. De aceea poți folosi SunMoment și gratuit. Primești totul pe acest telefon, fără întrebări.",
+  "gratisVragenUitleg": "Oricine merită să-și folosească inteligent propriul soare sau orele ieftine, chiar și când banii sunt puțini o vreme. Fiecare kWh din propria energie solară pe care îl folosești tu nu mai trebuie luat din rețea. De aceea poți folosi SunMoment și gratuit. Primești totul pe acest telefon, fără întrebări.",
   "gratisVragenUitleg2": "O duci mai bine mai târziu? Poți oricând să cumperi aplicația sau să lași un bacșiș. Așa îi ajuți și pe alții care nu și-o permit.",
   "gratisVragenJa": "Folosește gratuit",
   "gratisGekozen": "Folosești SunMoment gratuit. Ne bucurăm că ești alături de noi.",
@@ -2185,7 +2196,7 @@
   "@prijsNietNiemand": {
     "x-dart-only": true,
     "x-dart-reason": "parameter isToday (bool)",
-    "x-dart": "String prijsNietNiemand(String naam, {bool isToday = true}) =>\n      (isToday\n          ? '$naam: azi nu e nimeni acasă să-l pornească.'\n          : '$naam: mâine nu va fi nimeni acasă să-l pornească.');"
+    "x-dart": "String prijsNietNiemand(String naam, {bool isToday = true}) =>\n      (isToday\n          ? '$naam: azi nu e nimeni acasă să pornească aparatul.'\n          : '$naam: mâine nu va fi nimeni acasă să pornească aparatul.');"
   },
   "prijsNietWakker": "",
   "@prijsNietWakker": {
@@ -3812,7 +3823,7 @@
     "x-dart-reason": "parameter d (DateTime)",
     "x-dart": "String datumLang(DateTime d) =>\n      '${weekdagLang(d.weekday)} ${d.day} ${maandNaam(d.month)}';"
   },
-  "contractOnbekend": "Încă nu știi cum plătești curentul. De aceea aplicația nu dă încă o oră. Uită-te pe factură: dacă are două tarife, ai ore mai ieftine.",
+  "contractOnbekend": "Aplicația nu știe încă cum plătești curentul. De aceea nu dă încă o oră. Uită-te pe factură: dacă are două tarife, ai ore mai ieftine.",
   "ogBatterijCheck": "Corect? Pe baterie scrie adesea Ah. {ah} Ah la {volt} V înseamnă {kwh} kWh.",
   "hintNachtGb": "Pompierii din Cornwall nu recomandă să lași mașina de spălat sau uscătorul să meargă noaptea. Mai bine nu noaptea?",
   "autoGoedkoopTraag": "Mașină: încarc-o de la {from} la {to} cu {amps} A pe fază. Încărcarea lentă îți ține jos cel mai mare vârf din lună.",
@@ -3990,7 +4001,7 @@
   "vergelijkUurGoedkoperSchatting": "Cu prețurile orare pe care aplicația le cunoaște acum, ai plăti cu aproximativ {verschil} mai puțin pe kWh decât cu acest preț fix. Una sau două zile spun puțin despre un an întreg.",
   "vergelijkVastGoedkoperSchatting": "Cu prețurile orare pe care aplicația le cunoaște acum, acest preț fix ar fi cu aproximativ {verschil} pe kWh mai mic. Una sau două zile spun puțin despre un an întreg.",
   "meldingLaterKlaar": "O setezi mai târziu? Alege setarea cu care e gata pe la {tijd}.",
-  "avondLaatRond": "{name}: pornește-o mâine pe la {tijd}.",
+  "avondLaatRond": "{name}: pornire mâine pe la {tijd}.",
   "prijsVanafKosten": "Se schimbă și costurile pentru energia trimisă în rețea? Modifică-le chiar tu în acea zi.",
   "widgetTijdWeinigUit": "Ora schimbă puțin factura",
   "widgetWarmtepompZon": "Pompa ta de căldură folosește singură soarele. Rămâne prea puțin pentru aparatele tale.",

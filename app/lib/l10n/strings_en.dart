@@ -15,6 +15,24 @@ String _plural(num n, {required String one, required String other}) =>
 
 class StringsEn extends Strings {
   @override
+  String zonAlleenStil(String van, String tot) =>
+      'There is only sun in the hours when the app plans nothing ($van–$tot).';
+  @override
+  String besteKansGeenBeter({required bool isToday}) =>
+      "It probably won't get clearly sunnier ${isToday ? 'in the coming days' : 'after tomorrow'}.";
+  @override
+  String boilerZonderPanelenDal(String hours) =>
+      "Water heater: let it heat up in your cheap hours ($hours).";
+  @override
+  String boilerZonderPanelenVenster(String window) =>
+      "Water heater: let it heat up in the cheapest hours ($window).";
+  @override
+  String get boilerZonderPanelen =>
+      "Water heater: let it heat up in the cheapest hours.";
+  @override
+  String get boilerVoetZonderPanelen =>
+      "Do not set the water heater below 60\u00A0°C.";
+  @override
   String vMeldingVervallen(String tijd) =>
       "The start has moved: your notification at $tijd was cancelled.";
   @override
@@ -269,10 +287,10 @@ class StringsEn extends Strings {
       today ? 'Enough sun today.' : 'Enough sun tomorrow.';
   @override
   String boilerKlokDeels({required bool today}) =>
-      'Some sun ${today ? 'today' : 'tomorrow'}: the rest comes from the grid.';
+      'Some sun for the water heater ${today ? 'today' : 'tomorrow'}: the rest comes from the grid.';
   @override
   String boilerKlokWeinig({required bool today}) =>
-      'Little sun ${today ? 'today' : 'tomorrow'}: the water heater uses power from the grid.';
+      'Little sun left for the water heater ${today ? 'today' : 'tomorrow'}: it uses power from the grid.';
   @override
   String stapVan(int n, int total) => 'Step $n of $total';
   @override
@@ -942,7 +960,7 @@ class StringsEn extends Strings {
       "Use SunMoment for free";
   @override
   String get gratisVragenUitleg =>
-      "Everyone deserves to make smart use of their own sun or cheap hours, even when money is tight for a while. Every wash on your own solar power helps the power grid and the move to clean energy. That's why you can also use SunMoment for free. You get everything on this phone, no questions asked.";
+      "Everyone deserves to make smart use of their own sun or cheap hours, even when money is tight for a while. Every kWh of your own solar power that you use yourself is one you do not take from the grid. That's why you can also use SunMoment for free. You get everything on this phone, no questions asked.";
   @override
   String get gratisVragenUitleg2 =>
       "If things get better later, you can still buy it or leave a tip. That way you also help others who can't afford it.";
@@ -6896,11 +6914,11 @@ class StringsEn extends Strings {
       ),
       (
         'Tumble dryer: smoke alarm and a clean filter',
-        'Bolius says a working smoke alarm matters most against fire. Clean the lint filter of the tumble dryer after every load.',
+        'Bolius: a working smoke alarm can save lives in a fire, so test it regularly. Clean the lint filter of the tumble dryer after every load.',
       ),
       (
-        'Hourly price? Small extra savings',
-        'Most Danes pay a price that changes every hour. Forbrugerrådet Tænk says moving use to cheap hours saves only a few øre per kWh on the market price, unless devices switch on automatically. In winter, the grid tariff from 17:00 to 21:00 makes a much bigger difference.',
+        'The grid tariff changes during the day',
+        'Forbrugerrådet Tænk: with a fixed or a variable price, the grid tariff still changes during the day. In winter it is usually highest from 17:00 to 21:00. Move what you can to the cheapest hours.',
       ),
       // Denmark weetjes editor (27 November 2026): researched facts with official sources.
       (
@@ -6940,8 +6958,8 @@ class StringsEn extends Strings {
         'At the end of October 2026, Denmark had 741,200 electric cars: 24.9% of all cars. Almost 9 in 10 of them belong to households.',
       ),
       (
-        'Charging a car at home: no extension cord',
-        'Sikkerhedsstyrelsen says: no extension cord between car and socket. Do not load an ordinary socket with more than 6\u00A0A for long. A charging circuit with its own RCD is fitted by an authorised electrician.',
+        'Charging a car from a socket: at most 6\u00A0A',
+        'An ordinary Danish socket can take only 6\u00A0A for a long time, says Sikkerhedsstyrelsen. Better: a charging circuit with its own RCD, fitted by an authorised electrician (Bolius).',
       ),
       (
         'Tax deduction for fitting panels or a heat pump',

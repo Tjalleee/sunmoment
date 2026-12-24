@@ -10,10 +10,10 @@
         "name": "HEDNO, Announcement on application of Law 5106/2024 (GG 63/Α/01.05.2024), 15 May 2024",
         "url": "https://www.deddie.gr/?p=17689",
         "doc": "internal notes",
-        "checked": "2026-11-29"
+        "checked": "2026-12-24"
       },
       "review_by": "2027-11-01",
-      "note": "Closed to new applicants by Law 5106/2024 (in force 1 May 2024); applications under the \"Rooftop Photovoltaics\" programme until 15 May 2024. Still open only for farmers up to 30 kW, public bodies and energy-poverty projects (HEDNO). Existing systems keep it for their contract; end year not found."
+      "note": "Closed to new applicants by Law 5106/2024 (in force 1 May 2024); applications under the \"Rooftop Photovoltaics\" programme until 15 May 2024. Still open only for farmers up to 30 kW, public bodies and energy-poverty projects (HEDNO). Existing systems keep it for their contract; end year not found. HEDNO page read again 24 December 2026: applications under the \"Rooftop Photovoltaics\" Program \"will be open until 15 May 2024\"; the exceptions (farmers up to 30 kW, General Government bodies, energy poverty) unchanged."
     },
     {
       "id": "old-it",
@@ -90,7 +90,7 @@
         "name": "Kementerian ESDM, Revisi Permen ESDM PLTS Atap (Pasal 47)",
         "url": "https://www.esdm.go.id/id/media-center/arsip-berita/revisi-permen-esdm-plts-atap-skema-jual-beli-listrik-dihapuskan-",
         "doc": "internal notes",
-        "checked": "2026-11-29"
+        "checked": "2026-12-24"
       },
       "review_by": "2027-11-01",
       "note": "Permen 26/2021, 10 years after approval. ESDM: \"ekspor impor listrik dinyatakan tetap berlaku selama 10 tahun sejak mendapatkan persetujuan dari pemegang IUPTLU\"."
@@ -117,7 +117,7 @@
         "name": "Suruhanjaya Tenaga, Guidelines for Solar PV Installation under the Programme of NEM Rakyat and NEM GoMEn in Peninsular Malaysia (GP/ST/No.27/2021, Pin.1/2026, 19 August 2026)",
         "url": "https://www.st.gov.my/sites/default/files/2026-08/GUIDELINES-FOR-SOLAR-PHOTOVOLTAIC-INSTALLATION-UNDER-THE-PROGRAMME-OF-NEM-RAKYAT-AND-NEM-GOMEN-IN-PENINSULAR-MALAYSIA_Rev.1_2026_.pdf",
         "doc": "internal notes",
-        "checked": "2026-11-29"
+        "checked": "2026-12-24"
       },
       "review_by": "2027-11-01",
       "note": "NEM Rakyat / NEM GoMEn, 10 years from the NEM contract (\"The offset part of electricity bills will be for a period of ten (10) years on commencement of the NEM Contract\"). Since 19 August 2026 (GP/ST/No.27/2021 Pin.1/2026) the credit is the energy rate only: \"the credit to the NEM Consumer shall be based on prevailing Energy rate in kWh in the gazetted tariff\". Peninsular Malaysia only. Earlier source: SEDA, NEM 3.0 (https://www.seda.gov.my/reportal/nem/). Cluster kappa (29 November 2026): not for the towns and villages of Sarawak, Sabah and Labuan in the app (not_towns), as gap-my. Location facts (5 December 2026): also by state (not_adm: Sabah MY-12, Sarawak MY-13, Labuan MY-15), so a village there is left out by its GeoNames state as well.",
@@ -239,12 +239,12 @@
         "official": true,
         "name": "CWaPE, Note explicative tarif prosumer (update 23 June 2025)",
         "doc": "internal notes",
-        "checked": "2026-11-15",
+        "checked": "2026-12-24",
         "url": "https://www.cwape.be/sites/default/files/cwape-documents/2025.06.23-Note%20explicative%20tarif%20prosumer-mise%20%C3%A0%20jour.pdf"
       },
       "review_by": "2027-11-01",
       "valid_until": "2030-12-31",
-      "note": "The meter that runs backwards: installations from before 2024 keep it until the end of 2030. CWaPE: compensation \"maintenue jusqu'au 31 décembre 2030\" for installations ≤ 10 kW \"dont la mise en service est antérieure au 1er janvier 2024\"."
+      "note": "The meter that runs backwards: installations from before 2024 keep it until the end of 2030. CWaPE: compensation \"maintenue jusqu'au 31 décembre 2030\" for installations ≤ 10 kW \"dont la mise en service est antérieure au 1er janvier 2024\". The note was read again on 24 December 2026: unchanged."
     },
     {
       "id": "old-us-ca",
@@ -254,7 +254,7 @@
         "name": "CPUC, NEM Revisit Proceeding (R.20-08-020)",
         "url": "https://www.cpuc.ca.gov/nemrevisit",
         "doc": "internal notes",
-        "checked": "2026-11-15"
+        "checked": "2026-12-24"
       },
       "review_by": "2027-11-01",
       "not_towns": [
@@ -377,7 +377,7 @@
         "name": "Entergy Louisiana, Net Metering (LPSC rules, Rider Schedules NM and DG)",
         "url": "https://www.entergylouisiana.com/net-metering",
         "doc": "internal notes",
-        "checked": "2026-11-29"
+        "checked": "2026-12-24"
       },
       "review_by": "2027-11-01",
       "note": "Systems installed by 31 December 2019: \"The grandfathering period for all eligible systems will continue until Dec. 31, 2034, even if the property is sold.\" Entergy Louisiana page; Entergy New Orleans is not covered."
@@ -390,7 +390,7 @@
         "name": "APS, Solar Transition (FAQ)",
         "url": "https://www.aps.com/en/Residential/Service-Plans/Understanding-Solar/Solar-Transition",
         "doc": "internal notes",
-        "checked": "2026-11-29"
+        "checked": "2026-12-24"
       },
       "review_by": "2027-11-01",
       "note": "APS: \"Solar energy credits are transitioning from the Legacy EPR-6 (net metering) to the Resource Comparison Proxy (RCP)\"; \"Your current solar buyback rate lasts 20 years from the date your system was connected\". APS only; TEP and SRP have their own legacy rules."
@@ -422,7 +422,7 @@
         "name": "Queensland Government, Solar Bonus Scheme 44c feed-in tariff",
         "url": "https://www.qld.gov.au/housing/buying-owning-home/energy-water-home/solar/feed-in-tariffs/solar-bonus-scheme-44c",
         "doc": "internal notes",
-        "checked": "2026-11-29"
+        "checked": "2026-12-24"
       },
       "review_by": "2027-11-29",
       "note": "\"The Solar Bonus Scheme offering a 44 cent per kilowatt-hour feed-in tariff is not available to new customers. If you currently receive this tariff rate (and maintain your eligibility) you will receive this rate until its expiry date on 1 July 2028.\" Eligibility: a system \"in a net metered arrangement\" (re-read 29 November 2026). Form feed_in_above_price: 44 c is above the regulated price, so who says yes gets no amount. Queensland has no amount of its own: the national one (gap-au) is what a yes hides.",
@@ -440,7 +440,7 @@
         "name": "SA Government (Department for Energy and Mining), Solar feed-in payments",
         "url": "https://www.sa.gov.au/topics/energy-and-environment/energy-bills/solar-feed-in-payments",
         "doc": "internal notes",
-        "checked": "2026-11-29"
+        "checked": "2026-12-24"
       },
       "review_by": "2027-11-29",
       "note": "\"the distributor feed-in tariff - fixed at 44c per kWh.\" \"If you do not upgrade or alter your system, your 44c per kWh distributor feed-in tariff will continue until 30 June 2028.\" (re-read 29 November 2026). Only systems from before 1 October 2013 (approved by 30 September 2011, research file 079). Form feed_in_above_price; the national amount (gap-au) is what a yes hides.",
@@ -456,7 +456,7 @@
         "name": "Zakon o izmjenama i dopunama Zakona o OIE i VUK, NN 78/2025 (zakon.hr), čl. 51 st. 21",
         "url": "https://www.zakon.hr/c/nn/540867/nn-78-2025-%289.5.2025.%29%2C-zakon-o-izmjenama-i-dopunama-zakona-o-obnovljivim-izvorima-energije-i-visokoucinkovitoj-kogeneraciji",
         "doc": "internal notes",
-        "checked": "2026-11-29",
+        "checked": "2026-12-24",
         "official": true
       },
       "review_by": "2027-11-01",
@@ -470,7 +470,7 @@
         "name": "pv magazine, Cyprus to replace net metering with new self-consumption regime (13 October 2025)",
         "url": "https://www.pv-magazine.com/2025/10/13/cyprus-to-replace-net-metering-with-new-self-consumption-regime/",
         "doc": "internal notes",
-        "checked": "2026-11-29"
+        "checked": "2026-12-24"
       },
       "review_by": "2027-11-01",
       "note": "pv magazine: the Ministry \"has confirmed that the country's current net metering and net billing schemes will end on Dec. 31\" (2025). Cyprus Mail (17 September 2025, https://cyprus-mail.com/2025/09/17/over-80000-households-affected-by-end-of-net-metering-in-2025): \"Current net metering contracts will continue until their 15-year term ends\" … \"the final net metering contracts will expire in 2040\". The end differs per household. No CERA or EAC page opened. Re-read on 29 November 2026. Old scheme without an amount here: a yes pauses only the money advice (coordinator's decision of 29 November 2026)."
@@ -500,7 +500,7 @@
         "name": "Balkan Green Energy News, Vlada Srbije usvojila izmene Zakona o energetici (27 November 2026)",
         "url": "https://balkangreenenergynews.com/rs/vlada-srbije-usvojila-izmene-zakona-o-energetici-nova-pravila-za-prozjumere",
         "doc": "internal notes",
-        "checked": "2026-11-29"
+        "checked": "2026-12-24"
       },
       "review_by": "2027-06-01",
       "note": "Art. 131 para 3: for prosumers who filed the metering-point request \"do 31. decembra 2026\" para 2 does not apply: \"svi koji su sada prozjumeri imaju neto merenje do kraja veka svojih solarnih elektrana\". The government's new bill announces \"ukidanje neto merenja za prozjumere … iz kategorije domaćinstvo\" (proposal, not law): watch whether it touches existing prosumers. Re-read on 29 November 2026. Old scheme without an amount here: a yes pauses only the money advice (coordinator's decision of 29 November 2026)."
@@ -542,7 +542,7 @@
         "name": "KRS 278.466 (Kentucky General Assembly)",
         "url": "https://apps.legislature.ky.gov/law/statutes/statute.aspx?id=49546",
         "doc": "internal notes",
-        "checked": "2026-11-29"
+        "checked": "2026-12-24"
       },
       "review_by": "2027-11-01",
       "note": "(6): systems in service before the utility's first PSC net-metering order keep \"the one-to-one (1:1) kilowatt-hour denominated energy credit\" for \"a twenty-five (25) year period\". New systems: a \"dollar-denominated bill credit\" at a rate the PSC sets per utility (in force 1 January 2020). The 25 years start per utility, so no single end date. Re-read on 29 November 2026. Old scheme without an amount here: a yes pauses only the money advice (coordinator's decision of 29 November 2026)."

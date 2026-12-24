@@ -1,6 +1,17 @@
 {
   "@@locale": "pt_BR",
   "@@x-source": "app/lib/l10n/strings_pt_br.dart",
+  "zonAlleenStil": "Só tem sol nas horas em que o app não planeja nada ({van}–{tot}).",
+  "besteKansGeenBeter": "",
+  "@besteKansGeenBeter": {
+    "x-dart-only": true,
+    "x-dart-reason": "parameter isToday (bool)",
+    "x-dart": "String besteKansGeenBeter({required bool isToday}) =>\n      'Provavelmente não vai ter muito mais sol ${isToday ? 'nos próximos dias' : 'nos dias seguintes'}.';"
+  },
+  "boilerZonderPanelenDal": "Boiler: deixe ele aquecer nos seus horários mais baratos ({hours}).",
+  "boilerZonderPanelenVenster": "Boiler: deixe ele aquecer nos horários mais baratos ({window}).",
+  "boilerZonderPanelen": "Boiler: deixe ele aquecer nos horários mais baratos.",
+  "boilerVoetZonderPanelen": "Não regule o boiler abaixo de 60 °C.",
   "pHerinneringMislukt": "Não foi possível definir o lembrete. Tente de novo.",
   "vMeldingVervallen": "O início mudou: a notificação das {tijd} foi cancelada.",
   "pHeroAllesGeregeld": "Tudo certo por hoje.",
@@ -189,13 +200,13 @@
   "@boilerKlokDeels": {
     "x-dart-only": true,
     "x-dart-reason": "parameter today (bool)",
-    "x-dart": "String boilerKlokDeels({required bool today}) =>\n      'Algum sol ${today ? 'hoje' : 'amanhã'}: o resto vem da rede.';"
+    "x-dart": "String boilerKlokDeels({required bool today}) =>\n      'Algum sol para o boiler ${today ? 'hoje' : 'amanhã'}: o resto vem da rede.';"
   },
   "boilerKlokWeinig": "",
   "@boilerKlokWeinig": {
     "x-dart-only": true,
     "x-dart-reason": "parameter today (bool)",
-    "x-dart": "String boilerKlokWeinig({required bool today}) =>\n      'Pouco sol ${today ? 'hoje' : 'amanhã'}: o boiler usa energia da rede.';"
+    "x-dart": "String boilerKlokWeinig({required bool today}) =>\n      'Sobra pouco sol para o boiler ${today ? 'hoje' : 'amanhã'}: ele usa energia da rede.';"
   },
   "stapVan": "Passo {n} de {total}",
   "besparingKop": "Cerca de {amount} por ano",
@@ -697,7 +708,7 @@
   },
   "gratisVragenKnop": "Não pode pagar agora? Use o SunMoment de graça.",
   "gratisVragenTitel": "Usar o SunMoment de graça",
-  "gratisVragenUitleg": "Todo mundo merece usar bem o próprio sol ou as horas mais baratas, mesmo quando o dinheiro está curto por um tempo. Cada lavagem com a sua própria energia solar ajuda a rede elétrica e a mudança para energia limpa. Por isso você também pode usar o SunMoment de graça. Você recebe tudo neste celular, sem perguntas.",
+  "gratisVragenUitleg": "Todo mundo merece usar bem o próprio sol ou as horas mais baratas, mesmo quando o dinheiro está curto por um tempo. Cada kWh da sua própria energia solar que você usa é um kWh que você não tira da rede. Por isso você também pode usar o SunMoment de graça. Você recebe tudo neste celular, sem perguntas.",
   "gratisVragenUitleg2": "As coisas melhoraram depois? Você sempre pode comprar ou dar uma gorjeta. Assim você também ajuda outras pessoas que não podem pagar.",
   "gratisVragenJa": "Usar de graça",
   "gratisGekozen": "Você está usando o SunMoment de graça. Que bom ter você junto.",
@@ -4139,7 +4150,7 @@
     "x-dart-reason": "parameter d (DateTime)",
     "x-dart": "String datumLang(DateTime d) =>\n      '${weekdagLang(d.weekday)}, ${d.day} de ${maandNaam(d.month)}';"
   },
-  "contractOnbekend": "Você ainda não sabe como paga a energia. Por isso o app ainda não dá um horário. Veja sua conta: se ela tiver duas tarifas, você tem horários mais baratos.",
+  "contractOnbekend": "O app ainda não sabe como você paga a energia. Por isso ainda não dá um horário. Veja sua conta: se ela tiver duas tarifas, você tem horários mais baratos.",
   "ogBatterijCheck": "Está certo? Na bateria costuma vir escrito Ah. {ah} Ah a {volt} V são {kwh} kWh.",
   "hintNachtGb": "Os bombeiros da Cornualha não recomendam deixar a lavadora ou a secadora funcionando à noite. Melhor não à noite?",
   "autoGoedkoopTraag": "",
@@ -4471,13 +4482,13 @@
   "@klaarVoorKost": {
     "x-dart-only": true,
     "x-dart-reason": "call to _das",
-    "x-dart": "String klaarVoorKost(String naam, String tijd, String kwh) =>\n      \"$naam pronto antes ${_das(tijd)}: cerca de $kwh menos de sol próprio do que no melhor momento.\";"
+    "x-dart": "String klaarVoorKost(String naam, String tijd, String kwh) =>\n      \"$naam, para terminar antes ${_das(tijd)}: cerca de $kwh menos de sol próprio do que no melhor momento.\";"
   },
   "klaarVoorPastNiet": "",
   "@klaarVoorPastNiet": {
     "x-dart-only": true,
     "x-dart-reason": "call to _das",
-    "x-dart": "String klaarVoorPastNiet(String naam, String tijd) =>\n      \"$naam pronto antes ${_das(tijd)}: hoje não cabe no seu sol.\";"
+    "x-dart": "String klaarVoorPastNiet(String naam, String tijd) =>\n      \"$naam, para terminar antes ${_das(tijd)}: hoje não cabe no seu sol.\";"
   },
   "accuNetLaden": "Amanhã o sol não vai encher sua bateria. Quer carregá-la esta noite nas horas baratas ({van}–{tot})? Então bastam cerca de {lo} a {hi} kWh. Apenas uma estimativa: o app não está conectado à sua bateria, não sabe o nível real e não controla nada.",
   "accuNetNiet": "Amanhã o sol enche sua bateria. Então não é preciso carregá-la da rede esta noite. Apenas uma estimativa: o app não está conectado à sua bateria, não sabe o nível real e não controla nada.",
@@ -4576,13 +4587,13 @@
   "@klaarVoorPrijsDuurder": {
     "x-dart-only": true,
     "x-dart-reason": "call to _das",
-    "x-dart": "String klaarVoorPrijsDuurder(String naam, String tijd) =>\n      \"$naam pronto antes ${_das(tijd)}: custa mais do que no horário mais barato.\";"
+    "x-dart": "String klaarVoorPrijsDuurder(String naam, String tijd) =>\n      \"$naam, para terminar antes ${_das(tijd)}: custa mais do que no horário mais barato.\";"
   },
   "klaarVoorPrijsPastNiet": "",
   "@klaarVoorPrijsPastNiet": {
     "x-dart-only": true,
     "x-dart-reason": "call to _das",
-    "x-dart": "String klaarVoorPrijsPastNiet(String naam, String tijd) =>\n      \"$naam pronto antes ${_das(tijd)}: não cabe. Sem esse horário de término, haveria um horário.\";"
+    "x-dart": "String klaarVoorPrijsPastNiet(String naam, String tijd) =>\n      \"$naam, para terminar antes ${_das(tijd)}: não cabe. Sem esse horário de término, haveria um horário.\";"
   },
   "huisKoppelingHuisWeg": "",
   "@huisKoppelingHuisWeg": {

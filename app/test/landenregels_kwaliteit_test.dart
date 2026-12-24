@@ -142,7 +142,9 @@ void main() {
     test('titles at most 60 characters, texts at most 250, for the '
         'weetjes of this round in every language', () {
       // The weetjes added or rewritten on 24 November 2026, by the
-      // source that marks them (older ones keep their own length).
+      // source that marks them (older ones keep their own length). The
+      // last three were rewritten on 24 December 2026, when their old
+      // source was gone.
       const marks = [
         'admin.ch/de/newnsb/1miE201yRzoA',
         'microgeneration/tariff-rates',
@@ -152,7 +154,9 @@ void main() {
         'afbouw-van-exclusief-nachttarief',
         'DECISION-390',
         'Netzentgelt_table',
-        'vaskemaskinen-koere-om-natten',
+        'bolius.dk/roegalarmer-18404',
+        'elselskaber/variabel-eller-fast-elpris',
+        'mormor-ladere-udgor-brandfare',
       ];
       final bad = <String>[];
       for (final lang in AppLanguage.values) {
@@ -269,6 +273,103 @@ void main() {
             reason: lang.name);
       }
     });
+  });
+
+  group('sources gone on 24 December 2026', () {
+    // sik.dk closed on 18 December 2026; the Bolius answer about washing
+    // at night and the old Tænk article are gone. No weetje and no rule
+    // may still point to them.
+    const gone = [
+      'sik.dk/',
+      'vaskemaskinen-koere-om-natten',
+      'skal-du-vaelge-fast-eller-variabel-elpris',
+      'energysavingtrust.org.uk/grants-and-loans/feed-in-tariff',
+    ];
+    test('no weetje links to them', () {
+      final bad = <String>[];
+      for (final c in Country.values) {
+        for (final (i, w) in weetjesInfo(c).indexed) {
+          for (final b in w.bronnen) {
+            if (gone.any(b.url.contains)) bad.add('${c.name} #$i ${b.url}');
+          }
+        }
+      }
+      expect(bad, isEmpty);
+    });
+
+    test('no rule links to them, and plug-dk is no longer marked official',
+        () {
+      final bad = <String>[];
+      for (final f in Directory('regels').listSync()) {
+        if (f is! File || !f.path.endsWith('.json')) continue;
+        final text = f.readAsStringSync();
+        for (final g in gone) {
+          if (text.contains(g)) bad.add('${f.path}: $g');
+        }
+      }
+      expect(bad, isEmpty);
+      final plug = (jsonDecode(File('regels/plug_in.json').readAsStringSync())
+              as Map)['rules'] as List;
+      final dk = plug.cast<Map>().firstWhere((r) => r['id'] == 'plug-dk');
+      expect((dk['source'] as Map)['official'], isNull);
+      expect(dk['plug'], isFalse);
+    });
+
+    test('Denmark: the rewritten weetjes say what their sources say', () {
+      final dk = en.weetjes(Country.dk);
+      final info = weetjesInfo(Country.dk);
+      final car = dk.indexWhere((w) => w.$1.startsWith('Charging a car'));
+      expect(dk[car].$2, contains('6\u00A0A'));
+      expect(dk[car].$2, isNot(contains('extension')));
+      expect(info[car].bronnen.map((b) => b.naam),
+          containsAll(['Sikkerhedsstyrelsen', 'Bolius']));
+      final grid = info.indexWhere((w) => w.ruleId == 'dk_net');
+      expect(dk[grid].$2, isNot(contains('øre')));
+      expect(dk[grid].$2, contains('17:00 to 21:00'));
+      for (final lang in AppLanguage.values) {
+        final s = Strings.of(lang).weetjes(Country.dk);
+        expect(s[grid].$2, isNot(contains('øre')), reason: lang.name);
+        expect(s[car].$2, contains('6'), reason: lang.name);
+      }
+    });
+  });
+
+  test('a weetje title names the same years in every language', () {
+    // The Lithuanian title of the Walloon digital-meter weetje said "by
+    // 2030" while its text and every other language say the end of 2029.
+    final year = RegExp(r'(?<!\d)20\d\d(?!\d)');
+    Set<String> years(String s) =>
+        {for (final m in year.allMatches(s)) m.group(0)!};
+    final en = Strings.of(AppLanguage.en);
+    final bad = <String>[];
+    for (final c in Country.values) {
+      final base = en.weetjes(c);
+      for (final lang in AppLanguage.values) {
+        final other = Strings.of(lang).weetjes(c);
+        for (var i = 0; i < base.length && i < other.length; i++) {
+          final a = years(base[i].$1), b = years(other[i].$1);
+          if (a.length != b.length || !a.containsAll(b)) {
+            bad.add('${c.name} #$i ${lang.name}: ${other[i].$1}');
+          }
+        }
+      }
+    }
+    expect(bad, isEmpty);
+  });
+
+  test('Flanders capacity tariff: no price per kW in any language', () {
+    // The price per kW changes every year (grid fees 2027: VNR
+    // PERS-2026-02) and no source names the new one yet. The text gives
+    // the rule (average of the monthly peaks, at least 2.5 kW) and the
+    // advice; it once named a 2026 price in two languages only.
+    final i = weetjesInfo(Country.be)
+        .indexWhere((w) => w.ruleId == 'capacity-be-vlg');
+    expect(i, greaterThanOrEqualTo(0));
+    for (final lang in AppLanguage.values) {
+      final text = Strings.of(lang).weetjes(Country.be)[i].$2;
+      expect(text, isNot(contains('€')), reason: lang.name);
+      expect(text, anyOf(contains('2,5'), contains('2.5')), reason: lang.name);
+    }
   });
 
   group('rule book', () {

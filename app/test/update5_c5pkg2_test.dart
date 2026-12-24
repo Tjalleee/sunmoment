@@ -314,8 +314,12 @@ void main() {
       expect(find.byKey(const ValueKey('vraag_groot_wpboiler')), findsNothing);
       expect(find.byKey(const ValueKey('vraag_groot_eboiler')), findsNothing);
       expect(find.text(S.grootTijdschakelaar), findsNothing);
+      // Since the improvement round of 24 December 2026 (group A) Settings
+      // asks the boiler too in a home without panels whose price changes
+      // in the day, so the group's title names it; the question here
+      // still asks the car only.
       expect(
-          find.text(S.kanAltijdBij(settingsPath(S.grpApparaten, S.autoBoilerTitel(car: true, boiler: false)))),
+          find.text(S.kanAltijdBij(settingsPath(S.grpApparaten, S.autoBoilerTitel(car: true, boiler: true)))),
           findsOneWidget);
       await t.tap(find.byKey(const ValueKey('vraag_groot_auto')));
       await t.pumpAndSettle();

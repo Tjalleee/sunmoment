@@ -36,11 +36,16 @@ const reviewAfterEarnedKey = 'review_after_earned_v1';
 const reviewQuietAfterError = Duration(days: 3);
 
 /// True when one of [lines] (error_log.dart, each starting with its UTC
-/// minute) is younger than [reviewQuietAfterError] at [nowUtc].
+/// minute) is younger than [reviewQuietAfterError] at [nowUtc]. A line
+/// dated after [nowUtc] (the clock was set back since) does not count:
+/// it held the ask back until the clock passed that moment again, after
+/// a year set back for a year.
 bool hasRecentError(List<String> lines, DateTime nowUtc) {
   for (final line in lines) {
     final at = DateTime.tryParse(line.split(' ').first);
-    if (at != null && nowUtc.difference(at) < reviewQuietAfterError) {
+    if (at != null &&
+        !at.isAfter(nowUtc) &&
+        nowUtc.difference(at) < reviewQuietAfterError) {
       return true;
     }
   }

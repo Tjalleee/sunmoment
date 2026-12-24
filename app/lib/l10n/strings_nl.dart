@@ -15,6 +15,24 @@ String _plural(num n, {required String one, required String other}) =>
 
 final class StringsNl extends Strings {
   @override
+  String zonAlleenStil(String van, String tot) =>
+      'Er is alleen zon in de uren waarin de app niets plant ($van–$tot).';
+  @override
+  String besteKansGeenBeter({required bool isToday}) =>
+      '${isToday ? 'De komende dagen' : 'Na morgen'} wordt het waarschijnlijk niet duidelijk zonniger.';
+  @override
+  String boilerZonderPanelenDal(String hours) =>
+      "Boiler: laat hem opwarmen in je goedkope uren ($hours).";
+  @override
+  String boilerZonderPanelenVenster(String window) =>
+      "Boiler: laat hem opwarmen in de goedkoopste uren ($window).";
+  @override
+  String get boilerZonderPanelen =>
+      "Boiler: laat hem opwarmen in de goedkoopste uren.";
+  @override
+  String get boilerVoetZonderPanelen =>
+      "Zet de boiler niet lager dan 60\u00A0°C.";
+  @override
   String vMeldingVervallen(String tijd) =>
       "De start is verschoven: je melding om $tijd is vervallen.";
   @override
@@ -266,10 +284,10 @@ final class StringsNl extends Strings {
       today ? 'Vandaag genoeg zon.' : 'Morgen genoeg zon.';
   @override
   String boilerKlokDeels({required bool today}) =>
-      '${today ? 'Vandaag' : 'Morgen'} deels zon: de rest komt van het net.';
+      '${today ? 'Vandaag' : 'Morgen'} deels zon voor de boiler: de rest komt van het net.';
   @override
   String boilerKlokWeinig({required bool today}) =>
-      '${today ? 'Vandaag' : 'Morgen'} weinig zon: de boiler warmt op met stroom van het net.';
+      '${today ? 'Vandaag' : 'Morgen'} weinig zon over voor de boiler: hij warmt op met stroom van het net.';
   @override
   String stapVan(int n, int total) => 'Stap $n van $total';
   @override
@@ -937,7 +955,7 @@ final class StringsNl extends Strings {
       "SunMoment gratis gebruiken";
   @override
   String get gratisVragenUitleg =>
-      "Iedereen verdient het om slim met eigen zon of goedkope uren om te gaan, ook als het geld even krap is. Elke wasbeurt op eigen zonnestroom helpt het stroomnet en de overstap naar schone energie. Daarom kun je SunMoment ook gratis gebruiken. Je krijgt alles op deze telefoon, en je hoeft niets uit te leggen.";
+      "Iedereen verdient het om slim met eigen zon of goedkope uren om te gaan, ook als het geld even krap is. Elke kWh eigen zonnestroom die je zelf gebruikt, hoef je niet uit het net te halen. Daarom kun je SunMoment ook gratis gebruiken. Je krijgt alles op deze telefoon, en je hoeft niets uit te leggen.";
   @override
   String get gratisVragenUitleg2 =>
       "Gaat het later beter? Dan kun je de app altijd nog kopen of een fooi geven. Zo help je ook anderen die het niet kunnen betalen.";
@@ -6899,11 +6917,11 @@ final class StringsNl extends Strings {
       ),
       (
         'Droger: rookmelder en een schoon filter',
-        'Volgens Bolius is een werkende rookmelder het belangrijkst tegen brand. Maak het pluizenfilter van de droger na elke beurt schoon.',
+        'Volgens Bolius kan een werkende rookmelder bij brand levens redden: test hem geregeld. Maak het pluizenfilter van de droger na elke beurt schoon.',
       ),
       (
-        'Uurprijs? Kleine extra besparing',
-        'De meeste Denen betalen een prijs die elk uur verandert. Volgens Forbrugerrådet Tænk levert verschuiven naar goedkope uren op de marktprijs maar een paar øre per kWh op, tenzij apparaten automatisch aangaan. In de winter maakt het nettarief van 17:00 tot 21:00 een veel groter verschil.',
+        'Het nettarief verandert over de dag',
+        'Volgens Forbrugerrådet Tænk verandert het nettarief over de dag, met een vaste en met een variabele prijs. In de winter is het meestal het hoogst van 17:00 tot 21:00. Zet wat kan in de goedkoopste uren.',
       ),
       // Denmark weetjes editor (27 November 2026): researched facts with official sources.
       (
@@ -6943,8 +6961,8 @@ final class StringsNl extends Strings {
         'Eind oktober 2026 waren er in Denemarken 741.200 elektrische personenauto\'s: 24,9% van alle auto\'s. Bijna 9 op de 10 zijn van huishoudens.',
       ),
       (
-        'Auto thuis laden: geen verlengsnoer',
-        'Sikkerhedsstyrelsen zegt: geen verlengsnoer tussen auto en stopcontact. Belast een gewoon stopcontact niet lang met meer dan 6\u00A0A. Een laadgroep met eigen aardlekschakelaar legt een erkend installateur aan.',
+        'Auto laden via een stopcontact: hooguit 6\u00A0A',
+        'Een gewoon Deens stopcontact kan langere tijd maar 6\u00A0A aan, zegt Sikkerhedsstyrelsen. Beter: een laadgroep met eigen aardlekschakelaar, aangelegd door een erkend installateur (Bolius).',
       ),
       (
         'Aftrek voor het plaatsen van panelen of warmtepomp',

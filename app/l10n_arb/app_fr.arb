@@ -1,6 +1,17 @@
 {
   "@@locale": "fr",
   "@@x-source": "app/lib/l10n/strings_fr.dart",
+  "zonAlleenStil": "Il n’y a du soleil que pendant les heures où l’app ne planifie rien ({van}–{tot}).",
+  "besteKansGeenBeter": "",
+  "@besteKansGeenBeter": {
+    "x-dart-only": true,
+    "x-dart-reason": "parameter isToday (bool)",
+    "x-dart": "String besteKansGeenBeter({required bool isToday}) =>\n      'Il ne fera probablement pas nettement plus beau ${isToday ? 'dans les prochains jours' : 'les jours suivants'}.';"
+  },
+  "boilerZonderPanelenDal": "Eau chaude : laissez-la chauffer pendant vos heures creuses ({hours}).",
+  "boilerZonderPanelenVenster": "Eau chaude : laissez-la chauffer aux heures les moins chères ({window}).",
+  "boilerZonderPanelen": "Eau chaude : laissez-la chauffer aux heures les moins chères.",
+  "boilerVoetZonderPanelen": "Ne réglez pas le ballon sous 60 °C.",
   "pHerinneringMislukt": "Le rappel n’a pas pu être programmé. Réessayez.",
   "vMeldingVervallen": "Le départ a changé : votre notification de {tijd} est annulée.",
   "pHeroAllesGeregeld": "Tout est réglé pour aujourd’hui.",
@@ -164,13 +175,13 @@
   "@boilerKlokDeels": {
     "x-dart-only": true,
     "x-dart-reason": "parameter today (bool)",
-    "x-dart": "String boilerKlokDeels({required bool today}) =>\n      'Un peu de soleil ${today ? 'aujourd’hui' : 'demain'} : le reste vient du réseau.';"
+    "x-dart": "String boilerKlokDeels({required bool today}) =>\n      'Un peu de soleil pour le ballon ${today ? 'aujourd’hui' : 'demain'} : le reste vient du réseau.';"
   },
   "boilerKlokWeinig": "",
   "@boilerKlokWeinig": {
     "x-dart-only": true,
     "x-dart-reason": "parameter today (bool)",
-    "x-dart": "String boilerKlokWeinig({required bool today}) =>\n      'Peu de soleil ${today ? 'aujourd’hui' : 'demain'} : le ballon chauffe avec le courant du réseau.';"
+    "x-dart": "String boilerKlokWeinig({required bool today}) =>\n      'Il reste peu de soleil pour le ballon ${today ? 'aujourd’hui' : 'demain'} : il chauffe avec le courant du réseau.';"
   },
   "stapVan": "Étape {n} sur {total}",
   "besparingKop": "Environ {amount} par an",
@@ -615,7 +626,7 @@
   },
   "gratisVragenKnop": "Vous ne pouvez pas payer maintenant ? Utilisez SunMoment gratuitement.",
   "gratisVragenTitel": "Utiliser SunMoment gratuitement",
-  "gratisVragenUitleg": "Tout le monde mérite d’utiliser intelligemment son propre soleil ou les heures creuses, même quand l’argent manque un peu. Chaque lessive faite avec votre propre électricité solaire aide le réseau et le passage à une énergie propre. C’est pourquoi vous pouvez aussi utiliser SunMoment gratuitement. Vous avez accès à tout sur ce téléphone, sans avoir à vous justifier.",
+  "gratisVragenUitleg": "Tout le monde mérite d’utiliser intelligemment son propre soleil ou les heures creuses, même quand l’argent manque un peu. Chaque kWh solaire que vous utilisez vous-même est un kWh que vous ne prenez pas sur le réseau. C’est pourquoi vous pouvez aussi utiliser SunMoment gratuitement. Vous avez accès à tout sur ce téléphone, sans avoir à vous justifier.",
   "gratisVragenUitleg2": "Si votre situation s’améliore, vous pourrez toujours acheter l’app ou laisser un pourboire. Vous aiderez ainsi d’autres personnes qui ne peuvent pas payer.",
   "gratisVragenJa": "Utiliser gratuitement",
   "gratisGekozen": "Vous utilisez SunMoment gratuitement. Merci d’être des nôtres.",
@@ -3787,7 +3798,7 @@
     "x-dart-reason": "parameter d (DateTime)",
     "x-dart": "String datumLang(DateTime d) =>\n      '${weekdagLang(d.weekday)} ${d.day == 1 ? '1er' : d.day} ${maandNaam(d.month)}';"
   },
-  "contractOnbekend": "Vous ne savez pas encore comment vous payez l’électricité. L’app ne donne donc pas encore d’heure. Regardez votre facture : si elle montre deux tarifs, vous avez des heures creuses.",
+  "contractOnbekend": "L’app ne sait pas encore comment vous payez l’électricité. Elle ne donne donc pas encore d’heure. Regardez votre facture : si elle montre deux tarifs, vous avez des heures creuses.",
   "ogBatterijCheck": "Est-ce juste ? Sur une batterie, on lit souvent des Ah. {ah} Ah à {volt} V font {kwh} kWh.",
   "hintNachtGb": "Les pompiers de Cornouailles déconseillent de faire tourner un lave-linge ou un sèche-linge la nuit. Plutôt pas la nuit ?",
   "autoGoedkoopTraag": "Voiture : rechargez de {from} à {to} à {amps} A par phase. Recharger lentement garde bas votre pic le plus haut du mois.",

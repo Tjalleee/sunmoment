@@ -143,6 +143,15 @@ void main() {
       expect(hasRecentError(['garbage'], now), isFalse);
     });
 
+    test('an error dated after now (clock set back) does not hold it back',
+        () {
+      final now = DateTime.utc(2026, 12, 5, 12);
+      expect(hasRecentError(['2027-12-05T09:00Z today.load StateError'], now),
+          isFalse);
+      expect(hasRecentError(['2026-12-05T12:00Z today.load StateError'], now),
+          isTrue);
+    });
+
     test('review 210: a due step waits after an error', () async {
       await (SunLog(const [])..lifetimeRuns = 5).save();
       await logErrorLine('2026-12-04T09:00Z today.load StateError');

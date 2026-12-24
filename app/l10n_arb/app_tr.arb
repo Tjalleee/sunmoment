@@ -1,6 +1,17 @@
 {
   "@@locale": "tr",
   "@@x-source": "app/lib/l10n/strings_tr.dart",
+  "zonAlleenStil": "Güneş yalnızca uygulamanın hiçbir şey planlamadığı saatlerde var ({van}–{tot}).",
+  "besteKansGeenBeter": "",
+  "@besteKansGeenBeter": {
+    "x-dart-only": true,
+    "x-dart-reason": "parameter isToday (bool)",
+    "x-dart": "String besteKansGeenBeter({required bool isToday}) =>\n      '${isToday ? 'Önümüzdeki günlerde' : 'Yarından sonra'} hava muhtemelen belirgin şekilde daha güneşli olmayacak.';"
+  },
+  "boilerZonderPanelenDal": "Termosifon: ucuz saatlerinizde ({hours}) ısınmasına izin verin.",
+  "boilerZonderPanelenVenster": "Termosifon: en ucuz saatlerde ({window}) ısınmasına izin verin.",
+  "boilerZonderPanelen": "Termosifon: en ucuz saatlerde ısınmasına izin verin.",
+  "boilerVoetZonderPanelen": "Termosifonu 60 °C'nin altına ayarlamayın.",
   "pHerinneringMislukt": "Hatırlatıcı kurulamadı. Tekrar deneyin.",
   "vMeldingVervallen": "Başlangıç değişti: saat {tijd} için kurulan bildirim iptal edildi.",
   "pHeroAllesGeregeld": "Bugün için her şey tamam.",
@@ -164,13 +175,13 @@
   "@boilerKlokDeels": {
     "x-dart-only": true,
     "x-dart-reason": "parameter today (bool)",
-    "x-dart": "String boilerKlokDeels({required bool today}) =>\n      '${today ? 'Bugün' : 'Yarın'} biraz güneş var: gerisi şebekeden gelir.';"
+    "x-dart": "String boilerKlokDeels({required bool today}) =>\n      '${today ? 'Bugün' : 'Yarın'} termosifona biraz güneş kalıyor: gerisi şebekeden gelir.';"
   },
   "boilerKlokWeinig": "",
   "@boilerKlokWeinig": {
     "x-dart-only": true,
     "x-dart-reason": "parameter today (bool)",
-    "x-dart": "String boilerKlokWeinig({required bool today}) =>\n      '${today ? 'Bugün' : 'Yarın'} az güneş var: termosifon şebeke elektriği kullanır.';"
+    "x-dart": "String boilerKlokWeinig({required bool today}) =>\n      '${today ? 'Bugün' : 'Yarın'} termosifona az güneş kalıyor: şebeke elektriği kullanır.';"
   },
   "stapVan": "Adım {n} / {total}",
   "besparingKop": "Yılda yaklaşık {amount}",
@@ -626,7 +637,7 @@
   },
   "gratisVragenKnop": "Şu an ödeyemiyor musunuz? SunMoment'i ücretsiz kullanın.",
   "gratisVragenTitel": "SunMoment'i ücretsiz kullanın",
-  "gratisVragenUitleg": "Para bir süre kısıtlı olsa bile herkes kendi güneşini ya da ucuz saatleri akıllıca kullanmayı hak eder. Kendi güneş elektriğinizle yapılan her yıkama, elektrik şebekesine ve temiz enerjiye geçişe katkı sağlar. Bu yüzden SunMoment'i ücretsiz de kullanabilirsiniz. Hiçbir soru sorulmadan bu telefonda tüm özelliklere erişirsiniz.",
+  "gratisVragenUitleg": "Para bir süre kısıtlı olsa bile herkes kendi güneşini ya da ucuz saatleri akıllıca kullanmayı hak eder. Kendi güneş elektriğinizden kendiniz kullandığınız her kWh, şebekeden almanız gerekmeyen bir kWh'dir. Bu yüzden SunMoment'i ücretsiz de kullanabilirsiniz. Hiçbir soru sorulmadan bu telefonda tüm özelliklere erişirsiniz.",
   "gratisVragenUitleg2": "İleride durumunuz düzelirse istediğiniz zaman satın alabilir ya da bahşiş bırakabilirsiniz. Böylece ödeyemeyen başkalarına da yardım etmiş olursunuz.",
   "gratisVragenJa": "Ücretsiz kullan",
   "gratisGekozen": "SunMoment'i ücretsiz kullanıyorsunuz. Aramızda olmanıza çok sevindik.",
@@ -3797,7 +3808,7 @@
     "x-dart-reason": "parameter d (DateTime)",
     "x-dart": "String datumLang(DateTime d) =>\n      '${d.day} ${maandNaam(d.month)} ${weekdagLang(d.weekday)}';"
   },
-  "contractOnbekend": "Elektriği nasıl ödediğinizi henüz bilmiyorsunuz. Bu yüzden uygulama henüz bir saat vermiyor. Faturanıza bakın: iki tarife yazıyorsa daha ucuz saatleriniz var.",
+  "contractOnbekend": "Uygulama elektriği nasıl ödediğinizi henüz bilmiyor. Bu yüzden henüz bir saat vermiyor. Faturanıza bakın: iki tarife yazıyorsa daha ucuz saatleriniz var.",
   "ogBatterijCheck": "Doğru mu? Akünün üzerinde çoğu zaman Ah yazar. {ah} Ah, {volt} V ile {kwh} kWh eder.",
   "hintNachtGb": "Cornwall itfaiyesi, çamaşır makinesini veya kurutma makinesini gece çalıştırmamayı öneriyor. Gece olmasın mı?",
   "autoGoedkoopTraag": "Araç: {from} ile {to} arasında faz başına {amps} A ile şarj edin. Yavaş şarj, ayın en yüksek tepe değerini düşük tutar.",
