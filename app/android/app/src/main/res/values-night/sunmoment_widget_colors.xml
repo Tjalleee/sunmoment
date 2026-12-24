@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- The widget in the phone's dark mode (see values/sunmoment_widget.xml). -->
+    <color name="sunmoment_sky_sunny_top">@color/sunmoment_sky_sunny_top_dark</color>
+    <color name="sunmoment_sky_sunny_bottom">@color/sunmoment_sky_sunny_bottom_dark</color>
+    <color name="sunmoment_sky_mixed_top">@color/sunmoment_sky_mixed_top_dark</color>
+    <color name="sunmoment_sky_mixed_bottom">@color/sunmoment_sky_mixed_bottom_dark</color>
+    <color name="sunmoment_sky_grey_top">@color/sunmoment_sky_grey_top_dark</color>
+    <color name="sunmoment_sky_grey_bottom">@color/sunmoment_sky_grey_bottom_dark</color>
+    <color name="sunmoment_widget_cloud">@color/sunmoment_widget_cloud_dark</color>
+    <color name="sunmoment_widget_cloud_grey">@color/sunmoment_widget_cloud_grey_dark</color>
+    <color name="sunmoment_widget_cloud_back">@color/sunmoment_widget_cloud_back_dark</color>
+    <color name="sunmoment_widget_cloud_shadow">@color/sunmoment_widget_cloud_shadow_dark</color>
+    <color name="sunmoment_widget_text">@color/sunmoment_widget_text_dark</color>
+    <color name="sunmoment_widget_text_secondary">@color/sunmoment_widget_text_secondary_dark</color>
+    <color name="sunmoment_widget_button">@color/sunmoment_widget_button_dark</color>
+    <color name="sunmoment_widget_button_stroke">@color/sunmoment_widget_button_stroke_dark</color>
+</resources>

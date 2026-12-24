@@ -1,0 +1,87 @@
+SunMoment
+Copyright 2026 SunMoment
+
+The source code in this repository is licensed under the Functional Source
+License, Version 1.1, ALv2 Future License (FSL-1.1-ALv2); see LICENSE.
+The name SunMoment and its logo are not covered by that licence; see
+TRADEMARKS.md.
+
+The data listed below belongs to third parties. It is not covered by the
+licence of the code; each item keeps the licence of its source. No source
+endorses SunMoment. Names of data sources are trademarks of their owners and
+are used here only to credit the source.
+
+
+Third-party data in app/assets/
+-------------------------------
+
+- places_world.tsv: Natural Earth (www.naturalearthdata.com), populated
+  places. Public domain.
+- places_villages.tsv, places_world_villages.tsv, postcodes_nl.tsv:
+  GeoNames (www.geonames.org), CC BY 4.0
+  (https://creativecommons.org/licenses/by/4.0/); modified: rounded and
+  filtered.
+- clear_share.bin: computed from PVGIS (European Commission, Joint Research
+  Centre). Reuse under Commission Decision 2011/833/EU on the reuse of
+  Commission documents, CC BY 4.0.
+
+
+Third-party data in test fixtures (app/test/fixtures/)
+------------------------------------------------------
+
+- brightsky_sample.json: an answer of the Bright Sky API
+  (brightsky.dev), carrying data of the Deutscher Wetterdienst (DWD),
+  CC BY 4.0. Source: Deutscher Wetterdienst.
+- prijs_DK1_2026-11-01.json, prijs_net_5790000705689_2026-11-03.json,
+  prijs_net_5790001095277_2026-11-03.json, prijs_net_index_2026-11-03.json:
+  data of Energi Data Service. Source: Energinet
+  (www.energidataservice.dk), CC BY 4.0; converted to the app's own format.
+- eds_dayahead_2026-11-01.json, eds_dayahead_dk1_2026-10-25_dst.json,
+  eds_gridareas_2026-10-27.json, eds_pricelist_2026-11-03.json: answers of
+  Energi Data Service. Source: Energinet (www.energidataservice.dk),
+  CC BY 4.0.
+- cldr_number_symbols.json: Unicode CLDR 49.0.0.
+  Copyright © 2001-2026 Unicode, Inc. Licensed under the Unicode License v3
+  (https://www.unicode.org/license.txt).
+- nemweb_predispatchis_2026-12-07_cut.csv,
+  nemweb_tradingis_2026-12-07_0525.csv,
+  nemweb_public_prices_20261201_NSW1_cut.csv: reports from NEMWEB.
+  Source: AEMO (Australian Energy Market Operator). AEMO endorses neither
+  this app nor figures derived from its material.
+- emi_final_prices_20261220_cut.csv: an excerpt of the EMI final energy
+  prices. Source: Electricity Authority (www.emi.ea.govt.nz), CC BY 4.0.
+- ieso_da_ozp_2026-12-22.xml: an IESO public report.
+  Copyright © 2004-2026 Independent Electricity System Operator, all
+  rights reserved. This information is subject to the Terms of Use set
+  out in the IESO's website (www.ieso.ca).
+- Fixtures in a subfolder of devices/ (devices/<maker>/) carry their own
+  SOURCE.txt and, where the source has one, its licence file.
+
+
+Constructed test fixtures (no third-party data)
+-----------------------------------------------
+
+- prijs/kwaliteit.json.
+- weer_v3_points.json and the weer_v3_*.bin packs: a made-up sun curve.
+- nrel_spa_2027.json and pvlib_poa.json: computed with pvlib 0.11.2.
+- opslag_build57.json, move/ and upgrade/: storage written by the app's own
+  code.
+- regelboek_snapshot.txt.
+- jepx_spot_summary_synthetic.csv (the shape of a JEPX download),
+  entsoe_a44_nl_2026-12-21_sample.xml, emi_prsl_2026-12-21_sample.csv:
+  invented numbers.
+- schatting_nl_2026-12-21.json, schatting_on_2026-12-22.json,
+  schatting_kwaliteit_2026-12-20.json: output of the project's own price
+  estimate.
+- devices/*.json (the files directly in devices/): composed from the makers'
+  own documentation; the source of each file is in its "_source" or "_bron"
+  field.
+
+
+Data that the tools fetch when they run
+---------------------------------------
+
+The electricity price estimate (app/tool/prijsschatting/) and the price
+mirrors (app/tool/prijzen*.py) fetch data from third parties when they run.
+That data is not part of this repository and is not covered by its licence.
+Anyone who runs these tools must follow the terms of each source.

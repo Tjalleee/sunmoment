@@ -1,0 +1,39 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- A sunny day: the sun with a soft halo and short rays.
+     Generated from the shapes of _SkyPainter (lib/ui/sky_art.dart) on a
+     24-unit canvas. -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:aapt="http://schemas.android.com/aapt"
+    android:width="24dp"
+    android:height="24dp"
+    android:viewportWidth="24"
+    android:viewportHeight="24">
+    <path android:pathData="M0,12a12,12 0,1 1,24,0a12,12 0,1 1,-24,0z">
+        <aapt:attr name="android:fillColor">
+            <gradient
+                android:centerX="12"
+                android:centerY="12"
+                android:endColor="#00F59E0B"
+                android:gradientRadius="12"
+                android:startColor="#5CF59E0B"
+                android:type="radial" />
+        </aapt:attr>
+    </path>
+    <path android:pathData="M6.24,12a5.76,5.76 0,1 1,11.52,0a5.76,5.76 0,1 1,-11.52,0z">
+        <aapt:attr name="android:fillColor">
+            <gradient
+                android:endColor="#FFF59E0B"
+                android:endX="12"
+                android:endY="17.76"
+                android:startColor="#FFFCC447"
+                android:startX="12"
+                android:startY="6.24"
+                android:type="linear" />
+        </aapt:attr>
+    </path>
+    <path
+        android:pathData="M19.32,15.03L21.31,15.86M15.03,19.32L15.86,21.31M8.97,19.32L8.14,21.31M4.68,15.03L2.69,15.86M4.68,8.97L2.69,8.14M8.97,4.68L8.14,2.69M15.03,4.68L15.86,2.69M19.32,8.97L21.31,8.14"
+        android:strokeColor="#99F59E0B"
+        android:strokeLineCap="round"
+        android:strokeWidth="0.9" />
+</vector>

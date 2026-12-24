@@ -1,0 +1,143 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- The widget on one row of cells, wide (4×1, 5×1; the default size):
+     as sunmoment_widget.xml, with up to two runs (or the note) on the
+     right. Name and time are separate views: a long name ends in "…",
+     the time always shows. -->
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:id="@android:id/background"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@drawable/sunmoment_widget_bg_sunny"
+    android:gravity="center_vertical"
+    android:orientation="horizontal"
+    android:paddingStart="@dimen/sunmoment_widget_pad_side"
+    android:paddingTop="@dimen/sunmoment_widget_pad_row"
+    android:paddingEnd="@dimen/sunmoment_widget_pad_side"
+    android:paddingBottom="@dimen/sunmoment_widget_pad_row">
+
+    <ImageView
+        android:id="@+id/widget_icon"
+        android:layout_width="32dp"
+        android:layout_height="32dp"
+        android:contentDescription="@null"
+        android:src="@drawable/sunmoment_widget_sun" />
+
+    <LinearLayout
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        android:layout_marginStart="12dp"
+        android:layout_weight="0.8"
+        android:orientation="vertical">
+
+        <TextView
+            android:id="@+id/widget_label"
+            style="@style/SunMomentWidgetText.Label"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:visibility="gone" />
+
+        <!-- wrap_content with a weight: when label and head do not fit
+             the row's height (a low row, large text), the head gets the
+             rest and its text shrinks to fit that. -->
+        <TextView
+            android:id="@+id/widget_head"
+            style="@style/SunMomentWidgetText.Head"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_weight="1" />
+
+        <TextView
+            android:id="@+id/widget_message"
+            style="@style/SunMomentWidgetText.Message"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_weight="1"
+            android:text="@string/widget_open_app" />
+    </LinearLayout>
+
+    <!-- The runs (or the note) on the right, one per line; it gets the
+         larger part, so names are cut less. Gone when there is neither. -->
+    <LinearLayout
+        android:id="@+id/widget_side"
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        android:layout_marginStart="12dp"
+        android:layout_weight="1.2"
+        android:orientation="vertical">
+
+        <LinearLayout
+            android:id="@+id/widget_run1"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:gravity="center_vertical"
+            android:orientation="horizontal"
+            android:visibility="gone">
+
+            <TextView
+                android:id="@+id/widget_run1_time"
+                style="@style/SunMomentWidgetText.RunTime"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content" />
+
+            <TextView
+                android:id="@+id/widget_run1_name"
+                style="@style/SunMomentWidgetText.RunName"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_weight="1" />
+
+            <TextView
+                android:id="@+id/widget_more1"
+                style="@style/SunMomentWidgetText.Small"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginStart="6dp"
+                android:visibility="gone" />
+        </LinearLayout>
+
+        <LinearLayout
+            android:id="@+id/widget_run2"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:gravity="center_vertical"
+            android:orientation="horizontal"
+            android:visibility="gone">
+
+            <TextView
+                android:id="@+id/widget_run2_time"
+                style="@style/SunMomentWidgetText.RunTime"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content" />
+
+            <TextView
+                android:id="@+id/widget_run2_name"
+                style="@style/SunMomentWidgetText.RunName"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_weight="1" />
+
+            <TextView
+                android:id="@+id/widget_more2"
+                style="@style/SunMomentWidgetText.Small"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginStart="6dp"
+                android:visibility="gone" />
+        </LinearLayout>
+
+        <TextView
+            android:id="@+id/widget_note"
+            style="@style/SunMomentWidgetText.Note"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:visibility="gone" />
+
+        <TextView
+            android:id="@+id/widget_extra"
+            style="@style/SunMomentWidgetText.Note"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:maxLines="1"
+            android:visibility="gone" />
+    </LinearLayout>
+</LinearLayout>

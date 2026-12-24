@@ -1,0 +1,4 @@
+meter_data.json
+  Source: https://github.com/home-assistant/core/blob/2fd7316f4aafe88acfb05b8b4c2625a7e296fcdc/tests/components/wattwaechter/fixtures/meter_data.json
+  Test fixture of the Home Assistant integration (its own tests feed it as the device answer;
+  values may be hand-made, not a capture). Copied unchanged. Licence: Apache-2.0.

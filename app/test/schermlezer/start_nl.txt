@@ -1,0 +1,16 @@
+[tekst] Stap 1 van 2
+[kop] Het beste moment voor je apparaten
+[tekst] De app zegt 's ochtends op hoeveel uur je de timer zet. Heb je zonnepanelen, dan draait je apparaat op een zonnige dag op eigen zon: stroom van je eigen panelen. Heb je goedkope uren, dan wijst de app die aan.
+[tekst] Geen account · een paar korte vragen
+[kop] Heb je zonnepanelen?
+[knop] Ja
+[knop] Nee
+[tekst] Ook een balkonset telt.
+[knop] Iets anders?
+[tekst] De app helpt ook bij je elektrische auto en je boiler.
+[knop] Wat de app verstuurt
+[tekst] Verenigde Staten · Nederlands
+[knop] Wijzig
+[knop] Gebruik je SunMoment al ergens anders?
+[knop] Zo ziet een dag eruit (voorbeeld)
+[knop] Verder

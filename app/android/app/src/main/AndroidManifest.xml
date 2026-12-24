@@ -1,0 +1,172 @@
+<manifest xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:tools="http://schemas.android.com/tools">
+    <uses-permission android:name="android.permission.INTERNET"/>
+    <uses-permission android:name="android.permission.POST_NOTIFICATIONS"/>
+    <uses-permission android:name="android.permission.RECEIVE_BOOT_COMPLETED"/>
+    <!-- KOPPEL-1, P032-0: the multicast permission for finding a meter over
+         mDNS is only in builds with device linking (src/debug, src/profile,
+         src/link via app/build.gradle.kts with DEVICE_LINK=1), not here. -->
+    <!-- Play (19 Nov 2026): the multicast permission made wifi a REQUIRED
+         feature, which hid the app from devices without wifi. Wifi is only
+         used to find a linked meter, which is off in the shop version. -->
+    <uses-feature android:name="android.hardware.wifi" android:required="false"/>
+    <!-- Only to scan a housemate's pairing code (lib/ui/pair_qr.dart); asked
+         for when "Scan de code" is tapped. Not required: a phone without a
+         camera pastes or types the code (the camera plugin's camera.any
+         feature is made optional, so Play keeps such phones). No sound and
+         no storage: the plugin's microphone and storage permissions are
+         stripped (enableAudio: false, nothing is saved). -->
+    <uses-permission android:name="android.permission.CAMERA"/>
+    <uses-feature android:name="android.hardware.camera.any" android:required="false" tools:replace="android:required"/>
+    <!-- The CAMERA permission implies these two features as required; Play
+         listed android.hardware.camera for build 55. Declared optional. -->
+    <uses-feature android:name="android.hardware.camera" android:required="false"/>
+    <uses-feature android:name="android.hardware.camera.autofocus" android:required="false"/>
+    <uses-permission android:name="android.permission.RECORD_AUDIO" tools:node="remove"/>
+    <uses-permission android:name="android.permission.WRITE_EXTERNAL_STORAGE" tools:node="remove"/>
+    <uses-permission android:name="android.permission.READ_EXTERNAL_STORAGE" tools:node="remove"/>
+    <!-- workmanager_android declares a shortService foreground service for
+         expedited work. The app never asks for expedited or foreground work
+         (lib/background/scheduler.dart: plain one-off tasks), so strip it:
+         otherwise Play Console asks for a foreground-service declaration for
+         a feature the app does not have. If you ever pass expedited: true or
+         a foregroundServiceConfig to Workmanager, remove these three lines. -->
+    <uses-permission android:name="android.permission.FOREGROUND_SERVICE" tools:node="remove"/>
+    <uses-permission android:name="android.permission.FOREGROUND_SERVICE_SHORT_SERVICE" tools:node="remove"/>
+    <application
+        android:label="SunMoment"
+        android:allowBackup="false"
+        android:fullBackupContent="false"
+        android:dataExtractionRules="@xml/data_extraction_rules"
+        android:networkSecurityConfig="@xml/network_security_config"
+        android:name=".SunMomentApplication"
+        android:icon="@mipmap/ic_launcher"
+        android:supportsRtl="true">
+        <activity
+            android:name=".MainActivity"
+            android:exported="true"
+            android:launchMode="singleTop"
+            android:taskAffinity=""
+            android:theme="@style/LaunchTheme"
+            android:configChanges="orientation|keyboardHidden|keyboard|screenSize|smallestScreenSize|locale|layoutDirection|fontScale|screenLayout|density|uiMode"
+            android:hardwareAccelerated="true"
+            android:windowSoftInputMode="adjustResize">
+            <!-- Specifies an Android theme to apply to this Activity as soon as
+                 the Android process has started. This theme is visible to the user
+                 while the Flutter UI initializes. After that, this theme continues
+                 to determine the Window background behind the Flutter UI. -->
+            <meta-data
+              android:name="io.flutter.embedding.android.NormalTheme"
+              android:resource="@style/NormalTheme"
+              />
+            <!-- P033-0 (honderd perspectieven): the app has no deep links.
+                 Flutter passes an intent's data URI to Dart as a route by
+                 default; the app has no route table, so any app could
+                 make it throw and show the crash card. -->
+            <meta-data
+              android:name="flutter_deeplinking_enabled"
+              android:value="false" />
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN"/>
+                <category android:name="android.intent.category.LAUNCHER"/>
+            </intent-filter>
+        </activity>
+        <!-- "Naar een nieuwe telefoon": hands the one export file in the
+             app's cache to the share sheet (FileTransfer.kt). Not exported;
+             a receiving app only gets a read grant for that file. -->
+        <provider
+            android:name="androidx.core.content.FileProvider"
+            android:authorities="${applicationId}.files"
+            android:exported="false"
+            android:grantUriPermissions="true">
+            <meta-data
+                android:name="android.support.FILE_PROVIDER_PATHS"
+                android:resource="@xml/move_paths" />
+        </provider>
+        <!-- The month card shared as a picture (ShareImageProvider.kt):
+             not exported, read access only through the share intent. -->
+        <provider
+            android:name=".ShareImageProvider"
+            android:authorities="${applicationId}.share"
+            android:exported="false"
+            android:grantUriPermissions="true" />
+        <!-- Don't delete the meta-data below.
+             This is used by the Flutter tool to generate GeneratedPluginRegistrant.java -->
+        <meta-data
+            android:name="flutterEmbedding"
+            android:value="2" />
+        <receiver
+            android:name=".SunMomentWidgetProvider"
+            android:exported="false">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
+            </intent-filter>
+            <meta-data
+                android:name="android.appwidget.provider"
+                android:resource="@xml/sunmoment_widget_info" />
+        </receiver>
+        <service
+            android:name="androidx.work.impl.foreground.SystemForegroundService"
+            tools:remove="android:foregroundServiceType" />
+        <!-- The widget's "Timer gezet" button: logs the run as the button in
+             the morning message does (WidgetActionReceiver.kt). -->
+        <receiver
+            android:name=".WidgetActionReceiver"
+            android:exported="false" />
+        <!-- V3 (kQuickTile): the tile "Wanneer aan?" in Quick Settings
+             (QuickTileService.kt). Off here; the Dart flag switches it on
+             at each start. Only the system can bind it (the permission). -->
+        <service
+            android:name=".QuickTileService"
+            android:enabled="false"
+            android:exported="true"
+            android:icon="@drawable/ic_stat_sunmoment"
+            android:label="@string/quick_tile_label"
+            android:permission="android.permission.BIND_QUICK_SETTINGS_TILE">
+            <intent-filter>
+                <action android:name="android.service.quicksettings.action.QS_TILE" />
+            </intent-filter>
+        </service>
+        <!-- The phone's time zone or clock changed: plan the messages again
+             (ClockChangeReceiver.kt, review 4 nr. 14). After a restart or
+             an app update: plan the widget's switch and the shortcuts again
+             (no Dart run; the messages are planned by the notification
+             receiver). System broadcasts only; not reachable from other
+             apps. -->
+        <receiver
+            android:name=".ClockChangeReceiver"
+            android:exported="false">
+            <intent-filter>
+                <action android:name="android.intent.action.TIMEZONE_CHANGED"/>
+                <action android:name="android.intent.action.TIME_SET"/>
+                <action android:name="android.intent.action.BOOT_COMPLETED"/>
+                <action android:name="android.intent.action.QUICKBOOT_POWERON"/>
+                <action android:name="com.htc.intent.action.QUICKBOOT_POWERON"/>
+                <action android:name="android.intent.action.MY_PACKAGE_REPLACED"/>
+            </intent-filter>
+        </receiver>
+        <receiver android:exported="false" android:name="com.dexterous.flutterlocalnotifications.ScheduledNotificationReceiver" />
+        <!-- The "… aangezet" button in the morning message: logs the run in
+             the background (lib/background/notification_actions.dart). -->
+        <receiver android:exported="false" android:name="com.dexterous.flutterlocalnotifications.ActionBroadcastReceiver" />
+        <receiver android:exported="false" android:name="com.dexterous.flutterlocalnotifications.ScheduledNotificationBootReceiver">
+            <intent-filter>
+                <action android:name="android.intent.action.BOOT_COMPLETED"/>
+                <action android:name="android.intent.action.MY_PACKAGE_REPLACED"/>
+                <action android:name="android.intent.action.QUICKBOOT_POWERON" />
+                <action android:name="com.htc.intent.action.QUICKBOOT_POWERON"/>
+            </intent-filter>
+        </receiver>
+    </application>
+    <!-- Required to query activities that can process text, see:
+         https://developer.android.com/training/package-visibility and
+         https://developer.android.com/reference/android/content/Intent#ACTION_PROCESS_TEXT.
+
+         In particular, this is used by the Flutter engine in io.flutter.plugin.text.ProcessTextPlugin. -->
+    <queries>
+        <intent>
+            <action android:name="android.intent.action.PROCESS_TEXT"/>
+            <data android:mimeType="text/plain"/>
+        </intent>
+    </queries>
+</manifest>

@@ -1,0 +1,3 @@
+{"_source": "Register numbers, types and signs from Victron's own CCGX-Modbus-TCP-register-list.xlsx (github.com/victronenergy/dbus_modbustcp, read 14 Nov 2026), com.victronenergy.system, unit id 100 (Victron Modbus TCP FAQ). Values are examples; registers left out answer exception 0x02 as the FAQ says. KOPPEL-2.",
+ "unit": 100,
+ "registers": {"811": 1200, "850": 800, "820": 65236, "842": 1000, "843": 55}}

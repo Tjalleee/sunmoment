@@ -1,0 +1,110 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources xmlns:tools="http://schemas.android.com/tools">
+    <!-- Text of the home-screen widget (layout/sunmoment_widget*.xml).
+         Every line has maxLines and ends in "…" rather than falling out;
+         nothing is smaller than 12sp. The big line shrinks to its room
+         (Android 8+; before that it keeps its size and ends in "…"). -->
+    <style name="SunMomentWidgetText">
+        <item name="android:textColor">@color/sunmoment_widget_text</item>
+        <item name="android:textSize">13sp</item>
+        <item name="android:maxLines">1</item>
+        <item name="android:ellipsize">end</item>
+    </style>
+
+    <!-- "Vandaag zonnig" above the window (two lines next to the icon
+         on two rows of cells or more). -->
+    <style name="SunMomentWidgetText.Label">
+        <item name="android:textColor">@color/sunmoment_widget_text_secondary</item>
+        <item name="android:textStyle">bold</item>
+        <item name="android:hyphenationFrequency">normal</item>
+    </style>
+
+    <!-- The window, "10:00–15:00", or "Vandaag weinig zon". -->
+    <style name="SunMomentWidgetText.Head" tools:ignore="NewApi">
+        <item name="android:textSize">22sp</item>
+        <item name="android:textStyle">bold</item>
+        <item name="android:fontFeatureSettings">tnum</item>
+        <item name="android:includeFontPadding">false</item>
+        <item name="android:gravity">start|center_vertical</item>
+        <item name="android:autoSizeTextType">uniform</item>
+        <item name="android:autoSizeMinTextSize">12sp</item>
+        <item name="android:autoSizeMaxTextSize">22sp</item>
+        <item name="android:autoSizeStepGranularity">1sp</item>
+    </style>
+
+    <style name="SunMomentWidgetText.Head.Big" tools:ignore="NewApi">
+        <item name="android:textSize">30sp</item>
+        <item name="android:autoSizeMaxTextSize">30sp</item>
+        <!-- Fixer 31: right under its label, not floating in the middle
+             of a tall widget. -->
+        <item name="android:gravity">start|top</item>
+    </style>
+
+    <!-- "Open SunMoment" / "Proef voorbij · open SunMoment". -->
+    <style name="SunMomentWidgetText.Message" tools:ignore="NewApi">
+        <item name="android:textSize">16sp</item>
+        <item name="android:textStyle">bold</item>
+        <item name="android:maxLines">2</item>
+        <item name="android:gravity">start|center_vertical</item>
+        <item name="android:autoSizeTextType">uniform</item>
+        <item name="android:autoSizeMinTextSize">12sp</item>
+        <item name="android:autoSizeMaxTextSize">16sp</item>
+        <item name="android:autoSizeStepGranularity">1sp</item>
+    </style>
+
+    <!-- A run: the time first ("10:00", "✓" when done), then the name
+         ("Wasmachine"), which is cut with "…" when there is no room. -->
+    <style name="SunMomentWidgetText.RunTime">
+        <item name="android:textStyle">bold</item>
+        <item name="android:fontFeatureSettings">tnum</item>
+    </style>
+
+    <style name="SunMomentWidgetText.RunName">
+        <item name="android:layout_marginStart">8dp</item>
+    </style>
+
+    <!-- LARGE only: time and name at 15sp, as the button (P011-3), for
+         poor eyes; these rows are the core of the widget. MEDIUM and the
+         low layouts stay 13sp until app/tool/widget_render shows on a
+         device that two rows still fit at 130% letters. -->
+    <style name="SunMomentWidgetText.RunTime.Large">
+        <item name="android:textSize">15sp</item>
+    </style>
+
+    <style name="SunMomentWidgetText.RunName.Large">
+        <item name="android:textSize">15sp</item>
+    </style>
+
+    <!-- A day without runs, or with little sun: one or two lines. -->
+    <style name="SunMomentWidgetText.Note">
+        <item name="android:maxLines">2</item>
+        <item name="android:hyphenationFrequency">normal</item>
+    </style>
+
+    <!-- The button "✓ Timer gezet": up to two lines, so a long text
+         ("Départ différé réglé") stays whole from 200 dp wide, also at
+         130% letters (narrower: "✓" only, SunMomentWidgetViews.kt).
+         P011-3 (2026-11): at least 48dp high, Android's smallest touch
+         target (the buttons in the app are 48 too), and 15sp text, for
+         less steady hands and poor eyes. Only on two rows of cells or
+         more (MEDIUM_TALL, LARGE); lower widgets have no button. -->
+    <style name="SunMomentWidgetText.Action" tools:ignore="NewApi">
+        <item name="android:background">@drawable/sunmoment_widget_button</item>
+        <item name="android:textStyle">bold</item>
+        <item name="android:textSize">15sp</item>
+        <item name="android:maxLines">2</item>
+        <item name="android:hyphenationFrequency">none</item>
+        <!-- Japanese breaks between phrases, not inside a word (13+). -->
+        <item name="android:lineBreakWordStyle">phrase</item>
+        <item name="android:gravity">center</item>
+        <item name="android:minHeight">48dp</item>
+        <item name="android:paddingStart">8dp</item>
+        <item name="android:paddingEnd">8dp</item>
+    </style>
+
+    <!-- "bijgewerkt 07:42", "+1". -->
+    <style name="SunMomentWidgetText.Small">
+        <item name="android:textColor">@color/sunmoment_widget_text_secondary</item>
+        <item name="android:textSize">12sp</item>
+    </style>
+</resources>

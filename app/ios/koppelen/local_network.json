@@ -1,0 +1,34 @@
+{
+  "_comment": "KOPPEL-1, moved out of ios/Runner on 23 November 2026: the iOS keys that only linking a meter, inverter, battery or charger (kDeviceLink) needs. K9 (23 December 2026): lib/config.dart kDeviceLinkForAll decides. Off: the store build has none of them, and tool/ios_koppelen.py --apply puts them in for a build with DEVICE_LINK=true (.github/workflows/ios.yml) or a local debug run on an iPhone. On: ios/Runner must hold them (--apply once, in the release commit); tool/ios_koppelen.py --check and tool/koppelen_platform.py --check enforce both. bonjour_services: exactly the mDNS types the app browses (lib/devices/discovery.dart, refind.dart), without HomeWizard's (maker refused, kDeviceLinkRefused); tool/koppelen_platform.py checks that too.",
+  "usage_description": "SunMoment reads your meter, inverter, home battery or charger on your own wifi, only if you link it.",
+  "bonjour_services": [
+    "_shelly._tcp",
+    "_energydongle._tcp",
+    "_chargee_p1._tcp"
+  ],
+  "translations": {
+    "ar": "يقرأ SunMoment عدّادك أو العاكس أو بطارية المنزل أو الشاحن في شبكة الواي فاي الخاصة بك، فقط إذا ربطت الجهاز.",
+    "cs": "SunMoment čte váš elektroměr, střídač, domácí baterii nebo nabíječku ve vaší wifi, jen když zařízení propojíte.",
+    "da": "SunMoment læser din måler, inverter, hjemmebatteri eller ladeboks på dit eget wifi, kun hvis du forbinder den.",
+    "de": "SunMoment liest Zähler, Wechselrichter, Batteriespeicher oder Wallbox in deinem eigenen WLAN, nur wenn du das Gerät verbindest.",
+    "el": "Το SunMoment διαβάζει τον μετρητή, τον μετατροπέα, την μπαταρία ή τον φορτιστή σου στο δικό σου wifi, μόνο αν συνδέσεις τη συσκευή.",
+    "en": "SunMoment reads your meter, inverter, home battery or charger on your own wifi, only if you link it.",
+    "es": "SunMoment lee tu contador, inversor, batería o cargador en tu propio wifi, solo si conectas el aparato.",
+    "et": "SunMoment loeb sinu arvestit, inverterit, koduakut või laadijat sinu enda wifis, ainult kui sa seadme ühendad.",
+    "fi": "SunMoment lukee mittariasi, invertteriäsi, kotiakkuasi tai latausasemaasi omassa wifissäsi, vain jos yhdistät laitteen.",
+    "fr": "SunMoment lit votre compteur, onduleur, batterie ou borne de recharge sur votre propre wifi, seulement si vous connectez l’appareil.",
+    "he": "SunMoment קוראת את המונה, הממיר, הסוללה הביתית או המטען שלך ב-wifi שלך, רק אם חיברת את המכשיר.",
+    "hu": "A SunMoment a saját wifideden olvassa a mérődet, inverteredet, otthoni akkumulátorodat vagy töltődet, csak ha csatlakoztatod.",
+    "it": "SunMoment legge il contatore, l’inverter, la batteria o la wallbox nel tuo wifi, solo se colleghi il dispositivo.",
+    "ja": "SunMomentは、あなたがつないだ場合だけ、自宅のWi-Fiでメーター、パワコン、蓄電池、充電器を読み取ります。",
+    "lt": "SunMoment skaito jūsų skaitiklį, keitiklį, namų bateriją ar įkroviklį jūsų wifi tinkle, tik jei prietaisą prijungiate.",
+    "nb": "SunMoment leser måleren, vekselretteren, hjemmebatteriet eller laderen din på ditt eget wifi, bare hvis du kobler den til.",
+    "nl": "SunMoment leest je meter, omvormer, thuisbatterij of laadpaal in je eigen wifi, alleen als je die koppelt.",
+    "pl": "SunMoment odczytuje licznik, falownik, magazyn energii lub ładowarkę w twoim wifi, tylko jeśli połączysz urządzenie.",
+    "pt-BR": "O SunMoment lê seu medidor, inversor, bateria ou carregador no seu próprio wi-fi, só se você conectar o aparelho.",
+    "pt-PT": "O SunMoment lê o seu contador, inversor, bateria ou carregador no seu wifi, só se ligar o aparelho.",
+    "ro": "SunMoment citește contorul, invertorul, bateria sau stația de încărcare din wifi-ul tău, doar dacă conectezi dispozitivul.",
+    "sv": "SunMoment läser din mätare, växelriktare, hembatteri eller laddbox i ditt eget wifi, bara om du kopplar den.",
+    "tr": "SunMoment, sayacınızı, inverterinizi, ev bataryanızı veya şarj cihazınızı yalnızca bağlarsanız kendi wifi'nizde okur."
+  }
+}

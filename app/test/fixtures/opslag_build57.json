@@ -1,0 +1,139 @@
+{
+ "_about": "The complete storage of SunMoment build 57 (1.0.3, commit f8fe0ad, 12 November 2026) for four kinds of homes, written by build 57's own code at a fixed clock (2026-11-12T10:30Z). The household key in the Danish home is random and was never on a server. Never edit by hand: every later version must read this as it is. Not in here: caches, the internet and error logs, the widget keys (zn_*) and the one-time cards of the screens.",
+ "build": 57,
+ "clockUtc": "2026-11-12T10:30:00.000Z",
+ "homes": {
+  "nl_panelen": {
+   "legacy": {
+    "settings_v1": "{\"v\":1,\"language\":\"nl\",\"country\":\"nl\",\"appTheme\":\"system\",\"placeName\":\"Utrecht\",\"lat\":52.1,\"lon\":5.1,\"placeCc\":\"NL\",\"panels\":12,\"wpPerPanel\":400,\"azimuthDeg\":180.0,\"twoSided\":false,\"azimuth2Deg\":null,\"panelsSide2\":null,\"roofParts\":null,\"tiltDeg\":35.0,\"plugInSolar\":false,\"legacyNetting\":false,\"priceContract\":{\"kind\":\"single\"},\"yearlyKwh\":3200.0,\"battery\":\"none\",\"someoneHome\":true,\"applianceIds\":[\"wasmachine\",\"vaatwasser\"],\"customAppliances\":[],\"evPhases\":0,\"evMaxAmps\":16,\"boiler\":\"none\",\"washerTimerKind\":\"readyIn\",\"timerMaxAheadHours\":12,\"dishwasherTimerKind\":null,\"dishwasherMaxAheadHours\":null,\"dryerTimerKind\":\"none\",\"dryerMaxAheadHours\":12,\"dryerSameAsWasher\":false,\"washerTimerStepMinutes\":60,\"dishwasherTimerStepMinutes\":null,\"dryerTimerStepMinutes\":60,\"washerProgramMinutes\":112,\"dishwasherProgramMinutes\":150,\"dryerProgramMinutes\":150,\"timersConfirmed\":true,\"morningNotification\":true,\"notifyHour\":7,\"notifyMinute\":30,\"eveningNotification\":false,\"nudgeRhythm\":\"some\",\"eveningHour\":21,\"eveningMinute\":0,\"homecomingHour\":null,\"calibration\":1.0,\"calibrationAnsweredDay\":null,\"calibrationV2\":true,\"lastCustomApplianceNo\":0}"
+   },
+   "async": {
+    "access_trial_start_utc": "2026-11-03T10:30:00.000Z",
+    "access_usable_days_v1": [
+     "2026-11-06",
+     "2026-11-07",
+     "2026-11-08",
+     "2026-11-09",
+     "2026-11-10",
+     "2026-11-11"
+    ],
+    "access_usable_since_v1": "2026-11-12",
+    "day_skips_v2": "{\"v\":1,\"data\":[\"2026-11-12|wasdroger|niet\"]}",
+    "hints_v1": [
+     "nacht",
+     "balkon@2026-11-10"
+    ],
+    "morning_why_v1": [
+     "2026-11-11|planned|2026-11-11T07:30:00.000",
+     "2026-11-12|noGoodMoment|"
+    ],
+    "nudge_at_v1": [
+     "2026-11-12|2026-11-12T07:30:00.000"
+    ],
+    "nudge_days_v1": [
+     "2026-11-09",
+     "2026-11-11"
+    ],
+    "sun_log_v2": "{\"own\":[\"2026-11-11|vaatwasser\",\"2026-11-10|wasmachine\",\"2026-11-09|vaatwasser\",\"2026-11-08|wasmachine\",\"2026-11-07|vaatwasser\",\"2026-11-06|wasmachine\"],\"starts\":{},\"taps\":{\"2026-11-11|vaatwasser\":\"app 2026-11-12T10:30:00.000Z\",\"2026-11-10|wasmachine\":\"app 2026-11-12T10:30:00.000Z\",\"2026-11-09|vaatwasser\":\"app 2026-11-12T10:30:00.000Z\",\"2026-11-08|wasmachine\":\"app 2026-11-12T10:30:00.000Z\",\"2026-11-07|vaatwasser\":\"app 2026-11-12T10:30:00.000Z\",\"2026-11-06|wasmachine\":\"app 2026-11-12T10:30:00.000Z\"},\"runs\":6,\"saved\":{\"2026-11-11|vaatwasser\":0.5,\"2026-11-10|wasmachine\":0.6000000000000001,\"2026-11-09|vaatwasser\":0.7,\"2026-11-08|wasmachine\":0.8,\"2026-11-07|vaatwasser\":0.9,\"2026-11-06|wasmachine\":1.0},\"foreign\":{},\"mates\":{}}",
+    "yield_log_v1": "{\"baselineK\":null,\"baselineFor\":null,\"expected\":{\"2026-11-11\":4.0,\"2026-11-10\":5.0,\"2026-11-09\":6.0,\"2026-11-08\":7.0,\"2026-11-07\":8.0},\"actual\":{\"2026-11-11\":3.5,\"2026-11-10\":4.5,\"2026-11-09\":5.5,\"2026-11-08\":6.5,\"2026-11-07\":7.5}}"
+   }
+  },
+  "nl_zonder_panelen_gratis": {
+   "legacy": {
+    "settings_v1": "{\"v\":1,\"language\":\"nl\",\"country\":\"nl\",\"appTheme\":\"system\",\"placeName\":\"Zwolle\",\"lat\":52.5,\"lon\":6.1,\"placeCc\":\"NL\",\"panels\":0,\"wpPerPanel\":430,\"azimuthDeg\":180.0,\"twoSided\":false,\"azimuth2Deg\":null,\"panelsSide2\":null,\"roofParts\":null,\"tiltDeg\":35.0,\"plugInSolar\":false,\"legacyNetting\":false,\"ownTariff\":{\"price\":0.31,\"currency\":\"EUR\"},\"noPanels\":true,\"priceContract\":{\"kind\":\"timeOfUse\"},\"yearlyKwh\":null,\"battery\":\"none\",\"someoneHome\":true,\"applianceIds\":[\"wasmachine\",\"vaatwasser\"],\"customAppliances\":[{\"id\":\"eigen_1\",\"name\":\"Pomp\",\"watt\":600,\"minutes\":60,\"heavyAtStart\":false,\"timerKind\":\"none\",\"maxAheadHours\":12,\"mayRunAway\":false,\"timerStepMinutes\":60}],\"evPhases\":0,\"evMaxAmps\":16,\"boiler\":\"none\",\"washerTimerKind\":\"readyIn\",\"timerMaxAheadHours\":12,\"dishwasherTimerKind\":null,\"dishwasherMaxAheadHours\":null,\"dryerTimerKind\":\"none\",\"dryerMaxAheadHours\":12,\"dryerSameAsWasher\":false,\"washerTimerStepMinutes\":60,\"dishwasherTimerStepMinutes\":null,\"dryerTimerStepMinutes\":60,\"washerProgramMinutes\":112,\"dishwasherProgramMinutes\":150,\"dryerProgramMinutes\":150,\"timersConfirmed\":true,\"morningNotification\":true,\"notifyHour\":7,\"notifyMinute\":30,\"eveningNotification\":true,\"nudgeRhythm\":\"some\",\"eveningHour\":21,\"eveningMinute\":0,\"homecomingHour\":null,\"calibration\":1.0,\"calibrationAnsweredDay\":null,\"calibrationV2\":true,\"lastCustomApplianceNo\":1}"
+   },
+   "async": {
+    "access_trial_pending_v1": true,
+    "day_skips_v2": "{\"v\":1,\"data\":[\"2026-11-12|wasdroger|niet\"]}",
+    "hints_v1": [
+     "nacht",
+     "balkon@2026-11-10"
+    ],
+    "morning_why_v1": [
+     "2026-11-11|planned|2026-11-11T07:30:00.000",
+     "2026-11-12|noGoodMoment|"
+    ],
+    "nudge_at_v1": [
+     "2026-11-12|2026-11-12T07:30:00.000"
+    ],
+    "nudge_days_v1": [
+     "2026-11-09",
+     "2026-11-11"
+    ],
+    "shift_log_v1": "{\"e\":[{\"d\":\"2026-11-11\",\"id\":\"wasmachine\",\"kwh\":0.9,\"m\":0.08,\"c\":\"EUR\",\"u\":1794351600000},{\"d\":\"2026-11-10\",\"id\":\"tip:koelkast\",\"kwh\":0.2}],\"lk\":1.1,\"ln\":2,\"lm\":{\"EUR\":0.08},\"lc\":false,\"lu\":1}",
+    "yield_log_v1": "{\"baselineK\":null,\"baselineFor\":null,\"expected\":{\"2026-11-11\":4.0,\"2026-11-10\":5.0,\"2026-11-09\":6.0,\"2026-11-08\":7.0,\"2026-11-07\":8.0},\"actual\":{\"2026-11-11\":3.5,\"2026-11-10\":4.5,\"2026-11-09\":5.5,\"2026-11-08\":6.5,\"2026-11-07\":7.5}}"
+   }
+  },
+  "dk_uurprijzen_batterij_auto": {
+   "legacy": {
+    "settings_v1": "{\"v\":1,\"language\":\"da\",\"country\":\"dk\",\"appTheme\":\"system\",\"placeName\":\"Aarhus\",\"lat\":56.2,\"lon\":10.2,\"placeCc\":\"DK\",\"placeTz\":\"Europe/Copenhagen\",\"panels\":16,\"wpPerPanel\":410,\"azimuthDeg\":180.0,\"twoSided\":false,\"azimuth2Deg\":null,\"panelsSide2\":null,\"roofParts\":null,\"tiltDeg\":35.0,\"plugInSolar\":false,\"legacyNetting\":false,\"dynamicContract\":true,\"priceContract\":{\"kind\":\"dynamic\"},\"yearlyKwh\":null,\"battery\":\"home\",\"homeBattery\":{\"kwh\":10.0,\"usable\":90,\"kw\":2.5},\"homeBatteryLevel\":{\"pct\":60,\"at\":\"2026-11-12T10:30:00.000Z\"},\"someoneHome\":true,\"applianceIds\":[\"wasmachine\",\"vaatwasser\"],\"customAppliances\":[],\"evPhases\":3,\"evMaxAmps\":16,\"evKwh\":60,\"boiler\":\"none\",\"washerTimerKind\":\"readyIn\",\"timerMaxAheadHours\":12,\"dishwasherTimerKind\":null,\"dishwasherMaxAheadHours\":null,\"dryerTimerKind\":\"none\",\"dryerMaxAheadHours\":12,\"dryerSameAsWasher\":false,\"washerTimerStepMinutes\":60,\"dishwasherTimerStepMinutes\":null,\"dryerTimerStepMinutes\":60,\"washerProgramMinutes\":112,\"dishwasherProgramMinutes\":150,\"dryerProgramMinutes\":150,\"quietHours\":{\"on\":true,\"from\":22,\"to\":7},\"timersConfirmed\":true,\"morningNotification\":true,\"notifyHour\":7,\"notifyMinute\":30,\"eveningNotification\":false,\"nudgeRhythm\":\"some\",\"eveningHour\":21,\"eveningMinute\":0,\"homecomingHour\":null,\"weekHome\":[1,1,0,0,1,2,2],\"calibration\":1.0,\"calibrationAnsweredDay\":null,\"calibrationV2\":true,\"lastCustomApplianceNo\":0}"
+   },
+   "async": {
+    "access_trial_start_utc": "2026-11-03T10:30:00.000Z",
+    "access_usable_days_v1": [
+     "2026-11-06",
+     "2026-11-07",
+     "2026-11-08",
+     "2026-11-09",
+     "2026-11-10",
+     "2026-11-11"
+    ],
+    "access_usable_since_v1": "2026-11-12",
+    "day_skips_v2": "{\"v\":1,\"data\":[\"2026-11-12|wasdroger|niet\"]}",
+    "hints_v1": [
+     "nacht",
+     "balkon@2026-11-10"
+    ],
+    "household_v1": "{\"id\":\"a041d6a2cc14b77cccf03e6f22ee46f9\",\"key\":\"vL7SY+vECrgJUSVB4hGgodLpk/cSXxaDoLLprdvBx+Y=\",\"device\":\"6f595599fde525078cb717d6fe489bc8\",\"others\":0,\"house\":\"1\"}",
+    "morning_why_v1": [
+     "2026-11-11|planned|2026-11-11T07:30:00.000",
+     "2026-11-12|noGoodMoment|"
+    ],
+    "nudge_at_v1": [
+     "2026-11-12|2026-11-12T07:30:00.000"
+    ],
+    "nudge_days_v1": [
+     "2026-11-09",
+     "2026-11-11"
+    ],
+    "sun_log_v2": "{\"own\":[\"2026-11-11|vaatwasser\",\"2026-11-10|wasmachine\",\"2026-11-09|vaatwasser\",\"2026-11-08|wasmachine\",\"2026-11-07|vaatwasser\",\"2026-11-06|wasmachine\"],\"starts\":{},\"taps\":{\"2026-11-11|vaatwasser\":\"app 2026-11-12T10:30:00.000Z\",\"2026-11-10|wasmachine\":\"app 2026-11-12T10:30:00.000Z\",\"2026-11-09|vaatwasser\":\"app 2026-11-12T10:30:00.000Z\",\"2026-11-08|wasmachine\":\"app 2026-11-12T10:30:00.000Z\",\"2026-11-07|vaatwasser\":\"app 2026-11-12T10:30:00.000Z\",\"2026-11-06|wasmachine\":\"app 2026-11-12T10:30:00.000Z\"},\"runs\":6,\"saved\":{\"2026-11-11|vaatwasser\":0.5,\"2026-11-10|wasmachine\":0.6000000000000001,\"2026-11-09|vaatwasser\":0.7,\"2026-11-08|wasmachine\":0.8,\"2026-11-07|vaatwasser\":0.9,\"2026-11-06|wasmachine\":1.0},\"foreign\":{},\"mates\":{}}",
+    "sync_tag_v1": "2c4c0b08",
+    "yield_log_v1": "{\"baselineK\":null,\"baselineFor\":null,\"expected\":{\"2026-11-11\":4.0,\"2026-11-10\":5.0,\"2026-11-09\":6.0,\"2026-11-08\":7.0,\"2026-11-07\":8.0},\"actual\":{\"2026-11-11\":3.5,\"2026-11-10\":4.5,\"2026-11-09\":5.5,\"2026-11-08\":6.5,\"2026-11-07\":7.5}}"
+   }
+  },
+  "de_balkon_gekocht": {
+   "legacy": {
+    "settings_v1": "{\"v\":1,\"language\":\"de\",\"country\":\"de\",\"appTheme\":\"system\",\"placeName\":\"Hamburg\",\"lat\":53.6,\"lon\":10.0,\"placeCc\":\"DE\",\"placeTz\":\"Europe/Berlin\",\"panels\":2,\"wpPerPanel\":430,\"azimuthDeg\":180.0,\"twoSided\":false,\"azimuth2Deg\":null,\"panelsSide2\":null,\"roofParts\":null,\"tiltDeg\":35.0,\"plugInSolar\":true,\"plugInWatts\":800,\"legacyNetting\":false,\"yearlyKwh\":null,\"battery\":\"none\",\"someoneHome\":false,\"applianceIds\":[\"wasmachine\",\"vaatwasser\"],\"customAppliances\":[],\"evPhases\":0,\"evMaxAmps\":16,\"boiler\":\"none\",\"washerTimerKind\":\"readyIn\",\"timerMaxAheadHours\":12,\"dishwasherTimerKind\":null,\"dishwasherMaxAheadHours\":null,\"dryerTimerKind\":\"none\",\"dryerMaxAheadHours\":12,\"dryerSameAsWasher\":false,\"washerTimerStepMinutes\":60,\"dishwasherTimerStepMinutes\":null,\"dryerTimerStepMinutes\":60,\"washerProgramMinutes\":112,\"dishwasherProgramMinutes\":150,\"dryerProgramMinutes\":150,\"timersConfirmed\":false,\"openAsks\":[\"apparaten\",\"thuis\"],\"morningNotification\":false,\"notifyHour\":7,\"notifyMinute\":30,\"eveningNotification\":false,\"nudgeRhythm\":\"some\",\"eveningHour\":21,\"eveningMinute\":0,\"homecomingHour\":18,\"calibration\":1.0,\"calibrationAnsweredDay\":null,\"calibrationV2\":true,\"lastCustomApplianceNo\":0}"
+   },
+   "async": {
+    "access_paid_v1": "{\"t\":\"2,99 €\",\"a\":2.99,\"c\":\"EUR\"}",
+    "access_purchased": true,
+    "access_trial_start_utc": "2026-11-03T10:30:00.000Z",
+    "access_usable_days_v1": [
+     "2026-11-09",
+     "2026-11-10",
+     "2026-11-11"
+    ],
+    "access_usable_since_v1": "2026-11-12",
+    "day_skips_v2": "{\"v\":1,\"data\":[\"2026-11-12|wasdroger|niet\"]}",
+    "hints_v1": [
+     "nacht",
+     "balkon@2026-11-10"
+    ],
+    "morning_why_v1": [
+     "2026-11-11|planned|2026-11-11T07:30:00.000",
+     "2026-11-12|noGoodMoment|"
+    ],
+    "nudge_at_v1": [
+     "2026-11-12|2026-11-12T07:30:00.000"
+    ],
+    "nudge_days_v1": [
+     "2026-11-09",
+     "2026-11-11"
+    ],
+    "sun_log_v2": "{\"own\":[\"2026-11-11|vaatwasser\",\"2026-11-10|wasmachine\",\"2026-11-09|vaatwasser\"],\"starts\":{},\"taps\":{\"2026-11-11|vaatwasser\":\"app 2026-11-12T10:30:00.000Z\",\"2026-11-10|wasmachine\":\"app 2026-11-12T10:30:00.000Z\",\"2026-11-09|vaatwasser\":\"app 2026-11-12T10:30:00.000Z\"},\"runs\":3,\"saved\":{\"2026-11-11|vaatwasser\":0.5,\"2026-11-10|wasmachine\":0.6000000000000001,\"2026-11-09|vaatwasser\":0.7},\"foreign\":{},\"mates\":{}}",
+    "yield_log_v1": "{\"baselineK\":null,\"baselineFor\":null,\"expected\":{\"2026-11-11\":4.0,\"2026-11-10\":5.0,\"2026-11-09\":6.0,\"2026-11-08\":7.0,\"2026-11-07\":8.0},\"actual\":{\"2026-11-11\":3.5,\"2026-11-10\":4.5,\"2026-11-09\":5.5,\"2026-11-08\":6.5,\"2026-11-07\":7.5}}"
+   }
+  }
+ }
+}

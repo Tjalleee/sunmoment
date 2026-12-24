@@ -1,0 +1,173 @@
+{
+ "_source": "Unicode CLDR 49.0.0, npm cldr-numbers-full@49.0.0 main/<locale>/numbers.json via jsDelivr, fetched 20 Dec 2026",
+ "locales": {
+  "ar": {
+   "numberingSystem": "latn",
+   "decimal": ".",
+   "group": ",",
+   "minimumGroupingDigits": 1
+  },
+  "cs": {
+   "numberingSystem": "latn",
+   "decimal": ",",
+   "group": " ",
+   "minimumGroupingDigits": 1
+  },
+  "da": {
+   "numberingSystem": "latn",
+   "decimal": ",",
+   "group": ".",
+   "minimumGroupingDigits": 1
+  },
+  "de-AT": {
+   "numberingSystem": "latn",
+   "decimal": ",",
+   "group": " ",
+   "minimumGroupingDigits": 1
+  },
+  "de-CH": {
+   "numberingSystem": "latn",
+   "decimal": ".",
+   "group": "'",
+   "minimumGroupingDigits": 1
+  },
+  "de": {
+   "numberingSystem": "latn",
+   "decimal": ",",
+   "group": ".",
+   "minimumGroupingDigits": 1
+  },
+  "el": {
+   "numberingSystem": "latn",
+   "decimal": ",",
+   "group": ".",
+   "minimumGroupingDigits": 1
+  },
+  "en": {
+   "numberingSystem": "latn",
+   "decimal": ".",
+   "group": ",",
+   "minimumGroupingDigits": 1
+  },
+  "es-MX": {
+   "numberingSystem": "latn",
+   "decimal": ".",
+   "group": ",",
+   "minimumGroupingDigits": 1
+  },
+  "es": {
+   "numberingSystem": "latn",
+   "decimal": ",",
+   "group": ".",
+   "minimumGroupingDigits": 2
+  },
+  "et": {
+   "numberingSystem": "latn",
+   "decimal": ",",
+   "group": " ",
+   "minimumGroupingDigits": 2
+  },
+  "fi": {
+   "numberingSystem": "latn",
+   "decimal": ",",
+   "group": " ",
+   "minimumGroupingDigits": 1
+  },
+  "fr-CH": {
+   "numberingSystem": "latn",
+   "decimal": ",",
+   "group": "'",
+   "minimumGroupingDigits": 1
+  },
+  "fr": {
+   "numberingSystem": "latn",
+   "decimal": ",",
+   "group": " ",
+   "minimumGroupingDigits": 1
+  },
+  "he": {
+   "numberingSystem": "latn",
+   "decimal": ".",
+   "group": ",",
+   "minimumGroupingDigits": 1
+  },
+  "hu": {
+   "numberingSystem": "latn",
+   "decimal": ",",
+   "group": " ",
+   "minimumGroupingDigits": 2
+  },
+  "it-CH": {
+   "numberingSystem": "latn",
+   "decimal": ".",
+   "group": "'",
+   "minimumGroupingDigits": 2
+  },
+  "it": {
+   "numberingSystem": "latn",
+   "decimal": ",",
+   "group": ".",
+   "minimumGroupingDigits": 2
+  },
+  "ja": {
+   "numberingSystem": "latn",
+   "decimal": ".",
+   "group": ",",
+   "minimumGroupingDigits": 1
+  },
+  "lt": {
+   "numberingSystem": "latn",
+   "decimal": ",",
+   "group": " ",
+   "minimumGroupingDigits": 1
+  },
+  "nb": {
+   "numberingSystem": "latn",
+   "decimal": ",",
+   "group": " ",
+   "minimumGroupingDigits": 1
+  },
+  "nl": {
+   "numberingSystem": "latn",
+   "decimal": ",",
+   "group": ".",
+   "minimumGroupingDigits": 1
+  },
+  "pl": {
+   "numberingSystem": "latn",
+   "decimal": ",",
+   "group": " ",
+   "minimumGroupingDigits": 2
+  },
+  "pt-PT": {
+   "numberingSystem": "latn",
+   "decimal": ",",
+   "group": " ",
+   "minimumGroupingDigits": 2
+  },
+  "pt": {
+   "numberingSystem": "latn",
+   "decimal": ",",
+   "group": ".",
+   "minimumGroupingDigits": 1
+  },
+  "ro": {
+   "numberingSystem": "latn",
+   "decimal": ",",
+   "group": ".",
+   "minimumGroupingDigits": 1
+  },
+  "sv": {
+   "numberingSystem": "latn",
+   "decimal": ",",
+   "group": " ",
+   "minimumGroupingDigits": 1
+  },
+  "tr": {
+   "numberingSystem": "latn",
+   "decimal": ",",
+   "group": ".",
+   "minimumGroupingDigits": 1
+  }
+ }
+}

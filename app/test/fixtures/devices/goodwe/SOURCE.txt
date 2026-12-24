@@ -1,0 +1,6 @@
+GW20K-ET_*.hex
+  Source: https://github.com/marcelblijleven/goodwe (commit 66dfcdd9cd947bfd799f2bddb40b4e05ba9db6f6),
+  tests/sample/et/GW20K-ET_{running_data,mppt_data,meter_data,battery_info}.hex:
+  answers recorded from a real GoodWe GW20K-ET, copied unchanged.
+  Expected values: tests/test_et.py, class GW20K_ET_Test.
+  Licence: MIT, Copyright (c) 2021 Marcel Blijleven (LICENSE.goodwe.txt).

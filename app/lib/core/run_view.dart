@@ -1,0 +1,220 @@
+import 'day_plan.dart';
+import 'place_clock.dart';
+import 'quiet_hours.dart' show kAwakeFromHour;
+
+/// One run as every channel shows it: the card on Today, the shared text,
+/// the morning and evening messages and the widget. One source, so the
+/// times never differ between them.
+///
+/// Which start a channel shows. A relative timer ("klaar over", "start
+/// over") rounds up to its step from the moment it is set, so the start it
+/// really gives moves through a whole step every step ([shownStartUtc]).
+/// - Live channels, read at the moment they are built, show that start:
+///   the card on Today, the shared text, the time saved with "Aangezet" /
+///   "Timer gezet", and the morning and evening messages (built for their
+///   own delivery moment: the card at that moment says the same, and their
+///   clock time belongs to the relative setting they give).
+/// - Channels read for hours show [steadyStartUtc]: the widget (both of its
+///   days, redrawn about once an hour, its tomorrow built the day before).
+///   That is the planned start, the earliest the timer gives: the card's
+///   start is the same or at most one timer step later. A late run has no
+///   planned start left; it shows the start as of when it was built.
+class RunView {
+  /// The run as it can still be followed ([staggeredRuns]).
+  final LateRun late;
+
+  /// What to set now ([timerInstruction] at the moment of the view).
+  final TimerInstruction instr;
+
+  /// Too late to follow (it would no longer finish in the sun).
+  final bool over;
+
+  /// The start the instruction really implies, to five minutes: for a
+  /// relative timer (and a late run) the ready time minus the program, so
+  /// a timer that rounds up shows the later start; else the planned start. Shown on the card
+  /// and saved with "Aangezet", so the dryer waits for it.
+  final DateTime shownStartUtc;
+
+  /// The start for a channel read for hours (the widget): the planned
+  /// start while it is ahead, which does not move with the clock; else
+  /// [shownStartUtc]. See the class comment.
+  final DateTime steadyStartUtc;
+
+  /// u2today (D15): the start of a hand start, for a run whose timer is
+  /// not known (the act is a clock time, "laat hem rond 10:00 starten"):
+  /// the planned start while it is ahead; once that has passed, now (to
+  /// the minute): "Zet hem nu aan". Never the start a guessed timer would
+  /// give, which moves on with every look. Shown, and logged with
+  /// "Aangezet", on every surface ([handLate]).
+  final DateTime handStartUtc;
+
+  /// The planned start has passed: a hand start is now ([handStartUtc]).
+  bool get handLate => !handStartUtc.isAtSameMomentAs(late.run.startUtc);
+
+  /// When the run will be done when set as [instr] says now, to five
+  /// minutes ("klaar rond …"): the card does not change every minute.
+  final DateTime readyUtc;
+
+  /// Further ahead than the timer reaches: from this moment it can be set.
+  /// Null when the timer reaches.
+  final DateTime? settableFromUtc;
+
+  const RunView({
+    required this.late,
+    required this.instr,
+    required this.over,
+    required this.shownStartUtc,
+    required this.steadyStartUtc,
+    required this.readyUtc,
+    required this.settableFromUtc,
+    required this.handStartUtc,
+  });
+
+  PlannedRun get run => late.run;
+  String get applianceId => late.run.appliance.id;
+}
+
+/// [late] as shown at [nowUtc]. [endTimeStartNow]: see [timerInstruction]
+/// (ronde 8, AK17; [runViews] decides).
+RunView runView(LateRun late, DateTime nowUtc, {bool endTimeStartNow = false}) {
+  final run = late.run;
+  final instr =
+      timerInstruction(run, nowUtc, endTimeStartNow: endTimeStartNow);
+  // "Ready around" follows the instruction actually given, which can be
+  // later than planned once the planned start has passed.
+  final exactReady = readyAtUtc(run, instr, nowUtc);
+  final shown = _shownStart(run, instr, exactReady, nowUtc);
+  return RunView(
+    late: late,
+    instr: instr,
+    over: late.over,
+    shownStartUtc: shown,
+    steadyStartUtc: run.startUtc.isAfter(nowUtc) ? run.startUtc : shown,
+    readyUtc: round5(exactReady),
+    settableFromUtc: instr.beyondTimerRange ? instr.settableFromUtc : null,
+    handStartUtc: run.startUtc.isAfter(nowUtc)
+        ? run.startUtc
+        : DateTime.utc(nowUtc.year, nowUtc.month, nowUtc.day, nowUtc.hour,
+            nowUtc.minute),
+  );
+}
+
+/// The start the instruction set now really gives. A relative timer rounds
+/// up to its step, so the run can start later than planned: ready time
+/// minus the program, to five minutes. Then the start, the ready time and
+/// the time saved with "Aangezet" add up. No timer and a run still
+/// beyond the timer's reach keep the planned start. P054-4 (open findings,
+/// 30 Nov 2026): an end time is rounded to the half hour, so the run
+/// starts at that end minus the program, not at the planned start.
+DateTime _shownStart(PlannedRun run, TimerInstruction instr,
+    DateTime exactReady, DateTime nowUtc) {
+  final relative = instr.startNow ||
+      instr.kind == TimerKind.readyIn ||
+      instr.kind == TimerKind.startIn ||
+      instr.kind == TimerKind.endTime;
+  if (run.startUtc.isAfter(nowUtc) && (!relative || instr.beyondTimerRange)) {
+    return run.startUtc;
+  }
+  final shown = round5(exactReady.subtract(run.appliance.programDuration));
+  // "Start now": never a start before this minute, so "Aangezet" does not
+  // log a time a few minutes ago (review 14 #16).
+  if (instr.startNow) {
+    final minute = DateTime.utc(nowUtc.year, nowUtc.month, nowUtc.day,
+        nowUtc.hour, nowUtc.minute);
+    if (shown.isBefore(minute)) return minute;
+  }
+  return shown;
+}
+
+/// The plan's runs as they can still be followed at [nowUtc]
+/// ([staggeredRuns]), as views.
+///
+/// Ronde 8 (AK17): a late run with an end-time timer gets "Zet hem nu
+/// aan" ([timerInstruction]'s endTimeStartNow), but at most one run at a
+/// time: none while another run is already told to start now or a run
+/// marked started still heats, and only the first late one (P055-3: two
+/// late runs heated at once). The others keep their end time.
+List<RunView> runViews(DayPlan plan, DateTime nowUtc,
+    {Map<String, DateTime?> started = const {}}) {
+  final lates = staggeredRuns(plan, nowUtc, started: started);
+  final views = [for (final late in lates) runView(late, nowUtc)];
+  final i = lateEndTimeStartNow(views, nowUtc, started: started);
+  if (i != null) views[i] = runView(lates[i], nowUtc, endTimeStartNow: true);
+  return views;
+}
+
+/// Ronde 8 (AK17): the index in [views] of the one late end-time run that
+/// gets "Zet hem nu aan", or null ([runViews]).
+int? lateEndTimeStartNow(List<RunView> views, DateTime nowUtc,
+    {Map<String, DateTime?> started = const {}}) {
+  // A run marked started heats from the moment it was started.
+  bool heatingNow(RunView v, DateTime s) =>
+      !s.isAfter(nowUtc) &&
+      s.add(v.run.appliance.peakDuration).isAfter(nowUtc);
+
+  int? found;
+  for (final (i, v) in views.indexed) {
+    if (v.over) continue;
+    if (started.containsKey(v.applianceId)) {
+      final at = started[v.applianceId];
+      if (at != null && heatingNow(v, at)) return null;
+      continue;
+    }
+    if (v.instr.startNow) return null;
+    if (found == null &&
+        v.instr.kind == TimerKind.endTime &&
+        !v.instr.beyondTimerRange &&
+        v.run.startUtc.difference(nowUtc) <= kStartNowEarly) {
+      found = i;
+    }
+  }
+  return found;
+}
+
+/// update 4 (a50 #6): the moment to name for "Stel hem in vanaf …" and
+/// "Herinner me om …": [settableFromUtc], unless that falls in the night
+/// (before 07:00 on the town's clock) while the run itself starts at or
+/// after 07:00 that same morning. Then 07:00: the timer can be set after
+/// waking just as well, and nobody is asked to get up at 02:00.
+///
+/// F8 (verbeteringen ronde 2): 07:00 is the start of the awake hours
+/// ([kAwakeFromHour]): with own hours in "Thuis en weg" (a shift worker
+/// up from 11:00) the app no longer asks to set the timer at 07:00.
+DateTime wakeSettableFrom(DateTime settableFromUtc, DateTime startUtc) {
+  // a25fix1 (time-1): the town's own fields ([placeFields]).
+  final at = placeFields(settableFromUtc);
+  final awake = kAwakeFromHour;
+  if (at.hour >= awake) return settableFromUtc;
+  final wake = placeDateUtc(at.year, at.month, at.day, awake);
+  return wake.isAfter(startUtc) ? settableFromUtc : wake;
+}
+
+/// "Set the timer from …" for a run beyond the timer's reach, seen at
+/// [nowUtc]: the clock time on the town's clock, with whether that is
+/// another day than now. A time before 07:00 on another day is true but
+/// useless ("from 03:30 tomorrow"): then [nextMorning] ("tomorrow
+/// morning"). Each channel brings its own wording. F8: 07:00, or the
+/// own start of the awake hours ([kAwakeFromHour]).
+String timerFromText(
+  DateTime settableFromUtc,
+  DateTime nowUtc, {
+  required String Function() nextMorning,
+  required String Function(String hhmm, {required bool otherDay}) from,
+}) {
+  // a25fix1 (time-1): hour and minute from the town's own fields
+  // ([placeFields]): [placeTime] builds a phone-local time, which moves
+  // 02:30 to 03:30 on the night the phone's own clock skips it.
+  final at = placeFields(settableFromUtc);
+  final same = sameDate(at, placeFields(nowUtc));
+  if (!same && at.hour < kAwakeFromHour) return nextMorning();
+  return from(hhmm(at), otherDay: !same);
+}
+
+/// update 4 (a50 #9): whether [v] asks for a tap now: start it, or set
+/// its timer (kernflow §1 rule 4: first what runs without a person). One
+/// rule for Today's head ([PlanRowModel.actNow]) and the lead of the
+/// morning and evening message.
+bool asksTapNow(RunView v) =>
+    !v.over &&
+    !v.instr.beyondTimerRange &&
+    (v.instr.startNow || v.instr.kind != TimerKind.none);

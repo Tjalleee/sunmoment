@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- The sunny sky of the day's card (SkyTones in lib/ui/theme.dart). Dark, when the app is set to dark. -->
+<shape xmlns:android="http://schemas.android.com/apk/res/android" android:shape="rectangle">
+    <gradient
+        android:angle="270"
+        android:endColor="@color/sunmoment_sky_sunny_bottom_dark"
+        android:startColor="@color/sunmoment_sky_sunny_top_dark" />
+    <corners android:radius="@dimen/sunmoment_widget_radius" />
+</shape>

@@ -1,0 +1,47 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources xmlns:tools="http://schemas.android.com/tools">
+    <!-- P062-5 (open findings, 30 Nov 2026): Japanese on Android 13 and
+         later breaks the widget's lines between phrases, not at any
+         character ("洗濯\n機"). These are the styles of
+         values/sunmoment_widget_styles.xml with the same items, plus
+         lineBreakWordStyle; keep them the same when those change. -->
+    <style name="SunMomentWidgetText.Label">
+        <item name="android:textColor">@color/sunmoment_widget_text_secondary</item>
+        <item name="android:textStyle">bold</item>
+        <item name="android:hyphenationFrequency">normal</item>
+        <item name="android:lineBreakWordStyle">phrase</item>
+    </style>
+
+    <!-- The big line: two lines when it is a title (headIsTitle);
+         SunMomentWidgetText.Head.Big takes these items from it. -->
+    <style name="SunMomentWidgetText.Head" tools:ignore="NewApi">
+        <item name="android:textSize">22sp</item>
+        <item name="android:textStyle">bold</item>
+        <item name="android:fontFeatureSettings">tnum</item>
+        <item name="android:includeFontPadding">false</item>
+        <item name="android:gravity">start|center_vertical</item>
+        <item name="android:autoSizeTextType">uniform</item>
+        <item name="android:autoSizeMinTextSize">12sp</item>
+        <item name="android:autoSizeMaxTextSize">22sp</item>
+        <item name="android:autoSizeStepGranularity">1sp</item>
+        <item name="android:lineBreakWordStyle">phrase</item>
+    </style>
+
+    <style name="SunMomentWidgetText.Message">
+        <item name="android:textSize">16sp</item>
+        <item name="android:textStyle">bold</item>
+        <item name="android:maxLines">2</item>
+        <item name="android:gravity">start|center_vertical</item>
+        <item name="android:autoSizeTextType">uniform</item>
+        <item name="android:autoSizeMinTextSize">12sp</item>
+        <item name="android:autoSizeMaxTextSize">16sp</item>
+        <item name="android:autoSizeStepGranularity">1sp</item>
+        <item name="android:lineBreakWordStyle">phrase</item>
+    </style>
+
+    <style name="SunMomentWidgetText.Note">
+        <item name="android:maxLines">2</item>
+        <item name="android:hyphenationFrequency">normal</item>
+        <item name="android:lineBreakWordStyle">phrase</item>
+    </style>
+</resources>

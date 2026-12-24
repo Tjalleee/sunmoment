@@ -1,0 +1,1 @@
+{"_source": "Field names from Shelly's Gen2 API docs, EM1 component (shelly-api-docs.shelly.cloud/gen2/ComponentsAndServices/EM1, read 15 Nov 2026). Values are examples: 340.5 W taken. RES-KOPPEL-2.", "id": 0, "current": 1.512, "voltage": 229.8, "act_power": 340.5, "aprt_power": 347.4, "pf": 0.98, "freq": 50, "calibration": "factory"}

@@ -1,0 +1,963 @@
+{
+  "kind": "holidays",
+  "about": "Public holidays on which an off-peak tariff holds all day, for the presets of tariffs.json. Fixed dates, dates computed from Easter or a weekday of the month, and single listed dates; a missing holiday counts as a working day (the safe side). A day may carry from_year / until_year. nth_weekday: [month, weekday (1 = Monday), n]; weekday_before: [month, day, weekday]; date: one ISO day (\"2026-01-01\") for holidays without a fixed rule.",
+  "rules": [
+    {
+      "id": "nl",
+      "days": [
+        {
+          "fixed": [
+            1,
+            1
+          ]
+        },
+        {
+          "easter": 0
+        },
+        {
+          "easter": 1
+        },
+        {
+          "fixed": [
+            4,
+            27
+          ]
+        },
+        {
+          "easter": 39
+        },
+        {
+          "easter": 49
+        },
+        {
+          "easter": 50
+        },
+        {
+          "fixed": [
+            12,
+            25
+          ]
+        },
+        {
+          "fixed": [
+            12,
+            26
+          ]
+        }
+      ],
+      "source": {
+        "name": "Stedin, Wanneer geldt het laagtarief",
+        "doc": "internal notes",
+        "checked": "2026-11-15",
+        "url": "https://www.stedin.net/klantenservice/veelgestelde-vragen/wanneer-geldt-het-laagtarief"
+      },
+      "review_by": "2027-11-01",
+      "note": "\"Nieuwjaarsdag, 1e en 2e Paasdag, Koningsdag, Hemelvaartsdag, 1e en 2e Pinksterdag, 1e en 2e Kerstdag\". Koningsdag is 27 April, or Saturday 26 April when the 27th is a Sunday. The rule keeps 27 April every year: in such a year both days are weekend, which is off-peak anyway, so the result is the same."
+    },
+    {
+      "id": "es",
+      "days": [
+        {
+          "fixed": [
+            1,
+            1
+          ]
+        },
+        {
+          "fixed": [
+            1,
+            6
+          ]
+        },
+        {
+          "fixed": [
+            5,
+            1
+          ]
+        },
+        {
+          "fixed": [
+            8,
+            15
+          ]
+        },
+        {
+          "fixed": [
+            10,
+            12
+          ]
+        },
+        {
+          "fixed": [
+            11,
+            1
+          ]
+        },
+        {
+          "fixed": [
+            12,
+            6
+          ]
+        },
+        {
+          "fixed": [
+            12,
+            8
+          ]
+        },
+        {
+          "fixed": [
+            12,
+            25
+          ]
+        }
+      ],
+      "source": {
+        "name": "BOE, Circular 3/2020 CNMC, art. 7.3; Real Decreto 2001/1983, art. 45",
+        "doc": "internal notes",
+        "checked": "2026-11-15",
+        "url": "https://www.boe.es/buscar/act.php?id=BOE-A-2020-1066"
+      },
+      "review_by": "2027-11-01",
+      "note": "P3 on 6 January and the national holidays, without the substitutable ones and those without a fixed date: only fixed dates, no Good Friday."
+    },
+    {
+      "id": "it",
+      "days": [
+        {
+          "fixed": [
+            1,
+            1
+          ]
+        },
+        {
+          "fixed": [
+            1,
+            6
+          ]
+        },
+        {
+          "easter": 1
+        },
+        {
+          "fixed": [
+            4,
+            25
+          ]
+        },
+        {
+          "fixed": [
+            5,
+            1
+          ]
+        },
+        {
+          "fixed": [
+            6,
+            2
+          ]
+        },
+        {
+          "fixed": [
+            8,
+            15
+          ]
+        },
+        {
+          "fixed": [
+            11,
+            1
+          ]
+        },
+        {
+          "fixed": [
+            12,
+            8
+          ]
+        },
+        {
+          "fixed": [
+            10,
+            4
+          ],
+          "from_year": 2026
+        },
+        {
+          "fixed": [
+            12,
+            25
+          ]
+        },
+        {
+          "fixed": [
+            12,
+            26
+          ]
+        }
+      ],
+      "source": {
+        "name": "ARERA, Fasce orarie; Legge 260/1949, art. 2, with Legge 8 ottobre 2025, n. 151 (GU n. 236 of 10-10-2025); ARERA, comunicato agli operatori of 22-06-2026 on the holiday calendar of 2G meters",
+        "url": "https://www.arera.it/comunicati-operatore/dettaglio/sistemi-di-smart-metering-di-seconda-generazione-2g-nel-settore-elettrico-aggiornamento-del-calendario-delle-festivita-nazionali",
+        "doc": "internal notes",
+        "checked": "2026-12-04"
+      },
+      "review_by": "2027-09-01",
+      "note": "F3 \"domenica e festivi\": the national holidays of Legge 260/1949 and later changes. Legge 151/2025 (\"Vigente al: 1-1-2026\") adds to article 2 of Legge 260/1949: \"il 4 ottobre: festa nazionale di San Francesco d'Assisi, patrono d'Italia\" (the text of the Gazzetta Ufficiale, read on 13 November 2026 in a copy). ARERA's communication to operators of 22 June 2026 (read on 4 December 2026) names this \"festa nazionale di San Francesco d'Assisi\" and has distributors add it to the holiday calendar of the 2G meters (one of the \"5 ulteriori giorni festivi dummy\" of deliberation 87/2016/R/eel), so 4 October counts as a holiday (F3) from 2026 on."
+    },
+    {
+      "id": "ontario",
+      "shift_to_weekday": true,
+      "days": [
+        {
+          "fixed": [
+            1,
+            1
+          ]
+        },
+        {
+          "nth_weekday": [
+            2,
+            1,
+            3
+          ]
+        },
+        {
+          "easter": -2
+        },
+        {
+          "weekday_before": [
+            5,
+            25,
+            1
+          ]
+        },
+        {
+          "fixed": [
+            7,
+            1
+          ]
+        },
+        {
+          "nth_weekday": [
+            8,
+            1,
+            1
+          ]
+        },
+        {
+          "nth_weekday": [
+            9,
+            1,
+            1
+          ]
+        },
+        {
+          "nth_weekday": [
+            10,
+            1,
+            2
+          ]
+        },
+        {
+          "fixed": [
+            12,
+            25
+          ]
+        },
+        {
+          "fixed": [
+            12,
+            26
+          ]
+        }
+      ],
+      "source": {
+        "name": "OEB, Holiday schedule - Time-of-Use and Ultra-Low Overnight",
+        "url": "https://www.oeb.ca/consumer-information-and-protection/electricity-rates/holiday-schedule-time-use-and-ultra-low",
+        "doc": "internal notes",
+        "checked": "2026-12-24"
+      },
+      "review_by": "2027-11-01",
+      "note": "New Year's Day, Family Day (3rd Monday of February), Good Friday, Victoria Day (the Monday before 25 May), Canada Day, Civic Holiday, Labour Day, Thanksgiving, Christmas and Boxing Day. \"If a holiday falls on a weekend, the next weekday will have the holiday prices in effect all day.\""
+    },
+    {
+      "id": "uy",
+      "days": [
+        {
+          "date": "2026-01-01"
+        },
+        {
+          "date": "2026-01-06"
+        },
+        {
+          "date": "2026-02-16"
+        },
+        {
+          "date": "2026-02-17"
+        },
+        {
+          "date": "2026-04-02"
+        },
+        {
+          "date": "2026-04-03"
+        },
+        {
+          "date": "2026-04-19"
+        },
+        {
+          "date": "2026-05-01"
+        },
+        {
+          "date": "2026-05-18"
+        },
+        {
+          "date": "2026-06-19"
+        },
+        {
+          "date": "2026-07-18"
+        },
+        {
+          "date": "2026-08-25"
+        },
+        {
+          "date": "2026-10-12"
+        },
+        {
+          "date": "2026-11-02"
+        },
+        {
+          "date": "2026-12-25"
+        },
+        {
+          "date": "2027-01-01"
+        },
+        {
+          "date": "2027-01-06"
+        },
+        {
+          "date": "2027-02-08"
+        },
+        {
+          "date": "2027-02-09"
+        },
+        {
+          "date": "2027-03-25"
+        },
+        {
+          "date": "2027-03-26"
+        },
+        {
+          "date": "2027-04-19"
+        },
+        {
+          "date": "2027-05-01"
+        },
+        {
+          "date": "2027-05-17"
+        },
+        {
+          "date": "2027-06-19"
+        },
+        {
+          "date": "2027-07-18"
+        },
+        {
+          "date": "2027-08-25"
+        },
+        {
+          "date": "2027-10-11"
+        },
+        {
+          "date": "2027-11-02"
+        },
+        {
+          "date": "2027-12-25"
+        },
+        {
+          "fixed": [
+            1,
+            1
+          ],
+          "from_year": 2028
+        },
+        {
+          "fixed": [
+            5,
+            1
+          ],
+          "from_year": 2028
+        },
+        {
+          "fixed": [
+            7,
+            18
+          ],
+          "from_year": 2028
+        },
+        {
+          "fixed": [
+            8,
+            25
+          ],
+          "from_year": 2028
+        },
+        {
+          "fixed": [
+            12,
+            25
+          ],
+          "from_year": 2028
+        },
+        {
+          "easter": -48,
+          "from_year": 2028
+        },
+        {
+          "easter": -47,
+          "from_year": 2028
+        },
+        {
+          "easter": -3,
+          "from_year": 2028
+        },
+        {
+          "easter": -2,
+          "from_year": 2028
+        }
+      ],
+      "source": {
+        "official": true,
+        "name": "Ley 16.805 art. 1-2 (texto Ley 17.414), IMPO; UTE, Plan Inteligente Hogares (Feriados 2026)",
+        "url": "https://www.impo.com.uy/bases/leyes/16805-1996/1",
+        "doc": "internal notes",
+        "checked": "2026-12-06"
+      },
+      "review_by": "2027-01-31",
+      "note": "UTE: \"En los siguientes feriados, se elimina el Horario Punta y el consumo se factura a precio Fuera de Punta (para tarifas TRD) o Llano (para tarifas TRT)\": Año Nuevo 1 de enero, Día de Reyes 6 de enero, Carnaval 16 y 17 de febrero, Semana de turismo 2 y 3 de abril, Desembarco de los 33 Orientales 19 de abril, 1 de mayo, 18 de mayo, 19 de junio, 18 de julio, 25 de agosto, 12 de octubre, 2 de noviembre, 25 de diciembre (13 feriados, 15 days). Only the list of 2026 is published: in 2027 holidays count as working days (the safe side) until UTE publishes the next list; some feriados move to a Monday by law, so from 2027 only the days that cannot move are computed: the fixed dates 1 January, 1 May, 18 July, 25 August and 25 December, and Carnaval (Easter -48 and -47) and Semana de turismo Thursday and Friday (Easter -3 and -2), which match the 2026 list (Easter 5 April 2026); Reyes, 19 April, 18 May, 19 June, 12 October and 2 November wait for the UTE list of 2027 (page checked 4 December 2026: still Feriados 2026 only). Rules check 3 December 2026: the page still shows \"Feriados 2026\" only; review again before the list runs out. Rules check 6 December 2026: the 2027 dates are derived from the law, not yet from UTE's 2027 list. Ley 16.805 art. 1: \"B) Si ocurrieren en martes o miércoles, se observarán el lunes inmediato anterior. C) Si ocurrieren en jueves o viernes, se observarán el lunes inmediato siguiente.\"; art. 2 (texto Ley 17.414): \"Quedan exceptuados de este régimen los feriados de Carnaval y Semana de Turismo y los correspondientes al 1° y 6 de enero, 1° de mayo, 19 de junio, 18 de julio, 25 de agosto, 2 de noviembre y 25 de diciembre\" (https://www.impo.com.uy/bases/leyes/16805-1996/2). So only 19 April, 18 May and 12 October move: 19 April 2027 is a Monday, 18 May (Tuesday) is kept on Monday 17 May, 12 October (Tuesday) on Monday 11 October. Easter 2027 = 28 March (Carnaval 8 and 9 February, Semana de turismo 25 and 26 March). UTE's 2026 list followed the law exactly (19 June and 2 November included). From 2028 only the days that cannot move are computed, as before. Check against UTE's 2027 list by 31 January 2027."
+    },
+    {
+      "id": "th",
+      "days": [
+        {
+          "date": "2026-01-01"
+        },
+        {
+          "date": "2026-03-03"
+        },
+        {
+          "date": "2026-04-06"
+        },
+        {
+          "date": "2026-04-13"
+        },
+        {
+          "date": "2026-04-14"
+        },
+        {
+          "date": "2026-04-15"
+        },
+        {
+          "date": "2026-05-01"
+        },
+        {
+          "date": "2026-05-04"
+        },
+        {
+          "date": "2026-05-31"
+        },
+        {
+          "date": "2026-06-03"
+        },
+        {
+          "date": "2026-07-28"
+        },
+        {
+          "date": "2026-07-29"
+        },
+        {
+          "date": "2026-07-30"
+        },
+        {
+          "date": "2026-08-12"
+        },
+        {
+          "date": "2026-10-13"
+        },
+        {
+          "date": "2026-10-23"
+        },
+        {
+          "date": "2026-12-05"
+        },
+        {
+          "date": "2026-12-10"
+        },
+        {
+          "date": "2026-12-31"
+        }
+      ],
+      "source": {
+        "name": "MEA, วันที่คิดค่าไฟฟ้าเป็น Off Peak (ประกาศ กฟน. ที่ 32-2568 วัน TOU ปี 2569)",
+        "url": "https://www.mea.or.th/electricity/electricity-tariffs/off-peak",
+        "doc": "internal notes",
+        "checked": "2026-12-22"
+      },
+      "review_by": "2027-01-15",
+      "note": "The table \"วันหยุดราชการปกติที่คิดค่าไฟฟ้าเป็นช่วงเวลา Off Peak สำหรับผู้ใช้ไฟฟ้าอัตรา TOU\", column 2569 (= 2026): 19 days. ERC rule of 7 April 2023: off-peak all day on Saturday, Sunday, Labour Day and ordinary public holidays, \"แต่ไม่รวมถึงวันพืชมงคล วันหยุดชดเชย และวันหยุดราชการเพิ่มเป็นกรณีพิเศษ\" (not Royal Ploughing Day, substitute days or extra days off). The list for 2570 (2027) is not published yet: then holidays count as working days (the safe side). Rules check 3 December 2026: the page still has columns 2568 and 2569 only (the 2567 list was posted on 19 December 2566); a cabinet decision on the 2570 holidays was not found. Review again before the list runs out. Rules check 10 December 2026: the MEA page still has columns 2568 and 2569 only (the 2569 list is dated 24 December 2568); no 2570 list yet. From 1 January 2027 holidays count as working days (the safe side) until the list is out: review in January. Rules check 22 December 2026: the MEA page still has columns 2568 and 2569 only; no 2570 (2027) list yet. From 1 January 2027 holidays count as working days (the safe side) until the list is out."
+    },
+    {
+      "id": "th_pea",
+      "days": [
+        {
+          "date": "2026-01-01"
+        },
+        {
+          "date": "2026-03-03"
+        },
+        {
+          "date": "2026-04-06"
+        },
+        {
+          "date": "2026-04-13"
+        },
+        {
+          "date": "2026-04-14"
+        },
+        {
+          "date": "2026-04-15"
+        },
+        {
+          "date": "2026-05-01"
+        },
+        {
+          "date": "2026-05-04"
+        },
+        {
+          "date": "2026-05-31"
+        },
+        {
+          "date": "2026-06-03"
+        },
+        {
+          "date": "2026-07-28"
+        },
+        {
+          "date": "2026-07-29"
+        },
+        {
+          "date": "2026-07-30"
+        },
+        {
+          "date": "2026-08-12"
+        },
+        {
+          "date": "2026-10-13"
+        },
+        {
+          "date": "2026-10-23"
+        },
+        {
+          "date": "2026-12-05"
+        },
+        {
+          "date": "2026-12-10"
+        },
+        {
+          "date": "2026-12-31"
+        },
+        {
+          "date": "2027-01-01"
+        },
+        {
+          "date": "2027-04-06"
+        },
+        {
+          "date": "2027-04-13"
+        },
+        {
+          "date": "2027-04-14"
+        },
+        {
+          "date": "2027-04-15"
+        },
+        {
+          "date": "2027-05-04"
+        },
+        {
+          "date": "2027-05-20"
+        },
+        {
+          "date": "2027-06-03"
+        },
+        {
+          "date": "2027-07-19"
+        },
+        {
+          "date": "2027-07-28"
+        },
+        {
+          "date": "2027-08-12"
+        },
+        {
+          "date": "2027-10-13"
+        },
+        {
+          "date": "2027-12-10"
+        },
+        {
+          "date": "2027-12-31"
+        }
+      ],
+      "source": {
+        "name": "PEA, ปฏิทินวัน Off Peak อัตรา TOU 2570 / 2027 (กองอัตราและธุรกิจไฟฟ้า, ธันวาคม 2569)",
+        "url": "https://www.pea.co.th/sites/default/files/users/user34/calendar%20TOU-70.jpg",
+        "doc": "internal notes",
+        "checked": "2026-12-22"
+      },
+      "review_by": "2027-12-15",
+      "note": "PEA's off-peak calendar, linked from https://www.pea.co.th/announcements/off-peak-calendar. 2570 (2027): \"อนึ่ง วัน Off Peak ของอัตรา TOU ประจำปี 2570 นอกจากวันเสาร์ - อาทิตย์ ตามปกติแล้ว มีดังนี้\" (besides the usual Saturday and Sunday): 1 January (วันขึ้นปีใหม่), 6 April, 13–15 April (สงกรานต์), 4 May (ฉัตรมงคล), 20 May (วิสาขบูชา), 3 June, 19 July (เข้าพรรษา), 28 July, 12 August, 13 October, 10 December (รัฐธรรมนูญ), 31 December (วันสิ้นปี): 14 weekdays, read on the image itself on 22 December 2026. 2569 (2026): PEA's calendar (https://www.pea.co.th/sites/default/files/users/user36/Off-Peak_Calendar_2569_0.jpg, dated 24 ธันวาคม 2568) lists 1 January, 3 March, 6 April, 13–15 April, 1 May, 4 May, 3 June, 28–30 July, 12 August, 13 and 23 October, 10 and 31 December; with MEA's weekend days 31 May and 5 December that is the set \"th\" (MEA), so the 2026 days are copied from it. A set of its own because MEA has not published its 2570 list yet (page checked 22 December 2026: columns 2568 and 2569 only): the PEA dates are never applied to MEA customers (preset th_tou). Substitute days and extra days off are peak (ERC, 7 April 2023; PEA note 3 on the calendar)."
+    },
+    {
+      "id": "hu",
+      "days": [
+        {
+          "fixed": [
+            1,
+            1
+          ]
+        },
+        {
+          "fixed": [
+            3,
+            15
+          ]
+        },
+        {
+          "easter": -2
+        },
+        {
+          "easter": 1
+        },
+        {
+          "fixed": [
+            5,
+            1
+          ]
+        },
+        {
+          "easter": 50
+        },
+        {
+          "fixed": [
+            8,
+            20
+          ]
+        },
+        {
+          "fixed": [
+            10,
+            23
+          ]
+        },
+        {
+          "fixed": [
+            11,
+            1
+          ]
+        },
+        {
+          "fixed": [
+            12,
+            24
+          ]
+        },
+        {
+          "fixed": [
+            12,
+            25
+          ]
+        },
+        {
+          "fixed": [
+            12,
+            26
+          ]
+        }
+      ],
+      "source": {
+        "official": true,
+        "name": "2012. évi I. törvény a munka törvénykönyvéről, 102. § (net.jogtar.hu)",
+        "url": "https://net.jogtar.hu/jogszabaly?docid=a1200001.tv",
+        "doc": "internal notes",
+        "checked": "2026-11-29"
+      },
+      "review_by": "2027-11-01",
+      "note": "Mt. 102. § (1): \"Munkaszüneti nap: január 1., március 15., nagypéntek, húsvéthétfő, május 1., pünkösdhétfő, augusztus 20., október 23., november 1. és december 24–26.\" Easter and Whit Sunday are Sundays (already off-peak in hu_a2). Days the government moves (áthelyezett munkanap) are not in the set: they count as working days (the safe side)."
+    },
+    {
+      "id": "ee",
+      "days": [
+        {
+          "fixed": [
+            1,
+            1
+          ]
+        },
+        {
+          "fixed": [
+            2,
+            24
+          ]
+        },
+        {
+          "easter": -2
+        },
+        {
+          "easter": 0
+        },
+        {
+          "fixed": [
+            5,
+            1
+          ]
+        },
+        {
+          "easter": 49
+        },
+        {
+          "fixed": [
+            6,
+            23
+          ]
+        },
+        {
+          "fixed": [
+            6,
+            24
+          ]
+        },
+        {
+          "fixed": [
+            8,
+            20
+          ]
+        },
+        {
+          "fixed": [
+            12,
+            24
+          ]
+        },
+        {
+          "fixed": [
+            12,
+            25
+          ]
+        },
+        {
+          "fixed": [
+            12,
+            26
+          ]
+        }
+      ],
+      "source": {
+        "official": true,
+        "name": "Pühade ja tähtpäevade seadus (PTS), § 2 riigipühad (Riigi Teataja, English translation of the version in force from 30.12.2022)",
+        "url": "https://www.riigiteataja.ee/en/akt/527122022003",
+        "doc": "internal notes",
+        "checked": "2026-12-24"
+      },
+      "review_by": "2027-11-01",
+      "note": "§ 2: \"Public holidays and days of rest are: 1) 1 January – New Year's Day; 2) – Good Friday; 3) – Easter Sunday; 4) 1 May – May Day; 5) – Pentecost; 6) 23 June – Victory Day; 7) 24 June – Midsummer Day; 8) 20 August – Day of Restoration of Independence; 8^1) 24 December – Christmas Eve; 9) 25 December – Christmas Day; 10) 26 December – Boxing Day.\" Elektrilevi's price list says \"riiklik püha\" without defining it; 24 February (the national day, § 1: \"The national day and a day of rest is: 24 February, Independence Day and anniversary of the Republic of Estonia.\") is included because § 4(2) says: \"The provisions in other legislative acts regarding public holidays and days of national importance apply to the national day.\" A bill to add Easter Monday was not found adopted."
+    },
+    {
+      "id": "si",
+      "days": [
+        {
+          "fixed": [
+            1,
+            1
+          ]
+        },
+        {
+          "fixed": [
+            1,
+            2
+          ]
+        },
+        {
+          "fixed": [
+            2,
+            8
+          ]
+        },
+        {
+          "easter": 0
+        },
+        {
+          "easter": 1
+        },
+        {
+          "fixed": [
+            4,
+            27
+          ]
+        },
+        {
+          "fixed": [
+            5,
+            1
+          ]
+        },
+        {
+          "fixed": [
+            5,
+            2
+          ]
+        },
+        {
+          "easter": 49
+        },
+        {
+          "fixed": [
+            6,
+            25
+          ]
+        },
+        {
+          "fixed": [
+            8,
+            15
+          ]
+        },
+        {
+          "fixed": [
+            10,
+            31
+          ]
+        },
+        {
+          "fixed": [
+            11,
+            1
+          ]
+        },
+        {
+          "fixed": [
+            12,
+            25
+          ]
+        },
+        {
+          "fixed": [
+            12,
+            26
+          ]
+        }
+      ],
+      "source": {
+        "official": true,
+        "name": "Vlada Republike Slovenije, Državni prazniki in dela prosti dnevi (Zakon o praznikih in dela prostih dnevih v Republiki Sloveniji, ZPDPD)",
+        "url": "https://www.gov.si/teme/drzavni-prazniki-in-dela-prosti-dnevi/",
+        "doc": "internal notes",
+        "checked": "2026-12-04"
+      },
+      "review_by": "2027-11-01",
+      "note": "gov.si: državni prazniki \"1. in 2. januar: novo leto\", \"8. februar\", \"27. april\", \"1. in 2. maj\", \"25. junij\", \"1. november\", \"26. december\" (the holidays marked \"* Ni dela prost dan.\" are left out); drugi dela prosti dnevi \"velikonočna nedelja ..., velikonočni ponedeljek\", \"binkoštna nedelja\", \"15. avgust\", \"31. oktober\", \"25. december\". For si_bloki_2027: a dela prost dan takes the hours of the non-working day."
+    },
+    {
+      "id": "il",
+      "days": [
+        {
+          "date": "2027-04-21"
+        },
+        {
+          "date": "2027-04-22"
+        },
+        {
+          "date": "2027-04-27"
+        },
+        {
+          "date": "2027-04-28"
+        },
+        {
+          "date": "2027-05-12"
+        },
+        {
+          "date": "2027-06-10"
+        },
+        {
+          "date": "2027-06-11"
+        },
+        {
+          "date": "2027-10-10"
+        },
+        {
+          "date": "2027-10-11"
+        }
+      ],
+      "source": {
+        "official": true,
+        "name": "Bank of Israel, רשימת מועדים המשפיעים על פעילות בנק ישראל לשנים 2027-2026; Electricity Authority, אמת מידה 1 (definition of חגים)",
+        "url": "https://boi.org.il/media/pnplqicn/רשימת-מועדים-המשפיעים-על-פעילות-בנק-ישראל-לשנים-2026-2027.pdf",
+        "checked": "2026-12-04"
+      },
+      "review_by": "2027-10-01",
+      "note": "Electricity Authority, אמת מידה 1: \"\\\"חגים\\\" – שני ימי ראש השנה, יום הכיפורים, ראשון ושמיני עצרת של סוכות, ראשון ושביעי של פסח, חג השבועות יום העצמאות ויום בחירות\" (gov.il, Files_Shimuah_shim_am_tzarchanut_am_akov.pdf). Dates from the Bank of Israel list for 2027, which leaves out Saturdays and Sundays: יום ראשון של חג פסח 22/04/2027, יום אחרון של חג פסח 28/04/2027, יום העצמאות 12/05/2027, חג שבועות 11/06/2027, יום כיפור 11/10/2027. Not in that list, so not counted (the safe side): the second day of Rosh Hashana on Sunday 3 October 2027 and any election day; the other chagim of 2027 fall on a Saturday. Holiday eves (ערבי חג) are in this set too: tariff book July 2026, table 5.1-1 (page 53), puts \"שישי וערבי חג\" in one row, and in every season that row has the same hours as \"שבת וחג\" (winter 17–22 peak on every day type; transition and summer all שפל), so for il_taoz an eve counts exactly as a chag. Eves on weekdays in 2027: ערב פסח 21/04/2027 (Bank of Israel list), and the day before a chag of the list above: 27/04 (eve of the last day of Pesach), 10/06 (eve of Shavuot), Sunday 10/10 (eve of Yom Kippur). Left out (the safe side): the eve of יום העצמאות (Yom HaZikaron, not named as ערב חג), and eves on a Friday or Saturday (1, 15 and 22 October), which are cheap already. No chag is left in December 2026; the list of 2028 is needed before 2028."
+    },
+    {
+      "id": "no",
+      "days": [
+        {
+          "fixed": [
+            1,
+            1
+          ]
+        },
+        {
+          "easter": -3
+        },
+        {
+          "easter": -2
+        },
+        {
+          "easter": 0
+        },
+        {
+          "easter": 1
+        },
+        {
+          "easter": 39
+        },
+        {
+          "easter": 49
+        },
+        {
+          "easter": 50
+        },
+        {
+          "fixed": [
+            12,
+            25
+          ]
+        },
+        {
+          "fixed": [
+            12,
+            26
+          ]
+        }
+      ],
+      "source": {
+        "official": true,
+        "name": "Lov om helligdager og helligdagsfred (LOV-1995-02-24-12), § 2 (Lovdata)",
+        "url": "https://lovdata.no/dokument/NL/lov/1995-02-24-12",
+        "doc": "internal notes",
+        "checked": "2026-12-05"
+      },
+      "review_by": "2027-11-01",
+      "note": "§ 2: \"Følgende dager er helligdag: a. vanlige søndager b. nyttårsdag (1. januar) c. skjærtorsdag (siste torsdag før første påskedag) d. langfredag … e. første påskedag … f. annen påskedag … g. Kristi Himmelfartsdag (sjette torsdag etter første påskedag) h. første pinsedag … i. annen pinsedag … j. første juledag (25. desember) k. annen juledag (26. desember)\". 1 and 17 May are høytidsdager under another act, not helligdager: left out (a missing holiday counts as a working day, the safe side)."
+    }
+  ]
+}

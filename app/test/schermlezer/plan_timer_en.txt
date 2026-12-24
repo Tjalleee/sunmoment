@@ -1,0 +1,7 @@
+[kop] At the machine
+[kop] Washing machine
+[tekst; live] Set the timer to 5 hours
+[tekst] Done around 14:40.
+[tekst] It starts by itself around 12:50.
+[knop] Timer set
+[knop] How do I set the timer?

@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="widget_description">השעות השמשיות או הזולות ביותר היום ומחר, ומה להפעיל בהן.</string>
+    <string name="widget_open_app">לפתוח את SunMoment</string>
+    <!-- V3: the Quick Settings tile (QuickTileService.kt). -->
+    <string name="quick_tile_label">מתי להפעיל?</string>
+</resources>

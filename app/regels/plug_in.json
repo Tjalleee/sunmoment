@@ -1,0 +1,495 @@
+{
+  "kind": "plug_in",
+  "about": "The most a plug-in (balcony) solar set may deliver, in watts, per country or state. A place without a rule here: \"not known\" (the app then says that the limit differs per country and offers the usual sizes up to 800 W). The watts are an amount: hidden once review_by is more than six months past (the app then says the limit differs per country). Only \"plug\": false (not with a plug in a socket) stays, for safety.",
+  "rules": [
+    {
+      "id": "plug-ch",
+      "where": "CH",
+      "watts": 600,
+      "source": {
+        "official": true,
+        "name": "ESTI, Mitteilung Plug & Play PV (Bulletin 7/2014)",
+        "doc": "internal notes",
+        "checked": "2026-12-04",
+        "url": "https://www.esti.admin.ch/inhalte/pdf/MUB/Deutsch/Mitteilungen/2014_2013/2014-07_plug-play_d.pdf"
+      },
+      "review_by": "2027-11-01",
+      "note": "ESTI: \"maximal 600 W an freizügigen 230-V-Aussensteckdosen\"; larger than 600 W AC not on final circuits. Rules check 4 December 2026: the PDF still reads \"maximal 600 W an freizügigen 230-V-Aussensteckdosen\"; a search found no newer ESTI notice that replaces Bulletin 7/2014 (energy suppliers still cite it, e.g. Primeo Energie, January 2025), so the 2014 notice is the rule in force."
+    },
+    {
+      "id": "plug-li",
+      "where": "LI",
+      "watts": 600,
+      "source": {
+        "name": "LKW, Plug-und-Play-Photovoltaikanlagen",
+        "url": "https://www.lkw.li/angebot-und-leistungen/photovoltaik/plug-und-play-photovoltaikanlagen.html",
+        "doc": "internal notes",
+        "checked": "2026-11-24"
+      },
+      "review_by": "2027-11-01",
+      "note": "Research of 24 November 2026 (01-correcties-app.json): LKW's own page. At most 600 W AC (inverter); register with LKW (address, contract partner, meter number, data sheet); LKW adapts the meter free of charge and pays for the power fed in. 600 W unchanged."
+    },
+    {
+      "id": "plug-nl",
+      "where": "NL",
+      "watts": 800,
+      "source": {
+        "name": "Research report only (no official page found, 15 November 2026)",
+        "doc": "internal notes",
+        "checked": "2026-11-15"
+      },
+      "review_by": "2027-05-15"
+    },
+    {
+      "id": "plug-be",
+      "where": "BE-VLG",
+      "watts": 800,
+      "below": true,
+      "register": true,
+      "source": {
+        "official": true,
+        "name": "Vlaanderen.be, Stekkerzonnepanelen en stekkerbatterijen in Vlaanderen",
+        "doc": "internal notes",
+        "checked": "2026-11-15",
+        "url": "https://www.vlaanderen.be/bouwen-wonen-en-energie/groene-energie/zonnepanelen/stekkerzonnepanelen-en-stekkerbatterijen-in-vlaanderen"
+      },
+      "review_by": "2027-05-15",
+      "note": "Flanders only: \"Omvormervermogen kleiner dan 800Watt + digitale meter = geen aanmelding vereist\"; from 800 W always register (since 17 April 2025). Logic cycle 2, round 4: below = true, as Austria (the same kind of line: less than 800 W without a registration or contract). Wallonia and Brussels have their own rules (plug-be-wal, plug-be-bru), so the Flemish source is not shown there. Review of 4 December 2026: where BE-VLG (was BE), so a Belgian user without a chosen region no longer gets the Flemish \"no registration below 800 W\" (CWaPE asks every kit to be declared); there the limit is not known. Fixer 58 (review 146): register = true, because 800 W and more is allowed here once registered; the app names that step instead of saying the set must stay below 800 W."
+    },
+    {
+      "id": "plug-be-wal",
+      "where": "BE-WAL",
+      "watts": 800,
+      "source": {
+        "name": "CWaPE, Communication CD-25d17-CWaPE-0078, Installation de kits photovoltaïques \"Plug & Play\" en Région wallonne (17 April 2025)",
+        "url": "https://www.cwape.be/sites/default/files/cwape-documents/2025.04.17-0078-Communication%20photovolta%C3%AFque%20plug%20%26%20play.pdf",
+        "official": true,
+        "doc": "internal notes",
+        "checked": "2026-11-29"
+      },
+      "review_by": "2027-05-15",
+      "note": "Research report BE-3 and WA-8: federal framework since 17 April 2025, limit 800 W (inverter), report to the grid operator; whether a set below 800 W must be reported is unclear (sources disagree), so no below. CWaPE communication of 17 April 2025 opened: allowed from 17 April 2025; every plug-in kit must be declared to the grid operator (GRD), so no below. The 800 W limit itself is not in that text (it says kits produce \"en moyenne entre 400 et 800 W\"); it stays from the federal framework (research report). Product decision D5 of 15 November 2026: the rule stays, as research report only, with a shorter re-check."
+    },
+    {
+      "id": "plug-be-bru",
+      "where": "BE-BRU",
+      "watts": 800,
+      "source": {
+        "name": "Research report only (no official page opened, 23 November 2026)",
+        "doc": "internal notes",
+        "checked": "2026-11-23"
+      },
+      "review_by": "2027-05-15",
+      "note": "Research report BE-3 and BR-8: federal framework since 17 April 2025, limit 800 W (inverter), report to Sibelga. Product decision D5 of 15 November 2026: the rule stays, as research report only, with a shorter re-check."
+    },
+    {
+      "id": "plug-de",
+      "where": "DE",
+      "watts": 800,
+      "source": {
+        "official": true,
+        "name": "EEG 2023, § 8 Abs. 5a (gesetze-im-internet.de)",
+        "doc": "internal notes",
+        "checked": "2026-11-15",
+        "url": "https://www.gesetze-im-internet.de/eeg_2014/__8.html"
+      },
+      "review_by": "2027-11-01",
+      "note": "EEG § 8 (5a): \"installierten Leistung von insgesamt bis zu 2 Kilowatt und einer Wechselrichterleistung von insgesamt bis zu 800 Voltampere\"."
+    },
+    {
+      "id": "plug-at",
+      "where": "AT",
+      "watts": 800,
+      "below": true,
+      "source": {
+        "official": true,
+        "name": "E-Control, FAQ Anschluss von Kleinsterzeugungsanlagen (ElWOG 2010 § 7 Abs. 1 Z 32a)",
+        "doc": "internal notes",
+        "checked": "2026-11-15",
+        "url": "https://www.e-control.at/documents/1785851/1811582/faq-mini-pv-anlagen.pdf/4ae8d201-921c-70f5-86e8-99bc4c68c240?t=1662024790027"
+      },
+      "review_by": "2027-11-01",
+      "note": "E-Control: Kleinsterzeugungsanlage = \"weniger als 800 W (0,8 kW)\"; \"mindestens 800 W\" needs a Netzzugangsvertrag. Notify the grid operator two weeks before start. Since masterplan batch 4 the rule says \"below\": the app says \"less than 800 W\"."
+    },
+    {
+      "id": "plug-lu",
+      "where": "LU",
+      "watts": 800,
+      "below": true,
+      "source": {
+        "name": "Klima-Agence, Centrale électrique sur balcon (article in the Waldbillig municipal paper, 2023)",
+        "doc": "internal notes",
+        "checked": "2026-11-15",
+        "url": "https://waldbillig.lu/_res/uploads/article-solarenergie-waldbillig.pdf"
+      },
+      "review_by": "2027-11-01",
+      "note": "Klima-Agence: \"la puissance d'une telle centrale ne doit pas dépasser 799 W (Puissance de l'onduleur)\" / \"maximal 799 W (Wechselrichterleistung)\". So in practice below 800 W (masterplan §9); Klimabonus only when a professional installs it. Not on a ministry or ILR page."
+    },
+    {
+      "id": "plug-gb",
+      "where": "GB",
+      "watts": 800,
+      "source": {
+        "official": true,
+        "name": "SI 2026 No. 848 (plug-in microgenerators)",
+        "url": "https://www.legislation.gov.uk/uksi/2026/848/made",
+        "checked": "2026-11-13"
+      },
+      "review_by": "2027-11-01",
+      "valid_from": "2026-08-27",
+      "note": "\"These Regulations come into force on 27th August 2026.\" A plug-in microgenerator \"has a maximum rated alternating current output not exceeding 800 watts\". Not in Northern Ireland: DESNZ, plug-in solar final stage impact assessment, section 4.3 (see plug-gb-nir)."
+    },
+    {
+      "id": "plug-gb-nir",
+      "where": "GB-NIR",
+      "watts": 800,
+      "source": {
+        "official": true,
+        "name": "DESNZ, Plug-in solar final stage impact assessment (GOV.UK), section 4.3",
+        "url": "https://assets.publishing.service.gov.uk/media/6a58f6be5ca06bf11ccb435d/plug-in-solar-final-stage-impact-assessment.pdf",
+        "doc": "internal notes",
+        "checked": "2026-11-21"
+      },
+      "review_by": "2027-05-01",
+      "plug": false,
+      "note": "u2price (D29): SI 2026/848 is for Great Britain only. In Northern Ireland a plug-in set is not allowed yet: it would need a change of the Electricity Safety, Quality and Continuity Regulations (Northern Ireland) 2012, and none was announced (research report gb.md, [NI]). update 3 (u3bron): the official source now: \"in practice plug-in solar would only be legally permitted for use in Northern Ireland if the Electricity Safety, Quality and Continuity Regulations (Northern Ireland) 2012 are also reformed, and this is a matter for the Northern Ireland Executive\" (DESNZ impact assessment, section 4.3). legislation.gov.uk listed no change to those regulations (SR 2012/381) on 21 November 2026. \"plug\": false on the careful side, with a shorter re-check (product decision D5): no balcony offers there. The 800 W only keeps the usual watt choices for a fixed set."
+    },
+    {
+      "id": "plug-fr",
+      "where": "FR",
+      "watts": 800,
+      "source": {
+        "official": true,
+        "name": "Assemblée nationale, written question no. 10336, answer of the government (JO 26 May 2026, p. 4662)",
+        "url": "https://www.assemblee-nationale.fr/dyn/17/questions/QANR5L17QE10336",
+        "doc": "internal notes",
+        "checked": "2026-12-06"
+      },
+      "review_by": "2027-06-01",
+      "plug": false,
+      "note": "The government's answer to written question 10336 (JO 26 May 2026): \"L'interdiction de raccorder un générateur sur un socle de prise de courant classique repose notamment sur deux enjeux majeurs\"; the revised NF C 15-100 was \"publiée en août 2024 pour une entrée en vigueur en septembre 2025\". So no plug in an ordinary socket (\"plug\": false, as Denmark). Kits are \"commercialisés sous la responsabilité du fabricant\"; the ADEME guide (April 2023) gives power limits. No official page gives 800 W: it is no French rule, it only keeps the usual watt choices for a set connected otherwise. Earlier source: research report internal notes (15 November 2026). Rules check 6 December 2026: AN QE 10336 (JO 26 May 2026) still reads \"L'interdiction de raccorder un générateur sur un socle de prise de courant classique …\"."
+    },
+    {
+      "id": "plug-dk",
+      "where": "DK",
+      "watts": 800,
+      "source": {
+        "official": true,
+        "name": "Sikkerhedsstyrelsen, Plugin-solceller tilsluttet stikprop kan udgøre risiko",
+        "doc": "internal notes",
+        "checked": "2026-11-15",
+        "url": "https://www.sik.dk/erhverv/elinstallationer-og-elanlaeg/vejledninger/elinstallationer/solcelleinstallationer/plugin-solceller-tilsluttet-stikprop-kan-udgoere-risiko"
+      },
+      "review_by": "2027-11-01",
+      "plug": false,
+      "note": "Sikkerhedsstyrelsen: \"Hvorfor er plugin-solceller med stikprop ikke lovlige i Danmark?\" … \"Ifølge punkt 551.7.2 i HD 60364-5-551 er det ikke tilladt at tilslutte et solcelleanlæg via en almindelig stikprop og stikkontakt.\" A balcony set is allowed only when an authorised electrician connects it like a normal solar system (\"plug\": false). The 800 W is no Danish rule: it only keeps the usual watt choices for such a fixed set."
+    },
+    {
+      "id": "plug-us-ut",
+      "where": "US-UT",
+      "watts": 1200,
+      "source": {
+        "name": "Utah H.B. 340 (2025), Solar Power Amendments, enrolled",
+        "url": "https://le.utah.gov/~2025/bills/hbillenr/HB0340.pdf",
+        "doc": "internal notes",
+        "checked": "2026-11-29"
+      },
+      "review_by": "2027-11-01",
+      "note": "\"Portable solar generation device\" means a moveable photovoltaic generation device that \"has a maximum power output of not more than 1,200 watts\". \"This bill takes effect on May 7, 2025.\" The other states with a law now have their own rule (plug-us-co, -md, -vt, -me, -ct from 2026; -va from 1 January 2027; -nj from 1 March 2027). California (plug-us-ca, 1 January 2027 to 31 December 2029) and New Hampshire (plug-us-nh, from 1 January 2027) have their own rule (nacontrole.md).",
+      "valid_from": "2025-05-07"
+    },
+    {
+      "id": "plug-ie",
+      "where": "IE",
+      "watts": 800,
+      "source": {
+        "name": "The Irish Times, Rules for plug-in solar panels being finalised (15 July 2026)",
+        "url": "https://www.irishtimes.com/environment/2026/07/15/rules-for-plug-in-solar-panels-being-finalised-but-not-before-end-of-summer/",
+        "doc": "internal notes",
+        "checked": "2026-12-06"
+      },
+      "review_by": "2027-03-01",
+      "plug": false,
+      "note": "Fixer 64 (review 170): \"Rules and safety standards for their installation are being drawn up\"; an ESB Networks working group was to report in September 2026. No rule that allows a plug-in set was found after that; review_by moved to 15 January 2027 because the September report date has passed (research file 144: \"Nog niet als stekker-in\"). \"plug\": false on the careful side, as plug-gb-nir, with a short re-check: once Ireland publishes its rules, replace this rule. The 800 W only keeps the usual watt choices for a fixed set. Rules check 6 December 2026: no official ESB/DECC rule found; a search result (Irish Times, 24 November 2026, snippet only) says the rules \"won't be available until next year\". \"plug\": false stays."
+    },
+    {
+      "id": "plug-nz",
+      "where": "NZ",
+      "watts": 800,
+      "source": {
+        "official": true,
+        "name": "Electricity Authority, Plug-in generation",
+        "url": "https://www.ea.govt.nz/your-power/plug-in-generation/",
+        "doc": "internal notes",
+        "checked": "2026-12-03"
+      },
+      "review_by": "2027-05-01",
+      "plug": false,
+      "note": "Fixer 64 (review 170): \"While these products are not currently available in New Zealand, we wanted to understand how consumers might use them and what information they would need before we consider any future changes to the Electricity Industry Participation Code.\" \"plug\": false on the careful side, as plug-gb-nir. The 800 W only keeps the usual watt choices for a fixed set."
+    },
+    {
+      "id": "plug-au-wa",
+      "where": "AU-WA",
+      "watts": 800,
+      "source": {
+        "official": true,
+        "name": "WA Government, Consultation on legalising plug-in solar and batteries",
+        "url": "https://www.wa.gov.au/government/document-collections/plug-power-balcony-solar-consultation-legalising-plug-solar-and-batteries",
+        "doc": "internal notes",
+        "checked": "2026-11-29"
+      },
+      "review_by": "2027-03-01",
+      "plug": false,
+      "note": "Fixer 64 (review 170): \"the WA Government intends to legalise plug-in solar and battery systems\"; proposed standard: panels up to 2 kW (DC), inverter up to 800 W (AC); submissions close on 9 December 2026. Until the standard is in force, \"plug\": false. The rest of Australia has no rule here yet (research file 144: no separate rule found). Consultation paper (29 November 2026): \"we anticipate completing this by February 2027. We will then prepare regulatory changes\" (https://www.wa.gov.au/system/files/2026-10/deed_consultation-paper-plug-in-to-power-up.pdf)."
+    },
+    {
+      "id": "plug-jp",
+      "where": "JP",
+      "watts": 800,
+      "source": {
+        "name": "Renewable Energy Institute, plug-in solar roadmap for Japan (June 2026), section 2.1",
+        "url": "https://www.renewable-ei.org/pdfdownload/activities/REI_Japan_PlugInSolar_Roadmap_20260601.pdf",
+        "doc": "internal notes",
+        "checked": "2026-11-27"
+      },
+      "review_by": "2027-06-01",
+      "plug": false,
+      "note": "Fixer 64 (review 170): in Japan a small solar system is treated like a rooftop system: \"専用配線や電気工事士による施工が前提となり、家庭用コンセントに直接接続する形態は制度上想定されていない\" (dedicated wiring and work by a licensed electrician are assumed; a direct connection to a household socket is not provided for). The 800 W only keeps the usual watt choices for a fixed set."
+    },
+    {
+      "id": "plug-no",
+      "where": "NO",
+      "watts": 800,
+      "plug": false,
+      "source": {
+        "name": "DSB, Dette bør du vite om balkongpanel",
+        "url": "https://www.dsb.no/sikkerhverdag/strom/dette-bor-du-vite-om-balkongpanel/",
+        "doc": "internal notes",
+        "checked": "2026-11-29",
+        "official": true
+      },
+      "review_by": "2027-06-01",
+      "note": "DSB: \"Ikke koble balkongpaneler til en vanlig stikkontakt.\" \"Man må derfor ha en dedikert kurs, som er beregnet for bruken.\" \"Kontakt en registrert elvirksomhet.\" Not with a plug in an ordinary socket: a registered electrical company assesses and installs a dedicated circuit (\"plug\": false). The 800 W is no Norwegian limit: it only keeps the usual watt choices."
+    },
+    {
+      "id": "plug-fi",
+      "where": "FI",
+      "watts": 800,
+      "plug": false,
+      "source": {
+        "name": "MTV Uutiset, Tukes: pistorasiaan kytkettävien aurinkopaneelien käyttö on laitonta (24 July 2023)",
+        "url": "https://www.mtvuutiset.fi/artikkeli/pistorasiaan-kytkettavien-aurinkopaneelien-kaytto-on-laitonta-voivat-aiheuttaa-tulipaloja-ja-sahkoiskuja/8744202",
+        "doc": "internal notes",
+        "checked": "2026-11-29"
+      },
+      "review_by": "2027-05-29",
+      "note": "Tukes via MTV Uutiset: \"Tavalliseen pistorasiaan kytkettävien aurinkopaneelien käyttö on laitonta ja mahdollisesti vaarallista\"; \"Pistotulppaliitännän käyttö aurinkosähköjärjestelmissä on suomalaisen asennusstandardin turvallisuusvaatimusten ja sähköturvallisuuslain vastaista.\" Second, independent report: Kaleva (https://www.kaleva.fi/tukes-muistuttaa-ettei-pistorasiaan-kytkettavia-au/5728930, seen in search only). tukes.fi itself returned 403. Official confirmation: SESKO (the Finnish national electrotechnical standardisation body), Aurinkosähkösuositus 2024 (https://sesko.fi/wp-content/uploads/2024/01/SESKOn_aurinkosahkosuositus_2024.pdf, seen 2026-12-04): \"Suomen kansallinen sähköasennusstandardi perustuu kansainväliseen esikuvaan, joka oletusarvoisesti kieltää generaattorin (esim. aurinkosähköpaneeli ja vaihtosuuntaaja) liittämisen sähköverkkoon pistotulpalla.\" A system installed by an electrical professional is allowed (\"plug\": false). The 800 W is no Finnish limit. No change found in 2026."
+    },
+    {
+      "id": "plug-si",
+      "where": "SI",
+      "watts": 800,
+      "below": true,
+      "source": {
+        "name": "Agencija za energijo (URO), Uporaba vtičnih proizvodnih naprav",
+        "url": "https://www.uro.si/aktivni-odjem/uporaba-vti%C4%8Dnih-proizvodnih-naprav",
+        "doc": "internal notes",
+        "checked": "2026-11-29",
+        "official": true
+      },
+      "review_by": "2027-06-01",
+      "note": "URO: mini PV \"ki jih lahko gospodinjstva preprosto priključijo na domačo vtičnico\" … \"Po zmogljivosti so omejeni na manj kot 800 W\". Below 800 W (\"below\": true). Notification to the grid operator and the 600 W export limit of earlier research were not seen on this page today."
+    },
+    {
+      "id": "plug-it",
+      "where": "IT",
+      "watts": 350,
+      "source": {
+        "name": "ARERA, Deliberazione 4 agosto 2020 315/2020/R/eel (TICA, impianti di potenza inferiore a 800 W)",
+        "url": "https://www.arera.it/allegati/docs/20/315-20.pdf",
+        "doc": "internal notes",
+        "checked": "2026-11-29",
+        "official": true
+      },
+      "review_by": "2027-06-01",
+      "note": "TICA art. 1.1 kkk): \"impianto di produzione 'Plug & Play' è un impianto di produzione di potenza attiva nominale inferiore o uguale a 350 W che risulta completo e pronto alla connessione diretta tramite spina a una presa dedicata\". jjj): plants \"di potenza inferiore a 800 W\" are connected with the Comunicazione Unica to the distributor; for those that are not Plug & Play the CEI 0-21 documents are attached. So: up to 350 W with a plug in a dedicated socket; 350–800 W as a small fixed plant. Always the Comunicazione Unica. Text of 2020: check that the current TICA still says this."
+    },
+    {
+      "id": "plug-gr",
+      "where": "GR",
+      "watts": 800,
+      "valid_from": "2026-09-14",
+      "source": {
+        "name": "e-nomothesia.gr, Φωτοβολταϊκά στο μπαλκόνι: Η υπουργική απόφαση (ΥΠΕΝ/ΔΑΠΕΕΚ/102876/1958/2026, ΦΕΚ Β 5573/14-9-2026)",
+        "url": "https://www.e-nomothesia.gr/law-news/photoboltaika-sto-mpalkoni-upourgike-apofasi-gia-aytokatanalosi.html",
+        "doc": "internal notes",
+        "checked": "2026-12-03"
+      },
+      "review_by": "2027-03-01",
+      "note": "Ministry text (also on e-forologia.gr, https://www.e-forologia.gr/cms/viewContents.aspx?id=239359): \"μικρών φωτοβολταϊκών συστημάτων μέγιστης ισχύος έως 800 Watt\"; \"μέγιστης ισχύος παραγωγής έως 800 Watt και εγκατεστημένης ισχύος έως και 1.000 Watt\", \"αποκλειστικά για την κάλυψη των ιδίων καταναλώσεών τους\". Installation only after HEDNO (ΔΕΔΔΗΕ) publishes the safety specifications (\"έως την 31η Οκτωβρίου 2026\") and through a HEDNO portal \"έως το τέλος του έτους\"; installer declaration and a smart meter needed; HEDNO may close grid areas. Not checked whether the specifications are out."
+    },
+    {
+      "id": "plug-ph",
+      "where": "PH",
+      "watts": 800,
+      "source": {
+        "name": "SolarQuarter (10 Aug 2026) and pv magazine (11 Aug 2026) on DOE Department Circular DC2026-08-0017",
+        "url": "https://solarquarter.com/2026/08/10/department-of-energy-streamlines-rules-for-zero-export-and-micro-solar-systems-in-the-philippines/",
+        "doc": "internal notes",
+        "checked": "2026-11-29"
+      },
+      "valid_from": "2026-08-05",
+      "review_by": "2027-03-01",
+      "note": "Micro-Solar System: \"solar panels with a maximum capacity of 1,000 watts\", \"paired with a micro-inverter limited to 800 watts\", \"can be connected directly to a standard electrical outlet\"; no Building Permit or ERC COC, only \"a written post-installation notification to their local Distribution Utility\" (SolarQuarter). pv magazine: \"micro-inverters up to 0.8 kW\". Export without a net-metering agreement earns nothing. Circular issued 5 Aug 2026 (Enviliance), in force on publication; the official DOE text was not opened."
+    },
+    {
+      "id": "plug-ca-on",
+      "where": "CA-ON",
+      "watts": 800,
+      "source": {
+        "name": "Electrical Safety Authority (Ontario), Flash 26-01-FL, Plug-In Photovoltaic (PIPV) Equipment and Systems (May 2026)",
+        "url": "https://esasafe.com/assets/files/esasafe/pdf/Electrical_Safety_Products/Flash_Notices/26-01-FL.pdf",
+        "doc": "internal notes",
+        "checked": "2026-11-29"
+      },
+      "review_by": "2027-05-01",
+      "plug": false,
+      "note": "ESA: \"Plug-In Photovoltaic (PIPV) equipment connected to an existing general-use receptacle is not accepted in Ontario.\" and \"these products are not approved\"; once products approved to UL 3700 exist, a special PIPV outlet, a suitable branch circuit and a Notification of Work are needed. Bill 144 (Plug into the Sun Act, 2026, first reading 29 October 2026) would only set up an advisory committee: a draft, no rule. The 800 W only keeps the usual watt choices for a fixed set."
+    },
+    {
+      "id": "plug-us-co",
+      "where": "US-CO",
+      "watts": 1920,
+      "valid_from": "2026-08-12",
+      "source": {
+        "official": true,
+        "name": "Colorado Session Laws 2026, ch. 127 (HB26-1007), C.R.S. 40-2-140",
+        "url": "https://leg.colorado.gov/laws/session-laws/HB26-1007/127/download",
+        "doc": "internal notes",
+        "checked": "2026-11-29"
+      },
+      "review_by": "2027-11-01",
+      "note": "\"not more than one thousand nine hundred twenty watts to the electric grid\"; one device per address and per outlet; the provider \"may require a customer to notify the provider\" of presence and size. Approved 7 May 2026; in force 12 August 2026. From 1 January 2027 a device above 391 W may only be sold if UL labeled and listed."
+    },
+    {
+      "id": "plug-us-md",
+      "where": "US-MD",
+      "watts": 1200,
+      "valid_from": "2026-07-01",
+      "source": {
+        "official": true,
+        "name": "Laws of Maryland 2026, ch. 353 (HB 1532), Public Utilities § 7-321",
+        "url": "https://mgaleg.maryland.gov/2026RS/Chapters_noln/CH_353_hb1532e.pdf",
+        "doc": "internal notes",
+        "checked": "2026-11-29"
+      },
+      "review_by": "2027-11-01",
+      "note": "\"not more than 1,200 watts back to the electric system of the building\"; one system per meter, residential only. The customer \"shall notify the electric company ... before installation\" and give a certification of the safety features. Approved 12 May 2026; the chapter's effective-date sections are layered (emergency act, parts from 1 June or 1 July 2026): 1 July 2026 is the latest possible start."
+    },
+    {
+      "id": "plug-us-vt",
+      "where": "US-VT",
+      "watts": 1200,
+      "valid_from": "2026-07-01",
+      "source": {
+        "official": true,
+        "name": "Vermont Act 149 (2026), S.202, 30 V.S.A. § 256",
+        "url": "https://legislature.vermont.gov/Documents/2026/Docs/ACTS/ACT149/ACT149%20As%20Enacted.pdf",
+        "doc": "internal notes",
+        "checked": "2026-11-29"
+      },
+      "review_by": "2027-11-01",
+      "note": "\"one or more plug-in photovoltaic devices per electric meter if the devices have a maximum combined inverter capacity of not more than 1,200 watts\"; only with a smart meter; not for net-metering customers; exports \"shall not be compensated\". In force 1 July 2026."
+    },
+    {
+      "id": "plug-us-me",
+      "where": "US-ME",
+      "watts": 420,
+      "valid_from": "2026-07-29",
+      "source": {
+        "official": true,
+        "name": "35-A M.R.S. § 3475 (PL 2025, c. 644, LD 1730)",
+        "url": "https://legislature.maine.gov/statutes/35-a/title35-Asec3475.html",
+        "doc": "internal notes",
+        "checked": "2026-11-29"
+      },
+      "review_by": "2027-11-01",
+      "note": "Up to 420 W per service address without more. 420–1,200 W only \"installed by an electrician licensed in the State\" on \"a dedicated circuit with a single outlet\", with a notification to the utility within 30 days. Not for net energy billing. Non-emergency laws of the session took effect 29 July 2026 (Governor's Energy Office summary). In the app: up to 420 W (the plug-in limit without an electrician); the 420–1,200 W route with a licensed electrician is not a plug-in in an existing outlet."
+    },
+    {
+      "id": "plug-us-ct",
+      "where": "US-CT",
+      "watts": 1200,
+      "valid_from": "2026-10-01",
+      "source": {
+        "official": true,
+        "name": "Connecticut Public Act 26-127 (HB 5340), section 9",
+        "url": "https://prdext3.cga.ct.gov/2026/ACT/PA/PDF/2026PA-00127-R00HB-05340-PA.PDF",
+        "doc": "internal notes",
+        "checked": "2026-11-29"
+      },
+      "review_by": "2027-11-01",
+      "note": "\"maximum power output of not more than one thousand two hundred watts\", 120 V outlet behind the meter, UL 1741; one device per meter. The device must warn that excess generation \"will result in such excess generation being charged to the customer as usage unless such customer utilizes an electric meter that allows for net metering\". Effective 1 October 2026; signed 4 June 2026."
+    },
+    {
+      "id": "plug-us-va",
+      "where": "US-VA",
+      "watts": 1200,
+      "valid_from": "2027-01-01",
+      "source": {
+        "official": true,
+        "name": "Code of Virginia § 56-596.8 (2026, cc. 998, 1052)",
+        "url": "https://law.lis.virginia.gov/vacode/title56/chapter23/section56-596.8/",
+        "doc": "internal notes",
+        "checked": "2026-12-03"
+      },
+      "review_by": "2027-11-01",
+      "note": "\"maximum power output of not more than 1,200 watts per customer or, in the case of multi-family housing, per residential building unit\". The customer \"shall notify the electric service provider by submitting the form established by the Commission ... prior to the installation\"; the provider has 15 days. Effective 1 January 2027."
+    },
+    {
+      "id": "plug-us-nj",
+      "where": "US-NJ",
+      "watts": 1200,
+      "valid_from": "2027-03-01",
+      "source": {
+        "official": true,
+        "name": "NJ Governor, \"Governor Sherrill signs the Garden State Balcony Solar Act\" (S2368/A4836), 1 September 2026",
+        "url": "https://www.nj.gov/governor/news/2026/20260901a.shtml",
+        "doc": "internal notes",
+        "checked": "2026-11-29"
+      },
+      "review_by": "2027-11-01",
+      "note": "\"exempts qualifying plug-in solar devices of up to 1,200 watts\" from interconnection and metering requirements. Bill (3rd reprint, pub.njleg.gov/bills/2026/S2500/2368_R3.HTM): \"This act shall take effect six months after the date of enactment\": signed 1 September 2026, so 1 March 2027."
+    },
+    {
+      "id": "plug-us-nh",
+      "where": "US-NH",
+      "watts": 1200,
+      "valid_from": "2027-01-01",
+      "source": {
+        "official": true,
+        "name": "RSA 362-A:10 (2026, 262:2, eff. Jan. 1, 2027)",
+        "url": "https://gc.nh.gov/rsa/html/XXXIV/362-A/362-A-10.htm",
+        "doc": "internal notes",
+        "checked": "2026-12-06"
+      },
+      "review_by": "2027-11-01",
+      "note": "\"IV. Each metered customer shall be allowed a maximum of one plug-in solar generation system with a maximum inverter output of 1,200 watts AC.\" Source line: \"2026, 262:2, eff. Jan. 1, 2027.\" The utility may ask for the wattage after installation, for notification only; no approval, interconnection review or fee. Rules check 3 December 2026: gc.nh.gov gave no connection. Chaptered text (SB 540, copy on bills.nhliberty.org): RSA 362-A:10 takes effect 1 January 2027; only RSA 155-A:16 (building code) waits until the commissioner certifies \"that a nationally recognized standard exists\". The City of Dover (2 September 2026) reads it as: use \"will not be legal until the Department of Energy first certifies\" such a standard. Not decided here; see the report of 3 December 2026. Rules check 6 December 2026: RSA 362-A:10 IV: \"Each metered customer shall be allowed a maximum of one plug-in solar generation system with a maximum inverter output of 1,200 watts AC.\" \"Source. 2026, 262:2, eff. Jan. 1, 2027.\""
+    },
+    {
+      "id": "plug-us-ca",
+      "where": "US-CA",
+      "watts": 1200,
+      "valid_from": "2027-01-01",
+      "source": {
+        "name": "KQED, \"California officially legalizes balcony solar\" (SB 868, Chapter 985, Statutes of 2026), with the Assembly Utilities and Energy Committee analysis",
+        "url": "https://kqed.org/science/2002120/california-officially-legalizes-balcony-solar-opening-the-market-to-the-new-technology",
+        "doc": "internal notes",
+        "checked": "2026-12-03"
+      },
+      "review_by": "2027-03-01",
+      "note": "KQED: \"The balcony solar systems must not generate more than 1,200 watts per home\"; \"The legislation goes into effect in 2027, and sunsets Jan. 1, 2030\"; registration is \"free, straightforward, and immediate\". Assembly committee analysis (June 2026, https://autl.assembly.ca.gov/system/files/2026-06/sb-868-wiener_0.pdf): \"Has a maximum aggregated AC output of 1,200 watts per dwelling\"; a utility may require registration \"via a simple online registration form\". pv magazine (2 October 2026) says the same. leginfo (final law text) refuses our reader: open it when it can be reached.",
+      "valid_until": "2029-12-31"
+    }
+  ]
+}

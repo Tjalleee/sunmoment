@@ -1,0 +1,23 @@
+[kop] SunMoment
+[knop] Settings
+[tekst] Monday 14 June
+[knop; gekozen] Today
+[knop] Tomorrow
+[tekst] Sunny day / Sun on your panels / from 09:00 to 18:00
+[kop] Your free trial has ended
+[tekst] Stays free: today's sunniest moment.
+[tekst] Buy once and you also get:
+[tekst] Your plan with timer settings
+[tekst] Notifications
+[tekst] Tomorrow and the coming days
+[tekst] The widget
+[tekst] Working, one moment…
+[tekst] You pay once, through Google Play. There are no recurring charges.
+[tekst] Not happy? You get your money back within 14 days. Send us a message via Settings → Help and info → Feedback & help.
+[knop] Buy
+[knop] Can't pay for it right now? Use SunMoment for free.
+[knop] Bought before? Restore your purchase.
+[uitklapper] More about buying (hint: Collapsed)
+[knop] More details
+[knop; dicht] More
+[knop] Weather: German Weather Service (DWD) (hint: Shows the weather source)

@@ -1,0 +1,199 @@
+// "Hoe zet ik de timer?" (review 6, §4.4, R6-D1): how to set a timer on
+// the machine and how to tell the kinds of timer apart. Opened from the
+// timer question on Today and from Settings, so it can be read again.
+library;
+
+import 'package:flutter/material.dart';
+
+import '../config.dart' show timerBrandsEnabled;
+import '../core/appliance_spec.dart' show ApplianceId;
+import '../core/day_plan.dart' show TimerKind;
+import '../data/timer_brands.dart';
+import '../l10n/strings.dart';
+import 'content_width.dart';
+import 'section_heading.dart';
+import 'info_screens.dart' show NumberBadge;
+
+/// The steps at the machine, then each kind of timer in the words of the
+/// timer question, with how to recognise it. Text only.
+class TimerHelpScreen extends StatelessWidget {
+  const TimerHelpScreen({super.key});
+
+  @override
+  Widget build(BuildContext context) {
+    final theme = Theme.of(context);
+    final kinds = [
+      (S.timerKlaarOver, '${S.timerKlaarOverUitleg} ${S.timerHerkenKlaarOver}'),
+      (S.timerStartOver, '${S.timerStartOverUitleg} ${S.timerHerkenStartOver}'),
+      (S.timerEindtijd, S.timerEindtijdUitleg),
+      (S.timerGeen, S.timerGeenUitleg),
+      // P055-2 and P054-5 (open findings, 30 Nov 2026): a start clock
+      // time only, and a timer that cannot be set as short as the app
+      // says.
+      (S.timerAndersKop, S.timerAndersUitleg(S.timerGeen)),
+    ];
+    return Scaffold(
+      appBar: ContentAppBar(AppBar(title: appBarTitle(S.timerHulpTitel)),
+          readable: true),
+      // Group Z (round 5): the steps can be selected and copied, as on
+      // the word list and the questions (P018-6): a hard sentence goes
+      // into a translator, a step into a note next to the machine.
+      body: SelectionArea(
+        child: ContentWidth(
+        readable: true,
+        child: ListView(
+          key: const ValueKey('timer_hulp'),
+          padding: EdgeInsets.fromLTRB(
+              16, 12, 16, 16 + MediaQuery.viewPaddingOf(context).bottom),
+          children: [
+            Card(
+              margin: const EdgeInsets.only(bottom: 12),
+              child: Padding(
+                padding: const EdgeInsets.fromLTRB(16, 16, 16, 8),
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    for (final (i, step) in S.timerHulpStappen.indexed)
+                      Padding(
+                        // Spacing standard (21 Nov 2026): 8 between the
+                        // steps; the last one's 8 + 8 make the 16.
+                        padding: const EdgeInsets.only(bottom: 8),
+                        child: Row(
+                          crossAxisAlignment: CrossAxisAlignment.start,
+                          children: [
+                            NumberBadge(i + 1, size: 24),
+                            const SizedBox(width: 12),
+                            Expanded(
+                                child: Text(step,
+                                    style: theme.textTheme.bodyLarge)),
+                          ],
+                        ),
+                      ),
+                  ],
+                ),
+              ),
+            ),
+            for (final (label, text) in kinds)
+              Card(
+                margin: const EdgeInsets.only(bottom: 12),
+                child: Padding(
+                  padding: const EdgeInsets.all(16),
+                  child: Column(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: [
+                      SectionHeading(child: Text(label, style: theme.textTheme.titleMedium)),
+                      const SizedBox(height: 4),
+                      Text(text, style: theme.textTheme.bodyLarge),
+                    ],
+                  ),
+                ),
+              ),
+            // c5pkg7 (concurrentie p6): what the manuals we read call it.
+            if (timerBrandsEnabled) ...[
+              Padding(
+                // Spacing standard (21 Nov 2026): a section title, 24
+                // above (12 + the card's 12), its line 4 under it, then 8.
+                padding: const EdgeInsets.only(top: 12, bottom: 4),
+                child: Semantics(
+                  header: true,
+                  child: Text(S.timerMerkKop,
+                      style: theme.textTheme.titleMedium),
+                ),
+              ),
+              Padding(
+                padding: const EdgeInsets.only(bottom: 8),
+                child: Text(S.timerMerkIntro,
+                    style: theme.textTheme.bodyMedium),
+              ),
+              Card(
+                key: const ValueKey('timer_merken'),
+                margin: const EdgeInsets.only(bottom: 12),
+                clipBehavior: Clip.antiAlias,
+                child: Column(
+                  children: [
+                    for (final brand in timerBrands)
+                      TimerBrandTile(brand: brand),
+                  ],
+                ),
+              ),
+            ],
+            Text(
+                timerBrandsEnabled ? S.timerHulpMerkNiet : S.timerHulpMerk,
+                style: theme.textTheme.bodyLarge),
+          ],
+        ),
+      ),
+      ),
+    );
+  }
+}
+
+/// c5pkg7 (concurrentie p6): one brand, folded; open, per appliance and
+/// model what its manual says and which choice of the timer question
+/// matches. Text only: nothing is chosen or stored here.
+class TimerBrandTile extends StatelessWidget {
+  const TimerBrandTile({super.key, required this.brand});
+
+  final String brand;
+
+  @override
+  Widget build(BuildContext context) {
+    final theme = Theme.of(context);
+    return ExpansionTile(
+      key: ValueKey('timer_merk_$brand'),
+      title: Text(brand, style: theme.textTheme.titleMedium),
+      expandedCrossAxisAlignment: CrossAxisAlignment.start,
+      childrenPadding: const EdgeInsets.fromLTRB(16, 0, 16, 16),
+      children: [
+        for (final e in timerBrandModels(brand))
+          Padding(
+            padding: const EdgeInsets.only(bottom: 8),
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                Text(
+                    [
+                      e.appliance == ApplianceId.washer
+                          ? S.wasmachine
+                          : S.vaatwasser,
+                      if (e.model != null) e.model!,
+                    ].join(' · '),
+                    style: theme.textTheme.titleSmall),
+                const SizedBox(height: 4),
+                Text(timerBrandLines(e).join(S.zinTussen),
+                    style: theme.textTheme.bodyLarge),
+              ],
+            ),
+          ),
+        Text(S.timerMerkBron, style: theme.textTheme.bodyMedium),
+      ],
+    );
+  }
+}
+
+/// The sentences for one model in the active language: the manual's name
+/// for the button only in the manual's own language, then what the timer
+/// counts and the matching choice in the app, then the steps and limits
+/// the manual names.
+List<String> timerBrandLines(TimerBrandEntry e) {
+  final (choice, meaning) = switch (e.kind) {
+    TimerKind.readyIn => (S.timerKlaarOver, S.timerKlaarOverUitleg),
+    TimerKind.startIn => (S.timerStartOver, S.timerStartOverUitleg),
+    TimerKind.endTime => (S.timerEindtijd, S.timerEindtijdUitleg),
+    TimerKind.none => (S.timerGeen, S.timerGeenUitleg),
+  };
+  return [
+    if (appLanguage.value.languageCode == e.manualLanguage)
+      S.timerMerkNaam(e.buttonName),
+    meaning,
+    S.timerMerkKies(choice),
+    if (e.stepMinutes == 30) S.timerMerkStapHalf,
+    if (e.stepMinutes == 60) S.timerMerkStapUur,
+    if (e.minHours != null) S.timerMerkMin(S.urenKort(e.minHours!)),
+    if (e.maxHours != null) S.timerMerkMax(S.urenKort(e.maxHours!)),
+  ];
+}
+
+/// Opens [TimerHelpScreen].
+Future<void> openTimerHelp(BuildContext context) => Navigator.of(context)
+    .push(MaterialPageRoute<void>(builder: (_) => const TimerHelpScreen()));

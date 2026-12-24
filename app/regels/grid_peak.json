@@ -1,0 +1,20 @@
+{
+  "kind": "grid_peak",
+  "about": "\"Fijn voor het net\": the evening hours a government or grid operator asks households to avoid. Only where an official page names the hours. Hours: hidden once review_by is more than six months past.",
+  "rules": [
+    {
+      "id": "grid-peak-nl",
+      "where": "NL",
+      "from_hour": 16,
+      "to_hour": 21,
+      "source": {
+        "official": true,
+        "name": "Rijksoverheid, campagne \"Zet ook de knop om\" (28 April 2025)",
+        "url": "https://www.rijksoverheid.nl/actueel/nieuws/2025/04/28/overheid-start-nieuwe-campagne-oproep-om-tussen-16.00-en-21.00-minder-stroom-te-gebruiken",
+        "checked": "2026-11-07"
+      },
+      "review_by": "2027-11-01",
+      "note": "The ministry asks \"om tussen 16.00 en 21.00 uur zo min mogelijk stroom te gebruiken\". The same page: \"Het betekent niet dat er helemaal geen stroom gebruikt mag worden tussen 16.00 en 21.00 uur.\""
+    }
+  ]
+}

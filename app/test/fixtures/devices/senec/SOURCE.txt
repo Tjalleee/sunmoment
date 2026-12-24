@@ -1,0 +1,11 @@
+device_data_general_4_systems.json
+  Source: https://github.com/marq24/ha-senec-v3/blob/2c9c9a399533037d04c52495edb5db8d92ab8fc8/custom_components/senec/pysenec_ha/senec_connect.py
+  (the commented-out `_request_connect_api_fake`: answers of four SENEC systems with
+  serials masked by the author). Converted from Python literals to JSON (True→true).
+  Licence: Apache License 2.0 (LICENSE.ha-senec-v3.txt). Changes: comment markers removed,
+  Python literals turned into JSON.
+openapi_example.json
+  Source: https://github.com/BlackHeadedSpiderMonkey/senec.connect/blob/9e2388b686b913ecd9c2e11e9d5421a13388a52a/senec-comect-api.json
+  (the SENEC.Connect OpenAPI document, as exported from SENEC's developer portal):
+  the 200 example and the field descriptions of BatteryData and MeterData.
+  Licence of the repository: MIT, Copyright (c) 2026 BlackHeadedSpiderMonkey.

@@ -1,0 +1,277 @@
+{
+  "kind": "questions",
+  "about": "Kernflow B8 (§5): the questions Today asks per country or state, one at a time through the one box, each with \"Weet ik niet\". Only where a rule with a source holds: a tariff question names a preset of tariffs.json and is asked only while that tariff is shown for the place (its own dates and shelf life); \"dear_hours\" follows \"Bij mij is het anders\" where everyone nets (schemes.json). \"day\": the earliest day of use (0 = the first). An answer is kept six months, then asked again (unless a contract was chosen). Only questions whose answer changes the advice.",
+  "rules": [
+    {
+      "id": "q-es-20td",
+      "where": "ES",
+      "ask": "tariff",
+      "tariffs": [
+        "es_20td",
+        "es_20td_ceuta"
+      ],
+      "day": 3,
+      "source": {
+        "name": "BOE, Circular 3/2020 CNMC, art. 7.3",
+        "doc": "internal notes",
+        "checked": "2026-11-15",
+        "url": "https://www.boe.es/buscar/act.php?id=BOE-A-2020-1066"
+      },
+      "review_by": "2027-05-02"
+    },
+    {
+      "id": "q-us-ca-pge",
+      "where": "US-CA",
+      "ask": "tariff",
+      "tariffs": [
+        "us_pge_etouc"
+      ],
+      "day": 3,
+      "source": {
+        "name": "PG&E, Electric Schedule E-TOU-C (rates from 1 June 2026)",
+        "url": "https://www.pge.com/tariffs/assets/pdf/tariffbook/ELEC_SCHEDS_E-TOU-C.pdf",
+        "doc": "internal notes",
+        "checked": "2026-12-21"
+      },
+      "review_by": "2027-01-15",
+      "note": "PG&E's hours only for who says yes to PG&E's own tariff: never for another utility. Rules check 6 December 2026: PG&E's tariff sheet still shows \"Peak: 4:00 p.m. to 9:00 p.m. All days / Off-Peak: All other times\"."
+    },
+    {
+      "id": "q-us-ca-sce",
+      "where": "US-CA",
+      "ask": "tariff",
+      "tariffs": [
+        "us_sce_tou_d_4_9pm"
+      ],
+      "day": 3,
+      "source": {
+        "name": "SCE, Time-Of-Use Residential Rate Plans",
+        "url": "https://www.sce.com/save-money/rates-financing/residential-rate-plans/time-of-use-plans",
+        "doc": "internal notes",
+        "checked": "2026-11-29"
+      },
+      "review_by": "2027-05-01",
+      "note": "SCE's hours only for who says yes; PG&E customers have their own question (q-us-ca-pge). Suggested in the research of 29 November 2026 (verenigde-staten.md, corrections)."
+    },
+    {
+      "id": "q-au-nsw-sharer",
+      "where": "AU-NSW",
+      "ask": "tariff",
+      "tariffs": [
+        "au_sharer_nsw"
+      ],
+      "day": 2,
+      "source": {
+        "name": "Energy Made Easy (AER), Solar Sharer Offer: what you need to know",
+        "url": "https://www.energymadeeasy.gov.au/hot-topics/solar-sharer-offer-what-you-need-to-know",
+        "doc": "internal notes",
+        "checked": "2026-11-15"
+      },
+      "review_by": "2027-05-15"
+    },
+    {
+      "id": "q-au-qld-sharer",
+      "where": "AU-QLD",
+      "ask": "tariff",
+      "tariffs": [
+        "au_sharer_qld"
+      ],
+      "day": 2,
+      "source": {
+        "name": "QCA, Solar sharer offer for regional Queensland, decision notice of 30 June 2026 (tariff 12F)",
+        "url": "https://www.qca.org.au/wp-content/uploads/2025/12/sso-final-determination-june-2026.pdf",
+        "doc": "internal notes",
+        "checked": "2026-11-29"
+      },
+      "review_by": "2027-05-15"
+    },
+    {
+      "id": "q-au-sa-sharer",
+      "where": "AU-SA",
+      "ask": "tariff",
+      "tariffs": [
+        "au_sharer_sa"
+      ],
+      "day": 2,
+      "source": {
+        "name": "Energy Made Easy (AER), Solar Sharer Offer: what you need to know",
+        "url": "https://www.energymadeeasy.gov.au/hot-topics/solar-sharer-offer-what-you-need-to-know",
+        "doc": "internal notes",
+        "checked": "2026-11-15"
+      },
+      "review_by": "2027-05-15"
+    },
+    {
+      "id": "q-au-vic-midday",
+      "where": "AU-VIC",
+      "ask": "tariff",
+      "tariffs": [
+        "au_midday_vic",
+        "au_vdo_vic_tou"
+      ],
+      "day": 2,
+      "source": {
+        "name": "Victorian Government (Seniors Online), \"Turn sunshine into savings with the Midday Power Saver\"",
+        "url": "https://www.seniorsonline.vic.gov.au/news/turn-sunshine-savings-midday-power-saver",
+        "doc": "internal notes",
+        "checked": "2026-12-24"
+      },
+      "review_by": "2027-06-01",
+      "note": "Also the Victorian Default Offer time of use (oceanie.md, 29 November 2026): the question names the first of the two that is shown. Link check 24 December 2026: the premier's release was gone (404; the site was emptied after the change of government), so the source is now the Victorian Government's Seniors Online page: \"From Thursday 1 October 2026, eligible households can save money with Victoria's Midday Power Saver program. Access 3 hours of free electricity every day between 11 am and 2 pm.\" No end date there either."
+    },
+    {
+      "id": "q-be-wal-bi",
+      "where": "BE-WAL",
+      "ask": "tariff",
+      "tariffs": [
+        "be_wal_bi"
+      ],
+      "day": 3,
+      "source": {
+        "name": "CWaPE, press file 3 November 2025",
+        "url": "https://www.cwape.be/sites/default/files/cwape-documents/2025.11.03-Tarifs%20distribution%202026_CP.pdf",
+        "doc": "internal notes",
+        "checked": "2026-12-06"
+      },
+      "review_by": "2027-06-01",
+      "note": "Update 4 (u4onboard): with panels the start does not ask the contract; Wallonia's bihoraire (since 1 January 2026) has a sourced rule, so Today asks it once, as in Spain. Rules check 6 December 2026: CWaPE: \"A partir du 1er janvier 2026, les horaires du bihoraire changent : … une nouvelle plage d'heures creuses chaque jour entre 11h00 et 17h00 … les heures pleines couvriront la période de 07h00 à 11h00, et de 17h00 à 22h00\"."
+    },
+    {
+      "id": "q-us-co-xcel",
+      "where": "US-CO",
+      "ask": "tariff",
+      "tariffs": [
+        "us_xcel_co_tou"
+      ],
+      "day": 3,
+      "source": {
+        "official": true,
+        "name": "Colorado PUC, Time of Use Rates",
+        "url": "https://puc.colorado.gov/time-of-use-rates",
+        "doc": "internal notes",
+        "checked": "2026-11-29"
+      },
+      "review_by": "2027-05-01",
+      "note": "Xcel's hours only for who says yes: Black Hills and the municipal utilities differ."
+    },
+    {
+      "id": "q-us-az-aps",
+      "where": "US-AZ",
+      "ask": "tariff",
+      "tariffs": [
+        "us_aps_tou_4_7"
+      ],
+      "day": 3,
+      "source": {
+        "official": true,
+        "name": "APS, Solar Transition",
+        "url": "https://www.aps.com/en/Residential/Service-Plans/Understanding-Solar/Solar-Transition",
+        "doc": "internal notes",
+        "checked": "2026-11-29"
+      },
+      "review_by": "2027-05-01",
+      "note": "APS's hours only for who says yes: SRP and TEP differ."
+    },
+    {
+      "id": "q-au-nt-tou",
+      "where": "AU-NT",
+      "ask": "tariff",
+      "tariffs": [
+        "au_tou_nt"
+      ],
+      "day": 2,
+      "source": {
+        "name": "Jacana Energy, Residential pricing (electricity pricing order, 1 July 2026 to 30 June 2027)",
+        "url": "https://jacanaenergy.com.au/residential/pricing",
+        "doc": "internal notes",
+        "checked": "2026-11-29"
+      },
+      "review_by": "2027-06-01"
+    },
+    {
+      "id": "q-au-tas-tou",
+      "where": "AU-TAS",
+      "ask": "tariff",
+      "tariffs": [
+        "au_tou_tas"
+      ],
+      "day": 2,
+      "source": {
+        "name": "Aurora Energy, 2026-27 Standing Offer Tariff Schedule (approved by the Tasmanian Economic Regulator), 2.6 Tariff 93",
+        "url": "https://auroraenergy.com.au/sites/default/files/2026-06/Aurora-Energy-2026-27-Standing-Offer-Tariff-Schedule.pdf",
+        "doc": "internal notes",
+        "checked": "2026-12-05",
+        "official": true
+      },
+      "review_by": "2027-06-01"
+    },
+    {
+      "id": "q-nets-dear-hours",
+      "scheme": "everyone_nets",
+      "ask": "dear_hours",
+      "after": "netting_different",
+      "day": 0,
+      "source": {
+        "name": "Research of 1 November 2026: where every household nets (schemes.json, everyone_nets); the hours are the user's own",
+        "doc": "internal notes",
+        "checked": "2026-11-01"
+      },
+      "review_by": "2027-11-01"
+    },
+    {
+      "id": "q-uy-ute",
+      "where": "UY",
+      "ask": "tariff",
+      "tariffs": [
+        "uy_trt",
+        "uy_trd"
+      ],
+      "day": 3,
+      "source": {
+        "official": true,
+        "name": "Decreto N° 339/025, Fijación de tarifas de UTE, enero 2026 (IMPO)",
+        "url": "https://www.impo.com.uy/bases/decretos/339-2025",
+        "doc": "internal notes",
+        "checked": "2026-12-22"
+      },
+      "review_by": "2027-01-31",
+      "note": "Most UTE households are on Tarifa Residencial Simple (no hours); only who says yes gets the Triple or Doble hours. Rules check 6 December 2026: Decreto 339/025: \"regirán a partir del 1 de enero de 2026\"; Punta \"cuatro horas consecutivas a elección, dentro del horario de 17:00 a 23:00 hrs.\"; Valle \"de 00:00 a 07:00 hrs.\". No 2027 decree yet; the hours stay, the prices of uy_trt and uy_trd end on 31 December 2026."
+    },
+    {
+      "id": "q-pt-bi",
+      "where": "PT",
+      "ask": "tariff",
+      "tariffs": [
+        "pt_bi",
+        "pt_bi_madeira",
+        "pt_bi_acores"
+      ],
+      "day": 3,
+      "source": {
+        "name": "ERSE, comunicado novos períodos horários (31 July 2026)",
+        "url": "https://www.erse.pt/media/uhpieyio/comunicado_novos-per%C3%ADodos-hor%C3%A1rios-_vfinal31julho2026.pdf",
+        "doc": "internal notes",
+        "checked": "2026-12-04"
+      },
+      "review_by": "2027-06-01",
+      "note": "Almost 500 thousand Portuguese households have a bi- or tri-horária option (ERSE, 31 July 2026); most have simples. The daily cycle (mainland, Madeira, Açores) is asked: as Wallonia's bihoraire, Today asks it once, and only who says yes gets the fixed hours."
+    },
+    {
+      "id": "q-tr-uc",
+      "where": "TR",
+      "ask": "tariff",
+      "tariffs": [
+        "tr_uc_zaman"
+      ],
+      "day": 3,
+      "source": {
+        "name": "EPDK, Dağıtım Lisansı Sahibi Tüzel Kişiler ve Görevli Tedarik Şirketlerinin Tarife Uygulamalarına İlişkin Usul ve Esaslar (Kurul Kararı 5999-3, son hali), çok zamanlı tarife, fıkra 2",
+        "url": "https://www.epdk.gov.tr/Detay/Icerik/3-17057/elektrik-piyasasi-tarifeleri-uygulama-usul-ve-esa",
+        "doc": "internal notes",
+        "checked": "2026-12-04"
+      },
+      "review_by": "2027-06-01",
+      "note": "The three-time tariff (üç zamanlı) is optional for every Turkish household; most have the single-time one. The tariff is not shown on its own (auto false), so Today asks it once, as Portugal's bi-horária, and only who says yes gets the fixed hours."
+    }
+  ]
+}

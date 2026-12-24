@@ -1,0 +1,11 @@
+# Test tags. "golden": the pixel comparisons in test/goldens (review 4,
+# #39). They only run on Amsterdam's clock with the fonts installed and
+# skip otherwise; CI runs them in their own job (.github/workflows/tests.yml).
+tags:
+  golden:
+  # GROUP-R (angle 176, 17 Nov 2026): the year simulation
+  # (test/jaar_simulatie_test.dart): seven years of 400 days through the
+  # real morning pipeline, about a quarter of the whole suite's work. It
+  # runs in every full run; `flutter test -x slow` leaves it out for a
+  # quick look while working (never for a release check).
+  slow:

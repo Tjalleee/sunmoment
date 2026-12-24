@@ -1,0 +1,5 @@
+local_api_s2_registers.json
+  Source: EcoFlow "Local API · Modbus Integration Guide",
+  https://cdn-fe.ecoflow.com/69dc953de3f384f94257f6a2/20261117/local-api.html (read 23 Dec 2026).
+  Six register entries (address, name, type, unit, one-line description) copied field
+  by field: short facts about the interface. The page states no licence.

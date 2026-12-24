@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- KOPPEL-1 (internal notes §5; besluit 14 nov 2026):
+     a HomeWizard P1 meter (API v1) and a Fronius inverter (Solar API) only
+     speak plain HTTP in the home wifi. Android cannot allow plain HTTP per
+     IP range, so it is allowed here and refused in code: every request to
+     a device goes through isPrivateHost (lib/devices/device_reader.dart),
+     which lets only 10/8, 172.16/12, 192.168/16, 169.254/16, fd00::/8 and
+     .local names through. Everything on the internet stays HTTPS
+     (lib/data/net_log.dart refuses any other scheme).
+     P032-0 (2026-11): only where linking can exist: debug, profile and a
+     release built with DEVICE_LINK=1 (app/android/app/build.gradle.kts adds
+     this folder then), and K9: every release once kDeviceLinkForAll
+     (app/lib/config.dart) is true. Until then the shop build uses
+     src/main/res/xml/network_security_config.xml: no plain HTTP.
+     Why base-config and not a narrower form: internal notes
+     ("Android: platte HTTP"). -->
+<network-security-config>
+    <base-config cleartextTrafficPermitted="true">
+        <trust-anchors>
+            <certificates src="system" />
+        </trust-anchors>
+    </base-config>
+</network-security-config>

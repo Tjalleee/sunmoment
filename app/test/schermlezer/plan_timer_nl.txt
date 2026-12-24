@@ -1,0 +1,7 @@
+[kop] Bij de machine
+[kop] Wasmachine
+[tekst; live] Zet de timer op 5 uur
+[tekst] Klaar rond 14:40.
+[tekst] Hij start zelf rond 12:50.
+[knop] Timer gezet
+[knop] Hoe zet ik de timer?

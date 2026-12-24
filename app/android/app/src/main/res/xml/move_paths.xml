@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- The one folder the share sheet may read from: the file of "Naar een
+     nieuwe telefoon" in the app's own cache (FileTransfer.kt). -->
+<paths>
+    <cache-path name="move" path="move/" />
+</paths>

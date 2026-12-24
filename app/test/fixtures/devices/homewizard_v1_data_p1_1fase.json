@@ -1,0 +1,13 @@
+{
+  "_bron": "api-documentation.homewizard.com/docs/v1/measurement, voorbeeld HWE-P1 1-fase zonder gas, gelezen 14 nov 2026 [P]",
+  "smr_version": 50,
+  "meter_model": "ISKRA  2M550T-101",
+  "wifi_ssid": "My Wi-Fi",
+  "wifi_strength": 100,
+  "total_power_import_t1_kwh": 10830.511,
+  "total_power_import_t2_kwh": 2948.827,
+  "total_power_export_t1_kwh": 1285.951,
+  "total_power_export_t2_kwh": 2876.51,
+  "active_power_w": -678,
+  "active_power_l1_w": -676
+}

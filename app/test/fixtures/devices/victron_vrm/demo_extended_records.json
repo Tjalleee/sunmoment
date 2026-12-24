@@ -1,0 +1,512 @@
+{
+ "provenance": {
+  "kind": "demo-live",
+  "source": "GET /v2/users/22/installations?idSite=151734&extended=1 with the demo token",
+  "capturedAt": "2026-12-07",
+  "notes": "Public demo installation; its coordinates are Victron demo data, not a real user's location."
+ },
+ "records": [
+  {
+   "idDataAttribute": 40,
+   "code": "S",
+   "description": "VE.Bus state",
+   "formatWithUnit": "%s",
+   "dataType": "enum",
+   "idDeviceType": 1,
+   "textValue": "Inverting",
+   "instance": 257,
+   "timestamp": 1796664652,
+   "dbusServiceType": "vebus",
+   "dbusPath": "/State",
+   "rawValue": 9,
+   "formattedValue": "Inverting",
+   "instances": {
+    "257": {
+     "rawValue": 9,
+     "formattedValue": "Inverting",
+     "textValue": "Inverting",
+     "timestamp": 1796664652
+    }
+   },
+   "dataAttributeEnumValues": [
+    {
+     "nameEnum": "Off",
+     "valueEnum": 0
+    },
+    {
+     "nameEnum": "AES mode",
+     "valueEnum": 1
+    },
+    {
+     "nameEnum": "Fault",
+     "valueEnum": 2
+    },
+    {
+     "nameEnum": "Bulk",
+     "valueEnum": 3
+    },
+    {
+     "nameEnum": "Absorption",
+     "valueEnum": 4
+    },
+    {
+     "nameEnum": "Float",
+     "valueEnum": 5
+    },
+    {
+     "nameEnum": "Storage",
+     "valueEnum": 6
+    },
+    {
+     "nameEnum": "Equalize",
+     "valueEnum": 7
+    },
+    {
+     "nameEnum": "Passthru",
+     "valueEnum": 8
+    },
+    {
+     "nameEnum": "Inverting",
+     "valueEnum": 9
+    },
+    {
+     "nameEnum": "Power assist",
+     "valueEnum": 10
+    },
+    {
+     "nameEnum": "Power supply",
+     "valueEnum": 11
+    },
+    {
+     "nameEnum": "Sustain",
+     "valueEnum": 244
+    },
+    {
+     "nameEnum": "Repeated Abs.",
+     "valueEnum": 246
+    },
+    {
+     "nameEnum": "Equalize",
+     "valueEnum": 247
+    },
+    {
+     "nameEnum": "Battery safe",
+     "valueEnum": 248
+    },
+    {
+     "nameEnum": "Load detect",
+     "valueEnum": 249
+    },
+    {
+     "nameEnum": "Blocked",
+     "valueEnum": 250
+    },
+    {
+     "nameEnum": "Test Mode",
+     "valueEnum": 251
+    },
+    {
+     "nameEnum": "Ext. control",
+     "valueEnum": 252
+    }
+   ]
+  },
+  {
+   "idDataAttribute": 143,
+   "code": "bv",
+   "description": "Voltage",
+   "formatWithUnit": "%.2F V",
+   "dataType": "float",
+   "idDeviceType": 6,
+   "textValue": null,
+   "instance": 0,
+   "timestamp": 1796664652,
+   "dbusServiceType": "system",
+   "dbusPath": "/Dc/Battery/Voltage",
+   "rawValue": 13.39,
+   "formattedValue": "13.39 V"
+  },
+  {
+   "idDataAttribute": 144,
+   "code": "bs",
+   "description": "Battery SOC",
+   "formatWithUnit": "%.1F %%",
+   "dataType": "float",
+   "idDeviceType": 6,
+   "textValue": null,
+   "instance": 0,
+   "timestamp": 1796664652,
+   "dbusServiceType": "system",
+   "dbusPath": "/Dc/Battery/Soc",
+   "rawValue": 99.8,
+   "formattedValue": "99.8 %"
+  },
+  {
+   "idDataAttribute": 147,
+   "code": "bc",
+   "description": "Current",
+   "formatWithUnit": "%.2F A",
+   "dataType": "float",
+   "idDeviceType": 6,
+   "textValue": null,
+   "instance": 0,
+   "timestamp": 1796664652,
+   "dbusServiceType": "system",
+   "dbusPath": "/Dc/Battery/Current",
+   "rawValue": -1.6,
+   "formattedValue": "-1.60 A"
+  },
+  {
+   "idDataAttribute": 215,
+   "code": "bst",
+   "description": "Battery state",
+   "formatWithUnit": "%s",
+   "dataType": "enum",
+   "idDeviceType": 6,
+   "textValue": "idle",
+   "instance": 0,
+   "timestamp": 1796664652,
+   "dbusServiceType": "system",
+   "dbusPath": "/Dc/Battery/State",
+   "rawValue": 0,
+   "formattedValue": "Idle",
+   "dataAttributeEnumValues": [
+    {
+     "nameEnum": "Idle",
+     "valueEnum": 0
+    },
+    {
+     "nameEnum": "Charging",
+     "valueEnum": 1
+    },
+    {
+     "nameEnum": "Discharging",
+     "valueEnum": 2
+    }
+   ]
+  },
+  {
+   "idDataAttribute": 570,
+   "code": "st",
+   "description": "System type",
+   "formatWithUnit": "%s",
+   "dataType": "string",
+   "idDeviceType": 6,
+   "textValue": null,
+   "instance": 0,
+   "timestamp": 1796266489,
+   "dbusServiceType": "system",
+   "dbusPath": "/SystemType",
+   "rawValue": "Hub-1",
+   "formattedValue": "Hub-1"
+  },
+  {
+   "idDataAttribute": 571,
+   "code": "ss",
+   "description": "System state",
+   "formatWithUnit": "%s",
+   "dataType": "enum",
+   "idDeviceType": 6,
+   "textValue": "Inverting",
+   "instance": 0,
+   "timestamp": 1796664652,
+   "dbusServiceType": "system",
+   "dbusPath": "/SystemState/State",
+   "rawValue": 9,
+   "formattedValue": "Inverting",
+   "dataAttributeEnumValues": [
+    {
+     "nameEnum": "Off",
+     "valueEnum": 0
+    },
+    {
+     "nameEnum": "AES mode",
+     "valueEnum": 1
+    },
+    {
+     "nameEnum": "Fault",
+     "valueEnum": 2
+    },
+    {
+     "nameEnum": "Bulk",
+     "valueEnum": 3
+    },
+    {
+     "nameEnum": "Absorption",
+     "valueEnum": 4
+    },
+    {
+     "nameEnum": "Float",
+     "valueEnum": 5
+    },
+    {
+     "nameEnum": "Storage",
+     "valueEnum": 6
+    },
+    {
+     "nameEnum": "Equalize",
+     "valueEnum": 7
+    },
+    {
+     "nameEnum": "Passthru",
+     "valueEnum": 8
+    },
+    {
+     "nameEnum": "Inverting",
+     "valueEnum": 9
+    },
+    {
+     "nameEnum": "Assisting",
+     "valueEnum": 10
+    },
+    {
+     "nameEnum": "Power Supply Mode",
+     "valueEnum": 11
+    },
+    {
+     "nameEnum": "Sustain",
+     "valueEnum": 244
+    },
+    {
+     "nameEnum": "Repeated Abs.",
+     "valueEnum": 246
+    },
+    {
+     "nameEnum": "Equalize",
+     "valueEnum": 247
+    },
+    {
+     "nameEnum": "Battery Safe",
+     "valueEnum": 248
+    },
+    {
+     "nameEnum": "Load detect",
+     "valueEnum": 249
+    },
+    {
+     "nameEnum": "Blocked",
+     "valueEnum": 250
+    },
+    {
+     "nameEnum": "Test Mode",
+     "valueEnum": 251
+    },
+    {
+     "nameEnum": "Ext. control",
+     "valueEnum": 252
+    },
+    {
+     "nameEnum": "Discharging",
+     "valueEnum": 256
+    },
+    {
+     "nameEnum": "Sustain",
+     "valueEnum": 257
+    },
+    {
+     "nameEnum": "Recharging",
+     "valueEnum": 258
+    },
+    {
+     "nameEnum": "Sched charge",
+     "valueEnum": 259
+    },
+    {
+     "nameEnum": "Dynamic ESS",
+     "valueEnum": 260
+    }
+   ]
+  },
+  {
+   "idDataAttribute": 1336,
+   "code": "decp",
+   "description": "DESS Capabilities",
+   "formatWithUnit": "%s",
+   "dataType": "enum",
+   "idDeviceType": 0,
+   "textValue": null,
+   "instance": 0,
+   "timestamp": 1796266489,
+   "dbusServiceType": "system",
+   "dbusPath": "/DynamicEss/Capabilities",
+   "rawValue": 191,
+   "formattedValue": "191",
+   "dataAttributeEnumValues": [
+    {
+     "nameEnum": "Charge/Discharge restrictions are supported",
+     "valueEnum": 1
+    },
+    {
+     "nameEnum": "Coping strategies supported",
+     "valueEnum": 2
+    },
+    {
+     "nameEnum": "Supports fast-charge strategy",
+     "valueEnum": 4
+    },
+    {
+     "nameEnum": "DESS values set on Venus (Battery balancing, capacity, operation mode)",
+     "valueEnum": 8
+    },
+    {
+     "nameEnum": "Able to do split-coping",
+     "valueEnum": 16
+    },
+    {
+     "nameEnum": "Target SOC rounding",
+     "valueEnum": 32
+    },
+    {
+     "nameEnum": "EVCS Control",
+     "valueEnum": 64
+    },
+    {
+     "nameEnum": "PV throttling",
+     "valueEnum": 128
+    }
+   ]
+  },
+  {
+   "idDataAttribute": 1504,
+   "code": "dea",
+   "description": "DESS Available",
+   "formatWithUnit": "%s",
+   "dataType": "enum",
+   "idDeviceType": 0,
+   "textValue": "Not available",
+   "instance": 0,
+   "timestamp": 1796266489,
+   "dbusServiceType": "system",
+   "dbusPath": "/DynamicEss/Available",
+   "rawValue": 0,
+   "formattedValue": "Not available",
+   "dataAttributeEnumValues": [
+    {
+     "nameEnum": "Not available",
+     "valueEnum": 0
+    },
+    {
+     "nameEnum": "Available",
+     "valueEnum": 1
+    }
+   ]
+  },
+  {
+   "idDataAttribute": 79,
+   "code": "s",
+   "description": "Switch Position",
+   "formatWithUnit": "%s",
+   "dataType": "enum",
+   "idDeviceType": 1,
+   "textValue": "On",
+   "instance": 257,
+   "timestamp": 1796664652,
+   "dbusServiceType": "vebus",
+   "dbusPath": "/Mode",
+   "rawValue": 3,
+   "formattedValue": "On",
+   "instances": {
+    "257": {
+     "rawValue": 3,
+     "formattedValue": "On",
+     "textValue": "On",
+     "timestamp": 1796664652
+    }
+   },
+   "dataAttributeEnumValues": [
+    {
+     "nameEnum": "Charger Only",
+     "valueEnum": 1
+    },
+    {
+     "nameEnum": "Inverter Only",
+     "valueEnum": 2
+    },
+    {
+     "nameEnum": "On",
+     "valueEnum": 3
+    },
+    {
+     "nameEnum": "Off",
+     "valueEnum": 4
+    }
+   ]
+  },
+  {
+   "idDataAttribute": 123,
+   "code": "ASoc",
+   "description": "Low state-of-charge alarm",
+   "formatWithUnit": "%s",
+   "dataType": "enum",
+   "idDeviceType": 2,
+   "textValue": "No alarm",
+   "instance": 288,
+   "timestamp": 1796664652,
+   "dbusServiceType": "battery",
+   "dbusPath": "/Alarms/LowSoc",
+   "rawValue": 0,
+   "formattedValue": "No alarm",
+   "instances": {
+    "288": {
+     "rawValue": 0,
+     "formattedValue": "No alarm",
+     "textValue": "No alarm",
+     "timestamp": 1796664652
+    }
+   },
+   "dataAttributeEnumValues": [
+    {
+     "nameEnum": "No alarm",
+     "valueEnum": 0
+    },
+    {
+     "nameEnum": "Warning",
+     "valueEnum": 1
+    },
+    {
+     "nameEnum": "Alarm",
+     "valueEnum": 2
+    }
+   ]
+  },
+  {
+   "idDataAttribute": 559,
+   "code": "Agl",
+   "description": "Grid alarm",
+   "formatWithUnit": "%s",
+   "dataType": "enum",
+   "idDeviceType": 6,
+   "textValue": "Grid ok",
+   "instance": 257,
+   "timestamp": 1796664652,
+   "dbusServiceType": "system",
+   "dbusPath": "/Ac/Alarms/GridLost",
+   "rawValue": 0,
+   "formattedValue": "Grid ok",
+   "instances": {
+    "0": {
+     "rawValue": 0,
+     "formattedValue": "Grid ok",
+     "textValue": "Grid ok",
+     "timestamp": 1676342646
+    },
+    "257": {
+     "rawValue": 0,
+     "formattedValue": "Grid ok",
+     "textValue": "Grid ok",
+     "timestamp": 1796664652
+    }
+   },
+   "dataAttributeEnumValues": [
+    {
+     "nameEnum": "Grid ok",
+     "valueEnum": 0
+    },
+    {
+     "nameEnum": "Grid lost",
+     "valueEnum": 2
+    }
+   ]
+  }
+ ]
+}

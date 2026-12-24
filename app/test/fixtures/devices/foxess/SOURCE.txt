@@ -1,0 +1,7 @@
+real_query_ioBroker.json
+  Source: https://github.com/inventwo/ioBroker.foxesscloud/blob/3f78d144b4ea0b8b88c9fead25f22f5e776bdb99/docs/api-response-example.json
+  (an answer of POST /op/v0/device/real/query, 2026-01-22, serial masked by the author),
+  copied unchanged. Licence: MIT (LICENSE.ioBroker.foxesscloud.txt).
+Signature and device list field: github.com/macxq/foxess-ha (Apache-2.0), commit a444bc1,
+  custom_components/foxess/api.py line 60 `signature = rf"{path}\r\n{token}\r\n{timestamp}"`,
+  config_flow / sensor.py `d.get("deviceSN")`, sensor.py asks "SoC" and "SoC_1".

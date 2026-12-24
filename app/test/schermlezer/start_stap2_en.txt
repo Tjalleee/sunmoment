@@ -1,0 +1,35 @@
+[kop] SunMoment
+[tekst] Step 2 of 2
+[kop] Where are your panels?
+[tekst] For the weather and the electricity prices where you live. No address, no GPS: a town nearby is enough.
+[invoerveld] Type your town
+[knop] New York
+[knop] Los Angeles
+[knop] Chicago
+[knop] Miami
+[knop] Philadelphia
+[tekst] Is your village not in the list? Pick the nearest bigger town. That is accurate enough.
+[knop; gekozen] On the roof
+[knop] Balcony kit
+[kop] About how many panels?
+[knop] One panel fewer
+[tekst] 10 panels
+[tekst] About 4.3 kWp in total (430 Wp per panel)
+[knop] One panel more
+[knop] Don't know
+[knop] I know my total power (kWp)
+[kop] Which way do the panels face?
+[knop] South
+[knop] South-east
+[knop] South-west
+[knop] East
+[knop] West
+[knop] North-east
+[knop] North-west
+[knop] North
+[knop] East and west
+[knop; gekozen] Don't know
+[tekst] Until you know, the app uses the sunniest side: South.
+[tekst] 21 days with everything open. After that, today's sunniest moment stays free; for the rest you pay once, if you want to.
+[knop] Back
+[knop] Show my plan

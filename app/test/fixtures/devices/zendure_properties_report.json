@@ -1,0 +1,3 @@
+{"_source": "Composed from Zendure's own zenSDK docs/openapi.yaml 1.0.2 (GET /properties/report) and docs/en_properties.md field names and units (github.com/Zendure/zenSDK, read 14 Nov 2026); the docs give no example values, these are examples. KOPPEL-2.",
+ "timestamp": 1763112000, "messageId": 1, "sn": "WOB1NHMAMXXXXX3", "version": 2, "product": "SolarFlow800",
+ "properties": {"heatState": 0, "packInputPower": 0, "outputPackPower": 800, "outputHomePower": 400, "remainOutTime": 0, "packState": 1, "packNum": 1, "electricLevel": 64, "gridInputPower": 0, "solarInputPower": 1200, "solarPower1": 600, "solarPower2": 600}}

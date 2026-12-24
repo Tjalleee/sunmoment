@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="widget_description">De zonnigste of goedkoopste uren van vandaag en morgen, en wat je dan aanzet.</string>
+    <string name="widget_open_app">Open SunMoment</string>
+    <!-- V3: the Quick Settings tile (QuickTileService.kt). -->
+    <string name="quick_tile_label">Wanneer aan?</string>
+</resources>

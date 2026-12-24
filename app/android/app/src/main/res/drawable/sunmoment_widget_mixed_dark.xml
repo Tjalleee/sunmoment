@@ -1,0 +1,40 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- A mixed day: the sun behind a cloud. Dark, when the app is set to dark.
+     Generated from the shapes of _SkyPainter (lib/ui/sky_art.dart) on a
+     24-unit canvas. -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:aapt="http://schemas.android.com/aapt"
+    android:width="24dp"
+    android:height="24dp"
+    android:viewportWidth="24"
+    android:viewportHeight="24">
+    <path android:pathData="M5.28,9.12a9.6,9.6 0,1 1,19.2,0a9.6,9.6 0,1 1,-19.2,0z">
+        <aapt:attr name="android:fillColor">
+            <gradient
+                android:centerX="14.88"
+                android:centerY="9.12"
+                android:endColor="#00F59E0B"
+                android:gradientRadius="9.6"
+                android:startColor="#5CF59E0B"
+                android:type="radial" />
+        </aapt:attr>
+    </path>
+    <path android:pathData="M10.08,9.12a4.8,4.8 0,1 1,9.6,0a4.8,4.8 0,1 1,-9.6,0z">
+        <aapt:attr name="android:fillColor">
+            <gradient
+                android:endColor="#FFF59E0B"
+                android:endX="14.88"
+                android:endY="13.92"
+                android:startColor="#FFFCC447"
+                android:startX="14.88"
+                android:startY="4.32"
+                android:type="linear" />
+        </aapt:attr>
+    </path>
+    <path
+        android:fillColor="@color/sunmoment_widget_cloud_shadow_dark"
+        android:pathData="M4.36,16.13L15.8,16.13A1.72,1.72 0,0 1,17.52,17.85L17.52,17.85A1.72,1.72 0,0 1,15.8,19.56L4.36,19.56A1.72,1.72 0,0 1,2.64,17.85L2.64,17.85A1.72,1.72 0,0 1,4.36,16.13zM5.15,16.44a2.25,2.25 0,1 1,4.5,0a2.25,2.25 0,1 1,-4.5,0zM8.44,15.69a3.12,3.12 0,1 1,6.25,0a3.12,3.12 0,1 1,-6.25,0z" />
+    <path
+        android:fillColor="@color/sunmoment_widget_cloud_dark"
+        android:pathData="M4.36,15.53L15.8,15.53A1.72,1.72 0,0 1,17.52,17.25L17.52,17.25A1.72,1.72 0,0 1,15.8,18.96L4.36,18.96A1.72,1.72 0,0 1,2.64,17.25L2.64,17.25A1.72,1.72 0,0 1,4.36,15.53zM5.15,15.84a2.25,2.25 0,1 1,4.5,0a2.25,2.25 0,1 1,-4.5,0zM8.44,15.09a3.12,3.12 0,1 1,6.25,0a3.12,3.12 0,1 1,-6.25,0z" />
+</vector>

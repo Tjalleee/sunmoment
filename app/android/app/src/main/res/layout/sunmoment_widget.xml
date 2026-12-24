@@ -1,0 +1,58 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- The widget on one row of cells, narrow (2×1, 3×1): the day's sky
+     behind it (the provider picks sunny, mixed or grey), its icon, a
+     small label ("Vandaag zonnig") and the window big ("10:00–15:00").
+     The initial layout is sunmoment_widget_wide (sunmoment_widget_info.xml).
+     Larger sizes: sunmoment_widget_wide/_medium/_large (SunMomentWidgetViews.kt picks one per size). -->
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:id="@android:id/background"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@drawable/sunmoment_widget_bg_sunny"
+    android:gravity="center_vertical"
+    android:orientation="horizontal"
+    android:paddingStart="@dimen/sunmoment_widget_pad_side"
+    android:paddingTop="@dimen/sunmoment_widget_pad_row"
+    android:paddingEnd="@dimen/sunmoment_widget_pad_side"
+    android:paddingBottom="@dimen/sunmoment_widget_pad_row">
+
+    <ImageView
+        android:id="@+id/widget_icon"
+        android:layout_width="32dp"
+        android:layout_height="32dp"
+        android:contentDescription="@null"
+        android:src="@drawable/sunmoment_widget_sun" />
+
+    <LinearLayout
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        android:layout_marginStart="12dp"
+        android:layout_weight="1"
+        android:orientation="vertical">
+
+        <TextView
+            android:id="@+id/widget_label"
+            style="@style/SunMomentWidgetText.Label"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:visibility="gone" />
+
+        <!-- wrap_content with a weight: when label and head do not fit
+             the row's height (a low row, large text), the head gets the
+             rest and its text shrinks to fit that. -->
+        <TextView
+            android:id="@+id/widget_head"
+            style="@style/SunMomentWidgetText.Head"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_weight="1" />
+
+        <TextView
+            android:id="@+id/widget_message"
+            style="@style/SunMomentWidgetText.Message"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_weight="1"
+            android:text="@string/widget_open_app" />
+    </LinearLayout>
+</LinearLayout>

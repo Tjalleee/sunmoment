@@ -1,0 +1,609 @@
+{
+  "kind": "legacy",
+  "about": "The closed net-metering scheme some households still have: the app asks, and shows no amount for who says yes. \"name\" is the local name used in the question (data, not translated). A kind of scheme: never expires.",
+  "rules": [
+    {
+      "id": "old-gr",
+      "where": "GR",
+      "name": "net metering",
+      "source": {
+        "name": "HEDNO, Announcement on application of Law 5106/2024 (GG 63/Α/01.05.2024), 15 May 2024",
+        "url": "https://www.deddie.gr/?p=17689",
+        "doc": "internal notes",
+        "checked": "2026-11-29"
+      },
+      "review_by": "2027-11-01",
+      "note": "Closed to new applicants by Law 5106/2024 (in force 1 May 2024); applications under the \"Rooftop Photovoltaics\" programme until 15 May 2024. Still open only for farmers up to 30 kW, public bodies and energy-poverty projects (HEDNO). Existing systems keep it for their contract; end year not found."
+    },
+    {
+      "id": "old-it",
+      "where": "IT",
+      "name": "scambio sul posto",
+      "source": {
+        "name": "GSE, Scambio sul Posto",
+        "doc": "internal notes",
+        "checked": "2026-11-15",
+        "url": "https://www.gse.it/servizi-per-te/fotovoltaico/scambio-sul-posto"
+      },
+      "review_by": "2027-11-01",
+      "note": "Closed since 29 May 2025. GSE: \"È possibile presentare una nuova richiesta di accesso al meccanismo di Scambio sul Posto (SSP) fino al prossimo 26 settembre\" … \"solo per gli impianti entrati in esercizio entro il 29 maggio 2025.\" (year of 26 September not on the page). The year is 2025: ARERA, delibera 213/2025/R/efr (https://www.arera.it/fileadmin/allegati/docs/25/213-2025-R-efr.pdf, seen 2026-12-04): \"la data ultima entro cui inoltrare al GSE l'istanza di accesso al regime di scambio sul posto sia il 26 settembre 2025\"."
+    },
+    {
+      "id": "old-hu",
+      "where": "HU",
+      "name": "szaldó",
+      "source": {
+        "name": "E.ON (grid operator), HMKE bruttó elszámolás",
+        "url": "https://www.eon.hu/content/dam/eon/eon-hungary/documents/hmke/dokumentumok/5_412_HMKE_tajekoztato.pdf",
+        "doc": "internal notes",
+        "checked": "2026-11-16"
+      },
+      "review_by": "2027-11-01",
+      "note": "Annual netting, 10 years after commissioning, for systems notified by 7 September 2023 and commissioned by 1 January 2026."
+    },
+    {
+      "id": "old-pl",
+      "where": "PL",
+      "name": "opusty",
+      "source": {
+        "name": "Ustawa z 29 października 2021 o zmianie ustawy o OZE (Dz.U. 2021 poz. 2376)",
+        "url": "https://api.sejm.gov.pl/eli/acts/DU/2021/2376/text.pdf",
+        "doc": "internal notes",
+        "checked": "2026-12-04"
+      },
+      "review_by": "2027-11-01",
+      "note": "Netting (opusty) for systems that first fed into the grid by 31 March 2022: 1 to 0.8 up to 10 kW, 1 to 0.7 above 10 kW, for 15 years (Dz.U. 2021 poz. 2376, art. 4 ust. 1 and the transitional rules, re-read 4 December 2026)."
+    },
+    {
+      "id": "old-br",
+      "where": "BR",
+      "name": "GD I, compensação integral até 2045 para pedidos antes de 7/1/2023",
+      "source": {
+        "name": "Lei 14.300/2022, art. 26 (Ministério de Minas e Energia)",
+        "url": "https://www.gov.br/mme/pt-br/acesso-a-informacao/legislacao/leis/lei-n-14-300-2022.pdf",
+        "doc": "internal notes",
+        "checked": "2026-11-16"
+      },
+      "review_by": "2027-11-01",
+      "note": "Full compensation for systems applied for before 7 January 2023, until 31 December 2045."
+    },
+    {
+      "id": "old-md",
+      "where": "MD",
+      "name": "contorizare netă",
+      "source": {
+        "name": "Premier Energy, Mecanismul de facturare netă (FAQ 16)",
+        "url": "https://premierenergy.md/mecanismul-de-facturare-neta/",
+        "doc": "internal notes",
+        "checked": "2026-12-06"
+      },
+      "review_by": "2027-06-01",
+      "valid_until": "2027-12-31",
+      "note": "Until the end of 2027 (Premier Energy, FAQ 16). Doubt: a government presentation says \"until 31 December 2026\" (search result only; gov.md could not be opened, nacontrole.md of 29 November 2026): re-check before 31 December 2026. Rules check 6 December 2026: Premier Energy FAQ 16: \"pot beneficia de mecanismul de contorizare netă până la sfârșitul anului 2027.\" The doubt above stays (no government text opened)."
+    },
+    {
+      "id": "old-id",
+      "where": "ID",
+      "name": "ekspor-impor",
+      "source": {
+        "official": true,
+        "name": "Kementerian ESDM, Revisi Permen ESDM PLTS Atap (Pasal 47)",
+        "url": "https://www.esdm.go.id/id/media-center/arsip-berita/revisi-permen-esdm-plts-atap-skema-jual-beli-listrik-dihapuskan-",
+        "doc": "internal notes",
+        "checked": "2026-11-29"
+      },
+      "review_by": "2027-11-01",
+      "note": "Permen 26/2021, 10 years after approval. ESDM: \"ekspor impor listrik dinyatakan tetap berlaku selama 10 tahun sejak mendapatkan persetujuan dari pemegang IUPTLU\"."
+    },
+    {
+      "id": "old-pk",
+      "where": "PK",
+      "name": "net metering",
+      "source": {
+        "name": "NEPRA, S.R.O. 547(I)/2026 (Prosumer Regulations, regulation 21)",
+        "url": "https://nepra.org.pk/Legislation/3-Reg/3.35%20NEPRA%20%20Prosumer%20Regulations%202026/S.R.O%20547(1)%202026%20notification%20amendment%20in%20NEPRA%20(Prosumer)%20Regulations%2002-04-2026.PDF",
+        "doc": "internal notes",
+        "checked": "2026-11-16"
+      },
+      "review_by": "2027-11-01",
+      "note": "Systems with an agreement under the 2015 net-metering regulations (before 9 February 2026) keep that billing until the agreement ends; a material change ends it."
+    },
+    {
+      "id": "old-my",
+      "where": "MY",
+      "name": "NEM",
+      "source": {
+        "official": true,
+        "name": "Suruhanjaya Tenaga, Guidelines for Solar PV Installation under the Programme of NEM Rakyat and NEM GoMEn in Peninsular Malaysia (GP/ST/No.27/2021, Pin.1/2026, 19 August 2026)",
+        "url": "https://www.st.gov.my/sites/default/files/2026-08/GUIDELINES-FOR-SOLAR-PHOTOVOLTAIC-INSTALLATION-UNDER-THE-PROGRAMME-OF-NEM-RAKYAT-AND-NEM-GOMEN-IN-PENINSULAR-MALAYSIA_Rev.1_2026_.pdf",
+        "doc": "internal notes",
+        "checked": "2026-11-29"
+      },
+      "review_by": "2027-11-01",
+      "note": "NEM Rakyat / NEM GoMEn, 10 years from the NEM contract (\"The offset part of electricity bills will be for a period of ten (10) years on commencement of the NEM Contract\"). Since 19 August 2026 (GP/ST/No.27/2021 Pin.1/2026) the credit is the energy rate only: \"the credit to the NEM Consumer shall be based on prevailing Energy rate in kWh in the gazetted tariff\". Peninsular Malaysia only. Earlier source: SEDA, NEM 3.0 (https://www.seda.gov.my/reportal/nem/). Cluster kappa (29 November 2026): not for the towns and villages of Sarawak, Sabah and Labuan in the app (not_towns), as gap-my. Location facts (5 December 2026): also by state (not_adm: Sabah MY-12, Sarawak MY-13, Labuan MY-15), so a village there is left out by its GeoNames state as well.",
+      "not_towns": [
+        "Kuching",
+        "Miri",
+        "Sibu",
+        "Bintulu",
+        "Kota Kinabalu",
+        "Sandakan",
+        "Tawau",
+        "Lahad Datu",
+        "Marudi",
+        "Serian",
+        "Bau",
+        "Niah",
+        "Sri Aman",
+        "Sarikei",
+        "Limbang",
+        "Betong",
+        "Sibu Jaya",
+        "Mukah",
+        "Kapit",
+        "Tatau",
+        "Sebauh",
+        "Beluru",
+        "Siburan",
+        "Lundu",
+        "Lawas",
+        "Tebedu",
+        "Kanowit",
+        "Simunjan",
+        "Belaga",
+        "Dalat",
+        "Maradong",
+        "Selangau",
+        "Daro",
+        "Saratok",
+        "Pakan",
+        "Julau",
+        "Engkilili",
+        "Pusa",
+        "Matu",
+        "Sebuyau",
+        "Kota Samarahan",
+        "Spaoh",
+        "Song",
+        "Pantu",
+        "Lubok Antu",
+        "Balingian",
+        "Binatang",
+        "Debak",
+        "Sematan",
+        "Nanga Medamit",
+        "Sundar",
+        "Roban",
+        "Oya",
+        "Long Lama",
+        "Maludam",
+        "Long Bedian",
+        "Budu",
+        "Lingga",
+        "Trusan",
+        "Data Kakus",
+        "Nanga Merit",
+        "Igan",
+        "Belawai",
+        "Mulu",
+        "Kuala Baram",
+        "Kampung Kuala Matu",
+        "Metro City New Township",
+        "Bekenu",
+        "Empaong",
+        "Batu Niah",
+        "Putatan",
+        "Donggongon",
+        "Keningau",
+        "Semporna",
+        "Bandar Labuan",
+        "Sipitang",
+        "Petagas",
+        "Kudat",
+        "Bandar Nabawan",
+        "Tambunan",
+        "Kuala Penyu",
+        "Ranau",
+        "Papar",
+        "Beaufort",
+        "Kinarut",
+        "Kampung Kunak",
+        "Kota Belud",
+        "Kobang",
+        "Kampung Kundassang",
+        "Kinabatangan",
+        "Taman Rajawali",
+        "Bandau",
+        "Bongawan",
+        "Tenom",
+        "Kampong Menumbok",
+        "Inanam",
+        "Beluran",
+        "Wallace Bay",
+        "Kampong Indarasabak",
+        "Eburu",
+        "Kg Ramayah",
+        "Labuan"
+      ],
+      "not_adm": [
+        "MY-12",
+        "MY-13",
+        "MY-15"
+      ]
+    },
+    {
+      "id": "old-be-wal",
+      "where": "BE-WAL",
+      "name": "compensation",
+      "source": {
+        "official": true,
+        "name": "CWaPE, Note explicative tarif prosumer (update 23 June 2025)",
+        "doc": "internal notes",
+        "checked": "2026-11-15",
+        "url": "https://www.cwape.be/sites/default/files/cwape-documents/2025.06.23-Note%20explicative%20tarif%20prosumer-mise%20%C3%A0%20jour.pdf"
+      },
+      "review_by": "2027-11-01",
+      "valid_until": "2030-12-31",
+      "note": "The meter that runs backwards: installations from before 2024 keep it until the end of 2030. CWaPE: compensation \"maintenue jusqu'au 31 décembre 2030\" for installations ≤ 10 kW \"dont la mise en service est antérieure au 1er janvier 2024\"."
+    },
+    {
+      "id": "old-us-ca",
+      "where": "US-CA",
+      "name": "NEM 1.0/2.0",
+      "source": {
+        "name": "CPUC, NEM Revisit Proceeding (R.20-08-020)",
+        "url": "https://www.cpuc.ca.gov/nemrevisit",
+        "doc": "internal notes",
+        "checked": "2026-11-15"
+      },
+      "review_by": "2027-11-01",
+      "not_towns": [
+        "Los Angeles",
+        "Sacramento"
+      ],
+      "note": "Only the CPUC-regulated utilities; not LADWP (net metering at the retail rate) or SMUD (own Solar and Storage Rate), see gap-us-ca. CPUC: D.22-12-056 \"did not affect customers who submitted a NEM interconnection application by April 14, 2023\"; NBT for applications \"on or after April 15, 2023\". 20-year legacy: D.14-03-041 (CPUC history page)."
+    },
+    {
+      "id": "old-us-hi",
+      "where": "US-HI",
+      "name": "NEM",
+      "source": {
+        "name": "Hawaiian Electric, Net Energy Metering (closed to new applicants)",
+        "url": "https://www.hawaiianelectric.com/products-and-services/smart-renewable-energy-programs/previous-renewable-programs/net-energy-metering-(nem)",
+        "doc": "internal notes",
+        "checked": "2026-11-16"
+      },
+      "review_by": "2027-11-01",
+      "note": "Net energy metering, closed to new systems."
+    },
+    {
+      "id": "old-ca-bc",
+      "where": "CA-BC",
+      "name": "net metering",
+      "source": {
+        "name": "BC Hydro, Self-generation (RS 1289 closed, RS 2289 from 1 July 2026)",
+        "url": "https://app.bchydro.com/accounts-billing/electrical-connections/customer-generation/self-generation.html",
+        "doc": "internal notes",
+        "checked": "2026-11-16"
+      },
+      "review_by": "2027-11-01",
+      "note": "RS 1289, 10 years from its start. Cluster kappa (29 November 2026): BC Hydro only, not the FortisBC area (gap-ca-bc).",
+      "not_towns": [
+        "Kelowna",
+        "Creston",
+        "Osoyoos, BC",
+        "Trail, BC",
+        "Castlegar, BC",
+        "Rossland, BC",
+        "Penticton",
+        "Nelson",
+        "Summerland, BC",
+        "Grand Forks, BC"
+      ]
+    },
+    {
+      "id": "old-ca-sk",
+      "where": "CA-SK",
+      "name": "net metering",
+      "source": {
+        "name": "SaskPower, Net Metering FAQs",
+        "url": "https://www.saskpower.com/our-power-future/our-electricity/connecting-to-the-power-grid/renewable-energy-solutions/net-metering/net-metering-faqs",
+        "doc": "internal notes",
+        "checked": "2026-11-29"
+      },
+      "review_by": "2027-11-01",
+      "note": "The net metering of before November 2019."
+    },
+    {
+      "id": "old-us-id",
+      "where": "US-ID",
+      "name": "net metering",
+      "source": {
+        "name": "Idaho PUC, Order No. 34509 (20 December 2019)",
+        "url": "https://puc.idaho.gov/Fileroom/PublicFiles/ELEC/IPC/IPCE1815/OrdNotc/20191220Final%20Order%20No%2034509.pdf",
+        "doc": "internal notes",
+        "checked": "2026-11-16"
+      },
+      "review_by": "2027-11-01",
+      "note": "Idaho Power's \"Legacy Systems\" (before 21 December 2019)."
+    },
+    {
+      "id": "old-us-il",
+      "where": "US-IL",
+      "name": "net metering",
+      "source": {
+        "name": "Illinois Power Agency, Power Hour 7: Upcoming Illinois Net Metering Changes (15 November 2024)",
+        "url": "https://ipa.illinois.gov/content/dam/soi/en/web/ipa/documents/power-hour-7-slides-final.pdf",
+        "official": true,
+        "doc": "internal notes",
+        "checked": "2026-11-29"
+      },
+      "review_by": "2027-11-01",
+      "note": "Full net metering for systems from before 2025, for the life of the system."
+    },
+    {
+      "id": "old-us-ga",
+      "where": "US-GA",
+      "name": "RNR monthly netting",
+      "source": {
+        "name": "Research of 3 November 2026",
+        "doc": "internal notes",
+        "checked": "2026-11-03"
+      },
+      "review_by": "2027-11-01",
+      "note": "Georgia Power's closed RNR monthly netting pilot (at most 15 years, until 2038 at the latest)."
+    },
+    {
+      "id": "old-us-mi",
+      "where": "US-MI",
+      "name": "net metering",
+      "source": {
+        "name": "MCL 460.1183 (Michigan Legislature)",
+        "url": "https://www.legislature.mi.gov/Laws/MCL?objectName=mcl-460-1183",
+        "official": true,
+        "doc": "internal notes",
+        "checked": "2026-11-29"
+      },
+      "review_by": "2027-11-01",
+      "note": "DTE Rider 16 and the like, for applications from before 9 May 2019. MCL 460.1183: such a customer may stay \"for up to 10 years from the date of enrollment\", so the last ones end before 9 May 2029 (earlier for older systems). Second source: https://www.michigan.gov/mpsc/-/media/Project/Websites/mpsc/consumer/rate-books/electric/dte/dtee1cur.pdf (Rider 16: \"This Rider is available only to customers participating in this Rider prior to May 9, 2019.\").",
+      "valid_until": "2029-05-08"
+    },
+    {
+      "id": "old-us-la",
+      "where": "US-LA",
+      "name": "net metering (Rider NM)",
+      "valid_until": "2034-12-31",
+      "source": {
+        "name": "Entergy Louisiana, Net Metering (LPSC rules, Rider Schedules NM and DG)",
+        "url": "https://www.entergylouisiana.com/net-metering",
+        "doc": "internal notes",
+        "checked": "2026-11-29"
+      },
+      "review_by": "2027-11-01",
+      "note": "Systems installed by 31 December 2019: \"The grandfathering period for all eligible systems will continue until Dec. 31, 2034, even if the property is sold.\" Entergy Louisiana page; Entergy New Orleans is not covered."
+    },
+    {
+      "id": "old-us-az",
+      "where": "US-AZ",
+      "name": "EPR-6 net metering",
+      "source": {
+        "name": "APS, Solar Transition (FAQ)",
+        "url": "https://www.aps.com/en/Residential/Service-Plans/Understanding-Solar/Solar-Transition",
+        "doc": "internal notes",
+        "checked": "2026-11-29"
+      },
+      "review_by": "2027-11-01",
+      "note": "APS: \"Solar energy credits are transitioning from the Legacy EPR-6 (net metering) to the Resource Comparison Proxy (RCP)\"; \"Your current solar buyback rate lasts 20 years from the date your system was connected\". APS only; TEP and SRP have their own legacy rules."
+    },
+    {
+      "id": "old-il",
+      "where": "IL",
+      "name": "הסדר 2008–2014",
+      "source": {
+        "official": true,
+        "name": "Electricity Authority, tarievenboek juli 2026, tabel 6.7-5",
+        "url": "https://www.gov.il/BlobFolder/generalpage/tarriffbook/he/sefer_tariff_07_2026.pdf",
+        "doc": "internal notes",
+        "checked": "2026-12-03"
+      },
+      "review_by": "2027-11-01",
+      "note": "Table 6.7-5 \"מחיר מוכר לייצור עצמי בטכנולוגיה פוטו-וולטאית והזרמת עודפים לרשת\" (re-read 29 November 2026): updated 2026 rates by year of joining, e.g. 278.63 (2008), 261.29 (2009), 211.95 (households, 2010), 208.60 (households, 2011), 148.46 (households, 2012) agorot/kWh, all above the household price (63.52 agorot incl. VAT). Form feed_in_above_price: who says yes gets no amount and the sentence that exporting pays more.",
+      "form": "feed_in_above_price",
+      "export_basis": "gross",
+      "export_basis_note": "Gross: IEC buys \"all PV produced electricity\" (IEA, https://www.iea.org/policies/4952-feed-in-tariffs-for-solar-pv-and-wind-sourced-power; Technion/BGU summary, https://www.bgu.ac.il/media/bfwdrm1p/15.pdf), per the audit of 9 December 2026, internal notes §1."
+    },
+    {
+      "id": "old-au-qld",
+      "where": "AU-QLD",
+      "name": "Solar Bonus Scheme (44c)",
+      "valid_until": "2028-06-30",
+      "source": {
+        "official": true,
+        "name": "Queensland Government, Solar Bonus Scheme 44c feed-in tariff",
+        "url": "https://www.qld.gov.au/housing/buying-owning-home/energy-water-home/solar/feed-in-tariffs/solar-bonus-scheme-44c",
+        "doc": "internal notes",
+        "checked": "2026-11-29"
+      },
+      "review_by": "2027-11-29",
+      "note": "\"The Solar Bonus Scheme offering a 44 cent per kilowatt-hour feed-in tariff is not available to new customers. If you currently receive this tariff rate (and maintain your eligibility) you will receive this rate until its expiry date on 1 July 2028.\" Eligibility: a system \"in a net metered arrangement\" (re-read 29 November 2026). Form feed_in_above_price: 44 c is above the regulated price, so who says yes gets no amount. Queensland has no amount of its own: the national one (gap-au) is what a yes hides.",
+      "form": "feed_in_above_price",
+      "export_basis": "net",
+      "export_basis_note": "Net: eligibility needs a system \"in a net metered arrangement\" (see note); audit of 9 December 2026, internal notes §1."
+    },
+    {
+      "id": "old-au-sa",
+      "where": "AU-SA",
+      "name": "44c distributor feed-in tariff",
+      "valid_until": "2028-06-30",
+      "source": {
+        "official": true,
+        "name": "SA Government (Department for Energy and Mining), Solar feed-in payments",
+        "url": "https://www.sa.gov.au/topics/energy-and-environment/energy-bills/solar-feed-in-payments",
+        "doc": "internal notes",
+        "checked": "2026-11-29"
+      },
+      "review_by": "2027-11-29",
+      "note": "\"the distributor feed-in tariff - fixed at 44c per kWh.\" \"If you do not upgrade or alter your system, your 44c per kWh distributor feed-in tariff will continue until 30 June 2028.\" (re-read 29 November 2026). Only systems from before 1 October 2013 (approved by 30 September 2011, research file 079). Form feed_in_above_price; the national amount (gap-au) is what a yes hides.",
+      "form": "feed_in_above_price",
+      "export_basis": "net",
+      "export_basis_note": "Net: as Queensland's 44 c, a net metered arrangement (audit of 9 December 2026, internal notes §1)."
+    },
+    {
+      "id": "old-hr",
+      "where": "HR",
+      "name": "net metering",
+      "source": {
+        "name": "Zakon o izmjenama i dopunama Zakona o OIE i VUK, NN 78/2025 (zakon.hr), čl. 51 st. 21",
+        "url": "https://www.zakon.hr/c/nn/540867/nn-78-2025-%289.5.2025.%29%2C-zakon-o-izmjenama-i-dopunama-zakona-o-obnovljivim-izvorima-energije-i-visokoucinkovitoj-kogeneraciji",
+        "doc": "internal notes",
+        "checked": "2026-11-29",
+        "official": true
+      },
+      "review_by": "2027-11-01",
+      "note": "For households \"koji do 31. prosinca 2025. predaju uredan zahtjev za provjeru mogućnosti priključenja\": billing on \"razliku između preuzete i isporučene električne energije u pojedinoj tarifi\" (per VT/NT), surplus at \"CiVT = 0,8*CpVT\". Existing ones: \"za razdoblje od deset godina od datuma izdavanja potvrde o trajnom pogonu\" — the end differs per household. Newer households: money settlement at the energy price only. Re-read on 29 November 2026. Name \"net metering\" (5 December 2026) so the app says it in the user's own language (regelingNaam); the local word is netiranje. Old scheme without an amount here: a yes pauses only the money advice (coordinator's decision of 29 November 2026)."
+    },
+    {
+      "id": "old-cy",
+      "where": "CY",
+      "name": "net metering",
+      "source": {
+        "name": "pv magazine, Cyprus to replace net metering with new self-consumption regime (13 October 2025)",
+        "url": "https://www.pv-magazine.com/2025/10/13/cyprus-to-replace-net-metering-with-new-self-consumption-regime/",
+        "doc": "internal notes",
+        "checked": "2026-11-29"
+      },
+      "review_by": "2027-11-01",
+      "note": "pv magazine: the Ministry \"has confirmed that the country's current net metering and net billing schemes will end on Dec. 31\" (2025). Cyprus Mail (17 September 2025, https://cyprus-mail.com/2025/09/17/over-80000-households-affected-by-end-of-net-metering-in-2025): \"Current net metering contracts will continue until their 15-year term ends\" … \"the final net metering contracts will expire in 2040\". The end differs per household. No CERA or EAC page opened. Re-read on 29 November 2026. Old scheme without an amount here: a yes pauses only the money advice (coordinator's decision of 29 November 2026)."
+    },
+    {
+      "id": "old-ge",
+      "where": "GE",
+      "name": "net metering",
+      "valid_from": "2027-01-01",
+      "valid_until": "2032-12-31",
+      "source": {
+        "name": "Law of Georgia amending the Law on Energy and Water Supply (matsne.gov.ge, document 6519115)",
+        "url": "https://matsne.gov.ge/ka/document/view/6519115",
+        "doc": "internal notes",
+        "checked": "2026-12-03",
+        "official": true
+      },
+      "review_by": "2027-11-01",
+      "note": "Plants connected before 1 January 2027 keep netting \"2033 წლის 1 იანვრამდე\" (until 1 January 2033). From 2027 the app asks; before that everyone nets (schemes.json everyone-nets-ge). Re-read on 29 November 2026. Old scheme without an amount here: a yes pauses only the money advice (coordinator's decision of 29 November 2026)."
+    },
+    {
+      "id": "old-rs",
+      "where": "RS",
+      "name": "neto merenje",
+      "valid_from": "2027-01-01",
+      "source": {
+        "name": "Balkan Green Energy News, Vlada Srbije usvojila izmene Zakona o energetici (27 November 2026)",
+        "url": "https://balkangreenenergynews.com/rs/vlada-srbije-usvojila-izmene-zakona-o-energetici-nova-pravila-za-prozjumere",
+        "doc": "internal notes",
+        "checked": "2026-11-29"
+      },
+      "review_by": "2027-06-01",
+      "note": "Art. 131 para 3: for prosumers who filed the metering-point request \"do 31. decembra 2026\" para 2 does not apply: \"svi koji su sada prozjumeri imaju neto merenje do kraja veka svojih solarnih elektrana\". The government's new bill announces \"ukidanje neto merenja za prozjumere … iz kategorije domaćinstvo\" (proposal, not law): watch whether it touches existing prosumers. Re-read on 29 November 2026. Old scheme without an amount here: a yes pauses only the money advice (coordinator's decision of 29 November 2026)."
+    },
+    {
+      "id": "old-lk",
+      "where": "LK",
+      "name": "net metering",
+      "source": {
+        "name": "pv magazine, Sri Lanka replaces net metering with feed-in tariffs (22 Sep 2026); Sunday Times (LK), 1 Nov 2026",
+        "url": "https://www.pv-magazine.com/2026/09/22/sri-lanka-replaces-net-metering-with-feed-in-tariffs-for-rooftop-solar/",
+        "doc": "internal notes",
+        "checked": "2026-12-03"
+      },
+      "review_by": "2027-11-01",
+      "note": "\"distributed PV systems connected to the grid after March 5, 2026, will no longer operate under the country's net-metering regime\" (pv magazine). Sunday Times: a Ministry of Energy directive of 11 September 2026 \"requires new connections and extensions of existing agreements to operate under the net plus scheme\"; net metering and net accounting stop for new connections, existing contracts run to their end. New systems: Net Plus, LKR 23.11/kWh up to 10 kW (25 Aug 2026 – 24 Feb 2027). Re-read on 29 November 2026. Old scheme without an amount here: a yes pauses only the money advice (coordinator's decision of 29 November 2026)."
+    },
+    {
+      "id": "old-us-ar",
+      "where": "US-AR",
+      "name": "net metering",
+      "valid_until": "2040-06-01",
+      "source": {
+        "official": true,
+        "name": "Arkansas Act 278 of 2023 (SB 295), Ark. Code § 23-18-604",
+        "url": "https://arkleg.state.ar.us/Home/FTPDocument?path=%2FACTS%2F2023R%2FPublic%2FACT278.pdf",
+        "doc": "internal notes",
+        "checked": "2026-12-24"
+      },
+      "review_by": "2027-11-01",
+      "note": "May \"remain under the rate structure, terms, and conditions in effect before December 31, 2022, until June 1, 2040\" if the interconnection agreement was submitted \"before September 30, 2024\". New systems: retail rate on all kWh bought, \"the avoided cost of the electric utility\" on all kWh exported. Re-read on 29 November 2026. Old scheme without an amount here: a yes pauses only the money advice (coordinator's decision of 29 November 2026)."
+    },
+    {
+      "id": "old-us-ky",
+      "where": "US-KY",
+      "name": "1:1 net metering",
+      "source": {
+        "official": true,
+        "name": "KRS 278.466 (Kentucky General Assembly)",
+        "url": "https://apps.legislature.ky.gov/law/statutes/statute.aspx?id=49546",
+        "doc": "internal notes",
+        "checked": "2026-11-29"
+      },
+      "review_by": "2027-11-01",
+      "note": "(6): systems in service before the utility's first PSC net-metering order keep \"the one-to-one (1:1) kilowatt-hour denominated energy credit\" for \"a twenty-five (25) year period\". New systems: a \"dollar-denominated bill credit\" at a rate the PSC sets per utility (in force 1 January 2020). The 25 years start per utility, so no single end date. Re-read on 29 November 2026. Old scheme without an amount here: a yes pauses only the money advice (coordinator's decision of 29 November 2026)."
+    },
+    {
+      "id": "old-us-sc",
+      "where": "US-SC",
+      "name": "net metering",
+      "valid_until": "2029-05-31",
+      "source": {
+        "official": true,
+        "name": "S.C. Code § 58-40-20 (Act 62 of 2019)",
+        "url": "https://www.scstatehouse.gov/code/t58c040",
+        "doc": "internal notes",
+        "checked": "2026-12-24"
+      },
+      "review_by": "2027-11-01",
+      "note": "(B): who applied before 1 June 2021 \"may continue net energy metering service as provided for in Commission Order No. 2015-194 until May 31, 2029\". Later applications: the \"solar choice metering tariff\" (from 1 June 2021). Re-read on 29 November 2026. Old scheme without an amount here: a yes pauses only the money advice (coordinator's decision of 29 November 2026)."
+    },
+    {
+      "id": "old-us-nc",
+      "where": "US-NC",
+      "name": "Net Metering Bridge (Rider NMB, Duke Energy)",
+      "valid_from": "2027-01-01",
+      "source": {
+        "official": true,
+        "name": "NC Public Staff, Net Metering",
+        "url": "https://publicstaff.nc.gov/electric/net-metering",
+        "doc": "internal notes",
+        "checked": "2026-12-03"
+      },
+      "review_by": "2027-02-01",
+      "note": "Duke Energy: existing Rider NM customers are \"automatically transitioned to Rider NMB\" after 31 December 2026; NMB is \"similar to the Rider RSC except that customers are not required to take service under a Time-Of-Use with Critical Peak Pricing rate schedule\"; up to 15 years from the application. New customers: Rider RSC (TOU with critical peaks, net exports \"credited at the utility's avoided cost rate each month\"). Re-read on 29 November 2026. Old scheme without an amount here: a yes pauses only the money advice (coordinator's decision of 29 November 2026)."
+    },
+    {
+      "id": "old-ae-az",
+      "where": "AE-AZ",
+      "name": "net metering (ED/R01/108)",
+      "source": {
+        "official": true,
+        "name": "Department of Energy Abu Dhabi, Use of Solar Photovoltaic and Battery Energy Storage Systems for Self Supply (DoE/ED/G04/005, effective 5 February 2026)",
+        "url": "https://www.doe.gov.ae/-/media/Project/DOE/Department-Of-Energy/Media-Center-Publications/2026/Feb/PV-and-Battery-Energy-Storage-Systems-For-Self-Supply-Policy.pdf",
+        "doc": "internal notes",
+        "checked": "2026-11-29"
+      },
+      "review_by": "2027-05-29",
+      "note": "\"Nothing in this Policy shall be construed as permitting net metering ... unless explicitly authorised by the DoE.\" Change table: \"Policy repeals conflicting regulations; legacy licences remain valid\". So only households with an older licence still net; new systems get nothing for export. End date of the old licences unknown."
+    },
+    {
+      "id": "old-de-eeg-fixed",
+      "where": "DE",
+      "name": "EEG-Vergütung über dem Strompreis oder volle Einspeisung",
+      "form": "feed_in_above_price",
+      "source": {
+        "official": true,
+        "name": "EEG 2023, § 25 Abs. 1 (Dauer der Zahlung)",
+        "url": "https://www.gesetze-im-internet.de/eeg_2014/__25.html",
+        "checked": "2026-12-06"
+      },
+      "review_by": "2027-06-01",
+      "note": "\"Marktprämien, Einspeisevergütungen oder Mieterstromzuschläge sind jeweils für die Dauer von 20 Jahren zu zahlen\" (plus the year of commissioning; opened 6 December 2026). The rate depends on month of commissioning and size: the user enters it (own tariff, from the grid operator's annual statement); the app names no amount. If the rate is at or above the household price, or the system feeds in everything (Volleinspeisung), self-use brings no gain: a yes gives no amount and does not advise shifting use to solar hours. Volleinspeisung (EEG 2023): BNetzA \"Für Solaranlagen in der Volleinspeisung gelten erhöhte Fördersätze\" (up to 10 kW 12,22 vs 7,70 ct/kWh, commissioning 1 Aug–31 Dec 2026). Ü20 systems (\"ausgeförderte Anlagen\", § 21 Abs. 1 Nr. 4 and § 53 Abs. 4, https://www.gesetze-im-internet.de/eeg_2014/__53.html, opened 6 December 2026: the annual solar market value minus the TSOs' marketing cost; \"Der Wert nach Satz 1 verringert sich um die Hälfte für Strom aus ausgeförderten Anlagen, die mit einem intelligenten Messsystem ausgestattet sind.\") get a low payment: self-use is the gain, as with new systems, so they answer no and keep gap-de. legacy.json holds one scheme per place (no overlap), so old-de-ue20 is recorded here and has no rule of its own. § 100 transition (old law for old systems) not opened (503 on 6 December 2026)."
+    }
+  ]
+}

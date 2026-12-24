@@ -1,0 +1,8 @@
+current_sample_night.json
+  Source: https://github.com/chmorgan/neurio/blob/2d65518c304d2e445440dde7ab6f3f0009981471/neurio_test.go
+  (variable testJSON: the /current-sample answer of a real Neurio sensor,
+  2017-06-26T00:30:26Z). Copyright 2017 Chris Morgan.
+  Licence: Mozilla Public License 2.0 (https://mozilla.org/MPL/2.0/).
+  This file is a copy of that one JSON value (pretty-printed); only the
+  sensorId was replaced by zeros. This fixture file stays under MPL-2.0;
+  it is test data and is not part of the app.

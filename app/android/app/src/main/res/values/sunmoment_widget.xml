@@ -1,0 +1,64 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- The widget wears the sky of the day's card on Today: SkyTones in
+         lib/ui/theme.dart, top to bottom, per day (sunny, mixed, grey).
+         The plain names follow the phone's dark mode (values-night); when
+         the app is set to light or dark, SunMomentWidgetProvider picks the
+         _light or _dark drawables and colours. Text on every tone: at
+         least 7.4:1 (primary at least 11:1). -->
+    <color name="sunmoment_sky_sunny_top_light">#D3EAFB</color>
+    <color name="sunmoment_sky_sunny_bottom_light">#FFEDC9</color>
+    <color name="sunmoment_sky_mixed_top_light">#DCE7F0</color>
+    <color name="sunmoment_sky_mixed_bottom_light">#F7EDD6</color>
+    <color name="sunmoment_sky_grey_top_light">#E0E6EC</color>
+    <color name="sunmoment_sky_grey_bottom_light">#EFF1F3</color>
+    <color name="sunmoment_sky_sunny_top_dark">#15273A</color>
+    <color name="sunmoment_sky_sunny_bottom_dark">#33291A</color>
+    <color name="sunmoment_sky_mixed_top_dark">#18232F</color>
+    <color name="sunmoment_sky_mixed_bottom_dark">#2A2720</color>
+    <color name="sunmoment_sky_grey_top_dark">#1A2027</color>
+    <color name="sunmoment_sky_grey_bottom_dark">#22272D</color>
+
+    <!-- Clouds as in _SkyPainter (lib/ui/sky_art.dart). -->
+    <color name="sunmoment_widget_cloud_light">#FFFFFF</color>
+    <color name="sunmoment_widget_cloud_grey_light">#FFFFFF</color>
+    <color name="sunmoment_widget_cloud_back_light">#CFD6DF</color>
+    <color name="sunmoment_widget_cloud_shadow_light">#14000000</color>
+    <color name="sunmoment_widget_cloud_dark">#8C9AAB</color>
+    <color name="sunmoment_widget_cloud_grey_dark">#7D8A9A</color>
+    <color name="sunmoment_widget_cloud_back_dark">#8593A5</color>
+    <color name="sunmoment_widget_cloud_shadow_dark">#40000000</color>
+
+    <color name="sunmoment_widget_text_light">#142231</color>
+    <color name="sunmoment_widget_text_secondary_light">#42474E</color>
+    <color name="sunmoment_widget_text_dark">#E0E2E8</color>
+    <color name="sunmoment_widget_text_secondary_dark">#C2C7CF</color>
+
+    <!-- The "Timer gezet" button: a pale pill on the sky (text on it as
+         on the sky: light at least 13:1, dark at least 8:1). -->
+    <color name="sunmoment_widget_button_light">#C7FFFFFF</color>
+    <color name="sunmoment_widget_button_stroke_light">#29000000</color>
+    <color name="sunmoment_widget_button_dark">#2EFFFFFF</color>
+    <color name="sunmoment_widget_button_stroke_dark">#33FFFFFF</color>
+
+    <!-- Following the phone (light here, dark in values-night). -->
+    <color name="sunmoment_sky_sunny_top">@color/sunmoment_sky_sunny_top_light</color>
+    <color name="sunmoment_sky_sunny_bottom">@color/sunmoment_sky_sunny_bottom_light</color>
+    <color name="sunmoment_sky_mixed_top">@color/sunmoment_sky_mixed_top_light</color>
+    <color name="sunmoment_sky_mixed_bottom">@color/sunmoment_sky_mixed_bottom_light</color>
+    <color name="sunmoment_sky_grey_top">@color/sunmoment_sky_grey_top_light</color>
+    <color name="sunmoment_sky_grey_bottom">@color/sunmoment_sky_grey_bottom_light</color>
+    <color name="sunmoment_widget_cloud">@color/sunmoment_widget_cloud_light</color>
+    <color name="sunmoment_widget_cloud_grey">@color/sunmoment_widget_cloud_grey_light</color>
+    <color name="sunmoment_widget_cloud_back">@color/sunmoment_widget_cloud_back_light</color>
+    <color name="sunmoment_widget_cloud_shadow">@color/sunmoment_widget_cloud_shadow_light</color>
+    <color name="sunmoment_widget_text">@color/sunmoment_widget_text_light</color>
+    <color name="sunmoment_widget_text_secondary">@color/sunmoment_widget_text_secondary_light</color>
+    <color name="sunmoment_widget_button">@color/sunmoment_widget_button_light</color>
+    <color name="sunmoment_widget_button_stroke">@color/sunmoment_widget_button_stroke_light</color>
+
+    <string name="widget_description">The sunniest or cheapest hours of today and tomorrow, and what to run then.</string>
+    <string name="widget_open_app">Open SunMoment</string>
+    <!-- V3: the Quick Settings tile (QuickTileService.kt). -->
+    <string name="quick_tile_label">When to run?</string>
+</resources>

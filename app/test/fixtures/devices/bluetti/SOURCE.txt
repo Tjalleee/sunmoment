@@ -1,0 +1,6 @@
+balco260_registers.json, balco260_pack_summary_registers.json
+  Source: https://github.com/home-assistant/core/tree/2fd7316f4aafe88acfb05b8b4c2625a7e296fcdc/tests/components/bluetti_modbus/fixtures
+  ("registers captured from a real Balco260", serial registers redacted; conftest.py).
+  Expected values: tests/components/bluetti_modbus/snapshots/test_sensor.ambr
+  (total_pv_input_power 57, grid_input_power 90, total_battery_soc 52, battery_status charging).
+  Copied unchanged. Licence: Apache-2.0 (LICENSE.apache-2.0.txt).

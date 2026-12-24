@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- The app's page colour (lib/ui/theme.dart): warm paper; the dark
+         theme's surface in values-night. Behind the splash and the first
+         frame, so the start does not flash white. -->
+    <color name="splash_background">#FAF7F0</color>
+</resources>

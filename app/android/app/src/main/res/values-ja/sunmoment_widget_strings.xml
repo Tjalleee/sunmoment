@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="widget_description">今日と明日のいちばん日差しの多い時間帯や安い時間帯と、そのとき動かすもの。</string>
+    <string name="widget_open_app">SunMomentを開く</string>
+    <!-- V3: the Quick Settings tile (QuickTileService.kt). -->
+    <string name="quick_tile_label">いつ動かす？</string>
+</resources>

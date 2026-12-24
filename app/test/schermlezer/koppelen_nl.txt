@@ -1,0 +1,6 @@
+[kop] Huisgenoten
+[tekst] Koppel de telefoons in je huis. Dan telt de weekkaart de beurten op eigen zon van iedereen in huis mee, en zie je wat een huisgenoot al heeft aangezet. Alles gaat versleuteld; wij kunnen het niet lezen.
+[tekst] Je huisgenoten krijgen ook je plaats, dak, apparaten, timers, contract, prijzen en auto, versleuteld. Zo kunnen ze die overnemen. Dat gaat nooit vanzelf. Ze zien ook de naam van deze telefoon.
+[knop] Toon mijn code
+[knop] Ik heb een code
+[tekst] Een aankoop hoort bij je Google-account. Een huisgenoot met een eigen account koopt zelf.

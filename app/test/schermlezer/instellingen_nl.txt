@@ -1,0 +1,206 @@
+[kop] Instellingen
+[tekst] Wat je hier verandert, wordt meteen bewaard.
+[knop] Plaats en panelen / Utrecht · 12 panelen, zuid (hint: Uitgevouwen)
+[kop] Plaats
+[tekst] Utrecht
+[invoerveld; dicht] Land Nederland
+[knop] Menu tonen
+[invoerveld] Typ je plaats Utrecht
+[knop] Wissen
+[tekst] De app vraagt niet om je locatie. Typ gewoon je plaats.
+[knop] Verhuisd binnen deze plaats?
+[kop] Panelen en batterij
+[tekst] 12 panelen, zuid
+[kop] Heb je zonnepanelen?
+[knop; gekozen] Ja
+[knop] Nee
+[knop] Geen aansluiting op het stroomnet (woning, hut, boot, camper)
+[kop] Aantal panelen
+[knop] Eén paneel minder
+[tekst] 12 panelen
+[knop] Eén paneel meer
+[kop] Heb je een batterij voor je zonnestroom?
+[knop] Uitleg: Thuisbatterij of stekkerbatterij?
+[knop; gekozen] Nee
+[knop] Thuisbatterij
+[knop] Stekkerbatterij
+[tekst] Heb je er allebei? Kies dan allebei.
+[uitklapper] Meer details / zuid · 430 Wp (hint: Samengevouwen)
+[kop] Jouw systeem
+[tekst] Voor later: wie het plaatste en tot wanneer de garantie loopt. Alles mag leeg blijven. Het gaat mee in je back-up.
+[knop] Installateur / Niet ingevuld
+[knop] Geplaatst op / Niet ingevuld
+[knop] Garantie tot / Niet ingevuld
+[kop] Koppel je meter of omvormer
+[knop] Staat er een slimme meter of omvormer in je wifi? Dan laat de app zien wat je nu echt opwekt. Alleen lezen, alleen thuis.
+[knop] Stroom en prijs / Weet ik niet (hint: Uitgevouwen)
+[kop] Hoe betaal je je stroom?
+[knop] De hele dag dezelfde prijs
+[knop] Goedkoper op vaste uren
+[knop] Elk uur of kwartier een andere prijs
+[knop; gekozen] Weet ik niet
+[tekst] Kijk op je rekening. Twee meterstanden of twee prijzen per kWh (normaal en dal, of dag en nacht): goedkoper op vaste uren. Eén meterstand en één prijs: de hele dag dezelfde prijs.
+[tekst] Op je rekening heet het: enkeltarief, dubbeltarief (normaal en dal), dynamisch.
+[knop] Contract loopt tot / Vul je de einddatum in? Dan krijg je ongeveer zes weken vooraf één rustige kaart om je contract na te kijken.
+[kop] Je stroomprijs
+[invoerveld] Stroomprijs per kWh, €/kWh
+[knop] Uitleg: Stroomprijs per kWh
+[tekst] Staat op je jaarafrekening.
+[invoerveld] Terugleververgoeding per kWh, €/kWh
+[knop] Uitleg: Terugleververgoeding per kWh
+[tekst] Staat op je jaarafrekening.
+[kop] Hoe betaal je terugleverkosten?
+[knop; gekozen] Per kWh
+[knop] Vast per maand of in stappen
+[invoerveld] Terugleverkosten per kWh, €/kWh
+[knop] Uitleg: Terugleverkosten per kWh
+[tekst] Staat op je jaarafrekening.
+[tekst] Schatting voor je land: zelf gebruiken is per kWh zo'n € 0,22⁠–⁠0,30 meer waard dan terugleveren.
+[invoerveld] kWh teruggeleverd vorig jaar (van je jaarafrekening), kWh
+[knop] Past je contract bij je?
+[tekst] Fijn voor het net: gebruik tussen 16:00 en 21:00 zo weinig stroom als het kan. Licht, tv en laptop zijn geen probleem.
+[knop] Bron: Rijksoverheid
+[knop] Apparaten / Wasmachine, Vaatwasser, Wasdroger (hint: Uitgevouwen)
+[kop] Welke apparaten wil je op de zon laten draaien?
+[vinkje; aangevinkt] Wasmachine
+[vinkje; aangevinkt] Vaatwasser
+[vinkje; aangevinkt] Wasdroger
+[kop] Wasmachine
+[kop] Welke timer heeft je wasmachine?
+[knop; gekozen] Klaar over uur
+[knop] Start over uur
+[knop] Eindtijd (zoals: klaar om 14:00)
+[knop] Geen timer
+[knop] Weet ik niet
+[knop] Hoe zie ik dat aan mijn machine?
+[schakelaar; uit] Alleen als er iemand thuis is / Hij mag met de timer draaien als je weg bent.
+[tekst] Voor de veiligheid: laat apparaten liever niet draaien als je slaapt of niet thuis bent. Gebruik de timer alleen als dat voor jouw apparaat veilig is. Zorg voor een werkende rookmelder.
+[knop] Klaar vóór / Geen vaste tijd · Moet hij op tijd klaar zijn? Dan kiest de app het beste moment dat ervoor eindigt.
+[uitklapper] Meer details / 2 uur · 0,65 kWh (hint: Samengevouwen)
+[kop] Vaatwasser
+[schakelaar; aan] Vaatwasser heeft dezelfde timer als de wasmachine
+[schakelaar; uit] Alleen als er iemand thuis is / Hij mag met de timer draaien als je weg bent.
+[tekst] Voor de veiligheid: laat apparaten liever niet draaien als je slaapt of niet thuis bent. Gebruik de timer alleen als dat voor jouw apparaat veilig is. Zorg voor een werkende rookmelder.
+[knop] Klaar vóór / Geen vaste tijd · Moet hij op tijd klaar zijn? Dan kiest de app het beste moment dat ervoor eindigt.
+[uitklapper] Meer details / 2 uur 30 min · 0,90 kWh (hint: Samengevouwen)
+[kop] Wasdroger
+[schakelaar; uit] Wasdroger heeft dezelfde timer als de wasmachine
+[kop] Welke timer heeft je wasdroger?
+[knop; gekozen] Klaar over uur
+[knop] Start over uur
+[knop] Eindtijd (zoals: klaar om 14:00)
+[knop] Geen timer
+[knop] Weet ik niet
+[schakelaar; aan] Alleen als er iemand thuis is / Dan plannen we hem alleen als er iemand thuis is. Op een dag dat je weg bent, wacht hij tot je thuiskomt.
+[tekst] Voor de veiligheid: laat apparaten liever niet draaien als je slaapt of niet thuis bent. Gebruik de timer alleen als dat voor jouw apparaat veilig is. Zorg voor een werkende rookmelder.
+[knop] Klaar vóór / Geen vaste tijd · Moet hij op tijd klaar zijn? Dan kiest de app het beste moment dat ervoor eindigt.
+[uitklapper] Meer details / 2 uur 30 min · 3,00 kWh (hint: Samengevouwen)
+[knop] Eigen apparaat toevoegen
+[kop] Wat laad je graag op met zonnestroom?
+[tekst] Op Vandaag zie je dan wanneer je panelen daar genoeg voor geven. Wat elke lader gebruikt, is een schatting.
+[vinkje; niet aangevinkt] e-bike / ongeveer 100–250 W
+[vinkje; niet aangevinkt] laptop / ongeveer 45–100 W
+[vinkje; niet aangevinkt] telefoon of powerbank / ongeveer 10–30 W
+[vinkje; niet aangevinkt] accu's van gereedschap / ongeveer 100–300 W
+[vinkje; niet aangevinkt] robotmaaier / ongeveer 30–100 W
+[kop] Notitie bij de machine
+[tekst] Eén regel die je ziet als je bij de machine staat, bijvoorbeeld: programma Eco 40 kiezen.
+[knop] Wasmachine / Niet ingevuld
+[knop] Vaatwasser / Niet ingevuld
+[knop] Wasdroger / Niet ingevuld
+[kop] Auto, boiler en warmtepomp
+[tekst] Geen auto of boiler
+[kop] Laad je thuis een elektrische auto op?
+[knop; gekozen] Nee
+[knop] Ja, gewone aansluiting (1 fase)
+[knop] Ja, krachtstroom (3 fasen)
+[knop] Ja, mijn lader regelt het zelf
+[kop] Heb je een boiler met tijdschakelaar, of een warmtepomp met een boilervat?
+[knop; gekozen] Nee, of weet ik niet
+[knop] Elektrische boiler
+[knop] Warmtepomp (boiler) met eigen tijdprogramma
+[knop] Zonneboiler met elektrisch element
+[kop] Warmtepomp voor verwarming
+[knop] Uitleg: Warmtepomp voor verwarming
+[knop] Ja
+[knop] Nee
+[knop; gekozen] Weet ik niet
+[invoerveld] Maximaal vermogen van je aansluiting
+[tekst] Leeg = geen grens. Bijvoorbeeld je hoofdzekering of het vermogen in je contract. De app waarschuwt als je plan samen boven die grens komt. Hij verschuift zelf niets. In kW: 3 × 25 A is ongeveer 17 kW, 1 × 40 A ongeveer 9 kW.
+[knop] Meldingen en thuis / ochtend 07:30 · Overdag iemand thuis (hint: Uitgevouwen)
+[kop] Meldingen
+[tekst] ochtend 07:30
+[schakelaar; aan] Dagmelding / Het beste moment voor je apparaten
+[kop] Wanneer wil je het horen?
+[knop; gekozen] 's Ochtends
+[knop] De avond ervoor
+[knop] Op het moment zelf
+[knop] Tijd van de ochtendmelding / 07:30
+[kop] Hoe vaak wil je een melding?
+[knop] Ongeveer 2× per week
+[knop; gekozen] Ongeveer 3× per week
+[knop] Elke zonnige dag
+[tekst] De app kiest de zonnigste van de komende dagen. Eén melding geldt voor al je apparaten.
+[schakelaar; uit] Zondag: beste wasdag van de week / Eén melding op zondagavond, alleen als één dag duidelijk zonniger is.
+[knop] Stuur een proefmelding
+[knop] Melding komt niet?
+[kop] Thuis en weg
+[tekst] Overdag iemand thuis
+[kop] Is er overdag meestal iemand thuis om apparaten aan te zetten?
+[knop] Uitleg: Waarom deze vraag?
+[knop; gekozen] Ja
+[knop] Nee
+[tekst] Ja: de app kiest voor elk apparaat het zonnigste moment van de dag. Je zet het zelf aan, of met de timer. Ook de droger kan dan overdag.
+[uitklapper] Thuis per weekdag (hint: Samengevouwen)
+[knop] Pauze / Even geen meldingen. Ben je weg? Dan ook geen plan en widget. Op de laatste avond komt wel de melding voor de dag erna.
+[schakelaar; uit] Niet plannen als je slaapt / Van 22:00 tot 07:00. De app plant geen beurt in deze uren, ook niet als stroom dan het goedkoopst is. Handig als je buren hebt.
+[schakelaar; uit] Ook een rustblok overdag / Van 13:00 tot 15:00.
+[kop] Wanneer ben je wakker?
+[tekst] Wat je zelf aanzet en de droger, plant de app alleen tussen 07:00 en 22:00.
+[invoerveld; dicht] Van 07:00
+[invoerveld; dicht] Tot 22:00
+[knop] App / Nederlands · Zoals je telefoon (hint: Uitgevouwen)
+[kop] Taal en weergave
+[knop] Taal / Language Nederlands
+[knop] Betere vertaling? Laat het ons weten
+[kop] Weergave
+[knop; gekozen] Zoals je telefoon
+[knop] Licht
+[knop] Donker
+[schakelaar; uit] Meer contrast / Donkerdere tekst en duidelijkere randen, ook als je telefoon daar niet om vraagt.
+[kop] Nieuwe telefoon
+[tekst] Je gegevens in één bestand
+[tekst] Zet je instellingen en je logboek in één bestand. Stuur het naar jezelf, bijvoorbeeld per mail of naar je cloud. Open het daarna hier op je nieuwe telefoon. Het bestand is ook een kopie van je gegevens die je kunt lezen. / In het bestand staat je woonplaats. Deel het dus alleen met jezelf. Gebruik je de app samen met huisgenoten? Koppel de nieuwe telefoon dan opnieuw. Je aankoop herstel je met „Al eerder gekocht? Herstel je aankoop.” bij Instellingen → SunMoment volledig.
+[knop] Bestand maken en delen
+[knop] Bestand openen
+[knop] Logboek als spreadsheet (CSV)
+[schakelaar; uit] Automatische back-up / De app zet vanzelf een kopie van je gegevens in een map die je zelf kiest, bijvoorbeeld Documenten of je SD-kaart. Dat gebeurt als je de app opent: één keer per week, en na een wijziging hooguit één keer per dag. De nieuwste 2 kopieën blijven staan. Voordat je een bestand opent, zet de app er ook een kopie neer. Die blijft staan tot je hem zelf wist. Je hebt geen account nodig en de app stuurt niets naar ons. Staat de map alleen op deze telefoon? Dan ben je de kopie kwijt als je telefoon kwijt of kapot is. Kies daarom liever je SD-kaart, of zet de bestanden af en toe op een andere plek.
+[schakelaar; uit, uitgeschakeld] Koppelsleutels ook meenemen (versleuteld) / Dan hoef je je apparaten op een nieuwe telefoon niet opnieuw te koppelen. De sleutels gaan versleuteld in je bestand, met een wachtwoordzin die alleen jij kent.
+[knop] Een tweede huis toevoegen / Bijvoorbeeld een vakantiehuis. Elk huis heeft zijn eigen plaats, panelen, apparaten en logboek.
+[knop] Alles wissen en opnieuw beginnen
+[knop] SunMoment volledig / Proefperiode: nog 21 dagen (hint: Uitgevouwen)
+[tekst] De proef duurt 21 dagen, vanaf de dag dat je hem startte.
+[tekst] Gratis blijft: het zonnigste moment van vandaag.
+[tekst] Als je één keer betaalt, krijg je ook:
+[tekst] Je plan met timertijden
+[tekst] Meldingen
+[tekst] Morgen en de komende dagen
+[tekst] Het plan op je startscherm (widget)
+[tekst] Je betaalt één keer, via Google Play. Geen abonnement.
+[tekst] Niet tevreden? Binnen 14 dagen krijg je je geld terug. Stuur ons een bericht via Instellingen → Hulp en info → Vragen en hulp.
+[tekst] De Play Store is nu niet bereikbaar. Open de Play Store, kijk of je bent ingelogd en probeer het dan opnieuw.
+[knop] Opnieuw proberen
+[knop; uitgeschakeld] Kopen
+[knop] Al eerder gekocht? Herstel je aankoop.
+[uitklapper] Meer over kopen (hint: Samengevouwen)
+[knop] Code inwisselen
+[knop] Hulp en info (hint: Uitgevouwen)
+[knop] Hoe zet ik de timer?
+[knop] Veelgestelde vragen
+[knop] Melding komt niet?
+[knop] Weetjes
+[knop] Waar rekent de app mee?
+[knop] Woordenlijst
+[knop] Vragen en hulp
+[knop] Beveiligingsprobleem? Mail ons.
+[knop] Privacy en bronnen

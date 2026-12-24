@@ -1,0 +1,25 @@
+[kop] SunMoment
+[knop] Instellingen
+[tekst] maandag 14 juni
+[knop; gekozen] Vandaag
+[knop] Morgen
+[tekst] Ongeveer 1,6 kWh in de goedkope uren / Liever niet 's nachts?
+[tekst] Vannacht goedkoop: van 23:00 tot 07:00
+[knop] Deel met huisgenoot
+[kop] Vaatwasser: zet de timer vanaf 14:00.
+[kop] Je plan voor vandaag
+[tekst] Wasdroger: past vandaag overdag niet in de goedkope uren. Zet hem aan wanneer het jou uitkomt.
+[tekst] Vaatwasser / Nog te ver weg voor je timer. Stel hem in vanaf 14:00. / Start rond 23:30
+[knop] Vaatwasser: waarom dit moment?
+[knop] Herinner me om 14:00
+[knop; dicht] Andere tijd, Vaatwasser: vandaag niet of al gedaan
+[tekst] Wasmachine / Nog te ver weg voor je timer. Stel hem in vanaf 18:00. / Start rond 04:00
+[knop] Wasmachine: waarom dit moment?
+[knop] Herinner me om 18:00
+[knop; dicht] Andere tijd, Wasmachine: vandaag niet of al gedaan
+[knop] Wat is kWh?
+[knop] Meer details
+[knop] Mag 's nachts
+[knop] Niet plannen als je slaapt
+[tekst] Nog 21 dagen gratis
+[knop; dicht] Meer

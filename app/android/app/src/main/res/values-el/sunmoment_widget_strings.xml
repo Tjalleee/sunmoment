@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="widget_description">Οι πιο ηλιόλουστες ή φθηνότερες ώρες σήμερα και αύριο, και τι να βάλεις σε λειτουργία τότε.</string>
+    <string name="widget_open_app">Άνοιγμα του SunMoment</string>
+    <!-- V3: the Quick Settings tile (QuickTileService.kt). -->
+    <string name="quick_tile_label">Πότε να ξεκινήσω;</string>
+</resources>

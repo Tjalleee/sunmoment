@@ -1,0 +1,423 @@
+{
+ "_about": "Move files (\"Bestand maken en delen\", the same file the automatic backup writes) made by build 90 (1.0.32, commit f4d8cf3) from the four homes of test/fixtures/upgrade/build_90.json, at a fixed clock (2026-11-14T18:00Z), by tool/move_fixture_gen.dart run in a checkout of that commit. Never edit by hand: every later version must read these as they are (E9).",
+ "build": 90,
+ "clockUtc": "2026-11-14T18:00:00.000Z",
+ "homes": {
+  "nl_panelen": {
+   "format": "sunmoment-export",
+   "version": 1,
+   "createdUtc": "2026-11-14T18:00:00.000Z",
+   "note": "Je instellingen en logboek uit SunMoment. Open SunMoment op je nieuwe telefoon en tik op het eerste scherm op „Gebruik je SunMoment al ergens anders? → Nieuwe telefoon of een back-up? Zet je gegevens terug”. Of later: Instellingen → App → Nieuwe telefoon. Er staat je woonplaats in: deel het alleen met jezelf.",
+   "notIncluded": [
+    "household key (pair the new phone again)",
+    "purchase and trial (restore the purchase in the store)",
+    "housemates' runs (they come back after pairing)"
+   ],
+   "settings": {
+    "v": 1,
+    "schema": 2,
+    "language": "nl",
+    "country": "nl",
+    "appTheme": "system",
+    "placeName": "Utrecht",
+    "lat": 52.1,
+    "lon": 5.1,
+    "panels": 14,
+    "wpPerPanel": 400,
+    "azimuthDeg": 180.0,
+    "twoSided": false,
+    "azimuth2Deg": null,
+    "panelsSide2": null,
+    "roofParts": null,
+    "tiltDeg": 35.0,
+    "plugInSolar": false,
+    "legacyNetting": false,
+    "yearlyKwh": null,
+    "battery": "none",
+    "someoneHome": true,
+    "applianceIds": [
+     "wasmachine",
+     "vaatwasser"
+    ],
+    "customAppliances": [],
+    "evPhases": 0,
+    "evMaxAmps": 16,
+    "boiler": "none",
+    "washerTimerKind": "readyIn",
+    "timerMaxAheadHours": 12,
+    "dishwasherTimerKind": null,
+    "dishwasherMaxAheadHours": null,
+    "dryerTimerKind": "none",
+    "dryerMaxAheadHours": 12,
+    "dryerSameAsWasher": false,
+    "washerTimerStepMinutes": 60,
+    "dishwasherTimerStepMinutes": null,
+    "dryerTimerStepMinutes": 60,
+    "washerProgramMinutes": 112,
+    "dishwasherProgramMinutes": 150,
+    "dryerProgramMinutes": 150,
+    "timersConfirmed": true,
+    "openAsks": [
+     "groot"
+    ],
+    "morningNotification": false,
+    "notifyHour": 7,
+    "notifyMinute": 30,
+    "eveningNotification": false,
+    "nudgeRhythm": "some",
+    "eveningHour": 21,
+    "eveningMinute": 0,
+    "homecomingHour": null,
+    "calibration": 1.0,
+    "calibrationAnsweredDay": null,
+    "calibrationV2": true,
+    "lastCustomApplianceNo": 0
+   },
+   "sunLog": {
+    "own": [
+     "2026-11-08|wasmachine",
+     "2026-11-10|vaatwasser",
+     "2026-11-12|wasmachine",
+     "2026-11-14|vaatwasser"
+    ],
+    "starts": {},
+    "taps": {
+     "2026-11-08|wasmachine": "app 2026-11-08T09:00:00.000Z",
+     "2026-11-10|vaatwasser": "app 2026-11-10T09:00:00.000Z",
+     "2026-11-12|wasmachine": "app 2026-11-12T09:00:00.000Z",
+     "2026-11-14|vaatwasser": "app 2026-11-14T09:00:00.000Z"
+    },
+    "runs": 4
+   },
+   "shiftLog": {
+    "e": [
+     {
+      "d": "2026-11-08",
+      "id": "wasmachine",
+      "kwh": 1.1,
+      "m": 0.12,
+      "c": "EUR",
+      "u": "2026-11-08T12:00:00.000Z"
+     },
+     {
+      "d": "2026-11-10",
+      "id": "wasmachine",
+      "kwh": 1.1,
+      "m": 0.12,
+      "c": "EUR",
+      "u": "2026-11-10T12:00:00.000Z"
+     },
+     {
+      "d": "2026-11-12",
+      "id": "wasmachine",
+      "kwh": 1.1,
+      "m": 0.12,
+      "c": "EUR",
+      "u": "2026-11-12T12:00:00.000Z"
+     },
+     {
+      "d": "2026-11-14",
+      "id": "wasmachine",
+      "kwh": 1.1,
+      "m": 0.12,
+      "c": "EUR",
+      "u": "2026-11-14T12:00:00.000Z"
+     }
+    ],
+    "lk": 4.4,
+    "ln": 4,
+    "lm": {
+     "EUR": 0.48
+    },
+    "lu": 0
+   },
+   "other": {
+    "firstUseDay": "2026-11-08",
+    "simpleView": "false",
+    "highContrast": "false"
+   }
+  },
+  "nl_zonder_panelen": {
+   "format": "sunmoment-export",
+   "version": 1,
+   "createdUtc": "2026-11-14T18:00:00.000Z",
+   "note": "Je instellingen en logboek uit SunMoment. Open SunMoment op je nieuwe telefoon en tik op het eerste scherm op „Gebruik je SunMoment al ergens anders? → Nieuwe telefoon of een back-up? Zet je gegevens terug”. Of later: Instellingen → App → Nieuwe telefoon. Er staat je woonplaats in: deel het alleen met jezelf.",
+   "notIncluded": [
+    "household key (pair the new phone again)",
+    "purchase and trial (restore the purchase in the store)",
+    "housemates' runs (they come back after pairing)"
+   ],
+   "settings": {
+    "v": 1,
+    "schema": 2,
+    "language": "nl",
+    "country": "nl",
+    "appTheme": "system",
+    "placeName": "Zwolle",
+    "lat": 52.5,
+    "lon": 6.1,
+    "panels": 10,
+    "wpPerPanel": 430,
+    "azimuthDeg": 180.0,
+    "twoSided": false,
+    "azimuth2Deg": null,
+    "panelsSide2": null,
+    "roofParts": null,
+    "tiltDeg": 35.0,
+    "plugInSolar": false,
+    "legacyNetting": false,
+    "noPanels": true,
+    "yearlyKwh": null,
+    "battery": "none",
+    "someoneHome": true,
+    "applianceIds": [
+     "wasmachine",
+     "wasdroger"
+    ],
+    "customAppliances": [],
+    "evPhases": 0,
+    "evMaxAmps": 16,
+    "boiler": "none",
+    "washerTimerKind": "readyIn",
+    "timerMaxAheadHours": 12,
+    "dishwasherTimerKind": null,
+    "dishwasherMaxAheadHours": null,
+    "dryerTimerKind": "none",
+    "dryerMaxAheadHours": 12,
+    "dryerSameAsWasher": false,
+    "washerTimerStepMinutes": 60,
+    "dishwasherTimerStepMinutes": null,
+    "dryerTimerStepMinutes": 60,
+    "washerProgramMinutes": 112,
+    "dishwasherProgramMinutes": 150,
+    "dryerProgramMinutes": 150,
+    "timersConfirmed": true,
+    "openAsks": [
+     "groot"
+    ],
+    "morningNotification": true,
+    "notifyHour": 7,
+    "notifyMinute": 30,
+    "eveningNotification": true,
+    "nudgeRhythm": "some",
+    "eveningHour": 21,
+    "eveningMinute": 0,
+    "homecomingHour": null,
+    "calibration": 1.0,
+    "calibrationAnsweredDay": null,
+    "calibrationV2": true,
+    "lastCustomApplianceNo": 0
+   },
+   "sunLog": {
+    "own": [
+     "2026-11-10|wasmachine",
+     "2026-11-13|wasmachine"
+    ],
+    "starts": {},
+    "taps": {
+     "2026-11-10|wasmachine": "app 2026-11-10T09:00:00.000Z",
+     "2026-11-13|wasmachine": "app 2026-11-13T09:00:00.000Z"
+    },
+    "runs": 2
+   },
+   "other": {
+    "firstUseDay": "2026-11-10",
+    "simpleView": "false",
+    "highContrast": "false"
+   }
+  },
+  "de_balkon_gekocht": {
+   "format": "sunmoment-export",
+   "version": 1,
+   "createdUtc": "2026-11-14T18:00:00.000Z",
+   "note": "Je instellingen en logboek uit SunMoment. Open SunMoment op je nieuwe telefoon en tik op het eerste scherm op „Gebruik je SunMoment al ergens anders? → Nieuwe telefoon of een back-up? Zet je gegevens terug”. Of later: Instellingen → App → Nieuwe telefoon. Er staat je woonplaats in: deel het alleen met jezelf.",
+   "notIncluded": [
+    "household key (pair the new phone again)",
+    "purchase and trial (restore the purchase in the store)",
+    "housemates' runs (they come back after pairing)"
+   ],
+   "settings": {
+    "v": 1,
+    "schema": 2,
+    "language": "de",
+    "country": "de",
+    "appTheme": "system",
+    "placeName": "Köln",
+    "lat": 50.9,
+    "lon": 6.96,
+    "panels": 2,
+    "wpPerPanel": 430,
+    "azimuthDeg": 180.0,
+    "twoSided": false,
+    "azimuth2Deg": null,
+    "panelsSide2": null,
+    "roofParts": null,
+    "tiltDeg": 35.0,
+    "plugInSolar": true,
+    "plugInWatts": 800,
+    "legacyNetting": false,
+    "yearlyKwh": null,
+    "battery": "none",
+    "someoneHome": true,
+    "applianceIds": [
+     "wasmachine",
+     "vaatwasser"
+    ],
+    "customAppliances": [],
+    "evPhases": 0,
+    "evMaxAmps": 16,
+    "boiler": "none",
+    "washerTimerKind": "readyIn",
+    "timerMaxAheadHours": 12,
+    "dishwasherTimerKind": null,
+    "dishwasherMaxAheadHours": null,
+    "dryerTimerKind": "none",
+    "dryerMaxAheadHours": 12,
+    "dryerSameAsWasher": false,
+    "washerTimerStepMinutes": 60,
+    "dishwasherTimerStepMinutes": null,
+    "dryerTimerStepMinutes": 60,
+    "washerProgramMinutes": 112,
+    "dishwasherProgramMinutes": 150,
+    "dryerProgramMinutes": 150,
+    "timersConfirmed": true,
+    "openAsks": [
+     "groot"
+    ],
+    "morningNotification": true,
+    "notifyHour": 7,
+    "notifyMinute": 30,
+    "eveningNotification": false,
+    "nudgeRhythm": "some",
+    "eveningHour": 21,
+    "eveningMinute": 0,
+    "homecomingHour": null,
+    "calibration": 1.0,
+    "calibrationAnsweredDay": null,
+    "calibrationV2": true,
+    "lastCustomApplianceNo": 0
+   },
+   "sunLog": {
+    "own": [
+     "2026-11-09|wasmachine",
+     "2026-11-12|wasmachine"
+    ],
+    "starts": {},
+    "taps": {
+     "2026-11-09|wasmachine": "app 2026-11-09T09:00:00.000Z",
+     "2026-11-12|wasmachine": "app 2026-11-12T09:00:00.000Z"
+    },
+    "runs": 2
+   },
+   "other": {
+    "firstUseDay": "2026-11-09",
+    "simpleView": "false",
+    "highContrast": "false"
+   }
+  },
+  "dk_huishouden_apparaat": {
+   "format": "sunmoment-export",
+   "version": 1,
+   "createdUtc": "2026-11-14T18:00:00.000Z",
+   "note": "Je instellingen en logboek uit SunMoment. Open SunMoment op je nieuwe telefoon en tik op het eerste scherm op „Gebruik je SunMoment al ergens anders? → Nieuwe telefoon of een back-up? Zet je gegevens terug”. Of later: Instellingen → App → Nieuwe telefoon. Er staat je woonplaats in: deel het alleen met jezelf.",
+   "notIncluded": [
+    "household key (pair the new phone again)",
+    "purchase and trial (restore the purchase in the store)",
+    "housemates' runs (they come back after pairing)"
+   ],
+   "settings": {
+    "v": 1,
+    "schema": 2,
+    "language": "da",
+    "country": "dk",
+    "appTheme": "system",
+    "placeName": "Aarhus",
+    "lat": 56.16,
+    "lon": 10.2,
+    "panels": 16,
+    "wpPerPanel": 430,
+    "azimuthDeg": 180.0,
+    "twoSided": false,
+    "azimuth2Deg": null,
+    "panelsSide2": null,
+    "roofParts": null,
+    "tiltDeg": 35.0,
+    "plugInSolar": false,
+    "legacyNetting": false,
+    "dynamicContract": true,
+    "yearlyKwh": null,
+    "battery": "none",
+    "someoneHome": true,
+    "applianceIds": [
+     "wasmachine",
+     "vaatwasser"
+    ],
+    "customAppliances": [],
+    "evPhases": 0,
+    "evMaxAmps": 16,
+    "boiler": "none",
+    "washerTimerKind": "readyIn",
+    "timerMaxAheadHours": 12,
+    "dishwasherTimerKind": null,
+    "dishwasherMaxAheadHours": null,
+    "dryerTimerKind": "none",
+    "dryerMaxAheadHours": 12,
+    "dryerSameAsWasher": false,
+    "washerTimerStepMinutes": 60,
+    "dishwasherTimerStepMinutes": null,
+    "dryerTimerStepMinutes": 60,
+    "washerProgramMinutes": 112,
+    "dishwasherProgramMinutes": 150,
+    "dryerProgramMinutes": 150,
+    "timersConfirmed": true,
+    "openAsks": [
+     "groot"
+    ],
+    "morningNotification": true,
+    "notifyHour": 7,
+    "notifyMinute": 30,
+    "eveningNotification": false,
+    "nudgeRhythm": "some",
+    "eveningHour": 21,
+    "eveningMinute": 0,
+    "homecomingHour": null,
+    "calibration": 1.0,
+    "calibrationAnsweredDay": null,
+    "calibrationV2": true,
+    "lastCustomApplianceNo": 0,
+    "devices": {
+     "v": 1,
+     "items": [
+      {
+       "kind": "p1",
+       "protocol": "homewizard_v2",
+       "host": "192.168.1.40",
+       "serial": "5c2fafaabbcc",
+       "label": "HomeWizard P1",
+       "addedAt": "2026-11-08"
+      }
+     ]
+    }
+   },
+   "sunLog": {
+    "own": [
+     "2026-11-09|vaatwasser",
+     "2026-11-11|vaatwasser",
+     "2026-11-14|vaatwasser"
+    ],
+    "starts": {},
+    "taps": {
+     "2026-11-09|vaatwasser": "app 2026-11-09T09:00:00.000Z",
+     "2026-11-11|vaatwasser": "app 2026-11-11T09:00:00.000Z",
+     "2026-11-14|vaatwasser": "app 2026-11-14T09:00:00.000Z"
+    },
+    "runs": 3
+   },
+   "other": {
+    "firstUseDay": "2026-11-09",
+    "simpleView": "false",
+    "highContrast": "false"
+   }
+  }
+ }
+}

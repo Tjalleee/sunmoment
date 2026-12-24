@@ -1,0 +1,3 @@
+[kop] Huisgenoten
+[tekst] Deze code klopt niet. Tik op „Scan de code” bij de QR-code op de andere telefoon, of kopieer de hele code en tik op „Plakken”.
+[knop] Sluiten

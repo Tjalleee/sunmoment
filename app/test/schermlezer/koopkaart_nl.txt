@@ -1,0 +1,14 @@
+[kop] Je proef is voorbij
+[tekst] Gratis blijft: het zonnigste moment van vandaag.
+[tekst] Als je één keer betaalt, krijg je ook:
+[tekst] Je plan met timertijden
+[tekst] Meldingen
+[tekst] Morgen en de komende dagen
+[tekst] Het plan op je startscherm (widget)
+[tekst] Auto en boiler
+[tekst] Bezig, een moment…
+[tekst] Je betaalt één keer, via Google Play. Geen abonnement.
+[tekst] Niet tevreden? Binnen 14 dagen krijg je je geld terug. Stuur ons een bericht via Instellingen → Hulp en info → Vragen en hulp.
+[knop] Kopen
+[knop] Al eerder gekocht? Herstel je aankoop.
+[uitklapper] Meer over kopen (hint: Samengevouwen)

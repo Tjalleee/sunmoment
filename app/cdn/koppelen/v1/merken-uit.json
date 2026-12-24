@@ -1,0 +1,5 @@
+{
+  "_comment": "K9 (advice step 5.9): linking brands turned off from afar, without a store update. Keys as in kDeviceLinkBrands (app/lib/config.dart). A key here takes that brand out of the brand choice and stops reading it on every phone within about 6 hours of its next start (app/lib/data/brand_revocations.dart). Empty list: nothing off. Uploaded to <WEATHER_TILES_URL>/koppelen/v1/merken-uit.json by .github/workflows/prijzen.yml; checked by app/tool/koppelen_platform.py. How to: internal notes.",
+  "v": 1,
+  "off": []
+}

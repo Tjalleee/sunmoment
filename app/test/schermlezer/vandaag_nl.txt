@@ -1,0 +1,36 @@
+[kop] SunMoment
+[knop] Instellingen
+[tekst] maandag 14 juni
+[knop; gekozen] Vandaag
+[knop] Morgen
+[tekst] Zonnige dag / Zon op je panelen / van 09:00 tot 18:00 / Vanaf morgen: zonnig tot en met zaterdag.
+[knop] Deel met huisgenoot
+[kop] Wasmachine: zet hem nu aan. Klaar rond 11:30.
+[kop] Je plan voor vandaag
+[tekst] Wasmachine: Zet nu aan
+[knop] Wasmachine: waarom dit moment?
+[knop] Aangezet, Wasmachine
+[knop; dicht] Andere tijd, Wasmachine: vandaag niet of al gedaan
+[tekst] Vaatwasser / Zet de timer op 4 uur / Klaar rond 13:40. Hij start zelf rond 11:10.
+[knop] Vaatwasser: Bij de machine
+[knop] Vaatwasser: waarom dit moment?
+[knop] Timer gezet, Vaatwasser
+[knop; dicht] Andere tijd, Vaatwasser: vandaag niet of al gedaan
+[tekst] Wasdroger / Zet de timer op 6 uur / Klaar rond 15:40. Hij start zelf rond 13:10.
+[knop] Wasdroger: Bij de machine
+[knop] Wasdroger: waarom dit moment?
+[knop] Timer gezet, Wasdroger
+[knop; dicht] Andere tijd, Wasdroger: vandaag niet of al gedaan
+[knop] Meer details
+[knop] Klopt de schatting? Vul in wat je panelen gisteren leverden
+[knop] Niet voor mij
+[kop] Komende dagen
+[knop] Wat betekenen de balkjes?
+[knop] Morgen, dinsdag: Zonnige dag
+[knop] woensdag: Zonnige dag
+[knop] donderdag: Zonnige dag
+[knop] vrijdag: Zonnige dag
+[knop] zaterdag: Zonnige dag
+[tekst] Nog 21 dagen gratis
+[knop; dicht] Meer
+[knop] Weer: Duitse weerdienst (DWD) (hint: Toont de weerbron)

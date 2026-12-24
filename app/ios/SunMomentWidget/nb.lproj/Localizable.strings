@@ -1,0 +1,4 @@
+/* R13B (review 13 #11): the text under the widget in the widget gallery. */
+"widget_desc" = "De mest solfylte eller billigste timene i dag og i morgen, og hva du slår på da.";
+/* update 4 (a50 #12): the widget before the app wrote anything, as Android. */
+"widget_open_app" = "Åpne SunMoment";

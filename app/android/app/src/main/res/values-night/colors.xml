@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- The dark theme's page colour, exactly (lib/ui/theme.dart, surface;
+         review 6, §1.48): no jump of colour when the app appears. -->
+    <color name="splash_background">#10151B</color>
+</resources>

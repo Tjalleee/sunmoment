@@ -1,0 +1,136 @@
+{
+  "kind": "facts",
+  "about": "V6 (internal notes): rules of a country the app does not compute with, but that \"Regels in jouw land\" (ui/rules_screen.dart) explains in one or two plain sentences, each with its official page. No amounts: a fact says what the law says, never a number that changes every year. \"fact\" names the sentence (lib/l10n, regelFeit...).",
+  "rules": [
+    {
+      "id": "nl-netting-ends",
+      "where": "NL",
+      "fact": "netting_ends",
+      "valid_from": "2027-01-01",
+      "source": {
+        "official": true,
+        "name": "Staatsblad 2025, 17 (Wet van 18 december 2024, einde salderen)",
+        "url": "https://zoek.officielebekendmakingen.nl/stb-2025-17.html",
+        "doc": "internal notes",
+        "checked": "2026-12-03"
+      },
+      "review_by": "2027-05-21",
+      "note": "Art. V lid 1: in force from 1 January 2027. Art. I-B: art. 2.31 Energiewet (netting) lapses; art. II-A: art. 50 lid 2 Wet belastingen op milieugrondslag (netting for the energy tax) lapses, so energy tax and VAT are paid on all power from the grid."
+    },
+    {
+      "id": "nl-feed-in-minimum",
+      "where": "NL",
+      "fact": "feed_in_minimum",
+      "valid_from": "2027-01-01",
+      "valid_until": "2029-12-31",
+      "source": {
+        "official": true,
+        "name": "Energiewet, artikel 2.34 (tekst vanaf 1 januari 2027)",
+        "url": "https://wetten.overheid.nl/BWBR0050714/2027-01-01",
+        "doc": "internal notes",
+        "checked": "2026-12-03"
+      },
+      "review_by": "2027-05-21",
+      "note": "Lid 9: one supplier for supply and feed-in, small connection: \"tot 1 januari 2030 niet minder dan 50% van de voor de te leveren elektriciteit overeengekomen prijs\". The law says \"overeengekomen prijs\"; \"kale leveringstarief\" is ACM's reading, so the sentence does not say it. Re-read 3 December 2026 in Staatsblad 2025, 17 (wetten.overheid.nl only showed a browser check): \"Aan artikel 2.34 worden vijf leden toegevoegd\", lid 9 as quoted; Art. V: \"Deze wet treedt in werking met ingang van 1 januari 2027.\""
+    },
+    {
+      "id": "nl-feed-in-costs",
+      "where": "NL",
+      "fact": "feed_in_costs",
+      "valid_from": "2027-01-01",
+      "source": {
+        "official": true,
+        "name": "Staatscourant 2026, 28208 (Wijziging van de Energieregeling)",
+        "url": "https://zoek.officielebekendmakingen.nl/stcrt-2026-28208.html",
+        "doc": "internal notes",
+        "checked": "2026-11-21"
+      },
+      "review_by": "2027-05-21",
+      "note": "Art. 2.34 lid 8 Energiewet allows feed-in costs (no cap in euros). New art. 2.6 lid 1 onder h Energieregeling: on the bill \"uitgedrukt in € per teruggeleverde kWh\"; new art. 2.2a: the supplier says how it computes them. The sentence is the form the research gives."
+    },
+    {
+      "id": "nz-time-varying-offer",
+      "where": "NZ",
+      "fact": "time_varying_offer",
+      "valid_from": "2026-10-01",
+      "source": {
+        "official": true,
+        "name": "Electricity Authority, Time-varying price plan requirements – Retailer Guidance",
+        "url": "https://www.ea.govt.nz/documents/8427/Time-varying_price_plan_requirements_-_Retailer_Guidance.pdf",
+        "doc": "internal notes",
+        "checked": "2026-12-04"
+      },
+      "review_by": "2027-06-01",
+      "note": "\"On 1 October 2026: Category B obligations commence\"; \"Retailers below 5% market share qualify as Category A\"; \"Retailers are only required to offer time-varying pricing to consumers with smart meters\". The retailer chooses the hours, so the sentence names no hours and no retailer."
+    },
+    {
+      "id": "es-surplus-capped",
+      "where": "ES",
+      "fact": "surplus_capped",
+      "source": {
+        "official": true,
+        "name": "Real Decreto 244/2019, art. 14.3 (BOE)",
+        "url": "https://www.boe.es/buscar/act.php?id=BOE-A-2019-5089",
+        "doc": "internal notes",
+        "checked": "2026-12-05"
+      },
+      "review_by": "2027-06-01",
+      "note": "Compensación simplificada (self-consumption with surplus, renewable, at most 100 kW, art. 4.2.a): billing period \"no podrá ser superior a un mes\"; \"En ningún caso, el valor económico de la energía horaria excedentaria podrá ser superior al valor económico de la energía horaria consumida de la red en el periodo de facturación\" (read 5 December 2026). No amount: the amount is gap-es (savings.json), the kind net-billing-es (schemes.json)."
+    },
+    {
+      "id": "de-negative-price-no-payment",
+      "where": "DE",
+      "fact": "negative_price_no_payment",
+      "valid_from": "2025-02-25",
+      "source": {
+        "official": true,
+        "name": "Bundesregierung, Mehr Direktvermarktung von Solarstrom (Solarspitzengesetz, EEG § 51)",
+        "url": "https://www.bundesregierung.de/breg-de/aktuelles/energiewende-2320072",
+        "checked": "2026-12-24"
+      },
+      "review_by": "2027-06-01",
+      "note": "\"Bei Stromspitzen und negativen Preisen erhalten Betreiber neuer Photovoltaik-Anlagen keine staatliche Förderung mehr.\" (read 5 December 2026). EEG § 51 as changed by the Solarspitzengesetz, in force 25 February 2025; the lost quarter-hours are added to the end of the payment period (§ 51a). gesetze-im-internet.de did not answer on 5 December 2026 (503), so the law text itself was not re-read. Trade press reports that for 2-100 kW the cut starts only once a smart meter is in; the sentence therefore says \"newer\" panels and \"may\", and names no amounts."
+    },
+    {
+      "id": "de-export-cap-60",
+      "where": "DE",
+      "fact": "export_cap",
+      "source": {
+        "official": true,
+        "name": "EEG 2023, § 9 Abs. 2 (gesetze-im-internet.de)",
+        "url": "https://www.gesetze-im-internet.de/eeg_2014/__9.html",
+        "checked": "2026-12-05"
+      },
+      "review_by": "2027-06-01",
+      "note": "\"Bis zum Einbau von intelligenten Messsystemen und Steuerungseinrichtungen nach § 29 Absatz 1 Nummer 2 des Messstellenbetriebsgesetzes […] müssen […] 3. Betreiber von Anlagen, die der Einspeisevergütung oder dem Mieterstromzuschlag nach § 19 Absatz 1 Nummer 2 oder Nummer 3 zugeordnet sind und die eine installierte Leistung von weniger als 25 Kilowatt haben, […] am Verknüpfungspunkt dieser Anlagen mit dem Netz jeweils die maximale Wirkleistungseinspeisung auf 60 Prozent der installierten Leistung begrenzen.\" (Nr. 2 b says the same for 25 to under 100 kW; plug-in devices up to 2 kW are exempt.) Read on 5 December 2026. Which older plants this covers depends on the transitional rules (§ 100), not checked; the sentence therefore says \"may\". No amount."
+    },
+    {
+      "id": "de-14a-time-variable-grid",
+      "where": "DE",
+      "fact": "time_variable_grid_fee",
+      "valid_from": "2025-04-01",
+      "source": {
+        "official": true,
+        "name": "Bundesnetzagentur, Steuerbare Verbrauchseinrichtungen (§ 14a EnWG)",
+        "url": "https://www.bundesnetzagentur.de/DE/Vportal/Energie/SteuerbareVBE/start.html",
+        "checked": "2026-12-05"
+      },
+      "review_by": "2027-06-01",
+      "note": "\"Gemäß unserer Festlegung muss der Netzbetreiber ab April 2025 Verbraucherinnen und Verbrauchern ein zeitvariables Netzentgelt im Sinne von Modul 3 anbieten. Das Modul 3 kann nur in Kombination mit Modul 1 ausgewählt werden. Vorgesehen sind mehrere Zeitfenster mit drei Preisstufen der örtlich geltenden Netzentgelte ( HT / NT / ST ). Die Zeitfenster und Preisstufen werden kalenderjährlich festgelegt, gelten für das gesamte Netzgebiet\"; Modul 3 needs \"Vorhandensein eines intelligenten Messsystems\" (read 5 December 2026). Steuerbare Verbrauchseinrichtungen: e.g. wallboxes, heat pumps, home batteries. The hours differ per grid operator, so no tariffs.json rule; no amount."
+    },
+    {
+      "id": "us-ca-nbt-export-adder",
+      "where": "US-CA",
+      "fact": "export_credit_locked",
+      "valid_until": "2027-12-31",
+      "source": {
+        "official": true,
+        "name": "CPUC, Net Billing Tariff",
+        "url": "https://www.cpuc.ca.gov/NEM",
+        "checked": "2026-12-05"
+      },
+      "review_by": "2027-06-01",
+      "note": "\"Export compensation adder : Residential PG&E and SCE customers who apply to interconnect NBT facilities to the grid before the end of 2027 receive slightly higher-than-normal bill credits for exported energy for nine years. (SDG&E customers are excluded because their solar systems generate more bill savings due to SDG&E's higher electric rates).\" (read on cpuc.ca.gov, 5 December 2026). valid_until: the last day to apply; the nine years then run for those who applied. No amount."
+    }
+  ]
+}

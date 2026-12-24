@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="widget_description">Bugünün ve yarının en güneşli ya da en ucuz saatleri ve o saatlerde neyi çalıştıracağınız.</string>
+    <string name="widget_open_app">SunMoment\'i açın</string>
+    <!-- V3: the Quick Settings tile (QuickTileService.kt). -->
+    <string name="quick_tile_label">Ne zaman çalıştırmalı?</string>
+</resources>

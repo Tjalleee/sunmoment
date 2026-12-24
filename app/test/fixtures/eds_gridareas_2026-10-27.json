@@ -1,0 +1,157 @@
+{
+"total": 30,
+"dataset": "ConsumptionGridAreaHour",
+"note": "Energinet (www.energidataservice.dk), CC BY 4.0; 2026-10-27, one record per grid area, fetched 2026-11-06",
+"records": [
+{
+"PriceArea": "DK1",
+"GridArea": "016",
+"GridCompanyName": "N1 A/S - 016"
+},
+{
+"PriceArea": "DK1",
+"GridArea": "031",
+"GridCompanyName": "Nord Energi Net A/S"
+},
+{
+"PriceArea": "DK1",
+"GridArea": "051",
+"GridCompanyName": "Elinord A/S"
+},
+{
+"PriceArea": "DK1",
+"GridArea": "084",
+"GridCompanyName": "Kimbrer Elnet A/S"
+},
+{
+"PriceArea": "DK1",
+"GridArea": "085",
+"GridCompanyName": "Læsø Elnet A/S"
+},
+{
+"PriceArea": "DK1",
+"GridArea": "131",
+"GridCompanyName": "N1 A/S - 131"
+},
+{
+"PriceArea": "DK1",
+"GridArea": "141",
+"GridCompanyName": "Hammel Elforsyning Net A/S"
+},
+{
+"PriceArea": "DK1",
+"GridArea": "151, 245",
+"GridCompanyName": "Konstant Net A/S - 151, Konstant Net A/S - 245"
+},
+{
+"PriceArea": "DK1",
+"GridArea": "154, 341, 384, 385, 512, 532, 533",
+"GridCompanyName": "Elnet Midt A/S, Grindsted Elnet A/S, Tarm Elværk Net A/S, Veksel A/S, FLOW Elnet A/S, RAH Net A/S"
+},
+{
+"PriceArea": "DK1",
+"GridArea": "233",
+"GridCompanyName": "Dinel A/S"
+},
+{
+"PriceArea": "DK1",
+"GridArea": "244",
+"GridCompanyName": "TREFOR El-net A/S"
+},
+{
+"PriceArea": "DK1",
+"GridArea": "331",
+"GridCompanyName": "Netselskabet Elværk A/S"
+},
+{
+"PriceArea": "DK1",
+"GridArea": "342",
+"GridCompanyName": "Ikast El Net A/S"
+},
+{
+"PriceArea": "DK1",
+"GridArea": "344",
+"GridCompanyName": "N1 A/S - 344"
+},
+{
+"PriceArea": "DK1",
+"GridArea": "347",
+"GridCompanyName": "NOE Net A/S"
+},
+{
+"PriceArea": "DK1",
+"GridArea": "348",
+"GridCompanyName": "RAH Net A/S"
+},
+{
+"PriceArea": "DK1",
+"GridArea": "351",
+"GridCompanyName": "L-Net A/S"
+},
+{
+"PriceArea": "DK1",
+"GridArea": "357",
+"GridCompanyName": "Forsyning Elnet A/S"
+},
+{
+"PriceArea": "DK1",
+"GridArea": "370",
+"GridCompanyName": "Aal El-Net A M B A"
+},
+{
+"PriceArea": "DK1",
+"GridArea": "371",
+"GridCompanyName": "Hjerting Transformatorforening"
+},
+{
+"PriceArea": "DK1",
+"GridArea": "381",
+"GridCompanyName": "Hurup Elværk Net A/S"
+},
+{
+"PriceArea": "DK1",
+"GridArea": "396",
+"GridCompanyName": "Sunds Net A.m.b.a"
+},
+{
+"PriceArea": "DK1",
+"GridArea": "531",
+"GridCompanyName": "Ravdex A/S"
+},
+{
+"PriceArea": "DK1",
+"GridArea": "543",
+"GridCompanyName": "Vores Elnet A/S"
+},
+{
+"PriceArea": "DK1",
+"GridArea": "584",
+"GridCompanyName": "Midtfyns Elforsyning  A.m.b.A"
+},
+{
+"PriceArea": "DK2",
+"GridArea": "757",
+"GridCompanyName": "Elektrus A/S"
+},
+{
+"PriceArea": "DK2",
+"GridArea": "791",
+"GridCompanyName": "Radius Elnet A/S"
+},
+{
+"PriceArea": "DK2",
+"GridArea": "853, 740",
+"GridCompanyName": "Cerius A/S"
+},
+{
+"PriceArea": "DK2",
+"GridArea": "860",
+"GridCompanyName": "Zeanet A/S"
+},
+{
+"PriceArea": "DK2",
+"GridArea": "911",
+"GridCompanyName": "TREFOR El-net Øst A/S"
+}
+]
+}

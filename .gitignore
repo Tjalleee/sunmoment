@@ -1,0 +1,23 @@
+# Signing secrets: never in git, wherever they are created
+# (internal notes, step 4).
+*.jks
+*.keystore
+key.properties
+internal notes
+
+# Golden diff images of failed runs (review 11, #21).
+app/test/goldens/failures/
+
+# The built website (app/tool/website_build.py); never commit it.
+website/_site/
+__pycache__/
+
+# Downloads of the price estimate (app/tool/prijsschatting); never commit them.
+.cache/
+
+# Newsletter: the private key (app/tool/nieuwsbrief_sleutel.py) and a
+# filled-in server config never go into git (website/README.md, "Nieuwsbrief").
+*nieuwsbrief-sleutel*
+*nieuwsbrief*.key
+website/server/nieuwsbrief/config.php
+sunmoment-nieuwsbrief/

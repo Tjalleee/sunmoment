@@ -1,0 +1,15 @@
+/* Why the app asks for the camera (lib/ui/pair_qr.dart). */
+"NSCameraUsageDescription" = "O SunMoment usa a câmara apenas para ler o código de outro telemóvel da sua família. Nenhuma imagem é guardada ou enviada.";
+
+/* R13B (review 13 #6): never shown (pair_qr.dart opens the camera with
+   enableAudio: false); camera_avfoundation can ask for sound, so App Store
+   Connect wants a purpose text. */
+"NSMicrophoneUsageDescription" = "Só é usada a câmara, sem som, para ler o código de outro telemóvel do seu agregado familiar.";
+
+/* App Store launch audit (23 November 2026): "Save Image" in the share
+   sheet of a picture (AppDelegate.swift, shareImage). Add-only.
+   Fixer 95 (2026-11): added; native check before release. */
+"NSPhotoLibraryAddUsageDescription" = "Para guardar nas suas fotografias uma imagem que partilha a partir do SunMoment. O SunMoment não lê as suas fotografias.";
+
+/* KOPPEL-1, added by tool/ios_koppelen.py --apply. */
+"NSLocalNetworkUsageDescription" = "O SunMoment lê o seu contador, inversor, bateria ou carregador no seu wifi, só se ligar o aparelho.";

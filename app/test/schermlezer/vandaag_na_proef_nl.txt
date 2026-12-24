@@ -1,0 +1,23 @@
+[kop] SunMoment
+[knop] Instellingen
+[tekst] maandag 14 juni
+[knop; gekozen] Vandaag
+[knop] Morgen
+[tekst] Zonnige dag / Zon op je panelen / van 09:00 tot 18:00
+[kop] Je proef is voorbij
+[tekst] Gratis blijft: het zonnigste moment van vandaag.
+[tekst] Als je één keer betaalt, krijg je ook:
+[tekst] Je plan met timertijden
+[tekst] Meldingen
+[tekst] Morgen en de komende dagen
+[tekst] Het plan op je startscherm (widget)
+[tekst] Bezig, een moment…
+[tekst] Je betaalt één keer, via Google Play. Geen abonnement.
+[tekst] Niet tevreden? Binnen 14 dagen krijg je je geld terug. Stuur ons een bericht via Instellingen → Hulp en info → Vragen en hulp.
+[knop] Kopen
+[knop] Kun je het nu niet betalen? Gebruik SunMoment gratis.
+[knop] Al eerder gekocht? Herstel je aankoop.
+[uitklapper] Meer over kopen (hint: Samengevouwen)
+[knop] Meer details
+[knop; dicht] Meer
+[knop] Weer: Duitse weerdienst (DWD) (hint: Toont de weerbron)

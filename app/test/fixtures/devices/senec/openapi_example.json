@@ -1,0 +1,49 @@
+{
+ "_source": "see SOURCE.txt",
+ "example": [
+  {
+   "battery": {
+    "state": 0,
+    "state_of_charge": 73,
+    "power": -1240,
+    "voltage": 52.1,
+    "current": -24.3
+   },
+   "bessNameplate": {
+    "manufacturer": "SENEC GmbH",
+    "model": "SENEC.Home E4 - 1ph 6 AC",
+    "serial_number": "v4-00012ff4",
+    "design_capacity": 100000,
+    "active_charge_power": 3000,
+    "active_discharge_power": 3000
+   },
+   "meter": {
+    "grid_power": -850.1,
+    "consumption": 1420.2,
+    "production": 570.6
+   },
+   "evse": [
+    {
+     "id": "WB-01",
+     "ev_connected": true,
+     "ev_charging": false,
+     "charging_power": 0
+    }
+   ]
+  }
+ ],
+ "descriptions": {
+  "BatteryData": {
+   "state": "Battery status (0 = OK, 1 = error)",
+   "state_of_charge": "Current state of charge in percentage (%)",
+   "power": "Current charging/discharging power (+ / −) in watt (W)",
+   "voltage": "Current battery voltage in volt (V)",
+   "current": "Current battery current (+ / −) in ampere (A)"
+  },
+  "MeterData": {
+   "grid_power": "Grid power (+ from grid, − to grid) in watt (W).\n",
+   "consumption": "Total electricity consumption in the house (without wallbox load) in watt (W).\n",
+   "production": "PV production in watt (W).\n"
+  }
+ }
+}

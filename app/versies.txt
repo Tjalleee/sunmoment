@@ -1,0 +1,70 @@
+# De versies die naar een winkel zijn geüpload (cyclus 3, groep Z, invalshoek 254).
+# Eén regel per upload: <android|ios> <bouwnummer> <versie> <datum JJJJ-MM-DD>
+# Zet er na elke upload een regel bij (internal notes, "Een nieuwe versie").
+# tool/versie_check.py leest dit vóór elke bouw: het nieuwe bouwnummer moet
+# hoger zijn dan het hoogste hier, en de versie mag niet lager zijn.
+# Alleen wat in internal notes en internal notes stond, staat hier.
+android 57 1.0.3 2026-11-12
+android 64 1.0.10 2026-11-15
+ios 65 1.0.11 2026-11-18
+ios 66 1.0.12 2026-11-18
+ios 67 1.0.13 2026-11-19
+# Android 68: nagekeken in Play (track alfa) op 20 november 2026.
+# Android 65, 66 en 67 zijn niet bevestigd en staan er daarom niet in.
+android 68 1.0.14 2026-11-19
+# Android 69: door de bouw zelf in track alfa gezet op 21 november 2026 (run 44873665925).
+android 69 1.0.15 2026-11-21
+# Android 70: door de bouw zelf in track alfa gezet op 21 november 2026 (run 44950863310).
+android 70 1.0.16 2026-11-21
+# Android 71: door de bouw zelf in track alfa gezet op 21 november 2026 (run 44959903432).
+android 71 1.0.17 2026-11-21
+# Android 72: door de bouw zelf in track alfa gezet op 22 november 2026 (run 45025501986).
+android 72 1.0.18 2026-11-22
+# Android 73: door de bouw zelf in track alfa gezet op 24 november 2026 (run 45301914859).
+android 73 1.0.19 2026-11-24
+# Android 74: door de bouw zelf in track alfa gezet op 24 november 2026 (run 45449737527).
+android 74 1.0.20 2026-11-24
+# Android 75: door de bouw zelf in track alfa gezet op 28 november 2026 (run 46090462974).
+android 75 1.0.21 2026-11-28
+# iOS 76: TestFlight op 28 november 2026 (run 46101412714).
+ios 76 1.0.21 2026-11-28
+# Android 77: door de bouw zelf in track alfa gezet op 28 november 2026 (run 46159586821).
+android 77 1.0.22 2026-11-28
+# iOS 78: TestFlight op 28 november 2026 (run 46159589511).
+ios 78 1.0.22 2026-11-28
+# Android 79: closed test (alpha) on 30 November 2026 (run 46422935338); production refused (403), promote by hand.
+android 79 1.0.23 2026-11-30
+android 80 1.0.25 2026-12-10
+# Android 84 (1.0.26): production draft 13 December 2026 (run 49033827544); staged rollout started via play-store.yml (productie-uitrol).
+android 84 1.0.26 2026-12-13
+# Android 85 (1.0.27): production draft 14 December 2026 (run 49184282401); staged rollout at 20% via play-store.yml (productie-uitrol, run 49198284446).
+android 85 1.0.27 2026-12-14
+# Android 86 (1.0.28): production draft 14 December 2026 (run 49252454018); 1.0.27 (85) first completed to 100% (run 49274299516), then 1.0.28 rolled out to everyone on the owner's instruction (run 49274517554).
+android 86 1.0.28 2026-12-14
+# Android 87 (1.0.29): built 14 December 2026 (run 49364854455), rolled out to everyone (run 49394746044).
+android 87 1.0.29 2026-12-14
+# iOS 80 (1.0.23): submitted for App Review on 30 November 2026 with the four in-app purchases; release scheduled, not before 1 December 2026 08:00 (Europe/Amsterdam).
+# iOS 82 (1.0.24): TestFlight 3 December 2026; version 1.0.24 set up via the API and in a draft submission (release after approval).
+ios 82 1.0.24 2026-12-03
+# iOS 83 (1.0.25): built from release-1.0.25 (10 December 2026, after GitHub had no macOS runner several times); version 1.0.25 created via the API with build 83 in a draft submission, release by hand after approval.
+ios 83 1.0.25 2026-12-10
+# iOS 84 (1.0.26): TestFlight 13 December 2026 (run 49033829704); version 1.0.26 set up via the API, release after approval, sent to App Review via play-store.yml (appstore-indienen).
+ios 84 1.0.26 2026-12-13
+# iOS 85 (1.0.27): TestFlight 14 December 2026 (run 49184284539); version 1.0.27 via the API, sent to App Review on 14 December (run 49203549797), release after approval. 1.0.26 (84) was approved and is out.
+ios 85 1.0.27 2026-12-14
+# iOS 86 (1.0.28): TestFlight 14 December 2026 (run 49252458308); App Store version and submission after 1.0.27 (85) clears App Review.
+ios 86 1.0.28 2026-12-14
+# iOS 87 (1.0.29): TestFlight 14 December 2026 (run 49364863926); App Store version and submission after 1.0.27 (85) and 1.0.28 (86) clear App Review.
+ios 87 1.0.29 2026-12-14
+# iOS 88 (1.0.30): TestFlight 15 December 2026 (run 49404155426, sync-crypto RunnerTests passed on the simulator); App Store version 1.0.30 with build 88 sent to App Review on 15 December 2026 (runs 49430520761, 49431020489); approved and live in the App Store, seen 15 December 2026 (lookup shows 1.0.30).
+ios 88 1.0.30 2026-12-15
+# Android 88 (1.0.30): built and tested 15 December 2026 (run 49426591936, incl. the Kotlin sync-crypto test); production rollout to 100% (run 49447430298).
+android 88 1.0.30 2026-12-15
+# Android 89 (1.0.31): built 15 December 2026 (run 49684614562); production rollout to 100% on 16 December 2026 (run 49704162964).
+android 89 1.0.31 2026-12-16
+# iOS 89 (1.0.31): TestFlight 15 December 2026 (run 49684618004); App Store version 1.0.31 with build 89 made on 16 December 2026 (run 49708175057) and sent to App Review the same day (run 49708720633).
+ios 89 1.0.31 2026-12-16
+# iOS 90 (1.0.32): TestFlight 20 December 2026 (run 50625577166); App Store version 1.0.32 with build 90 made on 20 December 2026 (run 50639198589) and sent to App Review the same day together with the six In-App Events (run 50639415405).
+ios 90 1.0.32 2026-12-20
+# Android 90 (1.0.32): built 20 December 2026 (run 50660796358); production rollout started at 20% the same day (run 50677843748); rollout to 100% on 21 December 2026 (run 50769286842).
+android 90 1.0.32 2026-12-20

@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="widget_description">Tämän päivän ja huomisen aurinkoisimmat tai halvimmat tunnit ja mitä silloin käynnistät.</string>
+    <string name="widget_open_app">Avaa SunMoment</string>
+    <!-- V3: the Quick Settings tile (QuickTileService.kt). -->
+    <string name="quick_tile_label">Milloin käyntiin?</string>
+</resources>

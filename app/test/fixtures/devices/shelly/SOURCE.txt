@@ -1,0 +1,8 @@
+pro3em_em0_status_aioshelly.json
+  Source: https://github.com/home-assistant-libs/aioshelly/blob/ad509b25dd8aa3a4d9756b660bfbbd6f7565baa4/fixtures/gen2_Shelly%20Pro%203EM_SPEM-003CEBEU_20231219-134001-1.1.0-g34b5d4f.json
+  (a real Shelly Pro 3EM, firmware 1.1.0): only status["em:0"] (= the answer of
+  EM.GetStatus?id=0) kept. Licence: Apache-2.0 (LICENSE.apache-2.0.txt).
+emg3_em1_status_matterbridge.json
+  Source: https://github.com/Luligu/matterbridge-shelly/blob/abd67530c7ecdc32b0624ba1f5a14495e90b8365/src/mock/shellyemg3-84FCE636582C.json
+  (a real Shelly EM Gen3, S3EM-002CXCEU, firmware 1.7.5): only status["em1:0"] and
+  status["em1:1"] (= EM1.GetStatus?id=0 / id=1) kept. Licence: Apache-2.0.

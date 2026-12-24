@@ -1,0 +1,5 @@
+livedata_localapi_examples.json
+  Source: https://github.com/SunStrong-Management/pypvs/blob/bee41e6c65ed076f3691546634235207d45df832/doc/LocalAPI.md
+  (the two `vars?match=livedata` / `vars?cache=ldata` answers, copied as a JSON list).
+  Sign words: src/pypvs/models/livedata.py (class PVSLiveData docstring).
+  Licence: MIT (LICENSE.pypvs.txt).

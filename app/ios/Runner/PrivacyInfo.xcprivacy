@@ -1,0 +1,202 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<!--
+  SunMoment's own privacy manifest (internal notes, "Privacy manifest").
+  The plugins bring their own (shared_preferences, workmanager,
+  flutter_local_notifications, in_app_purchase): this file only covers the
+  app's own code and what the app sends off the phone.
+
+  Collected (Apple's definition: off the device, kept longer than needed to
+  answer the request), all for app functionality, none for tracking:
+  - coarse location: the weather file of a large area (10 x 10 degrees,
+    as the privacy statement says) around the place comes from our own
+    weather files at Bunny.net; on
+    iOS nothing goes to Bright Sky (kBrightSkyOnIos, owner 7 Nov 2026).
+    Never GPS; the user picks the place. Linked: the technical block of
+    a feedback message also names the town, country and time zone, and
+    the message comes with the sender's address or phone number (feedback/diagnostics.dart);
+  - device ID: the random household and phone numbers of the household
+    sync (only when the user links a housemate; the blocks themselves are
+    end-to-end encrypted). Linked: a lasting random number is itself a
+    direct identifier, and Apple counts all GDPR personal data as linked
+    (developer.apple.com/app-store/app-privacy-details, "Note");
+  - email address, customer support, other diagnostic data: a feedback
+    message the user sends through the share sheet, from their own mail
+    or messaging app (optional, each time; feedback_screen.dart);
+  - product interaction: "Deze zin klopt niet" sends the names of the
+    last screens, and "Help SunMoment verbeteren" a few counts (runs,
+    tips, trial state), both in that same mail, seen before sending
+    (review-4 #20, product decision: declare it). Linked like the other
+    feedback entries: the mail comes with the sender's address. Purpose
+    also analytics: "Help SunMoment verbeteren" is there to improve the
+    app (23 Nov 2026, App Store launch audit; internal notes);
+  - crash data: the error log in the technical block of that mail holds
+    the app's own caught crashes (feedback/crash_report.dart);
+  - purchase history: "Help SunMoment verbeteren" says whether the user
+    bought, chose free or is in the trial (help_improve.dart, trialState);
+  - performance data: the technical block of that mail says how long the
+    app took from Dart's start to its first frame (diagnostics.dart,
+    "start: ... ms").
+  The safe side, as for Google's Data safety: declaring too much is
+  allowed, too little is not.
+
+  Linking a meter, inverter or battery (23 Dec 2026, kDeviceLinkForAll;
+  internal notes) adds no type:
+  - in the home network the app talks only to private addresses
+    (device_reader.dart, isPrivateHost); nothing leaves the home;
+  - linking through the maker (Fox ESS, SENEC, Victron VRM;
+    devices/cloud_http.dart, kCloudHosts): the phone asks the maker's
+    service directly, with a key the user made in their own account there.
+    No SDK of theirs is in the app and no server of ours is in between, so
+    neither we nor a "third-party partner" (Apple: code we added) get the
+    data. The key stays in the Keychain (this device only);
+  - the measurements and the linked device that go to housemates travel
+    in the same end-to-end encrypted sync block as before (DeviceID
+    above); neither we nor Bunny.net can read them;
+  - the test report goes through the share sheet, from the user's own
+    mail or messaging app (devices/test_report.dart): model, firmware,
+    rounded readings, never address, serial or key. That is the customer
+    support and diagnostic data above;
+  - device keys in the "new phone" file (data/backup_secrets.dart) are
+    encrypted with the user's own passphrase and stay in a file the user
+    keeps; the app never sends that file anywhere.
+
+  NSPrivacyAccessedAPITypes: the app's own Swift code (AppDelegate.swift)
+  reads its own UserDefaults (the quick actions and the widget's texts Dart
+  wrote: CA92.1) and copies the widget's texts into the App Group shared
+  with the widget extension (1C8F.1). The extension has its own manifest
+  (SunMomentWidget/PrivacyInfo.xcprivacy).
+-->
+<plist version="1.0">
+<dict>
+	<key>NSPrivacyTracking</key>
+	<false/>
+	<key>NSPrivacyTrackingDomains</key>
+	<array/>
+	<key>NSPrivacyCollectedDataTypes</key>
+	<array>
+		<dict>
+			<key>NSPrivacyCollectedDataType</key>
+			<string>NSPrivacyCollectedDataTypeCoarseLocation</string>
+			<key>NSPrivacyCollectedDataTypeLinked</key>
+			<true/>
+			<key>NSPrivacyCollectedDataTypeTracking</key>
+			<false/>
+			<key>NSPrivacyCollectedDataTypePurposes</key>
+			<array>
+				<string>NSPrivacyCollectedDataTypePurposeAppFunctionality</string>
+			</array>
+		</dict>
+		<dict>
+			<key>NSPrivacyCollectedDataType</key>
+			<string>NSPrivacyCollectedDataTypeDeviceID</string>
+			<key>NSPrivacyCollectedDataTypeLinked</key>
+			<true/>
+			<key>NSPrivacyCollectedDataTypeTracking</key>
+			<false/>
+			<key>NSPrivacyCollectedDataTypePurposes</key>
+			<array>
+				<string>NSPrivacyCollectedDataTypePurposeAppFunctionality</string>
+			</array>
+		</dict>
+		<dict>
+			<key>NSPrivacyCollectedDataType</key>
+			<string>NSPrivacyCollectedDataTypeEmailAddress</string>
+			<key>NSPrivacyCollectedDataTypeLinked</key>
+			<true/>
+			<key>NSPrivacyCollectedDataTypeTracking</key>
+			<false/>
+			<key>NSPrivacyCollectedDataTypePurposes</key>
+			<array>
+				<string>NSPrivacyCollectedDataTypePurposeAppFunctionality</string>
+			</array>
+		</dict>
+		<dict>
+			<key>NSPrivacyCollectedDataType</key>
+			<string>NSPrivacyCollectedDataTypeCustomerSupport</string>
+			<key>NSPrivacyCollectedDataTypeLinked</key>
+			<true/>
+			<key>NSPrivacyCollectedDataTypeTracking</key>
+			<false/>
+			<key>NSPrivacyCollectedDataTypePurposes</key>
+			<array>
+				<string>NSPrivacyCollectedDataTypePurposeAppFunctionality</string>
+			</array>
+		</dict>
+		<dict>
+			<key>NSPrivacyCollectedDataType</key>
+			<string>NSPrivacyCollectedDataTypeOtherDiagnosticData</string>
+			<key>NSPrivacyCollectedDataTypeLinked</key>
+			<true/>
+			<key>NSPrivacyCollectedDataTypeTracking</key>
+			<false/>
+			<key>NSPrivacyCollectedDataTypePurposes</key>
+			<array>
+				<string>NSPrivacyCollectedDataTypePurposeAppFunctionality</string>
+			</array>
+		</dict>
+		<dict>
+			<key>NSPrivacyCollectedDataType</key>
+			<string>NSPrivacyCollectedDataTypePerformanceData</string>
+			<key>NSPrivacyCollectedDataTypeLinked</key>
+			<true/>
+			<key>NSPrivacyCollectedDataTypeTracking</key>
+			<false/>
+			<key>NSPrivacyCollectedDataTypePurposes</key>
+			<array>
+				<string>NSPrivacyCollectedDataTypePurposeAppFunctionality</string>
+			</array>
+		</dict>
+		<dict>
+			<key>NSPrivacyCollectedDataType</key>
+			<string>NSPrivacyCollectedDataTypeProductInteraction</string>
+			<key>NSPrivacyCollectedDataTypeLinked</key>
+			<true/>
+			<key>NSPrivacyCollectedDataTypeTracking</key>
+			<false/>
+			<key>NSPrivacyCollectedDataTypePurposes</key>
+			<array>
+				<string>NSPrivacyCollectedDataTypePurposeAppFunctionality</string>
+				<string>NSPrivacyCollectedDataTypePurposeAnalytics</string>
+			</array>
+		</dict>
+		<dict>
+			<key>NSPrivacyCollectedDataType</key>
+			<string>NSPrivacyCollectedDataTypeCrashData</string>
+			<key>NSPrivacyCollectedDataTypeLinked</key>
+			<true/>
+			<key>NSPrivacyCollectedDataTypeTracking</key>
+			<false/>
+			<key>NSPrivacyCollectedDataTypePurposes</key>
+			<array>
+				<string>NSPrivacyCollectedDataTypePurposeAppFunctionality</string>
+			</array>
+		</dict>
+		<dict>
+			<key>NSPrivacyCollectedDataType</key>
+			<string>NSPrivacyCollectedDataTypePurchaseHistory</string>
+			<key>NSPrivacyCollectedDataTypeLinked</key>
+			<true/>
+			<key>NSPrivacyCollectedDataTypeTracking</key>
+			<false/>
+			<key>NSPrivacyCollectedDataTypePurposes</key>
+			<array>
+				<string>NSPrivacyCollectedDataTypePurposeAppFunctionality</string>
+				<string>NSPrivacyCollectedDataTypePurposeAnalytics</string>
+			</array>
+		</dict>
+	</array>
+	<key>NSPrivacyAccessedAPITypes</key>
+	<array>
+		<dict>
+			<key>NSPrivacyAccessedAPIType</key>
+			<string>NSPrivacyAccessedAPICategoryUserDefaults</string>
+			<key>NSPrivacyAccessedAPITypeReasons</key>
+			<array>
+				<string>CA92.1</string>
+				<string>1C8F.1</string>
+			</array>
+		</dict>
+	</array>
+</dict>
+</plist>

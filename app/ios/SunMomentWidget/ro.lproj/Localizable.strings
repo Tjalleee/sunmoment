@@ -1,0 +1,4 @@
+/* R13B (review 13 #11): the text under the widget in the widget gallery. */
+"widget_desc" = "Cele mai însorite sau mai ieftine ore de azi și de mâine și ce pornești atunci.";
+/* update 4 (a50 #12): the widget before the app wrote anything, as Android. */
+"widget_open_app" = "Deschide SunMoment";

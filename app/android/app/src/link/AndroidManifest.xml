@@ -1,0 +1,12 @@
+<manifest xmlns:android="http://schemas.android.com/apk/res/android">
+    <!-- KOPPEL-1, P032-0: a multicast lock only while looking for a meter
+         over mDNS (at most 5 s, from "Koppel je meter of omvormer"). A release
+         built with DEVICE_LINK=1 adds this manifest
+         (app/android/app/build.gradle.kts); debug and profile ask for it in
+         their own manifest. K9: every release does once kDeviceLinkForAll
+         (app/lib/config.dart) is true; until then the shop build does not
+         ask for it. Also the SMA Energy Meter reader takes the lock while
+         it listens (lib/devices/readers/sma_energy_meter.dart).
+         tool/koppelen_platform.py checks that a reader still uses it. -->
+    <uses-permission android:name="android.permission.CHANGE_WIFI_MULTICAST_STATE"/>
+</manifest>

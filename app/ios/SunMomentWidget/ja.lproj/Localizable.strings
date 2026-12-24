@@ -1,0 +1,4 @@
+/* R13B (review 13 #11): the text under the widget in the widget gallery. */
+"widget_desc" = "今日と明日のいちばん日差しの多い時間帯や安い時間帯と、そのとき動かすもの。";
+/* update 4 (a50 #12): the widget before the app wrote anything, as Android. */
+"widget_open_app" = "SunMomentを開く";

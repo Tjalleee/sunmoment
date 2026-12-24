@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="widget_description">Die sonnigsten oder günstigsten Stunden von heute und morgen und was du dann einschaltest.</string>
+    <string name="widget_open_app">SunMoment öffnen</string>
+    <!-- V3: the Quick Settings tile (QuickTileService.kt). -->
+    <string name="quick_tile_label">Wann starten?</string>
+</resources>

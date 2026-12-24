@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Below Android 12 the widget keeps its own rounded corners;
+         values-v31 follows the launcher's widget radius. -->
+    <dimen name="sunmoment_widget_radius">20dp</dimen>
+
+    <!-- Room around the content, clear of the rounded corners (also the
+         launcher's up to 28 dp on Android 12+): the side padding keeps
+         the icon inside the curve of a one-row widget. One row of cells
+         can be as low as ±56 dp, so little room above and below there. -->
+    <dimen name="sunmoment_widget_pad_side">16dp</dimen>
+    <dimen name="sunmoment_widget_pad_row">6dp</dimen>
+    <dimen name="sunmoment_widget_pad_top">14dp</dimen>
+    <dimen name="sunmoment_widget_pad_bottom">12dp</dimen>
+</resources>

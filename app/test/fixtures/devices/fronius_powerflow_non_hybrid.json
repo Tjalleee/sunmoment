@@ -1,0 +1,12 @@
+{
+  "_bron": "Fronius Solar API V1 operating instructions 42,0410,2012,EN 021-15052025, Listing 58 (Fronius Non Hybrid System), gelezen 14 nov 2026 [P]",
+  "Body": {"Data": {
+    "Inverters": {"1": {"DT": 102, "E_Day": 1393.2000732421875, "E_Total": 1734796.125, "E_Year": 322593.5, "P": 88},
+      "2": {"DT": 86, "E_Day": 1618.5, "E_Total": 3026782, "E_Year": 385172.09375, "P": 104},
+      "3": {"DT": 106, "E_Day": 1695.800048828125, "E_Total": 3160499.75, "E_Year": 399904.09375, "P": 109},
+      "55": {"DT": 224, "E_Day": 1699, "E_Total": 3275219.75, "E_Year": 403993.21875, "P": 109}},
+    "Site": {"E_Day": 6406.5001220703125, "E_Total": 11197297.625, "E_Year": 1511662.90625, "Meter_Location": "unknown", "Mode": "produce-only",
+      "P_Akku": null, "P_Grid": null, "P_Load": null, "P_PV": 410, "rel_Autonomy": null, "rel_SelfConsumption": null},
+    "Version": "12"}},
+  "Head": {"RequestArguments": {}, "Status": {"Code": 0, "Reason": "", "UserMessage": ""}, "Timestamp": "2019-06-12T15:31:08+02:00"}
+}

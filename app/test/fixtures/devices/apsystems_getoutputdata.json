@@ -1,0 +1,1 @@
+{"_source": "Fields from APsystems' EZ1 Local API User Manual and github.com/SonnenladenGmbH/APsystems-EZ1-API (read 15 Nov 2026): data.p1/p2 (W), e1/e2, te1/te2 (kWh), message SUCCESS. Values are examples; deviceId made neutral. RES-KOPPEL-2.", "data": {"p1": 312, "e1": 1.05, "te1": 210.4, "p2": 298, "e2": 0.99, "te2": 205.7}, "message": "SUCCESS", "deviceId": "E00000000000"}

@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="widget_description">Tänase ja homse kõige päikesepaistelisemad või odavamad tunnid ning mida siis käivitada.</string>
+    <string name="widget_open_app">Ava SunMoment</string>
+    <!-- V3: the Quick Settings tile (QuickTileService.kt). -->
+    <string name="quick_tile_label">Millal käivitada?</string>
+</resources>

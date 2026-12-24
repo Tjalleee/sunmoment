@@ -1,0 +1,85 @@
+{
+  "identifier" : "5E1C2A4B",
+  "nonRenewingSubscriptions" : [
+
+  ],
+  "products" : [
+    {
+      "displayPrice" : "2.99",
+      "familyShareable" : false,
+      "internalID" : "6F3A1B20",
+      "localizations" : [
+        {
+          "description" : "Alle dagen en meldingen, één keer betalen.",
+          "displayName" : "SunMoment volledig",
+          "locale" : "nl_NL"
+        }
+      ],
+      "productID" : "sunmoment_volledig",
+      "referenceName" : "SunMoment volledig",
+      "type" : "NonConsumable"
+    },
+    {
+      "displayPrice" : "0.0",
+      "familyShareable" : false,
+      "internalID" : "6F3A1B21",
+      "localizations" : [
+        {
+          "description" : "21 dagen alles open, daarna € 2,99 één keer.",
+          "displayName" : "21-day Trial",
+          "locale" : "nl_NL"
+        }
+      ],
+      "productID" : "sunmoment_proef",
+      "referenceName" : "21-day Trial",
+      "type" : "NonConsumable"
+    },
+    {
+      "displayPrice" : "0.99",
+      "familyShareable" : false,
+      "internalID" : "6F3A1B24",
+      "localizations" : [
+        {
+          "description" : "Een vrijwillige fooi. Ontgrendelt niets.",
+          "displayName" : "Fooi",
+          "locale" : "nl_NL"
+        }
+      ],
+      "productID" : "sunmoment_fooi_mini",
+      "referenceName" : "Fooi",
+      "type" : "Consumable"
+    },
+    {
+      "displayPrice" : "4.99",
+      "familyShareable" : false,
+      "internalID" : "6F3A1B25",
+      "localizations" : [
+        {
+          "description" : "Een grote vrijwillige fooi. Ontgrendelt niets.",
+          "displayName" : "Grote fooi",
+          "locale" : "nl_NL"
+        }
+      ],
+      "productID" : "sunmoment_fooi_groot",
+      "referenceName" : "Big tip",
+      "type" : "Consumable"
+    }
+  ],
+  "settings" : {
+    "_applicationInternalID" : "",
+    "_developerTeamID" : "",
+    "_failTransactionsEnabled" : false,
+    "_locale" : "nl_NL",
+    "_storefront" : "NLD",
+    "_storeKitErrors" : [
+
+    ]
+  },
+  "subscriptionGroups" : [
+
+  ],
+  "version" : {
+    "major" : 3,
+    "minor" : 0
+  }
+}

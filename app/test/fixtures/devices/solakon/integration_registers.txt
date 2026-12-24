@@ -1,0 +1,13 @@
+# From github.com/solakon-de/solakon-one-homeassistant, commit e9fbce3
+# (MIT License, Copyright (c) 2025 Solakon GmbH; full text in LICENSE.solakon.txt).
+# custom_components/solakon_one/const.py, the lines for the registers this app reads:
+    "bms1_soc": {"address": 37612, "count": 1, "type": "i16", "scale": 1, "unit": "%", "interval": "slow"},
+    "total_pv_power": {"address": 39118, "count": 2, "type": "i32", "scale": 1, "unit": "W"},
+    "meter_collection_active_power": {"address": 39168, "count": 2, "type": "i32", "scale": 1, "unit": "W"},
+    "battery_power": {"address": 39230, "count": 2, "type": "i32", "scale": 1, "unit": "W"},
+# binary_sensor.py battery_charging:
+46-        value_fn=lambda val: val > 0,
+# modbus.py, 32-bit values:
+                value = (registers[0] << 16) | registers[1]
+# README.md:
+   **positive = exporting to the grid, negative = importing from the grid**.

@@ -1,0 +1,205 @@
+[kop] Settings
+[tekst] What you change here is saved at once.
+[knop] Place and panels / Utrecht · 12 panels, south (hint: Expanded)
+[kop] Location
+[tekst] Utrecht
+[invoerveld; dicht] Country Netherlands
+[knop] Show menu
+[invoerveld] Type your town Utrecht
+[knop] Clear
+[tekst] The app doesn't ask for your location. Just type your town.
+[knop] Moved within this place?
+[kop] Panels and battery
+[tekst] 12 panels, south
+[kop] Do you have solar panels?
+[knop; gekozen] Yes
+[knop] No
+[knop] No connection to the power grid (home, cabin, boat, camper)
+[kop] Number of panels
+[knop] One panel fewer
+[tekst] 12 panels
+[knop] One panel more
+[kop] Do you have a battery for your solar power?
+[knop] Explanation: Home battery or plug-in battery?
+[knop; gekozen] No
+[knop] Home battery
+[knop] Plug-in battery
+[tekst] Have both? Then pick both.
+[uitklapper] More details / south · 430 Wp (hint: Collapsed)
+[kop] Your system
+[tekst] For later: who installed it and until when the warranty runs. Everything may stay empty. It goes into your backup.
+[knop] Installer / Not filled in
+[knop] Installed on / Not filled in
+[knop] Warranty until / Not filled in
+[kop] Link your meter or inverter
+[knop] Is there a smart meter or inverter on your wifi? Then the app shows what you really generate right now. Read only, only at home.
+[knop] Power and price / Don't know (hint: Expanded)
+[kop] How do you pay for your electricity?
+[knop] The same price all day
+[knop] Cheaper at set hours
+[knop] A different price every hour or quarter hour
+[knop; gekozen] Don't know
+[tekst] Look at your bill or your supplier's app. Two or more different prices per kWh: cheaper at set hours. One price, or the same price twice: the same price all day.
+[tekst] On your bill it is called: enkeltarief, dubbeltarief (normaal en dal), dynamisch.
+[knop] Contract runs until / Fill in the end date? Then about six weeks before it you get one calm card to look over your contract.
+[kop] Your electricity price
+[invoerveld] Electricity price per kWh, €/kWh
+[knop] Explanation: Electricity price per kWh
+[tekst] It is on your yearly statement.
+[invoerveld] Export payment per kWh, €/kWh
+[knop] Explanation: Export payment per kWh
+[tekst] It is on your yearly statement.
+[kop] How do you pay feed-in costs?
+[knop; gekozen] Per kWh
+[knop] Fixed amount per month or band
+[invoerveld] Feed-in costs per kWh, €/kWh
+[knop] Explanation: Feed-in costs per kWh
+[tekst] It is on your yearly statement.
+[tekst] Estimate for your country: a kWh you use yourself is worth about €0.22⁠–⁠0.30 more than one you export.
+[invoerveld] kWh exported last year (from your annual bill), kWh
+[knop] Does your contract suit you?
+[tekst] Kind to the grid: between 16:00 and 21:00, use as little electricity as you can. Lights, TV and laptop are no problem.
+[knop] Source: Dutch government (Rijksoverheid)
+[knop] Appliances / Washing machine, Dishwasher, Tumble dryer (hint: Expanded)
+[kop] Which appliances should run on solar power?
+[vinkje; aangevinkt] Washing machine
+[vinkje; aangevinkt] Dishwasher
+[vinkje; aangevinkt] Tumble dryer
+[kop] Washing machine
+[kop] What kind of timer does your washing machine have?
+[knop; gekozen] Ready in hours
+[knop] Start in hours
+[knop] End time (e.g. done at 14:00)
+[knop] No timer
+[knop] Don't know
+[knop] How do I see this on my machine?
+[schakelaar; uit] Only when someone is home / It may run on its timer while you are out.
+[tekst] For safety, better not to run appliances while you sleep or are out. Only use the timer if that is safe for your appliance. Make sure you have a working smoke alarm.
+[knop] Ready by / No fixed time · Must it be done in time? Then the app picks the best moment that ends before it.
+[uitklapper] More details / 2 h · 0.65 kWh (hint: Collapsed)
+[kop] Dishwasher
+[schakelaar; aan] Dishwasher has the same timer as the washing machine
+[schakelaar; uit] Only when someone is home / It may run on its timer while you are out.
+[tekst] For safety, better not to run appliances while you sleep or are out. Only use the timer if that is safe for your appliance. Make sure you have a working smoke alarm.
+[knop] Ready by / No fixed time · Must it be done in time? Then the app picks the best moment that ends before it.
+[uitklapper] More details / 2 h 30 min · 0.90 kWh (hint: Collapsed)
+[kop] Tumble dryer
+[schakelaar; uit] Dryer has the same timer as the washing machine
+[kop] What kind of timer does your dryer have?
+[knop; gekozen] Ready in hours
+[knop] Start in hours
+[knop] End time (e.g. done at 14:00)
+[knop] No timer
+[knop] Don't know
+[schakelaar; aan] Only when someone is home / Then we only plan it when someone is home. On a day you are out, it waits until you are back.
+[tekst] For safety, better not to run appliances while you sleep or are out. Only use the timer if that is safe for your appliance. Make sure you have a working smoke alarm.
+[knop] Ready by / No fixed time · Must it be done in time? Then the app picks the best moment that ends before it.
+[uitklapper] More details / 2 h 30 min · 3.00 kWh (hint: Collapsed)
+[knop] Add your own appliance
+[kop] What do you like to charge with solar power?
+[tekst] The Today screen then shows when your panels give enough for it. What each charger uses is an estimate.
+[vinkje; niet aangevinkt] e-bike / about 100–250 W
+[vinkje; niet aangevinkt] laptop / about 45–100 W
+[vinkje; niet aangevinkt] phone or power bank / about 10–30 W
+[vinkje; niet aangevinkt] tool batteries / about 100–300 W
+[vinkje; niet aangevinkt] robot mower / about 30–100 W
+[kop] Note at the machine
+[tekst] One line you see when you stand at the machine, for example: choose the Eco 40 programme.
+[knop] Washing machine / Not filled in
+[knop] Dishwasher / Not filled in
+[knop] Tumble dryer / Not filled in
+[kop] Car, water heater and heat pump
+[tekst] No car or water heater
+[kop] Do you charge an electric car at home?
+[knop; gekozen] No
+[knop] Yes, single-phase (standard)
+[knop] Yes, three-phase
+[knop] Yes, my charger handles it itself
+[kop] Do you have a water heater on a time switch, or a heat pump with a hot-water tank?
+[knop; gekozen] No, or I don't know
+[knop] Electric water heater
+[knop] Heat pump water heater with its own programme
+[knop] Solar water heater with electric backup
+[kop] Heat pump for heating
+[knop] Explanation: Heat pump for heating
+[knop] Yes
+[knop] No
+[knop; gekozen] Don't know
+[invoerveld] Maximum power of your connection
+[tekst] Empty = no limit. For example your main fuse or the power in your contract. The app warns when your plan goes above it all together. It moves nothing by itself. In kW: 3 × 25 A is about 17 kW, 1 × 40 A about 9 kW.
+[knop] Notifications and home / morning 07:30 · Someone home in the day (hint: Expanded)
+[kop] Notifications
+[tekst] morning 07:30
+[schakelaar; aan] Daily notification / The best moment for your appliances
+[kop] When do you want to hear it?
+[knop; gekozen] In the morning
+[knop] The evening before
+[knop] When it is time
+[knop] Morning notification time / 07:30
+[kop] How often do you want a notification?
+[knop] About twice a week
+[knop; gekozen] About three times a week
+[knop] Every sunny day
+[tekst] The app picks the sunniest of the coming days. One notification covers all your appliances.
+[schakelaar; uit] Sunday: best laundry day of the week / One notification on Sunday evening, only when one day is clearly sunnier.
+[knop] Send a test notification
+[knop] Notification not arriving?
+[kop] At home and away
+[tekst] Someone home in the day
+[kop] Is someone usually home during the day to switch appliances on?
+[knop] Explanation: Why this question?
+[knop; gekozen] Yes
+[knop] No
+[tekst] Yes: the app picks the sunniest time of day for each appliance. You switch it on yourself, or use the timer. The dryer can run during the day too.
+[uitklapper] At home, day by day (hint: Collapsed)
+[knop] Pause / No notifications for a while. Away? Then no plan and widget either. On the last evening, the notification about the next day still comes.
+[schakelaar; uit] Don't plan while you sleep / From 22:00 to 07:00. The app plans no run in these hours, even when power is cheapest then. Useful if you do not want to disturb the neighbours.
+[schakelaar; uit] Also a rest time in the day / From 13:00 to 15:00.
+[kop] When are you awake?
+[tekst] What you switch on yourself, and the dryer, the app only plans between 07:00 and 22:00.
+[invoerveld; dicht] From 07:00
+[invoerveld; dicht] Until 22:00
+[knop] App / English · Same as your phone (hint: Expanded)
+[kop] Language and appearance
+[knop] Language English
+[knop] Better translation? Let us know
+[kop] Appearance
+[knop; gekozen] Same as your phone
+[knop] Light
+[knop] Dark
+[schakelaar; uit] More contrast / Darker text and clearer edges, even if your phone does not ask for it.
+[kop] New phone
+[tekst] Your data in one file
+[tekst] Put your settings and your log in one file. Send it to yourself, for example by email or to your cloud storage. Then open it here on your new phone. The file is also a copy of your data that you can read. / The file contains your town, so only share it with yourself. Your household's key is not in it: link the new phone again. Get your purchase back with “Bought before? Restore your purchase.” in Settings → SunMoment full version.
+[knop] Make and share file
+[knop] Open file
+[knop] Export log as a spreadsheet (CSV)
+[schakelaar; uit] Automatic backup / The app puts a copy of your data in a folder you choose, for example Documents or your SD card. It does this when you open the app: once a week, and after a change at most once a day. The newest 2 copies are kept. Before you open a file, the app also puts a copy there. It stays until you delete it yourself. You need no account and the app sends nothing to us. Is the folder only on this phone? Then the copy is gone if your phone is lost or broken. So rather choose your SD card, or now and then put the files somewhere else.
+[schakelaar; uit, uitgeschakeld] Also take the device keys (encrypted) / Then you do not have to link your devices again on a new phone. The keys go into your file encrypted, with a passphrase only you know.
+[knop] Add a second home / A holiday home, for example. Each home has its own place, panels, appliances and log.
+[knop] Erase everything and start over
+[knop] SunMoment full version / Free trial: 21 days left (hint: Expanded)
+[tekst] The trial lasts 21 days from the day you started it.
+[tekst] Stays free: today's sunniest moment.
+[tekst] Buy once and you also get:
+[tekst] Your plan with timer settings
+[tekst] Notifications
+[tekst] Tomorrow and the coming days
+[tekst] The widget
+[tekst] Working, one moment…
+[tekst] You pay once, through Google Play. There are no recurring charges.
+[tekst] Not happy? You get your money back within 14 days. Send us a message via Settings → Help and info → Feedback & help.
+[knop] Buy
+[knop] Bought before? Restore your purchase.
+[uitklapper] More about buying (hint: Collapsed)
+[knop] Redeem a code
+[knop] Help and info (hint: Expanded)
+[knop] How do I set the timer?
+[knop] Frequently asked questions
+[knop] Notification not arriving?
+[knop] Good to know
+[knop] What does the app count with?
+[knop] Glossary
+[knop] Feedback & help
+[knop] Security problem? Email us.
+[knop] Privacy & sources

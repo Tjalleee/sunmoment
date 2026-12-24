@@ -1,0 +1,6 @@
+demo_extended_records.json
+  Source: https://github.com/gimi-q/victron-vrm-mcp/blob/c42fe4f2876b04aea03e0a6c0f0efe1c89219e43/test/fixtures/location/installation-extended.json
+  ("demo-live": GET /v2/users/22/installations?idSite=151734&extended=1 with VRM's public
+  demo token, captured 2026-12-07). Only the records of dbusServiceType system, battery
+  and vebus are kept (no GPS position). Licence: MIT (LICENSE.victron-vrm-mcp.txt).
+  These "extended" records have the same shape as /installations/{id}/diagnostics records.

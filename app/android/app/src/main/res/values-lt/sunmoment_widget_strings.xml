@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="widget_description">Saulėčiausios arba pigiausios šiandienos ir rytojaus valandos ir ką tada įjungti.</string>
+    <string name="widget_open_app">Atidaryti SunMoment</string>
+    <!-- V3: the Quick Settings tile (QuickTileService.kt). -->
+    <string name="quick_tile_label">Kada įjungti?</string>
+</resources>

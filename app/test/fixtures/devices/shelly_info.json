@@ -1,0 +1,1 @@
+{"_source": "GET /shelly field names from Shelly's Gen2 API docs (Shelly.GetDeviceInfo / /shelly). Values are examples; no real id or MAC. RES-KOPPEL-2.", "name": null, "id": "shellypro3em-000000000000", "mac": "000000000000", "model": "SPEM-003CEBEU", "gen": 2, "fw_id": "example", "ver": "1.0.0", "app": "Pro3EM", "auth_en": false, "auth_domain": null}

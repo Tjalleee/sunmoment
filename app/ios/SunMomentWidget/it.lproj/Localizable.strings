@@ -1,0 +1,4 @@
+/* R13B (review 13 #11): the text under the widget in the widget gallery. */
+"widget_desc" = "Le ore più soleggiate o più economiche di oggi e domani e cosa avviare allora.";
+/* update 4 (a50 #12): the widget before the app wrote anything, as Android. */
+"widget_open_app" = "Apri SunMoment";

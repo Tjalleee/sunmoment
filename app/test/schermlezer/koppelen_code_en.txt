@@ -1,0 +1,3 @@
+[kop] Household
+[tekst] This code is not right. Tap “Scan the code” and point the camera at the QR code on the other phone, or copy the whole code and tap “Paste”.
+[knop] Close

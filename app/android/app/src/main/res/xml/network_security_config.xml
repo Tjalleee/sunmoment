@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- P032-0 (2026-11): the shop build has no device linking
+     (internal notes, 18 November 2026), so no plain HTTP at all.
+     Debug, profile, a DEVICE_LINK=1 release and (K9) every release once
+     kDeviceLinkForAll in app/lib/config.dart is true use
+     src/link/res/xml/network_security_config.xml instead, which allows
+     plain HTTP for a meter or inverter in the home wifi (KOPPEL-1). -->
+<network-security-config>
+    <base-config cleartextTrafficPermitted="false">
+        <trust-anchors>
+            <certificates src="system" />
+        </trust-anchors>
+    </base-config>
+</network-security-config>

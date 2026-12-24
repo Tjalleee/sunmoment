@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="widget_description">Cele mai însorite sau mai ieftine ore de azi și de mâine și ce pornești atunci.</string>
+    <string name="widget_open_app">Deschide SunMoment</string>
+    <!-- V3: the Quick Settings tile (QuickTileService.kt). -->
+    <string name="quick_tile_label">Când pornesc?</string>
+</resources>

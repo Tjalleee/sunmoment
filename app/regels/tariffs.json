@@ -1,0 +1,4732 @@
+{
+  "kind": "tariffs",
+  "about": "Fixed cheap hours that hold for a whole country or region, with the prices that come with them (a regulated price) where a source gives them. Hours and prices: hidden once review_by is more than six months past (the user then types own hours). \"periods\" are the hours per stretch of dates; the first matching row of a period counts, in it the first matching hours, else \"else\".",
+  "rules": [
+    {
+      "id": "es_20td",
+      "name": "2.0TD",
+      "label": "BOE, Circular 3/2020",
+      "where": [
+        {
+          "cc": "ES",
+          "not_towns": [
+            "Ceuta",
+            "Melilla"
+          ],
+          "not_areas": [
+            "Ceuta"
+          ]
+        }
+      ],
+      "holidays": "es",
+      "bands": [
+        "offPeak",
+        "mid",
+        "peak"
+      ],
+      "cheap_hours": "00:00–08:00",
+      "weekend_cheap": true,
+      "periods": [
+        {
+          "rows": [
+            {
+              "days": [
+                "weekend",
+                "holiday"
+              ],
+              "else": "offPeak"
+            },
+            {
+              "days": [
+                "weekday"
+              ],
+              "hours": [
+                [
+                  "00:00",
+                  "08:00",
+                  "offPeak"
+                ],
+                [
+                  "10:00",
+                  "14:00",
+                  "peak"
+                ],
+                [
+                  "18:00",
+                  "22:00",
+                  "peak"
+                ]
+              ],
+              "else": "mid"
+            }
+          ]
+        }
+      ],
+      "source": {
+        "official": true,
+        "name": "BOE, Circular 3/2020 CNMC, art. 7.3",
+        "doc": "internal notes",
+        "checked": "2026-11-15",
+        "url": "https://www.boe.es/buscar/act.php?id=BOE-A-2020-1066"
+      },
+      "review_by": "2027-05-02",
+      "note": "Every connection up to 15 kW. Mon–Fri P1 10–14 and 18–22, P2 8–10, 14–18 and 22–24, P3 0–8; weekend and national holidays P3 all day."
+    },
+    {
+      "id": "es_20td_ceuta",
+      "name": "2.0TD (Ceuta, Melilla)",
+      "label": "BOE, Circular 3/2020",
+      "where": [
+        {
+          "cc": "ES",
+          "towns": [
+            "Ceuta",
+            "Melilla"
+          ],
+          "areas": [
+            "Ceuta"
+          ]
+        }
+      ],
+      "holidays": "es",
+      "bands": [
+        "offPeak",
+        "mid",
+        "peak"
+      ],
+      "cheap_hours": "00:00–08:00",
+      "weekend_cheap": true,
+      "periods": [
+        {
+          "rows": [
+            {
+              "days": [
+                "weekend",
+                "holiday"
+              ],
+              "else": "offPeak"
+            },
+            {
+              "days": [
+                "weekday"
+              ],
+              "hours": [
+                [
+                  "00:00",
+                  "08:00",
+                  "offPeak"
+                ],
+                [
+                  "11:00",
+                  "15:00",
+                  "peak"
+                ],
+                [
+                  "19:00",
+                  "23:00",
+                  "peak"
+                ]
+              ],
+              "else": "mid"
+            }
+          ]
+        }
+      ],
+      "source": {
+        "official": true,
+        "name": "BOE, Circular 3/2020 CNMC, art. 7.3",
+        "doc": "internal notes",
+        "checked": "2026-11-15",
+        "url": "https://www.boe.es/buscar/act.php?id=BOE-A-2020-1066"
+      },
+      "review_by": "2027-05-02",
+      "note": "Ceuta and Melilla: the peak hours an hour later."
+    },
+    {
+      "id": "it_f123",
+      "name": "F1/F2/F3",
+      "label": "ARERA",
+      "where": [
+        {
+          "cc": "IT"
+        }
+      ],
+      "holidays": "it",
+      "bands": [
+        "offPeak",
+        "mid",
+        "peak"
+      ],
+      "cheap_hours": "23:00–07:00",
+      "periods": [
+        {
+          "rows": [
+            {
+              "days": [
+                "sun",
+                "holiday"
+              ],
+              "else": "offPeak"
+            },
+            {
+              "days": [
+                "sat"
+              ],
+              "hours": [
+                [
+                  "00:00",
+                  "07:00",
+                  "offPeak"
+                ],
+                [
+                  "23:00",
+                  "24:00",
+                  "offPeak"
+                ]
+              ],
+              "else": "mid"
+            },
+            {
+              "days": [
+                "weekday"
+              ],
+              "hours": [
+                [
+                  "00:00",
+                  "07:00",
+                  "offPeak"
+                ],
+                [
+                  "23:00",
+                  "24:00",
+                  "offPeak"
+                ],
+                [
+                  "08:00",
+                  "19:00",
+                  "peak"
+                ]
+              ],
+              "else": "mid"
+            }
+          ]
+        }
+      ],
+      "source": {
+        "official": true,
+        "name": "ARERA, Fasce orarie",
+        "doc": "internal notes",
+        "checked": "2026-11-15",
+        "url": "https://www.arera.it/atlante-per-il-consumatore/elettricita/il-mercato-dellenergia/le-offerte-commerciali/cosa-sono-i-prezzi-per-fasce"
+      },
+      "review_by": "2027-05-02",
+      "note": "F1 Mon–Fri 8–19; F2 Mon–Fri 7–8 and 19–23, Sat 7–23; F3 Mon–Sat 0–7 and 23–24, Sunday and holidays."
+    },
+    {
+      "id": "it_f1f23",
+      "name": "F1/F23",
+      "label": "ARERA",
+      "where": [
+        {
+          "cc": "IT"
+        }
+      ],
+      "holidays": "it",
+      "bands": [
+        "offPeak",
+        "peak"
+      ],
+      "cheap_hours": "19:00–08:00",
+      "weekend_cheap": true,
+      "periods": [
+        {
+          "rows": [
+            {
+              "days": [
+                "sun",
+                "holiday"
+              ],
+              "else": "offPeak"
+            },
+            {
+              "days": [
+                "sat"
+              ],
+              "else": "offPeak"
+            },
+            {
+              "days": [
+                "weekday"
+              ],
+              "hours": [
+                [
+                  "08:00",
+                  "19:00",
+                  "peak"
+                ]
+              ],
+              "else": "offPeak"
+            }
+          ]
+        }
+      ],
+      "source": {
+        "official": true,
+        "name": "ARERA, Fasce orarie",
+        "doc": "internal notes",
+        "checked": "2026-11-15",
+        "url": "https://www.arera.it/atlante-per-il-consumatore/elettricita/il-mercato-dellenergia/le-offerte-commerciali/cosa-sono-i-prezzi-per-fasce"
+      },
+      "review_by": "2027-05-02",
+      "note": "Households \"in tutela\": F23 = F2 + F3."
+    },
+    {
+      "id": "pt_bi",
+      "name": "Bi-horária (ciclo diário)",
+      "label": "ERSE",
+      "where": [
+        {
+          "cc": "PT",
+          "not_towns": [
+            "Funchal",
+            "Ponta Delgada",
+            "Angra do Heroísmo",
+            "Horta"
+          ],
+          "not_areas": [
+            "Madeira",
+            "Azores"
+          ],
+          "auto": false
+        }
+      ],
+      "bands": [
+        "offPeak",
+        "peak"
+      ],
+      "cheap_hours": "22:00–08:00",
+      "periods": [
+        {
+          "until": "2027-06-30",
+          "rows": [
+            {
+              "days": [
+                "all"
+              ],
+              "hours": [
+                [
+                  "22:00",
+                  "24:00",
+                  "offPeak"
+                ],
+                [
+                  "00:00",
+                  "08:00",
+                  "offPeak"
+                ]
+              ],
+              "else": "peak"
+            }
+          ]
+        },
+        {
+          "from": "2027-07-01",
+          "until": "2027-12-31",
+          "cheap_hours": "22:30–08:00",
+          "rows": [
+            {
+              "days": [
+                "all"
+              ],
+              "hours": [
+                [
+                  "22:30",
+                  "24:00",
+                  "offPeak"
+                ],
+                [
+                  "00:00",
+                  "08:00",
+                  "offPeak"
+                ]
+              ],
+              "else": "peak"
+            }
+          ]
+        },
+        {
+          "from": "2028-01-01",
+          "cheap_hours": "22:30–08:30",
+          "rows": [
+            {
+              "days": [
+                "all"
+              ],
+              "hours": [
+                [
+                  "22:30",
+                  "24:00",
+                  "offPeak"
+                ],
+                [
+                  "00:00",
+                  "08:30",
+                  "offPeak"
+                ]
+              ],
+              "else": "peak"
+            }
+          ]
+        }
+      ],
+      "source": {
+        "official": true,
+        "name": "ERSE, comunicado novos períodos horários (31 July 2026)",
+        "doc": "internal notes",
+        "checked": "2026-12-03",
+        "url": "https://www.erse.pt/media/uhpieyio/comunicado_novos-per%C3%ADodos-hor%C3%A1rios-_vfinal31julho2026.pdf"
+      },
+      "review_by": "2027-06-01",
+      "note": "Off-peak 22:00–08:00; from the change in the second half of 2027 22:30–08:30. The change comes per customer between 1 July and 31 December 2027 (\"preferencialmente realizada de forma remota\" via the smart meter, otherwise by a technician visit), so the exact day is not known in advance: in that half year only 22:30–08:00 counts, which is off-peak in both."
+    },
+    {
+      "id": "pt_bi_semanal",
+      "name": "Bi-horária (ciclo semanal)",
+      "label": "ERSE",
+      "where": [
+        {
+          "cc": "PT",
+          "not_towns": [
+            "Funchal",
+            "Ponta Delgada",
+            "Angra do Heroísmo",
+            "Horta"
+          ],
+          "not_areas": [
+            "Madeira",
+            "Azores"
+          ],
+          "auto": false
+        }
+      ],
+      "bands": [
+        "offPeak",
+        "peak"
+      ],
+      "cheap_hours": "00:00–07:00",
+      "periods": [
+        {
+          "until": "2027-06-30",
+          "rows": [
+            {
+              "days": [
+                "sun"
+              ],
+              "else": "offPeak"
+            },
+            {
+              "days": [
+                "sat"
+              ],
+              "hours": [
+                [
+                  "00:00",
+                  "09:00",
+                  "offPeak"
+                ],
+                [
+                  "14:00",
+                  "20:00",
+                  "offPeak"
+                ],
+                [
+                  "22:00",
+                  "24:00",
+                  "offPeak"
+                ]
+              ],
+              "else": "peak"
+            },
+            {
+              "days": [
+                "weekday"
+              ],
+              "hours": [
+                [
+                  "00:00",
+                  "07:00",
+                  "offPeak"
+                ]
+              ],
+              "else": "peak"
+            }
+          ]
+        },
+        {
+          "from": "2027-07-01",
+          "until": "2027-12-31",
+          "cheap_hours": "00:30–07:00",
+          "rows": [
+            {
+              "days": [
+                "sun"
+              ],
+              "else": "offPeak"
+            },
+            {
+              "days": [
+                "sat"
+              ],
+              "hours": [
+                [
+                  "00:00",
+                  "09:00",
+                  "offPeak"
+                ],
+                [
+                  "14:00",
+                  "20:00",
+                  "offPeak"
+                ],
+                [
+                  "22:00",
+                  "24:00",
+                  "offPeak"
+                ]
+              ],
+              "else": "peak"
+            },
+            {
+              "days": [
+                "weekday"
+              ],
+              "hours": [
+                [
+                  "00:30",
+                  "07:00",
+                  "offPeak"
+                ]
+              ],
+              "else": "peak"
+            }
+          ]
+        },
+        {
+          "from": "2028-01-01",
+          "cheap_hours": "00:30–07:30",
+          "rows": [
+            {
+              "days": [
+                "sun"
+              ],
+              "else": "offPeak"
+            },
+            {
+              "days": [
+                "sat"
+              ],
+              "hours": [
+                [
+                  "00:00",
+                  "09:00",
+                  "offPeak"
+                ],
+                [
+                  "14:00",
+                  "20:00",
+                  "offPeak"
+                ],
+                [
+                  "22:00",
+                  "24:00",
+                  "offPeak"
+                ]
+              ],
+              "else": "peak"
+            },
+            {
+              "days": [
+                "weekday"
+              ],
+              "hours": [
+                [
+                  "00:30",
+                  "07:30",
+                  "offPeak"
+                ]
+              ],
+              "else": "peak"
+            }
+          ]
+        }
+      ],
+      "source": {
+        "official": true,
+        "name": "ERSE, Períodos horários na energia elétrica em Portugal (2.1 Ciclo semanal, BTN, opção bi-horária); ERSE, comunicado novos períodos horários (31 July 2026)",
+        "url": "https://www.erse.pt/media/s0wh5zf0/periodoshorariosele.pdf",
+        "doc": "internal notes",
+        "checked": "2026-12-04"
+      },
+      "review_by": "2027-06-01",
+      "note": "Weekly cycle, mainland: weekdays vazio 00:00–07:00; Saturday vazio 00:00–09:00, 14:00–20:00 and 22:00–24:00; Sunday vazio all day (ERSE, periodoshorariosele.pdf, 2.1). The comunicado of 31 July 2026 moves the weekdays to 00:30–07:30 per customer between 1 July and 31 December 2027: in that half year only 00:30–07:00 counts, which is vazio in both. Saturday and Sunday are not named as changing. Tri-horária is left out: the comunicado gives no new hours for it (peak moves to the evening)."
+    },
+    {
+      "id": "pt_bi_madeira",
+      "name": "Bi-horária (ciclo diário, Madeira)",
+      "label": "ERSE",
+      "where": [
+        {
+          "cc": "PT",
+          "towns": [
+            "Funchal"
+          ],
+          "areas": [
+            "Madeira"
+          ],
+          "auto": false
+        }
+      ],
+      "bands": [
+        "offPeak",
+        "peak"
+      ],
+      "cheap_hours": "23:00–09:00",
+      "periods": [
+        {
+          "rows": [
+            {
+              "days": [
+                "all"
+              ],
+              "hours": [
+                [
+                  "23:00",
+                  "24:00",
+                  "offPeak"
+                ],
+                [
+                  "00:00",
+                  "09:00",
+                  "offPeak"
+                ]
+              ],
+              "else": "peak"
+            }
+          ]
+        }
+      ],
+      "source": {
+        "official": true,
+        "name": "ERSE, Períodos horários na energia elétrica em Portugal (BTN, ciclo diário, opção bi-horária)",
+        "url": "https://www.erse.pt/media/s0wh5zf0/periodoshorariosele.pdf",
+        "doc": "internal notes",
+        "checked": "2026-12-05"
+      },
+      "review_by": "2027-06-01",
+      "note": "Região Autónoma da Madeira: vazio 23:00–09:00 (ERSE, section 4.2). The 2027 change of the hours is for Portugal continental only (ERSE communiqué of 31 July 2026). Only Funchal is a town of the app on Madeira."
+    },
+    {
+      "id": "pt_bi_acores",
+      "name": "Bi-horária (ciclo diário, Açores)",
+      "label": "ERSE",
+      "where": [
+        {
+          "cc": "PT",
+          "towns": [
+            "Ponta Delgada",
+            "Angra do Heroísmo",
+            "Horta"
+          ],
+          "areas": [
+            "Azores"
+          ],
+          "auto": false
+        }
+      ],
+      "bands": [
+        "offPeak",
+        "peak"
+      ],
+      "cheap_hours": "22:00–08:00",
+      "periods": [
+        {
+          "rows": [
+            {
+              "days": [
+                "all"
+              ],
+              "hours": [
+                [
+                  "22:00",
+                  "24:00",
+                  "offPeak"
+                ],
+                [
+                  "00:00",
+                  "08:00",
+                  "offPeak"
+                ]
+              ],
+              "else": "peak"
+            }
+          ]
+        }
+      ],
+      "source": {
+        "official": true,
+        "name": "ERSE, Períodos horários na energia elétrica em Portugal (BTN, ciclo diário, opção bi-horária)",
+        "url": "https://www.erse.pt/media/s0wh5zf0/periodoshorariosele.pdf",
+        "doc": "internal notes",
+        "checked": "2026-12-05"
+      },
+      "review_by": "2027-06-01",
+      "note": "Região Autónoma dos Açores: vazio 22:00–08:00 (ERSE, section 3.2), on the islands' own clock. The 2027 change is for Portugal continental only (ERSE communiqué of 31 July 2026)."
+    },
+    {
+      "id": "be_wal_bi",
+      "name": "Bihoraire",
+      "label": "CWaPE",
+      "where": [
+        {
+          "cc": "BE",
+          "region": "wallonia"
+        }
+      ],
+      "bands": [
+        "offPeak",
+        "peak"
+      ],
+      "cheap_hours": "22:00–07:00, 11:00–17:00",
+      "periods": [
+        {
+          "rows": [
+            {
+              "days": [
+                "all"
+              ],
+              "hours": [
+                [
+                  "22:00",
+                  "24:00",
+                  "offPeak"
+                ],
+                [
+                  "00:00",
+                  "07:00",
+                  "offPeak"
+                ],
+                [
+                  "11:00",
+                  "17:00",
+                  "offPeak"
+                ]
+              ],
+              "else": "peak"
+            }
+          ]
+        }
+      ],
+      "source": {
+        "official": true,
+        "name": "CWaPE, press file 3 November 2025",
+        "url": "https://www.cwape.be/sites/default/files/cwape-documents/2025.11.03-Tarifs%20distribution%202026_CP.pdf",
+        "doc": "internal notes",
+        "checked": "2026-12-06"
+      },
+      "review_by": "2027-06-01",
+      "note": "Bihoraire since 1 January 2026, every day the same. Rules check 6 December 2026: CWaPE: \"A partir du 1er janvier 2026, les horaires du bihoraire changent : … une nouvelle plage d'heures creuses chaque jour entre 11h00 et 17h00 … les heures pleines couvriront la période de 07h00 à 11h00, et de 17h00 à 22h00\"."
+    },
+    {
+      "id": "be_bru_bi",
+      "name": "Bihoraire",
+      "label": "Sibelga",
+      "where": [
+        {
+          "cc": "BE",
+          "region": "brussels",
+          "auto": false
+        }
+      ],
+      "bands": [
+        "offPeak",
+        "peak"
+      ],
+      "cheap_hours": "22:00–07:00",
+      "weekend_cheap": true,
+      "periods": [
+        {
+          "rows": [
+            {
+              "days": [
+                "weekend"
+              ],
+              "else": "offPeak"
+            },
+            {
+              "days": [
+                "weekday"
+              ],
+              "hours": [
+                [
+                  "07:00",
+                  "22:00",
+                  "peak"
+                ]
+              ],
+              "else": "offPeak"
+            }
+          ]
+        }
+      ],
+      "source": {
+        "official": true,
+        "name": "Sibelga, Traitement des weekends & jours fériés – tarification du gridfee (March 2026, published by Brugel)",
+        "url": "https://brugel.brussels/publication/document/notype/2026/fr/Traitement-weekends-jours-feries.pdf",
+        "checked": "2026-12-05"
+      },
+      "review_by": "2027-06-01",
+      "note": "\"Les heures pleines s’appliquent de 7h à 22h hors weekend et jours fériés tandis que les heures creuses couvrent les weekends, les jours fériés ainsi que la période de 22h à 7h en semaine.\" Only with a day/night (bihoraire) meter, so not chosen automatically. No official list of the Brussels holidays was found (5 December 2026), so there is no holiday set: a holiday on a weekday counts as a working day (the safe side). Sibelga's note weighs four options for the weekends under the coming tarification évoluée; recheck at review."
+    },
+    {
+      "id": "on_tou",
+      "name": "TOU",
+      "label": "OEB",
+      "where": [
+        {
+          "cc": "CA",
+          "adm": "CA-ON"
+        }
+      ],
+      "holidays": "ontario",
+      "bands": [
+        "offPeak",
+        "mid",
+        "peak"
+      ],
+      "cheap_hours": "19:00–07:00",
+      "weekend_cheap": true,
+      "periods": [
+        {
+          "rows": [
+            {
+              "days": [
+                "weekend",
+                "holiday"
+              ],
+              "else": "offPeak"
+            },
+            {
+              "days": [
+                "weekday"
+              ],
+              "months": [
+                11,
+                12,
+                1,
+                2,
+                3,
+                4
+              ],
+              "hours": [
+                [
+                  "00:00",
+                  "07:00",
+                  "offPeak"
+                ],
+                [
+                  "19:00",
+                  "24:00",
+                  "offPeak"
+                ],
+                [
+                  "11:00",
+                  "17:00",
+                  "mid"
+                ]
+              ],
+              "else": "peak"
+            },
+            {
+              "days": [
+                "weekday"
+              ],
+              "months": [
+                5,
+                6,
+                7,
+                8,
+                9,
+                10
+              ],
+              "hours": [
+                [
+                  "00:00",
+                  "07:00",
+                  "offPeak"
+                ],
+                [
+                  "19:00",
+                  "24:00",
+                  "offPeak"
+                ],
+                [
+                  "11:00",
+                  "17:00",
+                  "peak"
+                ]
+              ],
+              "else": "mid"
+            }
+          ]
+        }
+      ],
+      "prices": {
+        "currency": "CAD",
+        "label": "OEB, 2026-11-01",
+        "valid_until": "2027-10-31",
+        "rows": [
+          {
+            "band": "peak",
+            "price": 0.189
+          },
+          {
+            "band": "mid",
+            "price": 0.146
+          },
+          {
+            "band": "offPeak",
+            "price": 0.091
+          }
+        ]
+      },
+      "source": {
+        "official": true,
+        "name": "OEB, Electricity rates",
+        "url": "https://www.oeb.ca/consumer-information-and-protection/electricity-rates",
+        "doc": "internal notes",
+        "checked": "2026-11-29"
+      },
+      "review_by": "2027-10-15",
+      "note": "Winter 1 November to 30 April: on-peak Mon–Fri 7–11 and 17–19, mid-peak 11–17; summer the other way round; off-peak 19–7, weekends and holidays. Prices from 1 November 2026 to 31 October 2027; the OEB sets them once a year on 1 November (\"The Ontario Energy Board sets rates once a year on November 1.\"; Hydro One: \"Effective November 1, 2026 to October 31, 2027\")."
+    },
+    {
+      "id": "on_ulo",
+      "name": "ULO",
+      "label": "OEB",
+      "where": [
+        {
+          "cc": "CA",
+          "adm": "CA-ON"
+        }
+      ],
+      "holidays": "ontario",
+      "bands": [
+        "low",
+        "offPeak",
+        "mid",
+        "peak"
+      ],
+      "cheap_hours": "23:00–07:00",
+      "weekend_cheap": true,
+      "periods": [
+        {
+          "rows": [
+            {
+              "days": [
+                "weekend",
+                "holiday"
+              ],
+              "hours": [
+                [
+                  "00:00",
+                  "07:00",
+                  "low"
+                ],
+                [
+                  "23:00",
+                  "24:00",
+                  "low"
+                ]
+              ],
+              "else": "offPeak"
+            },
+            {
+              "days": [
+                "weekday"
+              ],
+              "hours": [
+                [
+                  "00:00",
+                  "07:00",
+                  "low"
+                ],
+                [
+                  "23:00",
+                  "24:00",
+                  "low"
+                ],
+                [
+                  "16:00",
+                  "21:00",
+                  "peak"
+                ]
+              ],
+              "else": "mid"
+            }
+          ]
+        }
+      ],
+      "prices": {
+        "currency": "CAD",
+        "label": "OEB, 2026-11-01",
+        "valid_until": "2027-10-31",
+        "rows": [
+          {
+            "band": "low",
+            "price": 0.037
+          },
+          {
+            "band": "peak",
+            "price": 0.377
+          },
+          {
+            "band": "mid",
+            "price": 0.146
+          },
+          {
+            "band": "offPeak",
+            "price": 0.091
+          }
+        ]
+      },
+      "source": {
+        "official": true,
+        "name": "OEB, Electricity rates",
+        "url": "https://www.oeb.ca/consumer-information-and-protection/electricity-rates",
+        "doc": "internal notes",
+        "checked": "2026-11-29"
+      },
+      "review_by": "2027-10-15",
+      "note": "23–7 every day ultra-low; on-peak Mon–Fri 16–21; weekends and holidays 7–23 \"Weekend Off-Peak\"; the other weekday hours mid-peak. Prices 3.7 / 9.1 / 14.6 / 37.7 ¢ from 1 November 2026 to 31 October 2027 (OEB; Hydro One, https://www.hydroone.com/rates-and-billing/rates-and-charges/electricity-pricing-and-costs, checked 29 November 2026)."
+    },
+    {
+      "id": "au_sharer_nsw",
+      "name": "Solar Sharer (NSW)",
+      "label": "Energy Made Easy",
+      "where": [
+        {
+          "cc": "AU",
+          "adm": "AU-NSW",
+          "auto": false
+        }
+      ],
+      "bands": [
+        "low",
+        "mid"
+      ],
+      "cheap_hours": "11:00–14:00",
+      "periods": [
+        {
+          "rows": [
+            {
+              "days": [
+                "all"
+              ],
+              "hours": [
+                [
+                  "11:00",
+                  "14:00",
+                  "low"
+                ]
+              ],
+              "else": "mid"
+            }
+          ]
+        }
+      ],
+      "prices": {
+        "rows": [
+          {
+            "band": "low",
+            "price": 0
+          }
+        ]
+      },
+      "valid_from": "2026-07-01",
+      "source": {
+        "official": true,
+        "name": "Energy Made Easy (AER), Solar Sharer Offer: what you need to know",
+        "url": "https://www.energymadeeasy.gov.au/hot-topics/solar-sharer-offer-what-you-need-to-know",
+        "doc": "internal notes",
+        "checked": "2026-11-29"
+      },
+      "review_by": "2027-05-15",
+      "note": "Three free hours every day, 11–14, from 1 July 2026: New South Wales and south-east Queensland (AER) and, by the QCA decision, regional Queensland too (tariff 12F, \"the same tariff structure, rates and conditions as the SSO determined by the AER for SEQ\"). \"Customers can receive up to 24 kWh of electricity per day free of charge during this period\"; above it the day rate. The regulated version has a peak 16–21 (44.456 c/kWh without GST) and a night rate; the app counts the other hours as the user's one price. Opt-in, advanced digital meter. The AER may adjust the offer from 1 July 2027. Cluster kappa (29 November 2026): Queensland has its own rule (au_sharer_qld, with the peak 16–21 of the QCA decision). Energy Made Easy (re-read 29 November 2026): \"the first 24 kilowatt-hours (kWh) of electricity you use is free\"; \"If you use more than this in the free period, the extra usage is charged at a set rate. That set rate will be the cheapest rate charged for usage at other times of the day.\"; \"Outside the free period: electricity is charged at elevated time-of-use rates (for example, peak, shoulder or off-peak)\". The hours of those rates in New South Wales were not opened (aer.gov.au refused the connection), so here only the free hours.",
+      "remark": "freeCap24"
+    },
+    {
+      "id": "au_sharer_qld",
+      "name": "Solar Sharer (QLD)",
+      "label": "Energy Made Easy, QCA",
+      "where": [
+        {
+          "cc": "AU",
+          "adm": "AU-QLD",
+          "auto": false
+        }
+      ],
+      "bands": [
+        "low",
+        "mid",
+        "peak"
+      ],
+      "cheap_hours": "11:00–14:00",
+      "periods": [
+        {
+          "rows": [
+            {
+              "days": [
+                "all"
+              ],
+              "hours": [
+                [
+                  "11:00",
+                  "14:00",
+                  "low"
+                ],
+                [
+                  "16:00",
+                  "21:00",
+                  "peak"
+                ]
+              ],
+              "else": "mid"
+            }
+          ]
+        }
+      ],
+      "prices": {
+        "rows": [
+          {
+            "band": "low",
+            "price": 0
+          }
+        ]
+      },
+      "valid_from": "2026-07-01",
+      "source": {
+        "official": true,
+        "name": "QCA, Solar sharer offer for regional Queensland, decision notice of 30 June 2026 (tariff 12F)",
+        "url": "https://www.qca.org.au/wp-content/uploads/2025/12/sso-final-determination-june-2026.pdf",
+        "doc": "internal notes",
+        "checked": "2026-11-29"
+      },
+      "review_by": "2027-05-15",
+      "note": "Queensland (south-east by the AER, regional by the QCA, the same structure). QCA, Table 1 (re-read 29 November 2026): \"The SSO includes a free usage period between 11 am and 2 pm. Customers can receive up to 24 kWh of electricity per day free of charge during this period.\"; \"Once a customer has consumed 24 kWh during the free usage period, any additional consumption between 11 am and 2 pm is charged at the day period rate.\"; \"Day period usage charge (2 pm – 4 pm and usage above the cap) 7.365 c/kWh\"; \"Peak period usage charge (4 pm – 9 pm) 44.456 c/kWh\"; \"Night period usage charge (all other times) 24.011 c/kWh\" (GST-exclusive); \"Tariff 12F adopts the same tariff structure, rates and conditions as the SSO determined by the AER for SEQ.\" Rows: free 11–14 (low), peak 16–21 (peak), the rest mid (the day period 14–16 is cheaper than the night, but both are the \"other hours\" here, so the summary stays the free hours). No prices in the app besides the free hours: retailers set their own SSO prices; the user types the peak price, or the one price counts for it too (core/tariff.dart). Since 29 November 2026 a rule of its own; before, au_sharer_nsw held in Queensland too (stored choices move, kPresetMoved).",
+      "remark": "freeCap24"
+    },
+    {
+      "id": "au_sharer_sa",
+      "name": "Solar Sharer (SA)",
+      "label": "Energy Made Easy",
+      "where": [
+        {
+          "cc": "AU",
+          "adm": "AU-SA",
+          "auto": false
+        }
+      ],
+      "bands": [
+        "low",
+        "mid"
+      ],
+      "cheap_hours": "12:00–15:00",
+      "periods": [
+        {
+          "rows": [
+            {
+              "days": [
+                "all"
+              ],
+              "hours": [
+                [
+                  "12:00",
+                  "15:00",
+                  "low"
+                ]
+              ],
+              "else": "mid"
+            }
+          ]
+        }
+      ],
+      "prices": {
+        "rows": [
+          {
+            "band": "low",
+            "price": 0
+          }
+        ]
+      },
+      "valid_from": "2026-07-01",
+      "source": {
+        "official": true,
+        "name": "Energy Made Easy (AER), Solar Sharer Offer: what you need to know",
+        "url": "https://www.energymadeeasy.gov.au/hot-topics/solar-sharer-offer-what-you-need-to-know",
+        "doc": "internal notes",
+        "checked": "2026-11-15"
+      },
+      "review_by": "2027-05-15",
+      "note": "Three free hours every day, 12–15 (South Australia), from 1 July 2026.",
+      "remark": "freeCap24"
+    },
+    {
+      "id": "au_midday_vic",
+      "name": "Midday Power Saver (VIC)",
+      "label": "Victoria State Government",
+      "where": [
+        {
+          "cc": "AU",
+          "adm": "AU-VIC",
+          "auto": false
+        }
+      ],
+      "bands": [
+        "low",
+        "mid"
+      ],
+      "cheap_hours": "11:00–14:00",
+      "periods": [
+        {
+          "rows": [
+            {
+              "days": [
+                "all"
+              ],
+              "hours": [
+                [
+                  "11:00",
+                  "14:00",
+                  "low"
+                ]
+              ],
+              "else": "mid"
+            }
+          ]
+        }
+      ],
+      "prices": {
+        "rows": [
+          {
+            "band": "low",
+            "price": 0
+          }
+        ]
+      },
+      "valid_from": "2026-10-01",
+      "valid_until": "2027-06-30",
+      "source": {
+        "official": true,
+        "name": "Victorian Government (Seniors Online), \"Turn sunshine into savings with the Midday Power Saver\"",
+        "url": "https://www.seniorsonline.vic.gov.au/news/turn-sunshine-savings-midday-power-saver",
+        "doc": "internal notes",
+        "checked": "2026-12-24"
+      },
+      "review_by": "2027-06-01",
+      "note": "Victoria's own offer: \"three hours of free electricity every day between 11am and 2pm\", \"from 1 October 2026\". Opt-in, so never chosen at once. update 3 (u3bron): 30 June 2027 is the end of the first tariff period, not of the offer: the Essential Services Commission's tariff schedule is titled \"Schedule 1: Victorian Midday Power Saver tariffs 1 October 2026 to 30 June 2027\" (22 May 2026, on energy.vic.gov.au; cited so by Energy Consumers Australia's submission, June 2026). From 2027-28 the Commission sets new tariffs each year (its technical paper, as indexed; energy.vic.gov.au itself still gave 403 on 21 November 2026). The premier's pages name no end date. valid_until stays 30 June 2027 on the careful side: after that the prices of the next period are unknown. The cap of 24 kWh a day is on the government page (as indexed), not read in full. Review before 1 June 2027: add the 2027-28 period once the Commission publishes it. Link check 24 December 2026: the premier's release was gone (404; the site was emptied after the change of government), so the source is now the Victorian Government's Seniors Online page: \"From Thursday 1 October 2026, eligible households can save money with Victoria's Midday Power Saver program. Access 3 hours of free electricity every day between 11 am and 2 pm.\" No end date there either."
+    },
+    {
+      "id": "us_pge_etouc",
+      "name": "PG&E E-TOU-C",
+      "label": "PG&E",
+      "where": [
+        {
+          "cc": "US",
+          "adm": "US-CA",
+          "auto": false
+        }
+      ],
+      "bands": [
+        "offPeak",
+        "peak"
+      ],
+      "cheap_hours": "21:00–16:00",
+      "periods": [
+        {
+          "rows": [
+            {
+              "days": [
+                "all"
+              ],
+              "hours": [
+                [
+                  "16:00",
+                  "21:00",
+                  "peak"
+                ]
+              ],
+              "else": "offPeak"
+            }
+          ]
+        }
+      ],
+      "prices": {
+        "currency": "USD",
+        "label": "PG&E, 2026-06-01",
+        "valid_until": "2026-12-31",
+        "rows": [
+          {
+            "band": "peak",
+            "months": [
+              6,
+              7,
+              8,
+              9
+            ],
+            "price": 0.5224
+          },
+          {
+            "band": "offPeak",
+            "months": [
+              6,
+              7,
+              8,
+              9
+            ],
+            "price": 0.3994
+          },
+          {
+            "band": "peak",
+            "price": 0.39757
+          },
+          {
+            "band": "offPeak",
+            "price": 0.36757
+          }
+        ]
+      },
+      "source": {
+        "name": "PG&E, Electric Schedule E-TOU-C (rates from 1 June 2026)",
+        "url": "https://www.pge.com/tariffs/assets/pdf/tariffbook/ELEC_SCHEDS_E-TOU-C.pdf",
+        "doc": "internal notes",
+        "checked": "2026-12-22"
+      },
+      "review_by": "2026-12-31",
+      "note": "Peak 16–21 every day; summer 1 June to 30 September. Only PG&E customers: never chosen at once. Fixer 38 (review 95): the prices hold until 31 December 2026: the CPUC approved an interim PG&E rate increase from January 2027 on 19 November 2026 (NBC Bay Area, \"CPUC approves PG&E 'interim' rate hike for 2027\", 19 November 2026: \"rates will go up about 3% in January\"). After that only the hours stay; add the 2027 prices from the tariff sheet once PG&E publishes them. Rules check 3 December 2026: the tariff sheet still shows the rates of Advice 7846-E/7921-E (effective 1 June 2026); no 2027 rates yet. The 2026 rates came with the Annual Electric True-Up (Advice 7797-E, filed 12-30-2025, effective 01-01-2026): the 2027 rates are expected the same way at the end of December 2026. Rules check 6 December 2026: the tariff sheet still shows Advice 7921-E (effective June 1, 2026) / 7846-E; no 2027 rates yet. Hours unchanged: \"Peak: 4:00 p.m. to 9:00 p.m. All days\". The prices end on 31 December 2026 (prices.valid_until), the hours stay. Rules check 10 December 2026: the tariff sheet (pdftotext) still shows Advice 7846-E / 7921-E, total usage $0.52240 / $0.39940 (summer) and $0.39757 / $0.36757 (winter); no 2027 rates yet. The prices end on 31 December 2026, the hours stay. Rules check 21 December 2026: tariff sheet (pdftotext) unchanged: Advice 7846-E / 7921-E, $0.52240 / $0.39940 and $0.39757 / $0.36757, \"Peak: 4:00 p.m. to 9:00 p.m. All days\"; review_by stays 31 December 2026 (not after prices.valid_until). Rules check 22 December 2026: tariff sheet (pdftotext) unchanged: Advice 7846-E (effective March 1, 2026) / 7921-E (effective June 1, 2026), $0.52240 / $0.39940 and $0.39757 / $0.36757, \"Peak: 4:00 p.m. to 9:00 p.m. All days\"; the 2027 Annual Electric True-Up rates are not on the sheet yet. No successor yet: the prices end on 31 December 2026, the hours stay."
+    },
+    {
+      "id": "nl_dubbel",
+      "name": "Dubbeltarief",
+      "label": "Stedin, Liander, Enexis Noord",
+      "where": [
+        {
+          "cc": "NL"
+        }
+      ],
+      "holidays": "nl",
+      "bands": [
+        "offPeak",
+        "peak"
+      ],
+      "cheap_hours": "23:00–07:00",
+      "weekend_cheap": true,
+      "proposal": true,
+      "periods": [
+        {
+          "rows": [
+            {
+              "days": [
+                "weekend",
+                "holiday"
+              ],
+              "else": "offPeak"
+            },
+            {
+              "days": [
+                "weekday"
+              ],
+              "hours": [
+                [
+                  "23:00",
+                  "24:00",
+                  "offPeak"
+                ],
+                [
+                  "00:00",
+                  "07:00",
+                  "offPeak"
+                ]
+              ],
+              "else": "peak"
+            }
+          ]
+        }
+      ],
+      "source": {
+        "name": "Stedin, Wanneer geldt het laagtarief; Liander",
+        "doc": "internal notes",
+        "checked": "2026-11-15",
+        "url": "https://www.stedin.net/klantenservice/veelgestelde-vragen/wanneer-geldt-het-laagtarief"
+      },
+      "review_by": "2027-05-02",
+      "note": "As most grid operators have it: working days 23:00–07:00, the weekend from Friday 23:00 to Monday 07:00, and the holidays; \"meestal\" (Liander: in some regions it differs). A proposal the user confirms. Enexis (own page, 4 December 2026): the same hours in Groningen, Drenthe and Overijssel; in Noord-Brabant and Limburg from 21:00 (nl_dubbel_zuid)."
+    },
+    {
+      "id": "nl_dubbel_zuid",
+      "name": "Dubbeltarief",
+      "label": "Enexis Zuid (Noord-Brabant, Limburg)",
+      "where": [
+        {
+          "cc": "NL"
+        }
+      ],
+      "holidays": "nl",
+      "bands": [
+        "offPeak",
+        "peak"
+      ],
+      "cheap_hours": "21:00–07:00",
+      "weekend_cheap": true,
+      "proposal": true,
+      "periods": [
+        {
+          "rows": [
+            {
+              "days": [
+                "weekend",
+                "holiday"
+              ],
+              "else": "offPeak"
+            },
+            {
+              "days": [
+                "weekday"
+              ],
+              "hours": [
+                [
+                  "21:00",
+                  "24:00",
+                  "offPeak"
+                ],
+                [
+                  "00:00",
+                  "07:00",
+                  "offPeak"
+                ]
+              ],
+              "else": "peak"
+            }
+          ]
+        }
+      ],
+      "source": {
+        "name": "Enexis, Slimme meter (schakeltijden kleinverbruik)",
+        "url": "https://www.enexis.nl/meter-en-meterkast/meter/slimme-meter",
+        "checked": "2026-12-04"
+      },
+      "review_by": "2027-05-02",
+      "note": "Enexis: \"Zuid-Nederland (Noord-Brabant, Limburg)\": daltarief working days 21:00-07:00; \"In het weekend en op feestdagen, de hele dag\" (1 January, Easter Monday, King's Day, Ascension Day, Whit Monday, Christmas). Some suppliers use other hours. A proposal the user confirms."
+    },
+    {
+      "id": "dk_net",
+      "name": "Nettarif",
+      "label": "DataHub",
+      "where": [],
+      "listed": false,
+      "bands": [
+        "offPeak",
+        "mid",
+        "peak"
+      ],
+      "cheap_hours": "00:00–06:00",
+      "periods": [
+        {
+          "rows": [
+            {
+              "days": [
+                "all"
+              ],
+              "hours": [
+                [
+                  "17:00",
+                  "21:00",
+                  "peak"
+                ],
+                [
+                  "00:00",
+                  "06:00",
+                  "offPeak"
+                ]
+              ],
+              "else": "mid"
+            }
+          ]
+        }
+      ],
+      "source": {
+        "name": "Energinet, Energi Data Service DatahubPricelist (CC BY 4.0); N1 press release via Ritzau",
+        "url": "https://api.energidataservice.dk/dataset/DatahubPricelist",
+        "doc": "internal notes",
+        "checked": "2026-11-24"
+      },
+      "review_by": "2027-03-01",
+      "note": "Denmark's grid tariff (not a contract the user picks): almost every grid company charges per hour, highest 17–21, lowest 0–6. What the \"Don't know\" answer (tariefWeetNiet) means there; the grid company's own file (CDN) goes first. Research of 24 November 2026 (01-correcties-app.json): the hours are confirmed by the DatahubPricelist and N1's press release (https://via.ritzau.dk/pressemeddelelse/15176319/n1-overgar-til-vintertariffer-1-oktober-brug-strommen-uden-for-myldretiden-og-fa-en-billigere-elregning): Tarifmodel 3.0, 00–06 low, 06–17 high, 17–21 peak, 21–24 high; winter October–March. Unchanged. Winter and summer change only the price per hour (N1: 06–17 summer 16 øre, winter 33 øre, research file controle-2026-10-25/se-no-fi-ee-dk.md), not the hours; this preset stores hours and no prices, so it has one period for the whole year."
+    },
+    {
+      "id": "hu_a2",
+      "name": "A2 (csúcs/völgy)",
+      "label": "4/2011. (I. 31.) NFM rendelet",
+      "where": [
+        {
+          "cc": "HU",
+          "auto": false
+        }
+      ],
+      "bands": [
+        "offPeak",
+        "peak"
+      ],
+      "cheap_hours": "23:00–06:00",
+      "weekend_cheap": false,
+      "periods": [
+        {
+          "rows": [
+            {
+              "days": [
+                "holiday"
+              ],
+              "else": "offPeak"
+            },
+            {
+              "days": [
+                "sun"
+              ],
+              "else": "offPeak"
+            },
+            {
+              "days": [
+                "weekday",
+                "sat"
+              ],
+              "months": [
+                4,
+                5,
+                6,
+                7,
+                8,
+                9
+              ],
+              "hours": [
+                [
+                  "00:00",
+                  "07:00",
+                  "offPeak"
+                ],
+                [
+                  "23:00",
+                  "24:00",
+                  "offPeak"
+                ]
+              ],
+              "else": "peak"
+            },
+            {
+              "days": [
+                "weekday",
+                "sat"
+              ],
+              "months": [
+                11,
+                12,
+                1,
+                2
+              ],
+              "hours": [
+                [
+                  "00:00",
+                  "06:00",
+                  "offPeak"
+                ],
+                [
+                  "22:00",
+                  "24:00",
+                  "offPeak"
+                ]
+              ],
+              "else": "peak"
+            },
+            {
+              "days": [
+                "weekday",
+                "sat"
+              ],
+              "months": [
+                3,
+                10
+              ],
+              "hours": [
+                [
+                  "00:00",
+                  "06:00",
+                  "offPeak"
+                ],
+                [
+                  "23:00",
+                  "24:00",
+                  "offPeak"
+                ]
+              ],
+              "else": "peak"
+            }
+          ]
+        }
+      ],
+      "source": {
+        "name": "4/2011. (I. 31.) NFM rendelet, 1. melléklet (net.jogtar.hu, hatály 2026.VIII.29.–)",
+        "url": "https://net.jogtar.hu/jogszabaly?docid=a1100004.nfm",
+        "doc": "internal notes",
+        "checked": "2026-11-29",
+        "official": true
+      },
+      "review_by": "2027-06-01",
+      "note": "Annex 1: völgyidőszak \"22–06 óra között\" (téli időszámítás) and \"23–07 óra között\" (nyári időszámítás); \"Nem munkanapnak számító napokon a csúcsidőszak is völgyidőszaknak minősül.\" Summer time (nyári időszámítás) runs from the last Sunday of March to the last Sunday of October (EU Directive 2000/84/EC). So April–September use 23–07, November–February 22–06; in March and October, which hold both clock times, only 23–06 is cheap in both (the safe side). Holidays: the set \"hu\" (Mt. 102. §, munkaszüneti nap), off-peak all day. Whether Saturday is a non-working day (\"nem munkanap\") was not confirmed, so Saturday counts as a working day here (the safe side; rule book import of 29 November 2026): check with the supplier. Only with an A2 meter; the regulated price holds up to 2523 kWh a year per tariff.",
+      "holidays": "hu"
+    },
+    {
+      "id": "hr_bijeli",
+      "name": "Bijeli (VT/NT)",
+      "label": "HEP Elektra",
+      "where": [
+        {
+          "cc": "HR",
+          "auto": false
+        }
+      ],
+      "bands": [
+        "offPeak",
+        "peak"
+      ],
+      "cheap_hours": "22:00–07:00",
+      "weekend_cheap": false,
+      "periods": [
+        {
+          "rows": [
+            {
+              "days": [
+                "all"
+              ],
+              "months": [
+                4,
+                5,
+                6,
+                7,
+                8,
+                9
+              ],
+              "hours": [
+                [
+                  "00:00",
+                  "08:00",
+                  "offPeak"
+                ],
+                [
+                  "22:00",
+                  "24:00",
+                  "offPeak"
+                ]
+              ],
+              "else": "peak"
+            },
+            {
+              "days": [
+                "all"
+              ],
+              "months": [
+                11,
+                12,
+                1,
+                2
+              ],
+              "hours": [
+                [
+                  "00:00",
+                  "07:00",
+                  "offPeak"
+                ],
+                [
+                  "21:00",
+                  "24:00",
+                  "offPeak"
+                ]
+              ],
+              "else": "peak"
+            },
+            {
+              "days": [
+                "all"
+              ],
+              "months": [
+                3,
+                10
+              ],
+              "hours": [
+                [
+                  "00:00",
+                  "07:00",
+                  "offPeak"
+                ],
+                [
+                  "22:00",
+                  "24:00",
+                  "offPeak"
+                ]
+              ],
+              "else": "peak"
+            }
+          ]
+        }
+      ],
+      "source": {
+        "name": "HEP Elektra, Tarifne stavke kućanstvo (01.11.2024–31.10.2025)",
+        "url": "https://www.hep.hr/elektra/UserDocsImages/dokumenti/tarife/kucanstvo/Tarifne_stavke_kucanstvo_od%2001-11-2024%20do%2031-10-2025.pdf",
+        "checked": "2026-12-05",
+        "official": true
+      },
+      "review_by": "2027-06-01",
+      "note": "\"zimsko računanje vremena: VT od 7-21 sat, NT od 21-7 sati, ljetno računanje vremena: VT od 8-22 sata, NT od 22-8 sati.\" Summer time runs from the last Sunday of March to the last Sunday of October (EU Directive 2000/84/EC), so April–September use 22–08, November–February 21–07; in March and October only 22–07 is cheap in both (the safe side). Only with a two-rate meter (Bijeli tarifni model)."
+    },
+    {
+      "id": "ee_vork2",
+      "name": "Võrk 2",
+      "label": "Elektrilevi",
+      "where": [
+        {
+          "cc": "EE",
+          "auto": false
+        }
+      ],
+      "bands": [
+        "offPeak",
+        "peak"
+      ],
+      "cheap_hours": "22:00–07:00",
+      "weekend_cheap": true,
+      "periods": [
+        {
+          "rows": [
+            {
+              "days": [
+                "holiday"
+              ],
+              "else": "offPeak"
+            },
+            {
+              "days": [
+                "weekend"
+              ],
+              "else": "offPeak"
+            },
+            {
+              "days": [
+                "weekday"
+              ],
+              "hours": [
+                [
+                  "00:00",
+                  "07:00",
+                  "offPeak"
+                ],
+                [
+                  "22:00",
+                  "24:00",
+                  "offPeak"
+                ]
+              ],
+              "else": "peak"
+            }
+          ]
+        }
+      ],
+      "source": {
+        "name": "Elektrilevi, võrguteenuse hinnakiri (kehtib alates 1. juuni 2026)",
+        "url": "https://public-docs.elektrilevi.ee/2/7/vorguteenuse_kehtiv_hinnakiri_71ed51b53d.pdf",
+        "doc": "internal notes",
+        "checked": "2026-11-29"
+      },
+      "review_by": "2027-03-01",
+      "note": "\"Päevahind … kehtib esmaspäevast reedeni, v.a riiklik püha kell 7.00-22.00\"; \"Ööhind … kehtib tööpäevadel kell 22.00-7.00 ja laupäevadel, pühapäeval ning riiklikul pühal\". Grid fee Võrk 2: day 6.07, night 3.51 c/kWh excl. VAT; the same in the price list from 1 February 2027 (https://public-docs.elektrilevi.ee/2/7/vorguteenuse_hinnakiri_alates_01_02_2027_0bdb09e311.pdf). Only Elektrilevi (the largest grid company), not other grid companies. Holidays: the set \"ee\" (PTS § 2), night price all day.",
+      "holidays": "ee"
+    },
+    {
+      "id": "no_elvia",
+      "name": "Nettleie dag/natt",
+      "label": "Elvia",
+      "where": [
+        {
+          "cc": "NO",
+          "auto": false
+        }
+      ],
+      "bands": [
+        "offPeak",
+        "peak"
+      ],
+      "cheap_hours": "22:00–06:00",
+      "weekend_cheap": true,
+      "periods": [
+        {
+          "rows": [
+            {
+              "days": [
+                "holiday"
+              ],
+              "else": "offPeak"
+            },
+            {
+              "days": [
+                "weekend"
+              ],
+              "else": "offPeak"
+            },
+            {
+              "days": [
+                "weekday"
+              ],
+              "hours": [
+                [
+                  "00:00",
+                  "06:00",
+                  "offPeak"
+                ],
+                [
+                  "22:00",
+                  "24:00",
+                  "offPeak"
+                ]
+              ],
+              "else": "peak"
+            }
+          ]
+        }
+      ],
+      "source": {
+        "name": "Elvia, Nettleiepriser for privatkunder (Priser 2026)",
+        "url": "https://www.elvia.no/nettleie/alt-om-nettleiepriser/nettleie-pris/",
+        "doc": "internal notes",
+        "checked": "2026-12-05"
+      },
+      "review_by": "2027-03-01",
+      "note": "Energiledd (read 5 December 2026): Dag \"Hverdager fra 06:00 til 22:00\" 46.40 øre/kWh; Natt og helg \"Hverdager fra 22:00 til 06:00\" 31.40 øre/kWh, incl. taxes; Helg is \"Lørdag og søndag samt helligdager\". Only Elvia (the largest grid company); other grid companies set their own hours, so never chosen at once. Holidays: the set \"no\" (helligdagsloven § 2). No price stored: the grid fee only, not the power price. Link check 24 December 2026: the page moved (nettleie-pris); the hours and \"Lørdag og søndag samt helligdager\" are the same; the prices were not readable by script, so \"checked\" stays.",
+      "holidays": "no"
+    },
+    {
+      "id": "md_zi_noapte",
+      "name": "Prețuri diferențiate (zi/noapte)",
+      "label": "Premier Energy",
+      "where": [
+        {
+          "cc": "MD",
+          "auto": false
+        }
+      ],
+      "bands": [
+        "offPeak",
+        "peak"
+      ],
+      "cheap_hours": "23:00–07:00",
+      "periods": [
+        {
+          "rows": [
+            {
+              "days": [
+                "all"
+              ],
+              "hours": [
+                [
+                  "00:00",
+                  "07:00",
+                  "offPeak"
+                ],
+                [
+                  "23:00",
+                  "24:00",
+                  "offPeak"
+                ]
+              ],
+              "else": "peak"
+            }
+          ]
+        }
+      ],
+      "source": {
+        "name": "Premier Energy, Informații privind prețurile diferențiate",
+        "url": "https://premierenergy.md/informatii-privind-preturile-diferentiate/",
+        "doc": "internal notes",
+        "checked": "2026-11-29"
+      },
+      "review_by": "2027-05-01",
+      "note": "Approved by ANRE, \"au intrat în vigoare în data de 2 aprilie 2026\". \"Interval orar cu preț redus (23:00 – 07:00)\": 294 bani/kWh; \"(7:00 – 23:00)\": 375 bani/kWh (joasă tensiune), the same in winter and summer. Optional, needs a meter that records per interval; 12 months before switching back (Legea Nr. 164 din 26.06.2025). Page of the largest supplier; the northern supplier not checked."
+    },
+    {
+      "id": "mk_nt",
+      "name": "Висока/ниска тарифа",
+      "label": "EVN Home",
+      "where": [
+        {
+          "cc": "MK"
+        }
+      ],
+      "bands": [
+        "offPeak",
+        "peak"
+      ],
+      "cheap_hours": "13:00–15:00, 22:00–07:00",
+      "periods": [
+        {
+          "rows": [
+            {
+              "days": [
+                "sun"
+              ],
+              "else": "offPeak"
+            },
+            {
+              "days": [
+                "weekday",
+                "sat"
+              ],
+              "hours": [
+                [
+                  "00:00",
+                  "07:00",
+                  "offPeak"
+                ],
+                [
+                  "13:00",
+                  "15:00",
+                  "offPeak"
+                ],
+                [
+                  "22:00",
+                  "24:00",
+                  "offPeak"
+                ]
+              ],
+              "else": "peak"
+            }
+          ]
+        }
+      ],
+      "source": {
+        "name": "EVN Home, Фактури (Invoices)",
+        "url": "https://www.evn.mk/Invoices.aspx",
+        "doc": "internal notes",
+        "checked": "2026-11-29"
+      },
+      "review_by": "2027-03-01",
+      "note": "\"Ниската тарифа е од 13:00 до 15:00 часот и од 22:00 до 07:00 часот секој ден, како и од 22:00 часот (сабота) до 07:00 часот (понеделник) преку викенд.\" Low tariff 2.1893 den/kWh; high-tariff use is billed in blocks per 30 days (0–210, 211–630, 631–1050, above 1051 kWh: 4.7074 to 19.1904 den), so shifting to low hours also lowers the block (https://www.evn.mk/AboutInvoices/TariffSystem.aspx). Universal supplier, prices set by the regulator (ERC)."
+    },
+    {
+      "id": "th_tou",
+      "name": "TOU 1.3",
+      "label": "ERC, MEA",
+      "where": [
+        {
+          "cc": "TH",
+          "auto": false
+        }
+      ],
+      "bands": [
+        "offPeak",
+        "peak"
+      ],
+      "cheap_hours": "22:00–09:00",
+      "weekend_cheap": true,
+      "periods": [
+        {
+          "rows": [
+            {
+              "days": [
+                "holiday"
+              ],
+              "else": "offPeak"
+            },
+            {
+              "days": [
+                "sat",
+                "sun"
+              ],
+              "else": "offPeak"
+            },
+            {
+              "days": [
+                "weekday"
+              ],
+              "hours": [
+                [
+                  "09:00",
+                  "22:00",
+                  "peak"
+                ]
+              ],
+              "else": "offPeak"
+            }
+          ]
+        }
+      ],
+      "prices": {
+        "currency": "THB",
+        "label": "MEA and PEA base rate, without Ft and 7% VAT",
+        "rows": [
+          {
+            "band": "peak",
+            "price": 5.7982
+          },
+          {
+            "band": "offPeak",
+            "price": 2.6369
+          }
+        ]
+      },
+      "source": {
+        "name": "MEA, Off-peak days (ERC announcement on TOU periods, 7 April 2023)",
+        "url": "https://www.mea.or.th/electricity/electricity-tariffs/off-peak",
+        "doc": "internal notes",
+        "checked": "2026-11-29"
+      },
+      "review_by": "2027-06-01",
+      "note": "ERC: Peak \"09.00 นาฬิกา ถึง 22.00 นาฬิกา ในวันจันทร์ถึงวันศุกร์\"; Off-Peak 22:00–09:00 on weekdays and all day on Saturday, Sunday, Labour Day and ordinary public holidays (not Royal Ploughing Day, substitute days or extra days off). Holidays: the set \"th\" (MEA list of off-peak days, 2026 only). PEA customers have their own preset th_tou_pea (set \"th_pea\"), because PEA published its 2570 (2027) calendar before MEA did. Prices: MEA 1.3.2 (below 12 kV), without Ft and 7% VAT (https://www.mea.or.th/our-services/service-rates/other/D5xEaEwgU). PEA charges the same: tariff 1.2.2 (below 22 kV) peak 5.7982, off-peak 2.6369, and \"Monthly Electricity Charge is composed of the electricity tariffs which has mentioned above, Automatic Tariff Adjustment Mechanism (Ft), and VAT\" (https://www.pea.co.th/sites/default/files/documents/tariff/EN_Electricity_Tariffs_May_2023.pdf, opened 4 December 2026). So the price is the base rate in the whole country. Opt-in, needs a TOU meter.",
+      "holidays": "th"
+    },
+    {
+      "id": "th_tou_pea",
+      "name": "TOU 1.2.2",
+      "label": "ERC, PEA",
+      "where": [
+        {
+          "cc": "TH",
+          "auto": false
+        }
+      ],
+      "bands": [
+        "offPeak",
+        "peak"
+      ],
+      "cheap_hours": "22:00–09:00",
+      "weekend_cheap": true,
+      "periods": [
+        {
+          "rows": [
+            {
+              "days": [
+                "holiday"
+              ],
+              "else": "offPeak"
+            },
+            {
+              "days": [
+                "sat",
+                "sun"
+              ],
+              "else": "offPeak"
+            },
+            {
+              "days": [
+                "weekday"
+              ],
+              "hours": [
+                [
+                  "09:00",
+                  "22:00",
+                  "peak"
+                ]
+              ],
+              "else": "offPeak"
+            }
+          ]
+        }
+      ],
+      "prices": {
+        "currency": "THB",
+        "label": "PEA base rate, without Ft and 7% VAT",
+        "rows": [
+          {
+            "band": "peak",
+            "price": 5.7982
+          },
+          {
+            "band": "offPeak",
+            "price": 2.6369
+          }
+        ]
+      },
+      "source": {
+        "name": "PEA, ปฏิทินวัน Off Peak อัตรา TOU 2570 / 2027; PEA Electricity Tariffs (May 2023), 1.2.2",
+        "url": "https://www.pea.co.th/announcements/off-peak-calendar",
+        "doc": "internal notes",
+        "checked": "2026-12-22"
+      },
+      "review_by": "2027-06-01",
+      "note": "ERC (announcement of 7 April 2023, printed on PEA's calendar): Peak 09:00–22:00 Monday to Friday; Off-Peak 22:00–09:00 on weekdays and all day on Saturday, Sunday and the days of PEA's off-peak calendar. Holidays: the set \"th_pea\" (PEA calendars 2569 and 2570). Prices: PEA tariff 1.2.2 (below 22 kV) peak 5.7982, off-peak 2.6369, \"Monthly Electricity Charge is composed of the electricity tariffs which has mentioned above, Automatic Tariff Adjustment Mechanism (Ft), and VAT\" (https://www.pea.co.th/sites/default/files/documents/tariff/EN_Electricity_Tariffs_May_2023.pdf, opened 4 December 2026). PEA serves all of Thailand except Bangkok, Nonthaburi and Samut Prakan (MEA: preset th_tou). Opt-in, needs a TOU meter.",
+      "holidays": "th_pea"
+    },
+    {
+      "id": "my_tou",
+      "name": "ToU (domestic)",
+      "label": "TNB",
+      "where": [
+        {
+          "cc": "MY",
+          "not_towns": [
+            "Kuching",
+            "Miri",
+            "Sibu",
+            "Bintulu",
+            "Kota Kinabalu",
+            "Sandakan",
+            "Tawau",
+            "Lahad Datu",
+            "Marudi",
+            "Serian",
+            "Bau",
+            "Niah",
+            "Sri Aman",
+            "Sarikei",
+            "Limbang",
+            "Betong",
+            "Sibu Jaya",
+            "Mukah",
+            "Kapit",
+            "Tatau",
+            "Sebauh",
+            "Beluru",
+            "Siburan",
+            "Lundu",
+            "Lawas",
+            "Tebedu",
+            "Kanowit",
+            "Simunjan",
+            "Belaga",
+            "Dalat",
+            "Maradong",
+            "Selangau",
+            "Daro",
+            "Saratok",
+            "Pakan",
+            "Julau",
+            "Engkilili",
+            "Pusa",
+            "Matu",
+            "Sebuyau",
+            "Kota Samarahan",
+            "Spaoh",
+            "Song",
+            "Pantu",
+            "Lubok Antu",
+            "Balingian",
+            "Binatang",
+            "Debak",
+            "Sematan",
+            "Nanga Medamit",
+            "Sundar",
+            "Roban",
+            "Oya",
+            "Long Lama",
+            "Maludam",
+            "Long Bedian",
+            "Budu",
+            "Lingga",
+            "Trusan",
+            "Data Kakus",
+            "Nanga Merit",
+            "Igan",
+            "Belawai",
+            "Mulu",
+            "Kuala Baram",
+            "Kampung Kuala Matu",
+            "Metro City New Township",
+            "Bekenu",
+            "Empaong",
+            "Batu Niah",
+            "Putatan",
+            "Donggongon",
+            "Keningau",
+            "Semporna",
+            "Bandar Labuan",
+            "Sipitang",
+            "Petagas",
+            "Kudat",
+            "Bandar Nabawan",
+            "Tambunan",
+            "Kuala Penyu",
+            "Ranau",
+            "Papar",
+            "Beaufort",
+            "Kinarut",
+            "Kampung Kunak",
+            "Kota Belud",
+            "Kobang",
+            "Kampung Kundassang",
+            "Kinabatangan",
+            "Taman Rajawali",
+            "Bandau",
+            "Bongawan",
+            "Tenom",
+            "Kampong Menumbok",
+            "Inanam",
+            "Beluran",
+            "Wallace Bay",
+            "Kampong Indarasabak",
+            "Eburu",
+            "Kg Ramayah",
+            "Labuan"
+          ],
+          "not_adm": [
+            "MY-12",
+            "MY-13",
+            "MY-15"
+          ],
+          "auto": false
+        }
+      ],
+      "valid_from": "2025-07-01",
+      "bands": [
+        "offPeak",
+        "peak"
+      ],
+      "cheap_hours": "22:00–14:00",
+      "weekend_cheap": true,
+      "periods": [
+        {
+          "rows": [
+            {
+              "days": [
+                "sat",
+                "sun"
+              ],
+              "else": "offPeak"
+            },
+            {
+              "days": [
+                "weekday"
+              ],
+              "hours": [
+                [
+                  "14:00",
+                  "22:00",
+                  "peak"
+                ]
+              ],
+              "else": "offPeak"
+            }
+          ]
+        }
+      ],
+      "source": {
+        "name": "myTNB, Tariff (Time of Use)",
+        "url": "https://www.mytnb.com.my/tariff",
+        "doc": "internal notes",
+        "checked": "2026-11-29"
+      },
+      "review_by": "2027-06-01",
+      "note": "TNB: \"On Monday to Friday Peak : 2 PM to 10 PM Off-Peak : 10 PM to 2 PM On Saturday and Sunday Off-Peak throughout the day (24 hours)\" plus 15 selected public holidays (no Malaysian holiday set in the app: counted as working days). Peninsular Malaysia only (TNB): not in the towns of Sabah (SESB) and Sarawak (Sarawak Energy), deelgebieden.md. Voluntary, smart meter needed. Energy charge peak 28.52 / off-peak 24.43 sen up to 1,500 kWh (TNB news clip of The Sun, 4 Jul 2025): no prices given here. Cluster kappa (29 November 2026): also not in the villages of Sarawak, Sabah and Labuan in the app."
+    },
+    {
+      "id": "lk_tou",
+      "name": "Domestic Time of Use",
+      "label": "PUCSL",
+      "where": [
+        {
+          "cc": "LK",
+          "auto": false
+        }
+      ],
+      "bands": [
+        "offPeak",
+        "mid",
+        "peak"
+      ],
+      "cheap_hours": "22:30–05:30",
+      "periods": [
+        {
+          "rows": [
+            {
+              "days": [
+                "all"
+              ],
+              "hours": [
+                [
+                  "05:30",
+                  "18:30",
+                  "mid"
+                ],
+                [
+                  "18:30",
+                  "22:30",
+                  "peak"
+                ]
+              ],
+              "else": "offPeak"
+            }
+          ]
+        }
+      ],
+      "prices": {
+        "currency": "LKR",
+        "label": "PUCSL, tariff of 11 May 2026 (kept 10 Nov 2026)",
+        "valid_until": "2026-12-31",
+        "rows": [
+          {
+            "band": "peak",
+            "price": 106.0
+          },
+          {
+            "band": "mid",
+            "price": 47.0
+          },
+          {
+            "band": "offPeak",
+            "price": 33.0
+          }
+        ]
+      },
+      "source": {
+        "name": "PUCSL, Approved tariff table May 2026 (Annex 2)",
+        "url": "https://www.pucsl.gov.lk/wp-content/uploads/2026/05/Annex-2-Approved-Tariff-Tabel_May-2026.pdf",
+        "doc": "internal notes",
+        "checked": "2026-12-22",
+        "official": true
+      },
+      "review_by": "2026-12-31",
+      "note": "\"Domestic Time Of Use Peak [18:30 to 22:30] ... 106.00 Day [05:30 to 18:30] ... 47.00 Off Peak [22:30 to 05:30] 33.00\", fixed charge LKR 2,500 a month. PUCSL decision of November 2026: \"the Commission has decided to continue with the existing end-user electricity tariffs\" for Q4 2026; tariffs are reviewed every quarter. Optional, on request. Rules check 6 December 2026: PUCSL (July 2026): \"the Commission has decided to continue with the existing end-user electricity tariffs, until the next revision.\" Q4 outcome not certain: the prices still end on 31 December 2026 (prices.valid_until), the hours stay. Rules check 10 December 2026: Annex 2 (pdftotext) still reads Domestic Time Of Use 106.00 / 47.00 / 33.00 and fixed charge 2,500.00; the newest decision on the PUCSL page is \"Full Decision on Electricity Tariffs November 2026\". No Q1 2027 decision found. The prices end on 31 December 2026, the hours stay. Rules check 22 December 2026: the newest PUCSL tariff decision is still \"Full Decision on Electricity Tariffs November 2026\" (\"Effective from November 10, 2026\", \"the Commission has decided to continue with the existing end-user electricity tariffs\" for the 4th quarter of 2026); no proposal or decision for the 1st quarter of 2027 on pucsl.gov.lk. No successor yet: the prices end on 31 December 2026, the hours stay."
+    },
+    {
+      "id": "mn_2rate",
+      "name": "2 тарифт тоолуур",
+      "label": "ERC Mongolia",
+      "where": [
+        {
+          "cc": "MN",
+          "auto": false
+        }
+      ],
+      "bands": [
+        "offPeak",
+        "peak"
+      ],
+      "cheap_hours": "21:00–06:00",
+      "periods": [
+        {
+          "rows": [
+            {
+              "days": [
+                "all"
+              ],
+              "hours": [
+                [
+                  "06:00",
+                  "21:00",
+                  "peak"
+                ]
+              ],
+              "else": "offPeak"
+            }
+          ]
+        }
+      ],
+      "source": {
+        "name": "ERC Mongolia, Үнэ тариф (resolutions No. 350–355, approved 29 May 2026, in force 5 Jun 2026)",
+        "url": "https://erc.gov.mn/tariffs",
+        "doc": "internal notes",
+        "checked": "2026-12-03",
+        "official": true
+      },
+      "valid_from": "2026-06-05",
+      "review_by": "2027-06-01",
+      "note": "Households, two-rate meter: \"Өдрийн хэрэглээ /06.00-21.00 цаг/\" and \"Орой, шөнийн хэрэглээ /21.00-06.00 цаг/\"; hours by the meter's clock. Prices differ per region and per monthly block (up to 150, 151–300, above 300 kWh), so none here. Western region: single rate only."
+    },
+    {
+      "id": "mn_3rate",
+      "name": "3 тарифт тоолуур",
+      "label": "ERC Mongolia",
+      "where": [
+        {
+          "cc": "MN",
+          "auto": false
+        }
+      ],
+      "bands": [
+        "offPeak",
+        "mid",
+        "peak"
+      ],
+      "cheap_hours": "21:00–06:00",
+      "periods": [
+        {
+          "rows": [
+            {
+              "days": [
+                "all"
+              ],
+              "hours": [
+                [
+                  "06:00",
+                  "17:00",
+                  "mid"
+                ],
+                [
+                  "17:00",
+                  "21:00",
+                  "peak"
+                ]
+              ],
+              "else": "offPeak"
+            }
+          ]
+        }
+      ],
+      "source": {
+        "name": "ERC Mongolia, Үнэ тариф (resolutions No. 350–355, approved 29 May 2026, in force 5 Jun 2026)",
+        "url": "https://erc.gov.mn/tariffs",
+        "doc": "internal notes",
+        "checked": "2026-12-03",
+        "official": true
+      },
+      "valid_from": "2026-06-05",
+      "review_by": "2027-06-01",
+      "note": "Households, three-rate meter: day 06.00–17.00, evening 17.00–21.00 (dearest), night 21.00–06.00 (cheapest, about half the day price); hours by the meter's clock. Businesses and EV charging stations have evening 17–22 and night 22–06: not this preset. Prices per region and block, not given here."
+    },
+    {
+      "id": "kh_solar_night",
+      "name": "Night tariff for solar users",
+      "label": "EAC",
+      "where": [
+        {
+          "cc": "KH",
+          "auto": false
+        }
+      ],
+      "bands": [
+        "offPeak",
+        "peak"
+      ],
+      "cheap_hours": "21:00–07:00",
+      "periods": [
+        {
+          "rows": [
+            {
+              "days": [
+                "all"
+              ],
+              "hours": [
+                [
+                  "07:00",
+                  "21:00",
+                  "peak"
+                ]
+              ],
+              "else": "offPeak"
+            }
+          ]
+        }
+      ],
+      "prices": {
+        "currency": "KHR",
+        "label": "EAC, decision 032 SR.26 (2026)",
+        "valid_until": "2026-12-31",
+        "rows": [
+          {
+            "band": "offPeak",
+            "price": 480
+          }
+        ]
+      },
+      "source": {
+        "name": "EAC Cambodia, decision 032 SR.26 on EDC consumer tariffs 2026 (17 provinces), point 10",
+        "url": "https://eac.gov.kh/uploads/tariff_decides/2026/032_%E1%9E%9F%E1%9E%9A_26_Decision_on_consumer_tariff_for_EDC_2026_17_province_20260205074557.pdf",
+        "doc": "internal notes",
+        "checked": "2026-12-22",
+        "official": true
+      },
+      "review_by": "2026-12-31",
+      "note": "Point 10 (Khmer scan, read on page 4 of 17): farmers, agricultural users and users with a solar power system who use power at night from 21:00 to 07:00 pay 480 riel/kWh on the public LV network. Day: the normal household blocks (380 / 480 / 610 / 730 riel by monthly kWh, point 9.1). EDC network in 17 provinces incl. Phnom Penh; private licensees have their own decision (034 SR.26), not read. Rules check 10 December 2026: the EAC list of tariff decisions (eac.gov.kh/document/tariffdecidelist) still ends with the 2026 decisions of 5 February 2026 (031-039 SR.26); no 2027 decision yet. The PDF is a scan without a text layer: the 480 riel was not re-read this time. The price ends on 31 December 2026, the hours stay. Rules check 22 December 2026: the EAC list of tariff decisions (eac.gov.kh/document/tariffdecidelist) still ends with the 2026 decisions (031-039 SR.26 of 5 February 2026); no 2027 decision. No successor yet: the price ends on 31 December 2026, the hours stay."
+    },
+    {
+      "id": "za_eskom_homeflex",
+      "name": "Eskom Homeflex",
+      "label": "Eskom",
+      "where": [
+        {
+          "cc": "ZA",
+          "auto": false
+        }
+      ],
+      "bands": [
+        "offPeak",
+        "mid",
+        "peak"
+      ],
+      "cheap_hours": "22:00–06:00",
+      "weekend_cheap": false,
+      "periods": [
+        {
+          "rows": [
+            {
+              "days": [
+                "weekday"
+              ],
+              "months": [
+                6,
+                7,
+                8
+              ],
+              "hours": [
+                [
+                  "00:00",
+                  "06:00",
+                  "offPeak"
+                ],
+                [
+                  "06:00",
+                  "08:00",
+                  "peak"
+                ],
+                [
+                  "17:00",
+                  "20:00",
+                  "peak"
+                ],
+                [
+                  "22:00",
+                  "24:00",
+                  "offPeak"
+                ]
+              ],
+              "else": "mid"
+            },
+            {
+              "days": [
+                "weekday"
+              ],
+              "months": [
+                9,
+                10,
+                11,
+                12,
+                1,
+                2,
+                3,
+                4,
+                5
+              ],
+              "hours": [
+                [
+                  "00:00",
+                  "06:00",
+                  "offPeak"
+                ],
+                [
+                  "07:00",
+                  "09:00",
+                  "peak"
+                ],
+                [
+                  "18:00",
+                  "21:00",
+                  "peak"
+                ],
+                [
+                  "22:00",
+                  "24:00",
+                  "offPeak"
+                ]
+              ],
+              "else": "mid"
+            },
+            {
+              "days": [
+                "sat"
+              ],
+              "months": [
+                6,
+                7,
+                8
+              ],
+              "hours": [
+                [
+                  "07:00",
+                  "12:00",
+                  "mid"
+                ],
+                [
+                  "17:00",
+                  "19:00",
+                  "mid"
+                ]
+              ],
+              "else": "offPeak"
+            },
+            {
+              "days": [
+                "sat"
+              ],
+              "months": [
+                9,
+                10,
+                11,
+                12,
+                1,
+                2,
+                3,
+                4,
+                5
+              ],
+              "hours": [
+                [
+                  "07:00",
+                  "12:00",
+                  "mid"
+                ],
+                [
+                  "18:00",
+                  "20:00",
+                  "mid"
+                ]
+              ],
+              "else": "offPeak"
+            },
+            {
+              "days": [
+                "sun"
+              ],
+              "months": [
+                6,
+                7,
+                8
+              ],
+              "hours": [
+                [
+                  "17:00",
+                  "19:00",
+                  "mid"
+                ]
+              ],
+              "else": "offPeak"
+            },
+            {
+              "days": [
+                "sun"
+              ],
+              "months": [
+                9,
+                10,
+                11,
+                12,
+                1,
+                2,
+                3,
+                4,
+                5
+              ],
+              "hours": [
+                [
+                  "18:00",
+                  "20:00",
+                  "mid"
+                ]
+              ],
+              "else": "offPeak"
+            }
+          ]
+        }
+      ],
+      "prices": {
+        "currency": "ZAR",
+        "label": "Eskom, 2026-04-01",
+        "valid_until": "2027-03-31",
+        "rows": [
+          {
+            "band": "peak",
+            "months": [
+              6,
+              7,
+              8
+            ],
+            "price": 9.091
+          },
+          {
+            "band": "mid",
+            "months": [
+              6,
+              7,
+              8
+            ],
+            "price": 3.212
+          },
+          {
+            "band": "offPeak",
+            "months": [
+              6,
+              7,
+              8
+            ],
+            "price": 2.528
+          },
+          {
+            "band": "peak",
+            "price": 4.566
+          },
+          {
+            "band": "mid",
+            "price": 3.075
+          },
+          {
+            "band": "offPeak",
+            "price": 2.528
+          }
+        ]
+      },
+      "source": {
+        "name": "Eskom, Tariffs and Charges Booklet 2026/2027 (Homeflex p. 28, Gen-offset p. 43, TOU periods Appendix A p. 45)",
+        "url": "https://www.eskom.co.za/distribution/wp-content/uploads/2026/07/Eskom-Tariff-booklet_Final.pdf",
+        "doc": "internal notes",
+        "checked": "2026-11-29"
+      },
+      "review_by": "2027-03-15",
+      "note": "Only households supplied directly by Eskom on Homeflex (mandatory for grid-tied solar: \"For grid-tied generation a TOU tariff is mandatory.\"); never chosen at once. High-demand season June–August: weekdays peak 06–08 and 17–20, standard 08–17 and 20–22, off-peak 22–06; Saturday standard 07–12 and 17–19; Sunday standard 17–19. Low-demand season September–May: weekdays peak 07–09 and 18–21, standard 06–07, 09–18 and 21–22; Saturday standard 07–12 and 18–20; Sunday standard 18–20; rest off-peak. Hours read from the TOU wheels (Appendix A, p. 45). Public holidays: \"treated as the day of the week on which it falls\" (p. 45 of the PDF, holiday rules). Prices: energy charge incl. VAT (847.10/259.19/190.83 and 394.55/245.51/190.83 c/kWh) plus the per-kWh network demand 32.98, legacy 28.50 and ancillary 0.52 c; fixed daily charges not included. Eskom changes prices every 1 April (NERSA: +8.83% announced for 1 April 2027, SAnews 9 February 2026)."
+    },
+    {
+      "id": "bc_tod",
+      "name": "Time-of-day",
+      "label": "BC Hydro",
+      "where": [
+        {
+          "cc": "CA",
+          "adm": "CA-BC",
+          "not_towns": [
+            "Kelowna",
+            "Creston",
+            "Osoyoos, BC",
+            "Trail, BC",
+            "Castlegar, BC",
+            "Rossland, BC",
+            "Penticton",
+            "Nelson",
+            "Summerland, BC",
+            "Grand Forks, BC"
+          ],
+          "auto": false
+        }
+      ],
+      "bands": [
+        "offPeak",
+        "mid",
+        "peak"
+      ],
+      "cheap_hours": "23:00–07:00",
+      "weekend_cheap": false,
+      "periods": [
+        {
+          "rows": [
+            {
+              "days": [
+                "all"
+              ],
+              "hours": [
+                [
+                  "00:00",
+                  "07:00",
+                  "offPeak"
+                ],
+                [
+                  "23:00",
+                  "24:00",
+                  "offPeak"
+                ],
+                [
+                  "16:00",
+                  "21:00",
+                  "peak"
+                ]
+              ],
+              "else": "mid"
+            }
+          ]
+        }
+      ],
+      "source": {
+        "name": "BC Hydro, Time-of-day pricing (Rate Schedule 2101)",
+        "url": "https://app.bchydro.com/accounts-billing/rates-energy-use/electricity-rates/residential-rates/time-of-day.html",
+        "doc": "internal notes",
+        "checked": "2026-12-24"
+      },
+      "review_by": "2027-03-15",
+      "note": "Optional, on top of the tiered or flat rate: \"a discount of 5 cents per kWh to all electricity that was used overnight (11 p.m. to 7 a.m.) and a surcharge of 5 cents per kWh to all electricity that was used during the on-peak period (4 to 9 p.m.)\"; no discount or surcharge 7 a.m.–4 p.m. and 9–11 p.m. Every day, local time; holidays do not change it. Only BC Hydro (not the FortisBC area, Kelowna/Kootenay); needs a smart meter. No absolute prices here: the discount and surcharge apply to the customer's own rate. BC Hydro rates change on 1 April. Never chosen at once. Since 29 November 2026 not in Kelowna, Creston (FortisBC), Penticton or Nelson (own municipal utilities, power from FortisBC): FortisBC, \"Our electricity service area is in the Southern Interior of BC, including Kelowna, Osoyoos, Trail, Castlegar, Rossland and Creston\" (servicerequestportal.fortisbc.com, deelgebieden.md). Cluster kappa (29 November 2026): also not in Osoyoos, Trail, Castlegar, Rossland (FortisBC), Summerland and Grand Forks (own utilities), the villages of the same source."
+    },
+    {
+      "id": "us_xcel_co_tou",
+      "name": "Xcel Energy TOU",
+      "label": "Xcel Energy",
+      "where": [
+        {
+          "cc": "US",
+          "adm": "US-CO",
+          "auto": false
+        }
+      ],
+      "bands": [
+        "offPeak",
+        "peak"
+      ],
+      "cheap_hours": "21:00–17:00",
+      "weekend_cheap": true,
+      "periods": [
+        {
+          "rows": [
+            {
+              "days": [
+                "weekend"
+              ],
+              "else": "offPeak"
+            },
+            {
+              "days": [
+                "weekday"
+              ],
+              "hours": [
+                [
+                  "17:00",
+                  "21:00",
+                  "peak"
+                ]
+              ],
+              "else": "offPeak"
+            }
+          ]
+        }
+      ],
+      "source": {
+        "official": true,
+        "name": "Colorado PUC, Time of Use Rates",
+        "url": "https://puc.colorado.gov/time-of-use-rates",
+        "doc": "internal notes",
+        "checked": "2026-11-29"
+      },
+      "review_by": "2027-05-01",
+      "note": "\"For Xcel Energy, TOU is the default rate structure and customers must contact Xcel to opt-out.\" \"On-Peak: 5PM to 9PM on non-holiday weekdays, year-round\"; on-peak \"2.7 times higher than Off-Peak\"; since 1 November 2025. Holidays are off-peak, but the app has no US holiday set yet: a holiday weekday is shown as a normal weekday (the safe side). No prices. Black Hills is opt-in."
+    },
+    {
+      "id": "us_sce_tou_d_4_9pm",
+      "name": "SCE TOU-D-4-9PM",
+      "label": "SCE",
+      "where": [
+        {
+          "cc": "US",
+          "adm": "US-CA",
+          "auto": false
+        }
+      ],
+      "bands": [
+        "low",
+        "offPeak",
+        "mid",
+        "peak"
+      ],
+      "cheap_hours": "21:00–16:00",
+      "periods": [
+        {
+          "rows": [
+            {
+              "days": [
+                "all"
+              ],
+              "months": [
+                10,
+                11,
+                12,
+                1,
+                2,
+                3,
+                4,
+                5
+              ],
+              "hours": [
+                [
+                  "08:00",
+                  "16:00",
+                  "low"
+                ],
+                [
+                  "16:00",
+                  "21:00",
+                  "mid"
+                ]
+              ],
+              "else": "offPeak"
+            },
+            {
+              "days": [
+                "weekday"
+              ],
+              "months": [
+                6,
+                7,
+                8,
+                9
+              ],
+              "hours": [
+                [
+                  "16:00",
+                  "21:00",
+                  "peak"
+                ]
+              ],
+              "else": "offPeak"
+            },
+            {
+              "days": [
+                "weekend"
+              ],
+              "months": [
+                6,
+                7,
+                8,
+                9
+              ],
+              "hours": [
+                [
+                  "16:00",
+                  "21:00",
+                  "mid"
+                ]
+              ],
+              "else": "offPeak"
+            }
+          ]
+        }
+      ],
+      "source": {
+        "name": "SCE, Time-Of-Use Residential Rate Plans",
+        "url": "https://www.sce.com/save-money/rates-financing/residential-rate-plans/time-of-use-plans",
+        "doc": "internal notes",
+        "checked": "2026-11-29"
+      },
+      "review_by": "2027-05-01",
+      "note": "June–September weekdays: off-peak, on-peak 4 pm–9 pm; weekend: mid-peak 4 pm–9 pm; October–May, weekdays and weekend: super-off-peak 8 am–4 pm, mid-peak 4 pm–9 pm, off-peak the rest. Page prices are rounded and undated, so no prices here. Holidays: the tariff sheet was not opened; no US holiday set in the app."
+    },
+    {
+      "id": "us_aps_tou_4_7",
+      "name": "APS Time-of-Use 4pm-7pm",
+      "label": "APS",
+      "where": [
+        {
+          "cc": "US",
+          "adm": "US-AZ",
+          "auto": false
+        }
+      ],
+      "bands": [
+        "offPeak",
+        "peak"
+      ],
+      "cheap_hours": "19:00–16:00",
+      "weekend_cheap": true,
+      "periods": [
+        {
+          "rows": [
+            {
+              "days": [
+                "weekend"
+              ],
+              "else": "offPeak"
+            },
+            {
+              "days": [
+                "weekday"
+              ],
+              "hours": [
+                [
+                  "16:00",
+                  "19:00",
+                  "peak"
+                ]
+              ],
+              "else": "offPeak"
+            }
+          ]
+        }
+      ],
+      "source": {
+        "name": "APS, Solar Transition (rate plan options for solar customers)",
+        "url": "https://www.aps.com/en/Residential/Service-Plans/Understanding-Solar/Solar-Transition",
+        "doc": "internal notes",
+        "checked": "2026-11-29"
+      },
+      "review_by": "2027-05-01",
+      "note": "\"As a solar customer, you can choose one of these: Time-of-Use 4pm-7pm Weekdays; Time-of-Use 4pm-7pm Weekdays with Demand Charge; EV Overnight Charging 11pm-5am Weekdays\". Hours from the plan name only; the tariff sheet (holidays, seasons) not opened. No prices."
+    },
+    {
+      "id": "au_vdo_vic_tou",
+      "name": "Victorian Default Offer, time of use (VIC)",
+      "label": "Essential Services Commission",
+      "where": [
+        {
+          "cc": "AU",
+          "adm": "AU-VIC",
+          "auto": false
+        }
+      ],
+      "bands": [
+        "low",
+        "mid",
+        "peak"
+      ],
+      "cheap_hours": "11:00–16:00",
+      "periods": [
+        {
+          "rows": [
+            {
+              "days": [
+                "all"
+              ],
+              "hours": [
+                [
+                  "11:00",
+                  "16:00",
+                  "low"
+                ],
+                [
+                  "16:00",
+                  "21:00",
+                  "peak"
+                ]
+              ],
+              "else": "mid"
+            }
+          ]
+        }
+      ],
+      "valid_from": "2026-07-01",
+      "valid_until": "2027-06-30",
+      "source": {
+        "official": true,
+        "name": "Essential Services Commission, Victorian Default Offer (2026-27)",
+        "url": "https://www.esc.vic.gov.au/electricity-and-gas/prices-tariffs-and-benchmarks/victorian-default-offer",
+        "doc": "internal notes",
+        "checked": "2026-11-29"
+      },
+      "review_by": "2027-06-01",
+      "note": "Three-period residential time of use: \"Peak usage charge 4 pm to 9 pm everyday\", \"Off peak usage charge 9 pm to 11 am everyday\", \"Solar soak usage charge 11 am to 4 pm everyday\" (incl. GST; per zone e.g. CitiPower 0.3831 / 0.2117 / 0.1659 $/kWh). The ESC's \"off peak\" costs more than solar soak, so it is \"mid\" here. Standing offer only; market offers may use other hours. Opt-in, never chosen at once."
+    },
+    {
+      "id": "au_tou_nt",
+      "name": "Jacana Time of Use (NT)",
+      "label": "Jacana Energy",
+      "where": [
+        {
+          "cc": "AU",
+          "adm": "AU-NT",
+          "auto": false
+        }
+      ],
+      "bands": [
+        "low",
+        "mid"
+      ],
+      "cheap_hours": "09:00–15:00",
+      "periods": [
+        {
+          "rows": [
+            {
+              "days": [
+                "all"
+              ],
+              "hours": [
+                [
+                  "09:00",
+                  "15:00",
+                  "low"
+                ]
+              ],
+              "else": "mid"
+            }
+          ]
+        }
+      ],
+      "prices": {
+        "currency": "AUD",
+        "label": "Jacana Energy, 2026-07-01",
+        "valid_until": "2027-06-30",
+        "rows": [
+          {
+            "band": "low",
+            "price": 0.258294
+          },
+          {
+            "band": "mid",
+            "price": 0.332165
+          }
+        ]
+      },
+      "valid_from": "2026-07-01",
+      "valid_until": "2027-06-30",
+      "source": {
+        "name": "Jacana Energy, Residential pricing (electricity pricing order, 1 July 2026 to 30 June 2027)",
+        "url": "https://jacanaenergy.com.au/residential/pricing",
+        "doc": "internal notes",
+        "checked": "2026-11-29"
+      },
+      "review_by": "2027-06-01",
+      "note": "\"Best suited if you mostly use electricity between 9am to 3pm daily. You will need to have a smart meter before signing up to a time of use tariff.\" Incl. GST: 25.8294 c (9am-3pm daily), 30.19681 c ex GST / 33.2165 c (all other times). Prices set by the NT Government's electricity pricing order. Opt-in."
+    },
+    {
+      "id": "au_tou_tas",
+      "name": "Time-of-use Tariff 93 (TAS)",
+      "label": "Aurora Energy",
+      "where": [
+        {
+          "cc": "AU",
+          "adm": "AU-TAS",
+          "auto": false
+        }
+      ],
+      "bands": [
+        "offPeak",
+        "peak"
+      ],
+      "cheap_hours": "10:00–16:00, 21:00–07:00",
+      "weekend_cheap": true,
+      "periods": [
+        {
+          "until": "2026-10-03",
+          "rows": [
+            {
+              "days": [
+                "weekday"
+              ],
+              "hours": [
+                [
+                  "07:00",
+                  "10:00",
+                  "peak"
+                ],
+                [
+                  "16:00",
+                  "21:00",
+                  "peak"
+                ]
+              ],
+              "else": "offPeak"
+            },
+            {
+              "days": [
+                "weekend"
+              ],
+              "else": "offPeak"
+            }
+          ]
+        },
+        {
+          "from": "2026-10-04",
+          "until": "2027-04-03",
+          "cheap_hours": "11:00–17:00, 22:00–08:00",
+          "rows": [
+            {
+              "days": [
+                "weekday"
+              ],
+              "hours": [
+                [
+                  "08:00",
+                  "11:00",
+                  "peak"
+                ],
+                [
+                  "17:00",
+                  "22:00",
+                  "peak"
+                ]
+              ],
+              "else": "offPeak"
+            },
+            {
+              "days": [
+                "weekend"
+              ],
+              "else": "offPeak"
+            }
+          ]
+        },
+        {
+          "from": "2027-04-04",
+          "rows": [
+            {
+              "days": [
+                "weekday"
+              ],
+              "hours": [
+                [
+                  "07:00",
+                  "10:00",
+                  "peak"
+                ],
+                [
+                  "16:00",
+                  "21:00",
+                  "peak"
+                ]
+              ],
+              "else": "offPeak"
+            },
+            {
+              "days": [
+                "weekend"
+              ],
+              "else": "offPeak"
+            }
+          ]
+        }
+      ],
+      "prices": {
+        "currency": "AUD",
+        "label": "Aurora Energy, 2026-07-01",
+        "valid_until": "2027-06-30",
+        "rows": [
+          {
+            "band": "offPeak",
+            "price": 0.1702
+          },
+          {
+            "band": "peak",
+            "price": 0.361878
+          }
+        ]
+      },
+      "valid_from": "2026-07-01",
+      "valid_until": "2027-06-30",
+      "source": {
+        "official": true,
+        "name": "Aurora Energy, 2026-27 Standing Offer Tariff Schedule (approved by the Tasmanian Economic Regulator), 2.6 Tariff 93",
+        "url": "https://auroraenergy.com.au/sites/default/files/2026-06/Aurora-Energy-2026-27-Standing-Offer-Tariff-Schedule.pdf",
+        "doc": "internal notes",
+        "checked": "2026-12-05"
+      },
+      "review_by": "2027-06-01",
+      "note": "Tariff 93 is the default tariff for new residential connections in Tasmania (\"This is the default tariff for new connections of low voltage installations ... used wholly or principally as private residential dwellings\"), with a time-of-use meter. \"The prices apply from 1 July 2026 to 30 June 2027.\" \"All prices are inclusive of GST.\" Peak 36.1878 c/kWh, off-peak 17.0200 c/kWh. Peak Mon–Fri 7am–10am and 4pm–9pm; off-peak Mon–Fri 10am–4pm and 9pm–7am and all weekend. \"Any reference to time means Australian Eastern Standard Time\": during daylight saving (Tasmanian Government, dpac.tas.gov.au: from 2 am on the first Sunday in October to 3 am on the first Sunday in April; 4 October 2026 to 4 April 2027) the clock hours are one later, so the middle period holds 8–11 and 17–22. Public holidays are not named in the schedule: weekdays as usual. Not auto: the user picks it (questions.json q-au-tas-tou)."
+    },
+    {
+      "id": "uy_trt",
+      "name": "Triple Horario",
+      "label": "UTE, Decreto 339/025",
+      "where": [
+        {
+          "cc": "UY"
+        }
+      ],
+      "bands": [
+        "offPeak",
+        "mid",
+        "peak"
+      ],
+      "cheap_hours": "00:00–07:00",
+      "holidays": "uy",
+      "proposal": true,
+      "periods": [
+        {
+          "rows": [
+            {
+              "days": [
+                "holiday"
+              ],
+              "hours": [
+                [
+                  "00:00",
+                  "07:00",
+                  "offPeak"
+                ]
+              ],
+              "else": "mid"
+            },
+            {
+              "days": [
+                "weekend"
+              ],
+              "hours": [
+                [
+                  "00:00",
+                  "07:00",
+                  "offPeak"
+                ]
+              ],
+              "else": "mid"
+            },
+            {
+              "days": [
+                "weekday"
+              ],
+              "hours": [
+                [
+                  "00:00",
+                  "07:00",
+                  "offPeak"
+                ],
+                [
+                  "18:00",
+                  "22:00",
+                  "peak"
+                ]
+              ],
+              "else": "mid"
+            }
+          ]
+        }
+      ],
+      "prices": {
+        "currency": "UYU",
+        "label": "Decreto 339/025 + IVA 22% (Título 10 art. 34, IMPO), 2026-01-01",
+        "valid_until": "2026-12-31",
+        "rows": [
+          {
+            "band": "peak",
+            "price": 14.681
+          },
+          {
+            "band": "mid",
+            "price": 6.31
+          },
+          {
+            "band": "offPeak",
+            "price": 2.98
+          }
+        ]
+      },
+      "source": {
+        "official": true,
+        "name": "Decreto N° 339/025, Fijación de tarifas de UTE, enero 2026 (IMPO)",
+        "url": "https://www.impo.com.uy/bases/decretos/339-2025",
+        "doc": "internal notes",
+        "checked": "2026-12-22"
+      },
+      "review_by": "2026-12-31",
+      "note": "Optional, 3.5–40 kW. \"horas Punta: cuatro horas consecutivas a elección, dentro del horario de 17:00 a 23:00 hrs.\" \"horas Valle: de 00:00 a 07:00 hrs.\" \"Sábado, Domingo y Feriado\": Punta billed at Llano (5,172). UTE: \"por defecto se te asignará el horario de 18 a 22 horas\" (17–21 or 19–23 with a smart meter), hence a proposal the user confirms. Feriados without Punta: the set \"uy\" (UTE's list of 2026). Re-read on IMPO on 29 November 2026. New pliego usually from 1 January. Rules check 6 December 2026: no 2027 decree yet: the prices end on 31 December 2026 (prices.valid_until), the hours stay. Rules check 10 December 2026: Decreto 339/025 (IMPO) still reads Residencial Triple Horario Valle 2,443, Llano 5,172, Punta 12,034 (x 1.22 IVA = 2.98, 6.31, 14.681); no 2027 decree found. The prices end on 31 December 2026, the hours stay. Rules check 22 December 2026: no 2027 UTE tariff decree on IMPO, MIEM (Pliegos tarifarios de UTE) or URSEA (newest: \"Informe de ajuste de tarifas de UTE para 2026\", Decreto 339/025). No successor yet: the prices end on 31 December 2026, the hours stay."
+    },
+    {
+      "id": "uy_trd",
+      "name": "Doble Horario",
+      "label": "UTE, Decreto 339/025",
+      "where": [
+        {
+          "cc": "UY"
+        }
+      ],
+      "bands": [
+        "offPeak",
+        "peak"
+      ],
+      "cheap_hours": "22:00–18:00",
+      "weekend_cheap": true,
+      "holidays": "uy",
+      "proposal": true,
+      "periods": [
+        {
+          "rows": [
+            {
+              "days": [
+                "holiday"
+              ],
+              "else": "offPeak"
+            },
+            {
+              "days": [
+                "weekend"
+              ],
+              "else": "offPeak"
+            },
+            {
+              "days": [
+                "weekday"
+              ],
+              "hours": [
+                [
+                  "18:00",
+                  "22:00",
+                  "peak"
+                ]
+              ],
+              "else": "offPeak"
+            }
+          ]
+        }
+      ],
+      "prices": {
+        "currency": "UYU",
+        "label": "Decreto 339/025 + IVA 22% (Título 10 art. 34, IMPO), 2026-01-01",
+        "valid_until": "2026-12-31",
+        "rows": [
+          {
+            "band": "peak",
+            "price": 14.681
+          },
+          {
+            "band": "offPeak",
+            "price": 5.821
+          }
+        ]
+      },
+      "source": {
+        "official": true,
+        "name": "Decreto N° 339/025, Fijación de tarifas de UTE, enero 2026 (IMPO)",
+        "url": "https://www.impo.com.uy/bases/decretos/339-2025",
+        "doc": "internal notes",
+        "checked": "2026-12-22"
+      },
+      "review_by": "2026-12-31",
+      "note": "Optional, 3.5–40 kW. Punta four consecutive hours chosen within 17:00–23:00 on working days; default 18–22 (UTE, Plan Inteligente). \"Sábado, Domingo y Feriado\": Fuera de punta 4,771 all day. Feriados: the set \"uy\" (UTE's list of 2026). Rules check 6 December 2026: no 2027 decree yet: the prices end on 31 December 2026 (prices.valid_until), the hours stay. Rules check 10 December 2026: Decreto 339/025 (IMPO) still reads Residencial Doble Horario Fuera de punta 4,771, Punta 12,034 (x 1.22 IVA = 5.821 and 14.681); no 2027 decree found (the 2026 adjustment was approved on 23 December 2025). The prices end on 31 December 2026, the hours stay. Rules check 22 December 2026: no 2027 UTE tariff decree on IMPO, MIEM (Pliegos tarifarios de UTE) or URSEA (newest: Decreto 339/025). No successor yet: the prices end on 31 December 2026, the hours stay."
+    },
+    {
+      "id": "il_taoz",
+      "name": "תעו\"ז",
+      "label": "רשות החשמל, לוח 5.1-1",
+      "where": [
+        {
+          "cc": "IL",
+          "auto": false
+        }
+      ],
+      "bands": [
+        "offPeak",
+        "peak"
+      ],
+      "cheap_hours": "23:00–17:00",
+      "holidays": "il",
+      "periods": [
+        {
+          "rows": [
+            {
+              "days": [
+                "all"
+              ],
+              "months": [
+                12,
+                1,
+                2
+              ],
+              "hours": [
+                [
+                  "17:00",
+                  "23:00",
+                  "peak"
+                ]
+              ],
+              "else": "offPeak"
+            },
+            {
+              "days": [
+                "fri",
+                "sat",
+                "holiday"
+              ],
+              "months": [
+                3,
+                4,
+                5,
+                10,
+                11,
+                6,
+                7,
+                8,
+                9
+              ],
+              "else": "offPeak"
+            },
+            {
+              "days": [
+                "sun",
+                "weekday"
+              ],
+              "months": [
+                3,
+                4,
+                5,
+                10,
+                11,
+                6,
+                7,
+                8,
+                9
+              ],
+              "hours": [
+                [
+                  "17:00",
+                  "23:00",
+                  "peak"
+                ]
+              ],
+              "else": "offPeak"
+            }
+          ]
+        }
+      ],
+      "source": {
+        "official": true,
+        "name": "Electricity Authority (רשות החשמל), tarievenboek juli 2026, לוח 5.1-1 מקבץ המש\"בים החדשים",
+        "url": "https://www.gov.il/BlobFolder/generalpage/tarriffbook/he/sefer_tariff_07_2026.pdf",
+        "doc": "internal notes",
+        "checked": "2026-11-29"
+      },
+      "review_by": "2027-07-01",
+      "note": "Table 5.1-1 (\"הוחל לראשונה ב-1/1/2023\", page 53), read from the grid itself on 29 November 2026; table 5.1-2 for voluntary simple TOU is \"מוחלף על ידי לוח 5.1-1\". Winter (Dec–Feb): פסגה 17–22 on every day type (חול, שישי וערבי חג, שבת וחג). Transition (Mar–May, Oct–Nov): חול פסגה 17–22; Friday and Saturday all שפל. Summer (Jun–Sep): חול פסגה 17–23; Friday and Saturday all שפל. The rows use 17–23 in winter and transition too (one summary for the hours; the safe side: one cheap hour fewer). Holidays (\"חגים – כהגדרתם באמת מידה 1\") take the hours of שבת וחג: the set \"il\" (in winter that is the same peak 17–22); holiday eves (ערבי חג) share the row of Friday (\"שישי וערבי חג\"), which has the same hours as שבת וחג in every season, so the weekday eves are in the set \"il\" as well. Voluntary, needs a smart meter. No prices here."
+    },
+    {
+      "id": "ie_smart",
+      "name": "Standard Smart Tariff",
+      "label": "CRU, Standard Smart Tariff",
+      "where": [
+        {
+          "cc": "IE",
+          "auto": false
+        }
+      ],
+      "bands": [
+        "offPeak",
+        "mid",
+        "peak"
+      ],
+      "cheap_hours": "23:00–08:00",
+      "periods": [
+        {
+          "rows": [
+            {
+              "days": [
+                "all"
+              ],
+              "hours": [
+                [
+                  "00:00",
+                  "08:00",
+                  "offPeak"
+                ],
+                [
+                  "17:00",
+                  "19:00",
+                  "peak"
+                ],
+                [
+                  "23:00",
+                  "24:00",
+                  "offPeak"
+                ]
+              ],
+              "else": "mid"
+            }
+          ]
+        }
+      ],
+      "source": {
+        "name": "CRU, Decision CRU/23/120 Incentivising the uptake of Smart Meter Time of Use tariffs (Standard Smart Tariff time bands)",
+        "doc": "internal notes",
+        "checked": "2026-12-04",
+        "url": "https://cruie-live-96ca64acab2247eca8a850a7e54b-5b34f62.divio-media.com/documents/CRU231201_Incentivising_the_uptake_of_Smart_Meter_Time_of_Use_tariffs.pdf"
+      },
+      "review_by": "2027-06-01",
+      "note": "The only smart time-of-use tariff whose bands are the same at every supplier: Day 08-23 (excluding Peak), Night 23-08, Peak 17-19, every day. Night Saver and other smart tariffs differ per supplier, so no preset for them."
+    },
+    {
+      "id": "in_msedcl_tod",
+      "name": "MSEDCL ToD (residential, smart meter)",
+      "label": "MERC",
+      "where": [
+        {
+          "cc": "IN",
+          "adm": "IN-MH",
+          "auto": false,
+          "not_towns": [
+            "Mumbai"
+          ]
+        }
+      ],
+      "bands": [
+        "offPeak",
+        "mid"
+      ],
+      "cheap_hours": "09:00–17:00",
+      "periods": [
+        {
+          "rows": [
+            {
+              "days": [
+                "all"
+              ],
+              "hours": [
+                [
+                  "09:00",
+                  "17:00",
+                  "offPeak"
+                ]
+              ],
+              "else": "mid"
+            }
+          ]
+        }
+      ],
+      "source": {
+        "name": "MERC, Order in Case No. 75 of 2025 (25 June 2025), ToD table in para 35",
+        "url": "https://www.mahadiscom.in/consumer/wp-content/uploads/2025/06/Order_Case-No.75-of-2025.pdf",
+        "doc": "internal notes",
+        "checked": "2026-11-29",
+        "official": true
+      },
+      "review_by": "2027-04-15",
+      "note": "Solar hours 09:00–17:00, rebate for LT-Residential and HT group housing: \"Rs. -0.80 (FY 26) Rs. -0.85 (FY 27) Rs. -0.90 (FY 28) Rs. -0.90 (FY 29) Rs. -1.00 (FY 30)\" per kWh; peak 17:00–24:00 has \"0\" for residential (no surcharge). Only MSEDCL homes with a smart ToD meter (Free Press Journal: \"From July 1, 2025, domestic low-tension consumers ... are eligible\"). Not Mumbai's Tata Power, Adani or BEST. Never chosen at once.",
+      "valid_from": "2025-07-01"
+    },
+    {
+      "id": "in_mp_smart_tod",
+      "name": "Smart-meter solar-hours rebate",
+      "label": "MPERC",
+      "where": [
+        {
+          "cc": "IN",
+          "adm": "IN-MP",
+          "auto": false
+        }
+      ],
+      "bands": [
+        "offPeak",
+        "mid"
+      ],
+      "cheap_hours": "09:00–17:00",
+      "periods": [
+        {
+          "rows": [
+            {
+              "days": [
+                "all"
+              ],
+              "hours": [
+                [
+                  "09:00",
+                  "17:00",
+                  "offPeak"
+                ]
+              ],
+              "else": "mid"
+            }
+          ]
+        }
+      ],
+      "source": {
+        "name": "MPERC, Highlights of Retail Supply Tariff Order for FY 2026-27 (No. MPERC/RE/2026/507, 26 March 2026), point 12, copy on Simpliance",
+        "url": "https://simpliance.in/download/file/dXBsb2Fkcy9nb3Z0bm90aWZpY2F0aW9uL0FnZ3JlZ2F0ZSByZXZlbnVlIHJlcXVpcmVtZW50IGFuZCByZXRhaWwgU3VwcGx5IHRhcmlmZiBvcmRlciBmb3IgRlkgMjAyNi0yNy5wZGY=",
+        "doc": "internal notes",
+        "checked": "2026-11-29"
+      },
+      "review_by": "2027-04-15",
+      "note": "\"Discounted tariff for smart meter consumers: 20% rebate on energy charge during solar hours to continue.\" Hours from two newspapers: Free Press Journal (West Discom: \"electricity used between 9 am and 5 pm ... earns a 20% discount\") and Dainik Jagran (\"consumption between 9 AM and 5 PM for smart meter users\"). Only homes with a smart meter. Tariff order for FY 2026-27 (until 31 March 2027)."
+    },
+    {
+      "id": "in_gj_smart_tou",
+      "name": "Smart-meter ToU discount (RGP)",
+      "label": "GERC",
+      "where": [
+        {
+          "cc": "IN",
+          "adm": "IN-GJ",
+          "auto": false
+        }
+      ],
+      "bands": [
+        "offPeak",
+        "mid"
+      ],
+      "cheap_hours": "11:00–17:00",
+      "periods": [
+        {
+          "rows": [
+            {
+              "days": [
+                "all"
+              ],
+              "hours": [
+                [
+                  "11:00",
+                  "17:00",
+                  "offPeak"
+                ]
+              ],
+              "else": "mid"
+            }
+          ]
+        }
+      ],
+      "source": {
+        "name": "DeshGujarat, GERC unveils FY 2026-27 power tariff (25 March 2026)",
+        "url": "https://deshgujarat.com/2026/03/25/gerc-unveils-fy-2026-27-power-tariff-in-gujarat-no-base-rate-hike-more-rebates-for-smart-meters-solar-hours/",
+        "doc": "internal notes",
+        "checked": "2026-11-29"
+      },
+      "review_by": "2027-04-15",
+      "note": "\"The benefit of the ToU Discount is now available to a wider range of consumers (RGP, GLP, NRGP, LTMD, and LT EV Charging Stations) using Smart Meters with Postpaid Billing\"; \"The 60-paise-per-unit discount period has been expanded from four hours (1100 to 1500 Hrs) to six hours daily (1100 to 1700 Hrs).\" Same in SolarQuarter (27 March 2026). From 1 April 2026, state-owned discoms; Torrent Power areas not confirmed. Trade press only (gercin.org could not be opened).",
+      "valid_from": "2026-04-01"
+    },
+    {
+      "id": "in_bihar_tod",
+      "name": "ToD tariff (smart meter)",
+      "label": "BERC",
+      "where": [
+        {
+          "cc": "IN",
+          "adm": "IN-BR",
+          "auto": false
+        }
+      ],
+      "bands": [
+        "offPeak",
+        "mid",
+        "peak"
+      ],
+      "cheap_hours": "09:00–17:00",
+      "periods": [
+        {
+          "rows": [
+            {
+              "days": [
+                "all"
+              ],
+              "hours": [
+                [
+                  "09:00",
+                  "17:00",
+                  "offPeak"
+                ],
+                [
+                  "17:00",
+                  "23:00",
+                  "peak"
+                ]
+              ],
+              "else": "mid"
+            }
+          ]
+        }
+      ],
+      "source": {
+        "name": "GKToday, Bihar's time-of-day electricity tariffs take effect for specified consumers (1 April 2026)",
+        "url": "https://www.gktoday.in/bihars-time-of-day-electricity-tariffs-take-effect-for-specified-consumers/",
+        "doc": "internal notes",
+        "checked": "2026-11-29"
+      },
+      "review_by": "2027-04-15",
+      "note": "BERC tariff order of 18 March 2026, from 1 April 2026, NBPDCL and SBPDCL: \"mandatory for non-agricultural consumers with smart meters\"; \"Off-peak hours are 9 a.m. to 5 p.m., evening peak hours are 5 p.m. to 11 p.m., and normal hours are 11 p.m. to 9 a.m. Off-peak energy charges are 80% of the normal rate. Evening peak charges are 110% for most categories\". Same hours in Free Press Journal and National Herald (peak \"may go up to 120%\": that is the commercial rate). Bihar also gives homes 125 free units a month.",
+      "valid_from": "2026-04-01"
+    },
+    {
+      "id": "in_kseb_tod",
+      "name": "Domestic ToD (above 250 units a month)",
+      "label": "KSERC",
+      "where": [
+        {
+          "cc": "IN",
+          "adm": "IN-KL",
+          "auto": false
+        }
+      ],
+      "bands": [
+        "offPeak",
+        "mid",
+        "peak"
+      ],
+      "cheap_hours": "06:00–18:00",
+      "periods": [
+        {
+          "rows": [
+            {
+              "days": [
+                "all"
+              ],
+              "hours": [
+                [
+                  "06:00",
+                  "18:00",
+                  "offPeak"
+                ],
+                [
+                  "18:00",
+                  "22:00",
+                  "peak"
+                ]
+              ],
+              "else": "mid"
+            }
+          ]
+        }
+      ],
+      "source": {
+        "name": "KSEB, Circular on the tariff revision from 1 April 2025 to 31 March 2027 (22 March 2025), copy on GitHub Pages",
+        "url": "https://anwarbio.github.io/kseb-bill-calculator/Tariff%20Revision%20Circular%202025-2027-17429697391004759589.pdf",
+        "doc": "internal notes",
+        "checked": "2026-11-29"
+      },
+      "review_by": "2027-04-15",
+      "note": "Point 25: \"ToD tariff is made applicable for domestic consumers having monthly consumption above 250 units with 10% reduction in energy charge during day time (6.00 AM to 6.00 PM), 25% increase in peak hour charges\"; Table-5: \"Peak (6PM to 10 PM) 125%\"; night normal. Point 27: also prosumers whose net billable use exceeds 250 units. The South First (2025): same hours, 7.87 lakh homes. Only above 250 units a month: never chosen at once. The tariff runs until 31 March 2027."
+    },
+    {
+      "id": "za_cpt_rtou",
+      "name": "Residential Time-of-Use",
+      "label": "City of Cape Town",
+      "where": [
+        {
+          "cc": "ZA",
+          "towns": [
+            "Cape Town"
+          ],
+          "auto": false
+        }
+      ],
+      "valid_from": "2026-07-01",
+      "bands": [
+        "offPeak",
+        "mid",
+        "peak"
+      ],
+      "cheap_hours": "22:00–06:00",
+      "weekend_cheap": false,
+      "periods": [
+        {
+          "rows": [
+            {
+              "days": [
+                "weekday"
+              ],
+              "hours": [
+                [
+                  "06:00",
+                  "07:00",
+                  "mid"
+                ],
+                [
+                  "07:00",
+                  "09:00",
+                  "peak"
+                ],
+                [
+                  "09:00",
+                  "18:00",
+                  "mid"
+                ],
+                [
+                  "18:00",
+                  "21:00",
+                  "peak"
+                ],
+                [
+                  "21:00",
+                  "22:00",
+                  "mid"
+                ]
+              ],
+              "else": "offPeak"
+            },
+            {
+              "days": [
+                "sat"
+              ],
+              "hours": [
+                [
+                  "07:00",
+                  "12:00",
+                  "mid"
+                ],
+                [
+                  "18:00",
+                  "20:00",
+                  "mid"
+                ]
+              ],
+              "else": "offPeak"
+            },
+            {
+              "days": [
+                "sun"
+              ],
+              "hours": [
+                [
+                  "18:00",
+                  "20:00",
+                  "mid"
+                ]
+              ],
+              "else": "offPeak"
+            }
+          ]
+        }
+      ],
+      "prices": {
+        "currency": "ZAR",
+        "label": "City of Cape Town, 2026-07-01",
+        "valid_until": "2027-06-30",
+        "rows": [
+          {
+            "band": "peak",
+            "months": [
+              6,
+              7,
+              8
+            ],
+            "price": 8.9323
+          },
+          {
+            "band": "mid",
+            "months": [
+              6,
+              7,
+              8
+            ],
+            "price": 3.6929
+          },
+          {
+            "band": "offPeak",
+            "months": [
+              6,
+              7,
+              8
+            ],
+            "price": 3.0094
+          },
+          {
+            "band": "peak",
+            "price": 4.1854
+          },
+          {
+            "band": "mid",
+            "price": 3.556
+          },
+          {
+            "band": "offPeak",
+            "price": 3.0094
+          }
+        ]
+      },
+      "source": {
+        "official": true,
+        "name": "City of Cape Town, Understanding residential electricity tariffs in Cape Town 2026/27 (Residential TOU)",
+        "url": "https://www.capetown.gov.za/media/r5cn3hlu/understanding-residential-electricity-tariffs.pdf",
+        "doc": "internal notes",
+        "checked": "2026-12-24"
+      },
+      "review_by": "2027-06-01",
+      "note": "Opt-in, AMI meter needed: \"Customers are not moved to this tariff automatically.\" Same hours all year; prices incl. 15% VAT, energy only (plus R396.16 administration, R288.48 capacity and R6.80 AMI fee per month). Only City of Cape Town customers (not Eskom-supplied parts of the metro); holidays not named in the guide. The SSEG feed-in tariff of Annexure 6 is \"in conjunction with the Home User tariff ONLY\"; the TOU feed-in tariff is not active yet. Never chosen at once."
+    },
+    {
+      "id": "cr_cnfl_trh",
+      "name": "T-RH (residencial horaria)",
+      "label": "CNFL",
+      "where": [
+        {
+          "cc": "CR",
+          "towns": [
+            "San José"
+          ],
+          "auto": false
+        }
+      ],
+      "valid_from": "2026-01-01",
+      "bands": [
+        "offPeak",
+        "mid",
+        "peak"
+      ],
+      "cheap_hours": "20:00–06:00",
+      "weekend_cheap": false,
+      "periods": [
+        {
+          "rows": [
+            {
+              "days": [
+                "weekday"
+              ],
+              "hours": [
+                [
+                  "06:00",
+                  "10:00",
+                  "mid"
+                ],
+                [
+                  "10:00",
+                  "12:30",
+                  "peak"
+                ],
+                [
+                  "12:30",
+                  "17:30",
+                  "mid"
+                ],
+                [
+                  "17:30",
+                  "20:00",
+                  "peak"
+                ]
+              ],
+              "else": "offPeak"
+            },
+            {
+              "days": [
+                "sat",
+                "sun"
+              ],
+              "hours": [
+                [
+                  "06:00",
+                  "20:00",
+                  "mid"
+                ]
+              ],
+              "else": "offPeak"
+            }
+          ]
+        }
+      ],
+      "prices": {
+        "currency": "CRC",
+        "label": "ARESEP RE-0072-IE-2025, 2026-01-01",
+        "valid_until": "2026-12-31",
+        "rows": [
+          {
+            "band": "peak",
+            "price": 134.62
+          },
+          {
+            "band": "mid",
+            "price": 55.19
+          },
+          {
+            "band": "offPeak",
+            "price": 23.1
+          }
+        ]
+      },
+      "source": {
+        "official": true,
+        "name": "ARESEP, RE-0072-IE-2025 (tarifas 2026), CNFL sistema de distribución, T-RH",
+        "url": "https://coopeguanacaste.com/wp-content/uploads/2025/12/Anexo-ALCA161_16_12_2025-RE-0072-IE-2025.pdf",
+        "doc": "internal notes",
+        "checked": "2026-12-22"
+      },
+      "review_by": "2026-12-31",
+      "note": "Punta 10:01–12:30 and 17:31–20:00, \"exceptuando estás horas registradas los sábados y domingos\"; valle 6:01–10:00 and 12:31–17:30; nocturno 20:01–6:00 (rounded to whole half hours). Prices for 0–500 kWh a month (above 500 kWh: 166.46 / 67.17 / 31.09 colones), without VAT and street lighting. Entry: \"se requiere un consumo mensual de 200 kWh o más, sostenidamente durante seis meses\". Distributed generation: energy \"se le deberá reconocer en el mismo periodo en que fue entregada\". Only CNFL (most of the San José metro); ICE, ESPH and JASEC customers have other prices or hours. Never chosen at once. Rules check 6 December 2026: RE-0072-IE-2025: rates \"Rige del 1/ene/2026 al 31/dic/2026\"; hours unchanged. The prices end on 31 December 2026 (prices.valid_until), the hours stay until ARESEP's 2027 rates. Rules check 10 December 2026: RE-0072-IE-2025 re-read (pdftotext): CNFL T-RH 0-500 kWh punta 134,62, valle 55,19, noche 23,10. No final 2027 resolution yet: ARESEP put its 2027 proposal (ICE +8%, CNFL +5.56%) to public consultation (Semanario Universidad, 4 December 2026). The prices end on 31 December 2026, the hours stay. Rules check 22 December 2026: ARESEP has published \"RE-0072-IE-2026 – Electricidad Públicas -Distribución – Fijación Anual CVG 2027 – Expediente: ET-139-2026\" (17 December 2026, https://aresep.go.cr/resoluciones-intendencia-energia-2026/re-0072-ie-2026-electricidad-publicas-distribucion-fijacion-anual-cvg-2027-expediente-et-139-2026/) and \"RE-0068-IE-2026 – Extraordinario ICE – DX-2027\", but the resolution text is a SharePoint file that asks for a login, and no annex with the 2027 T-RH prices was found on an official page. No 2027 prices taken (none invented): the prices end on 31 December 2026, the hours stay. Add the 2027 T-RH prices once the annex can be read."
+    },
+    {
+      "id": "cr_esph_trh",
+      "name": "T-RH (residencial horaria)",
+      "label": "ESPH",
+      "where": [
+        {
+          "cc": "CR",
+          "towns": [
+            "Heredia"
+          ],
+          "auto": false
+        }
+      ],
+      "valid_from": "2026-01-01",
+      "bands": [
+        "offPeak",
+        "mid",
+        "peak"
+      ],
+      "cheap_hours": "22:30–06:00",
+      "weekend_cheap": false,
+      "periods": [
+        {
+          "rows": [
+            {
+              "days": [
+                "all"
+              ],
+              "hours": [
+                [
+                  "06:00",
+                  "11:00",
+                  "mid"
+                ],
+                [
+                  "11:00",
+                  "14:00",
+                  "peak"
+                ],
+                [
+                  "14:00",
+                  "17:30",
+                  "mid"
+                ],
+                [
+                  "17:30",
+                  "20:30",
+                  "peak"
+                ],
+                [
+                  "20:30",
+                  "22:30",
+                  "mid"
+                ]
+              ],
+              "else": "offPeak"
+            }
+          ]
+        }
+      ],
+      "prices": {
+        "currency": "CRC",
+        "label": "ARESEP RE-0072-IE-2025, 2026-01-01",
+        "valid_until": "2026-12-31",
+        "rows": [
+          {
+            "band": "peak",
+            "price": 114.72
+          },
+          {
+            "band": "mid",
+            "price": 78.82
+          },
+          {
+            "band": "offPeak",
+            "price": 57.5
+          }
+        ]
+      },
+      "source": {
+        "official": true,
+        "name": "ARESEP, RE-0072-IE-2025 (tarifas 2026), ESPH sistema de distribución, T-RH",
+        "url": "https://coopeguanacaste.com/wp-content/uploads/2025/12/Anexo-ALCA161_16_12_2025-RE-0072-IE-2025.pdf",
+        "doc": "internal notes",
+        "checked": "2026-12-22"
+      },
+      "review_by": "2026-12-31",
+      "note": "ESPH hours: \"Punta 1: entre las 11:00 y las 14:00 horas\", \"Punta 2: entre las 17:30 y las 20:30 horas\", valle 06:00–10:59, 14:01–17:29 and 20:31–22:30, \"Nocturno: entre las 22:31 y las 05:59 horas\"; no weekend exception in the text. Prices without VAT. Heredia is shared with CNFL (CNFL also serves districts of the canton Heredia): never chosen at once. Rules check 6 December 2026: RE-0072-IE-2025: rates \"Rige del 1/ene/2026 al 31/dic/2026\"; hours unchanged. The prices end on 31 December 2026 (prices.valid_until), the hours stay until ARESEP's 2027 rates. Rules check 10 December 2026: RE-0072-IE-2025 re-read (pdftotext): ESPH T-RH punta 114,72, valle 78,82, nocturno 57,50. No final 2027 resolution yet (ARESEP proposal in public consultation). The prices end on 31 December 2026, the hours stay. Rules check 22 December 2026: ARESEP has published \"RE-0072-IE-2026 – Electricidad Públicas -Distribución – Fijación Anual CVG 2027 – Expediente: ET-139-2026\" (17 December 2026, https://aresep.go.cr/resoluciones-intendencia-energia-2026/re-0072-ie-2026-electricidad-publicas-distribucion-fijacion-anual-cvg-2027-expediente-et-139-2026/) and \"RE-0068-IE-2026 – Extraordinario ICE – DX-2027\", but the resolution text is a SharePoint file that asks for a login, and no annex with the 2027 T-RH prices was found on an official page. No 2027 prices taken (none invented): the prices end on 31 December 2026, the hours stay. Add the 2027 T-RH prices once the annex can be read."
+    },
+    {
+      "id": "cr_ice_trh",
+      "name": "T-RH (residencial horaria)",
+      "label": "ICE",
+      "where": [
+        {
+          "cc": "CR",
+          "not_towns": [
+            "San José",
+            "Heredia",
+            "Cartago",
+            "Quesada"
+          ],
+          "auto": false
+        }
+      ],
+      "valid_from": "2026-01-01",
+      "bands": [
+        "offPeak",
+        "mid",
+        "peak"
+      ],
+      "cheap_hours": "20:00–06:00",
+      "weekend_cheap": false,
+      "periods": [
+        {
+          "rows": [
+            {
+              "days": [
+                "weekday"
+              ],
+              "hours": [
+                [
+                  "06:00",
+                  "10:00",
+                  "mid"
+                ],
+                [
+                  "10:00",
+                  "12:30",
+                  "peak"
+                ],
+                [
+                  "12:30",
+                  "17:30",
+                  "mid"
+                ],
+                [
+                  "17:30",
+                  "20:00",
+                  "peak"
+                ]
+              ],
+              "else": "offPeak"
+            },
+            {
+              "days": [
+                "sat",
+                "sun"
+              ],
+              "hours": [
+                [
+                  "06:00",
+                  "20:00",
+                  "mid"
+                ]
+              ],
+              "else": "offPeak"
+            }
+          ]
+        }
+      ],
+      "prices": {
+        "currency": "CRC",
+        "label": "ARESEP RE-0072-IE-2025, 2026-01-01",
+        "valid_until": "2026-12-31",
+        "rows": [
+          {
+            "band": "peak",
+            "price": 129.8
+          },
+          {
+            "band": "mid",
+            "price": 89.19
+          },
+          {
+            "band": "offPeak",
+            "price": 65.07
+          }
+        ]
+      },
+      "source": {
+        "official": true,
+        "name": "ARESEP, RE-0072-IE-2025 (tarifas 2026), ICE sistema de distribución, T-RH",
+        "url": "https://coopeguanacaste.com/wp-content/uploads/2025/12/Anexo-ALCA161_16_12_2025-RE-0072-IE-2025.pdf",
+        "doc": "internal notes",
+        "checked": "2026-12-22"
+      },
+      "review_by": "2026-12-31",
+      "note": "Same hours as CNFL (weekend without punta). Only ICE distribution customers; cooperatives (Coopelesca, Coopeguanacaste, Coopesantos, Coopealfaroruiz) and JASEC have no T-RH in this resolution. The town list cannot tell ICE from the cooperatives: never chosen at once. Prices without VAT. Rules check 6 December 2026: RE-0072-IE-2025: rates \"Rige del 1/ene/2026 al 31/dic/2026\"; hours unchanged. The prices end on 31 December 2026 (prices.valid_until), the hours stay until ARESEP's 2027 rates. Rules check 10 December 2026: RE-0072-IE-2025 re-read (pdftotext): ICE T-RH punta 129,80, valle 89,19, noche 65,07. No final 2027 resolution yet (ARESEP proposal in public consultation, ICE +8%). The prices end on 31 December 2026, the hours stay. Rules check 22 December 2026: ARESEP has published \"RE-0072-IE-2026 – Electricidad Públicas -Distribución – Fijación Anual CVG 2027 – Expediente: ET-139-2026\" (17 December 2026, https://aresep.go.cr/resoluciones-intendencia-energia-2026/re-0072-ie-2026-electricidad-publicas-distribucion-fijacion-anual-cvg-2027-expediente-et-139-2026/) and \"RE-0068-IE-2026 – Extraordinario ICE – DX-2027\", but the resolution text is a SharePoint file that asks for a login, and no annex with the 2027 T-RH prices was found on an official page. No 2027 prices taken (none invented): the prices end on 31 December 2026, the hours stay. Add the 2027 T-RH prices once the annex can be read."
+    },
+    {
+      "id": "si_bloki_2027",
+      "name": "Časovni bloki omrežnine 2027",
+      "label": "Agencija za energijo",
+      "where": [
+        {
+          "cc": "SI"
+        }
+      ],
+      "valid_from": "2027-01-01",
+      "valid_until": "2027-12-31",
+      "bands": [
+        "low",
+        "offPeak",
+        "mid",
+        "peak"
+      ],
+      "cheap_hours": "12:00–17:00, 22:00–06:00",
+      "weekend_cheap": true,
+      "periods": [
+        {
+          "from": "2027-01-01",
+          "until": "2027-02-28",
+          "cheap_hours": "22:00–06:00",
+          "rows": [
+            {
+              "days": [
+                "weekend",
+                "holiday"
+              ],
+              "hours": [
+                [
+                  "00:00",
+                  "06:00",
+                  "low"
+                ],
+                [
+                  "12:00",
+                  "17:00",
+                  "low"
+                ],
+                [
+                  "22:00",
+                  "24:00",
+                  "low"
+                ]
+              ],
+              "else": "offPeak"
+            },
+            {
+              "days": [
+                "weekday"
+              ],
+              "hours": [
+                [
+                  "00:00",
+                  "06:00",
+                  "offPeak"
+                ],
+                [
+                  "06:00",
+                  "12:00",
+                  "peak"
+                ],
+                [
+                  "12:00",
+                  "17:00",
+                  "mid"
+                ],
+                [
+                  "17:00",
+                  "20:00",
+                  "peak"
+                ],
+                [
+                  "20:00",
+                  "22:00",
+                  "mid"
+                ],
+                [
+                  "22:00",
+                  "24:00",
+                  "offPeak"
+                ]
+              ],
+              "else": "mid"
+            }
+          ]
+        },
+        {
+          "from": "2027-03-01",
+          "until": "2027-10-31",
+          "rows": [
+            {
+              "days": [
+                "weekend",
+                "holiday"
+              ],
+              "hours": [
+                [
+                  "00:00",
+                  "06:00",
+                  "low"
+                ],
+                [
+                  "12:00",
+                  "17:00",
+                  "low"
+                ],
+                [
+                  "22:00",
+                  "24:00",
+                  "low"
+                ]
+              ],
+              "else": "offPeak"
+            },
+            {
+              "days": [
+                "weekday"
+              ],
+              "hours": [
+                [
+                  "00:00",
+                  "06:00",
+                  "low"
+                ],
+                [
+                  "12:00",
+                  "17:00",
+                  "offPeak"
+                ],
+                [
+                  "22:00",
+                  "24:00",
+                  "low"
+                ]
+              ],
+              "else": "mid"
+            }
+          ]
+        },
+        {
+          "from": "2027-11-01",
+          "until": "2027-12-31",
+          "cheap_hours": "22:00–06:00",
+          "rows": [
+            {
+              "days": [
+                "weekend",
+                "holiday"
+              ],
+              "hours": [
+                [
+                  "00:00",
+                  "06:00",
+                  "low"
+                ],
+                [
+                  "12:00",
+                  "17:00",
+                  "low"
+                ],
+                [
+                  "22:00",
+                  "24:00",
+                  "low"
+                ]
+              ],
+              "else": "offPeak"
+            },
+            {
+              "days": [
+                "weekday"
+              ],
+              "hours": [
+                [
+                  "00:00",
+                  "06:00",
+                  "offPeak"
+                ],
+                [
+                  "06:00",
+                  "12:00",
+                  "peak"
+                ],
+                [
+                  "12:00",
+                  "17:00",
+                  "mid"
+                ],
+                [
+                  "17:00",
+                  "20:00",
+                  "peak"
+                ],
+                [
+                  "20:00",
+                  "22:00",
+                  "mid"
+                ],
+                [
+                  "22:00",
+                  "24:00",
+                  "offPeak"
+                ]
+              ],
+              "else": "mid"
+            }
+          ]
+        }
+      ],
+      "source": {
+        "official": true,
+        "name": "Agencija za energijo, Akt o spremembah in dopolnitvah Akta o metodologiji za obračunavanje omrežnine za elektrooperaterje (29 September 2025), Priloga 2, poglavje 3",
+        "url": "https://www.agen-rs.si/documents/10926/554036/Sprejeti+akt_20251006/893bdb24-a92b-4596-a044-df93eb81b186",
+        "doc": "internal notes",
+        "checked": "2026-11-29"
+      },
+      "review_by": "2027-06-01",
+      "note": "Grid charge (omrežnina), not the energy price; national, for everyone who takes power from the grid. Act, art. 8: the amended chapter 3 of Annex 2 \"se začne uporabljati 1. januarja 2027\". Hour table in the act: higher season (November–February), working day 0–5 block 3, 6–11 block 1, 12–16 block 2, 17–19 block 1, 20–21 block 2, 22–23 block 3; non-working day 4, 3, 4, 3, 4 (0–6, 6–12, 12–17, 17–22, 22–24). Lower season, working day 0–6 5, 6–12 3, 12–17 4, 17–22 3, 22–24 5; non-working day 5, 4, 5, 4, 5. Same as URO (https://www.uro.si/prenova-omre%C5%BEnine/%C4%8Dasovni-bloki/2027). Bands are ranked within each season: higher season 1 peak, 2 mid, 3 offPeak, 4 low; lower season 3 mid, 4 offPeak, 5 low. Public holidays count as non-working days: the set \"si\" (dela prosti dnevi). 2026 hours differ: no period before 2027-01-01. Rule dates 2027 only (the table of the act is for 2027): before and after, no preset, never the dear-side fallback.",
+      "holidays": "si"
+    },
+    {
+      "id": "tr_uc_zaman",
+      "name": "Üç zamanlı tarife",
+      "label": "EPDK",
+      "where": [
+        {
+          "cc": "TR",
+          "auto": false
+        }
+      ],
+      "bands": [
+        "offPeak",
+        "mid",
+        "peak"
+      ],
+      "cheap_hours": "22:00–06:00",
+      "periods": [
+        {
+          "rows": [
+            {
+              "days": [
+                "all"
+              ],
+              "hours": [
+                [
+                  "00:00",
+                  "06:00",
+                  "offPeak"
+                ],
+                [
+                  "17:00",
+                  "22:00",
+                  "peak"
+                ],
+                [
+                  "22:00",
+                  "24:00",
+                  "offPeak"
+                ]
+              ],
+              "else": "mid"
+            }
+          ]
+        }
+      ],
+      "source": {
+        "name": "EPDK, Dağıtım Lisansı Sahibi Tüzel Kişiler ve Görevli Tedarik Şirketlerinin Tarife Uygulamalarına İlişkin Usul ve Esaslar (Kurul Kararı 5999-3, son hali), çok zamanlı tarife, fıkra 2",
+        "url": "https://www.epdk.gov.tr/Detay/Icerik/3-17057/elektrik-piyasasi-tarifeleri-uygulama-usul-ve-esa",
+        "doc": "internal notes",
+        "checked": "2026-12-04",
+        "official": true
+      },
+      "review_by": "2027-05-01",
+      "note": "EPDK Usul ve Esaslar (Word file \"Usul ve Esaslar son hali\" on the page above, read 4 December 2026): meters updated to permanent summer time \"yıl boyunca; Gündüz dönemi: Saat 06-17, Puant dönemi: Saat 17-22, Gece dönemi: Saat 22-06\"; meters not updated, \"Ekim ayının son pazar günü ile Mart ayının son pazar günü arasında\" 07-18 / 18-23 / 23-07. The rows use the updated-meter hours; the app cannot see which meter is installed, so who has an old meter gets the shifted hours from late October to late March (an hour later). Earlier source, GDZ: for meters kept on permanent summer time, \"throughout the year; Day period : Hours 06:00-17:00 Peak period : Time: 17:00-22:00 Night period : Time 22:00-06:00\" (EPDK Board Decision 6561, 27.10.2016). Older meters whose clock is not updated use 07:00-18:00 / 18:00-23:00 / 23:00-07:00 between the last Sunday of October and the last Sunday of March. Same hours in Türkiye Gazetesi (8 February 2022, https://www.turkiyegazetesi.com.tr/ekonomi/bu-saat-araliklarina-dikkat-elektrik-faturasinda-tasarrufun-puf-noktasi-822843). No weekend difference in any source (rows: every day). Optional (çok zamanlı tarife)."
+    },
+    {
+      "id": "fr_tempo",
+      "name": "Tempo",
+      "label": "EDF",
+      "where": [
+        {
+          "cc": "FR",
+          "auto": false
+        }
+      ],
+      "bands": [
+        "offPeak",
+        "peak"
+      ],
+      "cheap_hours": "22:00–06:00",
+      "periods": [
+        {
+          "rows": [
+            {
+              "days": [
+                "all"
+              ],
+              "hours": [
+                [
+                  "00:00",
+                  "06:00",
+                  "offPeak"
+                ],
+                [
+                  "22:00",
+                  "24:00",
+                  "offPeak"
+                ]
+              ],
+              "else": "peak"
+            }
+          ]
+        }
+      ],
+      "source": {
+        "name": "EDF, Option Tempo : détails",
+        "url": "https://particulier.edf.fr/fr/accueil/gestion-contrat/options/tempo/details.html",
+        "checked": "2026-12-05"
+      },
+      "review_by": "2027-06-01",
+      "note": "EDF (supplier of the regulated Tarif Bleu): \"Les heures pleines (HP) de 6h à 22h Les heures creuses (HC) de 22h à 6h\"; \"300 Jours Bleus\", \"43 jours blancs Tout au long de l'année, hors dimanche\", \"22 jours rouges Du 1er novembre au 31 mars, hors week-end et jours fériés nationaux\" (read 5 December 2026). The night over midnight is two spans (00:00–06:00 and 22:00–24:00), as in nl_dubbel; the colour of the day is not modelled (it needs a daily signal) and no prices are given. Not a CRE page: the CRE pages found were PDFs, not opened."
+    },
+    {
+      "id": "gb_octopus_go",
+      "name": "Octopus Go",
+      "label": "Octopus Energy",
+      "where": [
+        {
+          "cc": "GB",
+          "region": "greatBritain",
+          "auto": false
+        }
+      ],
+      "bands": [
+        "offPeak",
+        "peak"
+      ],
+      "cheap_hours": "00:30–05:30",
+      "periods": [
+        {
+          "rows": [
+            {
+              "days": [
+                "all"
+              ],
+              "hours": [
+                [
+                  "00:30",
+                  "05:30",
+                  "offPeak"
+                ]
+              ],
+              "else": "peak"
+            }
+          ]
+        }
+      ],
+      "source": {
+        "name": "Octopus Energy, Octopus Go",
+        "url": "https://octopus.energy/smart/go/",
+        "checked": "2026-12-06"
+      },
+      "review_by": "2027-06-01",
+      "note": "\"super cheap electricity between 00:30 - 05:30 every night\" (opened 6 December 2026). Hours only; the prices vary by region and are not given. Opt-in, never chosen by itself."
+    },
+    {
+      "id": "gb_octopus_intelligent_go",
+      "name": "Intelligent Octopus Go",
+      "label": "Octopus Energy",
+      "where": [
+        {
+          "cc": "GB",
+          "region": "greatBritain",
+          "auto": false
+        }
+      ],
+      "bands": [
+        "offPeak",
+        "peak"
+      ],
+      "cheap_hours": "23:30–05:30",
+      "periods": [
+        {
+          "rows": [
+            {
+              "days": [
+                "all"
+              ],
+              "hours": [
+                [
+                  "00:00",
+                  "05:30",
+                  "offPeak"
+                ],
+                [
+                  "23:30",
+                  "24:00",
+                  "offPeak"
+                ]
+              ],
+              "else": "peak"
+            }
+          ]
+        }
+      ],
+      "source": {
+        "name": "Octopus Energy, Intelligent Octopus Go",
+        "url": "https://octopus.energy/smart/intelligent-octopus-go/",
+        "checked": "2026-12-06"
+      },
+      "review_by": "2027-06-01",
+      "note": "\"six hours every night between 23:30 - 05:30 for your home\" (opened 6 December 2026). Extra smart-charge slots \"may be during your home's off-peak hours (11:30pm - 05:30am), outside those times, or a mix of both\"; outside the window the app cannot know them in advance, so only 23:30–05:30. The night over midnight is two spans. Hours only; no prices."
+    },
+    {
+      "id": "gb_octopus_cosy",
+      "name": "Cosy Octopus",
+      "label": "Octopus Energy",
+      "where": [
+        {
+          "cc": "GB",
+          "region": "greatBritain",
+          "auto": false
+        }
+      ],
+      "bands": [
+        "offPeak",
+        "mid",
+        "peak"
+      ],
+      "cheap_hours": "04:00–07:00, 13:00–16:00, 22:00–00:00",
+      "periods": [
+        {
+          "rows": [
+            {
+              "days": [
+                "all"
+              ],
+              "hours": [
+                [
+                  "04:00",
+                  "07:00",
+                  "offPeak"
+                ],
+                [
+                  "13:00",
+                  "16:00",
+                  "offPeak"
+                ],
+                [
+                  "16:00",
+                  "19:00",
+                  "peak"
+                ],
+                [
+                  "22:00",
+                  "24:00",
+                  "offPeak"
+                ]
+              ],
+              "else": "mid"
+            }
+          ]
+        }
+      ],
+      "source": {
+        "name": "Octopus Energy, Cosy Octopus",
+        "url": "https://octopus.energy/smart/cosy-octopus/",
+        "checked": "2026-12-06"
+      },
+      "review_by": "2027-06-01",
+      "note": "\"Three cosy periods of super cheap rates between 04:00 - 07:00, 13:00 - 16:00 and 22:00 - 00:00 every day\"; \"A peak rate between 16:00 - 19:00, 50% above the Day rate in your region.\" (opened 6 December 2026). Meant for heat-pump homes. Hours only; the prices are regional and not given."
+    },
+    {
+      "id": "nz_contact_good_nights",
+      "name": "Good Nights",
+      "label": "Contact Energy",
+      "where": [
+        {
+          "cc": "NZ",
+          "auto": false
+        }
+      ],
+      "bands": [
+        "low",
+        "mid"
+      ],
+      "cheap_hours": "21:00–00:00",
+      "periods": [
+        {
+          "rows": [
+            {
+              "days": [
+                "weekday"
+              ],
+              "hours": [
+                [
+                  "21:00",
+                  "24:00",
+                  "low"
+                ]
+              ],
+              "else": "mid"
+            },
+            {
+              "days": [
+                "weekend"
+              ],
+              "else": "mid"
+            }
+          ]
+        }
+      ],
+      "source": {
+        "name": "Contact Energy, Good Nights",
+        "url": "https://contact.co.nz/personal/all-plans/good-nights",
+        "checked": "2026-12-06"
+      },
+      "review_by": "2027-06-01",
+      "note": "\"Free power from 9pm-midnight, Monday to Friday\" (opened 6 December 2026). Weekends have no free hours. Hours only; no prices. Opt-in, never chosen by itself."
+    }
+  ]
+}

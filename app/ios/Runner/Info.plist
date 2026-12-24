@@ -1,0 +1,177 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+	<key>BGTaskSchedulerPermittedIdentifiers</key>
+	<!-- The background refresh that updates the plan and the messages set
+	     ahead (scheduler.dart: iosRefreshTask; AppDelegate.swift). -->
+	<array>
+		<string>app.sunmoment.refresh</string>
+	</array>
+	<key>CADisableMinimumFrameDurationOnPhone</key>
+	<true/>
+	<key>CFBundleDevelopmentRegion</key>
+	<string>$(DEVELOPMENT_LANGUAGE)</string>
+	<key>CFBundleDisplayName</key>
+	<string>SunMoment</string>
+	<key>CFBundleExecutable</key>
+	<string>$(EXECUTABLE_NAME)</string>
+	<key>CFBundleIdentifier</key>
+	<string>$(PRODUCT_BUNDLE_IDENTIFIER)</string>
+	<key>CFBundleLocalizations</key>
+	<!-- The 23 languages of the app (lib/l10n/language.dart); the texts
+	     themselves are in Dart. Also listed as knownRegions in the project. -->
+	<array>
+		<string>en</string>
+		<string>nl</string>
+		<string>de</string>
+		<string>fr</string>
+		<string>da</string>
+		<string>sv</string>
+		<string>nb</string>
+		<string>fi</string>
+		<string>et</string>
+		<string>lt</string>
+		<string>pl</string>
+		<string>cs</string>
+		<string>hu</string>
+		<string>it</string>
+		<string>es</string>
+		<string>pt-PT</string>
+		<string>pt-BR</string>
+		<string>el</string>
+		<string>ro</string>
+		<string>ja</string>
+		<string>tr</string>
+		<string>ar</string>
+		<string>he</string>
+	</array>
+	<key>CFBundleInfoDictionaryVersion</key>
+	<string>6.0</string>
+	<key>CFBundleName</key>
+	<string>SunMoment</string>
+	<key>CFBundlePackageType</key>
+	<string>APPL</string>
+	<key>CFBundleShortVersionString</key>
+	<string>$(FLUTTER_BUILD_NAME)</string>
+	<key>CFBundleSignature</key>
+	<string>????</string>
+	<key>CFBundleVersion</key>
+	<string>$(FLUTTER_BUILD_NUMBER)</string>
+	<key>CFBundleURLTypes</key>
+	<!-- Only so that a link can open the app: the in-app events in the App
+	     Store need an "Event Deep Link" (sunmoment://open,
+	     tool/appstore_promotie.py). The app does nothing with the link
+	     itself; FlutterDeepLinkingEnabled below stays off. From a cold
+	     start it opens on its own first screen, where the timer is; an app
+	     already in the background comes forward on the screen it was on. -->
+	<array>
+		<dict>
+			<key>CFBundleURLName</key>
+			<string>app.sunmoment.open</string>
+			<key>CFBundleURLSchemes</key>
+			<array>
+				<string>sunmoment</string>
+			</array>
+		</dict>
+	</array>
+	<key>FlutterDeepLinkingEnabled</key>
+	<false/>
+	<!-- Export compliance: false = no questions per build in App Store
+	     Connect. Since 13 November 2026 the app only uses the encryption of
+	     iOS itself: the household sync through CryptoKit and
+	     SecRandomCopyBytes (AppDelegate.swift, SyncCrypto), HTTPS through
+	     URLSession (OsHttp), the key in the Keychain, purchases through
+	     StoreKit. Reasoning and what the lawyer still confirms: internal notes
+	     ("Versleuteling"), internal notes question 30. -->
+	<key>ITSAppUsesNonExemptEncryption</key>
+	<false/>
+	<key>NSCameraUsageDescription</key>
+	<!-- Only to scan a housemate's pairing code (lib/ui/pair_qr.dart); the
+	     words per language are in <lang>.lproj/InfoPlist.strings. -->
+	<string>SunMoment uses the camera only to scan the code from another phone in your household. No picture is kept or sent.</string>
+	<key>NSMicrophoneUsageDescription</key>
+	<!-- r5-i: never asked. The camera plugin (camera_avfoundation) contains
+	     code for sound recording, and its README asks for this text; App
+	     Store Connect can refuse a build whose code can reach the
+	     microphone without one. pair_qr.dart opens the camera with
+	     enableAudio: false, so iOS never shows it. R13B (review 13 #6): the key stays
+	     (CameraPermissionManager.swift in camera_avfoundation can ask for
+	     audio), with a neutral purpose text per language in
+	     <lang>.lproj/InfoPlist.strings. -->
+	<string>Only the camera is used, without sound, to scan the code from another phone in your household.</string>
+	<key>NSPhotoLibraryAddUsageDescription</key>
+	<!-- App Store launch audit (23 November 2026): the share sheet with a
+	     picture (AppDelegate.swift, shareImage: the month picture) offers
+	     "Save Image"; without this text iOS stops the app at that tap.
+	     Add-only: the app never reads the photos. Per language in
+	     <lang>.lproj/InfoPlist.strings (en, nl, de, da, fr, since P064-2
+	     sv, nb, fi, and since fixer 95 the other 15: all 23). -->
+	<string>To save a picture you share from SunMoment in your photos. SunMoment does not read your photos.</string>
+	<!-- KOPPEL-1, K9 (23 December 2026): linking a meter or inverter is
+	     in the shop build since kDeviceLinkForAll = true (lib/config.dart).
+	     So NSLocalNetworkUsageDescription and NSBonjourServices are at the
+	     end of this dict, written by tool/ios_koppelen.py, option "apply",
+	     from ios/koppelen/local_network.json; option "check" (tests.yml)
+	     keeps them equal to that file and to the switch. Nothing else in
+	     the app uses the home network (household sync goes through the
+	     sync server).
+	     No ATS exception either way: the meter is read with dart:io
+	     sockets, which App Transport Security does not cover. -->
+	<key>LSRequiresIPhoneOS</key>
+	<true/>
+	<key>UIApplicationSceneManifest</key>
+	<dict>
+		<key>UIApplicationSupportsMultipleScenes</key>
+		<false/>
+		<key>UISceneConfigurations</key>
+		<dict>
+			<key>UIWindowSceneSessionRoleApplication</key>
+			<array>
+				<dict>
+					<key>UISceneClassName</key>
+					<string>UIWindowScene</string>
+					<key>UISceneConfigurationName</key>
+					<string>flutter</string>
+					<key>UISceneDelegateClassName</key>
+					<string>$(PRODUCT_MODULE_NAME).SceneDelegate</string>
+					<key>UISceneStoryboardFile</key>
+					<string>Main</string>
+				</dict>
+			</array>
+		</dict>
+	</dict>
+	<key>UIApplicationSupportsIndirectInputEvents</key>
+	<true/>
+	<key>UIBackgroundModes</key>
+	<!-- "fetch": needed for BGAppRefreshTask (Apple: "Background fetch"). -->
+	<array>
+		<string>fetch</string>
+	</array>
+	<key>UILaunchStoryboardName</key>
+	<string>LaunchScreen</string>
+	<key>UIMainStoryboardFile</key>
+	<string>Main</string>
+	<key>UISupportedInterfaceOrientations</key>
+	<array>
+		<string>UIInterfaceOrientationPortrait</string>
+		<string>UIInterfaceOrientationLandscapeLeft</string>
+		<string>UIInterfaceOrientationLandscapeRight</string>
+	</array>
+	<key>UISupportedInterfaceOrientations~ipad</key>
+	<array>
+		<string>UIInterfaceOrientationPortrait</string>
+		<string>UIInterfaceOrientationPortraitUpsideDown</string>
+		<string>UIInterfaceOrientationLandscapeLeft</string>
+		<string>UIInterfaceOrientationLandscapeRight</string>
+	</array>
+	<key>NSLocalNetworkUsageDescription</key>
+	<string>SunMoment reads your meter, inverter, home battery or charger on your own wifi, only if you link it.</string>
+	<key>NSBonjourServices</key>
+	<array>
+		<string>_shelly._tcp</string>
+		<string>_energydongle._tcp</string>
+		<string>_chargee_p1._tcp</string>
+	</array>
+</dict>
+</plist>

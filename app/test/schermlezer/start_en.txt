@@ -1,0 +1,16 @@
+[tekst] Step 1 of 2
+[kop] The best moment for your appliances
+[tekst] In the morning the app tells you when to start, or how many hours to set the delay timer to. With solar panels, on a sunny day your appliance then runs on your own sun: power from your own panels. If you have cheap hours, the app points those out.
+[tekst] No account · a few short questions
+[kop] Do you have solar panels?
+[knop] Yes
+[knop] No
+[tekst] A balcony kit counts too.
+[knop] Something else?
+[tekst] The app also helps with your electric car and water heater.
+[knop] What the app sends
+[tekst] United States · English
+[knop] Change
+[knop] Already using SunMoment elsewhere?
+[knop] What a day looks like (example)
+[knop] Next

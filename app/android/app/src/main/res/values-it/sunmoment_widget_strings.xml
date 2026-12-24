@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="widget_description">Le ore più soleggiate o più economiche di oggi e domani e cosa avviare allora.</string>
+    <string name="widget_open_app">Apri SunMoment</string>
+    <!-- V3: the Quick Settings tile (QuickTileService.kt). -->
+    <string name="quick_tile_label">Quando accendere?</string>
+</resources>

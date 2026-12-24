@@ -1,0 +1,248 @@
+// c5pkg7 (concurrentie build round, 21 November 2026; design p6): the timer
+// per brand, as help text only in "Hoe zet ik de timer?" (kTimerBrands).
+// Only brands whose manual was read (data/timer_brands.dart,
+// internal notes); the button's name only in the
+// manual's language; nothing is chosen or stored.
+//
+//   cd app && TZ=Europe/Amsterdam flutter test test/update5_c5pkg7_test.dart
+//   cd app && TZ=UTC flutter test test/update5_c5pkg7_test.dart
+import 'package:flutter/material.dart';
+import 'package:flutter_localizations/flutter_localizations.dart';
+import 'package:flutter_test/flutter_test.dart';
+import 'package:sunmoment/config.dart';
+import 'package:sunmoment/core/appliance_spec.dart';
+import 'package:sunmoment/core/day_plan.dart';
+import 'package:sunmoment/data/settings.dart';
+import 'package:sunmoment/data/timer_brands.dart';
+import 'package:sunmoment/l10n/strings.dart';
+import 'package:sunmoment/ui/timer_help.dart';
+
+Widget _app(Widget home) => MaterialApp(
+      localizationsDelegates: GlobalMaterialLocalizations.delegates,
+      supportedLocales: const [Locale('nl', 'NL')],
+      locale: const Locale('nl', 'NL'),
+      home: home,
+    );
+
+Future<void> _pump(WidgetTester t) async {
+  t.view.physicalSize = const Size(1080, 12000);
+  t.view.devicePixelRatio = 2.5;
+  addTearDown(t.view.reset);
+  await t.pumpWidget(_app(const TimerHelpScreen()));
+  await t.pumpAndSettle();
+}
+
+Future<void> _open(WidgetTester t, String brand) async {
+  // With every tile open the longer German texts (editor pass) reach
+  // past the tall test surface: the screen scrolls, so scroll to it.
+  await t.ensureVisible(find.byKey(ValueKey('timer_merk_$brand')));
+  await t.pumpAndSettle();
+  await t.tap(find.byKey(ValueKey('timer_merk_$brand')));
+  await t.pumpAndSettle();
+}
+
+void main() {
+  tearDown(() {
+    timerBrandsEnabled = kTimerBrands;
+    useLanguage(AppLanguage.nl);
+  });
+
+  group('data', () {
+    test('the nine brands read, alphabetical, no others', () {
+      expect(timerBrands, [
+        'AEG',
+        'Bosch',
+        'Fisher & Paykel',
+        'Indesit',
+        'LG',
+        'Miele',
+        'Samsung',
+        'Siemens',
+        'Westinghouse',
+      ]);
+      final sorted = [...timerBrands]..sort();
+      expect(timerBrands, sorted);
+      for (final left in ['Beko', 'Haier', 'Whirlpool']) {
+        expect(timerBrands, isNot(contains(left)), reason: left);
+      }
+      // Each brand's entries stand together (one tile per brand).
+      final order = [for (final e in timerBrandEntries) e.brand];
+      expect(order, [...order]..sort());
+    });
+
+    test('every entry has a source, a button name, a language and a kind',
+        () {
+      for (final e in timerBrandEntries) {
+        final why = '${e.brand} ${e.model}';
+        expect(Uri.parse(e.sourceUrl).scheme, 'https', reason: why);
+        expect(Uri.parse(e.sourceUrl).host, isNotEmpty, reason: why);
+        expect(e.buttonName.trim(), isNotEmpty, reason: why);
+        expect(['nl', 'en'], contains(e.manualLanguage), reason: why);
+        expect(e.kind, isNot(TimerKind.none), reason: why);
+        expect(
+            [ApplianceId.washer, ApplianceId.dishwasher], contains(e.appliance),
+            reason: why);
+        if (e.stepMinutes != null) {
+          expect(Settings.timerStepChoices, contains(e.stepMinutes),
+              reason: why);
+        }
+        if (e.minHours != null && e.maxHours != null) {
+          expect(e.minHours!, lessThan(e.maxHours!), reason: why);
+        }
+        // Only the maker's help page may leave out the model.
+        if (e.model == null) expect(e.sourceIsCopy, isFalse, reason: why);
+      }
+    });
+
+    test('what the manuals say (the research doc)', () {
+      TimerBrandEntry one(String brand, ApplianceId a, [String? model]) =>
+          timerBrandEntries.singleWhere((e) =>
+              e.brand == brand &&
+              e.appliance == a &&
+              (model == null || e.model == model));
+      // Bosch: the washing machine counts to the end, the dishwasher shifts
+      // the start: the brand alone does not say it.
+      expect(one('Bosch', ApplianceId.washer).kind, TimerKind.readyIn);
+      expect(one('Bosch', ApplianceId.dishwasher).kind, TimerKind.startIn);
+      expect(one('Samsung', ApplianceId.washer).minHours, 3);
+      expect(one('Samsung', ApplianceId.washer).maxHours, 19);
+      expect(one('Siemens', ApplianceId.washer, 'WD4HU541EU').stepMinutes, 30);
+      expect(one('Miele', ApplianceId.washer).kind, TimerKind.startIn);
+      expect(one('Miele', ApplianceId.dishwasher).kind, TimerKind.endTime);
+      expect(one('LG', ApplianceId.washer).kind, TimerKind.readyIn);
+      expect(one('AEG', ApplianceId.washer).kind, TimerKind.startIn);
+      expect(one('Indesit', ApplianceId.washer).kind, TimerKind.startIn);
+      // 4.7.1: two Australian brands, each from the maker's own manual.
+      final fp = one('Fisher & Paykel', ApplianceId.washer);
+      expect((fp.kind, fp.maxHours), (TimerKind.startIn, 12));
+      final wh = one('Westinghouse', ApplianceId.washer);
+      expect((wh.kind, wh.minHours, wh.maxHours), (TimerKind.readyIn, 1, 20));
+      for (final e in [fp, wh]) {
+        expect(e.sourceIsCopy, isFalse);
+        expect(e.sourceUrl, isNotEmpty);
+      }
+    });
+  });
+
+  group('lines', () {
+    test('the button name only in the manual\'s language', () {
+      final bosch = timerBrandEntries
+          .firstWhere((e) => e.brand == 'Bosch' && e.model == 'WAY32841NL');
+      useLanguage(AppLanguage.nl);
+      expect(timerBrandLines(bosch), contains(S.timerMerkNaam('Klaar in')));
+      expect(timerBrandLines(bosch), contains(S.timerMerkKies(S.timerKlaarOver)));
+      expect(timerBrandLines(bosch), contains(S.timerMerkStapUur));
+      for (final l in AppLanguage.values.where((l) => l != AppLanguage.nl)) {
+        useLanguage(l);
+        final text = timerBrandLines(bosch).join(' ');
+        expect(text, isNot(contains('Klaar in')), reason: l.name);
+        expect(text, contains(S.timerKlaarOverUitleg), reason: l.name);
+        expect(text, contains(S.timerMerkMax(S.urenKort(24))), reason: l.name);
+      }
+      final samsung = timerBrandEntries.firstWhere((e) => e.brand == 'Samsung');
+      useLanguage(AppLanguage.en);
+      expect(timerBrandLines(samsung).first, S.timerMerkNaam('Delay End'));
+      expect(timerBrandLines(samsung), contains(S.timerMerkMin(S.urenKort(3))));
+      useLanguage(AppLanguage.nl);
+      expect(timerBrandLines(samsung).join(' '), isNot(contains('Delay End')));
+    });
+
+    test('every language has the texts, with the value in them', () {
+      for (final l in AppLanguage.values) {
+        useLanguage(l);
+        for (final s in [
+          S.timerMerkKop,
+          S.timerMerkIntro,
+          S.timerMerkStapHalf,
+          S.timerMerkStapUur,
+          S.timerMerkBron,
+          S.timerHulpMerkNiet,
+        ]) {
+          expect(s.trim(), isNotEmpty, reason: l.name);
+        }
+        expect(S.timerMerkNaam('XYZ'), contains('XYZ'), reason: l.name);
+        expect(S.timerMerkKies('XYZ'), contains('XYZ'), reason: l.name);
+        expect(S.timerMerkMax(S.urenKort(24)), contains('24'), reason: l.name);
+        expect(S.timerMerkMin(S.urenKort(3)), contains('3'), reason: l.name);
+        expect(S.timerMerkStapHalf, isNot(S.timerMerkStapUur), reason: l.name);
+      }
+    });
+  });
+
+  group('the help screen', () {
+    testWidgets('flag off: no brands, the old closing line', (t) async {
+      timerBrandsEnabled = false;
+      await _pump(t);
+      expect(find.text(S.timerMerkKop), findsNothing);
+      expect(find.byKey(const ValueKey('timer_merken')), findsNothing);
+      expect(find.text(S.timerHulpMerk), findsOneWidget);
+      expect(find.text(S.timerHulpMerkNiet), findsNothing);
+    });
+
+    testWidgets('flag on: the brands, folded, and the new closing line',
+        (t) async {
+      timerBrandsEnabled = true;
+      await _pump(t);
+      expect(find.text(S.timerMerkKop), findsOneWidget);
+      for (final b in timerBrands) {
+        expect(find.byKey(ValueKey('timer_merk_$b')), findsOneWidget);
+      }
+      expect(find.byType(ExpansionTile), findsNWidgets(timerBrands.length));
+      expect(find.text(S.timerHulpMerkNiet), findsOneWidget);
+      expect(find.text(S.timerHulpMerk), findsNothing);
+      // Folded: no model shown yet.
+      expect(find.textContaining('WAY32841NL'), findsNothing);
+      expect(t.takeException(), isNull);
+    });
+
+    testWidgets('Bosch in Dutch: washing machine and dishwasher differ',
+        (t) async {
+      timerBrandsEnabled = true;
+      await _pump(t);
+      await _open(t, 'Bosch');
+      expect(find.text('${S.wasmachine} · WAY32841NL'), findsOneWidget);
+      expect(find.text('${S.vaatwasser} · SMV4HDX52E'), findsOneWidget);
+      expect(find.textContaining('„Klaar in”'), findsOneWidget);
+      expect(find.textContaining(S.timerMerkKies(S.timerKlaarOver)),
+          findsOneWidget);
+      expect(find.textContaining(S.timerMerkKies(S.timerStartOver)),
+          findsOneWidget);
+      expect(find.text(S.timerMerkBron), findsOneWidget);
+      expect(t.takeException(), isNull);
+    });
+
+    testWidgets('Bosch in English: no Dutch button name', (t) async {
+      timerBrandsEnabled = true;
+      useLanguage(AppLanguage.en);
+      await _pump(t);
+      await _open(t, 'Bosch');
+      expect(find.textContaining('Klaar in'), findsNothing);
+      expect(find.textContaining('Tijdinstelling'), findsNothing);
+      expect(find.textContaining(S.timerMerkKies(S.timerKlaarOver)),
+          findsOneWidget);
+    });
+
+    testWidgets('Samsung has no model line, only the appliance', (t) async {
+      timerBrandsEnabled = true;
+      useLanguage(AppLanguage.en);
+      await _pump(t);
+      await _open(t, 'Samsung');
+      expect(find.text(S.wasmachine), findsOneWidget);
+      expect(find.textContaining('“Delay End”'), findsOneWidget);
+    });
+
+    for (final l in AppLanguage.values) {
+      testWidgets('every brand opens without overflow in ${l.name}',
+          (t) async {
+        timerBrandsEnabled = true;
+        useLanguage(l);
+        await _pump(t);
+        for (final b in timerBrands) {
+          await _open(t, b);
+        }
+        expect(find.text(S.timerMerkBron), findsNWidgets(timerBrands.length));
+        expect(t.takeException(), isNull);
+      });
+    }
+  });
+}

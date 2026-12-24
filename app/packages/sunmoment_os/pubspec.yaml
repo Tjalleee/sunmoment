@@ -1,0 +1,21 @@
+name: sunmoment_os
+description: >-
+  SunMoment's own Android plugin: the household sync's cryptography and the
+  app's HTTPS done by Android itself (javax.crypto, HttpURLConnection).
+version: 1.0.0
+publish_to: none
+
+environment:
+  sdk: ^3.10.0
+  flutter: '>=3.3.0'
+
+dependencies:
+  flutter:
+    sdk: flutter
+
+flutter:
+  plugin:
+    platforms:
+      android:
+        package: app.sunmoment.os
+        pluginClass: SunMomentOsPlugin

@@ -1,0 +1,394 @@
+[
+{
+"place": "Utrecht",
+"lat": 52.09,
+"lon": 5.12,
+"utc": "2027-03-20T12:00:00Z",
+"zenith": 52.3015,
+"azimuth": 184.0935
+},
+{
+"place": "Utrecht",
+"lat": 52.09,
+"lon": 5.12,
+"utc": "2027-06-21T06:00:00Z",
+"zenith": 68.9071,
+"azimuth": 78.5526
+},
+{
+"place": "Utrecht",
+"lat": 52.09,
+"lon": 5.12,
+"utc": "2027-06-21T10:30:00Z",
+"zenith": 31.7352,
+"azimuth": 147.7389
+},
+{
+"place": "Utrecht",
+"lat": 52.09,
+"lon": 5.12,
+"utc": "2027-09-23T15:00:00Z",
+"zenith": 67.911,
+"azimuth": 238.2881
+},
+{
+"place": "Utrecht",
+"lat": 52.09,
+"lon": 5.12,
+"utc": "2027-12-21T09:00:00Z",
+"zenith": 82.9851,
+"azimuth": 144.1189
+},
+{
+"place": "Utrecht",
+"lat": 52.09,
+"lon": 5.12,
+"utc": "2027-12-21T23:00:00Z",
+"zenith": 150.4528,
+"azimuth": 342.2732
+},
+{
+"place": "Utrecht",
+"lat": 52.09,
+"lon": 5.12,
+"utc": "2030-07-01T03:15:00Z",
+"zenith": 91.794,
+"azimuth": 47.2255
+},
+{
+"place": "Tromso",
+"lat": 69.65,
+"lon": 18.96,
+"utc": "2027-03-20T12:00:00Z",
+"zenith": 70.7242,
+"azimuth": 198.1264
+},
+{
+"place": "Tromso",
+"lat": 69.65,
+"lon": 18.96,
+"utc": "2027-06-21T06:00:00Z",
+"zenith": 61.6869,
+"azimuth": 98.8272
+},
+{
+"place": "Tromso",
+"lat": 69.65,
+"lon": 18.96,
+"utc": "2027-06-21T10:30:00Z",
+"zenith": 46.2755,
+"azimuth": 174.9465
+},
+{
+"place": "Tromso",
+"lat": 69.65,
+"lon": 18.96,
+"utc": "2027-09-23T15:00:00Z",
+"zenith": 81.9646,
+"azimuth": 247.1636
+},
+{
+"place": "Tromso",
+"lat": 69.65,
+"lon": 18.96,
+"utc": "2027-12-21T09:00:00Z",
+"zenith": 94.8736,
+"azimuth": 156.6386
+},
+{
+"place": "Tromso",
+"lat": 69.65,
+"lon": 18.96,
+"utc": "2027-12-21T23:00:00Z",
+"zenith": 133.7135,
+"azimuth": 5.6147
+},
+{
+"place": "Tromso",
+"lat": 69.65,
+"lon": 18.96,
+"utc": "2030-07-01T03:15:00Z",
+"zenith": 76.0203,
+"azimuth": 60.561
+},
+{
+"place": "Quito",
+"lat": -0.18,
+"lon": -78.47,
+"utc": "2027-03-20T12:00:00Z",
+"zenith": 80.3542,
+"azimuth": 90.1099
+},
+{
+"place": "Quito",
+"lat": -0.18,
+"lon": -78.47,
+"utc": "2027-06-21T06:00:00Z",
+"zenith": 154.3668,
+"azimuth": 24.102
+},
+{
+"place": "Quito",
+"lat": -0.18,
+"lon": -78.47,
+"utc": "2027-06-21T10:30:00Z",
+"zenith": 100.5311,
+"azimuth": 66.1732
+},
+{
+"place": "Quito",
+"lat": -0.18,
+"lon": -78.47,
+"utc": "2027-09-23T15:00:00Z",
+"zenith": 31.5688,
+"azimuth": 89.9849
+},
+{
+"place": "Quito",
+"lat": -0.18,
+"lon": -78.47,
+"utc": "2027-12-21T09:00:00Z",
+"zenith": 119.8443,
+"azimuth": 117.4072
+},
+{
+"place": "Quito",
+"lat": -0.18,
+"lon": -78.47,
+"utc": "2027-12-21T23:00:00Z",
+"zenith": 87.17,
+"azimuth": 246.5422
+},
+{
+"place": "Quito",
+"lat": -0.18,
+"lon": -78.47,
+"utc": "2030-07-01T03:15:00Z",
+"zenith": 142.3977,
+"azimuth": 309.7161
+},
+{
+"place": "Sydney",
+"lat": -33.87,
+"lon": 151.21,
+"utc": "2027-03-20T12:00:00Z",
+"zenith": 135.4646,
+"azimuth": 226.6624
+},
+{
+"place": "Sydney",
+"lat": -33.87,
+"lon": 151.21,
+"utc": "2027-06-21T06:00:00Z",
+"zenith": 81.3638,
+"azimuth": 305.9088
+},
+{
+"place": "Sydney",
+"lat": -33.87,
+"lon": 151.21,
+"utc": "2027-06-21T10:30:00Z",
+"zenith": 133.9111,
+"azimuth": 271.0764
+},
+{
+"place": "Sydney",
+"lat": -33.87,
+"lon": 151.21,
+"utc": "2027-09-23T15:00:00Z",
+"zenith": 141.9767,
+"azimuth": 149.6903
+},
+{
+"place": "Sydney",
+"lat": -33.87,
+"lon": 151.21,
+"utc": "2027-12-21T09:00:00Z",
+"zenith": 89.8775,
+"azimuth": 241.476
+},
+{
+"place": "Sydney",
+"lat": -33.87,
+"lon": 151.21,
+"utc": "2027-12-21T23:00:00Z",
+"zenith": 39.1224,
+"azimuth": 86.2099
+},
+{
+"place": "Sydney",
+"lat": -33.87,
+"lon": 151.21,
+"utc": "2030-07-01T03:15:00Z",
+"zenith": 59.7744,
+"azimuth": 339.726
+},
+{
+"place": "Reykjavik",
+"lat": 64.15,
+"lon": -21.94,
+"utc": "2027-03-20T12:00:00Z",
+"zenith": 66.6306,
+"azimuth": 153.8962
+},
+{
+"place": "Reykjavik",
+"lat": 64.15,
+"lon": -21.94,
+"utc": "2027-06-21T06:00:00Z",
+"zenith": 78.1319,
+"azimuth": 60.1124
+},
+{
+"place": "Reykjavik",
+"lat": 64.15,
+"lon": -21.94,
+"utc": "2027-06-21T10:30:00Z",
+"zenith": 50.1042,
+"azimuth": 122.4518
+},
+{
+"place": "Reykjavik",
+"lat": 64.15,
+"lon": -21.94,
+"utc": "2027-09-23T15:00:00Z",
+"zenith": 66.8609,
+"azimuth": 207.3193
+},
+{
+"place": "Reykjavik",
+"lat": 64.15,
+"lon": -21.94,
+"utc": "2027-12-21T09:00:00Z",
+"zenith": 101.4106,
+"azimuth": 120.9335
+},
+{
+"place": "Reykjavik",
+"lat": 64.15,
+"lon": -21.94,
+"utc": "2027-12-21T23:00:00Z",
+"zenith": 132.8147,
+"azimuth": 311.9616
+},
+{
+"place": "Reykjavik",
+"lat": 64.15,
+"lon": -21.94,
+"utc": "2030-07-01T03:15:00Z",
+"zenith": 90.4494,
+"azimuth": 23.6408
+},
+{
+"place": "Anchorage",
+"lat": 61.22,
+"lon": -149.9,
+"utc": "2027-03-20T12:00:00Z",
+"zenith": 115.2382,
+"azimuth": 31.5143
+},
+{
+"place": "Anchorage",
+"lat": 61.22,
+"lon": -149.9,
+"utc": "2027-06-21T06:00:00Z",
+"zenith": 82.5364,
+"azimuth": 306.4854
+},
+{
+"place": "Anchorage",
+"lat": 61.22,
+"lon": -149.9,
+"utc": "2027-06-21T10:30:00Z",
+"zenith": 95.1469,
+"azimuth": 6.5948
+},
+{
+"place": "Anchorage",
+"lat": 61.22,
+"lon": -149.9,
+"utc": "2027-09-23T15:00:00Z",
+"zenith": 96.347,
+"azimuth": 78.6318
+},
+{
+"place": "Anchorage",
+"lat": 61.22,
+"lon": -149.9,
+"utc": "2027-12-21T09:00:00Z",
+"zenith": 140.9429,
+"azimuth": 338.8199
+},
+{
+"place": "Anchorage",
+"lat": 61.22,
+"lon": -149.9,
+"utc": "2027-12-21T23:00:00Z",
+"zenith": 85.5905,
+"azimuth": 194.2917
+},
+{
+"place": "Anchorage",
+"lat": 61.22,
+"lon": -149.9,
+"utc": "2030-07-01T03:15:00Z",
+"zenith": 64.0988,
+"azimuth": 271.257
+},
+{
+"place": "Cape Town",
+"lat": -33.92,
+"lon": 18.42,
+"utc": "2027-03-20T12:00:00Z",
+"zenith": 37.1724,
+"azimuth": 331.893
+},
+{
+"place": "Cape Town",
+"lat": -33.92,
+"lon": 18.42,
+"utc": "2027-06-21T06:00:00Z",
+"zenith": 89.2451,
+"azimuth": 60.7751
+},
+{
+"place": "Cape Town",
+"lat": -33.92,
+"lon": 18.42,
+"utc": "2027-06-21T10:30:00Z",
+"zenith": 57.5201,
+"azimuth": 4.9153
+},
+{
+"place": "Cape Town",
+"lat": -33.92,
+"lon": 18.42,
+"utc": "2027-09-23T15:00:00Z",
+"zenith": 69.6449,
+"azimuth": 284.2563
+},
+{
+"place": "Cape Town",
+"lat": -33.92,
+"lon": 18.42,
+"utc": "2027-12-21T09:00:00Z",
+"zenith": 25.0462,
+"azimuth": 72.1195
+},
+{
+"place": "Cape Town",
+"lat": -33.92,
+"lon": 18.42,
+"utc": "2027-12-21T23:00:00Z",
+"zenith": 122.5264,
+"azimuth": 175.7766
+},
+{
+"place": "Cape Town",
+"lat": -33.92,
+"lon": 18.42,
+"utc": "2030-07-01T03:15:00Z",
+"zenith": 121.7988,
+"azimuth": 81.9833
+}
+]

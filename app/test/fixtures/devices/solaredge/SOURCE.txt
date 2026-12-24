@@ -1,0 +1,5 @@
+se10000h.json
+  Source: https://github.com/home-assistant/core/blob/2fd7316f4aafe88acfb05b8b4c2625a7e296fcdc/tests/components/solaredge_modbus/fixtures/se10000h.json
+  ("the captured SE10000H register dump", conftest.py; the capture holds no SunSpec model
+  chain headers, which the test lays over it as conftest.py does). Expected: snapshots
+  test_diagnostics.ambr inverter 'ac_power': 9490. Copied unchanged. Licence: Apache-2.0.

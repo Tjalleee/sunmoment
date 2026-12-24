@@ -1,0 +1,5 @@
+.gradle/
+build/
+local.properties
+src/test/snapshots/
+src/main/

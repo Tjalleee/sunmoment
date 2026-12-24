@@ -1,0 +1,25 @@
+[kop] SunMoment
+[knop] Settings
+[tekst] Monday 14 June
+[knop; gekozen] Today
+[knop] Tomorrow
+[tekst] About 1.6 kWh in the cheap hours / Rather not at night?
+[tekst] Cheap tonight: from 23:00 to 07:00
+[knop] Share with your household
+[kop] Dishwasher: set the timer from 14:00.
+[kop] Your plan for today
+[tekst] Tumble dryer: does not fit in the cheap hours in the daytime today. Switch it on whenever it suits you.
+[tekst] Dishwasher / Still too far ahead for your timer. Set it from 14:00. / Starts around 23:30
+[knop] Dishwasher: why this moment?
+[knop] Remind me at 14:00
+[knop; dicht] Another time, Dishwasher: not today or already done
+[tekst] Washing machine / Still too far ahead for your timer. Set it from 18:00. / Starts around 04:00
+[knop] Washing machine: why this moment?
+[knop] Remind me at 18:00
+[knop; dicht] Another time, Washing machine: not today or already done
+[knop] What is kWh?
+[knop] More details
+[knop] Night is fine
+[knop] Don't plan while you sleep
+[tekst] Free for 21 more days
+[knop; dicht] More

@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="widget_description">De mest solrige eller billigste timer i dag og i morgen, og hvad du tænder så.</string>
+    <string name="widget_open_app">Åbn SunMoment</string>
+    <!-- V3: the Quick Settings tile (QuickTileService.kt). -->
+    <string name="quick_tile_label">Hvornår tænde?</string>
+</resources>

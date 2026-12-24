@@ -1,0 +1,1372 @@
+{
+  "kind": "schemes",
+  "about": "The kind of scheme a place has (level 1 of the ladder): national_netting (with its end), everyone_nets (timing saves little), export_pays_more, monthly_blocks. No amounts: these never expire, they only carry their dates.",
+  "rules": [
+    {
+      "id": "national-netting-nl",
+      "where": "NL",
+      "scheme": "national_netting",
+      "valid_until": "2026-12-31",
+      "source": {
+        "official": true,
+        "name": "Rijksoverheid, Salderingsregeling",
+        "url": "https://www.rijksoverheid.nl/themas/klimaat-milieu-en-natuur/energie-thuis/salderingsregeling",
+        "doc": "internal notes",
+        "checked": "2026-11-13"
+      },
+      "review_by": "2027-02-01",
+      "note": "Salderen ends on 31 December 2026: the amount of savings.json (gap-nl) counts from 1 January 2027."
+    },
+    {
+      "id": "everyone-nets-us-fl",
+      "where": "US-FL",
+      "scheme": "everyone_nets",
+      "source": {
+        "name": "Florida Statutes § 366.91 (5) and (6)",
+        "url": "https://www.leg.state.fl.us/statutes/index.cfm?App_mode=Display_Statute&URL=0300-0399/0366/Sections/0366.91.html",
+        "doc": "internal notes",
+        "checked": "2026-11-16"
+      },
+      "review_by": "2027-11-01"
+    },
+    {
+      "id": "everyone-nets-us-nj",
+      "where": "US-NJ",
+      "scheme": "everyone_nets",
+      "source": {
+        "name": "NJ Board of Public Utilities, notice on net metering (docket QO24090723)",
+        "url": "https://www.nj.gov/bpu/pdf/publicnotice/Net%20metering%20Stakeholder%20Notice.pdf",
+        "doc": "internal notes",
+        "checked": "2026-11-16"
+      },
+      "review_by": "2027-03-01",
+      "note": "N.J.S.A. 48:3-87(e): utilities offer net metering. The 5.8% threshold was passed in energy year 2024, so the BPU may close it to new customers; that proceeding (QO24090723) is still open (16 November 2026)."
+    },
+    {
+      "id": "everyone-nets-us-ny",
+      "where": "US-NY",
+      "scheme": "everyone_nets",
+      "source": {
+        "name": "N.Y. Public Service Law § 66-j (NY Senate)",
+        "url": "https://www.nysenate.gov/legislation/laws/PBS/66-J",
+        "doc": "internal notes",
+        "checked": "2026-11-16"
+      },
+      "review_by": "2027-11-01"
+    },
+    {
+      "id": "everyone-nets-us-ma",
+      "where": "US-MA",
+      "scheme": "everyone_nets",
+      "source": {
+        "name": "M.G.L. c. 164 § 139",
+        "url": "https://malegislature.gov/Laws/GeneralLaws/PartI/TitleXXII/Chapter164/Section139",
+        "doc": "internal notes",
+        "checked": "2026-11-15"
+      },
+      "review_by": "2027-11-01"
+    },
+    {
+      "id": "everyone-nets-us-md",
+      "where": "US-MD",
+      "scheme": "everyone_nets",
+      "source": {
+        "official": true,
+        "name": "Laws of Maryland 2026, ch. 353 (HB 1532), Public Utilities §§ 7-306(d) and 7-306.4",
+        "url": "https://mgaleg.maryland.gov/2026RS/Chapters_noln/CH_353_hb1532e.pdf",
+        "doc": "internal notes",
+        "checked": "2026-11-29"
+      },
+      "review_by": "2027-02-01",
+      "note": "§ 7-306(d)(1): the net-metering tariff stays open \"until THE EARLIER OF\" 3,000 MW or \"JULY 1, 2027\". § 7-306.4(C): \"ON OR BEFORE FEBRUARY 1, 2027, THE COMMISSION ... SHALL APPROVE, AS A SUCCESSOR PROGRAM ... A FRAMEWORK FOR A NET ENERGY METERING PROGRAM TO BEGIN JULY 1, 2027\", with incentives \"LESS THAN\" today's. Existing customers keep net metering. Approved 12 May 2026."
+    },
+    {
+      "id": "everyone-nets-us-co",
+      "where": "US-CO",
+      "scheme": "everyone_nets",
+      "source": {
+        "name": "C.R.S. § 40-2-124 (1)(e) (Colorado Revised Statutes)",
+        "url": "https://colorado.public.law/statutes/crs_40-2-124",
+        "doc": "internal notes",
+        "checked": "2026-11-16"
+      },
+      "review_by": "2027-02-01",
+      "note": "Colorado Springs (city utility) adopted its own net-metering tariffs; Xcel still nets. Trade press only (research of 13 November 2026, regels-wereld-2026-11/amerika.md): the rule stays until an official page gives a date. The app's text is conditional already (\"as long as you net\")."
+    },
+    {
+      "id": "everyone-nets-us-or",
+      "where": "US-OR",
+      "scheme": "everyone_nets",
+      "source": {
+        "name": "ORS 757.300 (Oregon Revised Statutes)",
+        "url": "https://oregon.public.law/statutes/ors_757.300",
+        "doc": "internal notes",
+        "checked": "2026-11-15"
+      },
+      "review_by": "2027-11-01"
+    },
+    {
+      "id": "everyone-nets-us-wa",
+      "where": "US-WA",
+      "scheme": "everyone_nets",
+      "source": {
+        "name": "RCW 80.60.020 (Washington State Legislature)",
+        "url": "https://app.leg.wa.gov/rcw/default.aspx?cite=80.60.020",
+        "doc": "internal notes",
+        "checked": "2026-11-15"
+      },
+      "review_by": "2027-02-01",
+      "note": "PacifiCorp asked for a successor tariff; outcome not found. Trade press only (research of 13 November 2026, regels-wereld-2026-11/amerika.md): the rule stays until an official page gives a date. The app's text is conditional already (\"as long as you net\"). RCW 80.60.020: offer until 30 June 2029 or 4% of 1996 peak demand."
+    },
+    {
+      "id": "everyone-nets-us-mn",
+      "where": "US-MN",
+      "scheme": "everyone_nets",
+      "source": {
+        "name": "Minnesota Statutes 216B.164",
+        "url": "https://www.revisor.mn.gov/statutes/cite/216B.164",
+        "doc": "internal notes",
+        "checked": "2026-11-15"
+      },
+      "review_by": "2027-11-01",
+      "note": "216B.164: customer may elect the average retail utility energy rate (any utility) or a kWh credit (co-ops/municipals)."
+    },
+    {
+      "id": "everyone-nets-us-pa",
+      "where": "US-PA",
+      "scheme": "everyone_nets",
+      "source": {
+        "name": "52 Pa. Code § 75.13",
+        "url": "https://www.pacodeandbulletin.gov/Display/pacode?file=/secure/pacode/data/052/chapter75/s75.13.html",
+        "doc": "internal notes",
+        "checked": "2026-11-15"
+      },
+      "review_by": "2027-11-01"
+    },
+    {
+      "id": "everyone-nets-us-oh",
+      "where": "US-OH",
+      "scheme": "everyone_nets",
+      "source": {
+        "name": "Ohio Adm. Code 4901:1-10-28",
+        "url": "https://codes.ohio.gov/ohio-administrative-code/rule-4901:1-10-28",
+        "doc": "internal notes",
+        "checked": "2026-11-15"
+      },
+      "review_by": "2027-11-01"
+    },
+    {
+      "id": "everyone-nets-us-nm",
+      "where": "US-NM",
+      "scheme": "everyone_nets",
+      "source": {
+        "name": "17.9.570 NMAC (New Mexico State Records Center)",
+        "url": "https://www.srca.nm.gov/parts/title17/17.009.0570.html",
+        "doc": "internal notes",
+        "checked": "2026-11-15"
+      },
+      "review_by": "2027-11-01"
+    },
+    {
+      "id": "everyone-nets-us-mt",
+      "where": "US-MT",
+      "scheme": "everyone_nets",
+      "source": {
+        "name": "MCA 69-8-602, utility net metering requirements (Montana Code)",
+        "url": "https://mca.legmt.gov/bills/mca/title_0690/chapter_0080/part_0060/section_0020/0690-0080-0060-0020.html",
+        "doc": "internal notes",
+        "checked": "2026-11-16"
+      },
+      "review_by": "2027-11-01"
+    },
+    {
+      "id": "everyone-nets-us-ks",
+      "where": "US-KS",
+      "scheme": "everyone_nets",
+      "source": {
+        "name": "K.S.A. 66-1265 (Kansas Revisor of Statutes)",
+        "url": "https://ksrevisor.gov/statutes/chapters/ch66/066_012_0065.html",
+        "doc": "internal notes",
+        "checked": "2026-11-15"
+      },
+      "review_by": "2027-11-01"
+    },
+    {
+      "id": "everyone-nets-us-mo",
+      "where": "US-MO",
+      "scheme": "everyone_nets",
+      "source": {
+        "name": "RSMo 386.890 (Missouri Revisor of Statutes)",
+        "url": "https://revisor.mo.gov/main/OneSection.aspx?section=386.890",
+        "doc": "internal notes",
+        "checked": "2026-11-15"
+      },
+      "review_by": "2027-11-01"
+    },
+    {
+      "id": "everyone-nets-ca-on",
+      "where": "CA-ON",
+      "scheme": "everyone_nets",
+      "source": {
+        "name": "Ontario, Environmental Registry 019-4554 (O. Reg. 541/05, Net Metering)",
+        "url": "https://ero.ontario.ca/node/7776",
+        "doc": "internal notes",
+        "checked": "2026-11-16"
+      },
+      "review_by": "2027-11-01"
+    },
+    {
+      "id": "everyone-nets-ca-qc",
+      "where": "CA-QC",
+      "scheme": "everyone_nets",
+      "source": {
+        "name": "Hydro-Québec, Autoproduction (English: hydroquebec.com/self-generation)",
+        "url": "https://www.hydroquebec.com/residentiel/espace-clients/travaux/autoproduction/",
+        "doc": "internal notes",
+        "checked": "2026-12-04"
+      },
+      "review_by": "2027-11-01",
+      "note": "French page (official language of Québec), re-read 4 December 2026: \"crédits en échange de vos surplus de production\" (mesurage net)."
+    },
+    {
+      "id": "everyone-nets-ca-ns",
+      "where": "CA-NS",
+      "scheme": "everyone_nets",
+      "source": {
+        "name": "Nova Scotia Electricity Act, s. 7 (2025, c. 18, Sch.)",
+        "url": "https://nslegislature.ca/sites/default/files/legc/statutes/electricity.pdf",
+        "doc": "internal notes",
+        "checked": "2026-11-16"
+      },
+      "review_by": "2027-11-01",
+      "note": "Nova Scotia Power buys excess from systems up to 27 kW, up to the yearly use, at the rate the customer pays."
+    },
+    {
+      "id": "everyone-nets-ca-nb",
+      "where": "CA-NB",
+      "scheme": "everyone_nets",
+      "source": {
+        "name": "NB Power, Net Metering",
+        "url": "https://www.nbpower.com/en/products-services/net-metering/",
+        "doc": "internal notes",
+        "checked": "2026-11-16"
+      },
+      "review_by": "2027-03-01",
+      "note": "NB Power filed changes to the program (matter EL-002-2026, Energy and Utilities Board), still pending on 16 November 2026. Research of 29 November 2026: NB Power filed on 30 April 2026 to change net metering (new terms from 1 April 2027 if the EUB approves; participants approved before stay up to 10 years) and to add a residential demand charge (NB Power, \"Proposed net metering program changes\", June 2026, https://nbpower.com/blog/en/posts/2026/june/proposed-net-metering-program-changes/). Draft, not decided on 29 November 2026."
+    },
+    {
+      "id": "everyone-nets-us-nv",
+      "where": "US-NV",
+      "scheme": "everyone_nets",
+      "source": {
+        "name": "Sierra Pacific Power Company d/b/a NV Energy, Schedule No. NMR-405, Net Metering Rider-405 (PUCN Sheet No. 81D(3)(ac), Advice No. 680-E, effective 1 October 2025)",
+        "url": "https://www.nvenergy.com/publish/content/dam/nvenergy/brochures_arch/about-nvenergy/rates-regulatory/electric-schedules-north/NMR-405_North.pdf",
+        "doc": "internal notes",
+        "checked": "2026-11-29"
+      },
+      "review_by": "2027-02-01",
+      "valid_until": "2025-09-30",
+      "note": "\"The PUCN approved a 15-minute netting interval for new Sierra Pacific Power (Northern Nevada) net metering customers\" whose applications are approved on or after 1 October 2025; existing customers and Nevada Power (south) keep monthly netting. So \"everyone nets\" stopped being true for new northern customers on that day; customers approved before keep monthly netting (see below), so the app shows no \"netting has stopped\" notice. The rule keeps a review_by because the open points below (demand charge, court case) still need a check. Not confirmed: the start of the daily demand charge in the south (1 January 2027 in a radio report of 20 July 2026, April 2026 on this page); the court case comes from a radio report, not from this page: KNPR, 20 July 2026 (knpr.org, \"NV Energy customers brace for impact of new daily demand charges\"): lawsuits were not admitted so far and the attorney general wants the state supreme court to hear it. Check at puc.nv.gov before it changes anything. Cluster kappa (29 November 2026): the northern tariff sheet says the rider is for customers with an approved application \"before October 1, 2025\" and \"This Rider will be closed to new customers as of October 1, 2025\"; NV Energy's notice for docket 25-03006: \"current NEM customers will not be impacted by the proposed tariff. NMR-2025 will only apply to customers who add solar after the tariff is approved.\" PUCN (Net Metering in Nevada): \"The credits will be automatically applied in the next billing period\". So who was in before keeps monthly netting: ends_for_new_only (no \"netting has stopped\" notice). Earlier source: WIEB (westernenergyboard.org), \"for new Sierra Pacific Power (Northern Nevada) net metering customers whose applications are approved on or after October 1, 2025\". The south (Nevada Power) keeps netting for everyone: everyone-nets-us-nv-s.",
+      "ends_for_new_only": true
+    },
+    {
+      "id": "everyone-nets-us-nv-s",
+      "where": "US-NV",
+      "towns": [
+        "Las Vegas (Nevada)",
+        "Henderson, NV",
+        "North Las Vegas, NV"
+      ],
+      "scheme": "everyone_nets",
+      "valid_from": "2025-10-01",
+      "source": {
+        "official": true,
+        "name": "Public Utilities Commission of Nevada, Net Metering in Nevada",
+        "url": "https://www.puc.nv.gov/utility-information/renewable-energy/net-metering-in-nevada/",
+        "doc": "internal notes",
+        "checked": "2026-12-24"
+      },
+      "review_by": "2027-06-01",
+      "note": "Southern Nevada (Nevada Power): the towns of its service area in the app. Nevada Power Form 10-K (SEC): \"primarily in the Las Vegas, North Las Vegas, Henderson and adjoining areas\"; the adjoining unincorporated areas (Paradise, Spring Valley, Enterprise ...) are not named, so not listed. PUCN: \"The credits will be automatically applied in the next billing period in which a customer consumes more energy than produced\"; \"TIER 4 - 75% of the retail rate\"; \"The net metering rate will remain 75% of the retail rate unless modified by legislative action.\" WIEB (re-read 29 November 2026): \"the 15-minute netting interval was not adopted for Nevada Power\". From 1 January 2027 a daily demand charge (capacity-us-nv-s). Rules check 6 December 2026: PUCN: \"The net metering rate will remain 75% of the retail rate unless modified by legislative action.\""
+    },
+    {
+      "id": "everyone-nets-us-nc",
+      "where": "US-NC",
+      "scheme": "everyone_nets",
+      "source": {
+        "name": "NC Public Staff, Net Metering",
+        "url": "https://publicstaff.nc.gov/electric/net-metering",
+        "doc": "internal notes",
+        "checked": "2026-12-03"
+      },
+      "review_by": "2027-02-01",
+      "valid_until": "2026-12-31",
+      "note": "Existing customers \"will be eligible to continue taking service under Rider NM until December 31, 2026\"; then they move to the bridge rider (NMB), and new customers take Residential Solar Choice, which \"requires that customers take service under a Time-Of-Use with Critical Peak Pricing rate schedule\", with net exports credited \"at the utility's avoided cost rate each month\". So from 1 January 2027 \"everyone nets\" no longer holds: no note, the app asks for the own tariff. Existing homes are \"automatically transitioned to Rider NMB\", which still nets: \"the excess energy you export each month will be credited at the Net Excess Energy Credit (NEEC) rate\" (Public Staff page, re-read 29 November 2026). So the end closes Rider NM, not netting, for a household that was in: ends_for_new_only (no \"netting has stopped\" notice). Checked again 2026-11-29: the Public Staff page still says this; new customers since 1 October 2023 take Rider RSC. Bridge customers (Rider NMB, up to 15 years): no legacy rule, as there is no amount to hide in North Carolina.",
+      "ends_for_new_only": true
+    },
+    {
+      "id": "everyone-nets-us-va",
+      "where": "US-VA",
+      "scheme": "everyone_nets",
+      "source": {
+        "name": "Code of Virginia § 56-594 (also the version from 1 January 2027)",
+        "url": "https://law.lis.virginia.gov/vacode/title56/chapter23/section56-594/",
+        "doc": "internal notes",
+        "checked": "2026-11-16"
+      },
+      "review_by": "2027-11-01"
+    },
+    {
+      "id": "everyone-nets-us-wi",
+      "where": "US-WI",
+      "scheme": "everyone_nets",
+      "source": {
+        "name": "We Energies, 2026 Customer generation rates (CGS NM, approved by the PSCW)",
+        "url": "https://www.we-energies.com/olb/26/2026-01-we-customer-generation-rates.pdf",
+        "doc": "internal notes",
+        "checked": "2026-11-29"
+      },
+      "review_by": "2027-05-01",
+      "note": "No state net-metering law: each utility has its own tariff, approved by the PSC. Advocacy and news reports (16 November 2026) say Alliant (WPL) moved new customers to another export credit after 2025; no PSC page opened, so unchanged."
+    },
+    {
+      "id": "export-pays-more-hk",
+      "where": "HK",
+      "scheme": "export_pays_more",
+      "valid_until": "2033-12-31",
+      "source": {
+        "name": "EMSD (Hong Kong), Feed-in Tariff FAQ, revised 10 July 2026",
+        "url": "https://re.emsd.gov.hk/english/fit/faq/files/260710_FAQ_FiT%20(Eng).pdf",
+        "doc": "internal notes",
+        "checked": "2026-11-13"
+      },
+      "review_by": "2027-11-01",
+      "note": "Gross feed-in tariff: \"FiT is paid for all units of electricity generated by the RE systems. Any units of electricity used at the premises would be charged at the prevailing tariff rates.\" HK$4 per kWh up to 10 kW, offered \"until 31 December 2033\". Using the power at home earns no money there.",
+      "export_basis": "gross",
+      "export_basis_note": "Gross: \"FiT is paid for all units of electricity generated by the RE systems. Any units of electricity used at the premises would be charged at the prevailing tariff rates.\" (EMSD FAQ, see note; audit of 9 December 2026, internal notes §1)."
+    },
+    {
+      "id": "export-pays-more-mt",
+      "where": "MT",
+      "scheme": "export_pays_more",
+      "source": {
+        "name": "REWS, FIT Schemes table (updated 29 April 2026)",
+        "url": "https://www.rews.org.mt/wp-content/uploads/2026/04/FIT-Schemes-table_29April26.pdf",
+        "doc": "internal notes",
+        "checked": "2026-11-29",
+        "official": true
+      },
+      "review_by": "2027-05-01",
+      "note": "REWS: residential PV approved \"1 January 2026 to 30 November 2026\", no grant: \"15c /kWh for 20 years\" (with a grant: \"10c5 /kWh for 20 years\"), on units not exceeding \"kWp installed x 1600\". Enemalta residential tariff (https://www.enemalta.com.mt/13797-2/): 0.1047 €/kWh up to 2,000 kWh a year, 0.1298 up to 6,000, 0.1607 from 6,001. So for most homes export (15c) pays more than self-use; above 6,000 kWh a year, and for PV whose feed-in contract ended (paid the \"proxy of the market price\"), self-use pays more. The 2027 scheme was not published yet."
+    },
+    {
+      "id": "export-pays-more-ua",
+      "where": "UA",
+      "scheme": "export_pays_more",
+      "valid_until": "2029-12-31",
+      "source": {
+        "name": "Закон України «Про альтернативні джерела енергії», ст. 9-1 (zakon.rada.gov.ua)",
+        "url": "https://zakon.rada.gov.ua/laws/show/555-15",
+        "doc": "internal notes",
+        "checked": "2026-12-03",
+        "official": true
+      },
+      "review_by": "2027-05-01",
+      "note": "Law: \"«зелений» тариф встановлюється до 1 січня 2030 року\" for private households. Green tariff for household rooftop PV ≤ 30 kW from 1 October 2026: 613.40 to 1848.52 kop/kWh excl. VAT by year of commissioning (LIGA:ZAKON, https://biz.ligazakon.net/news/246535_nov-zelen-tarifi-dlya-domogospodarstv--stantsy-do-150-kvt-zalezhat-vd-vidu-generats-potuzhnost-ta-roku-vvedennya-stants). Household price 4.32 UAH/kWh, extended \"through the end of October 2026\" (Cabinet, https://www.kmu.gov.ua/en/news/uriad-prodovzhyv-diiu-pilhovoho-taryfu-na-elektroenerhiiu-dlia-naselennia-do-kintsia-zhovtnia-2026-roku); the price after October was not confirmed. Since August 2026 the green tariff is paid only in set hours (pv magazine, 14 August 2026; not re-opened). Re-read 3 December 2026 (print view zakon.rada.gov.ua/laws/show/555-15/print, \"Редакція від 01.10.2026\"): the sentence on 1 January 2030 still stands.",
+      "export_basis": "monthly_net",
+      "export_basis_note": "Net per month: the green tariff pays the month's surplus (audit of 9 December 2026, internal notes §1, from europa.md §Oekraïne). Doubt there: since August 2026 paid only in set hours, not read."
+    },
+    {
+      "id": "monthly-blocks-az",
+      "where": "AZ",
+      "scheme": "monthly_blocks",
+      "source": {
+        "name": "AERA (regulator.gov.az), Tariflər və qiymətlər",
+        "url": "https://regulator.gov.az/az/istehlakcilar/tarifler-qiymetler",
+        "doc": "internal notes",
+        "checked": "2026-11-29",
+        "official": true
+      },
+      "review_by": "2027-05-01",
+      "note": "Households (Əhali), qəpik/kVts incl. VAT: \"aylıq istehlak həcminin 200 kVts-a qədər (200 kVts daxil) olan hissəsi üçün\" 8.4; 200–300 kWh 10.0; above 300 kWh 15.0. A day/night tariff exists only for aluminium and ferrosilicon plants. No household export rule found."
+    },
+    {
+      "id": "export-pays-more-tw",
+      "where": "TW",
+      "scheme": "export_pays_more",
+      "source": {
+        "name": "pv magazine, Taiwan's solar feed-in tariffs remain unchanged (23 Feb 2026); Commercial Times (ctee.com.tw), 3 Jan 2026",
+        "url": "https://www.pv-magazine.com/2026/02/23/taiwans-solar-feed-in-tariffs-remain-unchanged",
+        "doc": "internal notes",
+        "checked": "2026-11-29"
+      },
+      "review_by": "2027-03-01",
+      "note": "Gross FiT, 20 years at the rate of the year of start: \"The highest available solar tariff stands at TWD 5.63 ($0.18)/kWh, for rooftop solar between 1 kW and 10 kW\" (pv magazine). Second source: ctee.com.tw/news/20260103700234-430503 (\"屋頂型20瓩以下，維持每度收購價5.3~5.6元\"). Average retail price NT$3.7823 (MOEA, Focus Taiwan 18 Sep 2026); summer blocks NT$1.78–8.86. Only a home above about 500 kWh a month in summer pays more than the FiT. Next price review December 2026; 2027 FiT expected early 2027.",
+      "export_basis": "gross",
+      "export_basis_note": "Gross: a 20-year purchase of all generation at the fixed rate (internal notes §Taiwan; audit of 9 December 2026, internal notes §1)."
+    },
+    {
+      "id": "export-pays-more-mo",
+      "where": "MO",
+      "scheme": "export_pays_more",
+      "source": {
+        "name": "CEM (Macau), Feed-in Tariff",
+        "url": "https://www.cem-macau.com/en/smart-living/photovoltaic-system-(pv)/feed-in-tariff/",
+        "doc": "internal notes",
+        "checked": "2026-11-29"
+      },
+      "valid_from": "2018-07-01",
+      "review_by": "2027-11-01",
+      "note": "CEM: \"a feed-in tariff system (effective as of 1 July, 2018) ... Below 10 kW 3.7\" MOP/kWh. Household tariff A1 0.963 MOP/kWh plus the quarterly Tariff Clause Adjustment (0.37 from 23 Oct 2026): about 1.33 MOP. Whether CEM pays for all generation or only the export is not clear on the page; in both cases export earns more than own use. Only 18 PV systems were connected in June 2026."
+    },
+    {
+      "id": "monthly-blocks-vn",
+      "where": "VN",
+      "scheme": "monthly_blocks",
+      "source": {
+        "name": "SGGP, Decision 2892/QĐ-BCT (MOIT), retail tariff from 1 Nov 2026; VietNamNet, 6 Nov 2026",
+        "url": "https://www.sggp.org.vn/chi-tiet-gia-ban-le-dien-ap-dung-tu-ngay-1-11-2026-post880092.html",
+        "doc": "internal notes",
+        "checked": "2026-12-03"
+      },
+      "valid_from": "2026-11-01",
+      "review_by": "2027-01-15",
+      "note": "\"điện sinh hoạt được tính theo 5 bậc\": 1,901 to 3,844 VND/kWh before VAT (SGGP). VietNamNet: the new peak/off-peak periods \"apply only to electricity used for manufacturing and commercial services, not to residential customers. Households will continue to be billed under the five-tier residential tariff structure.\" Surplus sale (Decree 243/2026, up to 50% of generation, until 31 Dec 2030) pays far less than the blocks. EVN reports on the hours each year before 15 December."
+    },
+    {
+      "id": "monthly-blocks-mm",
+      "where": "MM",
+      "scheme": "monthly_blocks",
+      "source": {
+        "name": "Ministry of Electric Power (moep.gov.mm), Notification No. 89/2026 of 27 Feb 2026",
+        "url": "https://www.moep.gov.mm/mm/ignite/page/640",
+        "doc": "internal notes",
+        "checked": "2026-11-29",
+        "official": true
+      },
+      "valid_from": "2026-02-27",
+      "review_by": "2027-03-01",
+      "note": "Households unchanged (\"ပြောင်းလဲမှု မရှိပါ\"): 1–50 kWh 50 kyat, 51–100 100, 101–200 150, 201 and more 300 kyat. No time-of-day tariff for homes, no export scheme found. The notification itself says supply may be shed when generation falls short."
+    },
+    {
+      "id": "export-pays-more-qa",
+      "where": "QA",
+      "scheme": "export_pays_more",
+      "valid_from": "2024-05-14",
+      "source": {
+        "name": "Kahramaa, BeSolar (net billing) en KM-PW-PL01 versie 1 (14-05-2024)",
+        "url": "https://www.km.qa/RenewableEnergy/Pages/BeSolar.aspx",
+        "doc": "internal notes",
+        "checked": "2026-11-29"
+      },
+      "review_by": "2027-06-01",
+      "note": "Surplus Electricity Purchase Price \"Residential 0.237\" QAR/kWh; the credit is carried to the next bill (policy art. 9.2) and may be reset at the end of each calendar year (art. 9.4); the price \"may be subject to annual review\" (art. 9.3). Household slabs are below 0.237 for almost all homes (Expatica 2024: 0.11-0.26; not read at Kahramaa itself, its tariff table loads by script).",
+      "export_basis": "net",
+      "export_basis_note": "Net: only the surplus is bought (\"Price of surplus power exported\"; KM-PW-PL01 art. 9.2, the balance is carried to the next bill), internal notes §Qatar; audit of 9 December 2026 §1."
+    },
+    {
+      "id": "monthly-blocks-eg",
+      "where": "EG",
+      "scheme": "monthly_blocks",
+      "valid_from": "2026-04-01",
+      "source": {
+        "official": true,
+        "name": "EgyptERA, Current Tariff From April 2026",
+        "url": "https://egyptera.org/en/TarrifApril2026.aspx",
+        "doc": "internal notes",
+        "checked": "2026-11-29"
+      },
+      "review_by": "2027-05-29",
+      "note": "Residential piastres/kWh: 0-50 68; 51-100 78; 101-1000 kWh: 95/155/195; more than 650 kWh: 210 for all kWh up to 1,000; more than 1,000 kWh: 258 for all kWh. No time-of-use tariff for homes."
+    },
+    {
+      "id": "everyone-nets-ca-pe",
+      "where": "CA-PE",
+      "scheme": "everyone_nets",
+      "source": {
+        "name": "Maritime Electric, Net Metering",
+        "url": "https://www.maritimeelectric.com/services/services/net-metering/",
+        "doc": "internal notes",
+        "checked": "2026-12-24"
+      },
+      "review_by": "2027-11-01",
+      "note": "\"Net metering credits are energy credits in kilowatt-hours and hold no cash value.\" Systems up to 100 kW; the monthly difference of the two meters gives credits or a bill."
+    },
+    {
+      "id": "everyone-nets-ca-nl",
+      "where": "CA-NL",
+      "scheme": "everyone_nets",
+      "source": {
+        "name": "Newfoundland Power, Net Metering",
+        "url": "https://newfoundlandpower.com/My-Account/Usage/Electricity-Rates/Net-Metering",
+        "doc": "internal notes",
+        "checked": "2026-11-29"
+      },
+      "review_by": "2027-11-01",
+      "note": "\"the surplus will be banked and applied to future bills\"; what is left at the end of the annual review period is credited \"at the same rate Newfoundland Power pays to purchase power from Newfoundland and Labrador Hydro\" (lower than the retail price). Up to 100 kW."
+    },
+    {
+      "id": "everyone-nets-ca-nt",
+      "where": "CA-NT",
+      "scheme": "everyone_nets",
+      "source": {
+        "name": "Northwest Territories Power Corporation, Net Metering",
+        "url": "https://www.ntpc.com/customer-service/net-metering",
+        "doc": "internal notes",
+        "checked": "2026-11-29"
+      },
+      "review_by": "2027-11-01",
+      "note": "\"Net Metering customers accumulate energy credits in kilowatt hours equal to the excess energy, calculated at the full retail rate.\" Credits are \"reset to zero at the end of March each year\". Systems generally up to 15 kW."
+    },
+    {
+      "id": "everyone-nets-ca-nu",
+      "where": "CA-NU",
+      "scheme": "everyone_nets",
+      "source": {
+        "name": "Qulliq Energy Corporation, Net Metering Program Revised Policy 2026",
+        "url": "https://www.qec.nu.ca/sites/default/files/Net%20Metering%20Program%20Revised%20Policy%202026.pdf",
+        "doc": "internal notes",
+        "checked": "2026-12-04"
+      },
+      "review_by": "2027-06-01",
+      "note": "Customers \"can receive a kilowatt hour credit for the surplus energy that flows from the customer's renewable energy source to the QEC's power system\"; \"any credits left at the end of the net metering cycle on March 31 of any given year, the credits will be reset to zero.\" The 2023 policy (sunset 9 August 2026) capped systems at 15 kW; the approval date of the 2026 revision is blank in the published pdf."
+    },
+    {
+      "id": "monthly-blocks-mx",
+      "where": "MX",
+      "scheme": "monthly_blocks",
+      "source": {
+        "name": "El Imparcial (8 June 2026) and Diario de Yucatán (7 May 2026), CFE tarifa DAC",
+        "url": "https://www.elimparcial.com/dinero/2026/06/08/la-regla-de-los-ultimos-12-meses-que-puede-dejarte-sin-subsidio-de-la-cfe-y-elevar-el-costo-de-tu-recibo-electrico-como-recuperarlo-y-cuanto-tiempo-toma/",
+        "doc": "internal notes",
+        "checked": "2026-11-29"
+      },
+      "review_by": "2027-05-01",
+      "note": "Two independent newspapers: a home is moved to DAC (no subsidy) when the 12-month average passes the limit of its tariff: \"Tarifa 1: 250 kWh mensuales promedio\", 1A 300, 1B 400, 1C 850, 1D 1,000, 1E 2,000, 1F 2,500. Second source: https://www.yucatan.com.mx/mexico/2026/05/07/recibo-luz-cfe-2026-tarifa-dac-como-evitar-perder-subsidio.html. The CFE tariff site gave HTTP 503 and a broken certificate."
+    },
+    {
+      "id": "monthly-blocks-do",
+      "where": "DO",
+      "scheme": "monthly_blocks",
+      "source": {
+        "name": "Edesur Dominicana, Tarifa Eléctrica noviembre 2026 (SIE)",
+        "url": "https://edesur.com.do/enlaces-empresa/tarifa-electrica/",
+        "doc": "internal notes",
+        "checked": "2026-11-29"
+      },
+      "review_by": "2027-11-01",
+      "note": "BTS-1: energy RD$6.05 (0–200 kWh), 8.59 (201–300), 12.89 (301–700), 13.09 (above 700) per kWh a month; fixed RD$42.10 (0–100 kWh) or 128.59. Set each month by the SIE."
+    },
+    {
+      "id": "everyone-nets-us-de",
+      "where": "US-DE",
+      "scheme": "everyone_nets",
+      "source": {
+        "official": true,
+        "name": "26 Del. C. § 1014 (Delaware Code)",
+        "url": "https://delcode.delaware.gov/title26/c010/index.html",
+        "doc": "internal notes",
+        "checked": "2026-11-29"
+      },
+      "review_by": "2027-11-01",
+      "note": "§ 1014(e)(1)a: customers \"credited in kilowatt-hours (kWh) for any excess production ... in a billing period\"; credits carry to later months and years; since 1 January 2024 valued at the volumetric supply and distribution charges. Monthly netting at retail value."
+    },
+    {
+      "id": "everyone-nets-us-dc",
+      "where": "US-DC",
+      "scheme": "everyone_nets",
+      "source": {
+        "official": true,
+        "name": "D.C. Code § 34-1518 (DC Council)",
+        "url": "https://code.dccouncil.gov/us/dc/council/code/sections/34-1518",
+        "doc": "internal notes",
+        "checked": "2026-11-29"
+      },
+      "review_by": "2027-11-01",
+      "note": "§ 34-1518(b)(3)-(4): billed \"for the net electricity supplied ... during the billing period\"; excess compensated under the Commission's net metering rules. Netting per billing period."
+    },
+    {
+      "id": "everyone-nets-us-ia",
+      "where": "US-IA",
+      "scheme": "everyone_nets",
+      "source": {
+        "official": true,
+        "name": "Iowa Code 2026 § 476.49",
+        "url": "https://www.legis.iowa.gov/docs/code/476.49.pdf",
+        "doc": "internal notes",
+        "checked": "2026-11-29"
+      },
+      "review_by": "2027-06-01",
+      "note": "Rate-regulated utilities (MidAmerican, Alliant/IPL) use net billing (monthly kWh credits) or inflow-outflow with outflow credited at \"the applicable retail volumetric rate\" for twenty years. A value-of-solar proceeding can start \"after July 1, 2027, or when the statewide distributed generation penetration rate is equal to five percent\": review before that date. Co-ops and municipals: limited IUC authority."
+    },
+    {
+      "id": "everyone-nets-us-ri",
+      "where": "US-RI",
+      "scheme": "everyone_nets",
+      "source": {
+        "official": true,
+        "name": "R.I. Gen. Laws § 39-26.4-2 (definitions)",
+        "url": "https://webserver.rilegislature.gov/Statutes/TITLE39/39-26.4/39-26.4-2.htm",
+        "doc": "internal notes",
+        "checked": "2026-11-29"
+      },
+      "review_by": "2027-11-01",
+      "note": "\"Renewable net-metering credit\" applies to production up to 100% of own usage \"over the applicable billing period\" at the sum of the retail kWh charges; production beyond 100% gets the lower \"excess renewable net-metering credit\". Last amended P.L. 2026, ch. 84 (12 June 2026)."
+    },
+    {
+      "id": "everyone-nets-us-wy",
+      "where": "US-WY",
+      "scheme": "everyone_nets",
+      "source": {
+        "official": true,
+        "name": "W.S. 37-16-103 (Wyoming Statutes, Title 37)",
+        "url": "https://wyoleg.gov/statutes/compress/title37.pdf",
+        "doc": "internal notes",
+        "checked": "2026-11-29"
+      },
+      "review_by": "2027-11-01",
+      "note": "\"The electric utility shall measure the net electricity produced or consumed during the billing period\"; excess kWh credited to the next month; unused credit at the start of each calendar year \"sold to the electric utility, at the electric utility's filed avoided cost\"."
+    },
+    {
+      "id": "everyone-nets-us-ne",
+      "where": "US-NE",
+      "scheme": "everyone_nets",
+      "source": {
+        "official": true,
+        "name": "Neb. Rev. Stat. 70-2003 (Nebraska Legislature)",
+        "url": "https://nebraskalegislature.gov/laws/statutes.php?statute=70-2003",
+        "doc": "internal notes",
+        "checked": "2026-11-29"
+      },
+      "review_by": "2027-11-01",
+      "note": "Net excess generation in a billing period is credited \"at a rate equal to the local distribution utility's avoided cost of electricity supply\"; credits carry forward and are paid out at the end of the annualized period (Laws 2009, LB436). Netting per billing period."
+    },
+    {
+      "id": "everyone-nets-us-ok",
+      "where": "US-OK",
+      "scheme": "everyone_nets",
+      "source": {
+        "official": true,
+        "name": "Oklahoma Corporation Commission, Net Metering",
+        "url": "https://oklahoma.gov/occ/divisions/public-utility/electric-utility/netmetering.html",
+        "doc": "internal notes",
+        "checked": "2026-11-29"
+      },
+      "review_by": "2027-11-01",
+      "note": "Production offsets retail energy rates \"only up to their consumption level or the energy used at that location during that billing period\"; excess bought \"at the utility's avoided energy cost\" and paid or credited the next billing cycle (OAC 165:40-9-3). Systems up to 300 kW."
+    },
+    {
+      "id": "everyone-nets-us-nd",
+      "where": "US-ND",
+      "scheme": "everyone_nets",
+      "source": {
+        "official": true,
+        "name": "N.D. Admin. Code 69-09-07-09 (ND Legislative Branch)",
+        "url": "https://ndlegis.gov/information/acdata/pdf/69-09-07.pdf",
+        "doc": "internal notes",
+        "checked": "2026-11-29"
+      },
+      "review_by": "2027-11-01",
+      "note": "\"Qualifying facilities with a design capacity of one hundred kilowatts or less are entitled to net energy billing where the output from the qualifying facility reverses the electric meter\". PSC-regulated utilities only; co-ops and municipals decide themselves."
+    },
+    {
+      "id": "everyone-nets-us-me",
+      "where": "US-ME",
+      "scheme": "everyone_nets",
+      "source": {
+        "official": true,
+        "name": "35-A M.R.S. § 3209-A (Maine Legislature)",
+        "url": "https://legislature.maine.gov/statutes/35-A/title35-Asec3209-A.html",
+        "doc": "internal notes",
+        "checked": "2026-11-29"
+      },
+      "review_by": "2027-11-01",
+      "note": "\"Net energy billing\" means billing \"on the basis of the difference between the kilowatt-hours delivered ... over a billing period and the kilowatt-hours delivered by the customer ..., taking into account accumulated unused kilowatt-hour credits\". Unused credits expire periodically (sub-§ 8)."
+    },
+    {
+      "id": "everyone-nets-ge",
+      "where": "GE",
+      "scheme": "everyone_nets",
+      "valid_until": "2026-12-31",
+      "source": {
+        "name": "Law of Georgia amending the Law on Energy and Water Supply (matsne.gov.ge, document 6519115)",
+        "url": "https://matsne.gov.ge/ka/document/view/6519115",
+        "doc": "internal notes",
+        "checked": "2026-12-03",
+        "official": true
+      },
+      "review_by": "2027-02-01",
+      "note": "Art. 165¹(1) as amended: a micro power plant connected \"2027 წლის 1 იანვრამდე\" may until \"2033 წლის 1 იანვრამდე\" keep the conditions of its connection: offsetting produced against consumed power (\"წარმოებული და მოხმარებული ელექტროენერგიის გაქვითვისგან\"). Art. 2(2): this part \"ამოქმედდეს 2027 წლის 1 იანვრიდან\". Re-read on matsne.gov.ge on 29 November 2026. The end closes netting for NEW plants only (ends_for_new_only): who connected before 2027 keeps it until 1 January 2033, so the app never says netting stopped. New plants from 2027 get a price set by GNERC (not found). The old scheme for existing plants (old-ge) waits for the product decision on old schemes without an amount.",
+      "ends_for_new_only": true
+    },
+    {
+      "id": "everyone-nets-rs",
+      "where": "RS",
+      "scheme": "everyone_nets",
+      "valid_until": "2026-12-31",
+      "source": {
+        "name": "Paragraf Lex, Do kraja 2026. godine za nove prozjumere nastaviće da važi neto merenje (2 April 2026)",
+        "url": "https://paragraf.rs/dnevne-vesti/020426/020426-vest3.html",
+        "doc": "internal notes",
+        "checked": "2026-12-03"
+      },
+      "review_by": "2027-02-01",
+      "note": "Ministry of Mining and Energy, official reading of art. 131 Energy Law, as Paragraf Lex reports it: households that file the request \"do 31. decembra 2026. godine, sa ciljem sticanja statusa kupca-proizvođača, zadržavaju pravo na neto merenje\". Second, independent source with the same sentence: Biznis.rs, https://biznis.rs/vesti/srbija/prozjumerima-istice-vreme-povoljniji-nacin-obracuna-samo-do-kraja-2026-godine/ (both re-read 29 November 2026). The end closes netting for NEW prosumers only (ends_for_new_only): who got in before keeps it. After that date new households get net billing (no buy-back price published). The old scheme (old-rs) waits for the product decision on old schemes without an amount.",
+      "ends_for_new_only": true
+    },
+    {
+      "id": "everyone-nets-am",
+      "where": "AM",
+      "scheme": "everyone_nets",
+      "source": {
+        "name": "PSRC Armenia (S. Aghinyan), Autonomous Groups, ERRA workshop 14 October 2025",
+        "url": "https://erranet.org/wp-content/uploads/2025/10/S2_P2_Aghinyan_Armenian_Case_EnergyCommunities2025.pdf",
+        "doc": "internal notes",
+        "checked": "2026-11-29"
+      },
+      "review_by": "2027-05-01",
+      "note": "Regulator's slides (PSRC, re-read 29 November 2026): \"Net metering is calculated annually (May 1 – April 30).\" Monthly surplus \"can be used in the following months\". Second source: PanArmenian (16 October 2025, https://www.pan.am/en/327189): consumers \"had already received payments from ENA as of May 1 for their net positive feed-ins at the minimum annual rate of 13.17 AMD per kWh\". Announced, no date: \"Monthly net metering for households\", \"Households → max 12 kW\", \"Amendments to enter into force in five years\" (watch)."
+    },
+    {
+      "id": "everyone-nets-uz",
+      "where": "UZ",
+      "scheme": "everyone_nets",
+      "source": {
+        "name": "Presidential Decree ПП-57 of 16 Feb 2023 (lex.uz), point 15",
+        "url": "https://lex.uz/ru/docs/6385720",
+        "doc": "internal notes",
+        "checked": "2026-11-29",
+        "official": true
+      },
+      "valid_from": "2023-04-01",
+      "review_by": "2027-06-01",
+      "note": "Point 15(b): if a household supplies more than it uses in the month, it pays nothing that month; if less, it pays the difference (monthly netting). Point 15(a): 1,000 sum subsidy per kWh, \"рассчитывается по итогам каждого месяца исходя из размера положительной разницы\" (only the monthly surplus). Inside a month timing saves nothing. Tariffs since 1 June 2026: 650 sum up to 200 kWh, 900 for 201–500, 1,100 for 501–1,000 (kun.uz, 15 May 2026); yearly indexation up to 10%."
+    },
+    {
+      "id": "everyone-nets-tj",
+      "where": "TJ",
+      "scheme": "everyone_nets",
+      "source": {
+        "name": "Ministry of Energy and Water Resources (mewr.tj), Rules approved by Government Resolution No. 449 of 1 July 2026",
+        "url": "https://www.mewr.tj/wp-content/uploads/2026/07/%D0%9F%D1%80%D0%B0%D0%B2%D0%B8%D0%BB%D0%B0-%D0%BF%D0%BE%D1%81%D1%82%D1%83%D0%BF%D0%BB%D0%B5%D0%BD%D0%B8%D1%8F-%D1%8D%D0%BD%D0%B5%D1%80%D0%B3%D0%B8%D0%B8-%D0%BF%D1%80%D0%BE%D0%B8%D0%B7%D0%B2%D0%BE%D0%B4%D0%B8%D0%BC%D0%BE%D0%B9-%D0%B8%D0%B7-%D0%B2%D0%BE%D0%B7%D0%BE%D0%B1%D0%BD%D0%BE%D0%B2%D0%BB%D1%8F%D0%B5%D0%BC%D1%8B%D1%85-%D0%B8%D1%81%D1%82%D0%BE%D1%87%D0%BD%D0%B8%D0%BA%D0%BE%D0%B2-%D1%8D%D0%BD%D0%B5%D1%80%D0%B3%D0%B8%D0%B8-%D0%B2-%D1%8D%D0%BD%D0%B5%D1%80%D0%B3%D0%B5%D1%82%D0%B8%D1%87%D0%B5%D1%81%D0%BA%D0%B8%D0%B5-%D1%81%D0%B8%D1%81%D1%82%D0%B5%D0%BC%D1%8B-%D0%B8-%D0%B5%D0%B5-%D1%80%D0%B5%D0%B0%D0%BB%D0%B8%D0%B7%D0%B0%D1%86%D0%B8%D0%B8-%D0%BF%D0%BE%D1%82%D1%80%D0%B5%D0%B1%D0%B8%D1%82%D0%B5%D0%BB%D1%8F%D0%BC.docx",
+        "doc": "internal notes",
+        "checked": "2026-11-29",
+        "official": true
+      },
+      "valid_from": "2026-07-01",
+      "review_by": "2027-06-01",
+      "note": "Rules, point 6: \"для активных потребителей мощностью до 15 кВт вводится механизм нетто-учёта\"; settlement each month, a surplus is carried to the next month as a credit or bought at a special tariff (not yet set, Asia-Plus 17 Nov 2026). Household price 0.4137 somoni/kWh incl. VAT (Barqi Tojik). Winter supply cuts matter more than the hour."
+    },
+    {
+      "id": "everyone-nets-bh",
+      "where": "BH",
+      "scheme": "everyone_nets",
+      "source": {
+        "official": true,
+        "name": "EWA, Distributed Renewable (Solar) Energy",
+        "url": "https://www.ewa.bh/en/distributed-renewable-solar-energy",
+        "doc": "internal notes",
+        "checked": "2026-11-29"
+      },
+      "review_by": "2027-11-01",
+      "note": "\"Net-Metering (applicable for residential solar energy systems with a capacity of up to 100 kW) allows customers ... to carry forward surplus electricity sent to the national electricity grid for use in subsequent months.\" Above 100 kW and non-residential: net billing."
+    },
+    {
+      "id": "everyone-nets-eg",
+      "where": "EG",
+      "scheme": "everyone_nets",
+      "source": {
+        "official": true,
+        "name": "EgyptERA, net metering (نظام صافي القياس) en circulaires 2026",
+        "url": "https://egyptera.org/ar/PeriodicalBooks2026.aspx",
+        "doc": "internal notes",
+        "checked": "2026-11-29"
+      },
+      "review_by": "2027-05-29",
+      "note": "EgyptERA lists the net-metering system and its 2026 circulars (circular 4/2026: connection under net metering, national target 1,000 MW AC; read by OCR on 23 November 2026). How often it settles and what happens to a surplus at the end: not found."
+    },
+    {
+      "id": "everyone-nets-mx",
+      "where": "MX",
+      "scheme": "everyone_nets",
+      "source": {
+        "official": true,
+        "name": "DOF, CRE Resolución RES/142/2017 (Disposiciones administrativas, generación distribuida), still in force by Transitorio Tercero of the Ley del Sector Eléctrico (DOF 18-03-2025)",
+        "url": "https://dof.gob.mx/nota_detalle_popup.php?codigo=5474790",
+        "doc": "internal notes",
+        "checked": "2026-11-29"
+      },
+      "review_by": "2027-05-01",
+      "note": "Medición neta: a negative balance \"se considerará como un crédito a favor del Generador Exento, el cual se abonará automáticamente a la medición de energía facturada en cada periodo posterior de facturación, hasta un máximo de 12 meses\"; after that paid at the average local marginal price. The CNE must still issue new rules under the 2025 law (LSE art. 27); none found on 29 November 2026."
+    },
+    {
+      "id": "everyone-nets-pa",
+      "where": "PA",
+      "scheme": "everyone_nets",
+      "source": {
+        "name": "ENSA, Procedimiento para Autoconsumo con Fuentes Nuevas, Renovables y Limpias (ASEP Resolución AN 10206-Elec of 2016), art. 8–12",
+        "url": "https://ensa.com.pa/wp-content/uploads/2026/09/Procedimiento-para-Autoconsumo-con-Fuentes-Nuevas-Renovables-y-Limpias.pdf",
+        "doc": "internal notes",
+        "checked": "2026-11-29"
+      },
+      "review_by": "2027-06-01",
+      "note": "Monthly medición neta; an injection \"se acumulará como créditos de energía (kWh)\", up to \"un límite máximo de 25%\" of past use; left-over credits are paid once a year or half-year at the distributor's average purchase cost. ASEP is studying a new framework (consultancy, June 2026): a draft, no rule."
+    },
+    {
+      "id": "everyone-nets-gt",
+      "where": "GT",
+      "scheme": "everyone_nets",
+      "source": {
+        "official": true,
+        "name": "CNEE, Preguntas frecuentes Usuario Autoproductor con Excedentes de Energía (Resolución CNEE-227-2014)",
+        "url": "https://www.cnee.gob.gt/pdf/normas/docs/GDR/FAQ-UAEE.pdf",
+        "doc": "internal notes",
+        "checked": "2026-11-29"
+      },
+      "review_by": "2027-03-01",
+      "note": "\"el Distribuidor se la reconocerá como crédito de energía a favor del Usuario\"; no time limit, no payment for surplus. For BTS tariffs the distributor may charge distribution charges on the energy it delivers. Resolución CNEE-230-2026 (new GDR norm, in force August 2026) replaces norm 227-2014; whether it changes the UAEE credit was not found: re-check early."
+    },
+    {
+      "id": "everyone-nets-ec",
+      "where": "EC",
+      "scheme": "everyone_nets",
+      "valid_from": "2024-09-25",
+      "source": {
+        "official": true,
+        "name": "ARCONEL, Regulación ARCONEL-005/24 (codificada), art. 27.1",
+        "url": "https://www.gob.ec/regulaciones/arconel-00524-codificada-marco-normativo-generacion-distribuida-autoabastecimiento-consumidores-regulados-energia-electrica",
+        "doc": "internal notes",
+        "checked": "2026-12-03"
+      },
+      "review_by": "2027-05-29",
+      "note": "Net metering in kWh: a month's surplus becomes an energy credit for later months; \"cada 24 meses el SEA se reiniciará a cero, sin que la Distribuidora deba otorgar una compensación económica\" (signed text: nmslaw.com.ec/wp-content/uploads/2024/10/2-Regulacion-Nro.-005-24-signed.pdf). The commercialisation charge is always paid. Grid tolls (peajes de distribución) for these systems \"desde el 28 de febrero de 2029\". ARCONEL planned a reform of 005/24 for October 2026; not adopted as far as found on 29 November 2026. Re-read 3 December 2026: the gob.ec page lists ARCONEL-005/24 (codificada), published 2024-10-27; the 24-month reset and the date 28 February 2029 read in the signed text (the gob.ec pdf did not download; nmslaw copy). No reform found."
+    },
+    {
+      "id": "everyone-nets-bo",
+      "where": "BO",
+      "scheme": "everyone_nets",
+      "valid_from": "2024-06-05",
+      "source": {
+        "name": "Decreto Supremo 5167 (5 June 2024) via Lexivox; AETN brochure Generación Distribuida",
+        "url": "https://www.lexivox.org/norms/BO-DS-N5167.xhtml",
+        "doc": "internal notes",
+        "checked": "2026-11-29"
+      },
+      "review_by": "2027-11-01",
+      "note": "DS 5167: \"se utilizará la medición neta en función del balance entre la energía consumida y la energía inyectada a la Red de Distribución, el cual es aplicable a todos los generadores distribuidos oficialmente registrados.\" AETN brochure (Categoría Domiciliaria, up to 750 kWh/month): energy billed on consumed minus injected; a surplus is carried to later months. Registered installer required (DS 4477)."
+    },
+    {
+      "id": "everyone-nets-tr",
+      "where": "TR",
+      "scheme": "everyone_nets",
+      "source": {
+        "name": "Elektrik Piyasasında Lisanssız Elektrik Üretim Yönetmeliği, consolidated text with the amendments of RG 2/4/2026-33212 and 19/10/2026 (Alomaliye copy); EPDK Kurul Kararı 14531 (RG 5/5/2026-33244)",
+        "url": "https://www.alomaliye.com/wp-content/uploads/2019/05/elektrik-piy-lisanssiz-19-10-2026.pdf",
+        "doc": "internal notes",
+        "checked": "2026-12-04"
+      },
+      "review_by": "2027-06-01",
+      "note": "Art. 26(20): for plants tied to a household connection (call letter from 12 May 2019) \"mesken abonelikleriyle ilişkili olan üretim tesislerinin mahsuplaşma işlemleri, piyasa işletmecisi tarafından aylık olarak yürütülür\": netting per month, while other groups net per hour since the April 2026 amendment. Art. 28(11): the surplus of a household (Mesken AG) is priced at the \"yüksek kademeli tarife fiyatı\". Art. 26(17), the yearly cap of twice the consumption, does not apply to households. EPDK decision 14531 art. 9(2)(f) keeps the monthly rule for these groups. Re-read 4 December 2026. Sources before (Para Dergi, Bloomberg HT) disagreed; the regulation text settles it."
+    },
+    {
+      "id": "export-earns-nothing-sb",
+      "where": "SB",
+      "scheme": "export_earns_nothing",
+      "source": {
+        "name": "SIEA (Solomon Power), Solar PV System Connection Manual",
+        "url": "https://www.solomonpower.com.sb/sites/default/files/Regulatory/SIEA%20Solar%20PV%20System%20Connection%20Manual.pdf",
+        "doc": "internal notes",
+        "checked": "2026-11-29"
+      },
+      "review_by": "2027-05-29",
+      "note": "\"This energy will be metered, but will NOT be paid for by SIEA.\" \"NOTE: SIEA does not purchase any exported energy.\" \"SIEA does NOT purchase excess energy from a domestic or commercial photovoltaic\" system (re-read 29 November 2026). The manual has no date; the ADB (April 2026, search result) says net metering is being introduced: no decision found. Look again early."
+    },
+    {
+      "id": "net-billing-jm",
+      "where": "JM",
+      "scheme": "net_billing",
+      "source": {
+        "official": true,
+        "name": "OUR, Public Notice 2025/ELE/012/PUN.006, Net Billing Energy Rates 2025 June and July",
+        "url": "https://our.org.jm/wp-content/uploads/2025/09/2025-June-and-July-Net-Billing.pdf",
+        "doc": "internal notes",
+        "checked": "2026-11-29"
+      },
+      "review_by": "2027-05-29",
+      "note": "\"The Net Billing Energy Rate shall satisfy the principle of the Short-term variable Avoided Cost of generation plus a premium of fifteen percent (15%)\"; the avoided cost \"mainly reflects the cost of fuel used for electricity generation\" (Electricity (Net Billing) Regulations, 2022; small RE facilities 0-100 kW). Validated rate July 2025: SAC 17.373 + premium 2.606 J$/kWh. The household price adds the non-fuel charges, so a kWh fed back earns less than one bought. The current JPS price was not found: no amount."
+    },
+    {
+      "id": "net-billing-us-sd",
+      "where": "US-SD",
+      "scheme": "net_billing",
+      "source": {
+        "official": true,
+        "name": "South Dakota Public Utilities Commission, Compensation (net metering)",
+        "url": "https://puc.sd.gov/energy/Wind/compensation.aspx",
+        "doc": "internal notes",
+        "checked": "2026-12-18"
+      },
+      "review_by": "2027-12-01",
+      "note": "\"The South Dakota Legislature has considered this issue a number of times and concluded mandatory net metering is not in the public interest.\" \"Small generators do have an opportunity to sell power to their utility without net metering. The purchase price the utility pays must reflect the value of the generation\" and \"does not include the costs of transmission, distribution, overhead and other costs of providing electrical service that are included in net-metered rates.\" (opened 18 December 2026). So a kWh fed back earns less than one bought; the price is per utility: no amount."
+    },
+    {
+      "id": "net-billing-cl",
+      "where": "CL",
+      "scheme": "net_billing",
+      "source": {
+        "official": true,
+        "name": "SEC, Generación Ciudadana (Ley 20.571)",
+        "url": "https://www.sec.cl/GDA/",
+        "doc": "internal notes",
+        "checked": "2026-12-24"
+      },
+      "review_by": "2027-06-01",
+      "note": "SEC: the law gives users the right to \"vender sus excedentes directamente a la distribuidora eléctrica a un precio regulado, el cual está publicado en el sitio web de cada empresa distribuidora\" (read 5 December 2026). That price is the energy price only (DFL 4 art. 149 bis), below the BT1 price of a kWh bought: a kWh fed back earns less. The amount is gap-cl (savings.json); this rule only holds the kind."
+    },
+    {
+      "id": "net-billing-ag",
+      "where": "AG",
+      "scheme": "net_billing",
+      "source": {
+        "name": "APUA, Renewable energy (net billing)",
+        "url": "https://www.apua.ag/?p=52",
+        "doc": "internal notes",
+        "checked": "2026-11-29"
+      },
+      "review_by": "2027-05-29",
+      "note": "Up to 5 kW: \"The customer is billed, in accordance with published tariff schedule in effect, for the power consumed from APUA. The customer is also credited for the energy exported to APUA based on the avoided fuel cost.\" Above 5 kW \"Buy all, sell all\" at the avoided fuel cost. The avoided fuel cost is only the fuel part of the price: a kWh fed back earns less than one bought. No date on the page; amount unknown."
+    },
+    {
+      "id": "net-billing-es",
+      "where": "ES",
+      "scheme": "net_billing",
+      "source": {
+        "official": true,
+        "name": "Real Decreto 244/2019, art. 14 (BOE)",
+        "url": "https://www.boe.es/buscar/act.php?id=BOE-A-2019-5089",
+        "doc": "internal notes",
+        "checked": "2026-12-04"
+      },
+      "review_by": "2027-06-01",
+      "note": "Compensación simplificada (art. 14.3): with a free-market supplier both the energy drawn and the surplus are valued at the hourly price agreed; on the PVPC the surplus is valued at the hourly day-ahead and intraday market price minus the cost of deviations; the billing period \"no podrá ser superior a un mes\" and \"En ningún caso, el valor económico de la energía horaria excedentaria podrá ser superior al valor económico\" of the energy drawn (read 4 December 2026). The amount is gap-es (savings.json); this rule only holds the kind."
+    },
+    {
+      "id": "net-billing-no",
+      "where": "NO",
+      "scheme": "net_billing",
+      "source": {
+        "official": true,
+        "name": "Stortingets utredningsseksjon, Subsidiering av husholdningers elektrisitetsproduksjon fra solceller (oppdrag 2025141, 5 June 2025)",
+        "url": "https://www.stortinget.no/globalassets/pdf/utredningsseksjonen/utredningsnotater/2025/subsidiering-av-husholdningers-elektrisitetsproduksjon-fra-solceller-2025141.pdf",
+        "doc": "internal notes",
+        "checked": "2026-12-05"
+      },
+      "review_by": "2027-06-01",
+      "note": "Plusskunde (read 5 December 2026): \"Plusskundeordningen er en støtteordning som gir fritak for nettleie, elavgift, elsertifikater og MVA for den strømmen som går til eget forbruk. I tillegg er plusskunder fritatt fra å betale fastledd for innmating av kraft på nettet innenfor en grense på 100 kW.\" Power fed in is sold: \"kraften som er produsert i en time avregnes med spotprisen i den samme timen.\" No netting: a kWh fed in earns the spot price, a kWh used at home also saves the grid fee and taxes, so using it yourself pays. The amount is gap-no (savings.json); this rule only holds the kind."
+    },
+    {
+      "id": "net-billing-pl",
+      "where": "PL",
+      "scheme": "net_billing",
+      "valid_from": "2022-04-01",
+      "source": {
+        "official": true,
+        "name": "Ustawa z 29 października 2021 o zmianie ustawy o OZE (Dz.U. 2021 poz. 2376), art. 4b and 4c",
+        "url": "https://api.sejm.gov.pl/eli/acts/DU/2021/2376/text.pdf",
+        "doc": "internal notes",
+        "checked": "2026-12-04"
+      },
+      "review_by": "2027-06-01",
+      "note": "Net-billing for prosumers from April 2022: power fed back is valued at the market price (\"rynkowej miesięcznej ceny energii elektrycznej\", per settlement period from July 2024) into a \"depozyt prosumencki\", used against power bought at the price \"uwzględniającej obowiązkowe obciążenia podatkowe i fiskalne\"; unused money is written off after 12 months (art. 4c ust. 5-6, read 4 December 2026). The amount is gap-pl (savings.json); older systems: old-pl (legacy.json)."
+    },
+    {
+      "id": "net-billing-gr",
+      "where": "GR",
+      "scheme": "net_billing",
+      "valid_from": "2024-05-01",
+      "source": {
+        "official": true,
+        "name": "European Commission, Clean energy for EU islands: Greece, net metering / net billing",
+        "url": "https://clean-energy-islands.ec.europa.eu/countries/greece/legal/electricity-support/net-metering-net-billing-net-metering-and-virtual-net",
+        "doc": "internal notes",
+        "checked": "2026-12-24"
+      },
+      "review_by": "2027-06-01",
+      "note": "The framework \"now emphasizes Net-Billing\": \"Surplus energy compensation aligns with the wholesale market price\" (the hourly market-clearing price; on non-interconnected islands the Special Market Price announced by DAPEEP). Net metering closed to new applicants from 1 May 2024 (old-gr, legacy.json, HEDNO). Page without a date, read 4 December 2026. The amount is gap-gr (savings.json)."
+    },
+    {
+      "id": "net-billing-hr",
+      "where": "HR",
+      "scheme": "net_billing",
+      "valid_from": "2026-01-01",
+      "source": {
+        "official": true,
+        "name": "Zakon o izmjenama i dopunama Zakona o OIE i VUK, NN 78/2025 (zakon.hr), čl. 51 st. 21",
+        "url": "https://www.zakon.hr/c/nn/540867/nn-78-2025-%289.5.2025.%29%2C-zakon-o-izmjenama-i-dopunama-zakona-o-obnovljivim-izvorima-energije-i-visokoucinkovitoj-kogeneraciji",
+        "doc": "internal notes",
+        "checked": "2026-11-29"
+      },
+      "review_by": "2027-06-01",
+      "note": "Households that ask for a connection check after 31 December 2025 no longer net per tariff (that is old-hr, legacy.json): their surplus is settled in money at the energy price only, so a kWh fed back earns less than one bought (network charges stay on the kWh bought). No amount in the rule book."
+    },
+    {
+      "id": "everyone-nets-in-gj",
+      "where": "IN-GJ",
+      "scheme": "everyone_nets",
+      "valid_from": "2026-10-30",
+      "source": {
+        "name": "SolarQuarter, GERC notifies 2026 Distributed Renewable Energy Regulations (2 November 2026)",
+        "url": "https://solarquarter.com/2026/11/02/gerc-notifies-2026-distributed-renewable-energy-regulations-introduces-five-metering-options-and-bess-requirements-in-gujarat/",
+        "doc": "internal notes",
+        "checked": "2026-11-29"
+      },
+      "review_by": "2027-04-15",
+      "note": "GERC (Grid Interactive Distributed Renewable Energy Sources) Regulations, 2026, Notification No. 11 of 2026: \"Residential prosumers under Net Metering will receive 100% adjustment of exported electricity against their grid consumption without banking charges. Any annual surplus energy remaining after adjustment will be purchased by distribution companies at ₹2.25 per kWh.\" Also Mercom (2 November 2026): net metering and net billing 1 kW to 1 MW. Trade press only: gercin.org could not be opened (certificate chain). Central draft rules (23 November 2026) may let the state set net-metering charges from 1 April 2027."
+    },
+    {
+      "id": "everyone-nets-in-mh",
+      "where": "IN-MH",
+      "scheme": "everyone_nets",
+      "source": {
+        "name": "MERC, Order in Case No. 75 of 2025 (MSEDCL review of the MYT Order), 25 June 2025, para 35.16",
+        "url": "https://www.mahadiscom.in/consumer/wp-content/uploads/2025/06/Order_Case-No.75-of-2025.pdf",
+        "doc": "internal notes",
+        "checked": "2026-11-29"
+      },
+      "review_by": "2027-03-01",
+      "note": "Para 35.16: \"consumers under Residential category are exempted from applicability to ToD slot wise banking for its rooftop RE connection\": a home nets kWh 1:1 whatever the hour. MERC net-metering regulations (2019) settle the yearly surplus at a low rate. Draft (September 2026, trade press): new rooftop rules with storage duty; not decided. The order is MSEDCL's; Mumbai's other utilities (Tata Power, Adani, BEST) were not checked."
+    },
+    {
+      "id": "everyone-nets-in-rj",
+      "where": "IN-RJ",
+      "scheme": "everyone_nets",
+      "source": {
+        "name": "RERC, Order in Petition No. 2293/2025 (7 March 2025), copy hosted by JMK Research",
+        "url": "https://jmkresearch.com/wp-content/uploads/2025/03/RERC-waived-off-charges-for-domestic-rooftop-solar-consumers.pdf",
+        "doc": "internal notes",
+        "checked": "2026-11-29"
+      },
+      "review_by": "2027-04-15",
+      "note": "\"The requirement for Connection Agreement under regulation 9 of the RERC DREGS Regulations, 2021 for domestic consumers opting for Net Metering is waived of.\" JVVNL order of 27 October 2025 (SolarQuarter, 4 November 2025): surplus of existing domestic net-metering homes paid at ₹3.26/kWh."
+    },
+    {
+      "id": "everyone-nets-in-ka",
+      "where": "IN-KA",
+      "scheme": "everyone_nets",
+      "valid_from": "2026-08-24",
+      "source": {
+        "name": "Power Peak Digest, Karnataka opens solar net metering to all consumers, raises cap to 1,000 kW",
+        "url": "https://powerpeakdigest.com/karnataka-solar-net-metering-1000-kw-kerc/",
+        "doc": "internal notes",
+        "checked": "2026-11-29"
+      },
+      "review_by": "2027-04-15",
+      "note": "KERC (Grid Interactive Distributed Solar Photovoltaic (DSPV) Plants) Regulations, 2026, in force 24 August 2026 (TeamLease RegTech, 5 October 2026): net metering for all categories up to 1,000 kW or the sanctioned load; \"Surplus electricity exported to the distribution licensee will be purchased at the Power Purchase Agreement (PPA) tariff, with settlement undertaken monthly.\" The regulation PDF (srtpv.bescom.org) could not be opened."
+    },
+    {
+      "id": "everyone-nets-in-up",
+      "where": "IN-UP",
+      "scheme": "everyone_nets",
+      "source": {
+        "name": "CBIP, summary of the UPERC (Rooftop Solar PV Grid Interactive Systems Gross / Net Metering) Regulations, 2019",
+        "url": "https://www.cbip.org/RegulationsData/UP/Net%20Metering%202019/UPERC%20RSPV-2019%20Summary.pdf",
+        "doc": "internal notes",
+        "checked": "2026-11-29"
+      },
+      "review_by": "2027-04-15",
+      "note": "\"metered Residential/Domestic category under LMV-5 and LMV-1 category respectively, can install rooftop solar PV system under net metering arrangement\"; excess \"shall be carried forward to next billing period as electricity credit ... within the settlement period\". Mercom: settlement at ₹2/kWh. Amendments up to 2025 not read."
+    },
+    {
+      "id": "everyone-nets-in-dl",
+      "where": "IN-DL",
+      "scheme": "everyone_nets",
+      "source": {
+        "name": "DERC (Net Metering for Renewable Energy) Regulations, 2014, on the Delhi Solar Portal",
+        "url": "https://solar.delhi.gov.in/public/assets/solar/1-Renewable-Energy-Net-Metering-Regulations2014.pdf",
+        "doc": "internal notes",
+        "checked": "2026-11-29",
+        "official": true
+      },
+      "review_by": "2027-04-15",
+      "note": "Reg. 9(4): surplus \"shall be carried forward to the next billing period as energy credit\"; 9(7): \"At the end of the each Financial Year, any net energy credits, which remain unadjusted, shall be paid for by the distribution licensee\". Second Amendment Guidelines of 16 July 2026: no feasibility study up to 10 kW. Delhi Solar Policy: GBI ₹3/kWh (up to 3 kW) or ₹2 (3–10 kW) on all generation, which does not change timing."
+    },
+    {
+      "id": "everyone-nets-in-pb",
+      "where": "IN-PB",
+      "scheme": "everyone_nets",
+      "source": {
+        "name": "PSERC (Grid Interactive Rooftop Solar Photo Voltaic Systems) Regulations, 2021, text on LegitQuest",
+        "url": "https://www.legitquest.com/act/punjab-state-electricity-regulatory-commission-grid-interactive-rooftop-solar-photo-voltaic-systems-regulations-2021/B95E",
+        "doc": "internal notes",
+        "checked": "2026-11-29"
+      },
+      "review_by": "2027-04-15",
+      "note": "Reg. 12.3(a): excess \"shall be carried forward to the next billing period ... within the same settlement period\" (1 October to 30 September). 12.3(d): generation above 90% of the yearly use is not paid (\"inadvertent injection\")."
+    },
+    {
+      "id": "everyone-nets-in-ts",
+      "where": "IN-TS",
+      "scheme": "everyone_nets",
+      "valid_from": "2025-11-15",
+      "source": {
+        "name": "SolarQuarter, Telangana introduces new 2025 regulations to boost rooftop solar adoption (20 November 2025)",
+        "url": "https://solarquarter.com/2025/11/20/telangana-introduces-new-2025-regulations-to-boost-rooftop-solar-adoption-and-grid-integration",
+        "doc": "internal notes",
+        "checked": "2026-11-29"
+      },
+      "review_by": "2027-04-15",
+      "note": "TGERC Regulation No. 1 of 2025 (15 November 2025), 1 kW to 1 MW: \"Consumers are billed only for the net energy they draw from the grid after accounting for solar generation.\" Energetica India: residential up to 100% of the sanctioned load. Trade press only (tgerc.telangana.gov.in could not be opened). ISO 3166-2 code for Telangana: IN-TS (since the ISO change of 23 November 2023; checked 29 November 2026)."
+    },
+    {
+      "id": "everyone-nets-in-ap",
+      "where": "IN-AP",
+      "scheme": "everyone_nets",
+      "source": {
+        "name": "SolarQuarter, APERC directs discoms to implement monthly settlement for solar rooftop prosumers (10 February 2026)",
+        "url": "https://solarquarter.com/2026/02/10/aperc-directs-discoms-to-implement-monthly-settlement-for-solar-rooftop-prosumers/",
+        "doc": "internal notes",
+        "checked": "2026-11-29"
+      },
+      "review_by": "2027-04-15",
+      "note": "\"As per Clauses 16.1 and 16.5 of Regulation 4 of 2023, energy settlement and billing for solar rooftop prosumers are required to be carried out on a monthly basis\"; surplus paid by bank transfer. Deccan Chronicle (July 2026): APSPDCL moved from quarterly to monthly settlement. Netting is per month, not per year."
+    },
+    {
+      "id": "everyone-nets-in-ga",
+      "where": "IN-GA",
+      "scheme": "everyone_nets",
+      "source": {
+        "name": "JERC for Goa and UTs, Net Metering Regulations, 2019, text on LegitQuest",
+        "url": "https://www.legitquest.com/act/joint-electricity-regulatory-commission-for-the-state-of-goa-and-union-territories-solar-pv-grid-interactive-system-based-on-net-metering-regulations-2019/CBD3",
+        "doc": "internal notes",
+        "checked": "2026-11-29"
+      },
+      "review_by": "2027-04-15",
+      "note": "Goa. JERC (Solar PV Grid Interactive System based on Net Metering) Regulations, 2019 (Goa and the Union Territories): \"The unadjusted net credited Units of electricity as at the end of each financial year shall be considered as units purchased by the Distribution Licensee at Average Power Purchase cost ... or Feed-in-Tariff ... whichever is lower.\" A 2025 amendment reportedly limits net metering to systems below 500 kWp (The Goan), not relevant for homes."
+    },
+    {
+      "id": "everyone-nets-in-py",
+      "where": "IN-PY",
+      "scheme": "everyone_nets",
+      "source": {
+        "name": "JERC for Goa and UTs, Net Metering Regulations, 2019, text on LegitQuest",
+        "url": "https://www.legitquest.com/act/joint-electricity-regulatory-commission-for-the-state-of-goa-and-union-territories-solar-pv-grid-interactive-system-based-on-net-metering-regulations-2019/CBD3",
+        "doc": "internal notes",
+        "checked": "2026-11-29"
+      },
+      "review_by": "2027-04-15",
+      "note": "Puducherry. JERC (Solar PV Grid Interactive System based on Net Metering) Regulations, 2019 (Goa and the Union Territories): \"The unadjusted net credited Units of electricity as at the end of each financial year shall be considered as units purchased by the Distribution Licensee at Average Power Purchase cost ... or Feed-in-Tariff ... whichever is lower.\" A 2025 amendment reportedly limits net metering to systems below 500 kWp (The Goan), not relevant for homes."
+    },
+    {
+      "id": "everyone-nets-in-ch",
+      "where": "IN-CH",
+      "scheme": "everyone_nets",
+      "source": {
+        "name": "JERC for Goa and UTs, Net Metering Regulations, 2019, text on LegitQuest",
+        "url": "https://www.legitquest.com/act/joint-electricity-regulatory-commission-for-the-state-of-goa-and-union-territories-solar-pv-grid-interactive-system-based-on-net-metering-regulations-2019/CBD3",
+        "doc": "internal notes",
+        "checked": "2026-11-29"
+      },
+      "review_by": "2027-04-15",
+      "note": "Chandigarh. JERC (Solar PV Grid Interactive System based on Net Metering) Regulations, 2019 (Goa and the Union Territories): \"The unadjusted net credited Units of electricity as at the end of each financial year shall be considered as units purchased by the Distribution Licensee at Average Power Purchase cost ... or Feed-in-Tariff ... whichever is lower.\" A 2025 amendment reportedly limits net metering to systems below 500 kWp (The Goan), not relevant for homes."
+    },
+    {
+      "id": "everyone-nets-in-an",
+      "where": "IN-AN",
+      "scheme": "everyone_nets",
+      "source": {
+        "name": "JERC for Goa and UTs, Net Metering Regulations, 2019, text on LegitQuest",
+        "url": "https://www.legitquest.com/act/joint-electricity-regulatory-commission-for-the-state-of-goa-and-union-territories-solar-pv-grid-interactive-system-based-on-net-metering-regulations-2019/CBD3",
+        "doc": "internal notes",
+        "checked": "2026-11-29"
+      },
+      "review_by": "2027-04-15",
+      "note": "Andaman and Nicobar Islands. JERC (Solar PV Grid Interactive System based on Net Metering) Regulations, 2019 (Goa and the Union Territories): \"The unadjusted net credited Units of electricity as at the end of each financial year shall be considered as units purchased by the Distribution Licensee at Average Power Purchase cost ... or Feed-in-Tariff ... whichever is lower.\" A 2025 amendment reportedly limits net metering to systems below 500 kWp (The Goan), not relevant for homes."
+    },
+    {
+      "id": "everyone-nets-in-dh",
+      "where": "IN-DH",
+      "scheme": "everyone_nets",
+      "source": {
+        "name": "JERC for Goa and UTs, Net Metering Regulations, 2019, text on LegitQuest",
+        "url": "https://www.legitquest.com/act/joint-electricity-regulatory-commission-for-the-state-of-goa-and-union-territories-solar-pv-grid-interactive-system-based-on-net-metering-regulations-2019/CBD3",
+        "doc": "internal notes",
+        "checked": "2026-11-29"
+      },
+      "review_by": "2027-04-15",
+      "note": "Dadra and Nagar Haveli and Daman and Diu. JERC (Solar PV Grid Interactive System based on Net Metering) Regulations, 2019 (Goa and the Union Territories): \"The unadjusted net credited Units of electricity as at the end of each financial year shall be considered as units purchased by the Distribution Licensee at Average Power Purchase cost ... or Feed-in-Tariff ... whichever is lower.\" A 2025 amendment reportedly limits net metering to systems below 500 kWp (The Goan), not relevant for homes."
+    },
+    {
+      "id": "everyone-nets-in-ld",
+      "where": "IN-LD",
+      "scheme": "everyone_nets",
+      "source": {
+        "name": "JERC for Goa and UTs, Net Metering Regulations, 2019, text on LegitQuest",
+        "url": "https://www.legitquest.com/act/joint-electricity-regulatory-commission-for-the-state-of-goa-and-union-territories-solar-pv-grid-interactive-system-based-on-net-metering-regulations-2019/CBD3",
+        "doc": "internal notes",
+        "checked": "2026-11-29"
+      },
+      "review_by": "2027-04-15",
+      "note": "Lakshadweep. JERC (Solar PV Grid Interactive System based on Net Metering) Regulations, 2019 (Goa and the Union Territories): \"The unadjusted net credited Units of electricity as at the end of each financial year shall be considered as units purchased by the Distribution Licensee at Average Power Purchase cost ... or Feed-in-Tariff ... whichever is lower.\" A 2025 amendment reportedly limits net metering to systems below 500 kWp (The Goan), not relevant for homes."
+    },
+    {
+      "id": "everyone-nets-ae-du",
+      "where": "AE-DU",
+      "scheme": "everyone_nets",
+      "source": {
+        "name": "pv-tech, Dubai utility DEWA launches solar PV and net metering scheme (16 March 2015); pv magazine, Dubai has 106 MW under net metering (16 September 2019)",
+        "url": "https://www.pv-tech.org/news/dubai_utility_dewa_launches_solar_pv_and_net_metering_scheme",
+        "doc": "internal notes",
+        "checked": "2026-11-29"
+      },
+      "review_by": "2027-05-29",
+      "note": "Shams Dubai (DEWA): \"any excess will be distributed to DEWA's national grid in exchange for credit used against utility bills\" (pv-tech, 2015); \"owners of residential and commercial PV systems can sell surplus electricity to the grid at the same price they would pay for consuming it – at the end of the month the net amount is billed to the customer\" (pv magazine, 16 September 2019, https://www.pv-magazine.com/2019/09/16/dubai-has-106-mw-under-net-metering/). No cash. Two trade sources, both re-opened on 29 November 2026; DEWA's own pages and the DRRG Connection Conditions v4.1 gave 403: confirm at dewa.gov.ae. Whether credits expire is not known."
+    },
+    {
+      "id": "everyone-nets-ae-uq",
+      "where": "AE-UQ",
+      "scheme": "everyone_nets",
+      "source": {
+        "official": true,
+        "name": "Etihad Water and Electricity, Distributed Solar Systems Conditions for Small-Scale Solar PV System (Version 1, September 2024)",
+        "url": "https://www.etihadwe.ae/Documents/dss/Distributed%20Solar%20systems%20Conditions%20_%20EtihadWE_Final.pdf",
+        "doc": "internal notes",
+        "checked": "2026-11-29"
+      },
+      "review_by": "2027-09-01",
+      "note": "Northern emirates (EtihadWE): \"the clearing process will be carried out separately from the two-meter readings monthly, one consumption \\\"A\\\" and the other generation \\\"B\\\". Net = A-B.\" Credits are forfeited when the account is closed or the house changes owner. System at most 10% of the connected load (Resident Local) and 1,000 kW. Khaleej Times (17-9-2024): surplus credited \"for use within the same year\"."
+    },
+    {
+      "id": "everyone-nets-ae-rk",
+      "where": "AE-RK",
+      "scheme": "everyone_nets",
+      "source": {
+        "official": true,
+        "name": "Etihad Water and Electricity, Distributed Solar Systems Conditions for Small-Scale Solar PV System (Version 1, September 2024)",
+        "url": "https://www.etihadwe.ae/Documents/dss/Distributed%20Solar%20systems%20Conditions%20_%20EtihadWE_Final.pdf",
+        "doc": "internal notes",
+        "checked": "2026-11-29"
+      },
+      "review_by": "2027-09-01",
+      "note": "Northern emirates (EtihadWE): \"the clearing process will be carried out separately from the two-meter readings monthly, one consumption \\\"A\\\" and the other generation \\\"B\\\". Net = A-B.\" Credits are forfeited when the account is closed or the house changes owner. System at most 10% of the connected load (Resident Local) and 1,000 kW. Khaleej Times (17-9-2024): surplus credited \"for use within the same year\"."
+    },
+    {
+      "id": "everyone-nets-ae-fu",
+      "where": "AE-FU",
+      "scheme": "everyone_nets",
+      "source": {
+        "official": true,
+        "name": "Etihad Water and Electricity, Distributed Solar Systems Conditions for Small-Scale Solar PV System (Version 1, September 2024)",
+        "url": "https://www.etihadwe.ae/Documents/dss/Distributed%20Solar%20systems%20Conditions%20_%20EtihadWE_Final.pdf",
+        "doc": "internal notes",
+        "checked": "2026-11-29"
+      },
+      "review_by": "2027-09-01",
+      "note": "Northern emirates (EtihadWE): \"the clearing process will be carried out separately from the two-meter readings monthly, one consumption \\\"A\\\" and the other generation \\\"B\\\". Net = A-B.\" Credits are forfeited when the account is closed or the house changes owner. System at most 10% of the connected load (Resident Local) and 1,000 kW. Khaleej Times (17-9-2024): surplus credited \"for use within the same year\"."
+    },
+    {
+      "id": "everyone-nets-my-12",
+      "where": "MY-12",
+      "scheme": "everyone_nets",
+      "valid_from": "2026-06-30",
+      "source": {
+        "official": true,
+        "name": "Energy Commission of Sabah, Guidelines for Solar PV Installation under the Programme of SOLAR RAKYAT SABAH (GP(E)/ECoS/003/2026, 30 June 2026)",
+        "url": "https://ecos.gov.my/sites/default/files/uploads/para/attachments/2026-06/Solar%20Rakyat%20Sabah%20Guidelines%20dated%2030.6.2026%20-%20Final%20Complete.pdf",
+        "doc": "internal notes",
+        "checked": "2026-11-29"
+      },
+      "review_by": "2027-06-30",
+      "note": "\"Net charge amount (RM) = (Energy imported from Distribution Licensee* x prevailing gazetted Energy rate) – (Energy exported to Distribution Licensee x prevailing gazetted Energy rate)\"; credit rolls over within the calendar year (\"Settlement Period\"), then \"shall automatically lapse without compensation\"; 12 years; up to 5 kWac (single phase) or 10 kWac (three phase). Applications first come, first served \"up to 30 June 2028\". Imports also carry SST, KWTBB and ICPT. Sabah only (SESB), not Labuan. Section 11.2: the programme \"is primarily for self-consumption\"; the surcharges on imports are small, so timing saves little."
+    },
+    {
+      "id": "everyone-nets-ca-bc-fbc",
+      "where": "CA-BC",
+      "towns": [
+        "Kelowna",
+        "Creston",
+        "Osoyoos, BC",
+        "Trail, BC",
+        "Castlegar, BC",
+        "Rossland, BC"
+      ],
+      "scheme": "everyone_nets",
+      "source": {
+        "name": "FortisBC Inc., Electric Tariff, Rate Schedule 95 – Net Metering (BCUC Order G-63-18)",
+        "url": "https://www.cdn.fortisbc.com/libraries/docs/default-source/about-us-documents/regulatory-affairs-documents/electric-utility/fortisbcelectrictariff.pdf",
+        "doc": "internal notes",
+        "checked": "2026-11-29"
+      },
+      "review_by": "2027-11-01",
+      "note": "Towns served by FortisBC directly. FortisBC, electricity service area: \"Our electricity service area is in the Southern Interior of BC, including Kelowna, Osoyoos, Trail, Castlegar, Rossland and Creston. We also serve customers through wholesale power supply to municipal distributors in Summerland, Penticton, Grand Forks and Nelson.\" (servicerequestportal.fortisbc.com, re-read 29 November 2026). RS 95 (re-read 29 November 2026): \"the Net Excess Generation, as measured in kWh, shall be held in a “kWh Bank” and used in subsequent billing periods to offset net consumption\"; what is left after 31 March is paid at \"the BC Hydro 3808 Tranche 1 energy rate\". Residential RS 1: \"All kW.h @ 15.503¢ per kW.h\". Penticton, Nelson, Summerland and Grand Forks buy from FortisBC but have their own city utilities, whose netting rules were not checked: no rule there (and not BC Hydro's: gap-ca-bc, old-ca-bc)."
+    },
+    {
+      "id": "zone-netting-in-kl",
+      "where": "IN-KL",
+      "scheme": "zone_netting",
+      "valid_from": "2026-01-01",
+      "source": {
+        "name": "KSERC (Renewable Energy and Related Matters) Regulations, 2025, Kerala Gazette, 5 November 2025 (copy on simpliance.in)",
+        "url": "https://simpliance.in/download/file/dXBsb2Fkcy9nb3Z0bm90aWZpY2F0aW9uL05vdGlmaWNhdGlvbiBvbiB0aGUgS2VyYWxhIFN0YXRlIEVsZWN0cmljaXR5IFJlZ3VsYXRvcnkgQ29tbWlzc2lvbiAoUmVuZXdhYmxlIEVuZXJneSBhbmQgUmVsYXRlZCBNYXR0ZXJzKSBSZWd1bGF0aW9ucywgMjAyNS5wZGY=",
+        "doc": "internal notes",
+        "checked": "2026-11-29"
+      },
+      "review_by": "2027-03-01",
+      "note": "Reg. 1.3: the energy accounting of Chapter III \"shall come into force on the 1st day of January 2026\". Reg. 28.4 (existing and new prosumers): \"The energy exported in each time zone shall be first adjusted against energy imported in the same time zone\"; the surplus is banked and taken back with Table 3, Domestic: solar hours 1.0, peak hours 0.75, off-peak hours 0.85 (\"Normalization factor for taking back banked energy\"). \"the zone-wise normalisation factor shall be 1 for all time zones in respect of Net metering REGS of capacity up to and including 2 kW\". Solar hours \"08:00 hours (8:00 am) to 18:00 hours\", peak \"18:00 hours to 23:30 hours\". So solar fed back by day and used in the evening counts less (above 2 kW): using it at home by day pays. No amount: the price depends on the slab and the ToD tariff (in_kseb_tod). Gazette digitally signed; the copy was re-read on 29 November 2026. The factors may be revised with the ToD tariff (from 1 April 2027)."
+    },
+    {
+      "id": "monthly-blocks-om",
+      "where": "OM",
+      "scheme": "monthly_blocks",
+      "valid_from": "2025-01-01",
+      "source": {
+        "name": "Oman Observer, \"New electricity tariffs come into effect on Wednesday\" (29-12-2024, APSR)",
+        "url": "https://www.omanobserver.om/article/1164130/oman/community/new-electricity-tariffs-come-into-effect-on-wednesday",
+        "doc": "internal notes",
+        "checked": "2026-11-29"
+      },
+      "review_by": "2027-05-29",
+      "note": "\"Primary Account Tariffs: 14 Baisa per kWh for consumption up to 4,000 kWh. 18 Baisa ... between 4,001 and 6,000 kWh. 32 Baisa ... exceeding 6,000 kWh.\" Additional accounts 22/26/32. Surplus is paid at the bulk supply tariff (AER, 2018), whose 2026 periods range about 12-45 baisa: sometimes more, sometimes less than the household price, so no export_pays_more. Second source: Oman Economic Review (https://oerlive.com/?p=187372, 2026): \"standard primary residential tariff structure of 14 baisa per kWh for 0–4,000 kWh, 18 baisa per kWh for 4,001–6,000 kWh, and approximately 32 baisa per kWh above 6,000 kWh\". APSR page itself not opened (apsr.om shows no text without scripts)."
+    },
+    {
+      "id": "everyone-nets-us-ak",
+      "where": "US-AK",
+      "scheme": "everyone_nets",
+      "source": {
+        "official": true,
+        "name": "3 AAC 50.930, Alaska Administrative Code (Alaska Legislature)",
+        "url": "https://www.akleg.gov/basis/aac.asp?media=print&secStart=3.50.900&secEnd=3.50.949",
+        "doc": "internal notes",
+        "checked": "2026-11-29"
+      },
+      "review_by": "2027-11-01",
+      "note": "The utility \"shall measure the net electric energy during each monthly billing period\"; a net export is credited at the \"non-firm power rate contained in the electric utility's currently effective tariff\"; credits \"do not expire\". Applies to utilities \"subject to economic regulation\" (3 AAC 50.900), not to small independent systems; a utility may refuse new net metering above 1.5% of its average retail demand (3 AAC 50.910). Bills HB 164 and SB 150 (2026) would credit at the retail rate: still in committee (watch)."
+    },
+    {
+      "id": "net-billing-be-vlg",
+      "where": "BE-VLG",
+      "scheme": "net_billing",
+      "source": {
+        "official": true,
+        "name": "Vlaanderen.be, Compensatie voor eigenaars van zonnepanelen na afschaffing van terugdraaiende teller",
+        "url": "https://www.vlaanderen.be/compensatie-voor-eigenaars-van-zonnepanelen-na-afschaffing-van-terugdraaiende-teller",
+        "doc": "internal notes",
+        "checked": "2026-12-05"
+      },
+      "review_by": "2027-06-01",
+      "note": "\"Vanaf 2025 zijn eigenaars van zonnepanelen verplicht een digitale meter te laten installeren\"; the meter no longer runs backwards (Grondwettelijk Hof, 14 January 2021). \"u kunt de elektriciteit die u op het net zet verkopen aan uw leverancier. Sluit daarvoor een terugleveringscontract af\"; without one it goes on the grid free. The supplier's feed-in price is below the price of power from the grid: gap-be-vlg (savings.json, Eneco tariff card) is that gap. No amount here."
+    },
+    {
+      "id": "buyback-own-us-tx",
+      "where": "US-TX",
+      "scheme": "buyback_own",
+      "source": {
+        "official": true,
+        "name": "PUC of Texas, Solar Guide for Consumers (updated March 2026); copy hosted by the City of Bellville",
+        "url": "https://www.cityofbellville.com/upload/page/0201/PUC%20Solar%20Guide%20for%20Consumers_March%202026.pdf",
+        "checked": "2026-12-06"
+      },
+      "review_by": "2027-06-01",
+      "note": "No statewide rule. \"The buyback rate is part of your contract with your electric provider. The buyback rate is usually lower than the retail price that you pay.\" \"Rules for the buyback rate depend on what kind of provider you have.\" \"City-owned electric utilities and electric cooperatives set their own buyback rates.\" (opened 6 December 2026). The guide was read as the copy hosted by the City of Bellville (cityofbellville.com; its metadata names the PUC); puc.texas.gov/consumer-help/electricity/solar/ answered HTTP 402, so the file was not found on the PUC's own site. No default range: the app asks for the user's own buyback rate (the own tariff)."
+    }
+  ]
+}

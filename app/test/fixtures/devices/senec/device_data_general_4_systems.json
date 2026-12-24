@@ -1,0 +1,106 @@
+[
+ {
+  "battery": {
+   "state": 0,
+   "state_of_charge": 24,
+   "power": 0.0
+  },
+  "bessNameplate": {
+   "manufacturer": "SENEC GmbH",
+   "model": "SENEC.Home 4 hybrid / 11.8",
+   "serial_number": "v4-serial_004",
+   "system_id": "S4H1-XXXX12345-0000-04",
+   "design_capacity": 17640,
+   "active_charge_power": 10080,
+   "active_discharge_power": 12600
+  },
+  "meter": {
+   "grid_power": 0.0
+  },
+  "evse": []
+ },
+ {
+  "battery": {
+   "state": 0,
+   "state_of_charge": 66,
+   "power": 5771.4844,
+   "voltage": 609.0,
+   "current": 9.5
+  },
+  "bessNameplate": {
+   "manufacturer": "SENEC GmbH",
+   "model": "SENEC.Home P4 hybrid / 11.8",
+   "serial_number": "v4-serial_003",
+   "system_id": "P4H1-XXXX12345-0000-03",
+   "design_capacity": 17750,
+   "active_charge_power": 12600,
+   "active_discharge_power": 11800
+  },
+  "meter": {
+   "grid_power": 0.0,
+   "consumption": 468.75,
+   "production": 6210.9375
+  },
+  "evse": []
+ },
+ {
+  "battery": {
+   "state": 0,
+   "state_of_charge": 1,
+   "power": 0.0
+  },
+  "bessNameplate": {
+   "manufacturer": "SENEC GmbH",
+   "model": "SENEC.Home 4 hybrid / 11.8",
+   "serial_number": "v4-serial_002",
+   "system_id": "S4H1-XXXX12345-0000-02",
+   "design_capacity": 2940,
+   "active_charge_power": 1680,
+   "active_discharge_power": 2100
+  },
+  "meter": {
+   "grid_power": 439.45312,
+   "consumption": 439.45312,
+   "production": 0.0
+  },
+  "evse": [
+   {
+    "id": "wb_id_001",
+    "ev_connected": true,
+    "ev_charging": true,
+    "charging_power": 6900.0
+   }
+  ]
+ },
+ {
+  "battery": {
+   "state": 0,
+   "state_of_charge": 5,
+   "power": 1142.5781,
+   "voltage": 234.0,
+   "current": 4.6
+  },
+  "bessNameplate": {
+   "manufacturer": "SENEC GmbH",
+   "model": "SENEC.Home P4 hybrid / 11.8",
+   "serial_number": "v4-serial_001",
+   "system_id": "P4H1-XXXX12345-0000-01",
+   "design_capacity": 7100,
+   "active_charge_power": 6680,
+   "active_discharge_power": 6680
+  },
+  "meter": {
+   "grid_power": 14.6484375,
+   "consumption": 410.15625,
+   "production": 1523.4375
+  },
+  "evse": [
+   {
+    "id": "wb_id_002",
+    "ev_connected": false,
+    "ev_charging": false,
+    "charging_power": 0.0
+   }
+  ]
+ }
+]

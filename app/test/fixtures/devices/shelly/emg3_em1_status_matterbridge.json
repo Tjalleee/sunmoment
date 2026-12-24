@@ -1,0 +1,22 @@
+{
+ "em1:0": {
+  "id": 0,
+  "voltage": 234.9,
+  "current": 0.04,
+  "act_power": 4.1,
+  "aprt_power": 9.5,
+  "pf": 0.43,
+  "freq": 50,
+  "calibration": "factory"
+ },
+ "em1:1": {
+  "id": 1,
+  "voltage": 234.9,
+  "current": 0,
+  "act_power": 0,
+  "aprt_power": 4.8,
+  "pf": 0,
+  "freq": 50,
+  "calibration": "factory"
+ }
+}

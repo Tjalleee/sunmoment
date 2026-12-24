@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="widget_description">As horas com mais sol ou mais baratas de hoje e de amanhã, e o que ligar nessa altura.</string>
+    <string name="widget_open_app">Abrir SunMoment</string>
+    <!-- V3: the Quick Settings tile (QuickTileService.kt). -->
+    <string name="quick_tile_label">Quando ligar?</string>
+</resources>

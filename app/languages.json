@@ -1,0 +1,580 @@
+{
+  "_comment": [
+    "Every language of the app, in AppLanguage order (lib/l10n/language.dart).",
+    "The ORDER is load-bearing: tables index by AppLanguage.index (the country",
+    "names in lib/data/world_countries.dart). Never reorder; add a language at",
+    "the end. Check everything that must agree with:",
+    "  python3 -I app/tool/languages_gen.py --check",
+    "and write the generated lists (Android localeFilters, iOS",
+    "CFBundleLocalizations and knownRegions, the Python tool lists) with --write.",
+    "internal notes, 'Languages', has the steps for a new language.",
+    "Fields: enum = Dart enum name; code = ISO 639; region = the region of a",
+    "regional variant; site_code = privacy page internal notes<site_code>.md and",
+    "AppLanguage.siteCode; android_res = res/values-<android_res>/ with the",
+    "widget strings (null: the default values/, English); play_listings and",
+    "app_store_listings = internal notes(.md) and internal notes",
+    "codes; store_reviewed = listing checked by a native speaker (owner",
+    "decision 8 Nov 2026: only these go live, the others stay en-US); cldr =",
+    "the CLDR locale tool/world_places.py reads the country names from."
+  ],
+  "ios_known_regions_extra": [
+    "Base"
+  ],
+  "languages": [
+    {
+      "enum": "nl",
+      "code": "nl",
+      "region": null,
+      "native_name": "Nederlands",
+      "rtl": false,
+      "site_code": "nl",
+      "privacy_name": "Nederlands",
+      "ios_lproj": "nl",
+      "android_res": "nl",
+      "android_locale_filters": [
+        "nl"
+      ],
+      "play_listings": [
+        "nl"
+      ],
+      "app_store_listings": [
+        "nl"
+      ],
+      "store_reviewed": true,
+      "cldr": "nl",
+      "strings_file": "strings_nl.dart",
+      "strings_class": "StringsNl"
+    },
+    {
+      "enum": "de",
+      "code": "de",
+      "region": null,
+      "native_name": "Deutsch",
+      "rtl": false,
+      "site_code": "de",
+      "privacy_name": "Deutsch",
+      "ios_lproj": "de",
+      "android_res": "de",
+      "android_locale_filters": [
+        "de"
+      ],
+      "play_listings": [
+        "de"
+      ],
+      "app_store_listings": [
+        "de"
+      ],
+      "store_reviewed": true,
+      "cldr": "de",
+      "strings_file": "strings_de.dart",
+      "strings_class": "StringsDe"
+    },
+    {
+      "enum": "en",
+      "code": "en",
+      "region": null,
+      "native_name": "English",
+      "rtl": false,
+      "site_code": "en",
+      "privacy_name": "English",
+      "ios_lproj": "en",
+      "android_res": null,
+      "android_locale_filters": [
+        "en"
+      ],
+      "play_listings": [
+        "en-GB",
+        "en-US"
+      ],
+      "app_store_listings": [
+        "en-GB",
+        "en-US"
+      ],
+      "store_reviewed": true,
+      "cldr": "en",
+      "strings_file": "strings_en.dart",
+      "strings_class": "StringsEn"
+    },
+    {
+      "enum": "fr",
+      "code": "fr",
+      "region": null,
+      "native_name": "Français",
+      "rtl": false,
+      "site_code": "fr",
+      "privacy_name": "Français",
+      "ios_lproj": "fr",
+      "android_res": "fr",
+      "android_locale_filters": [
+        "fr"
+      ],
+      "play_listings": [
+        "fr"
+      ],
+      "app_store_listings": [
+        "fr"
+      ],
+      "store_reviewed": true,
+      "cldr": "fr",
+      "strings_file": "strings_fr.dart",
+      "strings_class": "StringsFr"
+    },
+    {
+      "enum": "da",
+      "code": "da",
+      "region": null,
+      "native_name": "Dansk",
+      "rtl": false,
+      "site_code": "da",
+      "privacy_name": "Dansk",
+      "ios_lproj": "da",
+      "android_res": "da",
+      "android_locale_filters": [
+        "da"
+      ],
+      "play_listings": [
+        "da"
+      ],
+      "app_store_listings": [
+        "da"
+      ],
+      "store_reviewed": true,
+      "cldr": "da",
+      "strings_file": "strings_da.dart",
+      "strings_class": "StringsDa"
+    },
+    {
+      "enum": "sv",
+      "code": "sv",
+      "region": null,
+      "native_name": "Svenska",
+      "rtl": false,
+      "site_code": "sv",
+      "privacy_name": "Svenska",
+      "ios_lproj": "sv",
+      "android_res": "sv",
+      "android_locale_filters": [
+        "sv"
+      ],
+      "play_listings": [
+        "sv"
+      ],
+      "app_store_listings": [
+        "sv"
+      ],
+      "store_reviewed": false,
+      "cldr": "sv",
+      "strings_file": "strings_sv.dart",
+      "strings_class": "StringsSv"
+    },
+    {
+      "enum": "nb",
+      "code": "nb",
+      "region": null,
+      "native_name": "Norsk bokmål",
+      "rtl": false,
+      "site_code": "nb",
+      "privacy_name": "Norsk bokmål",
+      "ios_lproj": "nb",
+      "android_res": "nb",
+      "android_locale_filters": [
+        "nb"
+      ],
+      "play_listings": [
+        "nb"
+      ],
+      "app_store_listings": [
+        "nb"
+      ],
+      "store_reviewed": false,
+      "cldr": "nb",
+      "strings_file": "strings_nb.dart",
+      "strings_class": "StringsNb"
+    },
+    {
+      "enum": "fi",
+      "code": "fi",
+      "region": null,
+      "native_name": "Suomi",
+      "rtl": false,
+      "site_code": "fi",
+      "privacy_name": "Suomi",
+      "ios_lproj": "fi",
+      "android_res": "fi",
+      "android_locale_filters": [
+        "fi"
+      ],
+      "play_listings": [
+        "fi"
+      ],
+      "app_store_listings": [
+        "fi"
+      ],
+      "store_reviewed": false,
+      "cldr": "fi",
+      "strings_file": "strings_fi.dart",
+      "strings_class": "StringsFi"
+    },
+    {
+      "enum": "et",
+      "code": "et",
+      "region": null,
+      "native_name": "Eesti",
+      "rtl": false,
+      "site_code": "et",
+      "privacy_name": "Eesti",
+      "ios_lproj": "et",
+      "android_res": "et",
+      "android_locale_filters": [
+        "et"
+      ],
+      "play_listings": [
+        "et"
+      ],
+      "app_store_listings": [
+        "et"
+      ],
+      "store_reviewed": false,
+      "cldr": "et",
+      "strings_file": "strings_et.dart",
+      "strings_class": "StringsEt"
+    },
+    {
+      "enum": "lt",
+      "code": "lt",
+      "region": null,
+      "native_name": "Lietuvių",
+      "rtl": false,
+      "site_code": "lt",
+      "privacy_name": "Lietuvių",
+      "ios_lproj": "lt",
+      "android_res": "lt",
+      "android_locale_filters": [
+        "lt"
+      ],
+      "play_listings": [
+        "lt"
+      ],
+      "app_store_listings": [
+        "lt"
+      ],
+      "store_reviewed": false,
+      "cldr": "lt",
+      "strings_file": "strings_lt.dart",
+      "strings_class": "StringsLt"
+    },
+    {
+      "enum": "pl",
+      "code": "pl",
+      "region": null,
+      "native_name": "Polski",
+      "rtl": false,
+      "site_code": "pl",
+      "privacy_name": "Polski",
+      "ios_lproj": "pl",
+      "android_res": "pl",
+      "android_locale_filters": [
+        "pl"
+      ],
+      "play_listings": [
+        "pl"
+      ],
+      "app_store_listings": [
+        "pl"
+      ],
+      "store_reviewed": false,
+      "cldr": "pl",
+      "strings_file": "strings_pl.dart",
+      "strings_class": "StringsPl"
+    },
+    {
+      "enum": "cs",
+      "code": "cs",
+      "region": null,
+      "native_name": "Čeština",
+      "rtl": false,
+      "site_code": "cs",
+      "privacy_name": "Čeština",
+      "ios_lproj": "cs",
+      "android_res": "cs",
+      "android_locale_filters": [
+        "cs"
+      ],
+      "play_listings": [
+        "cs"
+      ],
+      "app_store_listings": [
+        "cs"
+      ],
+      "store_reviewed": false,
+      "cldr": "cs",
+      "strings_file": "strings_cs.dart",
+      "strings_class": "StringsCs"
+    },
+    {
+      "enum": "hu",
+      "code": "hu",
+      "region": null,
+      "native_name": "Magyar",
+      "rtl": false,
+      "site_code": "hu",
+      "privacy_name": "Magyar",
+      "ios_lproj": "hu",
+      "android_res": "hu",
+      "android_locale_filters": [
+        "hu"
+      ],
+      "play_listings": [
+        "hu"
+      ],
+      "app_store_listings": [
+        "hu"
+      ],
+      "store_reviewed": false,
+      "cldr": "hu",
+      "strings_file": "strings_hu.dart",
+      "strings_class": "StringsHu"
+    },
+    {
+      "enum": "it",
+      "code": "it",
+      "region": null,
+      "native_name": "Italiano",
+      "rtl": false,
+      "site_code": "it",
+      "privacy_name": "Italiano",
+      "ios_lproj": "it",
+      "android_res": "it",
+      "android_locale_filters": [
+        "it"
+      ],
+      "play_listings": [
+        "it"
+      ],
+      "app_store_listings": [
+        "it"
+      ],
+      "store_reviewed": false,
+      "cldr": "it",
+      "strings_file": "strings_it.dart",
+      "strings_class": "StringsIt"
+    },
+    {
+      "enum": "es",
+      "code": "es",
+      "region": null,
+      "native_name": "Español",
+      "rtl": false,
+      "site_code": "es",
+      "privacy_name": "Español",
+      "ios_lproj": "es",
+      "android_res": "es",
+      "android_locale_filters": [
+        "es"
+      ],
+      "play_listings": [
+        "es"
+      ],
+      "app_store_listings": [
+        "es"
+      ],
+      "store_reviewed": false,
+      "cldr": "es",
+      "strings_file": "strings_es.dart",
+      "strings_class": "StringsEs"
+    },
+    {
+      "enum": "pt",
+      "code": "pt",
+      "region": null,
+      "native_name": "Português",
+      "rtl": false,
+      "site_code": "pt",
+      "privacy_name": "Português (Portugal)",
+      "ios_lproj": "pt-PT",
+      "android_res": "pt",
+      "android_locale_filters": [
+        "pt"
+      ],
+      "play_listings": [
+        "pt"
+      ],
+      "app_store_listings": [
+        "pt"
+      ],
+      "store_reviewed": false,
+      "cldr": "pt-PT",
+      "strings_file": "strings_pt.dart",
+      "strings_class": "StringsPt"
+    },
+    {
+      "enum": "el",
+      "code": "el",
+      "region": null,
+      "native_name": "Ελληνικά",
+      "rtl": false,
+      "site_code": "el",
+      "privacy_name": "Ελληνικά",
+      "ios_lproj": "el",
+      "android_res": "el",
+      "android_locale_filters": [
+        "el"
+      ],
+      "play_listings": [
+        "el"
+      ],
+      "app_store_listings": [
+        "el"
+      ],
+      "store_reviewed": false,
+      "cldr": "el",
+      "strings_file": "strings_el.dart",
+      "strings_class": "StringsEl"
+    },
+    {
+      "enum": "ro",
+      "code": "ro",
+      "region": null,
+      "native_name": "Română",
+      "rtl": false,
+      "site_code": "ro",
+      "privacy_name": "Română",
+      "ios_lproj": "ro",
+      "android_res": "ro",
+      "android_locale_filters": [
+        "ro"
+      ],
+      "play_listings": [
+        "ro"
+      ],
+      "app_store_listings": [
+        "ro"
+      ],
+      "store_reviewed": false,
+      "cldr": "ro",
+      "strings_file": "strings_ro.dart",
+      "strings_class": "StringsRo"
+    },
+    {
+      "enum": "ja",
+      "code": "ja",
+      "region": null,
+      "native_name": "日本語",
+      "rtl": false,
+      "site_code": "ja",
+      "privacy_name": "日本語",
+      "ios_lproj": "ja",
+      "android_res": "ja",
+      "android_locale_filters": [
+        "ja"
+      ],
+      "play_listings": [
+        "ja"
+      ],
+      "app_store_listings": [
+        "ja"
+      ],
+      "store_reviewed": false,
+      "cldr": "ja",
+      "strings_file": "strings_ja.dart",
+      "strings_class": "StringsJa"
+    },
+    {
+      "enum": "ptBR",
+      "code": "pt",
+      "region": "BR",
+      "native_name": "Português (Brasil)",
+      "rtl": false,
+      "site_code": "pt-BR",
+      "privacy_name": "Português (Brasil)",
+      "ios_lproj": "pt-BR",
+      "android_res": "pt-rBR",
+      "android_locale_filters": [
+        "pt-rBR"
+      ],
+      "play_listings": [
+        "pt-BR"
+      ],
+      "app_store_listings": [
+        "pt-BR"
+      ],
+      "store_reviewed": false,
+      "cldr": "pt",
+      "strings_file": "strings_pt_br.dart",
+      "strings_class": "StringsPtBr"
+    },
+    {
+      "enum": "tr",
+      "code": "tr",
+      "region": null,
+      "native_name": "Türkçe",
+      "rtl": false,
+      "site_code": "tr",
+      "privacy_name": "Türkçe",
+      "ios_lproj": "tr",
+      "android_res": "tr",
+      "android_locale_filters": [
+        "tr"
+      ],
+      "play_listings": [
+        "tr"
+      ],
+      "app_store_listings": [
+        "tr"
+      ],
+      "store_reviewed": false,
+      "cldr": "tr",
+      "strings_file": "strings_tr.dart",
+      "strings_class": "StringsTr"
+    },
+    {
+      "enum": "ar",
+      "code": "ar",
+      "region": null,
+      "native_name": "العربية",
+      "rtl": true,
+      "site_code": "ar",
+      "privacy_name": "العربية",
+      "ios_lproj": "ar",
+      "android_res": "ar",
+      "android_locale_filters": [
+        "ar"
+      ],
+      "play_listings": [
+        "ar"
+      ],
+      "app_store_listings": [
+        "ar"
+      ],
+      "store_reviewed": false,
+      "cldr": "ar",
+      "strings_file": "strings_ar.dart",
+      "strings_class": "StringsAr"
+    },
+    {
+      "enum": "he",
+      "code": "he",
+      "region": null,
+      "native_name": "עברית",
+      "rtl": true,
+      "site_code": "he",
+      "privacy_name": "עברית",
+      "ios_lproj": "he",
+      "android_res": "iw",
+      "android_locale_filters": [
+        "he",
+        "iw"
+      ],
+      "play_listings": [
+        "he"
+      ],
+      "app_store_listings": [
+        "he"
+      ],
+      "store_reviewed": false,
+      "cldr": "he",
+      "strings_file": "strings_he.dart",
+      "strings_class": "StringsHe"
+    }
+  ]
+}

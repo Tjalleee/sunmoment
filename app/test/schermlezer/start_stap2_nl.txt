@@ -1,0 +1,35 @@
+[kop] SunMoment
+[tekst] Stap 2 van 2
+[kop] Waar liggen je panelen?
+[tekst] Voor het weer en de stroomprijzen van jouw plek. Geen adres, geen GPS: een plaats in de buurt is genoeg.
+[invoerveld] Typ je plaats
+[knop] New York
+[knop] Los Angeles
+[knop] Chicago
+[knop] Miami
+[knop] Philadelphia
+[tekst] Staat jouw dorp er niet bij? Kies de grotere plaats die het dichtst bij ligt. Dat is nauwkeurig genoeg.
+[knop; gekozen] Op het dak
+[knop] Balkonset
+[kop] Ongeveer hoeveel panelen?
+[knop] Eén paneel minder
+[tekst] 10 panelen
+[tekst] Samen ongeveer 4,3 kWp (430 Wp per paneel)
+[knop] Eén paneel meer
+[knop] Weet ik niet
+[knop] Ik weet mijn totale vermogen (kWp)
+[kop] Welke kant kijken de panelen op?
+[knop] Zuid
+[knop] Zuidoost
+[knop] Zuidwest
+[knop] Oost
+[knop] West
+[knop] Noordoost
+[knop] Noordwest
+[knop] Noord
+[knop] Oost en west
+[knop; gekozen] Weet ik niet
+[tekst] Tot je het weet, rekent de app met de zonnigste kant: Zuid.
+[tekst] 21 dagen alles open. Daarna blijft het zonnigste moment van vandaag gratis; voor de rest betaal je één keer, als je wilt.
+[knop] Terug
+[knop] Toon mijn plan

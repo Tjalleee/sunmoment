@@ -1,0 +1,39 @@
+{
+  "versie": 1,
+  "bijgewerkt": "2026-12-23",
+  "nieuw_veld_dat_de_app_niet_kent": {"mag": "genegeerd"},
+  "zones": {
+    "NL": {
+      "gepubliceerd": true,
+      "zeker": "middel",
+      "mae_eur_mwh": 6.5,
+      "mae_ct_kwh": 0.65,
+      "top3_goedkoop_pct": 80,
+      "band_dekking_pct": 80,
+      "getoetst_op": "DK1, DK2 (analoog, 2023-2026)",
+      "methode": "nu-schatting",
+      "bronnen": ["Energinet (CC BY 4.0)", "Bundesnetzagentur | SMARD.de (CC BY 4.0)"],
+      "waarom_niet": null,
+      "onbekend": 42
+    },
+    "BE": {
+      "gepubliceerd": false,
+      "zeker": "laag",
+      "mae_eur_mwh": 11.0,
+      "methode": "nu-schatting",
+      "bronnen": ["Energinet (CC BY 4.0)"],
+      "waarom_niet": "Te zwak getoetst"
+    },
+    "NSW1": {
+      "gepubliceerd": true,
+      "zeker": "laag",
+      "mae_eur_mwh": 19.0,
+      "top3_goedkoop_pct": 64,
+      "band_dekking_pct": 78,
+      "getoetst_op": "NSW1 (2024-2026)",
+      "methode": "vooruit",
+      "bronnen": ["AEMO"],
+      "waarom_niet": null
+    }
+  }
+}
