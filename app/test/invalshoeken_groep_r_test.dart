@@ -292,7 +292,9 @@ void main() {
       final code = _noComments(_read('lib/feedback/diagnostics.dart'));
       // u2widget (low, dim 88): a fourth use, the run that never came.
       // N4 (vertrouwen, kNotificationChecklist): a fifth, the check list.
-      expect('backgroundRunStaleAfter'.allMatches(code), hasLength(5));
+      // 25 December 2026: three of them now ask one function (freshAt).
+      expect('backgroundRunStaleAfter'.allMatches(code), hasLength(3));
+      expect('freshAt('.allMatches(code), hasLength(4));
       expect(code, isNot(contains('Duration(hours: 36);\n  final now')));
       expect('hours: 36'.allMatches(code), hasLength(1));
     });

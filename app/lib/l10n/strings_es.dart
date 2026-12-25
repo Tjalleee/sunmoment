@@ -568,7 +568,7 @@ class StringsEs extends Strings {
   String huisLaatst(String when) => 'Última actualización: $when';
   @override
   String huisBericht(String code) =>
-      'Conecta tu SunMoment con el mío: $instellingen → $grpApp → $huisTitel → $huisHebCode.\n\n$code';
+      'Conecta tu SunMoment con el mío: $instellingen → $grpApp → $huisTitel → $huisHebCode. No compartas este código con nadie más.\n\n$code';
   @override
   String zonweekSamen(int runs) => 'Juntos: $runs× con tu sol esta semana';
   @override
@@ -904,7 +904,7 @@ class StringsEs extends Strings {
       'No necesitas cuenta y la app no nos envía nada que podamos leer. Solo recibimos los mensajes que tú nos envíes.\n\nPara el tiempo, tu teléfono pide él mismo una previsión (datos de servicios meteorológicos como el alemán DWD). La previsión es para tu propio sitio, y la app la combina con tus propias placas, tu tejado y tus aparatos. En todos los países, la app la pide primero a nuestros propios archivos meteorológicos en Bunny.net (una empresa europea). Para que tu ubicación siga siendo privada, allí tu teléfono descarga el tiempo de una región grande. De ella, el propio teléfono elige la previsión para tu sitio, un cuadrado de unos 10\u00A0km. Así nadie sabe dónde vives, y la previsión sigue siendo local. Si nuestros archivos meteorológicos fallan, un teléfono Android la pide a Bright Sky. La app envía entonces tu ubicación, redondeada a una zona de unos 10\u00A0km. Como en cualquier petición por internet, el servicio meteorológico al que pregunta la app ve tu dirección IP.\n\nEn un iPhone o iPad, la app pide el tiempo solo a nuestros propios archivos meteorológicos en Bunny.net, en todos los países.\n\nSi no conectas tu hogar, todos tus ajustes se quedan en tu teléfono. Si conectas tu hogar, tus propios ciclos pasan cifrados por nuestro pequeño script en Bunny.net; nosotros no podemos leerlos. Si conectas tu hogar, también van cifrados los ajustes de tu casa (como tu localidad, tejado, aparatos y contrato), para que alguien de tu hogar pueda adoptarlos con un botón. No podemos leerlos. También va qué aparato marcaste hoy como «Ya hecho». Eso nunca cuenta como ahorro.\n\nCon una tarifa dinámica, tu teléfono también descarga de Bunny.net el archivo de precios de tu zona de precios. En Australia (salvo Australia Occidental y el Territorio del Norte) es el archivo de tu región del NEM. En Dinamarca, si eliges tu distribuidora, descarga también su archivo de tarifas. Tu localidad no se envía. En cada petición, también en Android, el servicio ve tu dirección IP, como en cualquier web.';
   @override
   String get privacyTekstKoppelen =>
-      "Si conectas un contador, un inversor o una batería, tu teléfono los lee solo mientras la app está abierta: normalmente directamente en tu propia wifi, en unas pocas marcas a través del servicio del fabricante, con una clave que creas tú allí. Esa clave solo va a ese fabricante, no a nosotros. Si también conectas tu hogar, la dirección del aparato (sin clave) y sus mediciones viajan cifradas.";
+      "Si conectas un contador, un inversor o una batería, tu teléfono los lee solo mientras la app está abierta: normalmente directamente en tu propio wifi, en unas pocas marcas a través del servicio del fabricante, con una clave que creas tú allí. Esa clave solo va a ese fabricante, no a nosotros. Si también conectas tu hogar, la dirección del aparato (sin clave) y sus mediciones viajan cifradas.";
   @override
   String get privacyVerklaring => 'Política de privacidad completa';
   @override
@@ -1339,7 +1339,7 @@ class StringsEs extends Strings {
       "Coche: mañana no habrá sol suficiente para cargar. Carga cuando te venga bien.";
   @override
   String accuRegelMorgen(String kwh, {String? tot, bool ochtend = false}) =>
-      "Tu batería: mañana por la noche ${approxKwh(kwh)}${ochtend ? ', suficiente hasta la mañana' : tot == null ? '' : ', suficiente hasta ${approx(tot)}'}";
+      "Tu batería: mañana por la noche ${approxKwh(kwh)}${ochtend ? ', suficiente hasta la mañana' : tot == null ? '' : ', suficiente hasta ${_las(tot)} aprox.'}";
   @override
   String accuRijMorgen(String name, String tijd) =>
       "$name: mañana por la noche con tu batería, desde ${_las(tijd)}";
@@ -1374,7 +1374,7 @@ class StringsEs extends Strings {
   String get codeInwisselen => 'Canjear un código';
   @override
   String get huisTeGroot =>
-      'Hay demasiado para compartir. Las personas de tu hogar no ven por ahora los nuevos usos de este teléfono. Inténtalo de nuevo más tarde.';
+      'Hay demasiado para compartir. Las personas de tu hogar no ven por ahora los nuevos ciclos de este teléfono. Inténtalo de nuevo más tarde.';
   // u1money agent (update 1, dims 4, 5, 23, 28; logica-audit-30-2026-11-20.md).
   @override
   String accuWhyStandOm(String tijd, String kwh) =>
@@ -1793,7 +1793,7 @@ class StringsEs extends Strings {
       'Conecta tu contador o inversor (prueba)';
   @override
   String get koppelProefUitleg =>
-      'Nuevo: la app solo lee, en tu propia wifi. Un informe de prueba nos ayuda.';
+      'Nuevo: la app solo lee, en tu propio wifi. Un informe de prueba nos ayuda.';
   @override
   String get koppelStuurVerslag =>
       'Enviar informe de prueba';
@@ -2226,7 +2226,7 @@ class StringsEs extends Strings {
       "¿Qué hay detrás de este enchufe? La app usa un enchufe solo para placas de balcón, nunca como tu conexión a la red.";
   @override
   String get koppelStekkerBalkon =>
-      "Panel de balcón";
+      "Placas de balcón";
   @override
   String get koppelStekkerAnders =>
       "Otra cosa";
@@ -2370,10 +2370,10 @@ class StringsEs extends Strings {
       "Esta marca aún no funciona en iPhone. La app no la lee aquí.";
   @override
   String get koppelIntroCloud =>
-      "Conecta tu contador, inversor, batería, cargador del coche o bomba de calor. Entonces la app muestra lo que de verdad generas y usas ahora. La app solo lee: la mayoría de las marcas en tu propia wifi, unas pocas por internet con tu propia clave.";
+      "Conecta tu contador, inversor, batería, cargador del coche o bomba de calor. Entonces la app muestra lo que de verdad generas y usas ahora. La app solo lee: la mayoría de las marcas en tu propio wifi, unas pocas por internet con tu propia clave.";
   @override
   String get koppelProefUitlegCloud =>
-      "Nuevo: la app solo lee, en tu propia wifi o por internet con tu propia clave. Un informe de prueba nos ayuda.";
+      "Nuevo: la app solo lee, en tu propio wifi o por internet con tu propia clave. Un informe de prueba nos ayuda.";
   @override
   String get koppelSerienummerKort =>
       "Escribe el número de serie completo de tu PVS, como en la etiqueta.";
@@ -2935,7 +2935,7 @@ class StringsEs extends Strings {
   // R7B (review 7, gebruiksgemak, 14 November 2026)
   @override
   String gelijkeDagen(String woord, int weekday) =>
-      "Desde mañana: $woord hasta el ${weekdagLang(weekday)}.";
+      "Desde mañana: $woord hasta el ${weekdagLang(weekday)} incluido.";
   @override
   String get zonKomtNietOp => "Estos días el sol no sale aquí.";
   @override
@@ -3011,7 +3011,7 @@ class StringsEs extends Strings {
   @override
   String get kleineApparatenVraag => "¿Qué te gusta cargar con energía solar?";
   @override
-  String get kleineApparatenUitleg => "Hoy te dirá cuándo tus placas dan suficiente para ello. La potencia de cada cargador es una estimación.";
+  String get kleineApparatenUitleg => "La pantalla Hoy te dirá cuándo tus placas dan suficiente para ello. La potencia de cada cargador es una estimación.";
   @override
   String kleinApparaatWatt(int lo, int hi) => approx('$lo–${watt(hi)}');
   @override
@@ -3375,7 +3375,7 @@ class StringsEs extends Strings {
   // home battery, off-grid, balcony set, the assumptions screen.
   @override
   String accuRegel(String kwh, {String? tot, bool ochtend = false}) =>
-      "Tu batería: esta noche ${approxKwh(kwh)}${ochtend ? ', suficiente hasta la mañana' : tot == null ? '' : ', suficiente hasta ${approx(tot)}'}";
+      "Tu batería: esta noche ${approxKwh(kwh)}${ochtend ? ', suficiente hasta la mañana' : tot == null ? '' : ', suficiente hasta ${_las(tot)} aprox.'}";
   @override
   String accuVolRond(String tijd) =>
       "Tu batería está llena hacia ${_las(tijd)}. Después tu sol va a la red: ese es el mejor momento para tus aparatos.";
@@ -4035,10 +4035,10 @@ class StringsEs extends Strings {
       'La app ya puede ayudarte de verdad. Por eso tu prueba gratuita de $dagen días empieza hoy. ¿Solo querías echar un vistazo? Si vuelves a tus ajustes anteriores en un plazo de ${_plural(proberen, one: '$proberen día', other: '$proberen días')}, esta prueba no cuenta. Solo se puede hacer una vez.';
   @override
   String avondNachtStil(String van, String tot) =>
-      'No se planifica nada entre ${_las(van)} y ${_las(tot)}. Por eso este aviso no llega: la app no planifica nada de noche.';
+      '«$stilleUrenTitel» está activado ($van\u2060–\u2060$tot). Por eso este aviso no llega: la app no planifica nada de noche.';
   @override
   String avondNachtBuitenStil(String van, String tot) =>
-      'No se planifica nada entre ${_las(van)} y ${_las(tot)}. Este aviso solo llega para una noche barata fuera de esas horas.';
+      '«$stilleUrenTitel» está activado ($van\u2060–\u2060$tot). Este aviso solo llega para una noche barata fuera de esas horas.';
   @override
   String get stilleUrenAuto => 'No vale para el coche: carga sin ruido.';
   @override
@@ -4123,7 +4123,7 @@ class StringsEs extends Strings {
       "Casa de vacaciones";
   @override
   String get huisNieuwStart =>
-      "La nueva vivienda empieza con los mismos ajustes, sin registro. Después elige en los ajustes su lugar y sus placas.";
+      "La nueva vivienda empieza con los mismos ajustes, sin registro. Después elige en Ajustes su lugar y sus placas.";
   @override
   String huisWisselMislukt(String name) =>
       "No se ha podido cambiar. Sigues en $name. Inténtalo más tarde.";
@@ -4749,7 +4749,7 @@ class StringsEs extends Strings {
   // Ronde 8 (AI23).
   @override
   String get verhuisHuisgenoten =>
-      'Las personas de tu hogar lo notarán: se sustituyen los usos de este teléfono.';
+      'Las personas de tu hogar lo notarán: se sustituyen los ciclos de este teléfono.';
   @override
   String verhuisAlleenHuis(String naam) =>
       "Solo se sustituye la vivienda $naam. Tus otras viviendas se quedan como están.";
@@ -4833,7 +4833,7 @@ class StringsEs extends Strings {
       '¿Qué hizo la app en internet?';
   @override
   String get onlineUitleg =>
-      'Las últimas 50 veces que la app descargó o envió algo por internet. Esta lista se queda en tu teléfono. ¿Pone «Error»? Es normal si no tuviste internet un rato. La app lo vuelve a intentar más tarde. Bunny.net y Bright Sky son los servidores donde la app descarga el tiempo y los precios. No están en esta lista: compras, propinas y valoraciones. Eso lo gestiona tu teléfono con Google Play o la App Store.';
+      'Las últimas 50 veces que la app descargó o envió algo por internet. Esta lista se queda en tu teléfono. ¿Pone «Error»? Es normal si no tuviste internet un rato. La app lo vuelve a intentar más tarde. Bunny.net y Bright Sky son los servidores donde la app descarga el tiempo y los precios. No están en esta lista: compras, propinas y valoraciones. Eso lo gestiona tu teléfono con Google Play o el App Store.';
   @override
   String get onlineLeeg =>
       'Nada todavía.';
@@ -5059,7 +5059,7 @@ class StringsEs extends Strings {
       'Batería: ${approxKwh(begin)} al empezar el día, ${approxKwh(eind)} al final.';
   @override
   String ogSomKrap(String reserve) =>
-      'Justo significa: la batería baja de tu reserva (${approxKwh(reserve)}) o se agota.';
+      'Justo significa: la batería acaba el día por debajo de ${approxKwh(reserve)}, o se agota. La app se guarda esa cantidad como reserva.';
   @override
   String get taalLandWijzig => 'Cambiar';
   @override
@@ -5985,7 +5985,7 @@ class StringsEs extends Strings {
   @override
   String heroAanNu(String namen) => 'Enciende ahora: $namen';
   @override
-  String get statusTimerNu => 'Programar ya';
+  String get statusTimerNu => 'Programa ya';
   @override
   String get statusAanNu => 'Enciende ya';
   @override
@@ -6896,7 +6896,7 @@ class StringsEs extends Strings {
       ),
       (
         'En invierno, evita la franja de 17:00 a 21:00',
-        'Del 1 de octubre al 31 de marzo, la mayoría de las distribuidoras aplican su tarifa más alta de 17:00 a 21:00. En Radius, en el invierno 2026\u2060–\u206027, son unos 96 øre por kWh, frente a unos 11 øre de noche.',
+        'Del 1 de octubre al 31 de marzo, la mayoría de las distribuidoras aplican su tarifa más alta de 17:00 a 21:00. En Radius, en el invierno 2026\u2060–\u206027, son unos 100 øre por kWh, frente a unos 11 øre de noche.',
       ),
       (
         'El impuesto sobre la electricidad es casi cero en 2026 y 2027',
@@ -7283,7 +7283,7 @@ class StringsEs extends Strings {
       "Costes de vertido";
   @override
   String get regelFeitKosten =>
-      "¿Tu proveedor te cobra costes por la electricidad que viertes a la red? Desde 2027 esos costes aparecen por kWh en tu factura. Tu contrato dice cómo los calcula tu proveedor.";
+      "¿Tu comercializadora te cobra costes por la electricidad que viertes a la red? Desde 2027 esos costes aparecen por kWh en tu factura. Tu contrato dice cómo los calcula tu comercializadora.";
   @override
   String get regelFeitTijdTitel =>
       "Tarifa con precios por horas";
@@ -7652,7 +7652,7 @@ class StringsEs extends Strings {
       "Deja que tu batería cargue mañana a partir de ${_las(tijd)}, no antes. Así aún tiene sitio cuando tu sol pase de tu límite. No todas las apps de batería permiten fijar una hora de inicio.";
   @override
   String accuLaadPasWinst(String kwh, String watt) =>
-      "Si el sol llega como se espera, así conservas unos $kwh\u00A0kWh de sol que, si no, se perderían por encima de tu límite de inyección de $watt\u00A0W.";
+      "Si el sol llega como se espera, así conservas unos $kwh\u00A0kWh de sol que, si no, se perderían por encima de tu límite de vertido de $watt\u00A0W.";
 
   // fixer 96 (review 245): the camera permission is off on the scan
   // screen; the phone has a camera.
@@ -7863,10 +7863,10 @@ class StringsEs extends Strings {
       "Consumo fijo al día, sin los aparatos grandes: ${withKwh(kwh)}.";
   @override
   String aannameOgReserve(int pct) =>
-      "¿Baja tu batería del ${percent(pct)} de la parte usable? Entonces la app dice que el día va justo. Es tu reserva, por si la previsión del tiempo falla.";
+      "¿Baja tu batería del ${percent(pct)} de la parte utilizable? Entonces la app dice que el día va justo. Es tu reserva, por si la previsión del tiempo falla.";
   @override
   String get aannameOgStart =>
-      "¿La app no sabe cuánto tiene tu batería? Entonces calcula como si la parte usable estuviera a la mitad.";
+      "¿La app no sabe cuánto tiene tu batería? Entonces calcula como si la parte utilizable estuviera a la mitad.";
   @override
   String aannameOgWeg(String kwh) =>
       "¿Estás fuera? Entonces la app cuenta ${withKwh(kwh)} al día. Si no pones nada, es una cuarta parte de tu consumo fijo.";
@@ -8129,7 +8129,7 @@ class StringsEs extends Strings {
       "El plan completo";
   @override
   String get gebruiktAanname =>
-      "Es un uso normal: la app supone este consumo.";
+      "Es un ciclo normal: la app supone este consumo.";
   @override
   String aannameProgramma(String naam, String duur) =>
       "$naam: para la app un programa dura $duur.";

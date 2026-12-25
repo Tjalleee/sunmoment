@@ -36,10 +36,10 @@ class StringsPtBr extends Strings {
       "Boiler: deixe ele aquecer nos horários mais baratos.";
   @override
   String get boilerVoetZonderPanelen =>
-      "Não regule o boiler abaixo de 60 °C.";
+      "Não regule o boiler abaixo de 60\u00A0°C.";
   @override
   String vMeldingVervallen(String tijd) =>
-      "O início mudou: a notificação das $tijd foi cancelada.";
+      "O início mudou: a notificação ${_das(tijd)} foi cancelada.";
   @override
   String get pHerinneringMislukt =>
       "Não foi possível definir o lembrete. Tente de novo.";
@@ -256,8 +256,8 @@ class StringsPtBr extends Strings {
       '$instellingen → $grpMeldingenThuis.';
   @override
   String get checkGeplandTijdzone =>
-      'Nenhuma notificação da manhã agendada: o celular está em outro fuso '
-      'horário que os seus painéis.';
+      'Nenhuma notificação da manhã agendada: o celular está em um fuso '
+      'horário diferente do dos seus painéis.';
   @override
   String checkAchtergrondOud(String tijd) =>
       'Última atualização automática: $tijd. Faz tempo demais: o Android '
@@ -503,10 +503,10 @@ class StringsPtBr extends Strings {
   String proefNog(int days) => _plural(days, one: 'Período de teste: falta $days dia', other: 'Período de teste: faltam $days dias');
   @override
   String proefEindigtOm(String tijd) =>
-      "Período de teste: termina hoje às $tijd";
+      "Período de teste: termina hoje ${_as(tijd)}";
   @override
   String proefEindigtMorgenOm(String tijd) =>
-      "Período de teste: termina amanhã às $tijd";
+      "Período de teste: termina amanhã ${_as(tijd)}";
   @override
   String get proefVoorbijTitel => 'Seu período de teste grátis terminou';
   @override
@@ -557,7 +557,7 @@ class StringsPtBr extends Strings {
       'Não foi possível conectar. Verifique a conexão com a internet e tente de novo.';
   @override
   String get huisGeenCodeOpKlembord =>
-      'Não há código da casa na área de transferência. Copie o código inteiro e cole de novo.';
+      'Não há código de conexão na área de transferência. Copie o código inteiro e cole de novo.';
   @override
   String get huisBezigBijwerken =>
       'Atualizando…';
@@ -584,7 +584,7 @@ class StringsPtBr extends Strings {
   String huisLaatst(String when) => 'Última atualização: $when';
   @override
   String huisBericht(String code) =>
-      'Conecte o seu SunMoment ao meu: Configurações, depois App, depois Família, depois Tenho um código.\n\n$code';
+      'Conecte o seu SunMoment ao meu: Configurações, depois App, depois Família, depois Tenho um código. Não compartilhe este código com mais ninguém.\n\n$code';
   @override
   String zonweekSamen(int runs) =>
       'Juntos: $runs× com energia solar esta semana';
@@ -756,8 +756,8 @@ class StringsPtBr extends Strings {
   @override
   String duurKort(int minutes) {
     final h = minutes ~/ 60, m = minutes % 60;
-    if (h == 0) return '$m min';
-    return m == 0 ? '$h h' : '$h h $m min';
+    if (h == 0) return '$m\u00A0min';
+    return m == 0 ? '$h\u00A0h' : '$h\u00A0h $m\u00A0min';
   }
 
   @override
@@ -871,7 +871,7 @@ class StringsPtBr extends Strings {
   String get auto3Fasen => 'Sim, ligação trifásica (3\u00A0fases)';
   @override
   String get ampVraag =>
-      "Com quantos ampères por fase seu carro carrega? Escolha o menor valor entre o carro e o carregador.";
+      "Com quantos amperes por fase seu carro carrega? Escolha o menor valor entre o carro e o carregador.";
   @override
   String get boilerVraag =>
       'Você tem um boiler com timer ou uma bomba de calor com reservatório de água quente?';
@@ -1080,7 +1080,7 @@ class StringsPtBr extends Strings {
       "Pode funcionar com o timer quando você não está em casa.";
   @override
   String get thuisAlleenAan =>
-      "Assim ela só é planejada quando há alguém em casa. Em um dia em que você não está, ela espera até você voltar.";
+      "Assim o aparelho só é planejado quando há alguém em casa. Em um dia em que você não está, ele espera até você voltar.";
   @override
   String nietThuisOpDag(String names, {required bool isToday}) => isToday
       ? "$names: hoje não há ninguém em casa durante o dia."
@@ -1395,15 +1395,15 @@ class StringsPtBr extends Strings {
   String get codeInwisselen => 'Resgatar um código';
   @override
   String get huisTeGroot =>
-      'Há coisa demais para compartilhar. Por enquanto, as pessoas da sua casa não veem os novos usos deste celular. Tente de novo mais tarde.';
+      'Há coisa demais para compartilhar. Por enquanto, as pessoas da sua casa não veem os novos ciclos deste celular. Tente de novo mais tarde.';
   // u1money agent (update 1, dims 4, 5, 23, 28; logica-audit-30-2026-11-20.md).
   @override
   String accuWhyStandOm(String tijd, String kwh) =>
-      "Às $tijd você informou o nível: cerca de $kwh\u00A0kWh. A partir daí o app calcula com esse valor.";
+      "${_asCap(tijd)} você informou o nível: cerca de $kwh\u00A0kWh. A partir daí o app calcula com esse valor.";
   // Ronde 8 (AF19).
   @override
   String accuWhyGemetenOm(String tijd, String kwh) =>
-      "Às $tijd sua bateria conectada indicava cerca de $kwh\u00A0kWh. A partir daí o app calcula com esse valor.";
+      "${_asCap(tijd)} sua bateria conectada indicava cerca de $kwh\u00A0kWh. A partir daí o app calcula com esse valor.";
   // u1today agent (update 1, dims 14, 15, 25; logica-audit-30-2026-11-20.md).
   @override
   String essentieRegel({required bool zon, required bool goedkoop}) =>
@@ -1605,7 +1605,7 @@ class StringsPtBr extends Strings {
       "Resumos";
   @override
   String get kanaalOverzichtUitleg =>
-      "No domingo à noite o melhor dia da semana para lavar, e no dia 1 o seu mês com energia solar";
+      "No domingo à noite: o melhor dia da semana para lavar. No dia 1 do mês: o seu mês anterior com energia solar.";
   @override
   String gisterenVergeleken(String verwacht, String echt) =>
       "Ontem: previsto $verwacht, real $echt.";
@@ -1875,7 +1875,7 @@ class StringsPtBr extends Strings {
       "Não responde, embora seu outro aparelho responda. Ele está ligado, ou o roteador deu outro endereço IP para ele?";
   @override
   String tKoppelMetingVan(String tijd) =>
-      "Atenção: pelo relógio do próprio aparelho, esta medição é das $tijd. Ele ainda recebe dados, e o relógio dele está certo?";
+      "Atenção: pelo relógio do próprio aparelho, esta medição é ${_das(tijd)}. Ele ainda recebe dados, e o relógio dele está certo?";
   @override
   String get koppelPoortDicht =>
       "O aparelho está lá, mas não deixa o app entrar. A conexão provavelmente ainda está desligada.";
@@ -1949,7 +1949,7 @@ class StringsPtBr extends Strings {
       "Um dia de sol. O melhor horário para seus aparelhos é entre $from e $to.";
   @override
   String voorbeeldRegel(String name, String at) =>
-      "$name: ligue às $at";
+      "$name: ligue ${_as(at)}";
   @override
   String get voorbeeldUitleg =>
       "Assim é a tela Hoje. Depois de configurar, o app calcula com o seu local, painéis e aparelhos. Os valores só aparecem com os seus próprios dados.";
@@ -2232,7 +2232,7 @@ class StringsPtBr extends Strings {
       "O dispositivo não aceita a senha ou o token. Confira, digite de novo e toque em Testar.";
   @override
   String get koppelFritzGeblokkeerd =>
-      "Seu FRITZ!Box bloqueia o login por um tempo depois de uma senha errada. Espere alguns minutos, confira a senha e toque em Testar.";
+      "Sua FRITZ!Box bloqueia o login por um tempo depois de uma senha errada. Espere alguns minutos, confira a senha e toque em Testar.";
   @override
   String get koppelFritzStrooilicht =>
       "O FRITZ!Smart Energy 250 está vendo luz externa. Confira se ele está reto e bem preso na porta óptica do medidor.";
@@ -2298,7 +2298,7 @@ class StringsPtBr extends Strings {
       "Os botões não foram apertados. Toque em Testar de novo.";
   @override
   String get koppelCertAnders =>
-      "Este aparelho mostra um certificado diferente do da primeira vez. Por isso o app não se conecta a ele. Você trocou o aparelho? Desconecte e vincule de novo.";
+      "Este aparelho mostra um certificado diferente do da primeira vez. Por isso o app não se conecta a ele. Você trocou o aparelho? Desconecte e conecte de novo.";
   @override
   String get koppelGroepWarmtepomp =>
       "Bomba de calor";
@@ -2346,7 +2346,7 @@ class StringsPtBr extends Strings {
       "A chave não funciona (ou não funciona mais). Crie uma nova na sua conta da $merk, cole aqui e toque em Testar.";
   @override
   String koppelVervangt(String oud, String nieuw) =>
-      "$oud será substituído por $nieuw. O app lê um aparelho de cada tipo.";
+      "$nieuw vai substituir $oud. O app lê um aparelho de cada tipo.";
   @override
   String get koppelAdresKloptNiet =>
       "Este endereço não está certo. Ele se parece com 192.168.1.23.";
@@ -2436,7 +2436,7 @@ class StringsPtBr extends Strings {
       "Entrar na Tibber";
   @override
   String get eigenPrijsPlakUitleg =>
-      "Depois de entrar você chega a uma página da SunMoment. Copie o endereço dessa página e cole aqui.";
+      "Depois de entrar você chega a uma página do SunMoment. Copie o endereço dessa página e cole aqui.";
   @override
   String get eigenPrijsPlakVeld =>
       "Endereço depois de entrar";
@@ -2656,10 +2656,10 @@ class StringsPtBr extends Strings {
       "A chave da Home Connect sai deste celular. Suas máquinas não percebem nada. A permissão que você deu continua valendo na Home Connect até você retirá-la lá.";
   @override
   String hcKlaarOm(String tijd) =>
-      "Termina às $tijd (segundo sua máquina)";
+      "Termina ${_as(tijd)} (segundo sua máquina)";
   @override
   String hcStartOm(String tijd) =>
-      "Começa às $tijd (segundo sua máquina)";
+      "Começa ${_as(tijd)} (segundo sua máquina)";
   @override
   String hcNaAdvies(String duur) =>
       "São $duur depois da dica.";
@@ -2674,19 +2674,19 @@ class StringsPtBr extends Strings {
       "Sua máquina ainda não tem horário de fim.";
   @override
   String hcZetEindtijd(String tijd) =>
-      "Definir horário de fim para as $tijd";
+      "Definir horário de fim ${_paraAs(tijd)}";
   @override
   String hcZetStarttijd(String tijd) =>
-      "Definir horário de início para as $tijd";
+      "Definir horário de início ${_paraAs(tijd)}";
   @override
   String get hcBevestigTitel =>
       "Programar a máquina?";
   @override
   String hcBevestigEind(String tijd) =>
-      "Sua máquina inicia mais tarde o programa escolhido e termina às $tijd.";
+      "Sua máquina inicia mais tarde o programa escolhido e termina ${_as(tijd)}.";
   @override
   String hcBevestigStart(String tijd) =>
-      "Sua lava-louças inicia o programa escolhido às $tijd.";
+      "Sua lava-louças inicia o programa escolhido ${_as(tijd)}.";
   @override
   String get hcInstellen =>
       "Programar";
@@ -2948,7 +2948,7 @@ class StringsPtBr extends Strings {
   String meldingenTijdThuis(String plaats) => "As notificações chegam no horário de $plaats.";
   @override
   String ogKrapMorgen({required bool washToday}) =>
-      washToday ? "A partir de amanhã, a bateria fica curta. Melhor lavar a roupa hoje." : "A partir de amanhã, a bateria fica curta.";
+      washToday ? "A partir de amanhã, sua bateria fica apertada. Melhor lavar a roupa hoje." : "A partir de amanhã, sua bateria fica apertada.";
   @override
   String actieGeregeld(String apparaat) =>
       // Review 14 #5: one word for "I did it".
@@ -3021,7 +3021,7 @@ class StringsPtBr extends Strings {
       "Toda a sua energia solar é vendida. O que você usa em casa vem da rede. O horário não importa para a sua conta.";
   @override
   String zonNettoLiever({String? rond}) =>
-      "Aqui a energia que você injeta na rede rende mais do que custa a da rede. Prefira ligar os seus aparelhos quando o sol não está nos seus painéis, por exemplo depois do pôr do sol${rond == null ? '' : ' (por volta das $rond)'}.";
+      "Aqui a energia que você injeta na rede rende mais do que custa a da rede. Prefira ligar os seus aparelhos quando o sol não está nos seus painéis, por exemplo depois do pôr do sol${rond == null ? '' : ' (por volta ${_das(rond)})'}.";
   @override
   String get widgetNaZonsondergang => 'De preferência depois do pôr do sol';
   @override
@@ -3037,7 +3037,7 @@ class StringsPtBr extends Strings {
   String kleinApparaatWatt(int lo, int hi) => approx('$lo–${watt(hi)}');
   @override
   String kleineApparatenMoment(String van, String tot, List<String> namen) =>
-      "Das $van às $tot seus painéis dão o suficiente para: ${namen.join(', ')}.";
+      "${_dasCap(van)} ${_as(tot)} seus painéis dão o suficiente para: ${namen.join(', ')}.";
   @override
   String get balkonsetKnop => "Kit de varanda";
   @override
@@ -3141,7 +3141,7 @@ class StringsPtBr extends Strings {
       "Você ainda tem compensação de energia até $jaar. Até lá, o horário muda pouco a sua conta. Depois: $kop.";
   @override
   String tariefTerugSaldeert(int jaar) =>
-      "Você ainda tem compensação de energia até $jaar. No preço da energia injetada, informe quanto a distribuidora paga por kWh pela energia que você injeta. Isso conta a partir de $jaar. Não sabe? Deixe o campo vazio.";
+      "Você ainda tem compensação de energia até $jaar. Em “Valor por kWh injetado”, informe quanto a distribuidora paga por kWh pela energia que você injeta. Isso conta a partir de $jaar. Não sabe? Deixe o campo vazio.";
   @override
   String gebruiktKwh(String kwh) =>
       "${approxStart(withKwh(kwh))} usados";
@@ -3153,10 +3153,10 @@ class StringsPtBr extends Strings {
       "Este ciclo usa $kwh.";
   @override
   String nuNogZon(int pct) => pct >= 90
-      ? "Se ligar agora, ele funciona totalmente com sol."
+      ? "Se ligar agora, funciona totalmente com sol."
       : pct >= 50
-          ? "Se ligar agora, ele funciona principalmente com sol."
-          : "Se ligar agora, ele funciona em parte com sol.";
+          ? "Se ligar agora, funciona principalmente com sol."
+          : "Se ligar agora, funciona em parte com sol.";
   @override
   String get faqTitel =>
       "Perguntas frequentes";
@@ -3342,7 +3342,7 @@ class StringsPtBr extends Strings {
       "O carro não entra na conta. No seu caso, provavelmente é ele que faz a maior diferença.";
   @override
   String get contractCheckGroot =>
-      "A bateria da casa e a bomba de calor não contam. O resultado vale só para a máquina de lavar roupa, a lava-louças e a secadora.";
+      "A bateria residencial e a bomba de calor não contam. O resultado vale só para a máquina de lavar roupa, a lava-louças e a secadora.";
   @override
   String get tariefStaatOp =>
       "Está na sua fatura anual.";
@@ -3491,7 +3491,7 @@ class StringsPtBr extends Strings {
       "Número com fonte";
   @override
   String aannameOverdagThuis(bool? overdag, String? terug) =>
-      "Em casa durante o dia: ${overdag == null ? 'varia de dia para dia' : overdag ? 'sim' : 'não'}.${terug == null ? '' : " De volta em casa por volta das $terug."}";
+      "Em casa durante o dia: ${overdag == null ? 'varia de dia para dia' : overdag ? 'sim' : 'não'}.${terug == null ? '' : " De volta em casa por volta ${_das(terug)}."}";
   @override
   String kwhVaatwasser(String kwh) =>
       "O app conta uma lavagem da lava-louças como cerca de $kwh\u00A0kWh.";
@@ -3690,7 +3690,7 @@ class StringsPtBr extends Strings {
       "Programe o timer a partir ${_das(tijd)}.";
   @override
   String nuNietsMelding(String tijd) =>
-      "Agora você não precisa fazer nada. Às $tijd você recebe uma notificação.";
+      "Agora você não precisa fazer nada. ${_asCap(tijd)} você recebe uma notificação.";
   @override
   String get landGewijzigdPrijzen =>
       "País alterado. Seus preços foram apagados.";
@@ -3922,7 +3922,7 @@ class StringsPtBr extends Strings {
       "A família agora se conecta com um convite que vale por 10 minutos. Um celular já conectado aprova o novo. Depois vocês também compartilham os aparelhos conectados e o que eles medem.";
   @override
   String get nieuwSleutels =>
-      "Novo: as chaves dos aparelhos podem ir no backup, criptografadas com uma frase-senha que só você conhece. Assim você não precisa vincular de novo seus aparelhos em um celular novo.";
+      "Novo: as chaves dos aparelhos podem ir no backup, criptografadas com uma frase-senha que só você conhece. Assim você não precisa conectar de novo seus aparelhos em um celular novo.";
   @override
   String get nieuwJapan =>
       "Novo no Japão: o app agora conhece os preços da energia da JEPX para a sua região. Seu preço muda a cada hora? Então escolha “$contractUur”.";
@@ -4493,8 +4493,8 @@ class StringsPtBr extends Strings {
       "Tudo é grátis para você";
   @override
   String gratisVoorJou(int dagen, {bool zelf = false}) => zelf
-      ? "Você não tem painéis solares e paga o mesmo preço o dia todo. Então não há nada a bloquear: tudo no app continua grátis. Se você adicionar painéis, horários mais baratos ou preços por hora, pode iniciar aqui o teste grátis de $dagen dias quando quiser."
-      : "Você não tem painéis solares e paga o mesmo preço o dia todo. Então não há nada a bloquear: tudo no app continua grátis. Se você adicionar painéis, horários mais baratos ou preços por hora, o teste grátis de $dagen dias começa nesse momento.";
+      ? "Você não tem painéis solares e paga o mesmo preço o dia todo. Então não há nada a desbloquear: tudo no app continua grátis. Se você adicionar painéis, horários mais baratos ou preços por hora, pode iniciar aqui o teste grátis de $dagen dias quando quiser."
+      : "Você não tem painéis solares e paga o mesmo preço o dia todo. Então não há nada a desbloquear: tudo no app continua grátis. Se você adicionar painéis, horários mais baratos ou preços por hora, o teste grátis de $dagen dias começa nesse momento.";
   @override
   String get koopMens =>
       "Sua compra paga as previsões do tempo e mantém o app sem anúncios e sem conta SunMoment.";
@@ -4736,12 +4736,12 @@ class StringsPtBr extends Strings {
   String get schaduwGeen =>
       'Nenhuma';
   @override
-  String ampSpoken(int amps) => '$amps ampères';
+  String ampSpoken(int amps) => _plural(amps, one: '$amps ampere', other: '$amps amperes');
   @override
-  String kwhSpoken(int kwh) => '$kwh quilowatts-hora';
+  String kwhSpoken(int kwh) => _plural(kwh, one: '$kwh quilowatt-hora', other: '$kwh quilowatts-hora');
   @override
   String get autoKlaarVraag =>
-      'Que horas o carro precisa estar carregado?';
+      'A que horas o carro precisa estar carregado?';
   @override
   String get autoKwhVraag =>
       'Quanto você costuma carregar?';
@@ -4770,7 +4770,7 @@ class StringsPtBr extends Strings {
   // Ronde 8 (AI23).
   @override
   String get verhuisHuisgenoten =>
-      'As pessoas da sua casa vão perceber: os usos deste celular serão substituídos.';
+      'As pessoas da sua casa vão perceber: os ciclos deste celular serão substituídos.';
   @override
   String verhuisAlleenHuis(String naam) =>
       "Só a casa $naam é substituída. As suas outras casas ficam como estão.";
@@ -4884,7 +4884,7 @@ class StringsPtBr extends Strings {
       'Enviado: uma área grande ao redor da sua cidade (mais ou menos do tamanho de um país). Não onde você mora.';
   @override
   String get onlineStuurtPlaats =>
-      'Enviado: sua cidade, arredondada para cerca de 10 km, e a data';
+      'Enviado: sua cidade, arredondada para cerca de 10\u00A0km, e a data';
   @override
   String get onlineStuurtZone =>
       'Enviado: sua zona de preço e a data';
@@ -5080,7 +5080,7 @@ class StringsPtBr extends Strings {
       'Bateria: ${approxKwh(begin)} no início do dia, ${approxKwh(eind)} no fim.';
   @override
   String ogSomKrap(String reserve) =>
-      'Apertado significa: a bateria cai abaixo da sua reserva (${approxKwh(reserve)}) ou esvazia.';
+      'Apertado significa: a bateria termina o dia abaixo de ${approxKwh(reserve)}, ou esvazia. É quanto o próprio app guarda como reserva.';
   @override
   String get taalLandWijzig => 'Alterar';
   @override
@@ -5510,7 +5510,7 @@ class StringsPtBr extends Strings {
       'Depois de restaurar um backup, este celular não está mais conectado. Conecte-o de novo.';
   @override
   String meldingDag(DayNote n, String tijd) => switch (n) {
-        DayNote.planned => 'Notificação agendada para as $tijd.',
+        DayNote.planned => 'Notificação agendada ${_paraAs(tijd)}.',
         DayNote.sent => 'Notificação enviada ${_as(tijd)}.',
         DayNote.heldBack => 'A notificação ${_das(tijd)} ainda não chegou: o Android está segurando.',
         DayNote.off => 'Sem notificação: a notificação da manhã está desligada.',
@@ -5957,7 +5957,7 @@ class StringsPtBr extends Strings {
   @override
   String klaarRondZin(String tijd) => 'Termina por volta ${_das(tijd)}.';
   @override
-  String startZelfRond(String tijd) => 'Começa sozinha por volta ${_das(tijd)}.';
+  String startZelfRond(String tijd) => 'Começa automaticamente por volta ${_das(tijd)}.';
   @override
   String timersMorgen(int n, {String? vanaf}) =>
       'Programe ${_plural(n, one: 'o timer', other: 'os timers')} '
@@ -6133,7 +6133,7 @@ class StringsPtBr extends Strings {
       '$name: programe $uren no timer hoje à noite. Assim começa amanhã por volta ${_das(tijd)}.';
   @override
   String avondEindtijd(String name, String tijd) =>
-      '$name: programe hoje à noite o horário de término para as $tijd.';
+      '$name: programe hoje à noite o horário de término ${_paraAs(tijd)}.';
   @override
   String avondStartOm(String name, String tijd) =>
       '$name: ligue amanhã ${_as(tijd)}.';
@@ -6922,7 +6922,7 @@ class StringsPtBr extends Strings {
             ),
             (
               'Evite 17:00⁠–⁠21:00 no inverno',
-              'De 1º de outubro a 31 de março, a maioria das empresas de rede cobra a tarifa mais alta das 17:00 às 21:00. Na Radius, no inverno de 2026\u2060–\u206027, são cerca de 96 øre por kWh, contra cerca de 11 øre à noite.',
+              'De 1º de outubro a 31 de março, a maioria das empresas de rede cobra a tarifa mais alta das 17:00 às 21:00. Na Radius, no inverno de 2026\u2060–\u206027, são cerca de 100 øre por kWh, contra cerca de 11 øre à noite.',
             ),
             (
               'O imposto sobre a energia é quase zero em 2026 e 2027',
@@ -7333,7 +7333,7 @@ class StringsPtBr extends Strings {
       "No máximo 60% injetado na rede";
   @override
   String get regelFeitExportgrens =>
-      "Até instalar um medidor inteligente, painéis com tarifa de injeção podem ficar limitados a injetar 60% da potência. O resto se perde: nos meios-dias de sol, use você mesmo, por exemplo no carro, no aquecedor de água ou na bateria.";
+      "Até instalar um medidor inteligente, painéis com tarifa de injeção podem ficar limitados a injetar 60% da potência. O resto se perde: nos meios-dias de sol, use você mesmo, por exemplo no carro, no boiler ou na bateria.";
   @override
   String get regelFeitNettariefTijdTitel =>
       "Tarifa de rede conforme o horário";
@@ -7911,7 +7911,7 @@ class StringsPtBr extends Strings {
   // fixer 50 (r131): no new trial is promised once one has started.
   @override
   String get gratisVoorJouProefAl =>
-      "Você não tem painéis solares e paga o mesmo preço o dia todo. Então não há nada a bloquear: tudo no app continua grátis. Se você adicionar painéis, horários mais baratos ou preços por hora, não começa um novo teste grátis. Seu teste anterior continua valendo.";
+      "Você não tem painéis solares e paga o mesmo preço o dia todo. Então não há nada a desbloquear: tudo no app continua grátis. Se você adicionar painéis, horários mais baratos ou preços por hora, não começa um novo teste grátis. Seu teste anterior continua valendo.";
 
   // Cluster delta (29 Nov 2026): A-11 H4, a picked file larger than the
   // limit says so.
@@ -7949,7 +7949,7 @@ class StringsPtBr extends Strings {
   @override
   String get eigenGrensDeAuto => "o carro";
   @override
-  String get eigenGrensDeBoiler => "o aquecedor de água";
+  String get eigenGrensDeBoiler => "o boiler";
   @override
   String get eigenGrensAuto =>
       "O carro está carregando nessa hora? Escolha uma corrente de carga menor ou carregue mais tarde.";
@@ -8134,7 +8134,7 @@ class StringsPtBr extends Strings {
       "A previsão do tempo é para $plaats. Está em outro lugar? Escolha o local nas Configurações.";
   @override
   String panelenMeerDan(int max, String pad) =>
-      "Mais de $max? Escolha $max. Em $pad você adiciona o resto como uma segunda face do telhado.";
+      "Mais de $max? Escolha $max. Em $pad você adiciona o resto como uma segunda parte do telhado.";
   @override
   String get aannamePanelenGeschat =>
       "O número de painéis é uma estimativa: na configuração você ainda não sabia.";
@@ -8277,7 +8277,7 @@ class StringsPtBr extends Strings {
       "Levar também as chaves dos aparelhos (criptografadas)";
   @override
   String get backupSleutelsUitleg =>
-      "Assim você não precisa vincular de novo seus aparelhos em um celular novo. As chaves vão criptografadas no seu arquivo, com uma frase-senha que só você conhece.";
+      "Assim você não precisa conectar de novo seus aparelhos em um celular novo. As chaves vão criptografadas no seu arquivo, com uma frase-senha que só você conhece.";
   @override
   String get backupSleutelsKies =>
       "Escolha uma frase-senha";
@@ -8304,7 +8304,7 @@ class StringsPtBr extends Strings {
       "Restaurar as chaves dos aparelhos?";
   @override
   String get backupSleutelsTerugUitleg =>
-      "Este arquivo tem as chaves dos seus aparelhos, criptografadas. Digite sua frase-senha para restaurá-las. Vai pular esta etapa? Então você vincula seus aparelhos de novo.";
+      "Este arquivo tem as chaves dos seus aparelhos, criptografadas. Digite sua frase-senha para restaurá-las. Vai pular esta etapa? Então você conecta seus aparelhos de novo.";
   @override
   String get backupSleutelsFout =>
       "Essa frase-senha não está certa. Tente de novo.";
@@ -8316,7 +8316,7 @@ class StringsPtBr extends Strings {
       "As chaves dos seus aparelhos foram restauradas.";
   @override
   String get backupSleutelsMislukt =>
-      "Não deu para restaurar. Vincule seus aparelhos de novo.";
+      "Não deu para restaurar. Conecte seus aparelhos de novo.";
   @override
   String backupSleutelsOpnieuw(String namen) =>
       "Entre de novo nestas conexões: $namen.";
@@ -8521,6 +8521,8 @@ String _as(String t) => _one(t) ? 'à $t' : 'às $t';
 String _das(String t) => _one(t) ? 'da $t' : 'das $t';
 String _dasCap(String t) => _one(t) ? 'Da $t' : 'Das $t';
 String _ateAs(String t) => _one(t) ? 'até a $t' : 'até as $t';
+String _asCap(String t) => _one(t) ? 'À $t' : 'Às $t';
+String _paraAs(String t) => _one(t) ? 'para a $t' : 'para as $t';
 
 /// X7: [t] is a bare clock time ("05:15"), not a phrase that brings
 /// its own preposition ("ontem às 05:15").

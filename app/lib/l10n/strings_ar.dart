@@ -103,7 +103,7 @@ class StringsAr extends Strings {
       "سخان الماء: دعه يسخّن في أرخص الساعات.";
   @override
   String get boilerVoetZonderPanelen =>
-      "لا تضبط سخان الماء على أقل من \u206660 °C\u2069.";
+      "لا تضبط سخان الماء على أقل من \u206660\u00A0°C\u2069.";
   @override
   String vMeldingVervallen(String tijd) =>
       "تغيّر وقت البدء: أُلغي الإشعار المحدد الساعة $tijd.";
@@ -502,7 +502,7 @@ class StringsAr extends Strings {
   String get oudeRegelingUitleg => "إنه مغلق أمام الأنظمة الجديدة. فعّل هذا إذا كان نظامك لا يزال مشمولًا به: عندها يحسب التطبيق على أساسه.";
   @override
   String get oudeRegelingAlleenGeld =>
-      'مفعّل: لا يقدّم التطبيق نصائح مالية بعد الآن، لأن الوقت لا يغيّر فاتورتك كثيراً مع هذا النظام. تبقى ساعات الشمس.';
+      'مفعّل: لا يقدّم التطبيق نصائح مالية بعد الآن، لأن الوقت لا يغيّر فاتورتك كثيرًا مع هذا النظام. تبقى ساعات الشمس.';
   @override
   String get land => 'البلد';
   @override
@@ -875,7 +875,7 @@ class StringsAr extends Strings {
       "تحصل السيارة الثانية على الشمس المتبقية أثناء شحن الأولى. الساعات الرخيصة والإشعار يبقيان للسيارة الأولى.";
   @override
   String auto2Advies(String from, String to, int amps, String kwh) =>
-      'السيارة الثانية: اضبط تيار الشحن على ${_ltr('$amps\u00A0A')}، من $from إلى $to. نحو ${_ltr('$kwh kWh')} من سطحك.';
+      'السيارة الثانية: اضبط تيار الشحن على ${_ltr('$amps\u00A0A')}، من $from إلى $to. نحو ${_ltr('$kwh\u00A0kWh')} من سطحك.';
   @override
   String qAuto2NietThuis(String from, String to, int amps) =>
       "السيارة الثانية: هل ستكون في البيت رغم ذلك؟ فاشحنها من ${_ltr(from)} إلى ${_ltr(to)} على ${_ltr('$amps\u00A0A')}.";
@@ -1852,7 +1852,7 @@ class StringsAr extends Strings {
       'اربط عدّادك أو العاكس (تجريبي)';
   @override
   String get koppelProefUitleg =>
-      'جديد: التطبيق يقرأ فقط، داخل شبكة Wi-Fi الخاصة بك. تقرير الاختبار يساعدنا.';
+      'جديد: التطبيق يقرأ فقط، داخل شبكة الواي فاي الخاصة بك. تقرير الاختبار يساعدنا.';
   @override
   String get koppelStuurVerslag =>
       'أرسل تقرير الاختبار';
@@ -1955,7 +1955,7 @@ class StringsAr extends Strings {
       "ماذا ستفعل بطارية منزلية؟";
   @override
   String batterijCheckUitkomst(String size, String low, String high, int n) =>
-      "مع بطارية سعتها $size كيلوواط ساعة: نحو $low–$high كيلوواط ساعة يوميًا من البطارية لبيتك خلال الأيام الـ$n القادمة.";
+      "مع بطارية سعتها $size كيلوواط ساعة: نحو ${_ltr('$low–$high')} كيلوواط ساعة يوميًا من البطارية لبيتك خلال الأيام الـ$n القادمة.";
   @override
   String get batterijCheckGeen =>
       "في الأيام القادمة يبقى القليل جدًا من الشمس لشحن بطارية.";
@@ -1997,7 +1997,7 @@ class StringsAr extends Strings {
       "قابس ذكي (Shelly)";
   @override
   String get stekkerUitleg =>
-      "شغّل جهازًا بقابس Shelly على شبكة wifi الخاصة بك. فقط عندما تضغط الزر، وليس من تلقاء نفسه أبدًا. ليس للمجفف. لا تشغّل جهازًا إلا إذا كان ذلك آمنًا. يعمل فقط مع جهاز يكمل البرنامج الذي اخترته بنفسه بعد انقطاع الكهرباء. جرّب ذلك أولًا.";
+      "شغّل جهازًا بقابس Shelly على شبكة الواي فاي الخاصة بك. فقط عندما تضغط الزر، وليس من تلقاء نفسه أبدًا. ليس للمجفف. لا تشغّل جهازًا إلا إذا كان ذلك آمنًا. يعمل فقط مع جهاز يكمل البرنامج الذي اخترته بنفسه بعد انقطاع الكهرباء. جرّب ذلك أولًا.";
   @override
   String stekkerAdres(String name) =>
       "عنوان القابس لـ$name";
@@ -2300,7 +2300,7 @@ class StringsAr extends Strings {
       "حسب الدليل المختصر من MENNEKES، لا يجوز تشغيل خادم Modbus TCP في الشاحن إلا لكهربائي مختص. لهذا تطلب ذلك من المركِّب.";
   @override
   String get koppelStapSolarAssistant =>
-      "تحتاج واجهة API المحلية في SolarAssistant إلى كلمة مرور محلية: عيّنها في «Configuration ← Configure local access». اكتب هنا عنوان IP لجهاز SolarAssistant والصق أدناه رمز وصول من جهاز SolarAssistant. التطبيق يقرأ فقط.";
+      "تحتاج واجهة API المحلية في SolarAssistant إلى كلمة مرور محلية: عيّنها في «Configuration → Configure local access». اكتب هنا عنوان IP لجهاز SolarAssistant والصق أدناه رمز وصول من جهاز SolarAssistant. التطبيق يقرأ فقط.";
   @override
   String get koppelStapSunStrong =>
       "اكتب هنا عنوان IP لجهاز PVS5 أو PVS6؛ ستجده في الراوتر. اكتب أدناه الرقم التسلسلي لجهاز PVS؛ تجده في تطبيق SunStrong Connect أو على الملصق. يلزم برنامج ثابت 2025.06 أو أحدث في PVS6، و2025.11 أو أحدث في PVS5. التطبيق يقرأ فقط.";
@@ -2432,7 +2432,7 @@ class StringsAr extends Strings {
       "اربط عدّادك أو عاكسك أو بطاريتك أو شاحن سيارتك أو مضخة الحرارة. عندها يعرض التطبيق ما تنتجه وتستهلكه فعلًا الآن. التطبيق يقرأ فقط: معظم العلامات داخل الواي فاي عندك، وبعضها عبر الإنترنت بمفتاحك الخاص.";
   @override
   String get koppelProefUitlegCloud =>
-      "جديد: التطبيق يقرأ فقط، داخل شبكة Wi-Fi الخاصة بك أو عبر الإنترنت بمفتاحك الخاص. تقرير الاختبار يساعدنا.";
+      "جديد: التطبيق يقرأ فقط، داخل شبكة الواي فاي الخاصة بك أو عبر الإنترنت بمفتاحك الخاص. تقرير الاختبار يساعدنا.";
   @override
   String get koppelSerienummerKort =>
       "اكتب الرقم التسلسلي الكامل لجهاز PVS كما على الملصق.";
@@ -2630,7 +2630,7 @@ class StringsAr extends Strings {
       'لا يحتوي قارئ ESPHome لديك على مستشعرات باسم «Power Consumed» و«Power Produced». يقرأ التطبيق هذين الاسمين فقط، كما هما في SlimmeLezer.';
   @override
   String get amKoppelLocalNaam =>
-      'ألا ينجح الاسم؟ اكتب إذن عنوان IP؛ تجده في جهاز التوجيه لديك.';
+      'ألا ينجح الاسم؟ اكتب إذن عنوان IP؛ تجده في الراوتر لديك.';
   @override
   String get amKoppelShellyGeenEm =>
       'لا يحتوي جهاز Shelly هذا على عدّاد طاقة يقرؤه التطبيق. يقرأ التطبيق Shelly Pro 3EM أو Pro EM أو EM Gen3.';
@@ -2688,7 +2688,7 @@ class StringsAr extends Strings {
       "أي جهاز هذا؟";
   @override
   String get hcNietGekozen =>
-      "لم يُختر بعد. انقر للاختيار.";
+      "لم يُختر بعد. اضغط للاختيار.";
   @override
   String get hcOntkoppelVraag =>
       "يُحذف مفتاح Home Connect من هذا الهاتف. لن تلاحظ أجهزتك شيئًا. يبقى الإذن الذي منحته قائمًا لدى Home Connect إلى أن تسحبه هناك.";
@@ -2706,7 +2706,7 @@ class StringsAr extends Strings {
       "هذا قبل النصيحة بـ $duur.";
   @override
   String get hcZoalsAdvies =>
-      "هذا هو النصيحة تمامًا.";
+      "هذه هي النصيحة تمامًا.";
   @override
   String get hcGeenEindtijd =>
       "ليس لجهازك وقت انتهاء بعد.";
@@ -2800,10 +2800,10 @@ class StringsAr extends Strings {
   // Owner, 19 Dec 2026: the car chargers read through evcc.
   @override
   String liveAutoLaadt(String kw) =>
-      "سيارتك تُشحن الآن بقدرة $kw\u00A0kW.";
+      "سيارتك تُشحن الآن بقدرة ${_ltr('$kw\u00A0kW')}.";
   @override
   String liveAutosLaden(String kw) =>
-      "سياراتك تُشحن الآن معًا بقدرة $kw\u00A0kW.";
+      "سياراتك تُشحن الآن معًا بقدرة ${_ltr('$kw\u00A0kW')}.";
   @override
   String get liveAutoDuurUur =>
       "هذا الشحن يأتي الآن من الشبكة، في ساعة غالية.";
@@ -2812,7 +2812,7 @@ class StringsAr extends Strings {
       "الألواح تنتج الآن أقل بكثير من المتوقع. انتظر إن أمكن.";
   @override
   String warmtepompNuGemeten(String kw) =>
-      "المقيس الآن: $kw\u00A0kW.";
+      "المقيس الآن: ${_ltr('$kw\u00A0kW')}.";
   @override
   String liveBatterij(int pct) =>
       "بطاريتك ممتلئة بنسبة ${percent(pct)}.";
@@ -3179,7 +3179,7 @@ class StringsAr extends Strings {
       "ما زال لديك صافي القياس حتى $jaar. حتى ذلك الحين لا يغيّر التوقيت فاتورتك كثيرًا. بعد ذلك: $kop.";
   @override
   String tariefTerugSaldeert(int jaar) =>
-      "ما زال لديك صافي القياس حتى $jaar. اكتب في خانة المقابل ما يدفعه مورّدك لكل كيلوواط ساعة تصدّره إلى الشبكة. يُحتسب ذلك ابتداءً من $jaar. لا تعرف؟ اترك الخانة فارغة.";
+      "ما زال لديك صافي القياس حتى $jaar. اكتب في خانة «$tariefTerugKort» ما يدفعه مورّدك لكل كيلوواط ساعة تصدّره إلى الشبكة. يُحتسب ذلك ابتداءً من $jaar. لا تعرف؟ اترك الخانة فارغة.";
   @override
   String gebruiktKwh(String kwh) =>
       "${approxStart(withKwh(kwh))} مستهلَكة";
@@ -3257,7 +3257,7 @@ class StringsAr extends Strings {
       "بعد ذلك تطلب منك Apple تأكيد عملية شراء مجانية. لن تدفع شيئًا.";
   @override
   String proefStartIosLater(int dagen) =>
-      "على iPhone و iPad تبدأ الفترة التجريبية بنفسك، بزر «${proefStartKnop(dagen)}» في $instellingen ← $volledigTitel. لا يُدفع أي شيء تلقائيًا أبدًا.";
+      "على iPhone وiPad تبدأ الفترة التجريبية بنفسك، بزر «${proefStartKnop(dagen)}» في $instellingen ← $volledigTitel. لا يُدفع أي شيء تلقائيًا أبدًا.";
   // end R5-B
   // R5-A (owner, 13 November 2026): money back within 14 days.
   @override
@@ -3275,7 +3275,7 @@ class StringsAr extends Strings {
       "لا يطلب التطبيق موقعك. اكتب اسم مدينتك فقط.";
   @override
   String get huisgenootStart =>
-      "هل يستخدم أحد أهل بيتك SunMoment بالفعل؟ امسح الرمز";
+      "هل يستخدم أحد أهل بيتك SunMoment بالفعل؟ امسح الرمز أو الصقه";
   @override
   String get huisgenootStartGeen =>
       "تم الربط. إعدادات أهل بيتك لم تصل بعد. أجب عن الأسئلة هنا.";
@@ -4091,10 +4091,10 @@ class StringsAr extends Strings {
       'يمكن للتطبيق الآن أن يساعدك فعلًا. لذلك تبدأ اليوم فترتك التجريبية المجانية لمدة ${_ayyam(dagen, gen: true)}. هل كانت مجرد تجربة؟ أعد إعداداتك كما كانت خلال ${_ayyam(proberen, gen: true)}، فلا تُحسب هذه الفترة التجريبية. يمكن ذلك مرة واحدة.';
   @override
   String avondNachtStil(String van, String tot) =>
-      'لا يُخطط لشيء بين $van و$tot. لذلك لا يصل هذا الإشعار: لا يخطط التطبيق حينها لشيء في الليل.';
+      '«$stilleUrenTitel» مفعّل (${_ltr('$van\u2060–\u2060$tot')}). لذلك لا يصل هذا الإشعار: لا يخطط التطبيق حينها لشيء في الليل.';
   @override
   String avondNachtBuitenStil(String van, String tot) =>
-      'لا يُخطط لشيء بين $van و$tot. يصل هذا الإشعار فقط لليلة رخيصة خارج هذه الساعات.';
+      '«$stilleUrenTitel» مفعّل (${_ltr('$van\u2060–\u2060$tot')}). يصل هذا الإشعار فقط لليلة رخيصة خارج هذه الساعات.';
   @override
   String get stilleUrenAuto => 'لا ينطبق على السيارة: فهي تشحن بهدوء.';
   @override
@@ -4302,7 +4302,7 @@ class StringsAr extends Strings {
       "ضريبة القيمة المضافة";
   @override
   String allInVoorbeeld(String beurs, String prijs) =>
-      "مثال: عند سعر بورصة قدره ${_ltr(beurs)} لكل kWh تدفع ${_ltr(prijs)} لكل kWh.";
+      "مثال: عند سعر في سوق الكهرباء قدره ${_ltr(beurs)} لكل kWh تدفع ${_ltr(prijs)} لكل kWh.";
   @override
   String beurtKost(String bedrag) =>
       "${_ltr(bedrag)} بسعرك";
@@ -4404,7 +4404,7 @@ class StringsAr extends Strings {
   // Finding 25 (kShareSettingsChoice, off): the switch for the above.
   @override
   String get huisInstellingenDelenAan =>
-      "مشاركة إعداداتي مع أفراد المنزل";
+      "مشاركة إعداداتي مع أهل البيت";
   @override
   String wegVanTot(String van, String tot) =>
       "خارج البيت من $van حتى $tot ضمنًا";
@@ -4531,8 +4531,8 @@ class StringsAr extends Strings {
       "كل شيء مجاني لك";
   @override
   String gratisVoorJou(int dagen, {bool zelf = false}) => zelf
-      ? "ليست لديك ألواح شمسية وتدفع السعر نفسه طوال اليوم. إذن لا يوجد ما يُقفل: كل ما في التطبيق يبقى مجانيًا. إذا أضفت ألواحًا أو ساعات رخيصة أو أسعارًا بالساعة، يمكنك أن تبدأ بنفسك من هنا الفترة التجريبية المجانية لمدة ${_ayyam(dagen, gen: true)}."
-      : "ليست لديك ألواح شمسية وتدفع السعر نفسه طوال اليوم. إذن لا يوجد ما يُقفل: كل ما في التطبيق يبقى مجانيًا. إذا أضفت ألواحًا أو ساعات رخيصة أو أسعارًا بالساعة، تبدأ عندها الفترة التجريبية المجانية لمدة ${_ayyam(dagen, gen: true)}.";
+      ? "ليست لديك ألواح شمسية وتدفع السعر نفسه طوال اليوم. إذن لا يوجد ما يحتاج إلى فتح: كل ما في التطبيق يبقى مجانيًا. إذا أضفت ألواحًا أو ساعات رخيصة أو أسعارًا بالساعة، يمكنك أن تبدأ بنفسك من هنا الفترة التجريبية المجانية لمدة ${_ayyam(dagen, gen: true)}."
+      : "ليست لديك ألواح شمسية وتدفع السعر نفسه طوال اليوم. إذن لا يوجد ما يحتاج إلى فتح: كل ما في التطبيق يبقى مجانيًا. إذا أضفت ألواحًا أو ساعات رخيصة أو أسعارًا بالساعة، تبدأ عندها الفترة التجريبية المجانية لمدة ${_ayyam(dagen, gen: true)}.";
   @override
   String get koopMens =>
       "شراؤك يغطي تكاليف توقعات الطقس، ويُبقي التطبيق بلا إعلانات وبلا حساب في SunMoment.";
@@ -5119,7 +5119,7 @@ class StringsAr extends Strings {
       'البطارية: ${_kwh(begin)} في بداية اليوم، ${_kwh(eind)} في نهايته.';
   @override
   String ogSomKrap(String reserve) =>
-      '«ضيّق» يعني: تنزل البطارية تحت احتياطك (${_kwh(reserve)}) أو تفرغ.';
+      '«ضيّق» يعني: تكون البطارية في آخر اليوم تحت الاحتياط (${_kwh(reserve)}) أو تفرغ. هذا الاحتياط يبقيه التطبيق نفسه.';
   @override
   String get taalLandWijzig => 'تغيير';
   @override
@@ -6936,7 +6936,7 @@ class StringsAr extends Strings {
       ),
       (
         'تجنّب \u206617:00⁠–⁠21:00\u2069 في الشتاء',
-        'من 1 أكتوبر إلى 31 مارس تفرض معظم شركات الشبكة أعلى تعرفة لها من 17:00 إلى 21:00. في شتاء 2026\u2060–\u206027 تبلغ لدى Radius نحو \u206696 øre\u2069 لكل kWh، مقابل نحو \u206611 øre\u2069 ليلًا.',
+        'من 1 أكتوبر إلى 31 مارس تفرض معظم شركات الشبكة أعلى تعرفة لها من 17:00 إلى 21:00. في شتاء 2026\u2060–\u206027 تبلغ لدى Radius نحو \u2066100 øre\u2069 لكل kWh، مقابل نحو \u206611 øre\u2069 ليلًا.',
       ),
       (
         'ضريبة الكهرباء شبه صفرية في 2026 و2027',
@@ -7863,7 +7863,7 @@ class StringsAr extends Strings {
       "تجد هذا في التطبيق أو على لوحة بيانات الشاحن. وإذا كانت سيارتك تشحن بتيار أقل، فاختر ما تتحمّله السيارة.";
   @override
   String autoGemeten(String kw) =>
-      "قاسه شاحن السيارة: $kw\u00A0kW.";
+      "قاسه شاحن السيارة: ${_ltr('$kw\u00A0kW')}.";
   @override
   String get autoGemetenOvernemen =>
       "استخدام هذه القيمة";
@@ -7923,7 +7923,7 @@ class StringsAr extends Strings {
   // fixer 50 (r131): no new trial is promised once one has started.
   @override
   String get gratisVoorJouProefAl =>
-      "ليست لديك ألواح شمسية وتدفع السعر نفسه طوال اليوم. إذن لا يوجد ما يُقفل: كل ما في التطبيق يبقى مجانيًا. إذا أضفت ألواحًا أو ساعات رخيصة أو أسعارًا بالساعة، فلن تبدأ فترة تجريبية مجانية جديدة. تبقى فترتك التجريبية السابقة سارية.";
+      "ليست لديك ألواح شمسية وتدفع السعر نفسه طوال اليوم. إذن لا يوجد ما يحتاج إلى فتح: كل ما في التطبيق يبقى مجانيًا. إذا أضفت ألواحًا أو ساعات رخيصة أو أسعارًا بالساعة، فلن تبدأ فترة تجريبية مجانية جديدة. تبقى فترتك التجريبية السابقة سارية.";
 
   // Cluster delta (29 Nov 2026): A-11 H4, a picked file larger than the
   // limit says so.
@@ -8391,7 +8391,7 @@ class StringsAr extends Strings {
       "استرجاع مفاتيح الأجهزة";
   @override
   String get huisMetingenDelenAan =>
-      "مشاركة قياساتي مع أفراد المنزل";
+      "مشاركة قياساتي مع أهل البيت";
   @override
   String get uitnodigingGastMislukt =>
       "تعذّر على هذا الهاتف حفظ الربط. اطلب رمزًا جديدًا.";

@@ -3,6 +3,7 @@ import 'dart:io';
 
 import 'package:flutter/foundation.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:sunmoment/config.dart' show energinetPricesEnabled;
 import 'package:sunmoment/data/places.dart';
 
 /// How many pixels may differ before a golden fails, counted in pixels,
@@ -22,6 +23,9 @@ Future<void> testExecutable(FutureOr<void> Function() testMain) async {
   // ignore: invalid_use_of_visible_for_testing_member
   debugSetPlacesWorld(
       parseWorldPlaces(File(worldPlacesAsset).readAsStringSync()));
+  // The hourly-price screen uses a Danish file as its example, as the other
+  // tests do (test/flutter_test_config.dart); the release has them off.
+  energinetPricesEnabled = true;
   final base = goldenFileComparator;
   if (base is LocalFileComparator) {
     goldenFileComparator = TolerantGoldenComparator(

@@ -62,7 +62,7 @@
     "x-dart": "String geenGoedMoment({required bool isToday}) =>\n      '${isToday ? 'Ma' : 'Holnap'} nincs jó időpont a nagy gépeknek.';"
   },
   "geenVerwachting": "Erre a napra még nincs előrejelzés. Nézz vissza később.",
-  "bewaarDeWas": "Ha nem várhat: főleg hálózati áram. Ha lehet, válassza az eco programot: kevesebb áramot fogyaszt.",
+  "bewaarDeWas": "Ha nem várhat: főleg hálózati áram. Ha lehet, válaszd az eco programot: kevesebb áramot fogyaszt.",
   "weekdagKort": "",
   "@weekdagKort": {
     "x-dart-only": true,
@@ -538,7 +538,7 @@
     "x-dart": "String infoStekker(int watts, {bool general = false}) =>\n      'A konnektoros (erkélyes) napelem néhány panel, amelyet te magad dugsz '\n      'be a konnektorba. ${general ? 'Hogy hány watt megengedett, az országonként eltér.' : 'Együtt legfeljebb $watts wattot adhatnak le.'}\\n\\n'\n      'Ennél: „$omvormerVraag”, válaszd ki, hány wattot adhat le a készleted. '\n      'Van paneled a tetőn is? Akkor ez csak a konnektoros panelekre '\n      'vonatkozik, a tetőre nem.';"
   },
   "infoBatterijTitel": "Házi vagy konnektoros akkumulátor?",
-  "infoBatterij": "Házi akkumulátor: nagy akkumulátor (gyakran 5–15 kWh), amelyet szakember köt be. Napközben a napenergiád nagy részét tárolja.\n\nKonnektoros akkumulátor: kisebb akkumulátor (gyakran 1–3 kWh), amelyet te magad dugsz be a konnektorba. Általában legfeljebb 800 wattot ad le. Hogy hány watt megengedett, az országonként eltér.\n\nLehet mindkettő. Akkor válaszd mindkettőt.\n\nMit jelent ez az appnak? Házi akkumulátorral kevésbé számít az időzítés: a többletet már az akku tárolja. Ha csak konnektoros akkumulátorod van, az időzítés még megéri: a mosógép vízmelegítés közben kb. 2000 wattot vesz fel, sokkal többet, mint amennyit az akku lead.\n\nÁramszünet? Az akkumulátor csak akkor látja el az otthonát, ha tartalékáramú bekötéssel telepítették. Kérdezze meg a telepítőt.",
+  "infoBatterij": "Házi akkumulátor: nagy akkumulátor (gyakran 5–15 kWh), amelyet szakember köt be. Napközben a napenergiád nagy részét tárolja.\n\nKonnektoros akkumulátor: kisebb akkumulátor (gyakran 1–3 kWh), amelyet te magad dugsz be a konnektorba. Általában legfeljebb 800 wattot ad le. Hogy hány watt megengedett, az országonként eltér.\n\nLehet mindkettő. Akkor válaszd mindkettőt.\n\nMit jelent ez az appnak? Házi akkumulátorral kevésbé számít az időzítés: a többletet már az akku tárolja. Ha csak konnektoros akkumulátorod van, az időzítés még megéri: a mosógép vízmelegítés közben kb. 2000 wattot vesz fel, sokkal többet, mint amennyit az akku lead.\n\nÁramszünet? Az akkumulátor csak akkor látja el az otthonodat, ha tartalékáramú bekötéssel telepítették. Kérdezd meg a telepítőt.",
   "infoThuisTitel": "Miért ez a kérdés?",
   "infoThuis": "A válaszod így változtatja meg a tervet:\n\n• Igen: az app minden géphez a legnaposabb időpontot választja. Bekapcsolod magad, vagy használod az időzítőt.\n\n• Nem: a mosógép és a mosogatógép időzítő-beállítást kap, így napenergiával mennek, amíg távol vagy. A szárítógépet az app csak olyankorra tervezi, amikor otthon vagy: így biztonságosabb. Az esti értesítésből már előző este tudod, hogyan állítsd be az időzítőt.\n\n• Napközben a hűtőd, a routered és más készülékeid is a napelemek áramát használják. Így kevesebb marad a mosógépnek. Ha valaki otthon van, ez a fogyasztás nagyobb: az app nagyjából 400 wattal számol, egyébként 250 wattal. Ezért az app ilyenkor kicsit óvatosabban tervez.",
   "autoBoilerTitel": "",
@@ -602,7 +602,7 @@
   },
   "avondmelding": "Esti értesítés: terv holnapra",
   "privacyBronnen": "Adatvédelem és források",
-  "privacyTekst": "Nem kell fiók. Az app nem küld nekünk rólad olyan adatot, amelyet el tudnánk olvasni. Csak azt a visszajelzést tudjuk elolvasni, amelyet te magad küldesz.\n\nAz időjárás-előrejelzést maga a telefonod kéri le (meteorológiai szolgálatok, például a német DWD adatai). Az előrejelzés a saját helyedre szól, és az app összekapcsolja a saját napelemeiddel, a tetőddel és a készülékeiddel. Minden országban az app először a Bunny.net-nél (európai cég) tárolt saját időjárási fájljainkat kérdezi. Hogy a helyed titokban maradjon, a telefonod onnan egy nagy terület időjárását tölti le. Ebből a telefon maga választja ki a saját helyed előrejelzését, egy kb. 10 km-es négyzetet. Így senki nem tudja meg, hol laksz, és az előrejelzés mégis helyi. Ha az időjárási fájljaink nem válaszolnak, egy androidos telefon a Bright Skyt kérdezi. Ilyenkor az app a helyedet küldi el, kb. 10 km-es területre kerekítve. Mint minden internetes kérésnél, a megkérdezett időjárás-szolgáltatás látja az IP-címedet.\n\niPhone-on és iPaden az app csak a saját időjárási fájljainkból kéri le az időjárást a Bunny.net-nél, minden országban.\n\nÖsszekapcsolás nélkül minden beállításod a telefonodon marad. Ha összekapcsolod a háztartásodat, a saját indításaid titkosítva mennek át a Bunny.net-nél futó kis szkriptünkön; mi nem tudjuk elolvasni őket. Ha összekapcsolod a háztartásodat, titkosítva az otthonod beállításai is mennek (például a helyed, a tetőd, a készülékeid és a szerződésed), hogy egy háztartástag egy gombbal átvehesse őket. Mi nem tudjuk elolvasni őket. Az is átmegy, melyik készüléket jelölted ma „Már kész”-nek. Ez soha nem számít megtakarításnak.\n\nDinamikus szerződéssel a telefonod a Bunny.net-ről az árzónád árfájlját is letölti. Ausztráliában (Nyugat-Ausztrália és az Északi terület kivételével) ez a NEM-régiód fájlja. Ha Dániában kiválasztod a hálózati társaságodat, annak tarifafájlját is letölti. A településedet az app nem küldi el. Minden kérésnél, Androidon is, a szolgáltatás látja az IP-címedet, mint bármely weboldalnál.",
+  "privacyTekst": "Nem kell fiók. Az app nem küld nekünk rólad olyan adatot, amelyet el tudnánk olvasni. Csak azt a visszajelzést tudjuk elolvasni, amelyet te magad küldesz.\n\nAz időjárás-előrejelzést maga a telefonod kéri le (meteorológiai szolgálatok, például a német DWD adatai). Az előrejelzés a saját helyedre szól, és az app összekapcsolja a saját napelemeiddel, a tetőddel és a készülékeiddel. Minden országban az app először a Bunny.net-nél (európai cég) tárolt saját időjárási fájljainkat kérdezi. Hogy a helyed titokban maradjon, a telefonod onnan egy nagy terület időjárását tölti le. Ebből a telefon maga választja ki a saját helyed előrejelzését, egy kb. 10 km-es négyzetet. Így senki nem tudja meg, hol laksz, és az előrejelzés mégis helyi. Ha az időjárási fájljaink nem válaszolnak, egy androidos telefon a Bright Skyt kérdezi. Ilyenkor az app a helyedet küldi el, kb. 10 km-es területre kerekítve. Mint minden internetes kérésnél, a megkérdezett időjárás-szolgáltatás látja az IP-címedet.\n\niPhone-on és iPaden az app csak a saját időjárási fájljainkból kéri le az időjárást a Bunny.net-nél, minden országban.\n\nÖsszekapcsolás nélkül minden beállításod a telefonodon marad. Ha összekapcsolod a háztartásodat, a saját indításaid titkosítva mennek át a Bunny.net-nél futó kis szkriptünkön; mi nem tudjuk elolvasni őket. Ha összekapcsolod a háztartásodat, titkosítva az otthonod beállításai is mennek (például a helyed, a tetőd, a készülékeid és a szerződésed), hogy egy háztartástag egy gombbal átvehesse őket. Mi nem tudjuk elolvasni őket. Az is átmegy, melyik készüléket jelölted ma „Már kész”-nek. Ez soha nem számít megtakarításnak.\n\nDinamikus szerződéssel a telefonod a Bunny.net-ről az árzónád árfájlját is letölti. Ausztráliában (Nyugat-Ausztrália és az Északi terület kivételével) ez a NEM-régiód fájlja. Ha Dániában kiválasztod a hálózati társaságodat, annak tarifafájlját is letölti. A településedet az app nem küldi el. Minden kérésnél, Androidon is, a szolgáltatás látja az IP-címedet, mint bármely weboldalnál.",
   "privacyTekstKoppelen": "Ha mérőt, invertert vagy akkumulátort csatlakoztatsz, a telefonod csak akkor olvassa ki, amikor az app nyitva van: többnyire közvetlenül a saját wifidben, néhány márkánál a gyártó szolgáltatásán keresztül, egy kulccsal, amelyet ott magad hozol létre. Ez a kulcs csak ahhoz a gyártóhoz megy, hozzánk nem. Ha a háztartásodat is összekapcsolod, az eszköz címe (kulcs nélkül) és mért értékei titkosítva mennek velük.",
   "privacyVerklaring": "Teljes adatvédelmi nyilatkozat",
   "ossLicenties": "Nyílt forráskódú licencek",
@@ -1125,7 +1125,7 @@
   "voorbeeldLabel": "Példa, nem a te otthonod",
   "voorbeeldDag": "Napos nap. A legjobb idő a készülékeidnek {from} és {to} között van.",
   "voorbeeldRegel": "{name}: kapcsold be {at}-kor",
-  "voorbeeldUitleg": "Így néz ki a Ma. A beállítás után az app a te helyeddel, paneleiddel és készülékeiddel számol. Összegeket csak a saját adataiddal látsz.",
+  "voorbeeldUitleg": "Így néz ki a Ma képernyő. A beállítás után az app a te helyeddel, paneleiddel és készülékeiddel számol. Összegeket csak a saját adataiddal látsz.",
   "stekkerTitel": "Okos konnektor (Shelly)",
   "stekkerUitleg": "Kapcsolj be egy készüléket Shelly konnektorral a saját wifideden. Csak ha megnyomod a gombot, magától soha. Szárítógéphez nem. Csak akkor működtess egy készüléket, ha az biztonságos. Csak olyan készülékkel működik, amely áramszünet után magától folytatja a már kiválasztott programot. Előbb próbáld ki.",
   "stekkerAdres": "A konnektor címe: {name}",
@@ -1306,9 +1306,9 @@
   "@prijsEigenNegatief": {
     "x-dart-only": true,
     "x-dart-reason": "parameter isToday (bool)",
-    "x-dart": "String prijsEigenNegatief(String van, String tot, {required bool isToday}) =>\n      \"A saját ára ${isToday ? \"ma\" : \"holnap\"} $van és $tot között nulla alatt van: ekkor pénzt kap a felhasznált áramért. Amit úgyis el kell indítani, azt akkor indítsa el.\";"
+    "x-dart": "String prijsEigenNegatief(String van, String tot, {required bool isToday}) =>\n      \"A saját árad ${isToday ? \"ma\" : \"holnap\"} $van és $tot között nulla alatt van: ekkor pénzt kapsz a felhasznált áramért. Amit úgyis el kell indítani, azt akkor indítsd el.\";"
   },
-  "prijsEigenNegatiefNu": "A saját ára most nulla alatt van, {tot}-ig: pénzt kap a felhasznált áramért. Amit úgyis el kell indítani, azt most indítsa el.",
+  "prijsEigenNegatiefNu": "A saját árad most nulla alatt van, {tot}-ig: pénzt kapsz a felhasznált áramért. Amit úgyis el kell indítani, azt most indítsd el.",
   "eigenPrijsBekendTot": "Az áraid eddig ismertek: {moment}.",
   "eigenPrijsBekendVandaag": "A mai áraid ismertek. A holnapiak általában a délután folyamán jönnek.",
   "eigenPrijsBekendMorgen": "A mai és a holnapi áraid ismertek.",
@@ -1341,7 +1341,7 @@
   "koppelApiUit": "A helyi API még ki van kapcsolva.",
   "koppelNietBereikbaar": "Nem érhető el. Otthon vagy a wifiden?",
   "koppelToestemming": "Használhatja az app az otthoni hálózatot? Kapcsold be a Helyi hálózat lehetőséget: Beállítások → SunMoment.",
-  "koppelOnbekend": "A készülék olyan választ ad, amit az app nem ismer. Jó márkát választottál? Akkor küldd el nekünk a lenti tesztjelentést.",
+  "koppelOnbekend": "Ez az eszköz olyan választ ad, amit az app nem ismer. Jó márkát választottál? Akkor küldd el nekünk a lenti tesztjelentést.",
   "amKoppelWachtwoordGevraagd": "Ez az eszköz jelszót kér. Az app nem jelentkezik be, ezért most nem tudja kiolvasni.",
   "amKoppelWachtwoordInvullen": "Ez az eszköz jelszót vagy tokent kér. Írd be lent, és koppints újra a Teszt gombra.",
   "amKoppelBezet": "Az eszköz válaszol, de most más appok olvassák. Próbáld újra egy perc múlva.",
@@ -1439,10 +1439,10 @@
   "grafiekAlleenOpen": "Mérve, amíg az app nyitva volt.",
   "grafiekGeenMeting": "A mért grafikonok akkor jelennek meg, ha összekapcsolsz egy mérőt, invertert vagy akkumulátort.",
   "grafiekNogNiets": "Még nincs mit mutatni.",
-  "grafiekSemZon": "Nap: legfeljebb {kw}, {tijd}.",
+  "grafiekSemZon": "Nap: legmagasabb {kw}, {tijd}.",
   "grafiekSemNet": "A hálózatból {vanNet}, a hálózatba {naarNet}.",
   "grafiekSemBatterij": "Akkumulátor most {nu}, legalacsonyabb {laag}, legmagasabb {hoog}.",
-  "grafiekSemApparaat": "{naam}: legfeljebb {kw}, ma {kwh}.",
+  "grafiekSemApparaat": "{naam}: legmagasabb {kw}, ma {kwh}.",
   "grafiekSemDagen": "Nap {zon}, a hálózatból {vanNet}, a hálózatba {naarNet}.",
   "grafiekNu": "Most",
   "grafiekGoedkoopsteUur": "Legolcsóbb óra",
@@ -1562,7 +1562,7 @@
     "x-dart": "String kleinApparaat(String id) => switch (id) { 'ebike' => \"e-bicikli\", 'laptop' => \"laptop\", 'phone' => \"telefon vagy powerbank\", 'tools' => \"szerszámakkuk\", 'mower' => \"robotfűnyíró\", _ => id };"
   },
   "kleineApparatenVraag": "Mit töltesz szívesen napárammal?",
-  "kleineApparatenUitleg": "A Ma ekkor megmutatja, mikor ad a paneled elég áramot hozzá. A töltők teljesítménye becslés.",
+  "kleineApparatenUitleg": "A Ma képernyő ekkor megmutatja, mikor adnak a paneleid elég áramot hozzá. A töltők teljesítménye becslés.",
   "kleinApparaatWatt": "",
   "@kleinApparaatWatt": {
     "x-dart-only": true,
@@ -2226,8 +2226,18 @@
   },
   "proefBegonnenTitel": "Elkezdődött a próbaidőszakod",
   "proefBegonnenTekst": "Az app most már tényleg tud segíteni. Ezért mától fut az ingyenes, {dagen} napos próbaidőszakod. Csak ki akartad próbálni? Állítsd vissza a beállításaidat {proberen} napon belül, és ez a próbaidőszak nem számít bele. Erre csak egyszer van lehetőség.",
-  "avondNachtStil": "{van} és {tot} között nincs tervezés. Ezért ez az értesítés nem jön: az app ilyenkor éjjelre nem tervez semmit.",
-  "avondNachtBuitenStil": "{van} és {tot} között nincs tervezés. Ez az értesítés csak egy olcsó éjszakáról jön, ezeken az órákon kívül.",
+  "avondNachtStil": "",
+  "@avondNachtStil": {
+    "x-dart-only": true,
+    "x-dart-reason": "$stilleUrenTitel is not a simple parameter",
+    "x-dart": "String avondNachtStil(String van, String tot) =>\n      'Az „$stilleUrenTitel” be van kapcsolva ($van\\u2060–\\u2060$tot). Ezért ez az értesítés nem jön: az app ilyenkor éjjelre nem tervez semmit.';"
+  },
+  "avondNachtBuitenStil": "",
+  "@avondNachtBuitenStil": {
+    "x-dart-only": true,
+    "x-dart-reason": "$stilleUrenTitel is not a simple parameter",
+    "x-dart": "String avondNachtBuitenStil(String van, String tot) =>\n      'Az „$stilleUrenTitel” be van kapcsolva ($van\\u2060–\\u2060$tot). Ez az értesítés csak egy olcsó éjszakáról jön, ezeken az órákon kívül.';"
+  },
   "stilleUrenAuto": "Az autóra nem vonatkozik: az csendben tölt.",
   "autoBoilerWarmtepompTitel": "Autó, bojler és hőszivattyú",
   "warmtepompRegel": "",
@@ -2407,7 +2417,7 @@
   "@privacyPuntenWeer": {
     "x-dart-only": true,
     "x-dart-reason": "returns List<String>",
-    "x-dart": "List<String> get privacyPuntenWeer => const [\n        \"Az időjárás-előrejelzést maga a telefonod kéri le (meteorológiai szolgálatok, például a német DWD adatai). Mint minden internetes kérésnél, az időjárás-forrás látja az IP-címedet.\",\n        \"Az előrejelzésed a saját helyedre készül. A telefonod egy nagy területet tölt le a saját időjárási fájljainkból a Bunny.net-nél, és maga választja ki belőle a helyedet. Így senki nem tudja meg, hol laksz. Mint minden internetes kérésnél, a Bunny.net látja az IP-címedet, de a helyedet és a beállításaidat nem.\",\n        \"A Bright Sky csak tartalék: ha a saját időjárási fájljaink nem válaszolnak, egy androidos telefon a Bright Skytól kéri le az időjárást. Ilyenkor a Bright Sky a helyedet kapja meg, kb. 10 km-es területre kerekítve. iPhone-on és iPaden nem.\",\n      ];"
+    "x-dart": "List<String> get privacyPuntenWeer => const [\n        \"Az időjárás-előrejelzést maga a telefonod kéri le (meteorológiai szolgálatok, például a német DWD adatai). Mint minden internetes kérésnél, az időjárás-forrás látja az IP-címedet.\",\n        \"Az előrejelzésed a saját helyedre készül. A telefonod egy nagy területet tölt le a saját időjárási fájljainkból a Bunny.net-nél, és maga választja ki belőle a helyedet. Így senki nem tudja meg, hol laksz. Mint minden internetes kérésnél, a Bunny.net látja az IP-címedet, de a helyedet és a beállításaidat nem.\",\n        \"A Bright Sky csak tartalék: ha a saját időjárási fájljaink nem válaszolnak, egy androidos telefon a Bright Skytól kéri le az időjárást. Ilyenkor a Bright Sky a helyedet kapja meg, kb. 10\\u00A0km-es területre kerekítve. iPhone-on és iPaden nem.\",\n      ];"
   },
   "privacyPuntenHuisgenoten": "",
   "@privacyPuntenHuisgenoten": {
@@ -2710,7 +2720,7 @@
     "x-dart": "String get onlineHuis =>\n      '$huisTitel (Bunny.net)';"
   },
   "onlineStuurtGebied": "Elküldve: egy nagy terület a településed körül (nagyjából egy ország méretű). Nem az, ahol laksz.",
-  "onlineStuurtPlaats": "Elküldve: a településed, kb. 10 km-re kerekítve, és a dátum",
+  "onlineStuurtPlaats": "Elküldve: a településed, kb. 10 km-re kerekítve, és a dátum",
   "onlineStuurtZone": "Elküldve: az árzónád és a dátum",
   "onlineStuurtNetbedrijf": "Elküldve: a hálózati társaságod",
   "onlineStuurtNiets": "Elküldve: semmi rólad",
@@ -2792,9 +2802,9 @@
   "@prijsKansNegatief": {
     "x-dart-only": true,
     "x-dart-reason": "parameter isToday (bool)",
-    "x-dart": "String prijsKansNegatief(String van, String tot, {required bool isToday}) =>\n      \"${isToday ? \"Ma\" : \"Holnap\"} $van és $tot között negatív lehet az ár. Ez becslés, ezért nem biztos. Amit úgyis el kell indítani, azt akkor indítsa el.\";"
+    "x-dart": "String prijsKansNegatief(String van, String tot, {required bool isToday}) =>\n      \"${isToday ? \"Ma\" : \"Holnap\"} $van és $tot között negatív lehet az ár. Ez becslés, ezért nem biztos. Amit úgyis el kell indítani, azt akkor indítsd el.\";"
   },
-  "prijsKansNegatiefNu": "Az ár most negatív lehet, {tot}-ig. Ez becslés, ezért nem biztos. Amit úgyis el kell indítani, azt most indítsa el.",
+  "prijsKansNegatiefNu": "Az ár most negatív lehet, {tot}-ig. Ez becslés, ezért nem biztos. Amit úgyis el kell indítani, azt most indítsd el.",
   "prijsKansNegatiefZon": "{van} és {tot} között negatív lehet az ár: a betáplálás akkor pénzbe kerülhet neked. Akkor használj el magad, amennyit csak tudsz.",
   "schattingBeurt": "Becsült ár a program alatt: átlagosan {prijs}/kWh, valószínűleg {lo} és {hi} között. Egy szokásos időpontban ({van}–{tot}) aznap: átlagosan {gewoon}. Becslés, nem tőzsdei ár.",
   "beursBeurt": "Tőzsdei ár a program alatt: átlagosan {prijs}/kWh. Egy szokásos időpontban ({van}–{tot}) aznap: átlagosan {gewoon}.",
@@ -2828,7 +2838,7 @@
   "@ogSomKrap": {
     "x-dart-only": true,
     "x-dart-reason": "call to approxKwh",
-    "x-dart": "String ogSomKrap(String reserve) =>\n      'Szűkös: az akkumulátor a tartalékod (${approxKwh(reserve)}) alá esik, vagy lemerül.';"
+    "x-dart": "String ogSomKrap(String reserve) =>\n      'Szűkös: az akkumulátor a nap végén ${approxKwh(reserve)} alatt van, vagy lemerül. Ennyit tart meg az app magától tartaléknak.';"
   },
   "taalLandWijzig": "Módosítás",
   "beveiligingMail": "Biztonsági probléma? Írj nekünk e-mailt.",
@@ -3266,9 +3276,9 @@
   "@prijsNegatief": {
     "x-dart-only": true,
     "x-dart-reason": "parameter isToday (bool)",
-    "x-dart": "String prijsNegatief(String van, String tot, {required bool isToday}) =>\n      \"A tőzsdei ár ${isToday ? \"ma\" : \"holnap\"} $van és $tot között nulla alatt van. Az áram akkor a legolcsóbb a nap folyamán. Amit úgyis el kell indítani, azt akkor indítsa el.\";"
+    "x-dart": "String prijsNegatief(String van, String tot, {required bool isToday}) =>\n      \"A tőzsdei ár ${isToday ? \"ma\" : \"holnap\"} $van és $tot között nulla alatt van. Az áram akkor a legolcsóbb a nap folyamán. Amit úgyis el kell indítani, azt akkor indítsd el.\";"
   },
-  "prijsNegatiefNu": "A tőzsdei ár most nulla alatt van, {tot}-ig. Az áram most a legolcsóbb a nap folyamán. Amit úgyis el kell indítani, azt most indítsa el.",
+  "prijsNegatiefNu": "A tőzsdei ár most nulla alatt van, {tot}-ig. Az áram most a legolcsóbb a nap folyamán. Amit úgyis el kell indítani, azt most indítsd el.",
   "prijsBron": "Tőzsdei árak (dinamikus szerződés): Energinet (www.energidataservice.dk), CC BY 4.0. Az app naponta rangsorolja őket.",
   "prijsBronAemo": "Tőzsdei árak (dinamikus szerződés) Ausztráliában. Forrás: AEMO. Az app naponta rangsorolja őket.",
   "prijsSchattingBron": "Becsült órás árak: saját becslésünk, nem tőzsdei ár. A szomszédos országok tőzsdei áraiból (Forrás: Energinet, www.energidataservice.dk) és német előrejelzésekből (Forrás: Bundesnetzagentur | SMARD.de) készült, CC BY 4.0, módosítva. A valódi ár eltérhet.",
@@ -3314,9 +3324,9 @@
   "@prijsNegatiefVerwacht": {
     "x-dart-only": true,
     "x-dart-reason": "parameter isToday (bool)",
-    "x-dart": "String prijsNegatiefVerwacht(String van, String tot,\n          {required bool isToday}) =>\n      \"A várható nagykereskedelmi ár ${isToday ? \"ma\" : \"holnap\"} $van és $tot között nulla alatt van. Az áram akkor valószínűleg a legolcsóbb a nap folyamán. Amit úgyis el kell indítani, azt akkor indítsa el.\";"
+    "x-dart": "String prijsNegatiefVerwacht(String van, String tot,\n          {required bool isToday}) =>\n      \"A várható nagykereskedelmi ár ${isToday ? \"ma\" : \"holnap\"} $van és $tot között nulla alatt van. Az áram akkor valószínűleg a legolcsóbb a nap folyamán. Amit úgyis el kell indítani, azt akkor indítsd el.\";"
   },
-  "prijsNegatiefNuVerwacht": "A várható nagykereskedelmi ár most nulla alatt van, {tot}-ig. Az áram most valószínűleg a legolcsóbb a nap folyamán. Amit úgyis el kell indítani, azt most indítsa el.",
+  "prijsNegatiefNuVerwacht": "A várható nagykereskedelmi ár most nulla alatt van, {tot}-ig. Az áram most valószínűleg a legolcsóbb a nap folyamán. Amit úgyis el kell indítani, azt most indítsd el.",
   "beursBeurtVerwacht": "Várható nagykereskedelmi ár a program alatt: átlagosan {prijs}/kWh. Egy szokásos időpontban ({van}–{tot}) aznap: átlagosan {gewoon}.",
   "prijsMeldingNegVerwachtTitel": "Várható nagykereskedelmi ár 0 alatt: {venster}",
   "tariefBedoelJe": "Ez túl sok 1 kWh-ért. Erre gondoltál: {amount}?",
@@ -3794,7 +3804,7 @@
   "regelFeitOverschotTitel": "Havonta elszámolt betáplálás",
   "regelFeitOverschot": "Egyszerűsített kompenzációnál a hálózatba betáplált áramot havonta számolják el, és sosem ér többet, mint az abban a hónapban a hálózatból vett áram. Ami megmarad, elvész.",
   "regelFeitNegatiefTitel": "Nincs díj negatív áraknál",
-  "regelFeitNegatief": "Az újabb napelemek nem feltétlenül kapnak díjat a hálózatba táplált áramért, amíg a tőzsdei ár nulla alatt van. Ilyenkor használja a saját napenergiáját, például a mosógéphez.",
+  "regelFeitNegatief": "Az újabb napelemek nem feltétlenül kapnak díjat a hálózatba táplált áramért, amíg a tőzsdei ár nulla alatt van. Ilyenkor használd a saját napenergiádat, például a mosógéphez.",
   "regelFeitExportgrensTitel": "Legfeljebb 60% a hálózatba",
   "regelFeitExportgrens": "Amíg nincs okosmérő, a betáplálási díjas napelemek hálózatba táplálását 60%-ra korlátozhatják. Ami fölötte van, elvész: napos délben használd el magad, például az autóra, a bojlerre vagy a házi akkumulátorra.",
   "regelFeitNettariefTijdTitel": "Napszaktól függő hálózati díj",
@@ -4081,7 +4091,7 @@
   },
   "vergelijkGoedkoopHoger": "Az olcsó órákban magasabb az ár, mint a drága órákban. Ez így helyes?",
   "somTipDoeIk": "Egy tipp akkor számít, amikor a „{doeIk}” gombra koppintasz.",
-  "gratisVoorJouProefAl": "Nincsenek napelemeid, és egész nap ugyanazt az árat fizeted. Így nincs mit lezárni: az appban minden ingyenes marad. Ha napelem, olcsó órák vagy órás árak kerülnek be, nem indul új ingyenes próbaidőszak. A korábbi próbaidőszakod marad érvényben.",
+  "gratisVoorJouProefAl": "Nincsenek napelemeid, és egész nap ugyanazt az árat fizeted. Így nincs mit feloldanod: az appban minden ingyenes marad. Ha napelem, olcsó órák vagy órás árak kerülnek be, nem indul új ingyenes próbaidőszak. A korábbi próbaidőszakod marad érvényben.",
   "verhuisFoutTeGroot": "Ez a fájl túl nagy. Egy SunMoment-fájl sokkal kisebb. Válaszd a régi telefonon készített fájlt.",
   "bronnenData": "Települések: GeoNames (CC BY 4.0). Készülékek áramfelvételének lefutása: REFIT, University of Strathclyde (CC BY 4.0). Napév településenként: PVGIS, © Európai Unió. Az alkalmazás feldolgozta ezeket az adatokat.",
   "terugleverGrensUitlegPlan": "Üres = nincs korlát. A hálózati engedélyesed vagy a telepítőd tudja. Az alkalmazás ilyenkor a nagy fogyasztókat inkább azokra az órákra teszi, amikor a napod a korlát fölé ér.",
@@ -4105,7 +4115,7 @@
   "accuZonderPanelen": "Napelemek nélkül az akkumulátorod csak a hálózatról töltődik.",
   "accuNetDynamisch": "Óránként változó árak mellett az alkalmazás nem ad tanácsot az akku éjszakai hálózati töltéséről: ehhez rögzített olcsó órák kellenek.",
   "accuNetPct": "Ez nagyjából az akkumulátorod {lo}–{hi}%-a.",
-  "accuNetPiek": "Lassan töltsön, ezekre az órákra elosztva, ne teljes teljesítménnyel: így a töltés nem okoz új havi csúcsot.",
+  "accuNetPiek": "Lassan tölts, ezekre az órákra elosztva, ne teljes teljesítménnyel: így a töltés nem okoz új havi csúcsot.",
   "accuNetGrens": "Lassan tölts, ezekre az órákra elosztva, ne teljes teljesítménnyel: így az otthonod az autóval és más készülékekkel együtt könnyebben a saját határod alatt marad.",
   "eigenGrensIt": "Olaszországban a legtöbb otthon 3 kW-os; a mérő legalább 10%-kal többet enged, kb. 3,3 kW-ot.",
   "vergelijkMetPanelen": "Napelemekkel ez a számítás csak a hálózatból vett áramra vonatkozik.",

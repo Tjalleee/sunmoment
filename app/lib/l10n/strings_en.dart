@@ -6902,7 +6902,7 @@ class StringsEn extends Strings {
       ),
       (
         'Avoid 17:00\u2060–\u206021:00 in winter',
-        'From 1 October to 31 March, most grid companies charge their highest tariff from 17:00 to 21:00. At Radius it is about 96 øre per kWh in winter 2026\u2060–\u206027, against about 11 øre at night.',
+        'From 1 October to 31 March, most grid companies charge their highest tariff from 17:00 to 21:00. At Radius it is about 100 øre per kWh in winter 2026\u2060–\u206027, against about 11 øre at night.',
       ),
       (
         'Electricity tax is almost zero in 2026 and 2027',

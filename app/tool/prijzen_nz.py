@@ -5,8 +5,10 @@ app/tool/prijzen.py:
 
     <out>/prijs/v1/<ZONE>/<YYYY-MM-DD>.json      (NZNI, NZSI)
 
-Behind the app switch kNzPrices (off). In no workflow: the owner decides
-(internal notes, row EMI; internal notes).
+Behind the app switch kNzPrices (off: a product decision). The price
+workflow (.github/workflows/prijzen.yml) already runs it every day through
+prijzen.py --markt nz, so the files are there; the app reads them only
+with the switch on (internal notes, row EMI).
 
 New Zealand has no day-ahead market: the spot price is set in real time,
 per node and half hour (trading period). What is known ahead is the

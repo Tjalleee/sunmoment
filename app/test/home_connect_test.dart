@@ -9,6 +9,7 @@ import 'dart:convert';
 import 'dart:io';
 
 import 'package:flutter/material.dart';
+import 'package:flutter/services.dart' show SystemChannels;
 import 'package:flutter_secure_storage/flutter_secure_storage.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:http/http.dart' as http;
@@ -205,9 +206,9 @@ void main() {
         _json({
           'device_code': 'DEV',
           'user_code': 'ABCD-1234',
-          'verification_uri': 'https://verify.example/device',
+          'verification_uri': 'https://verify.home-connect.com/device',
           'verification_uri_complete':
-              'https://verify.example/device?user_code=ABCD-1234',
+              'https://verify.home-connect.com/device?user_code=ABCD-1234',
           'expires_in': 300,
           'interval': 5,
         })
@@ -223,6 +224,47 @@ void main() {
       expect(form['client_id'], 'test-client');
       expect(form['scope']!.split(' '), kHcScopes);
       expect(r.body, isNot(contains('secret')));
+    });
+
+    test('the login page: only https on Home Connect\'s own domain', () {
+      for (final ok in [
+        'https://api.home-connect.com/security/oauth/x?user_code=ABCD-1234',
+        'https://simulator.home-connect.com/x',
+        'https://verify.home-connect.com/',
+        'https://home-connect.com/',
+        'https://API.Home-Connect.com/x',
+      ]) {
+        expect(isHomeConnectLoginPage(ok), isTrue, reason: ok);
+      }
+      for (final no in [
+        '',
+        'https://verify.example/device?user_code=ABCD-1234',
+        'https://home-connect.com.example.org/',
+        'https://nothome-connect.com/',
+        'https://example.org/?next=https://api.home-connect.com/',
+        'https://api.home-connect.com@example.org/',
+        'https://user:pw@api.home-connect.com/',
+        'http://api.home-connect.com/',
+        'https://api.home-connect.com./',
+        'https://api.home-connect.cn/',
+        'intent://api.home-connect.com/#Intent;scheme=https;end',
+        ' https://api.home-connect.com/',
+      ]) {
+        expect(isHomeConnectLoginPage(no), isFalse, reason: no);
+      }
+    });
+
+    test('the page with the code, else the plain page, else none', () {
+      HcDeviceAuth auth(String uri, String complete) => HcDeviceAuth(
+          deviceCode: 'D',
+          userCode: 'U',
+          verificationUri: uri,
+          verificationUriComplete: complete);
+      const own = 'https://api.home-connect.com/verify';
+      const other = 'https://verify.example/device';
+      expect(auth(own, '$own?user_code=U').loginPage, '$own?user_code=U');
+      expect(auth(own, '$other?user_code=U').loginPage, own);
+      expect(auth(other, '$other?user_code=U').loginPage, isNull);
     });
 
     test('pending, slow_down, then the tokens: stored securely', () async {
@@ -623,9 +665,9 @@ void main() {
         _json({
           'device_code': 'DEV',
           'user_code': 'WXYZ-9876',
-          'verification_uri': 'https://verify.example/device',
+          'verification_uri': 'https://verify.home-connect.com/device',
           'verification_uri_complete':
-              'https://verify.example/device?user_code=WXYZ-9876',
+              'https://verify.home-connect.com/device?user_code=WXYZ-9876',
           'interval': 1,
         })
       ]);
@@ -650,7 +692,7 @@ void main() {
         await Future<void>.delayed(const Duration(milliseconds: 300));
       });
       await t.pumpAndSettle();
-      expect(opened, ['https://verify.example/device?user_code=WXYZ-9876']);
+      expect(opened, ['https://verify.home-connect.com/device?user_code=WXYZ-9876']);
       expect(find.textContaining(S.hcGekoppeld), findsOneWidget);
       expect(find.byKey(const ValueKey('hc_machine_wasmachine')), findsOneWidget);
       expect(find.byKey(const ValueKey('hc_machine_vaatwasser')), findsOneWidget);
@@ -995,6 +1037,69 @@ void main() {
       expect(relink, 1);
     });
 
+    testWidgets('a login page on another domain is copied, never opened',
+        (t) async {
+      useLanguage(AppLanguage.nl);
+      final opened = <String>[];
+      final before = openLinkForTest;
+      addTearDown(() => openLinkForTest = before);
+      openLinkForTest = (u) async {
+        opened.add(u);
+        return true;
+      };
+      final copied = <String>[];
+      t.binding.defaultBinaryMessenger
+          .setMockMethodCallHandler(SystemChannels.platform, (call) async {
+        if (call.method == 'Clipboard.setData') {
+          copied.add((call.arguments as Map)['text'] as String);
+        }
+        return null;
+      });
+      addTearDown(() => t.binding.defaultBinaryMessenger
+          .setMockMethodCallHandler(SystemChannels.platform, null));
+      fake.on('POST /security/oauth/device_authorization', [
+        _json({
+          'device_code': 'DEV',
+          'user_code': 'AB-12',
+          'verification_uri': 'https://verify.example/device',
+          'verification_uri_complete':
+              'https://verify.example/device?user_code=AB-12',
+          'interval': 1,
+        })
+      ]);
+      fake.on('POST /security/oauth/token', [
+        _json({'error': 'authorization_pending'}, 400),
+      ]);
+      makeHomeConnectService = () => HomeConnectService(
+          client: fake.client,
+          clientId: 'test-client',
+          baseUrl: _base,
+          wait: (_) => Future<void>.delayed(const Duration(milliseconds: 20)));
+      await t.pumpWidget(MaterialApp(
+          home: HomeConnectScreen(s: _settings(), edit: (f) => f())));
+      await t.runAsync(
+          () => Future<void>.delayed(const Duration(milliseconds: 50)));
+      await t.pump();
+      await t.runAsync(() async {
+        await t.tap(find.byKey(const ValueKey('hc_koppel')));
+        await Future<void>.delayed(const Duration(milliseconds: 100));
+      });
+      await t.pump();
+      // The code is on the screen and the login goes on; the address was
+      // not handed to the browser.
+      expect(find.byKey(const ValueKey('hc_code')), findsOneWidget);
+      expect(opened, isEmpty);
+      expect(copied, ['https://verify.example/device?user_code=AB-12']);
+      expect(find.text(S.linkNietOpen), findsOneWidget);
+      // The button on the screen follows the same rule.
+      await t.tap(find.byKey(const ValueKey('hc_open')));
+      await t.pump();
+      expect(opened, isEmpty);
+      expect(copied, hasLength(2));
+      await t.tap(find.byKey(const ValueKey('hc_stop')));
+      await t.pump();
+    });
+
     testWidgets('D15, D21: the login can be stopped; the code is read one '
         'character at a time', (t) async {
       final before = openLinkForTest;
@@ -1004,7 +1109,7 @@ void main() {
         _json({
           'device_code': 'DEV',
           'user_code': 'AB-12',
-          'verification_uri': 'https://verify.example/device',
+          'verification_uri': 'https://verify.home-connect.com/device',
           'interval': 1,
         })
       ]);

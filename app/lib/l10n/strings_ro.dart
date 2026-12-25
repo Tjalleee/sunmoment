@@ -244,7 +244,7 @@ class StringsRo extends Strings {
   @override
   String get omvormerVraag => 'Puterea invertorului tău';
   @override
-  String get omvormerUitleg => 'Câți wați are voie să dea sistemul tău? '
+  String get omvormerUitleg => 'Câți wați are voie să dea kitul tău? '
       'Găsești asta pe invertor sau în manual.';
   @override
   String get grpApp => 'Aplicația';
@@ -442,7 +442,7 @@ class StringsRo extends Strings {
   String oudeRegelingVraag(String scheme) =>
       'Mai beneficiezi de regimul vechi ($scheme)?';
   @override
-  String get oudeRegelingUitleg => "Nu mai e deschisă sistemelor noi. Activează asta dacă sistemul tău încă face parte din ea: atunci aplicația ține cont de ea.";
+  String get oudeRegelingUitleg => "Nu mai e deschis sistemelor noi. Activează asta dacă sistemul tău încă face parte din el: atunci aplicația ține cont de el.";
   @override
   String get oudeRegelingAlleenGeld =>
       'Pornit: aplicația nu mai dă sfaturi despre bani, pentru că în acest regim ora schimbă puțin factura. Orele de soare rămân.';
@@ -561,7 +561,7 @@ class StringsRo extends Strings {
       'Conectarea nu a reușit. Verifică conexiunea la internet și încearcă din nou.';
   @override
   String get huisGeenCodeOpKlembord =>
-      'Nu există niciun cod de gospodărie în clipboard. Copiază tot codul și lipește-l din nou.';
+      'Nu există niciun cod al familiei în clipboard. Copiază tot codul și lipește-l din nou.';
   @override
   String get huisBezigBijwerken =>
       'Se actualizează…';
@@ -591,7 +591,7 @@ class StringsRo extends Strings {
   String huisLaatst(String when) => 'Ultima actualizare: $when';
   @override
   String huisBericht(String code) =>
-      'Conectează-ți SunMoment cu al meu: $instellingen, apoi $grpApp, apoi $huisTitel, apoi $huisHebCode.\n\n$code';
+      'Conectează-ți SunMoment cu al meu: $instellingen, apoi $grpApp, apoi $huisTitel, apoi $huisHebCode. Nu da acest cod nimănui altcuiva.\n\n$code';
   @override
   String zonweekSamen(int runs) =>
       'Împreună: ${_plural(runs, one: 'o dată', few: 'de $runs ori', other: 'de $runs de ori')} cu energie solară săptămâna asta';
@@ -795,7 +795,7 @@ class StringsRo extends Strings {
   String infoStekker(int watts, {bool general = false}) =>
       'Panourile plug-in (de balcon) sunt câteva panouri pe care le conectezi chiar '
       'tu la priză. ${general ? 'Câți wați sunt permiși diferă de la o țară la alta.' : 'Împreună pot da cel mult ${_plural(watts, one: '$watts watt', few: '$watts wați', other: '$watts de wați')}.'}\n\n'
-      'La „$omvormerVraag” alege câți wați are voie să dea sistemul tău. '
+      'La „$omvormerVraag” alege câți wați are voie să dea kitul tău. '
       'Ai și panouri pe acoperiș? Atunci asta contează doar pentru panourile '
       'plug-in, nu pentru acoperiș.';
   @override
@@ -923,7 +923,7 @@ class StringsRo extends Strings {
   String get privacyBronnen => 'Confidențialitate și surse';
   @override
   String get privacyTekst =>
-      'Nu ai nevoie de cont, iar aplicația nu ne trimite nimic din ce am putea citi. Ne ajunge doar un mesaj de feedback pe care ni-l trimiți tu.\n\nPentru vreme, telefonul tău cere singur o prognoză (date de la servicii meteo precum cel german, DWD). Prognoza e pentru locul tău, iar aplicația o combină cu propriile tale panouri, cu acoperișul și cu aparatele tale. În orice țară, aplicația cere prognoza mai întâi din propriile noastre fișiere meteo de la Bunny.net (o firmă europeană). Ca locul tău să rămână privat, acolo telefonul descarcă vremea pentru o regiune mare. Din ea, telefonul alege singur prognoza pentru locul tău, un pătrat de circa 10 km. Așa nimeni nu află unde locuiești, iar prognoza rămâne locală. Dacă fișierele noastre meteo nu merg, un telefon cu Android cere prognoza de la Bright Sky. Aplicația trimite atunci locul tău, rotunjit la o zonă de circa 10 km. Ca la orice cerere pe internet, serviciul meteo întrebat îți vede adresa IP.\n\nPe un iPhone sau iPad, aplicația ia vremea doar din propriile noastre fișiere meteo de la Bunny.net, în orice țară.\n\nFără conectare, toate setările tale rămân pe telefon. Dacă îți conectezi familia, pornirile tale trec criptate prin micul nostru script de la Bunny.net; noi nu le putem citi. Dacă îți conectezi familia, merg criptate și setările casei tale (cum ar fi localitatea, acoperișul, aparatele și contractul), ca un membru al familiei să le poată prelua cu un singur buton. Noi nu le putem citi. Trece și ce aparat ai marcat azi ca Deja făcut. Asta nu contează niciodată ca economie.\n\nCu un contract dinamic, telefonul descarcă de la Bunny.net și fișierul de prețuri al zonei tale de preț. În Australia (fără Australia de Vest și Teritoriul de Nord), este fișierul regiunii tale din NEM. În Danemarca, dacă îți alegi operatorul de rețea, descarcă și fișierul lui de tarife. Localitatea ta nu este trimisă. La fiecare cerere, și pe Android, serviciul îți vede adresa IP, ca la orice site.';
+      'Nu ai nevoie de cont, iar aplicația nu ne trimite nimic din ce am putea citi. Ne ajunge doar un mesaj de feedback pe care ni-l trimiți tu.\n\nPentru vreme, telefonul tău cere singur o prognoză (date de la servicii meteo precum cel german, DWD). Prognoza e pentru locul tău, iar aplicația o combină cu propriile tale panouri, cu acoperișul și cu aparatele tale. În orice țară, aplicația cere prognoza mai întâi din propriile noastre fișiere meteo de la Bunny.net (o firmă europeană). Ca locul tău să rămână privat, acolo telefonul descarcă vremea pentru o regiune mare. Din ea, telefonul alege singur prognoza pentru locul tău, un pătrat de circa 10\u00A0km. Așa nimeni nu află unde locuiești, iar prognoza rămâne locală. Dacă fișierele noastre meteo nu merg, un telefon cu Android cere prognoza de la Bright Sky. Aplicația trimite atunci locul tău, rotunjit la o zonă de circa 10\u00A0km. Ca la orice cerere pe internet, serviciul meteo întrebat îți vede adresa IP.\n\nPe un iPhone sau iPad, aplicația ia vremea doar din propriile noastre fișiere meteo de la Bunny.net, în orice țară.\n\nFără conectare, toate setările tale rămân pe telefon. Dacă îți conectezi familia, pornirile tale trec criptate prin micul nostru script de la Bunny.net; noi nu le putem citi. Dacă îți conectezi familia, merg criptate și setările casei tale (cum ar fi localitatea, acoperișul, aparatele și contractul), ca un membru al familiei să le poată prelua cu un singur buton. Noi nu le putem citi. Trece și ce aparat ai marcat azi ca Deja făcut. Asta nu contează niciodată ca economie.\n\nCu un contract dinamic, telefonul descarcă de la Bunny.net și fișierul de prețuri al zonei tale de preț. În Australia (fără Australia de Vest și Teritoriul de Nord), este fișierul regiunii tale din NEM. În Danemarca, dacă îți alegi operatorul de rețea, descarcă și fișierul lui de tarife. Localitatea ta nu este trimisă. La fiecare cerere, și pe Android, serviciul îți vede adresa IP, ca la orice site.';
   @override
   String get privacyTekstKoppelen =>
       "Dacă conectezi un contor, un invertor sau o baterie, telefonul îl citește doar cât timp aplicația este deschisă: de obicei direct în propriul tău wifi, la câteva mărci prin serviciul producătorului, cu o cheie pe care ți-o faci chiar tu acolo. Cheia aceea merge doar la acel producător, nu la noi. Dacă îți conectezi și familia, adresa dispozitivului (fără cheie) și măsurătorile lui merg criptate.";
@@ -1081,7 +1081,7 @@ class StringsRo extends Strings {
       "Poate merge cu temporizatorul când nu ești acasă.";
   @override
   String get thuisAlleenAan =>
-      "Atunci o planificăm doar când e cineva acasă. Într-o zi în care nu ești acasă, așteaptă până te întorci.";
+      "Atunci planificăm aparatul doar când e cineva acasă. Într-o zi în care nu ești acasă, așteaptă până te întorci.";
   @override
   String nietThuisOpDag(String names, {required bool isToday}) => isToday
       ? "$names: azi nu e nimeni acasă în timpul zilei."
@@ -1937,7 +1937,7 @@ class StringsRo extends Strings {
       "Consumul mașinii tale (kWh la 100\u00A0km, apare pe ecranul mașinii)";
   @override
   String get autoTweeAutos =>
-      "Două mașini la un singur încărcător? Adună cât încarcă împreună.";
+      "Două mașini la o singură stație de încărcare? Adună cât încarcă împreună.";
   // Afgewezen 1485 (18 Dec 2026): the example day, no amounts.
   @override
   String get voorbeeldKnop =>
@@ -2854,7 +2854,7 @@ class StringsRo extends Strings {
       "Încă nu e nimic de arătat.";
   @override
   String grafiekSemZon(String kw, String tijd) =>
-      "Soare: cel mult $kw la $tijd.";
+      "Soare: maximum $kw la $tijd.";
   @override
   String grafiekSemNet(String vanNet, String naarNet) =>
       "Din rețea $vanNet, în rețea $naarNet.";
@@ -2863,7 +2863,7 @@ class StringsRo extends Strings {
       "Baterie acum $nu, cel mai jos $laag, cel mai sus $hoog.";
   @override
   String grafiekSemApparaat(String naam, String kw, String kwh) =>
-      "$naam: cel mult $kw, azi $kwh.";
+      "$naam: maximum $kw, azi $kwh.";
   @override
   String grafiekSemDagen(String zon, String vanNet, String naarNet) =>
       "Soare $zon, din rețea $vanNet, în rețea $naarNet.";
@@ -3033,7 +3033,7 @@ class StringsRo extends Strings {
   @override
   String get kleineApparatenVraag => "Ce îți place să încarci cu energie solară?";
   @override
-  String get kleineApparatenUitleg => "Azi îți arată atunci când panourile tale dau destul pentru asta. Puterea fiecărui încărcător este o estimare.";
+  String get kleineApparatenUitleg => "Ecranul Azi îți arată atunci când panourile tale dau destul pentru asta. Puterea fiecărui încărcător este o estimare.";
   @override
   String kleinApparaatWatt(int lo, int hi) => approx('$lo–${watt(hi)}');
   @override
@@ -3142,7 +3142,7 @@ class StringsRo extends Strings {
       "Ai încă compensare până în $jaar. Până atunci ora schimbă puțin factura. După aceea: $kop.";
   @override
   String tariefTerugSaldeert(int jaar) =>
-      "Ai încă compensare până în $jaar. La prețul de livrare în rețea, scrie cât plătește furnizorul pe kWh pentru curentul pe care îl dai în rețea. Asta contează din $jaar. Nu știi? Lasă câmpul gol.";
+      "Ai încă compensare până în $jaar. La „$tariefTerugKort”, scrie cât plătește furnizorul pe kWh pentru curentul pe care îl dai în rețea. Asta contează din $jaar. Nu știi? Lasă câmpul gol.";
   @override
   String gebruiktKwh(String kwh) =>
       "${approxStart(withKwh(kwh))} consumați";
@@ -3382,7 +3382,7 @@ class StringsRo extends Strings {
       "O parte vine din rețea.";
   @override
   String get autoZelf =>
-      "Da, încărcătorul meu se descurcă singur";
+      "Da, stația mea de încărcare se descurcă singură";
   @override
   String warmtepompProgramma(String from, String to) =>
       "Apă caldă: setează programul de apă caldă al pompei de căldură la $from⁠–⁠$to.";
@@ -4041,7 +4041,7 @@ class StringsRo extends Strings {
           : 'Pe 3 faze rămâne mâine prea puțin soare: e nevoie de cel puțin $kw.');
   @override
   String autoOp1Fase(String van, String tot) =>
-      'Pe 1 fază se poate de la $van la $tot, dacă încărcătorul sau mașina permite.';
+      'Pe 1 fază se poate de la $van la $tot, dacă stația de încărcare sau mașina permite.';
   @override
   String widgetKlaar(String tijd) =>
       'gata $tijd';
@@ -4057,10 +4057,10 @@ class StringsRo extends Strings {
       'Acum aplicația te poate ajuta cu adevărat. De aceea, perioada ta de probă gratuită de ${_zile(dagen)} începe de azi. Voiai doar să încerci aplicația? Readu setările cum erau în cel mult ${_zile(proberen)} și această perioadă de probă nu se mai socotește. Se poate o singură dată.';
   @override
   String avondNachtStil(String van, String tot) =>
-      'Nu se planifică nimic între $van și $tot. De aceea această notificare nu vine: noaptea aplicația nu planifică nimic.';
+      'Opțiunea „$stilleUrenTitel” e pornită ($van\u2060–\u2060$tot). De aceea această notificare nu vine: noaptea aplicația nu planifică nimic.';
   @override
   String avondNachtBuitenStil(String van, String tot) =>
-      'Nu se planifică nimic între $van și $tot. Această notificare vine doar pentru o noapte ieftină în afara acestor ore.';
+      'Opțiunea „$stilleUrenTitel” e pornită ($van\u2060–\u2060$tot). Această notificare vine doar pentru o noapte ieftină în afara acestor ore.';
   @override
   String get stilleUrenAuto => 'Nu și pentru mașină: se încarcă fără zgomot.';
   @override
@@ -4145,7 +4145,7 @@ class StringsRo extends Strings {
       "Casă de vacanță";
   @override
   String get huisNieuwStart =>
-      "Noua locuință pornește cu aceleași setări, fără jurnal. Apoi alege în setări locul și panourile ei.";
+      "Noua locuință pornește cu aceleași setări, fără jurnal. Apoi alege în Setări locul și panourile ei.";
   @override
   String huisWisselMislukt(String name) =>
       "Schimbarea nu a mers. Rămâi la $name. Încearcă din nou mai târziu.";
@@ -4236,7 +4236,7 @@ class StringsRo extends Strings {
       "Bacșiș $prijs";
   @override
   String get fooiDank =>
-      "Îți mulțumesc mult pentru bacșiș.";
+      "Mulțumim pentru bacșiș.";
   @override
   String get fooiMinder =>
       "Unul mai puțin";
@@ -4425,7 +4425,7 @@ class StringsRo extends Strings {
   List<String> get privacyPuntenWeer => const [
         "Telefonul tău cere singur prognoza (date de la servicii meteo precum cel german, DWD). Ca la orice cerere pe internet, sursa meteo îți vede adresa IP.",
         "Prognoza ta e făcută pentru locul tău. Telefonul descarcă o regiune mare din fișierele noastre meteo de la Bunny.net și își alege singur locul tău. Așa nimeni nu află unde locuiești. Ca la orice cerere pe internet, Bunny.net îți vede adresa IP, dar nu și locul tău sau setările tale.",
-        "Bright Sky e doar o rezervă: dacă propriile noastre fișiere meteo nu merg, un telefon cu Android cere vremea de la Bright Sky. Bright Sky primește atunci locul tău, rotunjit la o zonă de circa 10 km. Nu pe iPhone și iPad.",
+        "Bright Sky e doar o rezervă: dacă propriile noastre fișiere meteo nu merg, un telefon cu Android cere vremea de la Bright Sky. Bright Sky primește atunci locul tău, rotunjit la o zonă de circa 10\u00A0km. Nu pe iPhone și iPad.",
       ];
   @override
   List<String> get privacyPuntenHuisgenoten => const [
@@ -4885,7 +4885,7 @@ class StringsRo extends Strings {
       'Trimis: o zonă mare în jurul localității tale (cam cât o țară). Nu locul unde stai.';
   @override
   String get onlineStuurtPlaats =>
-      'Trimis: localitatea ta, rotunjită la circa 10 km, și data';
+      'Trimis: localitatea ta, rotunjită la circa 10\u00A0km, și data';
   @override
   String get onlineStuurtZone =>
       'Trimis: zona ta de preț și data';
@@ -5082,7 +5082,7 @@ class StringsRo extends Strings {
       'Baterie: ${approxKwh(begin)} la începutul zilei, ${approxKwh(eind)} la sfârșit.';
   @override
   String ogSomKrap(String reserve) =>
-      'La limită înseamnă: bateria coboară sub rezerva ta (${approxKwh(reserve)}) sau se golește.';
+      'La limită înseamnă: la sfârșitul zilei bateria e sub ${approxKwh(reserve)} sau se golește. Atât păstrează aplicația ca rezervă.';
   @override
   String get taalLandWijzig => 'Schimbă';
   @override
@@ -6009,7 +6009,7 @@ class StringsRo extends Strings {
   @override
   String heroAanNu(String namen) => 'Pornește acum: $namen';
   @override
-  String get statusTimerNu => 'Setează temporizatorul';
+  String get statusTimerNu => 'Setează acum temporizatorul';
   @override
   String get statusAanNu => 'Pornește acum';
   @override
@@ -6929,7 +6929,7 @@ class StringsRo extends Strings {
             ),
             (
               'Evită intervalul 17:00⁠–⁠21:00 iarna',
-              'De la 1 octombrie la 31 martie, majoritatea operatorilor de rețea cer tariful cel mai mare între 17:00 și 21:00. La Radius, în iarna 2026\u2060–\u206027, sunt cam 96 øre pe kWh, față de cam 11 øre noaptea.',
+              'De la 1 octombrie la 31 martie, majoritatea operatorilor de rețea cer tariful cel mai mare între 17:00 și 21:00. La Radius, în iarna 2026\u2060–\u206027, sunt cam 100 øre pe kWh, față de cam 11 øre noaptea.',
             ),
             (
               'Taxa pe electricitate e aproape zero în 2026 și 2027',
@@ -7209,7 +7209,7 @@ class StringsRo extends Strings {
   // Group AI (round 6): household sync status.
   @override
   String get aiSyncGeenVerbinding =>
-      'Nu există conexiune la internet. Gospodăria va fi actualizată imediat ce există din nou conexiune.';
+      'Nu există conexiune la internet. Familia va fi actualizată imediat ce există din nou conexiune.';
   @override
   String get aiSyncHalf =>
       'Ce au făcut ceilalți din familie a sosit. Ce a făcut acest telefon se trimite data viitoare.';
@@ -7821,19 +7821,19 @@ class StringsRo extends Strings {
   // Fixer 58 (review 146): plug-be, from [watts] register, not a ban.
   @override
   String stekkerAanmeldenVanaf(int watts) =>
-      "Ai un contor digital și setul tău livrează mai puțin de $watts\u00A0W? Atunci nu trebuie să îl înregistrezi. În toate celelalte cazuri, înregistrează-l la operatorul de rețea.";
+      "Ai un contor digital și kitul tău livrează mai puțin de $watts\u00A0W? Atunci nu trebuie să îl înregistrezi. În toate celelalte cazuri, înregistrează-l la operatorul de rețea.";
   // Fixer 59 (r147, r150, r152): plug-in rule lines without a firm
   // legal claim, the reporting duty in Belgium, and the Dutch off-peak
   // price check.
   @override
   String regelStekkerGeenGrens(int watts) =>
-      "Nu am găsit aici o limită oficială. Aplicația calculează cu seturi de cel mult $watts\u00A0W.";
+      "Nu am găsit aici o limită oficială. Aplicația calculează cu kituri de cel mult $watts\u00A0W.";
   @override
   String get regelStekkerMelden =>
-      "Anunță setul la operatorul de rețea.";
+      "Anunță kitul la operatorul de rețea.";
   @override
   String regelStekkerVlaanderen(int watts) =>
-      "Sub $watts\u00A0W și cu un contor digital nu trebuie să anunți setul. De la $watts\u00A0W în sus, sau cu un contor vechi, anunță-l la operatorul de rețea.";
+      "Sub $watts\u00A0W și cu un contor digital nu trebuie să anunți kitul. De la $watts\u00A0W în sus, sau cu un contor vechi, anunță-l la operatorul de rețea.";
   @override
   String get nlDalNietAltijdGoedkoper =>
       "Verifică și dacă orele ieftine costă chiar mai puțin. La mulți furnizori costă la fel.";
@@ -7980,7 +7980,7 @@ class StringsRo extends Strings {
       "$naam gata înainte de $tijd: azi nu încape în soarele tău.";
   @override
   String accuNetLaden(String van, String tot, String lo, String hi) =>
-      "Mâine soarele nu îți umple bateria. Vrei s-o încarci la noapte în orele ieftine ($van–$tot)? Atunci îți sunt de ajuns cam $lo–$hi\u00A0kWh. Estimare fără conexiune: aplicația nu știe nivelul real și nu comandă nimic.";
+      "Mâine soarele nu îți umple bateria. Vrei s-o încarci la noapte în orele ieftine ($van–$tot)? Atunci îți sunt de ajuns cam $lo–$hi\u00A0kWh. Doar o estimare: aplicația nu e conectată la bateria ta, nu știe nivelul real și nu comandă nimic.";
   @override
   String get accuNetDynamisch =>
       "Cu prețuri care se schimbă în fiecare oră, aplicația nu dă sfaturi despre încărcarea bateriei din rețea la noapte: are nevoie de ore ieftine fixe.";
@@ -8177,7 +8177,7 @@ class StringsRo extends Strings {
       "Mașina ta permite doar o oră de pornire, de exemplu pornire la 10:00? Alege atunci „$geen” și setează ora singur. Aplicația planifică atunci doar în zilele când e cineva acasă. Temporizatorul nu merge atât de scurt cât spune aplicația? Atunci pornește mașina chiar în acel moment.";
   @override
   String accuStekkerNietVol(String kwh) =>
-      "Bateria ta la priză nu se umple: soarele tău pune în ea ${approxKwh(kwh)}. Ce pornești ziua vine direct de la panouri.";
+      "Bateria ta plug-in nu se umple: soarele tău pune în ea ${approxKwh(kwh)}. Ce pornești ziua vine direct de la panouri.";
   @override
   String kaartSluitenVan(String titel) =>
       "Închide: $titel";

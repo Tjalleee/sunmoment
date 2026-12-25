@@ -375,6 +375,10 @@ Future<void> main() async {
           ['Android libraries: AndroidX, CameraX, Kotlin and others'],
           '$androidLibraries\n\n$apache2Licence',
         )));
+    LicenseRegistry.addLicense(() => Stream.value(const LicenseEntryWithLineBreaks(
+          ['Android libraries: Protocol Buffers (in AndroidX DataStore)'],
+          protobufLicence,
+        )));
   }
   // Only the settings before the first frame (a chosen light or dark look
   // never flashes, and Today opens without a second read). Settings that

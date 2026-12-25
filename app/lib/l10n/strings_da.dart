@@ -31,7 +31,7 @@ final class StringsDa extends Strings {
       "Varmt vand: lad det varme op i de billigste timer.";
   @override
   String get boilerVoetZonderPanelen =>
-      "Sæt ikke varmtvandsbeholderen under 60 °C.";
+      "Sæt ikke varmtvandsbeholderen under 60 °C.";
   @override
   String vMeldingVervallen(String tijd) =>
       "Starten er flyttet: din besked kl. $tijd er annulleret.";
@@ -238,7 +238,7 @@ final class StringsDa extends Strings {
   @override
   String panelenAantal(int n) => _plural(n, one: '$n panel', other: '$n paneler');
   @override
-  String get timerBereikHint => 'Se, hvor højt tallet kan gå, fx 24 t.';
+  String get timerBereikHint => 'Se, hvor højt tallet kan gå, fx 24 t.';
   @override
   String get checkGeplandUit =>
       'Ingen morgenbesked planlagt: den er slået fra. Slå den til under '
@@ -1021,7 +1021,7 @@ final class StringsDa extends Strings {
       "Disse forbindelser kommer fra en nyere version af appen. Opdater appen for at ændre dem.";
   @override
   String get koppelModbusWaarschuwing =>
-      "Læs dette, før du slår Modbus til. Modbus har ingen adgangskode. Når det er slået til, kan enhver enhed på dit hjemmenetværk, også en gæsts eller en inficeret enhed, læse din inverter og på mange modeller også ændre indstillinger. Vælg »kun læsning«, hvis din enhed har det. Åbn ikke en port til denne enhed i din router. Bruger en ladeboks eller et energistyringssystem allerede Modbus, så spørg først din installatør. Slå Modbus fra igen, når du ikke bruger forbindelsen mere: Afbryd i SunMoment gør ikke det. I tvivl? Lad det være slået fra; appen virker også uden forbindelse.";
+      "Læs dette, før du slår Modbus til. Modbus har ingen adgangskode. Når det er slået til, kan enhver enhed på dit hjemmenetværk, også en gæsts eller en inficeret enhed, læse din inverter og på mange modeller også ændre indstillinger. Vælg »kun læsning«, hvis din enhed har det. Åbn ikke en port til denne enhed i din router. Bruger en ladeboks eller et energistyringssystem allerede Modbus, så spørg først din installatør. Slå Modbus fra igen, når du ikke bruger forbindelsen mere: »Afbryd« i SunMoment gør det ikke. I tvivl? Lad det være slået fra; appen virker også uden forbindelse.";
   @override
   String get koppelModbusZelfAan =>
       "Jeg slår det selv til";
@@ -2849,7 +2849,7 @@ final class StringsDa extends Strings {
       "Der er intet at vise endnu.";
   @override
   String grafiekSemZon(String kw, String tijd) =>
-      "Sol: højst $kw kl. $tijd.";
+      "Sol: højest $kw kl. $tijd.";
   @override
   String grafiekSemNet(String vanNet, String naarNet) =>
       "Fra nettet $vanNet, til nettet $naarNet.";
@@ -2858,7 +2858,7 @@ final class StringsDa extends Strings {
       "Batteri nu $nu, lavest $laag, højest $hoog.";
   @override
   String grafiekSemApparaat(String naam, String kw, String kwh) =>
-      "$naam: højst $kw, i dag $kwh.";
+      "$naam: højest $kw, i dag $kwh.";
   @override
   String grafiekSemDagen(String zon, String vanNet, String naarNet) =>
       "Sol $zon, fra nettet $vanNet, til nettet $naarNet.";
@@ -4489,8 +4489,8 @@ final class StringsDa extends Strings {
       "Alt er gratis for dig";
   @override
   String gratisVoorJou(int dagen, {bool zelf = false}) => zelf
-      ? "Du har ingen solceller og betaler den samme pris hele dagen. Så er der intet at låse: alt i appen forbliver gratis. Får du solceller, billige timer eller timepriser, kan du selv starte den gratis prøveperiode på $dagen dage her."
-      : "Du har ingen solceller og betaler den samme pris hele dagen. Så er der intet at låse: alt i appen forbliver gratis. Får du solceller, billige timer eller timepriser, starter den gratis prøveperiode på $dagen dage.";
+      ? "Du har ingen solceller og betaler den samme pris hele dagen. Så er der intet at låse op: alt i appen forbliver gratis. Får du solceller, billige timer eller timepriser, kan du selv starte den gratis prøveperiode på $dagen dage her."
+      : "Du har ingen solceller og betaler den samme pris hele dagen. Så er der intet at låse op: alt i appen forbliver gratis. Får du solceller, billige timer eller timepriser, starter den gratis prøveperiode på $dagen dage.";
   @override
   String get koopMens =>
       "Dit køb betaler for vejrudsigterne og holder appen fri for reklamer og uden SunMoment-konto.";
@@ -5077,7 +5077,7 @@ final class StringsDa extends Strings {
       'Batteri: ${approxKwh(begin)} ved dagens start, ${approxKwh(eind)} ved slutningen.';
   @override
   String ogSomKrap(String reserve) =>
-      'Knapt betyder: batteriet falder under din reserve (${approxKwh(reserve)}) eller løber tomt.';
+      'Knapt betyder: batteriet er ved dagens slutning under ${approxKwh(reserve)} eller løber tomt. Så meget holder appen selv tilbage som reserve.';
   @override
   String get taalLandWijzig => 'Skift';
   @override
@@ -5202,7 +5202,7 @@ final class StringsDa extends Strings {
       'Kørsler siden $sinds: $beurten. Med dine billige timer kostede de ${approx(eigen)}, med én pris ${approx(een)}.';
   @override
   String contractCheckNogNiet(int beurten, int nodig) =>
-      'Kørsler sidste måned: $beurten af $nodig. Kontraktchecket vises fra $nodig kørsler.';
+      'Kørsler sidste måned: $beurten af $nodig. Aftaletjekket vises fra $nodig kørsler.';
   @override
   String get contractCheckPast =>
       'For disse apparater passer din aftale.';
@@ -6541,7 +6541,7 @@ final class StringsDa extends Strings {
       ),
       // Fixer 62: the plug-in rule's reporting duty (weetjes_bronnen.dart).
       (
-        'Plug-in-solceller: under 800 W',
+        'Plug-in-solceller: under 800\u00A0W',
         'Under 800 watt behøver du ingen nettilslutningsaftale. Giv dit netselskab besked to uger, før du tænder for anlægget.',
       ),
       (
@@ -6683,7 +6683,7 @@ final class StringsDa extends Strings {
       ),
       // Fixer 62: the plug-in rule's reporting duty (weetjes_bronnen.dart).
       (
-        'Plug-in-solceller: op til 600 W',
+        'Plug-in-solceller: op til 600\u00A0W',
         'Små plug-in-solcelleanlæg er tilladt op til 600 watt. Tilmeld dit anlæg hos LKW. LKW tilpasser din måler gratis.',
       ),
     ],
@@ -6908,7 +6908,7 @@ final class StringsDa extends Strings {
       ),
       (
         'Undgå kl. 17⁠–⁠21 om vinteren',
-        'Fra 1. oktober til 31. marts tager de fleste netselskaber deres højeste tarif fra kl. 17:00 til 21:00. I vinteren 2026\u2060–\u206027 er det hos Radius ca. 96 øre pr. kWh mod ca. 11 øre om natten.',
+        'Fra 1. oktober til 31. marts tager de fleste netselskaber deres højeste tarif fra kl. 17:00 til 21:00. I vinteren 2026\u2060–\u206027 er det hos Radius ca. 100 øre pr. kWh mod ca. 11 øre om natten.',
       ),
       (
         'Elafgiften er næsten nul i 2026 og 2027',
@@ -7900,7 +7900,7 @@ final class StringsDa extends Strings {
   // fixer 50 (r131): no new trial is promised once one has started.
   @override
   String get gratisVoorJouProefAl =>
-      "Du har ingen solceller og betaler den samme pris hele dagen. Så er der intet at låse: alt i appen forbliver gratis. Får du solceller, billige timer eller timepriser, starter der ingen ny gratis prøveperiode. Din tidligere prøveperiode gælder stadig.";
+      "Du har ingen solceller og betaler den samme pris hele dagen. Så er der intet at låse op: alt i appen forbliver gratis. Får du solceller, billige timer eller timepriser, starter der ingen ny gratis prøveperiode. Din tidligere prøveperiode gælder stadig.";
 
   // Cluster delta (29 Nov 2026): A-11 H4, a picked file larger than the
   // limit says so.
@@ -8459,7 +8459,7 @@ final class StringsDa extends Strings {
       "Disse enheder aflæses via Modbus eller en anden grænseflade uden adgangskode. Den slår du eller din installatør selv til. Læs advarslen først.";
   @override
   String get koppelOpenWaarschuwing =>
-      "Læs dette, før du slår denne grænseflade til. Den har ingen adgangskode. Når den er slået til, kan enhver enhed på dit hjemmenetværk, også en gæsts eller en inficeret enhed, aflæse din enhed og nogle gange også styre den. Åbn ikke en port til denne enhed i din router. Slå grænsefladen fra igen, når du ikke bruger forbindelsen mere: Afbryd i SunMoment gør ikke det. I tvivl? Lad den være slået fra; appen virker også uden forbindelse.";
+      "Læs dette, før du slår denne grænseflade til. Den har ingen adgangskode. Når den er slået til, kan enhver enhed på dit hjemmenetværk, også en gæsts eller en inficeret enhed, aflæse din enhed og nogle gange også styre den. Åbn ikke en port til denne enhed i din router. Slå grænsefladen fra igen, når du ikke bruger forbindelsen mere: »Afbryd« i SunMoment gør det ikke. I tvivl? Lad den være slået fra; appen virker også uden forbindelse.";
   @override
   String get koppelOpenUit =>
       "Slå grænsefladen på din enhed fra igen, når du ikke bruger den mere.";
@@ -8477,7 +8477,7 @@ final class StringsDa extends Strings {
       "Appen læser kun; se dine garantibetingelser, hvis du er i tvivl.";
   @override
   String get koppelGarantieBosch =>
-      "Appen opretter én gang en adgangsnøgle på din gateway og sender ellers ingen indstillinger. Afbryd fjerner ikke nøglen fra gatewayen. Se dine garantibetingelser, hvis du er i tvivl.";
+      "Appen opretter én gang en adgangsnøgle på din gateway og sender ellers ingen indstillinger. »Afbryd« fjerner ikke nøglen fra gatewayen. Se dine garantibetingelser, hvis du er i tvivl.";
   @override
   String get koppelGarantieKostal =>
       "KOSTAL skriver, at ethvert misbrug bringer garantien til ophør.";

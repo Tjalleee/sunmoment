@@ -60,7 +60,7 @@ void main() {
       expect(bc.holdsIn(null), isTrue);
     });
 
-    test('Southern Nevada nets; its daily peaks count from 2027', () {
+    test('Southern Nevada nets; its daily peaks count from July 2027', () {
       final lv = _town('Las Vegas (Nevada)', 'US', 'US-NV');
       expect(lv.ruleTown, 'Las Vegas (Nevada)');
       withClock(Clock.fixed(DateTime(2026, 11, 29, 12)), () {
@@ -70,7 +70,13 @@ void main() {
         expect(lv.hasPeakCharge, isFalse);
         expect(_town('Reno', 'US', 'US-NV').savings.none, NoMoney.unknown);
       });
+      // 24 December 2026: the utility has asked to move the start from
+      // 1 January to 1 July 2027 (its statement of 14 December 2026; the
+      // regulator still has to agree). The rule follows the later day.
       withClock(Clock.fixed(DateTime(2027, 1, 1, 12)), () {
+        expect(lv.hasPeakCharge, isFalse);
+      });
+      withClock(Clock.fixed(DateTime(2027, 7, 1, 12)), () {
         expect(lv.peakChargeRule?.form, CapacityForm.dailyPeaks);
         expect(_town('Reno', 'US', 'US-NV').hasPeakCharge, isFalse);
       });

@@ -70,9 +70,13 @@ class Copy(unittest.TestCase):
         shutil.copy(os.path.join(src, a, "build.gradle.kts"),
                     os.path.join(self.app, a, "build.gradle.kts"))
         for part in ("main", "link"):
-            os.makedirs(os.path.join(self.app, a, "src", part, "res", "xml"))
+            for folder in ("xml", "xml-v26"):
+                os.makedirs(os.path.join(self.app, a, "src", part, "res",
+                                         folder))
             for rel in ("AndroidManifest.xml",
                         os.path.join("res", "xml",
+                                     "network_security_config.xml"),
+                        os.path.join("res", "xml-v26",
                                      "network_security_config.xml")):
                 shutil.copy(os.path.join(src, a, "src", part, rel),
                             os.path.join(self.app, a, "src", part, rel))
@@ -163,6 +167,33 @@ class Copy(unittest.TestCase):
                             for p in problems), problems)
         self.assertTrue(any("does not allow plain HTTP" in p
                             for p in problems), problems)
+
+    def test_every_android_version_folder_is_checked(self):
+        # Android 8.0 and later read res/xml-v26: plain HTTP there in the
+        # shop files, or none in the linking files, is as wrong as in
+        # res/xml.
+        edit(self.app, "android/app/src/main/res/xml-v26/"
+             "network_security_config.xml",
+             'cleartextTrafficPermitted="false"',
+             'cleartextTrafficPermitted="true"')
+        edit(self.app, "android/app/src/link/res/xml-v26/"
+             "network_security_config.xml",
+             'cleartextTrafficPermitted="true"',
+             'cleartextTrafficPermitted="false"')
+        problems = self.problems()
+        self.assertTrue(any("src/main network_security" in p and
+                            "res/xml-v26" in p for p in problems), problems)
+        self.assertTrue(any("does not allow plain HTTP" in p and
+                            "res/xml-v26" in p for p in problems), problems)
+
+    def test_a_version_folder_only_in_main_fails(self):
+        # Without the linking twin, the shop file of that folder would win
+        # on Android 8.0 and later, and a linked device could not be read.
+        os.remove(os.path.join(self.app, "android", "app", "src", "link",
+                               "res", "xml-v26",
+                               "network_security_config.xml"))
+        self.assertTrue(any("both need the same res/xml* folders" in p
+                            for p in self.problems()), self.problems())
 
     def test_a_bonjour_type_the_app_does_not_browse_fails(self):
         path = os.path.join(self.app, "ios", "koppelen", "local_network.json")

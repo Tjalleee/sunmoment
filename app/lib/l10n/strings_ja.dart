@@ -498,7 +498,7 @@ class StringsJa extends Strings {
   String get huisCodeVeld => '家族から届いたコード';
   @override
   String get huisCodeFout =>
-      'このコードは正しくありません。「$huisScan」をタップして、もう一台のスマートフォンのQRコードを読み取ってください。または、コード全体をコピーして「$huisPlakken」をタップしてください。';
+      'このコードは正しくありません。「$huisScan」をタップして、もう1台のスマートフォンのQRコードを読み取ってください。または、コード全体をコピーして「$huisPlakken」をタップしてください。';
   @override
   String get huisCodeEigen =>
       'これはこの端末自身のコードです。もう一方の端末のコードを入力してください。';
@@ -733,7 +733,7 @@ class StringsJa extends Strings {
   String get infoBatterijTitel => '家庭用蓄電池？プラグイン型蓄電池？';
   @override
   String get infoBatterij =>
-      '家庭用蓄電池：設置業者が配線する大きな蓄電池です（多くは5〜15kWh）。'
+      '家庭用蓄電池：施工業者が配線する大きな蓄電池です（多くは5〜15kWh）。'
       '日中の太陽光の電気を多くためられます。\n\n'
       'プラグイン型蓄電池：ご自身でコンセントにつなぐ小さめの蓄電池です（多くは1〜3kWh）。'
       '出力はふつう最大800Wです。何ワットまで認められるかは国によって異なります。\n\n'
@@ -741,7 +741,7 @@ class StringsJa extends Strings {
       'アプリにとっての違いは？家庭用蓄電池があれば、時間帯はそれほど重要ではありません。'
       '余った電気は蓄電池にためられます。プラグイン型蓄電池だけなら、時間帯を選ぶ価値は'
       'まだあります。食器洗い機や衣類乾燥機は、お湯や温風をつくるとき、蓄電池の出力より多くの電気を使うからです。\n\n'
-      '停電のときは？ バックアップ用の接続で設置された電池だけが家に電気を送れます。設置業者に確認してください。';
+      '停電のときは？バックアップ用の接続で設置された蓄電池だけが家に電気を送れます。施工業者に確認してください。';
   @override
   String get infoThuisTitel => 'なぜこの質問を？';
   @override
@@ -945,7 +945,7 @@ class StringsJa extends Strings {
       "これらの接続はアプリの新しいバージョンで作られたものです。変更するにはアプリを更新してください。";
   @override
   String get koppelModbusWaarschuwing =>
-      "Modbusをオンにする前にお読みください。Modbusにはパスワードがありません。オンの間は、家のネットワークにあるどの機器でも、来客の機器や感染した機器でも、パワコンを読み取ることができ、多くの機種では設定を変えることもできます。機器に「読み取り専用」があれば選んでください。ルーターでこの機器へのポートを開けないでください。充電器やエネルギー管理システムがすでにModbusを使っている場合は、先に施工業者に相談してください。接続を使わなくなったらModbusをオフに戻してください。SunMomentで接続を解除してもオフにはなりません。迷ったら？ オフのままにしてください。アプリは接続なしでも使えます。";
+      "Modbusをオンにする前にお読みください。Modbusにはパスワードがありません。オンの間は、家のネットワークにあるどの機器でも、来客の機器や感染した機器でも、パワコンを読み取ることができ、多くの機種では設定を変えることもできます。機器に「読み取り専用」があれば選んでください。ルーターでこの機器へのポートを開けないでください。充電器やエネルギー管理システムがすでにModbusを使っている場合は、先に施工業者に相談してください。接続を使わなくなったらModbusをオフに戻してください。SunMomentで接続を解除してもオフにはなりません。迷ったら？オフのままにしてください。アプリは接続なしでも使えます。";
   @override
   String get koppelModbusZelfAan =>
       "自分でオンにする";
@@ -1070,7 +1070,7 @@ class StringsJa extends Strings {
       '時間の設定は一度だけです。この時間はこの先数週間使えます。';
   @override
   String kanAltijdBij(String group) =>
-      '$instellingen → $group でいつでも変更できます。';
+      '$instellingen → $groupでいつでも変更できます。';
   @override
   String autoOchtend(String from, String to, int amps) =>
       '車：$fromから$toまで${amps}Aで充電できます。';
@@ -1179,7 +1179,7 @@ class StringsJa extends Strings {
       "提案：出力の60%、$watt。スマートメーターのない新しい設備は、多くの場合これ以上送電できません。異なる場合は変更してください。";
   @override
   String get netUrenTitel =>
-      "安いネット時間帯（§ 14a、モジュール3）";
+      "送配電料金が安い時間帯（§ 14a、モジュール3）";
   @override
   String get netUrenUitleg =>
       "ヒートポンプ、EV充電器、家庭用蓄電池向けに、送配電事業者の時間帯別ネットワーク料金がありますか？送配電事業者の料金表にある安い時間帯を入力してください。事業者ごとに異なり、アプリでは把握していません。";
@@ -1280,7 +1280,7 @@ class StringsJa extends Strings {
       "車：明日は充電できるほどの日差しがありません。都合のよいときに充電してください。";
   @override
   String accuRegelMorgen(String kwh, {String? tot, bool ochtend = false}) =>
-      "蓄電池：明日の夜 ${approxKwh(kwh)}${ochtend ? '、朝まで足ります' : tot == null ? '' : '、${approx(tot)}まで足ります'}";
+      "蓄電池：明日の夜${approxKwh(kwh)}${ochtend ? '、朝まで足ります' : tot == null ? '' : '、${approx(tot)}まで足ります'}";
   @override
   String accuRijMorgen(String name, String tijd) =>
       "$name：明日の夜$tijdから、蓄電池の電気で";
@@ -1356,7 +1356,7 @@ class StringsJa extends Strings {
   // GROUP-Z agent (cycle 3, angles 251–260; invalshoeken-groep-Z-2026-11.md).
   @override
   String get nieuwJuridisch =>
-      '利用規約またはプライバシーポリシーが変更されました。$instellingen → $grpHulp → $privacyBronnen で確認できます。';
+      '利用規約またはプライバシーポリシーが変更されました。$instellingen → $grpHulp → $privacyBronnenで確認できます。';
   // GROUP-W agent (cycle 3, angles 221–230; invalshoeken-groep-W-2026-11.md).
   @override
   String get koelkastKnop =>
@@ -1494,7 +1494,7 @@ class StringsJa extends Strings {
   ];
   @override
   List<String> get hulpVivo => const [
-    'SunMoment のアイコンを長押し → アプリ情報 → バッテリー → バッテリーの最適化 →「最適化しない」を選びます。',
+    'SunMomentのアイコンを長押し → アプリ情報 → バッテリー → バッテリーの最適化 →「最適化しない」を選びます。',
   ];
   // BACKLOG-UI agent (16 November 2026).
   @override
@@ -1626,7 +1626,7 @@ class StringsJa extends Strings {
       "今年の一覧はまだ公表されていません。それまでアプリは祝日を通常の平日として数えます。";
   @override
   String regelTarief(String naam) =>
-      "料金プラン $naam";
+      "料金プラン$naam";
   @override
   String regelNagekeken(String datum) =>
       "確認日：$datum";
@@ -1644,7 +1644,7 @@ class StringsJa extends Strings {
       "間違っていますか？";
   @override
   String regelFeedback(String id) =>
-      "ルール $id が間違っています。\n何が違いますか？\n公式の出典をご存じなら、リンクをここに貼ってください：\n";
+      "ルール$idが間違っています。\n何が違いますか？\n公式の出典をご存じなら、リンクをここに貼ってください：\n";
   @override
   String gemetenEigenZon(String kwh) =>
       "メーターが提案の時間帯に測定：自家発電の太陽光から$kwh。";
@@ -1672,7 +1672,7 @@ class StringsJa extends Strings {
   // RES-KOPPEL-2: brand steps and the sign switch.
   @override
   String get koppelStapShelly =>
-      "Shellyにパスワードを設定していますか？ その場合、今はアプリで読み取れません。パスワードはオンのままにしてください。";
+      "Shellyにパスワードを設定していますか？その場合、今はアプリで読み取れません。パスワードはオンのままにしてください。";
   @override
   String get koppelStapHuawei =>
       "HuaweiのドングルまたはパワコンでModbus TCPを有効にするよう、施工業者に頼んでください。このアプリは読み取るだけです。";
@@ -1837,7 +1837,7 @@ class StringsJa extends Strings {
       "家庭用蓄電池があったら？";
   @override
   String batterijCheckUitkomst(String size, String low, String high, int n) =>
-      "$size\u00A0kWhの蓄電池なら、今後$n日間、1日あたり約$low〜$high\u00A0kWhを蓄電池から家で使えます。";
+      "${size}kWhの蓄電池なら、今後$n日間、1日あたり約$low〜${high}kWhを蓄電池から家で使えます。";
   @override
   String get batterijCheckGeen =>
       "今後数日は、蓄電池を充電できるほど太陽の余りがありません。";
@@ -1853,7 +1853,7 @@ class StringsJa extends Strings {
       "充電と充電の間の走行距離（km）";
   @override
   String get autoVerbruikVeld =>
-      "車の電費（kWh/100\u00A0km、車の画面に表示）";
+      "車の電費（kWh/100km、車の画面に表示）";
   @override
   String get autoTweeAutos =>
       "1台の充電器で2台を充電する場合は、2台分を合計してください。";
@@ -1911,7 +1911,7 @@ class StringsJa extends Strings {
   // KOPPEL-2: brands over SunSpec/Victron/Zendure, the battery's time.
   @override
   String get koppelAndereSunSpec =>
-      "その他の SunSpec パワコン";
+      "その他のSunSpecパワコン";
   @override
   String get koppelStapSma =>
       "SMAパワコンのModbusをオンにするよう施工業者に頼んでください。そのあとはパスワードなしでアプリが読み取れます。ここにIPアドレスを入力します。";
@@ -1923,10 +1923,10 @@ class StringsJa extends Strings {
       "Modbus TCP（SunSpec）をオンにするよう施工業者に頼んでください。アプリは読み取るだけだと伝えてください。";
   @override
   String get koppelStapVictron =>
-      "Victron GX の画面で：Settings → Integrations → Modbus TCP Server → オン。選べる場合は読み取り専用を選んでください。";
+      "Victron GXの画面で：Settings → Integrations → Modbus TCP Server → オン。選べる場合は読み取り専用を選んでください。";
   @override
   String get koppelStapZendure =>
-      "Zendure アプリで HEMS を追加し、もう一度閉じてください。これでローカル API がオンになります。";
+      "ZendureアプリでHEMSを追加し、もう一度閉じてください。これでローカルAPIがオンになります。";
   @override
   String koppelGeluktBatterij(int pct) =>
       "成功：蓄電池はいま${percent(pct)}です。";
@@ -1957,7 +1957,7 @@ class StringsJa extends Strings {
       "IPアドレス";
   @override
   String get koppelIpHulp =>
-      "ルーターのアプリか機器の小さな画面に出ています。192.168.1.23 のような形です。";
+      "ルーターのアプリか機器の小さな画面に出ています。192.168.1.23のような形です。";
   @override
   String get koppelTest =>
       "テスト";
@@ -1981,7 +1981,7 @@ class StringsJa extends Strings {
       "Home Assistantのプロフィール → セキュリティで長期アクセストークンを作成し、下に貼り付けてください。Home AssistantのIPアドレスを入力してください（ポート8123）。アプリは、エネルギーダッシュボードと同じように電力網、ソーラーパネル、蓄電池を読み取ります。できれば管理者権限のない専用ユーザーを作ってください。";
   @override
   String get koppelStapYouless =>
-      "YouLessのIPアドレスを入力してください。ルーターで確認できます。アプリはクラウドを使わず、YouLess本体から電力を読み取ります。パスワードを設定していますか？ その場合はオフにしてください。アプリはログインしません。";
+      "YouLessのIPアドレスを入力してください。ルーターで確認できます。アプリはクラウドを使わず、YouLess本体から電力を読み取ります。パスワードを設定していますか？その場合はオフにしてください。アプリはログインしません。";
   @override
   String get koppelStapEsphome =>
       "SlimmeLezerなど、ESPHomeのP1リーダーのIPアドレスを入力してください。ESPHomeのWebサーバーをオンにしておく必要があります。SlimmeLezerでは最初からオンです。アプリは電力だけを読み取ります。";
@@ -1990,7 +1990,7 @@ class StringsJa extends Strings {
       "poweroptiのIPアドレスを入力し、その下にラベルの機器IDを入力してください。ローカル接続は、有料のpowerfox PROサービスとファームウェアv2.02.07以降でのみ使えます。";
   @override
   String get koppelStapWattwaechter =>
-      "WattWächterのIPアドレスを入力してください。APIセキュリティをオンにしていますか？ その場合は、Einstellungen → API-Sicherheitの読み取りトークンを下に貼り付けてください。電力が表示されないときは、先にメーターのPINロックを解除してください。";
+      "WattWächterのIPアドレスを入力してください。APIセキュリティをオンにしていますか？その場合は、Einstellungen → API-Sicherheitの読み取りトークンを下に貼り付けてください。電力が表示されないときは、先にメーターのPINロックを解除してください。";
   @override
   String get koppelStapSmaMeter =>
       "SMA Energy MeterまたはSunny Home ManagerのIPアドレスを入力してください。メーターは測定値を自分でネットワークに送信します。ルーターでマルチキャストを通す必要があります。";
@@ -2035,7 +2035,7 @@ class StringsJa extends Strings {
       "Sessy P1ドングルのIPアドレスと、ドングルに印刷されたユーザー名とパスワードを入力してください。アプリは買電と売電の量を読み取ります。";
   @override
   String get koppelStapFenecon =>
-      "FEMSのIPアドレスを入力してください。読み取り用インターフェースはFEMSに含まれています。ゲストパスワードを変更しましたか？ その場合は、新しいパスワードを下に入力してください。";
+      "FEMSのIPアドレスを入力してください。読み取り用インターフェースはFEMSに含まれています。ゲストパスワードを変更しましたか？その場合は、新しいパスワードを下に入力してください。";
   @override
   String get koppelStapIndevolt =>
       "Indevoltアプリでローカルインターフェース（HTTP）をオンにしてください。ここに蓄電池のIPアドレスを入力します。";
@@ -2188,13 +2188,13 @@ class StringsJa extends Strings {
       "ここにPVS5またはPVS6のIPアドレスを入力してください。ルーターで確認できます。下にPVSのシリアル番号を入力してください。SunStrong Connectアプリまたはラベルに記載されています。PVS6はファームウェア2025.06以降、PVS5は2025.11以降が必要です。アプリは読み取るだけです。";
   @override
   String get koppelWaaromSunStrong =>
-      "SunStrongは、PVSのローカルAPIのパスワードをシリアル番号から作ります。アプリはシリアル番号から自分でパスワードを求め、表示することはありません。このスマホの安全な保存領域に残るのはそのパスワードだけで、シリアル番号は残りません。";
+      "SunStrongは、PVSのローカルAPIのパスワードをシリアル番号から作ります。アプリはシリアル番号から自分でパスワードを求め、表示することはありません。このスマートフォンの安全な保存領域に残るのはそのパスワードだけで、シリアル番号は残りません。";
   @override
   String get koppelStapBosch =>
       "Bosch、Buderus、IVTのK 40 RF（MX400）、ファームウェア15.00.01以降で使えます。ここにゲートウェイのIPアドレスを入力してください。ルーターで確認できます。下にゲートウェイのラベルのLoginとPassを入力してください。ゲートウェイのWLANボタンとWirelessボタンを同時に1秒押し（ランプが青く点滅します）、5分以内に「テスト」をタップしてください。アプリは読み取るだけです。";
   @override
   String get koppelWaaromBosch =>
-      "Boschは一度だけ、ラベルのLoginとPassとボタンの操作を求めます。これでゲートウェイに手が届くことを示します。アプリはラベルのパスワードをトークンの取得に一度だけ使い、保存しません。このスマホの安全な保存領域に残るのはトークンだけです。";
+      "Boschは一度だけ、ラベルのLoginとPassとボタンの操作を求めます。これでゲートウェイに手が届くことを示します。アプリはラベルのパスワードをトークンの取得に一度だけ使い、保存しません。このスマートフォンの安全な保存領域に残るのはトークンだけです。";
   @override
   String get koppelKlaarSerienummer =>
       "用意するもの：IPアドレスとPVSのシリアル番号。";
@@ -2251,7 +2251,7 @@ class StringsJa extends Strings {
       "Wi-Fi内のGXとの接続がうまくいかないときや、外出中のときは、VRMでaccess tokenを作成して下に貼り付けてください。アプリは読み取るだけで、多くても1分に1回です。";
   @override
   String koppelWaaromCloud(String merk) =>
-      "データは$merkのサーバーからこのスマホへ、あなた自身のキーで直接届きます。間に私たちのサーバーはありません。キーはこのスマホの安全な保存領域にだけ保存されます。やめたいときは、ここで接続を解除するか、$merkのアカウントでキーを削除してください。";
+      "データは$merkのサーバーからこのスマートフォンへ、あなた自身のキーで直接届きます。間に私たちのサーバーはありません。キーはこのスマートフォンの安全な保存領域にだけ保存されます。やめたいときは、ここで接続を解除するか、$merkのアカウントでキーを削除してください。";
   @override
   String koppelKlaarCloud(String merk) =>
       "用意するもの：$merkの自分のアカウントで自分で作るキー。";
@@ -2281,13 +2281,13 @@ class StringsJa extends Strings {
       "インターネット経由";
   @override
   String koppelCloudSleutelIntrekken(String merk) =>
-      "キーはこのスマホから消去しました。$merkのアカウントでも削除してください。";
+      "キーはこのスマートフォンから消去しました。$merkのアカウントでも削除してください。";
   @override
   String get koppelOntkoppelVraag =>
       "接続を解除しますか？";
   @override
   String get koppelOntkoppelUitleg =>
-      "アプリは読み取りをやめ、このスマホからキーまたはパスワードを消去します。あとでまた接続できます。";
+      "アプリは読み取りをやめ、このスマートフォンからキーまたはパスワードを消去します。あとでまた接続できます。";
   @override
   String get koppelOntkoppelUitlegZonderSleutel =>
       "アプリは読み取りをやめます。あとでまた接続できます。";
@@ -2350,7 +2350,7 @@ class StringsJa extends Strings {
       "なぜ？";
   @override
   String get eigenPrijsWaaromTekst =>
-      "料金はTibberからこのスマートフォンに直接届きます。間に当社のサーバーはありません。ログイン情報はこのスマートフォンに暗号化して保存されます。やめたいときは、ここで「接続を解除」をタップしてください。アプリがログイン情報と料金を削除します。連携キーの暗号化バックアップをオンにすると、ログイン情報もあなたのパスフレーズで暗号化してバックアップに含めます。許可を完全に取り消すには、Tibberのアカウントで行ってください。";
+      "料金はTibberからこのスマートフォンに直接届きます。間に私たちのサーバーはありません。ログイン情報はこのスマートフォンに暗号化して保存されます。やめたいときは、ここで「接続を解除」をタップしてください。アプリがログイン情報と料金を削除します。連携キーの暗号化バックアップをオンにすると、ログイン情報もあなたのパスフレーズで暗号化してバックアップに含めます。許可を完全に取り消すには、Tibberのアカウントで行ってください。";
   @override
   String get eigenPrijsInloggen =>
       "Tibberにログイン";
@@ -2446,7 +2446,7 @@ class StringsJa extends Strings {
       "トークン";
   @override
   String get koppelSleutelHulp =>
-      "このスマホの安全な保存領域にだけ保存されます。";
+      "このスマートフォンの安全な保存領域にだけ保存されます。";
   @override
   String get koppelApparaatId =>
       "機器ID";
@@ -2482,7 +2482,7 @@ class StringsJa extends Strings {
       "HomeWizardアプリで、P1メーターのローカルAPIをオンにしてください。";
   @override
   String get koppelStapFronius =>
-      "Fronius GEN24 をお使いですか？パワコンのWebページを開き、Communication → Solar API でオンにしてください。できない場合は施工業者に聞いてください。";
+      "Fronius GEN24をお使いですか？パワコンのWebページを開き、Communication → Solar APIでオンにしてください。できない場合は施工業者に聞いてください。";
   @override
   String get koppelApiUit =>
       "ローカルAPIがまだオフです。";
@@ -2491,7 +2491,7 @@ class StringsJa extends Strings {
       "接続できません。自宅のWi-Fiにつながっていますか？";
   @override
   String get koppelToestemming =>
-      "アプリにローカルネットワークへのアクセスを許可していますか？設定 → SunMoment で「ローカルネットワーク」をオンにしてください。";
+      "アプリにローカルネットワークへのアクセスを許可していますか？設定 → SunMomentで「ローカルネットワーク」をオンにしてください。";
   @override
   String get koppelOnbekend =>
       "この機器から、アプリが認識できない応答が返ってきました。選んだメーカーは合っていますか？合っていれば、下のテストレポートを送ってください。";
@@ -2506,13 +2506,13 @@ class StringsJa extends Strings {
       'デバイスは応答していますが、今はほかのアプリが読み取っています。1分後にもう一度お試しください。';
   @override
   String get amKoppelMeterPin =>
-      'WattWächterはまだメーターから電力の値を受け取っていません。メーターの光ポートに付いていますか？ それでも何も出ない場合は、まずメーターのPINを解除してください。';
+      'WattWächterはまだメーターから電力の値を受け取っていません。メーターの光ポートに付いていますか？それでも何も出ない場合は、まずメーターのPINを解除してください。';
   @override
   String get amKoppelEsphomeNamen =>
       'ESPHomeリーダーに「Power Consumed」と「Power Produced」という名前のセンサーがありません。アプリはSlimmeLezerと同じこの名前だけを読み取ります。';
   @override
   String get amKoppelLocalNaam =>
-      '名前ではうまくいきませんか？ その場合はIPアドレスを入力してください。ルーターで確認できます。';
+      '名前ではうまくいきませんか？その場合はIPアドレスを入力してください。ルーターで確認できます。';
   @override
   String get amKoppelShellyGeenEm =>
       'このShellyには、アプリが読み取るエネルギーメーターがありません。アプリが読み取るのはShelly Pro 3EM、Pro EM、EM Gen3です。';
@@ -2531,19 +2531,19 @@ class StringsJa extends Strings {
   // WITGOED (21 Dec 2026): Home Connect (devices/home_connect.dart).
   @override
   String get hcTitel =>
-      "Home Connect で家電を連携（ベータ版）";
+      "Home Connectで家電を連携（ベータ版）";
   @override
   String get hcUitleg =>
-      "Bosch、Siemens、Neff、Gaggenau、Constructa 向け。洗濯機・乾燥機・食器洗い機がいつ終わるかをアプリが確認します。";
+      "Bosch、Siemens、Neff、Gaggenau、Constructa向け。洗濯機・乾燥機・食器洗い機がいつ終わるかをアプリが確認します。";
   @override
   String get hcWaarom =>
-      "ブラウザで Home Connect 自身のページにログインします。アプリがパスワードを見ることはありません。鍵はこのスマートフォンに残ります。連携キーの暗号化バックアップをオンにした場合だけ、あなたのパスフレーズで暗号化してバックアップに含めます。アプリが何かを始めるのは、あなたがタップしたときだけです。";
+      "ブラウザでHome Connect自身のページにログインします。アプリがパスワードを見ることはありません。鍵はこのスマートフォンに残ります。連携キーの暗号化バックアップをオンにした場合だけ、あなたのパスフレーズで暗号化してバックアップに含めます。アプリが何かを始めるのは、あなたがタップしたときだけです。";
   @override
   String get hcKoppel =>
-      "Home Connect と連携";
+      "Home Connectと連携";
   @override
   String get hcCodeUitleg =>
-      "Home Connect のページでログインしてください。コードを求められたら、このコードを入力してください：";
+      "Home Connectのページでログインしてください。コードを求められたら、このコードを入力してください：";
   @override
   String get hcOpenPagina =>
       "ページを開く";
@@ -2561,10 +2561,10 @@ class StringsJa extends Strings {
       "許可されませんでした。何も連携していません。";
   @override
   String get hcGekoppeld =>
-      "Home Connect と連携しました。";
+      "Home Connectと連携しました。";
   @override
   String get hcGeenMachines =>
-      "Home Connect に洗濯機・乾燥機・食器洗い機が表示されません。";
+      "Home Connectに洗濯機・乾燥機・食器洗い機が表示されません。";
   @override
   String get hcKiesMachine =>
       "これはどの機械ですか？";
@@ -2573,19 +2573,19 @@ class StringsJa extends Strings {
       "まだ選んでいません。タップして選んでください。";
   @override
   String get hcOntkoppelVraag =>
-      "Home Connect の鍵をこのスマートフォンから削除します。機械には何も影響しません。あなたが与えた許可は、Home Connect 側で取り消すまで有効なままです。";
+      "Home Connectの鍵をこのスマートフォンから削除します。機械には何も影響しません。あなたが与えた許可は、Home Connect側で取り消すまで有効なままです。";
   @override
   String hcKlaarOm(String tijd) =>
-      "$tijd に終了（機械の表示）";
+      "$tijdに終了（機械の表示）";
   @override
   String hcStartOm(String tijd) =>
-      "$tijd に開始（機械の表示）";
+      "$tijdに開始（機械の表示）";
   @override
   String hcNaAdvies(String duur) =>
-      "アドバイスより $duur 遅いです。";
+      "アドバイスより$duur遅いです。";
   @override
   String hcVoorAdvies(String duur) =>
-      "アドバイスより $duur 早いです。";
+      "アドバイスより$duur早いです。";
   @override
   String get hcZoalsAdvies =>
       "アドバイスどおりです。";
@@ -2603,22 +2603,22 @@ class StringsJa extends Strings {
       "機械を設定しますか？";
   @override
   String hcBevestigEind(String tijd) =>
-      "選んだプログラムを後で開始し、$tijd に終わります。";
+      "選んだプログラムを後で開始し、$tijdに終わります。";
   @override
   String hcBevestigStart(String tijd) =>
-      "食器洗い機は選んだプログラムを $tijd に開始します。";
+      "食器洗い機は選んだプログラムを$tijdに開始します。";
   @override
   String get hcInstellen =>
       "設定";
   @override
   String get hcNietVerbonden =>
-      "機械は今 Home Connect に接続されていません。";
+      "機械は今Home Connectに接続されていません。";
   @override
   String get hcBedieningUit =>
       "機械で遠隔操作をオンにしてください。";
   @override
   String get hcStartUit =>
-      "機械で遠隔スタートをオンにしてください。約24\u00A0時間オンのままです。";
+      "機械で遠隔スタートをオンにしてください。約24時間オンのままです。";
   @override
   String get hcLokaalBezig =>
       "今、機械のボタンで操作中です。少し後でもう一度お試しください。";
@@ -2633,13 +2633,13 @@ class StringsJa extends Strings {
       "完了しました。機械を設定しました。";
   @override
   String hcFout(String tekst) =>
-      "Home Connect のメッセージ：$tekst";
+      "Home Connectのメッセージ：$tekst";
   @override
   String get hcNietBereikbaar =>
-      "Home Connect に今つながりません。後でもう一度お試しください。";
+      "Home Connectに今つながりません。後でもう一度お試しください。";
   @override
   String get hcOpnieuwKoppelen =>
-      "連携が使えなくなりました。Home Connect ともう一度連携してください。";
+      "連携が使えなくなりました。Home Connectともう一度連携してください。";
   @override
   String get hcVernieuw =>
       "もう一度読み込む";
@@ -2654,10 +2654,10 @@ class StringsJa extends Strings {
       "機械はまだ開始時刻を知らせていません。機械で時刻が設定されているか確認してください。";
   @override
   String get hcNietInAccount =>
-      "この機械はもう Home Connect のアカウントにありません。";
+      "この機械はもうHome Connectのアカウントにありません。";
   @override
   String hcVoegEerstToe(String machines) =>
-      "Home Connect にあるもの：$machines。先にアプリの機器に追加してください。";
+      "Home Connectにあるもの：$machines。先にアプリの機器に追加してください。";
   @override
   String get hcOpslagSlot =>
       "スマートフォンの安全な保存領域を今は読み取れません。スマートフォンのロックを解除して、もう一度お試しください。";
@@ -2669,7 +2669,7 @@ class StringsJa extends Strings {
       "Home Connect：洗濯機・乾燥機・食器洗い機（テスト版のみ）";
   @override
   String get onlineStuurtHomeConnect =>
-      "送信：Home Connect の鍵と、設定したときの時刻。";
+      "送信：Home Connectの鍵と、設定したときの時刻。";
   @override
   String liveOver(String kw) =>
       "いま${kw}kW余っています。何かを動かすなら今がチャンスです。";
@@ -2682,10 +2682,10 @@ class StringsJa extends Strings {
   // Owner, 19 Dec 2026: the car chargers read through evcc.
   @override
   String liveAutoLaadt(String kw) =>
-      "車は今 $kw\u00A0kW で充電中です。";
+      "車は今${kw}kWで充電中です。";
   @override
   String liveAutosLaden(String kw) =>
-      "車は今あわせて $kw\u00A0kW で充電中です。";
+      "車は今あわせて${kw}kWで充電中です。";
   @override
   String get liveAutoDuurUur =>
       "この充電はいま電力網からで、高い時間帯です。";
@@ -2694,7 +2694,7 @@ class StringsJa extends Strings {
       "いまはパネルの発電が予想よりかなり少なめです。できれば待ちましょう。";
   @override
   String warmtepompNuGemeten(String kw) =>
-      "いまの実測：$kw\u00A0kW。";
+      "いまの実測：${kw}kW。";
   @override
   String liveBatterij(int pct) =>
       "蓄電池は${percent(pct)}です。";
@@ -2797,7 +2797,7 @@ class StringsJa extends Strings {
       "一部のみ計測";
   @override
   String grafiekZelfGebruikt(String pct) =>
-      "自家消費 $pct";
+      "自家消費$pct";
   @override
   String get grafiekGemiddeldPerDag =>
       "1日平均";
@@ -2857,7 +2857,7 @@ class StringsJa extends Strings {
   @override
   String get prijsRestVlak => "今日はもう時間帯で差はありません。";
   @override
-  String prijsMorgenGoedkoop(String venster) => "明日は安い時間：$venster";
+  String prijsMorgenGoedkoop(String venster) => "明日は安い時間：$venster。";
   @override
   String get geenWeerbericht => "天気予報がありません";
   @override
@@ -2944,14 +2944,14 @@ class StringsJa extends Strings {
       "太陽光の電気はすべて売られます。家で使う電気は電力会社から来ます。電気代にとって時間帯は関係ありません。";
   @override
   String zonNettoLiever({String? rond}) =>
-      "ここでは、電気を売るほうが、電力会社から買う電気の料金より得になります。家電は、パネルに日が当たっていないとき、たとえば日没後${rond == null ? '' : '（$rond ごろ）'}に動かすのがおすすめです。";
+      "ここでは、電気を売るほうが、電力会社から買う電気の料金より得になります。家電は、パネルに日が当たっていないとき、たとえば日没後${rond == null ? '' : '（$rondごろ）'}に動かすのがおすすめです。";
   @override
   String get widgetNaZonsondergang => '日没後がおすすめ';
   @override
   String autoMorgenZon(String kwh) =>
       "明日は太陽光で車に約${kwh}kWh入ります。今夜は、明日の朝に必要な分だけ充電してください。";
   @override
-  String kleinApparaat(String id) => switch (id) { 'ebike' => "電動自転車", 'laptop' => "ノートパソコン", 'phone' => "スマホやモバイルバッテリー", 'tools' => "電動工具のバッテリー", 'mower' => "ロボット芝刈り機", _ => id };
+  String kleinApparaat(String id) => switch (id) { 'ebike' => "電動自転車", 'laptop' => "ノートパソコン", 'phone' => "スマートフォンやモバイルバッテリー", 'tools' => "電動工具のバッテリー", 'mower' => "ロボット芝刈り機", _ => id };
   @override
   String get kleineApparatenVraag => "太陽光で充電したいものは？";
   @override
@@ -2960,7 +2960,7 @@ class StringsJa extends Strings {
   String kleinApparaatWatt(int lo, int hi) => approx('$lo–${watt(hi)}');
   @override
   String kleineApparatenMoment(String van, String tot, List<String> namen) =>
-      "$van〜$totはパネルの発電で足ります: ${namen.join('、')}。";
+      "$van〜$totはパネルの発電で足ります：${namen.join('、')}。";
   @override
   String get balkonsetKnop => "ベランダ用パネル";
   @override
@@ -3004,7 +3004,7 @@ class StringsJa extends Strings {
   @override
   String get kanaalDagUitleg => '家電にいちばんよい時間';
   @override
-  String get stilVraag => '通知が開かれていなかったため、アプリはしばらく通知を止めていました。お出かけでしたか？';
+  String get stilVraag => 'しばらくアプリを開いていなかったため、アプリは通知を止めていました。お出かけでしたか？';
   @override
   String get stilTerug => 'はい、戻りました';
   @override
@@ -3064,7 +3064,7 @@ class StringsJa extends Strings {
       "$jaar年まではネットメータリング（相殺）が続きます。それまでは、時間帯を変えても電気代はあまり変わりません。その後：$kop。";
   @override
   String tariefTerugSaldeert(int jaar) =>
-      "$jaar年まではネットメータリング（相殺）が続きます。売電単価の欄には、送り返した電気1kWhあたりに電力会社が支払う金額を入力してください。$jaar年から計算に使われます。わからない場合は空欄のままにしてください。";
+      "$jaar年まではネットメータリング（相殺）が続きます。「$tariefTerugKort」の欄には、送り返した電気1kWhあたりに電力会社が支払う金額を入力してください。$jaar年から計算に使われます。わからない場合は空欄のままにしてください。";
   @override
   String gebruiktKwh(String kwh) =>
       "${approxStart(withKwh(kwh))}を使用";
@@ -3147,7 +3147,7 @@ class StringsJa extends Strings {
   // R5-A (owner, 13 November 2026): money back within 14 days.
   @override
   String get geldTerugAndroid =>
-      "$instellingen → $grpHulp → $feedbackTitel からご連絡ください。";
+      "$instellingen → $grpHulp → $feedbackTitelからご連絡ください。";
   // R4-A (review 6, deferred from round 3: §11.12, §2.5, §13.6, §3.6, §2.13).
   @override
   String get bekijkVolledig =>
@@ -3214,7 +3214,7 @@ class StringsJa extends Strings {
   // R3-F begin (review 6 round 3: §11.14, §13.4, §13.5, §13.7, §22.9).
   @override
   String get feedbackIdeeSjabloon =>
-      "欲しい機能（かっこの中に x を入れてください）：\n[ ] 自分の国の1時間ごとの電気料金（市場連動型）\n[ ] 家庭用蓄電池を電力網から充電\n[ ] その他：\n";
+      "欲しい機能（かっこの中にxを入れてください）：\n[ ] 自分の国の1時間ごとの電気料金（市場連動型）\n[ ] 家庭用蓄電池を電力網から充電\n[ ] その他：\n";
   @override
   String get huisNogEenTelefoon =>
       "スマートフォンをもう1台つなげる";
@@ -3319,7 +3319,7 @@ class StringsJa extends Strings {
   // home battery, off-grid, balcony set, the assumptions screen.
   @override
   String accuRegel(String kwh, {String? tot, bool ochtend = false}) =>
-      "蓄電池：今夜 ${approxKwh(kwh)}${ochtend ? '、朝まで足ります' : tot == null ? '' : '、${approx(tot)}まで足ります'}";
+      "蓄電池：今夜${approxKwh(kwh)}${ochtend ? '、朝まで足ります' : tot == null ? '' : '、${approx(tot)}まで足ります'}";
   @override
   String accuVolRond(String tijd) =>
       "蓄電池は$tijdごろ満充電になります。その後、太陽光の電気は電力網へ流れます。家電を使うのに最適な時間です。";
@@ -3578,13 +3578,13 @@ class StringsJa extends Strings {
       "アプリを開いている間、つないだ機器は自宅のネットワーク内で読み取ります。インターネットは通らないので、この一覧には出ません。";
   @override
   String batterijKort(String? kwh) =>
-      kwh == null ? "蓄電池" : "蓄電池 ${withKwh(kwh)}";
+      kwh == null ? "蓄電池" : "蓄電池${withKwh(kwh)}";
   @override
   String get ogTegelLeeg =>
       "空";
   @override
   String ogTegelLaagst(int pct) =>
-      "最低 ${approxPercent(pct)}";
+      "最低${approxPercent(pct)}";
   @override
   String ogTegelRond(String tijd) =>
       "$tijdごろ";
@@ -3725,7 +3725,7 @@ class StringsJa extends Strings {
       "いいえ、通知は不要";
   @override
   String get meldingenLaterAan =>
-      "$instellingen → $grpMeldingenThuis でいつでもオンにできます。";
+      "$instellingen → $grpMeldingenThuisでいつでもオンにできます。";
   @override
   String get meldingHerkansing =>
       "これを朝に通知でお知らせしますか？";
@@ -3789,7 +3789,7 @@ class StringsJa extends Strings {
       "購入$paid・売電$back・手数料$cost";
   @override
   String warmtepompKort(String kw) =>
-      "ヒートポンプ：$kw\u00A0kW";
+      "ヒートポンプ：${kw}kW";
   // r5-e (review 5)
   @override
   String get allInNettarief =>
@@ -3865,13 +3865,13 @@ class StringsJa extends Strings {
   String get accuBruikbaar =>
       "使える割合";
   @override
-  String get accuRendement => "充放電効率(仕様書の値)";
+  String get accuRendement => "充放電効率（仕様書の値）";
   @override
   String get accuVermogen =>
       "充電・放電の上限";
   @override
   String accuStandaard(String v) =>
-      "わからなければ、このままで大丈夫です。アプリは $v で計算します。";
+      "わからなければ、このままで大丈夫です。アプリは$vで計算します。";
   @override
   String get accuStandVraag =>
       "今どのくらい充電されていますか？";
@@ -3883,7 +3883,7 @@ class StringsJa extends Strings {
       "アプリの蓄電池の推定方法";
   @override
   String accuUitleg(int rt, String avondKw, String nachtKw) =>
-      "アプリは30分ごとに計算します。\n\n蓄電池は、家と予定した家電が使わない太陽の電気だけで、設定した速さまで充電されます。日が出ていないときは家に電気を送ります：夜は${avondKw}kW、深夜は${nachtKw}kW（アプリが決めた値）。入れた電気のうち約${percent(rt)}が戻ります。この数値は1社のものです（Tesla Powerwall 3、データシート 2023）。お使いの蓄電池では違うことがあります。残量がわからないときは前日の見積もり、それもなければ「深夜0時に空」とします。すべて見積もりです。";
+      "アプリは30分ごとに計算します。\n\n蓄電池は、家と予定した家電が使わない太陽の電気だけで、設定した速さまで充電されます。日が出ていないときは家に電気を送ります：夜は${avondKw}kW、深夜は${nachtKw}kW（アプリが決めた値）。入れた電気のうち約${percent(rt)}が戻ります。この数値は1社のものです（Tesla Powerwall 3、2023年のデータシート）。お使いの蓄電池では違うことがあります。残量がわからないときは前日の見積もり、それもなければ「深夜0時に空」とします。すべて見積もりです。";
   @override
   String accuTot(String tijd) =>
       "$tijdごろまで足ります。";
@@ -3970,10 +3970,10 @@ class StringsJa extends Strings {
       'アプリが本当にお役に立てるようになったので、今日から$dagen日間の無料体験が始まりました。少し試してみただけでしたか？$proberen日以内に設定を元に戻せば、この無料体験はカウントされません。これは1回だけできます。';
   @override
   String avondNachtStil(String van, String tot) =>
-      '$van〜$totは予定を入れない設定です。そのため、このお知らせは届きません。夜には何も予定しないからです。';
+      '「$stilleUrenTitel」がオンです（$van〜$tot）。そのため、このお知らせは届きません。夜には何も予定しないからです。';
   @override
   String avondNachtBuitenStil(String van, String tot) =>
-      '$van〜$totは予定を入れない設定です。このお知らせは、その時間外の安い夜についてだけ届きます。';
+      '「$stilleUrenTitel」がオンです（$van〜$tot）。このお知らせは、その時間外の安い夜についてだけ届きます。';
   @override
   String get stilleUrenAuto => '車には適用されません。車は静かに充電します。';
   @override
@@ -3984,7 +3984,7 @@ class StringsJa extends Strings {
       ? (isToday
           ? '今日はヒートポンプが太陽の電気を自分で使います（約${kw}kW）。家電に回る分はほとんど残りません。'
           : '明日はヒートポンプが太陽の電気を自分で使います（約${kw}kW）。家電に回る分はほとんど残りません。')
-      : 'ヒートポンプが日中に太陽の電気を約$kw\u00A0kW使います。時間はそれを考慮しています。';
+      : 'ヒートポンプが日中に太陽の電気を約${kw}kW使います。時間はそれを考慮しています。';
   // r5-c (review 5)
   @override
   String get huisAnderHuisAan =>
@@ -4006,7 +4006,7 @@ class StringsJa extends Strings {
       "家族が設定を変えました。引き継ぎますか？";
   @override
   String huisgenootEigenAnders(String wat) =>
-      'この電話では別の設定：$wat。引き継ぐと、これも置き換わります。';
+      'このスマートフォンでは別の設定：$wat。引き継ぐと、これも置き換わります。';
   @override
   String get huisgenootBekijken =>
       "見る";
@@ -4119,7 +4119,7 @@ class StringsJa extends Strings {
       "その日のバッテリーが一番減ったときに+${kwh}kWhとして数えます。数値はご自身で入力したものです。";
   @override
   String ogGenerator(String kwh) =>
-      "発電機：+$kwh\u00A0kWh";
+      "発電機：+${kwh}kWh";
   @override
   String get ogInProcent =>
       "%で";
@@ -4143,10 +4143,10 @@ class StringsJa extends Strings {
       "記録を表で書き出す（CSV）";
   @override
   String get fooiUitleg =>
-      "チップは、天気・電気料金・同居人との共有のためのサーバー代と、GitHubなど開発そのものの費用に充てられます。そのおかげで、SunMomentは広告もアカウントもなく、支払えない人も無料で使えます。チップは任意です。チップを贈っても、使える機能は増えません。";
+      "チップは、天気・電気料金・家族との共有のためのサーバー代と、GitHubなど開発そのものの費用に充てられます。そのおかげで、SunMomentは広告もアカウントもなく、支払えない人も無料で使えます。チップは任意です。チップを贈っても、使える機能は増えません。";
   @override
   String fooiKnop(String prijs) =>
-      "チップ $prijs";
+      "チップ$prijs";
   @override
   String get fooiDank =>
       "チップをありがとうございます。";
@@ -4228,7 +4228,7 @@ class StringsJa extends Strings {
       "これはパネルの発電量です。節約になるのは、その時に家で使う分だけです。残りは多くの場合、対価なしで電力網に流れます。";
   @override
   String get balkonNietOpgeslagen =>
-      "これはkWhでの推定です。何も保存されていません。アプリは日陰のないバルコニーとして計算します。日陰があると、これより少なくなります。";
+      "これはkWhでの推定です。何も保存されていません。アプリは日陰のないベランダとして計算します。日陰があると、これより少なくなります。";
   @override
   String get stroomkaartTitel =>
       "時間ごとの料金";
@@ -4266,7 +4266,7 @@ class StringsJa extends Strings {
       "家族の設定を引き継ぎますか？";
   @override
   String get huisInstellingenUitleg =>
-      "場所、屋根、機器、タイマー、契約と料金、送配電会社、車がもう一台のスマートフォンと同じになります。通知、言語、「$grpThuisWeg」、購入、つながりはそのままです。";
+      "場所、屋根、機器、タイマー、契約と料金、送配電会社、車がもう1台のスマートフォンと同じになります。通知、言語、「$grpThuisWeg」、購入、つながりはそのままです。";
   @override
   String get huisInstellingenKnop =>
       "引き継ぐ";
@@ -4282,7 +4282,7 @@ class StringsJa extends Strings {
   // Finding 25 (kShareSettingsChoice, off): the switch for the above.
   @override
   String get huisInstellingenDelenAan =>
-      "設定を同居人と共有する";
+      "設定を家族と共有する";
   @override
   String wegVanTot(String van, String tot) =>
       "留守：$van〜$tot";
@@ -4307,7 +4307,7 @@ class StringsJa extends Strings {
       '暖房用ヒートポンプ';
   @override
   String warmtepompKw(String kw) =>
-      '冬の日中に約$kw\u00A0kW';
+      '冬の日中に約${kw}kW';
   @override
   String get warmtepompInfo =>
       '目安です。冬はヒートポンプが日中も電気を使います。その電気はまずヒートポンプに回るため、家電に使える太陽の電気が減ります。暖かめの日は少なめに、暑い日はゼロとして計算します。日中にどれくらい使うかは、ヒートポンプのアプリで確認できるかもしれません。お湯の分はここに含めないでください。それは温水器のところで聞きます。';
@@ -4407,8 +4407,8 @@ class StringsJa extends Strings {
       "すべて無料でお使いいただけます";
   @override
   String gratisVoorJou(int dagen, {bool zelf = false}) => zelf
-      ? "ソーラーパネルがなく、1日中同じ電気料金です。この場合、制限する機能はなく、アプリはすべて無料のままです。パネル、安い時間帯、1時間ごとに変わる料金が加わったら、$dagen日間の無料体験をここからご自身で始められます。"
-      : "ソーラーパネルがなく、1日中同じ電気料金です。この場合、制限する機能はなく、アプリはすべて無料のままです。パネル、安い時間帯、1時間ごとに変わる料金が加わったら、そのときに$dagen日間の無料体験が始まります。";
+      ? "ソーラーパネルがなく、1日中同じ電気料金です。この場合、ロックを解除するものはなく、アプリはすべて無料のままです。パネル、安い時間帯、1時間ごとに変わる料金が加わったら、$dagen日間の無料体験をここからご自身で始められます。"
+      : "ソーラーパネルがなく、1日中同じ電気料金です。この場合、ロックを解除するものはなく、アプリはすべて無料のままです。パネル、安い時間帯、1時間ごとに変わる料金が加わったら、そのときに$dagen日間の無料体験が始まります。";
   @override
   String get koopMens =>
       "購入代金は天気予報の費用にあてられ、広告なし・SunMomentのアカウント不要のアプリを支えています。";
@@ -4498,7 +4498,7 @@ class StringsJa extends Strings {
       '1回の運転で電気をどれくらい使いますか？';
   @override
   String kwhStandaard(String v) =>
-      'わからない場合は $v のままにしてください。';
+      'わからない場合は$vのままにしてください。';
   @override
   String get drogerSoortVraag =>
       '乾燥機の種類は？';
@@ -4698,13 +4698,13 @@ class StringsJa extends Strings {
   String autoGoedkoop(String from, String to, {String? kwh}) =>
       kwh == null
           ? '車：$from〜$toに充電してください。電気がいちばん安い時間です。'
-          : '車：$from〜$toに充電してください（$kwh\u00A0kWh）。電気がいちばん安い時間です。';
+          : '車：$from〜$toに充電してください（${kwh}kWh）。電気がいちばん安い時間です。';
   @override
   String autoTeKort(String from, String to, String kwh) =>
-      '車：$toまでに$kwh\u00A0kWh充電する時間が足りません。$from〜$toに充電してください。';
+      '車：$toまでに${kwh}kWh充電する時間が足りません。$from〜$toに充電してください。';
   @override
   String autoTeKortPast(String fits, String waar) =>
-      'この時間で入るのは約$fits\u00A0kWhです。もっと充電したい場合は、$waarで、満充電にする時刻を遅くしてください。';
+      'この時間で入るのは約${fits}kWhです。もっと充電したい場合は、$waarで、満充電にする時刻を遅くしてください。';
   // top10-c
   @override
   String get feedbackZin =>
@@ -4723,10 +4723,10 @@ class StringsJa extends Strings {
       '共有するのはこの画像です。名前や地域は入っていません。';
   @override
   String get deelOpPlay =>
-      'SunMoment ・ Google Play';
+      'SunMoment・Google Play';
   @override
   String get deelInAppStore =>
-      'SunMoment ・ App Store';
+      'SunMoment・App Store';
   @override
   String get weerdataKortZonder =>
       '天気：DWD（CC BY 4.0）。';
@@ -4994,7 +4994,7 @@ class StringsJa extends Strings {
       'バッテリー：一日の始めに約${begin}kWh、終わりに約${eind}kWh。';
   @override
   String ogSomKrap(String reserve) =>
-      '「きびしい」とは、バッテリーが予備（約${reserve}kWh）を下回るか、空になることです。';
+      '「きびしい」とは、1日の終わりにバッテリーが約${reserve}kWhを下回るか、空になることです。この量はアプリ自身が予備として残します。';
   @override
   String get taalLandWijzig => '変更';
   @override
@@ -5032,16 +5032,16 @@ class StringsJa extends Strings {
       '太陽光パネルの発電が家電には足りません。';
   @override
   String get huisQrUitleg =>
-      '近くにいますか？もう一台のスマートフォンでこのコードを読み取ってください：「コードを持っている」→「コードを読み取る」。';
+      '近くにいますか？もう1台のスマートフォンでこのコードを読み取ってください：「コードを持っている」→「コードを読み取る」。';
   @override
   String get huisQrLabel =>
-      'QRコードで表示したコード。もう一台のスマートフォンで読み取ってください';
+      'QRコードで表示したコード。もう1台のスマートフォンで読み取ってください';
   @override
   String get huisScan =>
       'コードを読み取る';
   @override
   String get huisScanUitleg =>
-      'もう一台のスマートフォンのQRコードにカメラを向けてください。';
+      'もう1台のスマートフォンのQRコードにカメラを向けてください。';
   @override
   String get huisGeenCamera =>
       'ここではカメラが使えません。コードを貼り付けるか入力してください。';
@@ -5494,7 +5494,7 @@ class StringsJa extends Strings {
       'バッテリーの容量は？';
   @override
   String get ogBatterijKwhHint =>
-      'ボルト × Ah ÷ 1000。例：12\u00A0V × 200\u00A0Ah = 2.4\u00A0kWh。';
+      'ボルト × Ah ÷ 1000。例：12V × 200Ah = 2.4kWh。';
   @override
   String get ogSoort =>
       'バッテリーの種類';
@@ -5530,7 +5530,7 @@ class StringsJa extends Strings {
       '1日の時間';
   @override
   String ogSchatting(String kwh) =>
-      '合計 1日${approxKwh(kwh)}';
+      '合計1日${approxKwh(kwh)}';
   @override
   String get ogOmvormer =>
       'インバーターは何ワットまで出せますか？';
@@ -5545,10 +5545,10 @@ class StringsJa extends Strings {
       'バッテリー';
   @override
   String ogNu(int pct) =>
-      '今 ${approxPercent(pct)}';
+      '今${approxPercent(pct)}';
   @override
   String ogAvond(int pct, {required bool isToday}) =>
-      isToday ? '今夜 ${approxPercent(pct)}' : '明日の夜 ${approxPercent(pct)}';
+      isToday ? '今夜${approxPercent(pct)}' : '明日の夜${approxPercent(pct)}';
   @override
   String ogOver(String kwh, {required bool isToday}) =>
       isToday ? '今日の余り：洗濯に${approxKwh(kwh)}。' : '明日の余り：洗濯に${approxKwh(kwh)}。';
@@ -5722,7 +5722,7 @@ class StringsJa extends Strings {
       "オンタリオ州の時間別価格：IESO。© Independent Electricity System Operator。利用規約はwww.ieso.caを参照。アプリが1日ごとに並べ替えています。";
   @override
   String get prijsSchattingBron =>
-      '推定時間別価格：取引所の価格ではなく、当社独自の推定です。近隣国の取引所価格（出典：Energinet、www.energidataservice.dk）とドイツの予測（出典：Bundesnetzagentur | SMARD.de）から作成、CC BY 4.0、加工済み。実際の価格とは異なる場合があります。';
+      '推定時間別価格：取引所の価格ではなく、私たち独自の推定です。近隣国の取引所価格（出典：Energinet、www.energidataservice.dk）とドイツの予測（出典：Bundesnetzagentur | SMARD.de）から作成、CC BY 4.0、加工済み。実際の価格とは異なる場合があります。';
   @override
   String get prijsBronAemo =>
       'オーストラリアの市場価格（ダイナミック料金）。出典：AEMO。アプリが日ごとに順位付けしています。';
@@ -5758,7 +5758,7 @@ class StringsJa extends Strings {
       'わからない';
   @override
   String get btwFout =>
-      "0から50までのパーセントを入力してください（例: 10 または 8）。";
+      "0から50までのパーセントを入力してください（例：10または8）。";
   @override
   String get tariefFout =>
       '1kWhあたりの金額を入力してください（小数点はカンマかピリオド）。';
@@ -5968,7 +5968,7 @@ class StringsJa extends Strings {
       'パネルの発電量はアプリの予想の約${percent(pct)}で、ふだんより少し少なめです。様子を見てください（影や汚れ？）。';
   @override
   String waakhondCheck(int pct) =>
-      'しばらく前から、パネルの発電量がアプリの予想の約${percent(pct)}しかありません。システムを確認してください。パワコンのアプリを見て、保証期間中なら設置業者に連絡してください。';
+      'しばらく前から、パネルの発電量がアプリの予想の約${percent(pct)}しかありません。システムを確認してください。パワコンのアプリを見て、保証期間中なら施工業者に連絡してください。';
   @override
   String get voerOpbrengstIn => '昨日の発電量を入力';
   @override
@@ -6251,8 +6251,8 @@ class StringsJa extends Strings {
         '容量料金で数えるのは、電力網から買う電気だけです。パネルがたくさん売電しても、ピークは上がりません。',
       ),
       (
-        '2027年の送配電料金：年に約498\u00A0ユーロ',
-        '2027年、フランデレンの平均的な世帯は電気の送配電料金として税込みで約498\u00A0ユーロ払います。2026年より35\u00A0ユーロ多くなります。',
+        '2027年の送配電料金：年に約498ユーロ',
+        '2027年、フランデレンの平均的な世帯は電気の送配電料金として税込みで約498ユーロ払います。2026年より35ユーロ多くなります。',
       ),
       (
         '2029年7月までに全員にデジタルメーター',
@@ -6474,7 +6474,7 @@ class StringsJa extends Strings {
       ),
       (
         "急な角度のパネルにはボーナス",
-        "パネルの傾きが75度以上（たとえば外壁）ですか？ その場合、Pronovoは一時補助金にボーナスを上乗せします。外壁に組み込んだものは1kWあたり400CHF、外壁に取り付けたものは1kWあたり200CHFです。",
+        "パネルの傾きが75度以上（たとえば外壁）ですか？その場合、Pronovoは一時補助金にボーナスを上乗せします。外壁に組み込んだものは1kWあたり400CHF、外壁に取り付けたものは1kWあたり200CHFです。",
       ),
       (
         "一時補助金は2kWから",
@@ -6592,14 +6592,14 @@ class StringsJa extends Strings {
       ),
       (
         'Klimabonusを請求書から直接差し引き',
-        '2027年1月1日から、新しい太陽光パネル(蓄電池の有無を問わず)のKlimabonusは請求書から直接差し引けます。業者は全額を値引きとしてあなたに渡す必要があります。',
+        '2027年1月1日から、新しい太陽光パネル（蓄電池の有無を問わず）のKlimabonusは請求書から直接差し引けます。業者は全額を値引きとしてあなたに渡す必要があります。',
       ),
       (
-        '家庭用蓄電池:最大2,250ユーロのKlimabonus',
+        '家庭用蓄電池：最大2,250ユーロのKlimabonus',
         '太陽光パネルと一緒に使う家庭用蓄電池にはKlimabonusが出ます。容量は2kWh以上が必要で、9kWh以上なら最大額の2,250ユーロです。',
       ),
       (
-        'ヒートポンプ:2027年6月末まで高いKlimabonus',
+        'ヒートポンプ：2027年6月末まで高いKlimabonus',
         '既存の住宅用のヒートポンプを2027年6月30日までに注文すると、Klimabonusが高くなります。その場合、請求書は2028年12月31日までに発行される必要があります。',
       ),
       (
@@ -6624,7 +6624,7 @@ class StringsJa extends Strings {
       ),
       (
         '2027年も電気代の補助',
-        '政府は2027年も電気料金のうち1kWhあたり4セント(税込)を負担することで合意しました。年間の使用量が25,000kWh未満の家庭が対象です。',
+        '政府は2027年も電気料金のうち1kWhあたり4セント（税込）を負担することで合意しました。年間の使用量が25,000kWh未満の家庭が対象です。',
       ),
       (
         '託送料金：同時に使う電力に注意',
@@ -6650,7 +6650,7 @@ class StringsJa extends Strings {
       ),
       (
         '2027年3月31日まで電気に付加価値税なし',
-        '2026年10月1日から2027年3月31日まで、家庭の電気に付加価値税はかかりません。設置業者が取り付ける太陽光パネルと蓄電池も、それまで付加価値税0%です。',
+        '2026年10月1日から2027年3月31日まで、家庭の電気に付加価値税はかかりません。施工業者が取り付ける太陽光パネルと蓄電池も、それまで付加価値税0%です。',
       ),
       (
         '北アイルランド：自家消費がいちばん得',
@@ -6793,7 +6793,7 @@ class StringsJa extends Strings {
       ),
       (
         '冬は17:00〜21:00を避けましょう',
-        '10月1日〜3月31日は、多くの送配電会社が17:00〜21:00にいちばん高い料金をかけます。Radiusでは2026\u2060–\u206027年の冬、1kWhあたり約96オーレで、夜間は約11オーレです。',
+        '10月1日〜3月31日は、多くの送配電会社が17:00〜21:00にいちばん高い料金をかけます。Radiusでは2026\u2060–\u206027年の冬、1kWhあたり約100オーレで、夜間は約11オーレです。',
       ),
       (
         '2026年と2027年は電気税がほぼゼロ',
@@ -7222,7 +7222,7 @@ class StringsJa extends Strings {
       'コントラストを上げる';
   @override
   String get meerContrastUitleg =>
-      '電話の設定に関係なく、文字を濃く、枠をはっきりさせます。';
+      'スマートフォンの設定に関係なく、文字を濃く、枠をはっきりさせます。';
   @override
   String get planAlleTijden =>
       'すべての時刻とチェック';
@@ -7345,7 +7345,7 @@ class StringsJa extends Strings {
   String get onleesbaarBackupKnop => 'バックアップを戻す';
   @override
   String allesWissenBackupMap(String map) =>
-      'フォルダー「$map」のバックアップはそのまま残ります。自分で削除できます。';
+      'フォルダ「$map」のバックアップはそのまま残ります。自分で削除できます。';
   @override
   String get toegankelijkheid => 'アクセシビリティ';
   @override
@@ -7540,13 +7540,13 @@ class StringsJa extends Strings {
       "明日は蓄電池の充電を$tijdごろから始めてください。そうすれば、太陽光が上限を超えたときにまだ空きがあります。開始時刻を設定できない蓄電池アプリもあります。";
   @override
   String accuLaadPasWinst(String kwh, String watt) =>
-      "太陽が予報どおりなら、これで、系統への売電上限 $watt\u00A0W を超えて失われるはずの約 $kwh\u00A0kWh の太陽光を残せます。";
+      "太陽が予報どおりなら、これで、系統への売電上限${watt}Wを超えて失われるはずの約${kwh}kWhの太陽光を残せます。";
 
   // fixer 96 (review 245): the camera permission is off on the scan
   // screen; the phone has a camera.
   @override
   String get huisCameraUit =>
-      "SunMoment はまだカメラを使えません。スマートフォンの設定でカメラを許可してください。または、コードを貼り付けるか入力してください。";
+      "SunMomentはまだカメラを使えません。スマートフォンの設定でカメラを許可してください。または、コードを貼り付けるか入力してください。";
   // fixer 18 (kritisch-270 r50, r53, r54): grid fee per kWh,
   // Energinet's tariffs, Norgespris, equal band prices.
   @override
@@ -7640,7 +7640,7 @@ class StringsJa extends Strings {
   // country clears besides the roof.
   @override
   String detailBereik(String van, String tot, String eenheid) =>
-      "$van〜$tot\u00A0$eenheidの範囲で入力してください。";
+      "$van〜$tot$eenheidの範囲で入力してください。";
   @override
   String get verhuisPrijzenWeg =>
       "自分で入れた電気料金と、契約についての回答も消えます。";
@@ -7713,7 +7713,7 @@ class StringsJa extends Strings {
       "充電器のアプリか銘板に書いてあります。車がそれより小さい電流でしか充電できない場合は、車に合わせて選んでください。";
   @override
   String autoGemeten(String kw) =>
-      "EV充電器の実測：$kw\u00A0kW。";
+      "EV充電器の実測：${kw}kW。";
   @override
   String get autoGemetenOvernemen =>
       "これを使う";
@@ -7726,13 +7726,13 @@ class StringsJa extends Strings {
       "そのときは充電電流を${amps}Aに設定してください。";
   @override
   String autoAanname(int amps, String where, {bool phases = true}) => phases
-      ? "アプリはまず1相・${amps}Aの充電電流で計算します。3相や別の電流なら、$where で変更してください。"
+      ? "アプリはまず1相・${amps}Aの充電電流で計算します。3相や別の電流なら、$whereで変更してください。"
       : "アプリはまず1相・${amps}Aの充電電流で計算します。別の電流で充電するなら、$whereで変更してください。";
   // fixer 42 (review r110/r116): the fridge's energy label gives kWh
   // per year, not Wh per day; the estimate dialog asks for that.
   @override
   String get ogKoelkastJaar =>
-      '冷蔵庫：年間消費電力量 kWh（ラベルに記載）';
+      '冷蔵庫：年間消費電力量kWh（ラベルに記載）';
   // Fixer 43 (off-grid review r110-r117): the Ah check at all three
   // voltages, the travelling hint, the daily use in the setup and the
   // off-grid lines of "Waar rekent de app mee?".
@@ -7773,13 +7773,13 @@ class StringsJa extends Strings {
   // fixer 50 (r131): no new trial is promised once one has started.
   @override
   String get gratisVoorJouProefAl =>
-      "ソーラーパネルがなく、1日中同じ電気料金です。この場合、制限する機能はなく、アプリはすべて無料のままです。パネル、安い時間帯、1時間ごとに変わる料金が加わっても、新しい無料体験は始まりません。以前の無料体験がそのまま適用されます。";
+      "ソーラーパネルがなく、1日中同じ電気料金です。この場合、ロックを解除するものはなく、アプリはすべて無料のままです。パネル、安い時間帯、1時間ごとに変わる料金が加わっても、新しい無料体験は始まりません。以前の無料体験がそのまま適用されます。";
 
   // Cluster delta (29 Nov 2026): A-11 H4, a picked file larger than the
   // limit says so.
   @override
   String get verhuisFoutTeGroot =>
-      "このファイルは大きすぎます。SunMoment のファイルはずっと小さいものです。前のスマートフォンで作ったファイルを選んでください。";
+      "このファイルは大きすぎます。SunMomentのファイルはずっと小さいものです。前のスマートフォンで作ったファイルを選んでください。";
   // Cluster theta (29 Nov 2026): A-44 T2, the sources of the places,
   // the appliance curves and the solar year in the own language.
   @override
@@ -7789,16 +7789,16 @@ class StringsJa extends Strings {
   // A-17, A-20).
   @override
   String get terugleverGrensUitlegPlan =>
-      "空欄 = 上限なし。電力会社または施工業者が知っています。アプリは重い家電を、太陽光がその上限を超える時間帯になるべく入れます。";
+      "空欄＝上限なし。電力会社または施工業者が知っています。アプリは重い家電を、太陽光がその上限を超える時間帯になるべく入れます。";
   @override
   String get eigenGrens =>
       "契約の最大電力";
   @override
   String get eigenGrensUitleg =>
-      "空欄 = 上限なし。たとえば主ブレーカーや契約アンペア（契約電力）。プランの合計が上限を超えるとアプリが知らせます。アプリが自分で何かを動かすことはありません。kWでは：契約40\u00A0Aはおよそ4\u00A0kW、60\u00A0Aはおよそ6\u00A0kW。";
+      "空欄＝上限なし。たとえば主ブレーカーや契約アンペア（契約電力）。プランの合計が上限を超えるとアプリが知らせます。アプリが自分で何かを動かすことはありません。kWでは：契約40Aはおよそ4kW、60Aはおよそ6kW。";
   @override
   String get eigenGrensIt =>
-      "イタリアでは多くの家庭が3 kWで、メーターは少なくとも10%多く使えるため、約3.3 kWです。";
+      "イタリアでは多くの家庭が3kWで、メーターは少なくとも10%多く使えるため、約3.3kWです。";
   @override
   String eigenGrensNotitie(String kw) =>
       "同時ではなく順番に：上限の$kwを超えにくくなります。";
@@ -7832,7 +7832,7 @@ class StringsJa extends Strings {
       "$naamを$tijdまでに終えるのは、今日の太陽光では無理です。";
   @override
   String accuNetLaden(String van, String tot, String lo, String hi) =>
-      "明日は太陽光で蓄電池が満タンになりません。今夜の安い時間帯（$van–$tot）に充電しますか？約$lo〜$hi\u00A0kWhで足ります。推定のみ：アプリは蓄電池と連携しておらず、実際の残量を知らず、何も操作しません。";
+      "明日は太陽光で蓄電池が満タンになりません。今夜の安い時間帯（$van〜$tot）に充電しますか？約$lo〜${hi}kWhで足ります。推定のみ：アプリは蓄電池と連携しておらず、実際の残量を知らず、何も操作しません。";
   @override
   String get accuNetDynamisch =>
       "電気料金が1時間ごとに変わる契約では、今夜電力網から蓄電池を充電するかの助言は出しません。固定の安い時間帯が必要です。";
@@ -7841,7 +7841,7 @@ class StringsJa extends Strings {
       "明日は太陽光で蓄電池が満タンになります。今夜は電力網からの充電は不要です。推定のみ：アプリは蓄電池と連携しておらず、実際の残量を知らず、何も操作しません。";
   @override
   String accuNetLadenGemeten(String van, String tot, String lo, String hi) =>
-      "明日は太陽光で蓄電池が満タンになりません。今夜の安い時間帯（$van–$tot）に充電しますか？約$lo〜$hi\u00A0kWhで足ります。連携した蓄電池の今の残量からの推定です。アプリは何も操作しません。";
+      "明日は太陽光で蓄電池が満タンになりません。今夜の安い時間帯（$van〜$tot）に充電しますか？約$lo〜${hi}kWhで足ります。連携した蓄電池の今の残量からの推定です。アプリは何も操作しません。";
   @override
   String get accuNetNietGemeten =>
       "明日は太陽光で蓄電池が満タンになります。今夜は電力網からの充電は不要です。連携した蓄電池の今の残量からの推定です。アプリは何も操作しません。";
@@ -7882,7 +7882,7 @@ class StringsJa extends Strings {
       "契約の終了日";
   @override
   String get contractTotUitleg =>
-      "終了日を入れますか？ その約6週間前に、契約を見直すための落ち着いたカードが1枚だけ表示されます。";
+      "終了日を入れますか？その約6週間前に、契約を見直すための落ち着いたカードが1枚だけ表示されます。";
   @override
   String get nietIngevuld =>
       "未入力";
@@ -7967,7 +7967,7 @@ class StringsJa extends Strings {
       "あとで見るために：設置した業者と保証期間の終わり。すべて空欄でかまいません。バックアップに含まれます。";
   @override
   String get systeemInstallateur =>
-      "設置業者";
+      "施工業者";
   @override
   String get systeemGeplaatst =>
       "設置日";
@@ -8057,7 +8057,7 @@ class StringsJa extends Strings {
       '更新されていません：このつながりの家は削除されたため、アプリはもう何も共有しません。また共有するには「$huisOntkoppelen」をタップしてください。そのあと家族にコードをもらい、「$huisHebCode」をタップしてください。';
   @override
   String get uitnodigingUitleg =>
-      'このコードを新しいスマホに送るか、QRコードを読み取ってもらいます。そのスマホに数字が表示されたら、ここで同じ数字をタップします。それで初めて接続されます。';
+      'このコードを新しいスマートフォンに送るか、QRコードを読み取ってもらいます。そのスマートフォンに数字が表示されたら、ここで同じ数字をタップします。それで初めて接続されます。';
   @override
   String uitnodigingGeldigTot(String tijd) =>
       '$tijdまで有効、1台のみ。';
@@ -8072,10 +8072,10 @@ class StringsJa extends Strings {
       '接続サーバーにつながりません。もう一度お試しください。';
   @override
   String uitnodigingVerzoek(String naam) =>
-      '$naamが接続を求めています。そのスマホに表示されている数字は？';
+      '$naamが接続を求めています。そのスマートフォンに表示されている数字は？';
   @override
   String get uitnodigingVerzoekZonderNaam =>
-      'スマホが接続を求めています。そのスマホに表示されている数字は？';
+      'スマートフォンが接続を求めています。そのスマートフォンに表示されている数字は？';
   @override
   String get uitnodigingWeigerKnop =>
       '知らない端末なので拒否';
@@ -8093,7 +8093,7 @@ class StringsJa extends Strings {
       '数字が違いました。何も共有されていません。新しいコードを作成してください。';
   @override
   String get uitnodigingTeVeel =>
-      '2台のスマホがこのコードを使いました。安全のため停止しました。何も共有されていません。';
+      '2台のスマートフォンがこのコードを使いました。安全のため停止しました。何も共有されていません。';
   @override
   String get uitnodigingVerlopen =>
       'このコードは期限切れです。何も共有されていません。';
@@ -8102,13 +8102,13 @@ class StringsJa extends Strings {
       '新しいコードを作成';
   @override
   String get uitnodigingGetalTitel =>
-      'すでに接続済みのスマホでこの数字をタップしてください';
+      'すでに接続済みのスマートフォンでこの数字をタップしてください';
   @override
   String uitnodigingGetalUitleg(String getal) =>
-      'すでに接続済みのスマホで数字$getalをタップしてください。';
+      'すでに接続済みのスマートフォンで数字$getalをタップしてください。';
   @override
   String get uitnodigingWachten =>
-      'もう1台のスマホを待っています…';
+      'もう1台のスマートフォンを待っています…';
   @override
   String uitnodigingWachtenOp(String naam) =>
       '$naamを待っています…';
@@ -8129,7 +8129,7 @@ class StringsJa extends Strings {
       'このネットワークから、この1時間につなげる操作が多すぎました。$m分後にもう一度お試しください。';
   @override
   String get hScanGeenCode =>
-      'このQRコードはつなげるためのコードではありません。もう一台のスマートフォンのQRコードにカメラを向けてください。';
+      'このQRコードはつなげるためのコードではありません。もう1台のスマートフォンのQRコードにカメラを向けてください。';
   @override
   String get hNogSteedsOnleesbaar =>
       'まだ読み取れません。バックアップを戻すか、アプリを設定し直してください。';
@@ -8205,7 +8205,7 @@ class StringsJa extends Strings {
       "パスフレーズを隠す";
   @override
   String get backupSleutelsOokHier =>
-      "このスマホでも一緒に移す";
+      "このスマートフォンでも一緒に移す";
   @override
   String backupSleutelsDatum(String datum) =>
       "このファイルは$datumのものです。その時のパスフレーズを使ってください。";
@@ -8241,19 +8241,19 @@ class StringsJa extends Strings {
       "機器の鍵を戻す";
   @override
   String get huisMetingenDelenAan =>
-      "測定値を同居人と共有する";
+      "測定値を家族と共有する";
   @override
   String get uitnodigingGastMislukt =>
-      "このスマホに接続を保存できませんでした。新しいコードを頼んでください。";
+      "このスマートフォンに接続を保存できませんでした。新しいコードを頼んでください。";
   @override
   String get uitnodigingWachtOvername =>
-      "もう1台のスマホが受け取るのを待っています…";
+      "もう1台のスマートフォンが受け取るのを待っています…";
   @override
   String get uitnodigingNietOvergenomen =>
-      "もう1台のスマホが受け取りませんでした。新しいコードを作成してください。";
+      "もう1台のスマートフォンが受け取りませんでした。新しいコードを作成してください。";
   @override
   String get uitnodigingGeenGetal =>
-      "新しいスマホに数字が表示されていませんか？その場合は「$uitnodigingWeigerKnop」をタップしてください。";
+      "新しいスマートフォンに数字が表示されていませんか？その場合は「$uitnodigingWeigerKnop」をタップしてください。";
   @override
   String get uitnodigingBlijvenProberen =>
       "接続できません。試し続けています。";
@@ -8332,7 +8332,7 @@ class StringsJa extends Strings {
       "これらの機器は、Modbusまたはパスワードのない別のインターフェースで読み取ります。オンにするのはあなたか施工業者です。先に注意をお読みください。";
   @override
   String get koppelOpenWaarschuwing =>
-      "このインターフェースをオンにする前にお読みください。パスワードはありません。オンの間は、家のネットワークにあるどの機器でも、来客の機器や感染した機器でも、あなたの機器を読み取ることができ、操作できる場合もあります。ルーターでこの機器へのポートを開けないでください。接続を使わなくなったらインターフェースをオフに戻してください。SunMomentで接続を解除してもオフにはなりません。迷ったら？ オフのままにしてください。アプリは接続なしでも使えます。";
+      "このインターフェースをオンにする前にお読みください。パスワードはありません。オンの間は、家のネットワークにあるどの機器でも、来客の機器や感染した機器でも、あなたの機器を読み取ることができ、操作できる場合もあります。ルーターでこの機器へのポートを開けないでください。接続を使わなくなったらインターフェースをオフに戻してください。SunMomentで接続を解除してもオフにはなりません。迷ったら？オフのままにしてください。アプリは接続なしでも使えます。";
   @override
   String get koppelOpenUit =>
       "使わなくなったら、機器のインターフェースをオフに戻してください。";
@@ -8374,5 +8374,5 @@ class StringsJa extends Strings {
       "OpenDTUは、このインターフェースの利用は自己責任で、変更されることがあるとしています。";
   @override
   String liveOverGenoeg(String kw, String namen) =>
-      "いま${kw}kW余っていて、これに足ります: $namen。";
+      "いま${kw}kW余っていて、これに足ります：$namen。";
 }

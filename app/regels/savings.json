@@ -9,13 +9,13 @@
       "high": 0.3,
       "currency": "EUR",
       "source": {
-        "name": "Keuze.nl, terugleververgoeding vanaf 2027 per leverancier (1 februari 2026)",
-        "url": "https://www.keuze.nl/nieuws/nu-weten-we-het-echt-zeker-je-zonnestroom-is-vanaf-2027-niks-meer-waard",
+        "name": "CBS StatLine 85592NED (leveringstarief) en Staatscourant 2026, 41510 (energiebelasting 2027); the range is a calculation",
+        "url": "https://www.cbs.nl/nl-nl/cijfers/detail/85592NED",
         "doc": "internal notes",
-        "checked": "2026-10-25"
+        "checked": "2026-12-24"
       },
       "review_by": "2027-02-01",
-      "note": "Counts from the end of net metering (schemes.json, national-netting-nl). Official cross-check (Rijksoverheid, Opbouw energierekening, read 5 December 2026: \"Het tarief van de energiebelasting voor elektriciteit in de eerste en tweede schijf is in 2026: 11,1 cent per kWh\", amounts with 21% VAT): without netting a kWh used at home saves at least the energy tax and VAT, and the supplier pays at least half the agreed price for a kWh fed in (facts.json, nl-feed-in-minimum), so the gap starts above 0.11 and the range stays plausible. Review by 1 February 2027: the first contracts without netting."
+      "note": "Counts from the end of net metering (schemes.json, national-netting-nl). The range is a calculation from official figures, redone on 24 December 2026; the amounts did not change. (1) Energy tax 2027: Staatscourant 2026, 41510 (Bijstellingsregeling indirecte belastingen, de Provinciewet en de Belastingwet BES 2027, 22 December 2026, https://zoek.officielebekendmakingen.nl/stcrt-2026-41510.html), Artikel V, the row for art. 59 lid 1 onder c, \"1e bedrag | € 0,08579 | € 0,08802\"; \"Deze regeling treedt in werking met ingang van 1 januari 2027.\" So € 0,08802 per kWh without VAT, about € 0,1065 with 21% VAT (2026: € 0,09161 and € 0,11085, CBS). The Belastingdienst page had no 2027 table yet on 24 December 2026: compare it at the review. (2) Supply tariff: CBS StatLine 85592NED (changed 8 December 2026), electricity, variable supply tariff of contract prices with VAT: € 0,1487 (September 2026) to € 0,1700 (November 2026) per kWh. With the energy tax a kWh from the grid costs about € 0,255–0,277 in 2027. (3) A kWh fed in: by law at least half the agreed supply price (facts.json, nl-feed-in-minimum), and the supplier may charge feed-in costs (nl-feed-in-costs). A large supplier's own example for a one-year fixed contract (Eneco, rekenvoorbeelden einde salderen, \"peildatum 25 februari 2026\", https://www.eneco.nl/klantenservice/einde-salderen/rekenvoorbeelden/): \"Vanaf 1 januari 2027\" a terugleververgoeding of \"€ 0,05058\" and terugleverkosten of \"€ 0,03865\", net about € 0,012. Keuze.nl (secondary, 30 April 2026, https://www.keuze.nl/nieuws/nu-weten-we-het-echt-zeker-je-zonnestroom-is-vanaf-2027-niks-meer-waard) found net −€ 0,011 to +€ 0,026 across suppliers. Gap: 0,255–0,277 minus −0,011 to 0,026 gives about € 0,23–0,29, so 0.22–0.30 holds. Rijksoverheid (Opbouw energierekening): \"U betaalt 21% btw over de volledige energierekening.\" Review by 1 February 2027: the first bills without netting and the Belastingdienst table."
     },
     {
       "id": "gap-be",
@@ -247,10 +247,10 @@
         "name": "MECO, State aid to reduce electricity bills (electricity price subsidy for households; the range is a calculation)",
         "url": "https://meco.gouvernement.lu/en/domaines-activites/energie/marches-de-lenergie/subvention-electricite.html",
         "doc": "internal notes",
-        "checked": "2026-12-22"
+        "checked": "2026-12-24"
       },
       "review_by": "2027-01-31",
-      "note": "MECO (\"Last update 14.12.2026\", read 22 December 2026): \"an electricity price subsidy of EUR 0.04 (VAT included) per kWh. The measure will be applied automatically to all residential customers with an annual electricity consumption of less than 25,000 kWh, from 1 August 2026 to 31 December 2027.\" The same page: the subsidy on network charges and \"the State's financing of the compensation mechanism for 2026, 2027 and 2028\"; ILR lists the \"Loi du 18 décembre 2026 relative à une contribution de l’État aux coûts à transposer en tarifs pour l’utilisation des réseaux électriques pour l’année 2027\". So the input that gap-lu named for January 2027 (\"if the subsidy is not extended, the research range 0.06–0.15 may hold again\") holds for all of 2027, and the range stays the careful 0.03–0.12 of gap-lu: retail about €0.20 (Eurostat 2026-S1, the newest) − €0.04 ≈ €0.16; minus feed-in about €0.133 ≈ €0.03, minus a market price about €0.04 ≈ €0.12 (a calculation, as in gap-lu). Not yet known: the ILR 2027 tariff sheet for the distribution networks (not on ilr.lu on 22 December 2026). Review once ILR publishes it (late December or January).",
+      "note": "MECO (\"Last update 14.12.2026\", read 22 December 2026): \"an electricity price subsidy of EUR 0.04 (VAT included) per kWh. The measure will be applied automatically to all residential customers with an annual electricity consumption of less than 25,000 kWh, from 1 August 2026 to 31 December 2027.\" The same page: the subsidy on network charges and \"the State's financing of the compensation mechanism for 2026, 2027 and 2028\"; ILR lists the \"Loi du 18 décembre 2026 relative à une contribution de l’État aux coûts à transposer en tarifs pour l’utilisation des réseaux électriques pour l’année 2027\". So the input that gap-lu named for January 2027 (\"if the subsidy is not extended, the research range 0.06–0.15 may hold again\") holds for all of 2027, and the range stays the careful 0.03–0.12 of gap-lu: retail about €0.20 (Eurostat 2026-S1, the newest) − €0.04 ≈ €0.16; minus feed-in about €0.133 ≈ €0.03, minus a market price about €0.04 ≈ €0.12 (a calculation, as in gap-lu). Not yet known: the ILR 2027 tariff sheet for the distribution networks (not on ilr.lu on 22 December 2026). Review once ILR publishes it (late December or January). Re-read 24 December 2026: the MECO page is unchanged (\"Last update 14.12.2026\", \"from 1 August 2026 to 31 December 2027\"). The government (communiqué of 17 December 2026, https://gouvernement.lu/fr/actualites/toutes_actualites/communiques/2026/12-decembre/16-roth-resilienzpak.html): \"Le 16 décembre 2026, la Chambre des députés a adopté deux projets de loi\" and \"la subvention temporaire de 4 centimes d'euro TTC par kWh sera maintenue du 1er janvier au 31 décembre 2027\". The publication of that law in the Journal officiel was not found yet; an ILR decision on the 2027 network tariffs neither (the newest found is ILR/E25/42 of 22 December 2025, for 2026).",
       "valid_until": "2027-12-31"
     },
     {
@@ -752,17 +752,17 @@
     {
       "id": "gap-md",
       "where": "MD",
-      "low": 0.4,
-      "high": 1.5,
+      "low": 0.03,
+      "high": 2.3,
       "currency": "MDL",
       "source": {
         "name": "Premier Energy, Mecanismul de facturare netă",
         "url": "https://premierenergy.md/mecanismul-de-facturare-neta/",
         "doc": "internal notes",
-        "checked": "2026-11-29"
+        "checked": "2026-12-24"
       },
       "review_by": "2027-05-01",
-      "note": "Premier Energy net billing: credit at the monthly day-ahead average. Second source: https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/nrg_pc_204?format=JSON&nrg_cons=KWH2500-4999&unit=KWH&tax=I_TAX&currency=NAC&time=2026-S1&geo=EL&geo=ES&geo=PT&geo=IE&geo=RO&geo=CZ&geo=HU&geo=PL&geo=FI&geo=EE&geo=LT&geo=LV&geo=BG&geo=SK&geo=MD&geo=NO (MD 3.7645 MDL/kWh)."
+      "note": "Premier Energy net billing (facturare netă), recomputed on 24 December 2026 from the supplier's own figures. Method: the regular price now minus the monthly price the supplier paid for power fed in during 2026. Regular price: 4,58 lei/kWh since 27 November 2026 (https://premierenergy.md/informatii-privind-preturile-diferentiate/: the dear block of 477 bani/kWh is \"cu 19 de bani mai mult față de prețul universal\"). Fed-in power (https://premierenergy.md/mecanismul-de-facturare-neta/): \"energia livrată (achiziționată la prețul mediu calculat lunar de către Premier Energy)\"; the table \"Preţul mediu lunar de procurare a energiei electrice livrată de prosumatori în rețeaua electrică de distribuție, lei/kwh\", row 2026: \"3,06 2,74 2,63 2,30 2,39 2,72 2,58 3,00 3,13 4,11 4,55\" (January to November; December is not there yet). Gap = 4,58 − 4,55 = 0,03 (November 2026) up to 4,58 − 2,30 = 2,28 (April 2026); in the sunny months April to September 1,45–2,28. The app counts with the low end, so the low end is the newest month: in winter a kWh fed in is worth almost as much as one used at home. Before this recount: 0.4–1.5. Customers with the older net metering contract keep it \"până la sfârșitul anului 2027\" (the same page; legacy.json). Largest supplier only; the northern supplier not checked. Review when the 2027 months are on the page."
     },
     {
       "id": "gap-br",
@@ -951,10 +951,10 @@
         "name": "Hawaiian Electric, Smart Renewable Energy Export (export rates 2024-2026)",
         "url": "https://www.hawaiianelectric.com/products-and-services/smart-renewable-energy-programs/smart-renewable-energy-export",
         "doc": "internal notes",
-        "checked": "2026-12-22"
+        "checked": "2026-12-24"
       },
       "review_by": "2026-12-31",
-      "note": "Smart Renewable Energy Export \"rates for 2024-2026\": daytime 9 am–5 pm 13.5 ¢ (Oʻahu), 6.6 ¢ (Maui), 10.6 ¢ (Hawaiʻi Island); \"Export Rates will be updated every 3 years\"; new interconnections lock in 7 years. EIA table 5.6.A: residential average Hawaii 48.31 ¢ (September 2026). Rules check 6 December 2026: HECO: \"Smart Renewable Energy (SRE) - Export rates for 2024-2026\"; \"Export rates will be updated every 3 years\"; no 2027 rates yet. valid_until 2026-12-31: no amount after that until the 2027 rates are found. Rules check 10 December 2026: the HECO page still shows \"Smart Renewable Energy (SRE) - Export rates for 2024-2026\" (Oʻahu daytime 13.5 cents/kWh) and \"Export Rates will be updated every 3 years\"; no 2027 rates and no PUC order on them found. No amount from 1 January 2027 until the 2027 rates are published: then add gap-us-hi-2027. Rules check 22 December 2026: the HECO page still shows \"Smart Renewable Energy (SRE) - Export rates for 2024-2026\" (Oʻahu daytime 13.5 cents/kWh) and \"Export Rates will be updated every 3 years\"; no 2027 rates. Docket 2026-0162 is HECO's rate case (filed 17 July 2026); no PUC order with 2027 export rates found. Still no successor: no amount from 1 January 2027.",
+      "note": "Smart Renewable Energy Export \"rates for 2024-2026\": daytime 9 am–5 pm 13.5 ¢ (Oʻahu), 6.6 ¢ (Maui), 10.6 ¢ (Hawaiʻi Island); \"Export Rates will be updated every 3 years\"; new interconnections lock in 7 years. EIA table 5.6.A: residential average Hawaii 48.31 ¢ (September 2026). Rules check 6 December 2026: HECO: \"Smart Renewable Energy (SRE) - Export rates for 2024-2026\"; \"Export rates will be updated every 3 years\"; no 2027 rates yet. valid_until 2026-12-31: no amount after that until the 2027 rates are found. Rules check 10 December 2026: the HECO page still shows \"Smart Renewable Energy (SRE) - Export rates for 2024-2026\" (Oʻahu daytime 13.5 cents/kWh) and \"Export Rates will be updated every 3 years\"; no 2027 rates and no PUC order on them found. No amount from 1 January 2027 until the 2027 rates are published: then add gap-us-hi-2027. Rules check 22 December 2026: the HECO page still shows \"Smart Renewable Energy (SRE) - Export rates for 2024-2026\" (Oʻahu daytime 13.5 cents/kWh) and \"Export Rates will be updated every 3 years\"; no 2027 rates. Docket 2026-0162 is HECO's rate case (filed 17 July 2026); no PUC order with 2027 export rates found. Still no successor: no amount from 1 January 2027. Re-read 24 December 2026: the Hawaiian Electric page still reads \"Smart Renewable Energy (SRE) - Export rates for 2024-2026\" and \"Export Rates will be updated every 3 years.\"; no 2027 rates. Nothing changed: no amount from 1 January 2027.",
       "valid_until": "2026-12-31"
     },
     {

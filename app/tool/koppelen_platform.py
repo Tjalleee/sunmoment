@@ -52,6 +52,21 @@ def strip_xml_comments(text):
     return re.sub(r"<!--.*?-->", "", text, flags=re.S)
 
 
+def nsc_variants(app, part):
+    """{folder: text without comments} of network_security_config.xml in
+    every res/xml* folder of android/app/src/<part>. Android reads one of
+    them, by its version (res/xml-v26 from Android 8.0 on)."""
+    res = os.path.join(app, "android", "app", "src", part, "res")
+    found = {}
+    for folder in sorted(os.listdir(res)):
+        path = os.path.join(res, folder, "network_security_config.xml")
+        if (folder == "xml" or folder.startswith("xml-")) and \
+                os.path.isfile(path):
+            found[folder] = strip_xml_comments(
+                read(res, folder, "network_security_config.xml"))
+    return found
+
+
 def strip_dart_comments(text):
     return re.sub(r"//[^\n]*", "", text)
 
@@ -136,10 +151,8 @@ def check_android(app, problems):
                                             "AndroidManifest.xml"))
     main_manifest = strip_xml_comments(read(app, src, "main",
                                             "AndroidManifest.xml"))
-    link_nsc = strip_xml_comments(read(app, src, "link", "res", "xml",
-                                       "network_security_config.xml"))
-    main_nsc = strip_xml_comments(read(app, src, "main", "res", "xml",
-                                       "network_security_config.xml"))
+    link_nsc = nsc_variants(app, "link")
+    main_nsc = nsc_variants(app, "main")
     if MULTICAST in main_manifest:
         problems.append("src/main/AndroidManifest.xml asks for multicast: "
                         "only src/link may (linking builds)")
@@ -154,12 +167,24 @@ def check_android(app, problems):
     if not uses_lock and MULTICAST in link_manifest:
         problems.append("src/link/AndroidManifest.xml asks for multicast, "
                         "but no reader takes the multicast lock")
-    if 'cleartextTrafficPermitted="true"' not in link_nsc:
-        problems.append("src/link network_security_config.xml does not "
-                        "allow plain HTTP to devices in the home wifi")
-    if 'cleartextTrafficPermitted="true"' in main_nsc:
-        problems.append("src/main network_security_config.xml allows plain "
-                        "HTTP: only src/link may")
+    for folder, text in sorted(link_nsc.items()):
+        if 'cleartextTrafficPermitted="true"' not in text:
+            problems.append(f"src/link network_security_config.xml "
+                            f"(res/{folder}) does not allow plain HTTP to "
+                            "devices in the home wifi")
+    for folder, text in sorted(main_nsc.items()):
+        if 'cleartextTrafficPermitted="true"' in text:
+            problems.append(f"src/main network_security_config.xml "
+                            f"(res/{folder}) allows plain HTTP: only "
+                            "src/link may")
+    # Android picks the file per version folder (res/xml, res/xml-v26):
+    # a folder that only src/main has would win over src/link on that
+    # Android version, and linking would lose plain HTTP there.
+    if set(link_nsc) != set(main_nsc):
+        problems.append("network_security_config.xml: src/main has "
+                        f"{sorted(main_nsc)} and src/link has "
+                        f"{sorted(link_nsc)}; both need the same res/xml* "
+                        "folders")
 
 
 def check_ios(app, public, problems):

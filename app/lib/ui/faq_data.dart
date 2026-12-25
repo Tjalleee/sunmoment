@@ -291,7 +291,7 @@ const faqDe = <FaqItem>[
   (
     'Der Hinweis kommt nicht',
     [
-      'Die App schickt nur an Tagen einen Hinweis, an denen es sich lohnt: an einem sonnigen Tag oder bei günstigen Stunden. An einem grauen Tag bleibt es still. Wie oft du eine bekommst, wählst du unter Einstellungen → Benachrichtigungen und Zuhause. Auch ein sonniger Tag kann still bleiben: wenn die Sonne so ist wie an den Tagen davor, die schon einen Hinweis hatten, oder wenn es für den Tag noch keine Wettervorhersage gibt. Hast du „Wenn es so weit ist“ gewählt? Dann kommt der Hinweis, wenn das Gerät an soll, nicht am Morgen.',
+      'Die App schickt nur an Tagen einen Hinweis, an denen es sich lohnt: an einem sonnigen Tag oder bei günstigen Stunden. An einem grauen Tag bleibt es still. Wie oft du einen bekommst, wählst du unter Einstellungen → Benachrichtigungen und Zuhause. Auch ein sonniger Tag kann still bleiben: wenn die Sonne so ist wie an den Tagen davor, die schon einen Hinweis hatten, oder wenn es für den Tag noch keine Wettervorhersage gibt. Hast du „Wenn es so weit ist“ gewählt? Dann kommt der Hinweis, wenn das Gerät an soll, nicht am Morgen.',
       'Prüfe, ob Benachrichtigungen an sind: Einstellungen deines Handys → Apps → SunMoment → Benachrichtigungen. Auf dem iPhone: Einstellungen → Mitteilungen → SunMoment → Mitteilungen erlauben.',
       'Ist dein Handy in einer anderen Zeitzone, zum Beispiel im Urlaub? Dann pausieren die Hinweise, damit sie nicht zu einer seltsamen Zeit kommen. Willst du sie trotzdem? Tippe auf Heute auf „Trotzdem melden, nach der Uhr zu Hause“. Bist du in eine andere Zeitzone umgezogen? Wähle deinen neuen Ort unter Einstellungen → Ort und Solaranlage.',
       'Android schränkt Apps ein, die du länger nicht öffnest. Öffne SunMoment ab und zu. Wähle unter Einstellungen deines Handys → Apps → SunMoment → Akku „Nicht eingeschränkt“.',
@@ -369,7 +369,7 @@ const faqDe = <FaqItem>[
   (
     'Ich bin zu spät, oder es ist ein grauer Tag',
     [
-      'Zu spät für den geplanten Moment? Steht da „Schaltest du ihn jetzt ein, läuft er … mit Sonne“, lohnt es sich noch. Steht da „Zu spät für einen Durchgang mit Sonne“, ist der Moment vorbei.',
+      'Zu spät für den geplanten Moment? Steht da „Schaltest du ihn jetzt ein, läuft er … mit Sonne“, lohnt es sich noch. Steht da „Zu spät für einen ganzen Durchgang mit Sonne“, ist der Moment vorbei.',
       'Tippen vergessen? Tippe beim Gerät auf „Andere Zeit“ und wähle „Zu einer anderen Zeit gestartet“. Das geht auch, wenn dort „Vorbei“ steht. Schon markiert, aber zu einer anderen Zeit? Korrigiere sie mit „Zeit ändern“.',
       'Grauer Tag und das Geschirr muss trotzdem? Kommt ein sonnigerer Tag, nennt die App diesen Tag; was warten kann, hebst du dafür auf. Ist kein besserer Tag in Sicht, nennt die App oft die sonnigsten Stunden von heute. Gibt es heute zu wenig Sonne, sagt die App das.',
       'Im Winter bekommt dein Dach manchmal monatelang wenig Sonne. Die App sagt dann, bis zu welchem Monat ungefähr. An einem sonnigen Tag siehst du trotzdem den besten Zeitpunkt. Hat dein Vertrag günstige Stunden? Dann nennt die App sie.',
@@ -856,7 +856,7 @@ const faqFr = <FaqItem>[
       'Samsung\u00A0: retirez SunMoment des «\u00A0Applications en veille\u00A0». Xiaomi\u00A0: activez le «\u00A0Démarrage automatique\u00A0».',
       'iPhone\u00A0: dans Réglages → Général → Actualisation en arrière-plan, activez SunMoment. Le mode Économie d’énergie est activé\u00A0? L’iPhone actualise alors moins les apps. Ne balayez pas SunMoment hors de la liste des apps ouvertes. Sinon l’iPhone ne l’actualise plus jusqu’à ce que vous rouvriez l’app.',
       'Votre téléphone retient-il des applications\u00A0? Un profil professionnel en pause (Android), le mode Concentration (Android, iPhone) et Temps d’écran (iPhone) peuvent retenir les notifications. Vérifiez-y que SunMoment peut continuer à fonctionner. Sur iPhone, le résumé programmé peut aussi donner une notification plus tard.',
-      'Votre téléphone économise l’énergie et peut donner une notification un peu plus tard. Regardez dans l’app\u00A0: elle montre toujours le moment actuel et le réglage du minuteur. Les notifications arrivent souvent trop tard\u00A0? Regardez alors la batterie, plus haut.',
+      'Votre téléphone économise l’énergie et peut donner une notification un peu plus tard. Regardez dans l’app\u00A0: elle montre toujours le moment actuel et le réglage du départ différé. Les notifications arrivent souvent trop tard\u00A0? Regardez alors la batterie, plus haut.',
       'Cinq notifications sont passées sans que vous les touchiez, et sans que vous ouvriez l’application\u00A0? L’application se met alors en sourdine d’elle-même, pour ne pas continuer à vous déranger. La dernière notification le dit. Ouvrez l’application une fois, et elles reviennent.',
       'L’application montre jour par jour pourquoi une notification est arrivée ou non\u00A0: Paramètres → Aide et infos → Avis et aide → La notification n’arrive pas. Sous Paramètres → Notifications et présence → «\u00A0La notification n’arrive pas\u00A0?\u00A0», vous trouvez aussi les étapes pour votre téléphone et le bouton «\u00A0Envoyer une notification d’essai\u00A0».',
       'Votre essai est terminé et vous n’avez pas acheté\u00A0? Les notifications et le widget s’arrêtent alors. Vous ne pouvez pas payer\u00A0? Sous le bouton d’achat, touchez «\u00A0Vous ne pouvez pas payer maintenant\u00A0? Utilisez SunMoment gratuitement.\u00A0» Vous avez alors tout, sur ce téléphone.',
@@ -876,7 +876,7 @@ const faqFr = <FaqItem>[
       'L’installation et l’essai sont gratuits. Ensuite, vous pouvez acheter la version complète une seule fois. Il n’y a pas d’abonnement, et vous ne payez jamais automatiquement.',
       'Le prix se trouve dans l’application sous Paramètres → SunMoment version complète, et dans la boutique. Vous le voyez toujours avant d’acheter.',
       'Sur Android\u00A0: pas satisfait\u00A0? Vous avez 14 jours pour vous faire rembourser. Envoyez-nous un message via Paramètres → Aide et infos → Avis et aide. Sur iPhone et iPad\u00A0: demandez le remboursement à Apple (reportaproblem.apple.com). Apple décide seule.',
-      'Tes droits légaux restent valables si l\'app présente un défaut ou ne fonctionne pas comme promis.',
+      'Vos droits légaux restent valables si l’app présente un défaut ou ne fonctionne pas comme promis.',
       'Sur Android, vous pouvez aussi le demander vous-même à Google Play dans les 48 heures qui suivent l’achat (play.google.com, dans votre historique de commandes\u00A0: «\u00A0Signaler un problème\u00A0»). C’est alors Google qui décide. Après 48 heures, Google vous renvoie vers nous\u00A0: envoyez-nous un message, et nous vous remboursons dans les 14 jours.',
     ],
   ),
@@ -1034,7 +1034,7 @@ const faqFr = <FaqItem>[
     'J’ai une batterie domestique ou une batterie à brancher',
     [
       'Avec une batterie domestique, choisir le bon moment rapporte moins\u00A0: la batterie absorbe déjà le surplus.',
-      'La batterie est pleine, par exemple lors d\'une longue journée ensoleillée\u00A0? Le surplus repart alors vers le réseau, et le minuteur aide comme d\'habitude.',
+      'La batterie est pleine, par exemple lors d’une longue journée ensoleillée\u00A0? Le surplus repart alors vers le réseau, et le départ différé aide comme d’habitude.',
       'Avec une batterie à brancher, choisir le bon moment rapporte encore\u00A0: pendant qu’ils chauffent, le lave-linge et le lave-vaisselle tirent bien plus que ce que la batterie fournit.',
       'Indiquez votre batterie et sa taille sous Paramètres → Lieu et panneaux. Sans taille, l’application ne montre pas de montant avec votre batterie.',
       'Quand l’application compte avec votre batterie, l’écran Aujourd’hui montre quel appareil peut tourner le soir sur votre batterie, et combien de kWh votre batterie donne encore pour la soirée après le soleil. C’est une estimation.',
@@ -1110,7 +1110,7 @@ const faqFr = <FaqItem>[
     'Il y a une coupure de courant',
     [
       'Les panneaux raccordés au réseau sont alors à l’arrêt, même au soleil. Selon les règles néerlandaises, l’onduleur se coupe tout seul, pour qu’aucun courant n’aille sur le réseau pendant que des techniciens y travaillent (club automobile et de consommateurs néerlandais ANWB, en néerlandais, novembre 2026).',
-      'Les panneaux et les câbles vers l\'onduleur restent sous tension tant que la lumière les éclaire. N\'y touche pas (NIPV, en néerlandais).',
+      'Les panneaux et les câbles vers l’onduleur restent sous tension tant que la lumière les éclaire. N’y touchez pas (NIPV, en néerlandais).',
       'Avec une batterie domestique qui a une alimentation de secours, cela peut être différent. Consultez le mode d’emploi de votre batterie.',
       'Une machine attendait son départ différé\u00A0? Après une coupure de courant, le réglage peut avoir disparu. Vérifiez-le.',
       'SunMoment ne détecte pas les coupures de courant. Le plan dans l’application reste tel qu’il était.',
@@ -1129,7 +1129,7 @@ const faqDa = <FaqItem>[
   (
     'Beskeden kommer ikke',
     [
-      'Appen sender kun en besked på dage, hvor det kan betale sig: en solrig dag eller billige timer. På en grå dag er den stille. Hvor tit du får en, vælger du under Indstillinger → Beskeder og hjemme. Også en solrig dag kan være stille: når solen er den samme som dagene før, der allerede fik en notifikation, eller når der endnu ikke er en vejrudsigt for dagen. Valgte du »Når det er tid«? Så kommer beskeden, når apparatet skal tændes, ikke om morgenen.',
+      'Appen sender kun en besked på dage, hvor det kan betale sig: en solrig dag eller billige timer. På en grå dag er den stille. Hvor tit du får en, vælger du under Indstillinger → Beskeder og hjemme. Også en solrig dag kan være stille: når solen er den samme som dagene før, der allerede fik en besked, eller når der endnu ikke er en vejrudsigt for dagen. Valgte du »Når det er tid«? Så kommer beskeden, når apparatet skal tændes, ikke om morgenen.',
       'Tjek, at beskeder er slået til: telefonens Indstillinger → Apps → SunMoment → Notifikationer. På iPhone: Indstillinger → Notifikationer → SunMoment → Tillad notifikationer.',
       'Er din telefon i en anden tidszone, for eksempel på ferie? Så holder beskederne pause, så de ikke kommer på et mærkeligt tidspunkt. Vil du have dem alligevel? Tryk på »Giv besked alligevel, efter uret derhjemme« på skærmen I dag. Er du flyttet til en anden tidszone? Vælg dit nye sted under Indstillinger → Sted og solceller.',
       'Android begrænser apps, som du ikke har åbnet i et stykke tid. Åbn SunMoment en gang imellem. Vælg »Ubegrænset« under telefonens Indstillinger → Apps → SunMoment → Batteri.',
@@ -1288,7 +1288,7 @@ const faqDa = <FaqItem>[
   (
     'Prognosen var forkert',
     [
-      'Appen omsætter vejrudsigten til strøm fra dine paneler. En prognose er aldrig præcis: en sky, der bevæger sig anderledes, tåge eller støv gør en forskel. Vejrudsigten ser ikke sne på dine solceller. Med sne på leverer de næsten intet, selv i solskin (CBS, Hollands statistikbureau, december 2026). Svar ikke på »Passede det i går?« for sådan en dag, så lærer appen ikke noget forkert af den.',
+      'Appen omsætter vejrudsigten til strøm fra dine paneler. En prognose er aldrig præcis: en sky, der bevæger sig anderledes, tåge eller støv gør en forskel. Vejrudsigten ser ikke sne på dine solceller. Med sne på leverer de næsten intet, selv i solskin (CBS, det nederlandske statistikbureau, december 2026). Svar ikke på »Passede det i går?« for sådan en dag, så lærer appen ikke noget forkert af den.',
       'Sig det til appen, så lærer den af det. På skærmen I dag spørger appen nogle gange: »Passede det i går?« Vælg »Prognosen var for solrig«, »Passede fint« eller »Prognosen var for grå«. Du finder også spørgsmålet under Indstillinger → Sted og solceller → Paneler og batteri → Flere detaljer.',
       'Kender du det præcise tal? Vælg Mere → Din besparelse → »Passer skønnet? Indtast gårsdagens produktion«, og indtast dine kWh (din inverter-app viser dem). Appen justerer sit skøn med det; de seneste dage tæller mest.',
       'Hvilken vejrtjeneste appen bruger, står under Indstillinger → Hjælp og info → Privatliv og kilder.',
@@ -1390,7 +1390,7 @@ const faqDa = <FaqItem>[
     'Der er strømafbrydelse',
     [
       'Solceller, der er koblet til nettet, er så slukket, også i solskin. Efter de nederlandske regler slår inverteren sig selv fra, så der ikke går strøm ud på nettet, mens montører arbejder på det (nederlandsk motor- og forbrugerklub ANWB, på nederlandsk, november 2026).',
-      'Panelerne og kablerne til inverteren er stadig under spænding, så længe der falder lys på dem. Rør dem ikke (NIPV, på hollandsk).',
+      'Panelerne og kablerne til inverteren er stadig under spænding, så længe der falder lys på dem. Rør dem ikke (NIPV, på nederlandsk).',
       'Med et hjemmebatteri med nødstrøm kan det være anderledes. Se i batteriets vejledning.',
       'Ventede en maskine på sin timer? Efter en strømafbrydelse kan indstillingen være væk. Tjek den.',
       'SunMoment opdager ikke en strømafbrydelse. Planen i appen forbliver, som den var.',
@@ -1554,7 +1554,7 @@ const faqSv = <FaqItem>[
     'Varför planerar appen aldrig torktumlaren på natten?',
     [
       'Appen planerar bara torktumlaren medan du är vaken: mellan 07:00 och 22:00. Är du vaken andra tider? Välj dina egna timmar under Inställningar → Aviseringar och hemma → ”När är du vaken?”. Låt inte en torktumlare gå medan du sover eller är borta.',
-      'Sover du på dagen, till exempel efter ett nattpass? Ställ in timmarna då du sover under Inställningar → Aviseringar och hemma → ”Planera inte medan du sover”. Då planerar appen ingenting under de timmarna. De här timmarna gäller för varje dag. Byter ditt schema? Ändra dem då.',
+      'Sover du på dagen, till exempel efter ett nattpass? Ställ in timmarna då du sover under Inställningar → Aviseringar och hemma → ”Planera inte medan du sover”. Då planerar appen ingenting under de timmarna. De här timmarna gäller för varje dag. Växlar ditt schema? Ändra dem då.',
       'Vill du också ha lugnt på dagen, till exempel en middagsvila? Slå på ”Även en vilotid på dagen” på samma ställe och välj timmarna.',
       'Enligt den nederländska brandkåren är torktumlaren den elektriska apparat som oftast orsakar brand. Rengör alltid filtren ordentligt (brandweer.nl, på nederländska).',
     ],
@@ -1578,7 +1578,7 @@ const faqSv = <FaqItem>[
     'Varför flyttas tiden, eller varför inte?',
     [
       'Väderprognosen uppdateras under dagen. En liten skillnad flyttar inte tiden: appen behåller tiden den nämnde tidigare, så länge den går nästan lika bra på din sol. Då kan du ställa in timern i god tid, och den stämmer fortfarande.',
-      'Ändras prognosen verkligen, till exempel soligare på eftermiddagen i stället för på morgonen? Då nämner appen en ny tid. Hade du ställt in en påminnelse? Då säger appen på I dag att den har ställts in.',
+      'Ändras prognosen verkligen, till exempel soligare på eftermiddagen i stället för på morgonen? Då nämner appen en ny tid. Hade du ställt in en påminnelse? Då säger appen på I dag att den är borttagen.',
       'Stod din maskin redan på timer? Då kan du låta den stå eller ställa in den igen. På I dag står alltid tiden som den är nu.',
     ],
   ),
@@ -1659,10 +1659,10 @@ const faqSv = <FaqItem>[
     'Så läser du din elmätare',
     [
       'En digital mätare visar en ny avläsning med några sekunders mellanrum. Koden framför säger vilken avläsning det är.',
-      'I Nederländerna: 1.8.1 och 1.8.2 är den el du tar från nätet (låg- och normaltaxa). 2.8.1 och 2.8.2 är den el du skickar ut. Vissa mätare visar andra koder, som 1 och 2, eller +T1 och -T1: ett minustecken betyder då utskickad (nederländskt elnätsföretag Liander, på nederländska, november 2026).',
-      'I Tyskland: 1.8.0 är den el du tar från nätet, 2.8.0 den el du matar in (tyskt elnätsföretag e-netz Südhessen, på tyska, november 2026).',
-      'I Belgien är det tvärtom: 1.8.1 är dagtaxa och 1.8.2 nattaxa. 2.8.1 och 2.8.2 är den el du matar in (belgiskt elnätsföretag Fluvius, november 2026).',
-      'Andra mätare kan visa andra koder. Ditt elnätsföretags webbplats förklarar dina.',
+      'I Nederländerna: 1.8.1 och 1.8.2 är den el du tar från nätet (låg- och normaltaxa). 2.8.1 och 2.8.2 är den el du skickar ut. Vissa mätare visar andra koder, som 1 och 2, eller +T1 och -T1: ett minustecken betyder då utskickad (nederländskt nätbolag Liander, på nederländska, november 2026).',
+      'I Tyskland: 1.8.0 är den el du tar från nätet, 2.8.0 den el du matar in (tyskt nätbolag e-netz Südhessen, på tyska, november 2026).',
+      'I Belgien är det tvärtom: 1.8.1 är dagtaxa och 1.8.2 nattaxa. 2.8.1 och 2.8.2 är den el du matar in (belgiskt nätbolag Fluvius, november 2026).',
+      'Andra mätare kan visa andra koder. Ditt nätbolags webbplats förklarar dina.',
       'Vad dina paneler har gjort finns i din växelriktarapp, inte på mätaren. Mätaren ser bara den el du inte använder själv.',
     ],
   ),
@@ -1693,7 +1693,7 @@ const faqNb = <FaqItem>[
       'Sjekk at varsler er slått på: telefonens Innstillinger → Apper → SunMoment → Varsler. På iPhone: Innstillinger → Varslinger → SunMoment → Tillat varslinger.',
       'Er telefonen din i en annen tidssone, for eksempel på ferie? Da tar varslene pause, så de ikke kommer på et rart tidspunkt. Vil du ha dem likevel? Trykk på «Varsle likevel, etter klokka hjemme» på I dag. Har du flyttet til en annen tidssone? Velg det nye stedet under Innstillinger → Sted og solceller.',
       'Android begrenser apper du ikke har åpnet på en stund. Åpne SunMoment av og til. Velg «Ubegrenset» under telefonens Innstillinger → Apper → SunMoment → Batteri.',
-      'Samsung: ta SunMoment ut av «Apper i dvale». Xiaomi: slå på «Autostart».',
+      'Samsung: ta SunMoment ut av «Apper i hvilemodus». Xiaomi: slå på «Autostart».',
       'iPhone: slå på SunMoment under Innstillinger → Generelt → Oppdater apper i bakgrunnen. Er Strømsparing på? Da oppdaterer iPhone apper sjeldnere. Ikke sveip SunMoment bort fra oversikten over åpne apper. Da oppdaterer ikke iPhonen den før du åpner appen igjen.',
       'Holder telefonen din apper tilbake? En jobbprofil på pause (Android), fokusmodus (Android, iPhone) og Skjermtid (iPhone) kan holde varsler tilbake. Sjekk der at SunMoment får fortsette å jobbe. På iPhone kan også varseloppsummeringen gi et varsel senere.',
       'Telefonen din sparer strøm og kan gi et varsel litt senere. Se i appen: der står alltid det aktuelle tidspunktet og timerinnstillingen. Kommer varsler ofte for sent? Se da under batteri, over.',
@@ -1780,7 +1780,7 @@ const faqNb = <FaqItem>[
       'Uten paneler, med billige timer eller timepriser: linjen «Billig i dag» forblir gratis. Med timepriser også «Billig i morgen», så snart morgendagens priser er kjent (vanligvis i løpet av ettermiddagen eller kvelden).',
       'Uten paneler og med én pris hele dagen: alt forblir gratis.',
       'Kjøpet gir deg: planen din med timerinnstillinger, varsler, i morgen og de neste dagene, widgeten, bil og varmtvann.',
-      'Kan du ikke betale etter prøveperioden? Med ett trykk bruker du SunMoment gratis, med alt, på denne telefonen. Blir ting bedre senere? Da kan du kjøpe den eller gi tips (Innstillinger → SunMoment fullversjon).',
+      'Kan du ikke betale etter prøveperioden? Med ett trykk bruker du SunMoment gratis, med alt, på denne telefonen. Blir ting bedre senere? Da kan du kjøpe den eller gi driks (Innstillinger → SunMoment fullversjon).',
     ],
   ),
   (
@@ -1803,7 +1803,7 @@ const faqNb = <FaqItem>[
   (
     'Energiappen min viser andre timer eller priser',
     [
-      'En dynamisk avtale i Nederland? Nederlandske timepriser er ikke i appen ennå. På solrike dager peker sola din og de billige timene som regel mot den samme ettermiddagen. Se etter de billige timene i appen til strømleverandøren din. Vil du ha dem i SunMoment? Si fra til oss i appen (Innstillinger → Hjelp og info → Tilbakemelding og hjelp).',
+      'En dynamisk avtale i Nederland? Nederlandske timepriser er ikke i appen ennå. På solrike dager peker sola di og de billige timene som regel mot den samme ettermiddagen. Se etter de billige timene i appen til strømleverandøren din. Vil du ha dem i SunMoment? Si fra til oss i appen (Innstillinger → Hjelp og info → Tilbakemelding og hjelp).',
       'Hadde du timepriser i Tyskland, Luxembourg, Danmark, Sverige eller Norge? Dem viser appen ikke lenger inntil videre: vi får ikke lenger bruke de prisene. Appen planlegger da med dine egne billige timer eller med én pris. Dine egne billige timer stiller du inn under Innstillinger → Strøm og pris. Se timeprisene i appen til strømleverandøren din.',
       'Har du paneler? Da planlegger SunMoment først etter din egen sol: i solrike timer er din egen strøm billigst. Leverandørens app ser bare på prisen. Derfor kan SunMoment nevne en annen time.',
       'Med timepriser regner SunMoment med spotprisen. Leverandøren din legger til avgifter og et eget påslag. Beløpene i leverandørens app er derfor høyere. Den billigste timen er ofte den samme timen, men ikke alltid.',
@@ -1857,8 +1857,8 @@ const faqNb = <FaqItem>[
   (
     'Hvorfor flytter tidspunktet seg, eller hvorfor ikke?',
     [
-      'Værvarselet blir oppdatert i løpet av dagen. En liten forskjell flytter ikke tidspunktet: appen holder på tidspunktet den nevnte før, så lenge det går nesten like godt på solen din. Da kan du stille timeren i god tid, og den stemmer fortsatt.',
-      'Endrer varselet seg virkelig, for eksempel mer sol om ettermiddagen i stedet for om morgenen? Da nevner appen et nytt tidspunkt. Hadde du satt en påminnelse? Da sier appen på I dag at den er falt bort.',
+      'Værvarselet blir oppdatert i løpet av dagen. En liten forskjell flytter ikke tidspunktet: appen holder på tidspunktet den nevnte før, så lenge det går nesten like godt på sola di. Da kan du stille timeren i god tid, og den stemmer fortsatt.',
+      'Endrer værvarselet seg virkelig, for eksempel mer sol om ettermiddagen i stedet for om morgenen? Da nevner appen et nytt tidspunkt. Hadde du satt en påminnelse? Da sier appen på I dag at den er falt bort.',
       'Sto maskinen din allerede på timer? Da kan du la den stå eller stille den på nytt. På I dag står alltid tidspunktet slik det er nå.',
     ],
   ),
@@ -1877,7 +1877,7 @@ const faqNb = <FaqItem>[
       'Er batteriet fullt, for eksempel på en lang solrik dag? Da går overskuddet til nettet igjen, og timeren hjelper som vanlig.',
       'Med et pluggbatteri lønner det seg fortsatt å velge tidspunkt: mens de varmer, trekker vaskemaskinen og oppvaskmaskinen langt mer enn batteriet leverer.',
       'Skriv inn batteriet og størrelsen under Innstillinger → Sted og solceller. Uten størrelse viser appen ikke noe beløp med batteriet ditt.',
-      'Når appen regner med batteriet ditt, viser I dag hvilket apparat som kan gå på batteriet om kvelden, og hvor mange kWh batteriet ditt fortsatt gir til kvelden etter solen. Det er et anslag.',
+      'Når appen regner med batteriet ditt, viser I dag hvilket apparat som kan gå på batteriet om kvelden, og hvor mange kWh batteriet ditt fortsatt gir til kvelden etter sola. Det er et anslag.',
       'Har du faste billige timer om natten? Da sier appen på I dag under «Flere detaljer» om du bør lade batteriet fra nettet i natt, og omtrent hvor mange kWh. Med priser som endrer seg hver time, gir appen ikke det rådet.',
       'Vet du virkningsgraden til batteriet ditt (den står i databladet)? Skriv den inn under Innstillinger → Sted og solceller. Ellers regner appen med en standardverdi.',
       'Appen leser ikke av batteriet ditt og styrer det ikke.',
@@ -1950,7 +1950,7 @@ const faqNb = <FaqItem>[
     'Det er strømbrudd',
     [
       'Paneler som er koblet til nettet, er da av, også i sol. Etter nederlandske regler slår vekselretteren seg av selv, så det ikke går strøm ut på nettet mens montører jobber på det (nederlandsk motor- og forbrukerorganisasjon ANWB, på nederlandsk, november 2026).',
-      'Panelene og kablene til omformeren er fortsatt strømførende så lenge det faller lys på dem. Ikke rør dem (NIPV, på nederlandsk).',
+      'Panelene og kablene til vekselretteren er fortsatt strømførende så lenge det faller lys på dem. Ikke rør dem (NIPV, på nederlandsk).',
       'Med et hjemmebatteri som har nødstrøm, kan det være annerledes. Se i bruksanvisningen til batteriet.',
       'Ventet en maskin på timeren sin? Etter et strømbrudd kan innstillingen være borte. Sjekk den.',
       'SunMoment merker ikke et strømbrudd. Planen i appen blir som den var.',
@@ -2250,12 +2250,12 @@ const faqEt = <FaqItem>[
     'Teade ei saabu',
     [
       'Äpp saadab teate ainult päevadel, mil see end ära tasub: päikesepaistelisel päeval või odavate tundide ajal. Hallil päeval on see vait. Kui tihti sa teate saad, valid ise menüüs Seaded → Teated ja kodu. Ka päikeseline päev võib jääda vaikseks: kui päike on sama mis eelmistel päevadel, mis juba said teate, või kui selle päeva kohta pole veel ilmaprognoosi. Valisid „Kui on aeg“? Siis tuleb teade siis, kui seade peab käima minema, mitte hommikul.',
-      'Kontrolli, et teated oleksid sees: telefoni Seaded → Rakendused → SunMoment → Märguanded. iPhone’is: Seaded → Märguanded → SunMoment → Luba märguanded.',
+      'Kontrolli, et teated oleksid sees: telefoni Seaded → Rakendused → SunMoment → Märguanded. iPhone\'is: Seaded → Märguanded → SunMoment → Luba märguanded.',
       'Kas su telefon on teises ajavööndis, näiteks puhkusel? Siis on teated pausil, et need ei tuleks imelikul ajal. Tahad neid siiski? Puuduta vaates Täna „Teavita ikkagi, kodu kellaaja järgi“. Kolisid teise ajavööndisse? Vali uus asukoht menüüs Seaded → Asukoht ja paneelid.',
       'Android piirab rakendusi, mida sa pole tükk aega avanud. Ava SunMoment aeg-ajalt. Vali telefoni menüüs Seaded → Rakendused → SunMoment → Aku „Piiramatu“.',
       'Samsung: võta SunMoment loendist „Unerežiimis rakendused“ välja. Xiaomi: lülita „Automaatne käivitus“ sisse.',
       'iPhone: lülita SunMoment sisse jaotises Seaded → Üldine → Rakenduste taustavärskendus. Kas vähese voolu režiim on sees? Siis värskendab iPhone rakendusi harvem. Ära pühi SunMomenti avatud rakenduste loendist ära. Siis ei värskenda iPhone seda enam enne, kui rakenduse uuesti avad.',
-      'Kas su telefon hoiab rakendusi tagasi? Peatatud tööprofiil (Android), fookusrežiim (Android, iPhone) ja Ekraaniaeg (iPhone) võivad teateid tagasi hoida. Kontrolli seal, et SunMoment tohib edasi töötada. iPhone’is võib ka märguannete kokkuvõte teate hiljem anda.',
+      'Kas su telefon hoiab rakendusi tagasi? Peatatud tööprofiil (Android), fookusrežiim (Android, iPhone) ja Ekraaniaeg (iPhone) võivad teateid tagasi hoida. Kontrolli seal, et SunMoment tohib edasi töötada. iPhone\'is võib ka märguannete kokkuvõte teate hiljem anda.',
       'Su telefon säästab voolu ja võib teate veidi hiljem anda. Vaata rakendusest: seal on alati praegune hetk ja taimeri seadistus. Kas teated tulevad sageli liiga hilja? Siis vaata ülal aku kohta.',
       'Kas viis teadet läks mööda ilma puudutuseta ja sa ei avanud äppi? Siis jääb äpp ise vaikseks, et sind mitte pidevalt segada. Viimane teade ütleb seda. Ava äpp üks kord ja teated tulevad tagasi.',
       'Äpp näitab iga päeva kohta, miks teade tuli või ei tulnud: Seaded → Abi ja info → Tagasiside ja abi → Teade ei saabu. Menüüs Seaded → Teated ja kodu → „Teade ei saabu?“ on ka sinu telefoni sammud ja nupp „Saada proovteade“.',
@@ -2275,7 +2275,7 @@ const faqEt = <FaqItem>[
     [
       'Paigaldamine ja prooviperiood on tasuta. Seejärel saad täisversiooni ühe korra osta. Tellimust pole ja sa ei maksa kunagi automaatselt.',
       'Hind on äpis menüüs Seaded → SunMomenti täisversioon ja poes. Näed seda alati enne ostmist.',
-      'Androidis: pole rahul? 14 päeva jooksul saad raha tagasi. Saada meile sõnum menüü Seaded → Abi ja info → Tagasiside ja abi kaudu. iPhone’is ja iPadis: küsi raha tagasi Apple’ilt (reportaproblem.apple.com). Apple otsustab ise.',
+      'Androidis: pole rahul? 14 päeva jooksul saad raha tagasi. Saada meile sõnum menüü Seaded → Abi ja info → Tagasiside ja abi kaudu. iPhone\'is ja iPadis: küsi raha tagasi Apple\'ilt (reportaproblem.apple.com). Apple otsustab ise.',
       'Sinu seadusest tulenevad õigused kehtivad edasi, kui rakendusel on puudus või see ei tööta lubatud viisil.',
       'Androidis saad ka ise Google Playlt küsida esimese 48 tunni jooksul pärast ostu (play.google.com, tellimuste ajaloos: „Teata probleemist“). Siis otsustab Google. Pärast 48 tundi suunab Google sind meie juurde: saada meile sõnum ja me maksame 14 päeva jooksul raha tagasi.',
     ],
@@ -2387,7 +2387,7 @@ const faqEt = <FaqItem>[
       'Uues telefonis: ava fail äpis samas kohas.',
       'Kolm asja ei tule kaasa, need teed uuesti: luba teated, taasta ost ja ühenda oma pere. Pärast faili sisselugemist loetleb äpp need sulle.',
       'Valisid „Kasuta tasuta“? See ei tule kaasa; uues telefonis on see jälle üks puudutus.',
-      'Androidis võib äpp ka ise teha koopia sinu valitud kausta: Seaded → Äpp → Uus telefon → „Automaatne varukoopia“. iPhone’is ja iPadis on sinu andmed seadme enda varukoopias (iCloud või sinu arvuti), kui see on sisse lülitatud.',
+      'Androidis võib äpp ka ise teha koopia sinu valitud kausta: Seaded → Äpp → Uus telefon → „Automaatne varukoopia“. iPhone\'is ja iPadis on sinu andmed seadme enda varukoopias (iCloud või sinu arvuti), kui see on sisse lülitatud.',
     ],
   ),
   (
@@ -2470,7 +2470,7 @@ const faqEt = <FaqItem>[
   (
     'Kuidas ma masina taimeri sean?',
     [
-      'Iga masin teeb seda omamoodi. Mõnel sead aja valmimiseni, teisel aja käivitumiseni või kellaaja, millal see lõpetab. Äpp küsib, milline sul on, ja ütleb siis, millise seade valida.',
+      'Iga masin teeb seda omamoodi. Mõnel sead aja valmimiseni, teisel aja käivitumiseni või kellaaja, millal see lõpetab. Äpp küsib, milline sul on, ja ütleb siis, millise seadistuse valida.',
       'Saad seda uuesti lugeda menüüs Seaded → Abi ja info → Kuidas taimerit seada?',
       'Taimerit pole? Siis ütleb äpp, mis kell see ise sisse lülitada.',
       'Mitme margi juures on kirjas, mida nende kasutusjuhend ütleb: puuduta jaotises „Kuidas sinu mark seda nimetab?“ oma marki.',
@@ -2512,7 +2512,7 @@ const faqEt = <FaqItem>[
       'Võrku ühendatud paneelid on siis väljas, ka päikese käes. Hollandi reeglite järgi lülitub inverter ise välja, et võrku ei läheks voolu, kui töömehed seda parandavad (Hollandi autojuhtide ja tarbijate liit ANWB, hollandi keeles, november 2026).',
       'Paneelid ja kaablid inverterini on ikka pinge all, kuni neile langeb valgust. Ära puuduta neid (NIPV, hollandi keeles).',
       'Varutoitega koduaku puhul võib see olla teisiti. Vaata oma aku kasutusjuhendit.',
-      'Kas mõni masin ootas oma taimerit? Pärast elektrikatkestust võib seade kadunud olla. Kontrolli seda.',
+      'Kas mõni masin ootas oma taimerit? Pärast elektrikatkestust võib seadistus kadunud olla. Kontrolli seda.',
       'SunMoment ei märka elektrikatkestust. Plaan äpis jääb selliseks, nagu see oli.',
     ],
   ),
@@ -2534,9 +2534,9 @@ const faqLt = <FaqItem>[
       'Jūsų telefonas kitoje laiko juostoje, pavyzdžiui, atostogose? Tada pranešimai sustabdomi, kad neateitų keistu laiku. Vis tiek jų norite? Skiltyje Šiandien palieskite „Vis tiek pranešti, namų laiku“. Persikraustėte į kitą laiko juostą? Naują vietą pasirinkite skiltyje Nustatymai → Vieta ir saulės moduliai.',
       'Android riboja programas, kurių ilgai neatidarėte. Kartkartėmis atidarykite SunMoment. Telefono skiltyje Nustatymai → Programos → SunMoment → Akumuliatorius pasirinkite „Neribota“.',
       'Samsung: išimkite SunMoment iš „Miegančių programų“. Xiaomi: įjunkite „Automatinį paleidimą“.',
-      'iPhone: skiltyje Nustatymai → Bendra → Programų atnaujinimas fone įjunkite SunMoment. Įjungtas mažos galios režimas? Tada iPhone programas atnaujina rečiau. Nebraukite SunMoment iš atidarytų programų sąrašo. Tada iPhone jos nebeatnaujins, kol vėl atidarysite programą.',
+      'iPhone: skiltyje Nustatymai → Bendra → Programų atnaujinimas fone įjunkite SunMoment. Įjungtas mažos galios režimas? Tada iPhone programas atnaujina rečiau. Nebraukite SunMoment iš atidarytų programų sąrašo. Tada iPhone jos nebeatnaujins, kol vėl atidarysite programėlę.',
       'Ar jūsų telefonas sulaiko programas? Pristabdytas darbo profilis (Android), susikaupimo režimas (Android, iPhone) ir Ekrano laikas (iPhone) gali sulaikyti pranešimus. Patikrinkite ten, ar SunMoment gali toliau veikti. iPhone pranešimų suvestinė taip pat gali parodyti pranešimą vėliau.',
-      'Jūsų telefonas taupo energiją ir gali parodyti pranešimą šiek tiek vėliau. Žiūrėkite programoje: ten visada matysite dabartinį laiką ir laikmačio nustatymą. Pranešimai dažnai vėluoja? Tada žiūrėkite punktą apie bateriją aukščiau.',
+      'Jūsų telefonas taupo energiją ir gali parodyti pranešimą šiek tiek vėliau. Žiūrėkite programėlėje: ten visada matysite dabartinį laiką ir laikmačio nustatymą. Pranešimai dažnai vėluoja? Tada žiūrėkite punktą apie bateriją aukščiau.',
       'Praėjo penki pranešimai jums jų nepalietus ir neatidarius programėlės? Tada programėlė pati nutyla, kad jūsų nuolat netrukdytų. Paskutinis pranešimas tai pasako. Vieną kartą atidarykite programėlę, ir pranešimai sugrįš.',
       'Programėlė kiekvienai dienai rodo, kodėl pranešimas atėjo arba neatėjo: Nustatymai → Pagalba ir informacija → Atsiliepimai ir pagalba → Negaunate pranešimo? Skiltyje Nustatymai → Pranešimai ir namai → „Negaunate pranešimo?“ taip pat rasite žingsnius savo telefonui ir mygtuką „Siųsti bandomąjį pranešimą“.',
       'Bandomasis laikotarpis baigėsi, o jūs nepirkote? Tada pranešimai ir valdiklis sustoja. Negalite sumokėti? Po pirkimo mygtuku palieskite „Dabar negalite sumokėti? Naudokite SunMoment nemokamai.“ Tada gausite viską, šiame telefone.',
@@ -2556,7 +2556,7 @@ const faqLt = <FaqItem>[
       'Įdiegti ir išbandyti nemokama. Po to pilną versiją galite nusipirkti vieną kartą. Prenumeratos nėra, ir niekada nemokate automatiškai.',
       'Kaina nurodyta programėlėje, skiltyje Nustatymai → SunMoment pilna versija, ir parduotuvėje. Ją visada matote prieš pirkdami.',
       'Android: nepatenkinti? Per 14 dienų grąžinsime pinigus. Parašykite mums per Nustatymai → Pagalba ir informacija → Atsiliepimai ir pagalba. iPhone ir iPad: pinigų grąžinimo prašykite Apple (reportaproblem.apple.com). Apple sprendžia pati.',
-      'Jūsų teisinės teisės galioja ir toliau, jei programėlė turi trūkumų arba neveikia taip, kaip žadėta.',
+      'Įstatymų numatytos jūsų teisės galioja ir toliau, jei programėlė turi trūkumų arba neveikia taip, kaip žadėta.',
       'Android telefone per pirmas 48 valandas po pirkimo galite ir patys kreiptis į Google Play (play.google.com, užsakymų istorijoje: „Pranešti apie problemą“). Tada sprendžia Google. Po 48 valandų Google nukreipia jus pas mus: parašykite mums, ir per 14 dienų grąžinsime pinigus.',
     ],
   ),
@@ -2610,7 +2610,7 @@ const faqLt = <FaqItem>[
       'Per vėlu planuotam momentui? Jei programėlė sako „Įjungus dabar, jis veiks … iš saulės“, dar verta. Jei sako „Jau per vėlu, kad visas ciklas veiktų saulės energija“, momentas praėjo.',
       'Pamiršote paliesti? Šalia prietaiso palieskite „Kitas laikas“ ir pasirinkite „Įjungta kitu laiku“. Tai veikia ir tada, kai parašyta „Praėjo“. Jau pažymėjote, bet kitu laiku? Pataisykite su „Keisti laiką“.',
       'Pilka diena, o indai negali laukti? Jei artėja saulėtesnė diena, programėlė ją nurodo; kas gali palaukti, palikite tai dienai. Jei geresnės dienos nematyti, programėlė dažnai nurodo saulėčiausias šiandienos valandas. Jei šiandien saulės per mažai, programėlė tai pasako.',
-      'Žiemą jūsų stogas kartais kelis mėnesius gauna mažai saulės. Tada programa pasako, maždaug iki kurio mėnesio. Saulėtą dieną vis tiek matysite geriausią laiką. Ar jūsų sutartyje yra pigių valandų? Tada programa jas nurodo.',
+      'Žiemą jūsų stogas kartais kelis mėnesius gauna mažai saulės. Tada programėlė pasako, maždaug iki kurio mėnesio. Saulėtą dieną vis tiek matysite geriausią laiką. Ar jūsų sutartyje yra pigių valandų? Tada programėlė jas nurodo.',
     ],
   ),
   (
@@ -2667,7 +2667,7 @@ const faqLt = <FaqItem>[
       'Naujajame telefone: atidarykite failą toje pačioje programėlės vietoje.',
       'Trys dalykai nepersikelia, juos atliekate iš naujo: leidžiate pranešimus, atkuriate pirkinį ir susiejate namiškius. Nuskaičius failą, programėlė juos jums išvardija.',
       'Buvote pasirinkę „Naudoti nemokamai“? Tai nepersikelia; naujajame telefone tai vėl vienas prisilietimas.',
-      '„Android“ telefone programėlė taip pat gali pati padaryti kopiją jūsų pasirinktame aplanke: Nustatymai → Programėlė → Naujas telefonas → „Automatinė atsarginė kopija“. „iPhone“ ir „iPad“ jūsų duomenys yra paties įrenginio atsarginėje kopijoje („iCloud“ arba jūsų kompiuteryje), jei ją įjungėte.',
+      'Android telefone programėlė taip pat gali pati padaryti kopiją jūsų pasirinktame aplanke: Nustatymai → Programėlė → Naujas telefonas → „Automatinė atsarginė kopija“. iPhone ir iPad jūsų duomenys yra paties įrenginio atsarginėje kopijoje (iCloud arba jūsų kompiuteryje), jei ją įjungėte.',
     ],
   ),
   (
@@ -2688,7 +2688,7 @@ const faqLt = <FaqItem>[
   (
     'Prognozė buvo netiksli',
     [
-      'Programėlė orų prognozę paverčia jūsų modulių elektra. Prognozė niekada nebūna tiksli: kitaip judantis debesis, rūkas ar dulkės turi įtakos. Orų prognozė nemato sniego ant jūsų plokščių. Apsnigtos plokštės pagamina beveik nieko, net kai šviečia saulė (CBS, Nyderlandų statistikos tarnyba, 2026 m. gruodis). Neatsakykite į „Ar vakar buvo tikslu?“ už tokią dieną, tada programėlė iš jos neišmoks nieko klaidingo.',
+      'Programėlė orų prognozę paverčia jūsų modulių elektra. Prognozė niekada nebūna tiksli: kitaip judantis debesis, rūkas ar dulkės turi įtakos. Orų prognozė nemato sniego ant jūsų modulių. Apsnigti moduliai beveik nieko nepagamina, net kai šviečia saulė (CBS, Nyderlandų statistikos tarnyba, 2026 m. gruodis). Neatsakykite į „Ar vakar buvo tikslu?“ už tokią dieną, tada programėlė iš jos neišmoks nieko klaidingo.',
       'Pasakykite tai programėlei, ir ji iš to mokysis. Skiltyje Šiandien programėlė kartais klausia: „Ar vakar buvo tikslu?“ Pasirinkite „Per optimistiška“, „Maždaug taip“ arba „Per pesimistiška“. Šį klausimą rasite ir skiltyje Nustatymai → Vieta ir saulės moduliai → Moduliai ir baterija → Daugiau informacijos.',
       'Žinote tikslų skaičių? Pasirinkite Daugiau → Jūsų sutaupymas → „Ar įvertis tikslus? Įveskite vakarykštę gamybą“ ir įveskite kWh (jas rodo inverterio programėlė). Programėlė pagal tai pataiso savo įvertį; naujausios dienos svarbiausios.',
       'Kokią orų tarnybą naudoja programėlė, nurodyta skiltyje Nustatymai → Pagalba ir informacija → Privatumas ir šaltiniai.',
@@ -2726,8 +2726,8 @@ const faqLt = <FaqItem>[
   (
     'Elektromobilis, vandens šildytuvas ar šilumos siurblys',
     [
-      'Ar kraunate elektromobilį namuose? Nurodykite tai skiltyje Nustatymai → Prietaisai. Tada programėlė pasakys, kiek amperų nustatyti įkrovimo stotelėje ar automobilio programėlėje ir nuo kada iki kada: savo saulės energija arba, be plokščių, pigiomis valandomis. Pati programėlė stotelės nevaldo.',
-      'Turite plokščių? Tada programėlė planuoja ir elektrinį vandens šildytuvą su laikmačiu ar šilumos siurblį su vandens talpa. Ji pasako, kurias valandas nustatyti programoje. Automobilis ir šildytuvas priklauso pilnajai versijai.',
+      'Ar kraunate elektromobilį namuose? Nurodykite tai skiltyje Nustatymai → Prietaisai. Tada programėlė pasakys, kiek amperų nustatyti įkrovimo stotelėje ar automobilio programėlėje ir nuo kada iki kada: savo saulės energija arba, be modulių, pigiomis valandomis. Pati programėlė stotelės nevaldo.',
+      'Turite modulių? Tada programėlė planuoja ir elektrinį vandens šildytuvą su laikmačiu ar šilumos siurblį su vandens talpa. Ji pasako, kurias valandas nustatyti programoje. Automobilis ir šildytuvas priklauso pilnajai versijai.',
     ],
   ),
   (
@@ -2757,11 +2757,11 @@ const faqLt = <FaqItem>[
     ],
   ),
   (
-    'Ar programa veikia be interneto?',
+    'Ar programėlė veikia be interneto?',
     [
-      'Programai reikia interneto orams ir kainoms.',
+      'Programėlei reikia interneto orams ir kainoms.',
       'Be interneto matysite paskutinę prognozę su laiku, kada ji buvo sudaryta. Jei ji senesnė nei trijų dienų arba paleidus pirmą kartą, matysite įprastos šio metų laiko dienos planą.',
-      'Programa vėliau pati bandys dar kartą.',
+      'Programėlė vėliau pati bandys dar kartą.',
       'Jūsų nustatymai lieka telefone, net ir be interneto.',
     ],
   ),
@@ -2790,7 +2790,7 @@ const faqLt = <FaqItem>[
     'Dingo elektra',
     [
       'Prie tinklo prijungti moduliai tada išjungti, net saulėje. Pagal Nyderlandų taisykles inverteris išsijungia pats, kad į tinklą neitų elektra, kol jį taiso montuotojai (Nyderlandų vairuotojų ir vartotojų klubas ANWB, olandų kalba, 2026 m. lapkritis).',
-      'Plokštės ir kabeliai iki keitiklio vis tiek lieka su įtampa, kol ant jų krenta šviesa. Nelieskite jų (NIPV, olandų k.).',
+      'Moduliai ir kabeliai iki inverterio vis tiek lieka su įtampa, kol ant jų krenta šviesa. Nelieskite jų (NIPV, olandų kalba).',
       'Su namų baterija, turinčia rezervinį maitinimą, gali būti kitaip. Žiūrėkite baterijos instrukciją.',
       'Mašina laukė savo laikmačio? Dingus elektrai, nustatymas gali būti išsitrynęs. Patikrinkite jį.',
       'SunMoment nepastebi, kad dingo elektra. Planas programėlėje lieka toks, koks buvo.',
@@ -2979,7 +2979,7 @@ const faqPl = <FaqItem>[
     [
       'Prognoza pogody jest aktualizowana w ciągu dnia. Mała różnica nie przesuwa godziny: aplikacja trzyma się chwili, którą podała wcześniej, dopóki działa ona prawie tak samo dobrze na twoim słońcu. Dzięki temu możesz ustawić timer na czas i nadal się zgadza.',
       'Prognoza naprawdę się zmienia, na przykład więcej słońca po południu zamiast rano? Wtedy aplikacja podaje nową chwilę. Ustawiłeś przypomnienie? Wtedy aplikacja mówi na ekranie Dziś, że zostało odwołane.',
-      'Twoja maszyna była już ustawiona na timer? Możesz to zostawić albo ustawić od nowa. Na ekranie Dziś zawsze jest chwila aktualna teraz.',
+      'Twoje urządzenie było już ustawione na timer? Możesz to zostawić albo ustawić od nowa. Na ekranie Dziś zawsze jest chwila aktualna teraz.',
     ],
   ),
   (
@@ -2994,7 +2994,7 @@ const faqPl = <FaqItem>[
     'Mam domowy magazyn energii albo magazyn wtykowy',
     [
       'Z domowym magazynem energii wybór pory opłaca się mniej: magazyn już przyjmuje nadwyżkę.',
-      'Bateria jest pełna, na przykład w długi słoneczny dzień? Wtedy nadwyżka znów trafia do sieci, a timer pomaga jak zwykle.',
+      'Magazyn jest pełny, na przykład w długi słoneczny dzień? Wtedy nadwyżka znów trafia do sieci, a timer pomaga jak zwykle.',
       'Z magazynem wtykowym wybór pory nadal się opłaca: podczas grzania pralka i zmywarka pobierają dużo więcej, niż magazyn oddaje.',
       'Wpisz swój magazyn i jego pojemność w Ustawienia → Miejsce i panele. Bez pojemności aplikacja nie pokazuje kwoty z twoim magazynem.',
       'Gdy aplikacja liczy z twoim magazynem, ekran Dziś pokazuje, które urządzenie może wieczorem pracować z magazynu i ile kWh twój magazyn da jeszcze na wieczór po słońcu. To szacunek.',
@@ -3033,7 +3033,7 @@ const faqPl = <FaqItem>[
       'Każde urządzenie robi to inaczej. W jednych ustawiasz czas do końca, w innych czas do startu albo godzinę zakończenia. Aplikacja pyta, jaki rodzaj masz, i potem mówi, które ustawienie wybrać.',
       'Możesz to przeczytać ponownie w Ustawienia → Pomoc i informacje → Jak ustawić timer?',
       'Nie masz timera? Wtedy aplikacja mówi, o której godzinie samemu włączyć urządzenie.',
-      'Przy kilku markach jest napisane, co mówi ich instrukcja: stuknij swoją markę w „Jak nazywa to twoja marka?”.',
+      'Przy kilku markach jest napisane, co mówi ich instrukcja: dotknij swojej marki w „Jak nazywa to twoja marka?”.',
     ],
   ),
   (
@@ -3116,7 +3116,7 @@ const faqCs = <FaqItem>[
       'Instalace a zkušební doba jsou zdarma. Potom si můžete jednou koupit plnou verzi. Žádné předplatné není a nikdy neplatíte automaticky.',
       'Cenu najdete v aplikaci v Nastavení → SunMoment – plná verze a v obchodě. Vždy ji vidíte před nákupem.',
       'Na Androidu: nejste spokojení? Do 14 dnů vám vrátíme peníze. Pošlete nám zprávu přes Nastavení → Pomoc a informace → Zpětná vazba a pomoc. Na iPhonu a iPadu: požádejte o vrácení peněz Apple (reportaproblem.apple.com). Apple rozhoduje samo.',
-      'Tvá zákonná práva platí dál, pokud má aplikace vadu nebo nefunguje, jak bylo slíbeno.',
+      'Vaše zákonná práva platí dál, pokud má aplikace vadu nebo nefunguje, jak bylo slíbeno.',
       'Na Androidu můžete také sami požádat Google Play během prvních 48 hodin po nákupu (play.google.com, v historii objednávek: „Nahlásit problém“). Pak rozhoduje Google. Po 48 hodinách vás Google pošle k nám: pošlete nám zprávu a během těch 14 dnů vám peníze vrátíme.',
     ],
   ),
@@ -3167,7 +3167,7 @@ const faqCs = <FaqItem>[
   (
     'Jdu pozdě, nebo je šedý den',
     [
-      'Pozdě na naplánovaný okamžik? Pokud aplikace říká „Když ho zapnete teď, poběží … ze slunce“, stále se to vyplatí. Pokud říká „Na celý cyklus ze slunce je už pozdě“, okamžik minul.',
+      'Pozdě na naplánovaný okamžik? Pokud aplikace říká „Když spotřebič zapnete teď, poběží … ze slunce“, stále se to vyplatí. Pokud říká „Na celý cyklus ze slunce je už pozdě“, okamžik minul.',
       'Zapomněli jste klepnout? Vedle spotřebiče klepněte na „Jiný čas“ a zvolte „Zapnuto v jiný čas“. Funguje to i tehdy, když je tam „Už minulo“. Už označeno, ale v jiný čas? Opravte to přes „Změnit čas“.',
       'Šedý den a nádobí nemůže čekat? Pokud přichází slunečnější den, aplikace ho uvede; co může počkat, nechte na ten den. Pokud lepší den není v dohledu, aplikace často uvede nejslunečnější dnešní hodiny. Pokud je dnes slunce příliš málo, aplikace to řekne.',
       'V zimě dostává vaše střecha někdy celé měsíce málo slunce. Aplikace pak řekne, přibližně do kterého měsíce. Za slunečného dne stále uvidíte nejlepší okamžik. Má vaše smlouva levné hodiny? Pak je aplikace uvede.',
@@ -3350,7 +3350,7 @@ const faqCs = <FaqItem>[
     'Je výpadek proudu',
     [
       'Panely připojené k síti jsou pak vypnuté, i na slunci. Podle nizozemských pravidel se střídač sám vypne, aby do sítě nešel proud, když na ní pracují technici (nizozemský motoristický a spotřebitelský klub ANWB, v nizozemštině, listopad 2026).',
-      'Panely a kabely ke střídači jsou dál pod napětím, dokud na ně dopadá světlo. Nesahej na ně (NIPV, nizozemsky).',
+      'Panely a kabely ke střídači jsou dál pod napětím, dokud na ně dopadá světlo. Nesahejte na ně (NIPV, v nizozemštině).',
       'S domácí baterií se záložním napájením to může být jinak. Podívejte se do návodu k baterii.',
       'Čekal některý stroj na svůj časovač? Po výpadku proudu může být nastavení pryč. Zkontrolujte ho.',
       'SunMoment výpadek proudu nepozná. Plán v aplikaci zůstane, jaký byl.',
@@ -3396,7 +3396,7 @@ const faqHu = <FaqItem>[
       'A telepítés és a próbaidőszak ingyenes. Utána egyszer megveheted a teljes verziót. Nincs előfizetés, és soha nem fizetsz automatikusan.',
       'Az árat az appban a Beállítások → SunMoment teljes verzió alatt és az áruházban találod. Vásárlás előtt mindig látod.',
       'Androidon: nem vagy elégedett? 14 napon belül visszakapod a pénzed. Küldj nekünk üzenetet a Beállítások → Súgó és információ → Visszajelzés és súgó menüben. iPhone-on és iPaden: kérd vissza a pénzed az Apple-től (reportaproblem.apple.com). Az Apple maga dönt.',
-      'A törvényes jogaid továbbra is érvényesek, ha az alkalmazás hibás, vagy nem úgy működik, ahogy ígértük.',
+      'A törvényes jogaid továbbra is érvényesek, ha az app hibás, vagy nem úgy működik, ahogy ígértük.',
       'Androidon a vásárlás utáni első 48 órában magad is kérheted a Google Playtől (play.google.com, a rendelési előzményeidben: „Probléma bejelentése”). Ekkor a Google dönt. 48 óra után a Google hozzánk irányít: küldj nekünk üzenetet, és a 14 napon belül visszafizetjük.',
     ],
   ),
@@ -3484,7 +3484,7 @@ const faqHu = <FaqItem>[
     'Az energia-appom más órákat vagy árakat mutat',
     [
       'Dinamikus szerződés Hollandiában? A holland óránkénti árak még nincsenek az appban. Napos napokon a napod és az olcsó órák általában ugyanarra a délutánra esnek. Az olcsó órákat nézd meg a szolgáltatód appjában. Szeretnéd őket a SunMomentben? Jelezd nekünk az appban (Beállítások → Súgó és információ → Visszajelzés és súgó).',
-      'Óránkénti árak Németországban, Luxemburgban, Dániában, Svédországban vagy Norvégiában? Ezeket az app egyelőre már nem mutatja: ezeket az árakat már nem használhatjuk. Az app ilyenkor a saját olcsó óráid vagy egyetlen ár szerint tervez. A saját olcsó óráidat itt állíthatod be: Beállítások → Áram és ár. Az óránkénti árakat az áramszolgáltatód appjában nézd meg.',
+      'Óránkénti áraid voltak Németországban, Luxemburgban, Dániában, Svédországban vagy Norvégiában? Ezeket az app egyelőre már nem mutatja: ezeket az árakat már nem használhatjuk. Az app ilyenkor a saját olcsó óráid vagy egyetlen ár szerint tervez. A saját olcsó óráidat itt állíthatod be: Beállítások → Áram és ár. Az óránkénti árakat az áramszolgáltatód appjában nézd meg.',
       'Vannak paneleid? Akkor a SunMoment először a saját napodhoz tervez: napos órákban a saját áramod a legolcsóbb. A szolgáltatód appja csak az árat nézi. Ezért nevezhet meg a SunMoment egy másik órát.',
       'Óránkénti áraknál a SunMoment a tőzsdei árral számol. A szolgáltatód ehhez hozzáadja az adókat és a saját felárát. Ezért a szolgáltatód appjában magasabbak az összegek. A legolcsóbb óra gyakran ugyanaz az óra, de nem mindig.',
       'Szeretnéd látni a SunMomentben, mennyibe kerül neked egy program? Az app mostani óránkénti áraival (mind Európán kívül) ez még nem lehetséges. Ilyenkor az app a tőzsdei ár szerint rangsorolja az órákat, és a legolcsóbb óra gyakran ugyanaz, de nem mindig.',
@@ -3528,7 +3528,7 @@ const faqHu = <FaqItem>[
   (
     'Az előrejelzés nem stimmelt',
     [
-      'Az app az időjárás-előrejelzést a paneleid áramává alakítja. Egy előrejelzés soha nem pontos: egy másként mozgó felhő, köd vagy por is számít. Az előrejelzés nem látja a havat a paneleiden. Hóval borítva a panelek szinte semmit sem termelnek, napsütésben sem (CBS, holland statisztikai hivatal, 2026. december). Ilyen napra ne válaszolj a „Bevált a tegnapi becslés?” kérdésre, így az alkalmazás nem tanul belőle rosszat.',
+      'Az app az időjárás-előrejelzést a paneleid áramává alakítja. Egy előrejelzés soha nem pontos: egy másként mozgó felhő, köd vagy por is számít. Az előrejelzés nem látja a havat a paneleiden. Hóval borítva a panelek szinte semmit sem termelnek, napsütésben sem (CBS, holland statisztikai hivatal, 2026. december). Ilyen napra ne válaszolj a „Bevált a tegnapi becslés?” kérdésre, így az app nem tanul belőle rosszat.',
       'Szólj az appnak, és tanul belőle. A Ma képernyőn az app néha megkérdezi: „Bevált a tegnapi becslés?” Válaszd a „Túl napos előrejelzés”, a „Nagyjából stimmelt” vagy a „Túl borús előrejelzés” lehetőséget. Ezt a kérdést itt is megtalálod: Beállítások → Hely és panelek → Panelek és akku → További részletek.',
       'Tudod a pontos számot? Válaszd: Több → A megtakarításod → „Pontos a becslés? Add meg a tegnapi termelést”, és add meg a kWh-t (az inverter appja mutatja). Az app ennek alapján pontosítja a becslését; a legutóbbi napok számítanak a legjobban.',
       'Hogy az app melyik időjárási szolgáltatást használja, itt találod: Beállítások → Súgó és információ → Adatvédelem és források.',
@@ -3566,8 +3566,8 @@ const faqHu = <FaqItem>[
   (
     'Elektromos autó, bojler vagy hőszivattyú',
     [
-      'Otthon töltesz elektromos autót? Add meg itt: Beállítások → Gépek. Az alkalmazás ekkor megmondja, hány amperre állítsd a töltőt vagy az autó alkalmazását, és mettől meddig: a saját napodon, vagy panelek nélkül az olcsó órákban. A töltőt az alkalmazás nem vezérli.',
-      'Vannak paneleid? Akkor az alkalmazás egy időkapcsolós elektromos bojlert vagy melegvíztartályos hőszivattyút is beütemez. Megmondja, mely órákra állítsd a programot. Az autó és a bojler a teljes verzió része.',
+      'Otthon töltesz elektromos autót? Add meg itt: Beállítások → Gépek. Az app ekkor megmondja, hány amperre állítsd a töltőt vagy az autó appját, és mettől meddig: a saját napodon, vagy panelek nélkül az olcsó órákban. A töltőt az app nem vezérli.',
+      'Vannak paneleid? Akkor az app egy időkapcsolós elektromos bojlert vagy melegvíztartályos hőszivattyút is beütemez. Megmondja, mely órákra állítsd a programot. Az autó és a bojler a teljes verzió része.',
     ],
   ),
   (
@@ -3676,7 +3676,7 @@ const faqIt = <FaqItem>[
       'Installare e provare è gratis. Poi puoi acquistare la versione completa una volta sola. Non c’è abbonamento e non paghi mai in automatico.',
       'Il prezzo è nell’app in Impostazioni → SunMoment versione completa, e nello store. Lo vedi sempre prima di acquistare.',
       'Su Android: non sei soddisfatto? Entro 14 giorni ti rimborsiamo. Mandaci un messaggio da Impostazioni → Aiuto e info → Feedback e aiuto. Su iPhone e iPad: chiedi il rimborso ad Apple (reportaproblem.apple.com). Apple decide da sola.',
-      'I tuoi diritti di legge restano validi se l\'app ha un difetto o non funziona come promesso.',
+      'I tuoi diritti di legge restano validi se l’app ha un difetto o non funziona come promesso.',
       'Su Android puoi anche chiedere tu stesso a Google Play nelle prime 48 ore dopo l’acquisto (play.google.com, nella cronologia degli ordini: «Segnala un problema»). In quel caso decide Google. Dopo 48 ore Google ti rimanda a noi: mandaci un messaggio ed entro i 14 giorni ti rimborsiamo.',
     ],
   ),
@@ -3910,7 +3910,7 @@ const faqIt = <FaqItem>[
     'C’è un blackout',
     [
       'I pannelli collegati alla rete sono allora spenti, anche con il sole. Secondo le regole olandesi, l’inverter si spegne da solo, così non va corrente in rete mentre i tecnici ci lavorano (club olandese di automobilisti e consumatori ANWB, in olandese, novembre 2026).',
-      'I pannelli e i cavi verso l\'inverter restano comunque sotto tensione finché la luce li colpisce. Non toccarli (NIPV, in olandese).',
+      'I pannelli e i cavi verso l’inverter restano comunque sotto tensione finché la luce li colpisce. Non toccarli (NIPV, in olandese).',
       'Con una batteria domestica con alimentazione di emergenza può essere diverso. Guarda nel manuale della batteria.',
       'Una macchina aspettava il suo timer? Dopo un blackout l’impostazione può essere sparita. Controllala.',
       'SunMoment non si accorge di un blackout. Il piano nell’app resta com’era.',
@@ -4088,7 +4088,7 @@ const faqEs = <FaqItem>[
   (
     'La previsión falló',
     [
-      'La app convierte la previsión del tiempo en luz de tus placas. Una previsión nunca es exacta: una nube que se mueve de otra manera, la niebla o el polvo marcan la diferencia. La previsión no ve la nieve sobre tus paneles. Con nieve encima, los paneles no producen casi nada, aunque haga sol (CBS, instituto de estadística neerlandés, diciembre de 2026). No respondas a «¿Acertó ayer?» para un día así; así la app no aprende nada erróneo.',
+      'La app convierte la previsión del tiempo en luz de tus placas. Una previsión nunca es exacta: una nube que se mueve de otra manera, la niebla o el polvo marcan la diferencia. La previsión no ve la nieve sobre tus placas. Con nieve encima, las placas no producen casi nada, aunque haga sol (CBS, instituto de estadística neerlandés, diciembre de 2026). No respondas a «¿Acertó ayer?» para un día así; así la app no aprende nada erróneo.',
       'Díselo a la app y aprende de ello. En Hoy, la app a veces pregunta: «¿Acertó ayer?» Elige «Previsión demasiado soleada», «Más o menos bien» o «Previsión demasiado gris». También encuentras esta pregunta en Ajustes → Lugar y placas → Placas y batería → Más detalles.',
       '¿Conoces la cifra exacta? Elige Más → Tu ahorro → «¿Acierta la estimación? Introduce la producción de ayer» e introduce los kWh (los muestra la app de tu inversor). La app ajusta así su estimación; los días recientes cuentan más.',
       'Qué servicio meteorológico usa la app está en Ajustes → Ayuda e información → Privacidad y fuentes.',
@@ -4126,8 +4126,8 @@ const faqEs = <FaqItem>[
   (
     'Coche eléctrico, termo o bomba de calor',
     [
-      '¿Cargas un coche eléctrico en casa? Indícalo en Ajustes → Electrodomésticos. La app te dice entonces cuántos amperios poner en el cargador o en la app del coche, y desde qué hora hasta cuál: con tu propio sol, o sin paneles en las horas baratas. La app no controla el cargador por sí misma.',
-      '¿Tienes paneles? Entonces la app también planifica un termo eléctrico con temporizador o una bomba de calor con depósito de agua caliente. Te dice en qué horas poner el programa. El coche y el termo forman parte de la versión completa.',
+      '¿Cargas un coche eléctrico en casa? Indícalo en Ajustes → Electrodomésticos. La app te dice entonces cuántos amperios poner en el cargador o en la app del coche, y desde qué hora hasta cuál: con tu propio sol, o sin placas en las horas baratas. La app no controla el cargador por sí misma.',
+      '¿Tienes placas? Entonces la app también planifica un termo eléctrico con temporizador o una bomba de calor con depósito de agua caliente. Te dice en qué horas poner el programa. El coche y el termo forman parte de la versión completa.',
     ],
   ),
   (
@@ -4236,7 +4236,7 @@ const faqPt = <FaqItem>[
       'Instalar e experimentar é grátis. Depois pode comprar a versão completa uma só vez. Não há subscrição e nunca paga automaticamente.',
       'O preço está na app, em Definições → SunMoment versão completa, e na loja. Vê-o sempre antes de comprar.',
       'No Android: não está satisfeito? No prazo de 14 dias devolvemos o dinheiro. Envie-nos uma mensagem através de Definições → Ajuda e informação → Feedback e ajuda. No iPhone e no iPad: peça o reembolso à Apple (reportaproblem.apple.com). A Apple decide sozinha.',
-      'Os teus direitos legais continuam válidos se a app tiver um defeito ou não funcionar como prometido.',
+      'Os seus direitos legais continuam válidos se a app tiver um defeito ou não funcionar como prometido.',
       'No Android também pode pedir diretamente ao Google Play nas primeiras 48 horas após a compra (play.google.com, no histórico de encomendas: «Comunicar um problema»). Nesse caso decide a Google. Depois de 48 horas, a Google encaminha-o para nós: envie-nos uma mensagem e devolvemos o dinheiro dentro desses 14 dias.',
     ],
   ),
@@ -4287,7 +4287,7 @@ const faqPt = <FaqItem>[
   (
     'Cheguei tarde, ou está um dia cinzento',
     [
-      'Tarde demais para o momento previsto? Se a app disser «Se o ligar agora, funciona … com sol», ainda vale a pena. Se disser «Tarde demais para um ciclo completo com sol», o momento passou.',
+      'Tarde demais para o momento previsto? Se a app disser «Se ligar agora, funciona … com sol», ainda vale a pena. Se disser «Tarde demais para um ciclo completo com sol», o momento passou.',
       'Esqueceu-se de tocar? Ao lado do aparelho, toque em «Outra hora» e escolha «Ligado a outra hora». Também funciona quando diz «Já passou». Já marcado, mas a outra hora? Corrija com «Alterar a hora».',
       'Um dia cinzento e a loiça não pode esperar? Se vier um dia com mais sol, a app indica esse dia; o que puder esperar, guarde para ele. Se não houver um dia melhor à vista, a app indica muitas vezes as horas de mais sol de hoje. Se hoje houver pouco sol, a app di-lo.',
       'No inverno, o seu telhado às vezes recebe pouco sol durante meses. A app diz então até mais ou menos que mês. Num dia de sol continua a ver o melhor momento. O seu contrato tem horas baratas? Então a app indica-as.',
@@ -4324,9 +4324,9 @@ const faqPt = <FaqItem>[
     'A minha app de energia mostra outras horas ou outros preços',
     [
       'Tem tarifa bi-horária ou tri-horária? A bi-horária, em ciclo diário ou semanal, escolhe-a em Definições → Eletricidade e preço; confirme o ciclo na fatura. Para outras horas, use «Escolher eu as horas baratas». Um contrato dinâmico nos Países Baixos? Os preços por hora neerlandeses ainda não estão na app. Nos dias de sol, o seu sol e as horas baratas costumam coincidir na mesma tarde. Veja as horas baratas na app do seu comercializador. Quer tê-las no SunMoment? Diga-nos na app (Definições → Ajuda e informação → Feedback e ajuda).',
-      'Tinha preços por hora na Alemanha, no Luxemburgo, na Dinamarca, na Suécia ou na Noruega? Por agora a app já não os mostra: já não podemos usar esses preços. A app planeia então com as suas próprias horas baratas ou com um só preço. As suas próprias horas baratas definem-se em Definições → Eletricidade e preço. Veja os preços por hora na app do seu fornecedor.',
+      'Tinha preços por hora na Alemanha, no Luxemburgo, na Dinamarca, na Suécia ou na Noruega? Por agora a app já não os mostra: já não podemos usar esses preços. A app planeia então com as suas próprias horas baratas ou com um só preço. As suas próprias horas baratas definem-se em Definições → Eletricidade e preço. Veja os preços por hora na app do seu comercializador.',
       'Tem painéis? Então o SunMoment planeia primeiro com o seu próprio sol: nas horas de sol, a sua própria eletricidade é a mais barata. A app do comercializador só olha para o preço. Por isso o SunMoment pode indicar outra hora.',
-      'Com preços por hora, o SunMoment calcula com o preço grossista. O comercializador acrescenta impostos e a sua própria margem. Por isso os valores na app do comercializador são mais altos. A hora mais barata é muitas vezes a mesma, mas nem sempre.',
+      'Com preços por hora, o SunMoment calcula com o preço da bolsa. O comercializador acrescenta impostos e a sua própria margem. Por isso os valores na app do comercializador são mais altos. A hora mais barata é muitas vezes a mesma, mas nem sempre.',
       'Quer ver no SunMoment quanto lhe custa um ciclo? Com os preços por hora que a app tem agora (todos fora da Europa), ainda não é possível. A app ordena então as horas pelo preço da bolsa, e a hora mais barata é muitas vezes a mesma, mas nem sempre.',
       'Os preços de amanhã chegam normalmente ao SunMoment durante a tarde ou à noite. O comercializador às vezes tem-nos mais cedo.',
       'A app ainda não tem preços por hora para o seu local? Então di-lo. Veja as horas baratas na app do seu comercializador.',
@@ -4369,7 +4369,7 @@ const faqPt = <FaqItem>[
     'A previsão estava errada',
     [
       'A app transforma a previsão do tempo em eletricidade dos seus painéis. Uma previsão nunca é exata: uma nuvem que se move de outra forma, nevoeiro ou pó fazem diferença. A previsão não vê a neve nos seus painéis. Cobertos de neve, os painéis quase não produzem nada, mesmo com sol (CBS, instituto de estatística neerlandês, dezembro de 2026). Não responda a «Ontem estava certo?» para um dia assim; assim a app não aprende nada errado.',
-      'Diga-o à app, e ela aprende com isso. Em Hoje, a app pergunta às vezes: «Ontem estava certo?» Escolha «Previsão demasiado solarenga», «Acertou» ou «Previsão demasiado sombria». Também encontra esta pergunta em Definições → Local e painéis → Painéis e bateria → Mais detalhes.',
+      'Diga-o à app, e ela aprende com isso. Em Hoje, a app pergunta às vezes: «Ontem estava certo?» Escolha «Previsão demasiado soalheira», «Acertou» ou «Previsão demasiado sombria». Também encontra esta pergunta em Definições → Local e painéis → Painéis e bateria → Mais detalhes.',
       'Sabe o número exato? Escolha Mais → A sua poupança → «A estimativa está certa? Introduza a produção de ontem» e introduza os kWh (a app do inversor mostra-os). A app ajusta assim a estimativa; os dias mais recentes contam mais.',
       'Que serviço meteorológico a app usa está em Definições → Ajuda e informação → Privacidade e fontes.',
     ],
@@ -4461,7 +4461,7 @@ const faqPt = <FaqItem>[
       'Um contador digital mostra uma leitura diferente a cada poucos segundos. O código à frente diz que leitura é.',
       'Nos Países Baixos: 1.8.1 e 1.8.2 são a eletricidade que consome da rede (tarifa baixa e normal). 2.8.1 e 2.8.2 são a eletricidade que injeta. Alguns contadores mostram outros códigos, como 1 e 2, ou +T1 e -T1: um sinal de menos significa então injetada (operador de rede neerlandês Liander, em neerlandês, novembro de 2026).',
       'Na Alemanha: 1.8.0 é a eletricidade que consome da rede, 2.8.0 a que injeta (operador de rede alemão e-netz Südhessen, em alemão, novembro de 2026).',
-      'Na Bélgica é ao contrário: 1.8.1 é a tarifa diurna e 1.8.2 a noturna. 2.8.1 e 2.8.2 é a eletricidade que injeta (operador de rede belga Fluvius, novembro de 2026).',
+      'Na Bélgica é ao contrário: 1.8.1 é a tarifa diurna e 1.8.2 a noturna. 2.8.1 e 2.8.2 são a eletricidade que injeta (operador de rede belga Fluvius, novembro de 2026).',
       'Outros contadores podem mostrar outros códigos. O site do seu operador de rede explica os seus.',
       'O que os seus painéis produziram está na app do inversor, não no contador. O contador só vê a eletricidade que não consome por si.',
     ],
@@ -4470,7 +4470,7 @@ const faqPt = <FaqItem>[
     'Há um corte de energia',
     [
       'Os painéis ligados à rede ficam então desligados, mesmo com sol. Segundo as regras neerlandesas, o inversor desliga-se sozinho, para que não vá corrente para a rede enquanto os técnicos trabalham nela (clube neerlandês de automobilistas e consumidores ANWB, em neerlandês, novembro de 2026).',
-      'Os painéis e os cabos até ao inversor continuam sob tensão enquanto lhes chegar luz. Não lhes toques (NIPV, em neerlandês).',
+      'Os painéis e os cabos até ao inversor continuam sob tensão enquanto lhes chegar luz. Não lhes toque (NIPV, em neerlandês).',
       'Com uma bateria doméstica com energia de reserva, pode ser diferente. Consulte o manual da sua bateria.',
       'Havia uma máquina à espera do temporizador? Depois de um corte de energia, a definição pode ter desaparecido. Verifique-a.',
       'O SunMoment não deteta um corte de energia. O plano na app fica como estava.',
@@ -4717,12 +4717,12 @@ const faqEl = <FaqItem>[
     ],
   ),
   (
-    'Δουλεύει η εφαρμογή χωρίς ίντερνετ;',
+    'Δουλεύει η εφαρμογή χωρίς διαδίκτυο;',
     [
-      'Η εφαρμογή χρειάζεται ίντερνετ για τον καιρό και τις τιμές.',
-      'Χωρίς ίντερνετ βλέπεις την τελευταία πρόγνωση, με την ώρα που έγινε. Αν είναι παλαιότερη από τρεις μέρες, ή στο πρώτο άνοιγμα, βλέπεις ένα πλάνο για μια συνηθισμένη μέρα αυτής της εποχής.',
+      'Η εφαρμογή χρειάζεται διαδίκτυο για τον καιρό και τις τιμές.',
+      'Χωρίς διαδίκτυο βλέπεις την τελευταία πρόγνωση, με την ώρα που έγινε. Αν είναι παλαιότερη από τρεις μέρες, ή στο πρώτο άνοιγμα, βλέπεις ένα πλάνο για μια συνηθισμένη μέρα αυτής της εποχής.',
       'Η εφαρμογή ξαναδοκιμάζει μόνη της αργότερα.',
-      'Οι ρυθμίσεις σου μένουν στο τηλέφωνό σου, και χωρίς ίντερνετ.',
+      'Οι ρυθμίσεις σου μένουν στο τηλέφωνό σου, και χωρίς διαδίκτυο.',
     ],
   ),
   (
@@ -5050,12 +5050,12 @@ const faqJa = <FaqItem>[
     '通知が届かない',
     [
       'アプリが通知を送るのは、それだけの価値がある日だけです。晴れた日や、電気の安い時間帯がある日です。曇りの日は通知しません。通知の頻度は「設定 → 通知と在宅」で選べます。晴れた日でも通知が来ないことがあります。すでに通知があった前の日と日差しが同じとき、またはその日の天気予報がまだないときです。「その時に」を選んだ場合、通知は朝ではなく、家電をつける時に届きます。',
-      '通知がオンになっているか確認してください：スマートフォンの「設定 → アプリ → SunMoment → 通知」。iPhone の場合：「設定」→「通知」→「SunMoment」→「通知を許可」。',
-      '旅行などで、スマートフォンが別のタイムゾーンにありますか？ その場合、変な時間に届かないよう、通知は一時停止します。それでも通知が欲しい場合は、「今日」の画面で「それでも通知する（自宅の時刻で）」をタップしてください。別のタイムゾーンに引っ越した場合は、「設定 → 場所とパネル」で新しい場所を選んでください。',
-      'Android は、しばらく開いていないアプリを制限します。ときどき SunMoment を開いてください。スマートフォンの「設定 → アプリ → SunMoment → バッテリー」で「制限なし」を選んでください。',
-      'Samsung：SunMoment を「スリープ中のアプリ」から外してください。Xiaomi：「自動起動」をオンにしてください。',
-      'iPhone：「設定」→「一般」→「Appのバックグラウンド更新」で SunMoment をオンにしてください。低電力モードがオンのときは、iPhone がアプリを更新する回数が減ります。開いているアプリの一覧から SunMoment を上にスワイプして閉じないでください。閉じると、もう一度アプリを開くまで iPhone は更新しません。',
-      'スマートフォンがアプリを止めていませんか？ 一時停止中の仕事用プロファイル（Android）、集中モード（Android、iPhone）、スクリーンタイム（iPhone）は通知を止めることがあります。そこで SunMoment が動き続けられるか確認してください。iPhone では「時刻指定要約」によって通知が遅れることもあります。',
+      '通知がオンになっているか確認してください：スマートフォンの「設定 → アプリ → SunMoment → 通知」。iPhoneの場合：「設定」→「通知」→「SunMoment」→「通知を許可」。',
+      '旅行などで、スマートフォンが別のタイムゾーンにありますか？その場合、変な時間に届かないよう、通知は一時停止します。それでも通知が欲しい場合は、「今日」の画面で「それでも通知する（自宅の時刻で）」をタップしてください。別のタイムゾーンに引っ越した場合は、「設定 → 場所とパネル」で新しい場所を選んでください。',
+      'Androidは、しばらく開いていないアプリを制限します。ときどきSunMomentを開いてください。スマートフォンの「設定 → アプリ → SunMoment → バッテリー」で「制限なし」を選んでください。',
+      'Samsung：SunMomentを「スリープ中のアプリ」から外してください。Xiaomi：「自動起動」をオンにしてください。',
+      'iPhone：「設定」→「一般」→「Appのバックグラウンド更新」でSunMomentをオンにしてください。低電力モードがオンのときは、iPhoneがアプリを更新する回数が減ります。開いているアプリの一覧からSunMomentを上にスワイプして閉じないでください。閉じると、もう一度アプリを開くまでiPhoneは更新しません。',
+      'スマートフォンがアプリを止めていませんか？一時停止中の仕事用プロファイル（Android）、集中モード（Android、iPhone）、スクリーンタイム（iPhone）は通知を止めることがあります。そこでSunMomentが動き続けられるか確認してください。iPhoneでは「時刻指定要約」によって通知が遅れることもあります。',
       'スマートフォンは電池を節約するため、通知が少し遅れることがあります。アプリを開いてください。いつも最新のタイミングとタイマーの設定が表示されます。通知がよく遅れる場合は、上のバッテリーの項目を見てください。',
       '通知を5回続けてタップせず、アプリも開かなかった場合は、何度も邪魔をしないよう、アプリが自動で通知を止めます。最後の通知でそうお知らせします。アプリを一度開けば、通知はまた届きます。',
       '通知が届いた理由、届かなかった理由は、日ごとにアプリで確認できます：「設定 → ヘルプと情報 → フィードバックとヘルプ → 通知が届きませんか？」。「設定 → 通知と在宅 → 通知が届きませんか？」には、お使いのスマートフォン向けの手順と「テスト通知を送る」ボタンもあります。',
@@ -5066,7 +5066,7 @@ const faqJa = <FaqItem>[
     '無料体験はどのような仕組みですか？',
     [
       '21日間、曇りの日も含めて、すべての機能を無料でお試しいただけます。その後は一度だけ支払うか、無料で使い続けられます。',
-      'Android では、アプリの初期設定が終わると無料体験が始まります。iPhone と iPad では、ご自身で開始します。',
+      'Androidでは、アプリの初期設定が終わると無料体験が始まります。iPhoneとiPadでは、ご自身で開始します。',
       '自動で課金されることはありません。無料体験の後、購入するかどうかはご自身で決められます。支払いは一度だけで、サブスクリプションはありません。',
     ],
   ),
@@ -5075,17 +5075,17 @@ const faqJa = <FaqItem>[
     [
       'インストールと無料体験は無料です。その後、製品版を一度だけ購入できます。サブスクリプションはなく、自動で課金されることもありません。',
       '価格はアプリの「設定 → SunMoment製品版」とストアに表示されます。購入前に必ず確認できます。',
-      'Android の場合：ご満足いただけないときは、14日以内なら返金します。「設定 → ヘルプと情報 → フィードバックとヘルプ」からメッセージを送ってください。iPhone と iPad の場合：返金は Apple にお申し出ください（reportaproblem.apple.com）。返金するかどうかは Apple が決めます。',
+      'Androidの場合：ご満足いただけないときは、14日以内なら返金します。「設定 → ヘルプと情報 → フィードバックとヘルプ」からメッセージを送ってください。iPhoneとiPadの場合：返金はAppleにお申し出ください（reportaproblem.apple.com）。返金するかどうかはAppleが決めます。',
       'アプリに不具合がある場合や約束どおりに動かない場合、法律上の権利はそのまま有効です。',
-      'Android では、購入後48時間以内であれば、ご自身で Google Play に申請することもできます（play.google.com の注文履歴で「問題を報告」）。その場合は Google が判断します。48時間を過ぎると、Google から私たちに案内されます。メッセージを送っていただければ、14日以内に返金します。',
+      'Androidでは、購入後48時間以内であれば、ご自身でGoogle Playに申請することもできます（play.google.comの注文履歴で「問題を報告」）。その場合はGoogleが判断します。48時間を過ぎると、Googleから私たちに案内されます。メッセージを送っていただければ、14日以内に返金します。',
     ],
   ),
   (
     '同居している家族も支払う必要がありますか？',
     [
-      'はい。購入は、ご自身の Google または Apple のアカウントに結びついています。自分のアカウントを持つ同居の家族は、ご自身で購入します。',
+      'はい。購入は、ご自身のGoogleまたはAppleのアカウントに結びついています。自分のアカウントを持つ同居の家族は、ご自身で購入します。',
       '連携（「設定 → アプリ → 家族」）では、お二人がスタートした記録と、お住まいの設定が共有されます。購入は共有されません。',
-      'Apple のファミリー共有はオフになっています。Google Play のファミリー ライブラリでも、アプリ内購入は共有されません。',
+      'Appleのファミリー共有はオフになっています。Google Playのファミリー ライブラリでも、アプリ内購入は共有されません。',
       'そのため、ほかの人へのプレゼントとして購入することはできません。その方がご自身のスマートフォンで購入してください。',
     ],
   ),
@@ -5093,18 +5093,18 @@ const faqJa = <FaqItem>[
     'オランダ：ネットメータリングが続いている間は、どれくらい得になりますか？',
     [
       'オランダでは、ネットメータリング（salderen）は2027年1月1日に終わります。続いている間は、電力網に送った電気が、電力網から買った電気と相殺されます。そのため、家電を動かす時間を変えても、電気代はあまり変わりません。',
-      '売電の費用を払っていますか？ それなら、自分で使った1kWhごとに、その費用が節約になります。「設定 → 電気と料金」で入力してください。',
+      '売電の費用を払っていますか？それなら、自分で使った1kWhごとに、その費用が節約になります。「設定 → 電気と料金」で入力してください。',
       '2027年1月1日からは、自分で使う電気のほうが、送り出す電気より価値が高くなります。そのときは、時間帯が大切になります。',
     ],
   ),
   (
-    'SunMoment を仕事に使えますか？',
+    'SunMomentを仕事に使えますか？',
     [
-      'SunMoment は家庭向けに作られています。ご自身とご家族のためにお使いいただけます。',
+      'SunMomentは家庭向けに作られています。ご自身とご家族のためにお使いいただけます。',
       '在宅で働いている場合、たとえばフリーランスや個人事業主の方は、それはそのままご家庭の一部です。家の洗濯機や食洗機も含まれます。',
       '自宅で美容室・診療室・工房などを営んでいて、家と同じメーター・同じ電力契約を使っている場合は、それらの機器にも同じようにアプリが使えます。消費税や事業用の契約については何も示しません。',
       '事業所や店舗、お客様へのアドバイスのためには作られていません。家庭の家電と料金で計算しており、金額は見込みで、会計の数字ではありません。',
-      '価格には、該当する地域では消費税（付加価値税）が含まれます。購入の証明は、Google Play または Apple からのメールです。',
+      '価格には、該当する地域では消費税（付加価値税）が含まれます。購入の証明は、Google PlayまたはAppleからのメールです。',
     ],
   ),
   (
@@ -5121,7 +5121,7 @@ const faqJa = <FaqItem>[
     [
       '運転ごとに3つの数字があります。「使用量」：その運転で家電が使う電気。「屋根から」：そのときパネルから来た分。「時間帯による上乗せ」：ふだんの時間帯と比べて、屋根の電気を多く使えた分。',
       '節約として数えるのは、この上乗せ分だけです。金額にすると、上乗せのkWh × （電気の購入単価と、送り出した電気で受け取る額の差）です（売電の費用を入力していれば、それも加えます）。',
-      '計算はアプリで確認できます。金額の横の小さな i をタップしてください（「計算のしかた」）。',
+      '計算はアプリで確認できます。金額の横の小さなiをタップしてください（「計算のしかた」）。',
     ],
   ),
   (
@@ -5140,35 +5140,35 @@ const faqJa = <FaqItem>[
       'パネルがなく、安い時間帯や時間別料金がある場合：「今日の安い時間帯」の行は無料のままです。時間別料金の場合は、明日の料金が分かりしだい（たいてい午後か夜）「明日の安い時間帯」も無料です。',
       'パネルがなく、一日中同じ料金の場合：すべて無料のままです。',
       '購入すると使えるもの：タイマー設定つきのプラン、通知、明日以降の予定、ウィジェット、車とお湯。',
-      '無料体験の後に支払いが難しい場合は、1回タップするだけで、このスマートフォンで SunMoment のすべての機能を無料で使えます。あとで余裕ができたら、購入やチップもできます（「設定 → SunMoment製品版」）。',
+      '無料体験の後に支払いが難しい場合は、1回タップするだけで、このスマートフォンでSunMomentのすべての機能を無料で使えます。あとで余裕ができたら、購入やチップもできます（「設定 → SunMoment製品版」）。',
     ],
   ),
   (
     'パワーコンディショナーのアプリをもう使っています',
     [
-      'SunMoment はそれと並べて、ログインなしで使えます。パワーコンディショナーのアプリは起きたことを表示し、SunMoment は今すべきことを伝えます。洗濯機、食洗機、乾燥機をいつスタートするか、タイマーを何時間にするかです。',
-      'パワーコンディショナーのアプリと SunMoment で kWh が違いますか？ それで正しいのです。パワーコンディショナーはパネルが実際に発電した量を測ります。SunMoment は天気予報とパネルの情報から、前もって見込みを出します。',
+      'SunMomentはそれと並べて、ログインなしで使えます。パワーコンディショナーのアプリは起きたことを表示し、SunMomentは今すべきことを伝えます。洗濯機、食洗機、乾燥機をいつスタートするか、タイマーを何時間にするかです。',
+      'パワーコンディショナーのアプリとSunMomentでkWhが違いますか？それで正しいのです。パワーコンディショナーはパネルが実際に発電した量を測ります。SunMomentは天気予報とパネルの情報から、前もって見込みを出します。',
       '見込みをもっと合わせたい場合は、「予報が外れた」をご覧ください。',
     ],
   ),
   (
     'アプリが家電を自動でオンにしますか？',
     [
-      'いいえ。SunMoment はいつがよいかをお伝えします。家電のスイッチを入れるのも、機械のタイマーを設定するのも、ご自身です。',
+      'いいえ。SunMomentはいつがよいかをお伝えします。家電のスイッチを入れるのも、機械のタイマーを設定するのも、ご自身です。',
       'アプリは家電、スマートプラグ、蓄電池を操作しません。そのため、アカウントなしで、古い機械も含めてどの機械でも使えます。',
-      '自宅にスマートプラグや独自のシステムがある場合は、SunMoment の時刻をご自身でそちらに設定できます。電気が来ると自動で動き出す家電でのみ使えます。',
-      'カレンダーに入れたい場合は、運転の横の「別の時間」をタップして「カレンダーに追加」を選んでください（iPhone と iPad では「カレンダーファイルとして共有」）。アカウントは不要です。',
+      '自宅にスマートプラグや独自のシステムがある場合は、SunMomentの時刻をご自身でそちらに設定できます。電気が来ると自動で動き出す家電でのみ使えます。',
+      'カレンダーに入れたい場合は、運転の横の「別の時間」をタップして「カレンダーに追加」を選んでください（iPhoneとiPadでは「カレンダーファイルとして共有」）。アカウントは不要です。',
     ],
   ),
   (
     'エネルギーアプリと時間や料金が違う',
     [
-      '夜間や時間帯で安くなる料金プランですか？ 安い時間帯は電力会社ごとに違います。「設定 → 電気と料金」の「安い時間を自分で選ぶ」で、請求書のとおりに入力してください。オランダの市場連動型の契約ですか？ オランダの時間別料金はまだアプリに入っていません。晴れた日は、ご自身の太陽と安い時間帯がたいてい同じ午後に重なります。安い時間帯は電力会社のアプリでご確認ください。SunMoment に入れてほしい場合は、アプリからお知らせください（「設定 → ヘルプと情報 → フィードバックとヘルプ」）。',
+      '夜間や時間帯で安くなる料金プランですか？安い時間帯は電力会社ごとに違います。「設定 → 電気と料金」の「安い時間を自分で選ぶ」で、請求書のとおりに入力してください。オランダの市場連動型の契約ですか？オランダの時間別料金はまだアプリに入っていません。晴れた日は、ご自身の太陽と安い時間帯がたいてい同じ午後に重なります。安い時間帯は電力会社のアプリでご確認ください。SunMomentに入れてほしい場合は、アプリからお知らせください（「設定 → ヘルプと情報 → フィードバックとヘルプ」）。',
       'ドイツ、ルクセンブルク、デンマーク、スウェーデン、ノルウェーの時間別料金について：これらの料金を使うことが認められなくなったため、当面アプリには表示されません。アプリはご自身の安い時間帯、または1つの料金で計画します。ご自身の安い時間帯は「設定 → 電気と料金」で設定できます。時間別料金は電力会社のアプリでご確認ください。',
-      'パネルがある場合、SunMoment はまずご自身の太陽を基準に計画します。晴れた時間帯は、ご自身の電気がいちばん安いからです。電力会社のアプリは料金しか見ません。そのため、SunMoment が別の時間を示すことがあります。',
-      '時間別料金の場合、SunMoment は卸電力市場の価格で計算します。電力会社はそこに税金と自社の上乗せを加えます。そのため、電力会社のアプリの金額のほうが高くなります。いちばん安い時間は同じことが多いですが、いつもではありません。',
-      '1回の運転にいくらかかるかを SunMoment で見たい場合：アプリにいまある時間別料金(すべてヨーロッパ以外)では、まだできません。その場合アプリは取引所価格で時間を並べます。いちばん安い時間は同じことが多いですが、いつもではありません。',
-      '明日の料金は、たいてい午後か夜に SunMoment に届きます。電力会社のほうが早いこともあります。',
+      'パネルがある場合、SunMomentはまずご自身の太陽を基準に計画します。晴れた時間帯は、ご自身の電気がいちばん安いからです。電力会社のアプリは料金しか見ません。そのため、SunMomentが別の時間を示すことがあります。',
+      '時間別料金の場合、SunMomentは卸電力市場の価格で計算します。電力会社はそこに税金と自社の上乗せを加えます。そのため、電力会社のアプリの金額のほうが高くなります。いちばん安い時間は同じことが多いですが、いつもではありません。',
+      '1回の運転にいくらかかるかをSunMomentで見たい場合：アプリにいまある時間別料金（すべてヨーロッパ以外）では、まだできません。その場合アプリは取引所価格で時間を並べます。いちばん安い時間は同じことが多いですが、いつもではありません。',
+      '明日の料金は、たいてい午後か夜にSunMomentに届きます。電力会社のほうが早いこともあります。',
       'お住まいの地域の時間別料金がまだアプリにない場合は、アプリがそうお知らせします。安い時間帯は電力会社のアプリでご確認ください。',
     ],
   ),
@@ -5176,8 +5176,8 @@ const faqJa = <FaqItem>[
     '購入したのに、また購入を求められる',
     [
       '「設定 → SunMoment製品版」で「購入済みですか？購入を復元」をタップしてください。',
-      'スマートフォンには、購入したときと同じ Google または Apple のアカウントでログインしている必要があります。',
-      '購入は、ご自身の Google または Apple のアカウントに結びついています。自分のアカウントを持つ同居の家族は、ご自身で購入します。',
+      'スマートフォンには、購入したときと同じGoogleまたはAppleのアカウントでログインしている必要があります。',
+      '購入は、ご自身のGoogleまたはAppleのアカウントに結びついています。自分のアカウントを持つ同居の家族は、ご自身で購入します。',
     ],
   ),
   (
@@ -5194,7 +5194,7 @@ const faqJa = <FaqItem>[
     'なぜアプリは乾燥機を夜に計画しないのですか？',
     [
       'アプリが乾燥機を計画するのは、起きている時間（07:00〜22:00）だけです。別の時間に起きている場合は、「設定 → 通知と在宅 → 起きている時間は？」でご自分の時間を選んでください。寝ている間や外出中に乾燥機を動かさないでください。',
-      '夜勤明けなど、昼間に寝ていますか？ 「設定 → 通知と在宅 → 寝ている間は予定を入れない」で寝ている時間を設定してください。その時間には、アプリは何も計画しません。この時間は毎日に適用されます。勤務時間が変わる場合は、そのつど変更してください。',
+      '夜勤明けなど、昼間に寝ていますか？「設定 → 通知と在宅 → 寝ている間は予定を入れない」で寝ている時間を設定してください。その時間には、アプリは何も計画しません。この時間は毎日に適用されます。勤務時間が変わる場合は、そのつど変更してください。',
       '昼休みなど、日中も静かにしたい場合は、同じ場所で「日中の休息時間も」もオンにして、時間を選んでください。',
       'オランダの消防によると、電気製品の中で火災の原因にいちばんなりやすいのは乾燥機です。フィルターはいつもきれいに掃除してください（brandweer.nl、オランダ語）。',
     ],
@@ -5210,12 +5210,12 @@ const faqJa = <FaqItem>[
     [
       'アプリは天気予報を、ご自身のパネルの発電量に換算しています。予報は決して完全ではありません。雲の動きの違い、霧、ほこりなどで変わります。パネルの上の雪は天気予報には分かりません。雪が積もったパネルは、晴れていてもほとんど発電しません（CBS、オランダ統計局、2026年12月）。そのような日は「昨日は合っていましたか？」に答えないでください。そうすればアプリが誤って学ぶことはありません。',
       'アプリに教えていただくと、それを学習します。「今日」の画面で、アプリがときどき「昨日は合っていましたか？」と尋ねます。「楽観的すぎた」「ほぼ合っていた」「悲観的すぎた」から選んでください。この質問は「設定 → 場所とパネル → パネルと蓄電池 → 詳しく」にもあります。',
-      '正確な数字が分かる場合は、「その他 → 節約のまとめ → 予想は合っていますか？昨日の発電量を入力」を選び、kWh を入力してください（パワーコンディショナーのアプリに表示されます）。アプリはそれをもとに見込みを調整します。最近の日ほど重視されます。',
+      '正確な数字が分かる場合は、「その他 → 節約のまとめ → 予想は合っていますか？昨日の発電量を入力」を選び、kWhを入力してください（パワーコンディショナーのアプリに表示されます）。アプリはそれをもとに見込みを調整します。最近の日ほど重視されます。',
       'アプリが使っている気象サービスは、「設定 → ヘルプと情報 → プライバシーと出典」で確認できます。',
     ],
   ),
   (
-    '時刻が変わるのはなぜ？ 変わらないのはなぜ？',
+    '時刻が変わるのはなぜ？変わらないのはなぜ？',
     [
       '天気予報は一日のうちに更新されます。少しの違いでは時刻は変わりません。前にお知らせした時刻でも、ご自身の太陽でほぼ同じくらいよく動かせるあいだは、その時刻をそのまま使います。だから早めにタイマーを設定しても、そのまま使えます。',
       '朝ではなく午後のほうが晴れるなど、予報が大きく変わった場合は、アプリが新しい時刻をお知らせします。リマインダーを設定していた場合は、それが取り消されたことを「今日」の画面でお知らせします。',
@@ -5227,7 +5227,7 @@ const faqJa = <FaqItem>[
     [
       '初期設定で「わからない」を選んでください。アプリは10枚（ベランダ用ソーラーは2枚）として計算し、プランが見込みであることをお伝えします。',
       'あとで分かった場合は、「設定 → 場所とパネル」で変更してください。パネル1枚あたりのワット数は、見積書に書かれています（例：430ワット）。',
-      'パネルが大家さんのものですか？ その電気がご自身のメーターを通って入ってくるなら、アプリは同じように使えます。パネルが何枚あるか、どの方角を向いているかを大家さんに聞いてください。それを「設定 → 場所とパネル」で入力してください。その電気が建物のメーター（たとえば階段やエレベーター用）に行く場合は、ご自身では使っていません。「太陽光パネルはありますか？」に「いいえ」と答えてください。',
+      'パネルが大家さんのものですか？その電気がご自身のメーターを通って入ってくるなら、アプリは同じように使えます。パネルが何枚あるか、どの方角を向いているかを大家さんに聞いてください。それを「設定 → 場所とパネル」で入力してください。その電気が建物のメーター（たとえば階段やエレベーター用）に行く場合は、ご自身では使っていません。「太陽光パネルはありますか？」に「いいえ」と答えてください。',
     ],
   ),
   (
@@ -5238,7 +5238,7 @@ const faqJa = <FaqItem>[
       'コンセント式蓄電池の場合は、時間を合わせる効果がまだあります。お湯を温めている間、洗濯機と食洗機は蓄電池が出せるよりずっと多くの電気を使うからです。',
       '蓄電池とその容量は、「設定 → 場所とパネル」で入力してください。容量がないと、蓄電池を含めた金額は表示されません。',
       'アプリが蓄電池を含めて計算すると、「今日」の画面に、夜に蓄電池で動かせる家電と、日が沈んだ後に蓄電池が夜のためにまだ出せるkWhが表示されます。これは見込みです。',
-      '夜に決まった安い時間帯がありますか？ その場合、「今日」の画面の「詳しく」で、今夜電力網から蓄電池を充電するかどうかと、おおよそのkWhをお知らせします。1時間ごとに価格が変わる場合は、このアドバイスはしません。',
+      '夜に決まった安い時間帯がありますか？その場合、「今日」の画面の「詳しく」で、今夜電力網から蓄電池を充電するかどうかと、おおよそのkWhをお知らせします。1時間ごとに価格が変わる場合は、このアドバイスはしません。',
       '蓄電池の充放電効率（仕様書に書かれています）が分かりますか？「設定 → 場所とパネル」で入力してください。入力しない場合、アプリは標準の値で計算します。',
       'アプリは蓄電池のデータを読み取らず、操作もしません。',
     ],
@@ -5288,8 +5288,8 @@ const faqJa = <FaqItem>[
   (
     'パワーコンディショナーや蓄電池のアプリの見かた',
     [
-      'kW は、今この瞬間に流れている電気の大きさです。kWh は量で、ある時間に作られた、または使われた電気の量です。1 kW を1時間で 1 kWh になります。',
-      'kWp（キロワットピーク）は、見積書に書かれた、パネル全体の出力です。1 kWp は 1000 Wp です（オランダの消費者向け情報機関 Milieu Centraal、オランダ語、2026年11月）。',
+      'kWは、今この瞬間に流れている電気の大きさです。kWhは量で、ある時間に作られた、または使われた電気の量です。1 kWを1時間で1 kWhになります。',
+      'kWp（キロワットピーク）は、見積書に書かれた、パネル全体の出力です。1kWpは1000Wpです（オランダの消費者向け情報機関Milieu Centraal、オランダ語、2026年11月）。',
       '自家消費：パネルの電気のうち、その場で使った分です。残りは電力網に流れます。',
       'SoC：蓄電池にどれだけたまっているかを示す割合（％）です。',
       '予備（リザーブ）：停電などに備えて残しておく蓄電池の一部です。その分はふだんは使いません（solaranlage-ratgeber.de、ドイツ語、2026年11月）。',
@@ -5299,9 +5299,9 @@ const faqJa = <FaqItem>[
     'メーターの見かた',
     [
       'デジタルメーターは、数秒ごとに別の値を表示します。前に付いているコードが、どの値かを示します。',
-      'オランダでは：1.8.1 と 1.8.2 は電力網から買った電気（夜間と通常の料金）です。2.8.1 と 2.8.2 は送り出した電気です。1 と 2、+T1 と -T1 など、別のコードを表示するメーターもあります。その場合、マイナスは送り出した電気を表します（オランダの送配電事業者 Liander、オランダ語、2026年11月）。',
-      'ドイツでは：1.8.0 は電力網から買った電気、2.8.0 は送り出した電気です（ドイツの送配電事業者 e-netz Südhessen、ドイツ語、2026年11月）。',
-      'ベルギーでは逆です：1.8.1 は昼間料金、1.8.2 は夜間料金です。2.8.1 と 2.8.2 は送り出した電気です（ベルギーの送配電事業者 Fluvius、2026年11月）。',
+      'オランダでは：1.8.1と1.8.2は電力網から買った電気（夜間と通常の料金）です。2.8.1と2.8.2は送り出した電気です。1と2、+T1と-T1など、別のコードを表示するメーターもあります。その場合、マイナスは送り出した電気を表します（オランダの送配電事業者Liander、オランダ語、2026年11月）。',
+      'ドイツでは：1.8.0は電力網から買った電気、2.8.0は送り出した電気です（ドイツの送配電事業者e-netz Südhessen、ドイツ語、2026年11月）。',
+      'ベルギーでは逆です：1.8.1は昼間料金、1.8.2は夜間料金です。2.8.1と2.8.2は送り出した電気です（ベルギーの送配電事業者Fluvius、2026年11月）。',
       'ほかのメーターでは、別のコードが表示されることがあります。お使いのメーターについては、送配電事業者のウェブサイトに説明があります。',
       'パネルの発電量は、メーターではなくパワーコンディショナーのアプリに表示されます。メーターに映るのは、ご自身で使わなかった電気だけです。',
     ],
@@ -5309,11 +5309,11 @@ const faqJa = <FaqItem>[
   (
     '停電した',
     [
-      '電力網につながったパネルは、晴れていても止まります。作業員が電力網で作業している間に電気が流れないよう、パワーコンディショナーが規則により自動で止まるからです（オランダの自動車・消費者団体 ANWB、オランダ語、2026年11月）。',
+      '電力網につながったパネルは、晴れていても止まります。作業員が電力網で作業している間に電気が流れないよう、パワーコンディショナーが規則により自動で止まるからです（オランダの自動車・消費者団体ANWB、オランダ語、2026年11月）。',
       '光が当たっている間は、パネルとパワーコンディショナーまでのケーブルには電気が来ています。触らないでください（NIPV、オランダ語）。',
       '非常用電源の機能がある家庭用蓄電池では、違う場合があります。蓄電池の取扱説明書をご覧ください。パワーコンディショナーに自立運転機能があれば、晴れている間は自立運転用コンセントから最大1,500Wまで使えます。切り替え方は取扱説明書で確認してください（名古屋市、2026年12月）。',
-      'タイマーで待っていた機械はありますか？ 停電の後は設定が消えていることがあります。確認してください。',
-      'SunMoment は停電に気づきません。アプリのプランはそのままです。',
+      'タイマーで待っていた機械はありますか？停電の後は設定が消えていることがあります。確認してください。',
+      'SunMomentは停電に気づきません。アプリのプランはそのままです。',
     ],
   ),
   (
@@ -5364,7 +5364,7 @@ const faqPtBr = <FaqItem>[
     'A outra pessoa da minha casa também precisa pagar?',
     [
       'Sim. Uma compra pertence à sua conta Google ou Apple. Alguém da sua casa com conta própria compra por conta própria.',
-      'A vinculação (Configurações → App → Família) compartilha o que vocês dois ligaram e as configurações da casa de vocês. Ela não compartilha a compra.',
+      'A conexão (Configurações → App → Família) compartilha o que vocês dois ligaram e as configurações da casa de vocês. Ela não compartilha a compra.',
       'O Compartilhamento Familiar da Apple está desativado. A Biblioteca da família do Google Play também não compartilha compras no app.',
       'Então não é possível comprar para outra pessoa, como presente. A outra pessoa compra no próprio celular.',
     ],
@@ -5391,7 +5391,7 @@ const faqPtBr = <FaqItem>[
     'O que significa “com seu próprio sol”?',
     [
       'Seu aparelho funciona com energia dos seus próprios painéis solares ou do seu kit de sacada, no momento em que eles a geram. Não se trata do tempo na sua casa, mas da energia dos seus próprios painéis.',
-      'Essa energia você usa então você mesmo. Se não, ela vai para a rede, e mais tarde você compra energia de novo.',
+      'Então você mesmo usa essa energia. Se não, ela vai para a rede, e mais tarde você compra energia de novo.',
       'Quanto de um ciclo vem dos seus painéis depende do sol naquele momento. Para cada ciclo isso está em “Por quê?”.',
       'Sem painéis? Então o app trata só das horas baratas.',
     ],
@@ -5407,7 +5407,7 @@ const faqPtBr = <FaqItem>[
   (
     'Estou atrasado, ou o dia está nublado',
     [
-      'Tarde demais para o horário planejado? Se o app disser “Se ligar agora, ele funciona … com sol”, ainda vale a pena. Se disser “Tarde demais para um ciclo completo com sol”, o momento passou.',
+      'Tarde demais para o horário planejado? Se o app disser “Se ligar agora, funciona … com sol”, ainda vale a pena. Se disser “Tarde demais para um ciclo completo com sol”, o momento passou.',
       'Esqueceu de tocar? Ao lado do aparelho, toque em “Outro horário” e escolha “Ligado em outro horário”. Isso também funciona quando aparece “Passou”. Já marcou, mas em outro horário? Corrija com “Alterar o horário”.',
       'Dia nublado e a louça não pode esperar? Se um dia mais ensolarado estiver chegando, o app indica esse dia; o que puder esperar, deixe para ele. Se não houver dia melhor à vista, o app muitas vezes indica as horas mais ensolaradas de hoje. Se hoje houver pouco sol demais, o app avisa.',
       'No inverno, seu telhado às vezes recebe pouco sol por meses. O app diz então até mais ou menos qual mês. Num dia de sol você continua vendo o melhor momento. Seu contrato tem horários baratos? Então o app mostra quais são.',
@@ -5446,7 +5446,7 @@ const faqPtBr = <FaqItem>[
       'Um contrato dinâmico na Holanda? Os preços por hora holandeses ainda não estão no app. Em dias de sol, seu sol e as horas baratas costumam cair na mesma tarde. Veja as horas baratas no app da sua fornecedora. Quer tê-las no SunMoment? Avise a gente no app (Configurações → Ajuda e informações → Feedback e ajuda).',
       'Preços por hora na Alemanha, em Luxemburgo, na Dinamarca, na Suécia ou na Noruega? Por enquanto o app não mostra mais esses preços: não podemos mais usá-los. O app então planeja com os seus próprios horários baratos ou com um só preço. Você define seus próprios horários baratos em Configurações → Energia e preço. Veja os preços por hora no app da sua fornecedora.',
       'Você tem painéis? Então o SunMoment planeja primeiro pelo seu próprio sol: nas horas de sol, sua própria energia é a mais barata. O app da fornecedora só olha o preço. Por isso o SunMoment pode indicar outro horário.',
-      'Com preços por hora, o SunMoment calcula com o preço de atacado. Sua fornecedora soma impostos e a própria margem. Por isso os valores no app da fornecedora são maiores. A hora mais barata muitas vezes é a mesma, mas nem sempre.',
+      'Com preços por hora, o SunMoment calcula com o preço da bolsa. Sua fornecedora soma impostos e a própria margem. Por isso os valores no app da fornecedora são maiores. A hora mais barata muitas vezes é a mesma, mas nem sempre.',
       'Quer ver no SunMoment quanto um ciclo custa para você? Com os preços por hora que o app tem agora (todos fora da Europa), ainda não dá. O app então ordena as horas pelo preço da bolsa, e a hora mais barata muitas vezes é a mesma, mas nem sempre.',
       'Os preços de amanhã costumam chegar ao SunMoment à tarde ou à noite. Sua fornecedora às vezes os tem antes.',
       'O app ainda não tem preços por hora para o seu local? Então ele avisa. Veja as horas baratas no app da sua fornecedora.',
@@ -5465,7 +5465,7 @@ const faqPtBr = <FaqItem>[
     [
       'No celular antigo: Configurações → App → Celular novo. Você cria um arquivo com suas configurações e seu registro. Envie para você mesmo.',
       'No celular novo: abra o arquivo no mesmo lugar do app.',
-      'Três coisas não vão junto, você faz de novo: permitir notificações, restaurar a compra e vincular sua casa. Depois de ler o arquivo, o app lista essas coisas para você.',
+      'Três coisas não vão junto, você faz de novo: permitir notificações, restaurar a compra e conectar sua família. Depois de ler o arquivo, o app lista essas coisas para você.',
       'Escolheu “Usar de graça”? Isso não vai junto; no celular novo é um toque de novo.',
       'No Android, o app também pode fazer sozinho uma cópia numa pasta que você escolher: Configurações → App → Celular novo → “Backup automático”. No iPhone e no iPad, seus dados ficam no backup do próprio aparelho (iCloud ou seu computador), se você tiver ativado.',
     ],
@@ -5488,7 +5488,7 @@ const faqPtBr = <FaqItem>[
   (
     'A previsão errou',
     [
-      'O app transforma a previsão do tempo em energia dos seus painéis. Uma previsão nunca é exata: uma nuvem que se move de outro jeito, neblina ou poeira fazem diferença. A previsão não vê neve nos seus painéis. Cobertos de neve, os painéis quase não produzem nada, mesmo com sol (CBS, instituto de estatística holandês, dezembro de 2026). Não responda "Ontem deu certo?" para um dia assim; assim o app não aprende nada errado.',
+      'O app transforma a previsão do tempo em energia dos seus painéis. Uma previsão nunca é exata: uma nuvem que se move de outro jeito, neblina ou poeira fazem diferença. A previsão não vê neve nos seus painéis. Cobertos de neve, os painéis quase não produzem nada, mesmo com sol (CBS, instituto de estatística holandês, dezembro de 2026). Não responda “Ontem deu certo?” para um dia assim; assim o app não aprende nada errado.',
       'Conte ao app, e ele aprende com isso. Em Hoje, o app às vezes pergunta: “Ontem deu certo?” Escolha “Previsão ensolarada demais”, “Mais ou menos certa” ou “Previsão sombria demais”. Você também encontra essa pergunta em Configurações → Local e painéis → Painéis e bateria → Mais detalhes.',
       'Sabe o número exato? Escolha Mais → Sua economia → “A estimativa está certa? Informe a geração de ontem” e informe os kWh (o app do inversor mostra). O app ajusta a estimativa com isso; os dias mais recentes contam mais.',
       'Qual serviço de meteorologia o app usa está em Configurações → Ajuda e informações → Privacidade e fontes.',
@@ -5526,7 +5526,7 @@ const faqPtBr = <FaqItem>[
   (
     'Carro elétrico, aquecedor de água ou bomba de calor',
     [
-      'Você carrega um carro elétrico em casa? Informe isso em Configurações → Aparelhos. O app diz então quantos ampères colocar no carregador ou no app do carro, e de que horas a que horas: com o seu próprio sol, ou sem painéis nas horas baratas. O app não controla o carregador.',
+      'Você carrega um carro elétrico em casa? Informe isso em Configurações → Aparelhos. O app diz então quantos amperes colocar no carregador ou no app do carro, e de que horas a que horas: com o seu próprio sol, ou sem painéis nas horas baratas. O app não controla o carregador.',
       'Tem painéis? Então o app também planeja um aquecedor de água elétrico com timer ou uma bomba de calor com reservatório de água quente. Ele diz em que horas colocar o programa. Carro e aquecedor fazem parte da versão completa.',
     ],
   ),
@@ -5581,7 +5581,7 @@ const faqPtBr = <FaqItem>[
       'Um medidor digital mostra uma leitura diferente a cada poucos segundos. O código na frente diz qual leitura é.',
       'Na Holanda: 1.8.1 e 1.8.2 são a energia que você consome da rede (tarifa baixa e normal). 2.8.1 e 2.8.2 são a energia que você injeta. Alguns medidores mostram outros códigos, como 1 e 2, ou +T1 e -T1: um sinal de menos significa então injetada (distribuidora holandesa Liander, em holandês, novembro de 2026).',
       'Na Alemanha: 1.8.0 é a energia que você consome da rede, 2.8.0 a que você injeta (distribuidora alemã e-netz Südhessen, em alemão, novembro de 2026).',
-      'Na Bélgica é o contrário: 1.8.1 é a tarifa diurna e 1.8.2 a noturna. 2.8.1 e 2.8.2 é a energia que você injeta (distribuidora belga Fluvius, novembro de 2026).',
+      'Na Bélgica é o contrário: 1.8.1 é a tarifa diurna e 1.8.2 a noturna. 2.8.1 e 2.8.2 são a energia que você injeta (distribuidora belga Fluvius, novembro de 2026).',
       'Outros medidores podem mostrar outros códigos. O site da sua distribuidora explica os seus.',
       'O que seus painéis geraram está no app do inversor, não no medidor. O medidor só vê a energia que você não usa.',
     ],
@@ -5610,12 +5610,12 @@ const faqTr = <FaqItem>[
     'Bildirim gelmiyor',
     [
       'Uygulama yalnızca değdiği günlerde bildirim gönderir: güneşli bir günde veya ucuz saatler olduğunda. Kapalı bir günde sessiz kalır. Ne sıklıkla bildirim alacağınızı Ayarlar → Bildirimler ve ev bölümünden siz seçersiniz. Güneşli bir gün de sessiz geçebilir: güneş, zaten bildirim almış önceki günlerdekiyle aynıysa ya da o gün için henüz hava tahmini yoksa. “Zamanı gelince” seçeneğini mi seçtiniz? O zaman bildirim sabah değil, cihazın açılması gerektiğinde gelir.',
-      'Bildirimlerin açık olduğunu kontrol edin: telefonunuzun Ayarlar → Uygulamalar → SunMoment → Bildirimler bölümü. iPhone’da: Ayarlar → Bildirimler → SunMoment → Bildirimlere İzin Ver.',
+      'Bildirimlerin açık olduğunu kontrol edin: telefonunuzun Ayarlar → Uygulamalar → SunMoment → Bildirimler bölümü. iPhone\'da: Ayarlar → Bildirimler → SunMoment → Bildirimlere İzin Ver.',
       'Telefonunuz başka bir saat dilimindeyse, örneğin tatildeyse? O zaman bildirimler, garip bir saatte gelmesinler diye duraklatılır. Yine de istiyor musunuz? Bugün ekranında “Yine de bildir, ev saatiyle” seçeneğine dokunun. Başka bir saat dilimine mi taşındınız? Yeni yerinizi Ayarlar → Yer ve paneller bölümünden seçin.',
       'Android, bir süredir açmadığınız uygulamaları kısıtlar. SunMoment\'i arada bir açın. Telefonunuzun Ayarlar → Uygulamalar → SunMoment → Pil bölümünde “Kısıtlanmamış” seçeneğini seçin.',
       'Samsung: SunMoment\'i “Uyuyan uygulamalar” listesinden çıkarın. Xiaomi: “Otomatik başlatma”yı açın.',
-      'iPhone: Ayarlar → Genel → Arka Planda Uygulama Yenileme\'de SunMoment\'i açın. Düşük Güç Modu açık mı? O zaman iPhone uygulamaları daha az yeniler. SunMoment’i açık uygulamalar listesinden kaydırarak kapatmayın. Kapatırsanız iPhone, uygulamayı yeniden açana kadar onu yenilemez.',
-      'Telefonunuz uygulamaları durduruyor mu? Duraklatılmış bir iş profili (Android), odak modu (Android, iPhone) ve Ekran Süresi (iPhone) bildirimleri geciktirebilir. Orada SunMoment\'in çalışmaya devam edebildiğini kontrol edin. iPhone’da Planlı Özet de bir bildirimi daha geç gösterebilir.',
+      'iPhone: Ayarlar → Genel → Arka Planda Uygulama Yenileme\'de SunMoment\'i açın. Düşük Güç Modu açık mı? O zaman iPhone uygulamaları daha az yeniler. SunMoment\'i açık uygulamalar listesinden kaydırarak kapatmayın. Kapatırsanız iPhone, uygulamayı yeniden açana kadar onu yenilemez.',
+      'Telefonunuz uygulamaları durduruyor mu? Duraklatılmış bir iş profili (Android), odak modu (Android, iPhone) ve Ekran Süresi (iPhone) bildirimleri geciktirebilir. Orada SunMoment\'in çalışmaya devam edebildiğini kontrol edin. iPhone\'da Planlı Özet de bir bildirimi daha geç gösterebilir.',
       'Telefonunuz enerji tasarrufu yapar ve bir bildirimi biraz geç gösterebilir. Uygulamaya bakın: orada her zaman güncel an ve zamanlayıcı ayarı yazar. Bildirimler sık sık geç mi geliyor? O zaman yukarıdaki pil maddesine bakın.',
       'Beş bildirim dokunulmadan geçti ve uygulamayı açmadınız mı? O zaman uygulama sizi rahatsız etmeye devam etmemek için kendiliğinden sessize geçer. Son bildirim bunu söyler. Uygulamayı bir kez açın, bildirimler geri gelir.',
       'Uygulama her gün için bir bildirimin neden geldiğini ya da gelmediğini gösterir: Ayarlar → Yardım ve bilgi → Geri bildirim ve yardım → Bildirim gelmiyor mu? Ayarlar → Bildirimler ve ev → “Bildirim gelmiyor mu?” bölümünde telefonunuza özel adımları ve “Test bildirimi gönder” düğmesini de bulursunuz.',
@@ -5635,8 +5635,8 @@ const faqTr = <FaqItem>[
     [
       'Yüklemek ve denemek ücretsizdir. Sonra tam sürümü bir kez satın alabilirsiniz. Abonelik yoktur ve hiçbir zaman otomatik ödeme yapmazsınız.',
       'Fiyat uygulamada Ayarlar → SunMoment tam sürüm bölümünde ve mağazadadır. Satın almadan önce her zaman görürsünüz.',
-      'Android’de: memnun kalmadınız mı? 14 gün içinde paranızı iade ederiz. Ayarlar → Yardım ve bilgi → Geri bildirim ve yardım üzerinden bize mesaj gönderin. iPhone ve iPad’de: paranızı Apple’dan geri isteyin (reportaproblem.apple.com). Kararı Apple kendisi verir.',
-      'Uygulama kusurluysa veya söz verildiği gibi çalışmıyorsa yasal hakların geçerliliğini korur.',
+      'Android\'de: memnun kalmadınız mı? 14 gün içinde paranızı iade ederiz. Ayarlar → Yardım ve bilgi → Geri bildirim ve yardım üzerinden bize mesaj gönderin. iPhone ve iPad\'de: paranızı Apple\'dan geri isteyin (reportaproblem.apple.com). Kararı Apple kendisi verir.',
+      'Uygulama kusurluysa veya söz verildiği gibi çalışmıyorsa yasal haklarınız geçerliliğini korur.',
       'Android\'de satın almadan sonraki ilk 48 saat içinde Google Play\'den kendiniz de isteyebilirsiniz (play.google.com, sipariş geçmişinizde: “Sorun bildir”). O zaman karar Google\'ındır. 48 saatten sonra Google sizi bize yönlendirir: bize mesaj gönderin, 14 gün içinde paranızı iade ederiz.',
     ],
   ),
@@ -5704,10 +5704,10 @@ const faqTr = <FaqItem>[
     ],
   ),
   (
-    'İnverterim için zaten bir uygulamam var',
+    'İnvertörüm için zaten bir uygulamam var',
     [
-      'SunMoment onun yanında, oturum açmadan çalışır. İnverter uygulamanız ne olduğunu gösterir; SunMoment şimdi ne yapmanız gerektiğini söyler: çamaşır makinesini, bulaşık makinesini ve kurutma makinesini ne zaman başlatacağınızı ve zamanlayıcıyı neye kuracağınızı.',
-      'İnverter uygulamanız SunMoment\'ten farklı kWh mi gösteriyor? Bu doğrudur. İnverteriniz panellerinizin ne verdiğini ölçer. SunMoment hava tahmini ve panellerinize göre önceden tahmin eder.',
+      'SunMoment onun yanında, oturum açmadan çalışır. İnvertör uygulamanız ne olduğunu gösterir; SunMoment şimdi ne yapmanız gerektiğini söyler: çamaşır makinesini, bulaşık makinesini ve kurutma makinesini ne zaman başlatacağınızı ve zamanlayıcıyı neye kuracağınızı.',
+      'İnvertör uygulamanız SunMoment\'ten farklı kWh mi gösteriyor? Bu doğrudur. İnvertörünüz panellerinizin ne verdiğini ölçer. SunMoment hava tahmini ve panellerinize göre önceden tahmin eder.',
       'Tahminin daha iyi tutmasını mı istiyorsunuz? “Tahmin yanlış çıktı” bölümüne bakın.',
     ],
   ),
@@ -5747,13 +5747,13 @@ const faqTr = <FaqItem>[
       'Yeni telefonunuzda: dosyayı uygulamada aynı yerde açın.',
       'Üç şey aktarılmaz, bunları yeniden yaparsınız: bildirimlere izin vermek, satın alımınızı geri yüklemek ve ev halkınızı bağlamak. Dosyayı okuduktan sonra uygulama bunları sizin için listeler.',
       '“Ücretsiz kullan”ı mı seçmiştiniz? Bu aktarılmaz; yeni telefonda yine tek dokunuştur.',
-      'Android’de uygulama, seçtiğiniz bir klasöre kendiliğinden kopya da alabilir: Ayarlar → Uygulama → Yeni telefon → “Otomatik yedek”. iPhone ve iPad’de verileriniz cihazın kendi yedeğindedir (iCloud veya bilgisayarınız), açıksa.',
+      'Android\'de uygulama, seçtiğiniz bir klasöre kendiliğinden kopya da alabilir: Ayarlar → Uygulama → Yeni telefon → “Otomatik yedek”. iPhone ve iPad\'de verileriniz cihazın kendi yedeğindedir (iCloud veya bilgisayarınız), açıksa.',
     ],
   ),
   (
     'Uygulama kurutma makinesini neden hiç geceye planlamıyor?',
     [
-      'Uygulama kurutma makinesini yalnızca uyanık olduğunuz saatlere planlar: 07:00 ile 22:00 arası. Başka saatlerde mi uyanıksınız? Kendi saatlerinizi Ayarlar → Bildirimler ve ev → “Ne zaman uyanıksın?” bölümünden seçin. Uyurken veya evde değilken kurutma makinesini çalışır halde bırakmayın.',
+      'Uygulama kurutma makinesini yalnızca uyanık olduğunuz saatlere planlar: 07:00 ile 22:00 arası. Başka saatlerde mi uyanıksınız? Kendi saatlerinizi Ayarlar → Bildirimler ve ev → “Ne zaman uyanıksınız?” bölümünden seçin. Uyurken veya evde değilken kurutma makinesini çalışır halde bırakmayın.',
       'Gündüz mü uyuyorsunuz, örneğin gece vardiyasından sonra? Ayarlar → Bildirimler ve ev → “Uyurken planlama yapılmasın” bölümünde uyuduğunuz saatleri ayarlayın. Uygulama o saatlerde hiçbir şey planlamaz. Bu saatler her gün için geçerlidir. Çalışma düzeniniz değişiyor mu? O zaman saatleri değiştirin.',
       'Gündüz de sessizlik mi istiyorsunuz, örneğin öğle dinlenmesi? Aynı yerde “Gündüz de bir dinlenme saati” seçeneğini de açın ve saatleri seçin.',
       'Hollanda itfaiyesine göre tüm elektrikli cihazlar arasında en sık yangına yol açan kurutma makinesidir. Filtrelerini her zaman iyice temizleyin (brandweer.nl, Felemenkçe).',
@@ -5762,15 +5762,15 @@ const faqTr = <FaqItem>[
   (
     'Uygulama saat saat mi, çeyrek saat çeyrek saat mi bakıyor?',
     [
-      'Saatlik fiyatlarda uygulama saat saat bakar. Fiyatların çeyrek saatlik olduğu yerlerde o saatin ortalaması geçerlidir. Birkaç saat çalışan bir çamaşır veya bulaşık makinesi için bu pek fark etmez. Avustralya, Yeni Zelanda ve Japonya’da fiyatlar yarım saatliktir; orada da saatin ortalaması geçerlidir.',
+      'Saatlik fiyatlarda uygulama saat saat bakar. Fiyatların çeyrek saatlik olduğu yerlerde o saatin ortalaması geçerlidir. Birkaç saat çalışan bir çamaşır veya bulaşık makinesi için bu pek fark etmez. Avustralya, Yeni Zelanda ve Japonya\'da fiyatlar yarım saatliktir; orada da saatin ortalaması geçerlidir.',
     ],
   ),
   (
     'Tahmin yanlış çıktı',
     [
-      'Uygulama hava tahminini panellerinizin elektriğine çevirir. Bir tahmin hiçbir zaman kesin değildir: farklı hareket eden bir bulut, sis veya toz fark yaratır. Hava tahmini panellerinizdeki karı görmez. Kar kaplı paneller güneşte bile neredeyse hiç üretmez (CBS, Hollanda İstatistik Kurumu, Aralık 2026). Böyle bir gün için "Dün doğru muydu?" sorusunu yanıtlamayın; böylece uygulama yanlış bir şey öğrenmez.',
+      'Uygulama hava tahminini panellerinizin elektriğine çevirir. Bir tahmin hiçbir zaman kesin değildir: farklı hareket eden bir bulut, sis veya toz fark yaratır. Hava tahmini panellerinizdeki karı görmez. Kar kaplı paneller güneşte bile neredeyse hiç üretmez (CBS, Hollanda İstatistik Kurumu, Aralık 2026). Böyle bir gün için “Dün doğru muydu?” sorusunu yanıtlamayın; böylece uygulama yanlış bir şey öğrenmez.',
       'Bunu uygulamaya söyleyin, o da bundan öğrenir. Bugün ekranında uygulama bazen sorar: “Dün doğru muydu?” “Fazla iyimser”, “Aşağı yukarı doğru” veya “Fazla kötümser” seçeneğini seçin. Bu soruyu Ayarlar → Yer ve paneller → Paneller ve batarya → Daha fazla ayrıntı bölümünde de bulursunuz.',
-      'Kesin sayıyı biliyor musunuz? Daha fazla → Tasarrufunuz → “Tahmin doğru mu? Dünkü üretimi girin” seçeneğini seçin ve kWh değerini girin (inverter uygulamanız gösterir). Uygulama tahminini buna göre ayarlar; son günler en çok sayılır.',
+      'Kesin sayıyı biliyor musunuz? Daha fazla → Tasarrufunuz → “Tahmin doğru mu? Dünkü üretimi girin” seçeneğini seçin ve kWh değerini girin (invertör uygulamanız gösterir). Uygulama tahminini buna göre ayarlar; son günler en çok sayılır.',
       'Uygulamanın hangi hava durumu hizmetini kullandığı Ayarlar → Yardım ve bilgi → Gizlilik ve kaynaklar bölümündedir.',
     ],
   ),
@@ -5846,7 +5846,7 @@ const faqTr = <FaqItem>[
     ],
   ),
   (
-    'İnverter veya batarya uygulamanızı okumak',
+    'İnvertör veya batarya uygulamanızı okumak',
     [
       'kW, şu anda ne kadar elektrik aktığıdır. kWh bir miktardır: belli bir sürede ne kadar elektrik üretildiği veya kullanıldığı. Bir saat boyunca 1 kW, 1 kWh\'tir.',
       'kWp (kilovat-tepe), teklifinizde yazdığı gibi tüm panellerinizin toplam gücüdür. 1 kWp, 1000 Wp\'dir (Hollanda tüketici bilgilendirme kuruluşu Milieu Centraal, Felemenkçe, Kasım 2026).',
@@ -5863,14 +5863,14 @@ const faqTr = <FaqItem>[
       'Almanya\'da: 1.8.0 şebekeden aldığınız elektrik, 2.8.0 şebekeye verdiğiniz elektriktir (Alman dağıtım şirketi e-netz Südhessen, Almanca, Kasım 2026).',
       'Belçika\'da tersidir: 1.8.1 gündüz tarifesi, 1.8.2 gece tarifesidir. 2.8.1 ve 2.8.2 şebekeye verdiğiniz elektriktir (Belçikalı dağıtım şirketi Fluvius, Kasım 2026).',
       'Başka sayaçlar başka kodlar gösterebilir. Dağıtım şirketinizin web sitesi sizinkileri açıklar.',
-      'Panellerinizin ürettiği, sayaçta değil inverter uygulamanızdadır. Sayaç yalnızca kendiniz kullanmadığınız elektriği görür.',
+      'Panellerinizin ürettiği, sayaçta değil invertör uygulamanızdadır. Sayaç yalnızca kendiniz kullanmadığınız elektriği görür.',
     ],
   ),
   (
     'Elektrik kesildi',
     [
-      'Şebekeye bağlı paneller o zaman güneşte bile kapalıdır. Hollanda kurallarına göre inverter kendini kapatır, böylece teknisyenler şebekede çalışırken şebekeye elektrik gitmez (Hollanda sürücüler ve tüketiciler kulübü ANWB, Felemenkçe, Kasım 2026).',
-      'Paneller ve invertöre giden kablolar, üzerlerine ışık düştüğü sürece yine de gerilim altındadır. Onlara dokunma (NIPV, Felemenkçe).',
+      'Şebekeye bağlı paneller o zaman güneşte bile kapalıdır. Hollanda kurallarına göre invertör kendini kapatır, böylece teknisyenler şebekede çalışırken şebekeye elektrik gitmez (Hollanda sürücüler ve tüketiciler kulübü ANWB, Felemenkçe, Kasım 2026).',
+      'Paneller ve invertöre giden kablolar, üzerlerine ışık düştüğü sürece yine de gerilim altındadır. Onlara dokunmayın (NIPV, Felemenkçe).',
       'Yedek güç özelliği olan bir ev bataryasında bu farklı olabilir. Bataryanızın kılavuzuna bakın.',
       'Bir makine zamanlayıcısını mı bekliyordu? Elektrik kesintisinden sonra ayar silinmiş olabilir. Kontrol edin.',
       'SunMoment elektrik kesintisini fark etmez. Uygulamadaki plan olduğu gibi kalır.',
@@ -6357,8 +6357,8 @@ const faqHe = <FaqItem>[
       'הסוללה מלאה, למשל ביום שמשי ארוך? אז העודף הולך שוב לרשת, והטיימר עוזר כרגיל.',
       'עם סוללת תקע, בחירת השעה עדיין משתלמת: בזמן החימום, מכונת הכביסה ומדיח הכלים מושכים הרבה יותר ממה שהסוללה נותנת.',
       'להזין את הסוללה ואת הקיבולת שלה בהגדרות ← מקום ופאנלים. בלי קיבולת האפליקציה לא מראה סכום עם הסוללה שלך.',
-      'כשהאפליקציה מחשבת עם הסוללה, מסך היום מראה איזה מכשיר יכול לפעול בערב מהסוללה, וכמה kWh הסוללה עוד נותנת לערב אחרי השמש. זו הערכה.',
-      'יש שעות זולות קבועות בלילה? אז האפליקציה אומרת במסך היום, תחת „פרטים נוספים”, אם לטעון את הסוללה מהרשת הלילה, ובערך כמה kWh. במחירים שמשתנים כל שעה האפליקציה לא נותנת את העצה הזו.',
+      'כשהאפליקציה מחשבת עם הסוללה, מסך היום מראה איזה מכשיר יכול לפעול בערב מהסוללה, וכמה קוט״ש הסוללה עוד נותנת לערב אחרי השמש. זו הערכה.',
+      'יש שעות זולות קבועות בלילה? אז האפליקציה אומרת במסך היום, תחת „פרטים נוספים”, אם לטעון את הסוללה מהרשת הלילה, ובערך כמה קוט״ש. במחירים שמשתנים כל שעה האפליקציה לא נותנת את העצה הזו.',
       'יודעים מה הנצילות של הסוללה (היא מופיעה בדף הנתונים)? אפשר להזין אותה בהגדרות ← מקום ופאנלים. אחרת האפליקציה מחשבת עם ערך רגיל.',
       'האפליקציה לא קוראת את הסוללה ולא שולטת בה.',
     ],
@@ -6589,7 +6589,7 @@ const faqLinks = <String, List<(String, String)>>{
   'Les panneaux raccordés au réseau sont alors à l’arrêt, même au soleil. Selon les règles néerlandaises, l’onduleur se coupe tout seul, pour qu’aucun courant n’aille sur le réseau pendant que des techniciens y travaillent (club automobile et de consommateurs néerlandais ANWB, en néerlandais, novembre 2026).': [
     ('ANWB', 'https://www.anwb.nl/energie/zonnepanelen/waarom-zonnepanelen-uit-gaan-bij-een-stroomstoring-en-hoe-je-dat-voorkomt'),
   ],
-  'Les panneaux et les câbles vers l\'onduleur restent sous tension tant que la lumière les éclaire. N\'y touche pas (NIPV, en néerlandais).': [
+  'Les panneaux et les câbles vers l’onduleur restent sous tension tant que la lumière les éclaire. N’y touchez pas (NIPV, en néerlandais).': [
     ('NIPV', 'https://nipv.nl/wp-content/uploads/2025/06/20250501-VRU-NIPV-Kennisdocument-zonnepanelen.pdf'),
   ],
   'Pas de compte, pas de publicité. Ce que l’application envoie et n’envoie pas figure dans la politique de confidentialité.': [
@@ -6601,8 +6601,8 @@ const faqLinks = <String, List<(String, String)>>{
   'Ifølge det nederlandske brandvæsen er tørretumbleren det elektriske apparat, der oftest starter en brand. Rens altid filtrene godt (brandweer.nl, på nederlandsk).': [
     ('brandweer.nl, på nederlandsk', 'https://www.brandweer.nl/onderwerpen/elektrische-apparaten/'),
   ],
-  'Appen omsætter vejrudsigten til strøm fra dine paneler. En prognose er aldrig præcis: en sky, der bevæger sig anderledes, tåge eller støv gør en forskel. Vejrudsigten ser ikke sne på dine solceller. Med sne på leverer de næsten intet, selv i solskin (CBS, Hollands statistikbureau, december 2026). Svar ikke på »Passede det i går?« for sådan en dag, så lærer appen ikke noget forkert af den.': [
-    ('CBS, Hollands statistikbureau', 'https://www.cbs.nl/nl-nl/longread/diversen/2023/onderzoek-naar-productiefactoren-zonnestroom-in-2022/2-het-schatten-van-zonnestroomproductie'),
+  'Appen omsætter vejrudsigten til strøm fra dine paneler. En prognose er aldrig præcis: en sky, der bevæger sig anderledes, tåge eller støv gør en forskel. Vejrudsigten ser ikke sne på dine solceller. Med sne på leverer de næsten intet, selv i solskin (CBS, det nederlandske statistikbureau, december 2026). Svar ikke på »Passede det i går?« for sådan en dag, så lærer appen ikke noget forkert af den.': [
+    ('CBS, det nederlandske statistikbureau', 'https://www.cbs.nl/nl-nl/longread/diversen/2023/onderzoek-naar-productiefactoren-zonnestroom-in-2022/2-het-schatten-van-zonnestroomproductie'),
   ],
   'kWp (kilowatt peak) er effekten af alle dine paneler tilsammen, som dit tilbud angiver den. 1 kWp er 1000 Wp (nederlandsk forbrugerrådgivning, Milieu Centraal, på nederlandsk, november 2026).': [
     ('Milieu Centraal', 'https://www.milieucentraal.nl/energie-besparen/zonnepanelen/kosten-en-opbrengst-zonnepanelen/'),
@@ -6622,7 +6622,7 @@ const faqLinks = <String, List<(String, String)>>{
   'Solceller, der er koblet til nettet, er så slukket, også i solskin. Efter de nederlandske regler slår inverteren sig selv fra, så der ikke går strøm ud på nettet, mens montører arbejder på det (nederlandsk motor- og forbrugerklub ANWB, på nederlandsk, november 2026).': [
     ('ANWB', 'https://www.anwb.nl/energie/zonnepanelen/waarom-zonnepanelen-uit-gaan-bij-een-stroomstoring-en-hoe-je-dat-voorkomt'),
   ],
-  'Panelerne og kablerne til inverteren er stadig under spænding, så længe der falder lys på dem. Rør dem ikke (NIPV, på hollandsk).': [
+  'Panelerne og kablerne til inverteren er stadig under spænding, så længe der falder lys på dem. Rør dem ikke (NIPV, på nederlandsk).': [
     ('NIPV', 'https://nipv.nl/wp-content/uploads/2025/06/20250501-VRU-NIPV-Kennisdocument-zonnepanelen.pdf'),
   ],
   'Ingen konto, ingen reklamer. Hvad appen sender og ikke sender, står i privatlivspolitikken.': [
@@ -6643,13 +6643,13 @@ const faqLinks = <String, List<(String, String)>>{
   'Reserv: en del av batteriet som hålls kvar, till exempel för ett strömavbrott. Den delen använder du inte i vardagen (solaranlage-ratgeber.de, på tyska, november 2026).': [
     ('solaranlage-ratgeber.de', 'https://www.solaranlage-ratgeber.de/photovoltaik/photovoltaik-technik/photovoltaik-auch-bei-stromausfall-nutzen'),
   ],
-  'I Nederländerna: 1.8.1 och 1.8.2 är den el du tar från nätet (låg- och normaltaxa). 2.8.1 och 2.8.2 är den el du skickar ut. Vissa mätare visar andra koder, som 1 och 2, eller +T1 och -T1: ett minustecken betyder då utskickad (nederländskt elnätsföretag Liander, på nederländska, november 2026).': [
+  'I Nederländerna: 1.8.1 och 1.8.2 är den el du tar från nätet (låg- och normaltaxa). 2.8.1 och 2.8.2 är den el du skickar ut. Vissa mätare visar andra koder, som 1 och 2, eller +T1 och -T1: ett minustecken betyder då utskickad (nederländskt nätbolag Liander, på nederländska, november 2026).': [
     ('Liander', 'https://www.liander.nl/meters-en-meterstanden/meterstanden-aflezen-en-doorgeven'),
   ],
-  'I Tyskland: 1.8.0 är den el du tar från nätet, 2.8.0 den el du matar in (tyskt elnätsföretag e-netz Südhessen, på tyska, november 2026).': [
+  'I Tyskland: 1.8.0 är den el du tar från nätet, 2.8.0 den el du matar in (tyskt nätbolag e-netz Südhessen, på tyska, november 2026).': [
     ('e-netz Südhessen', 'https://www.e-netz-suedhessen.de/ablesen-messen/zaehlerwissen/stromzaehler'),
   ],
-  'I Belgien är det tvärtom: 1.8.1 är dagtaxa och 1.8.2 nattaxa. 2.8.1 och 2.8.2 är den el du matar in (belgiskt elnätsföretag Fluvius, november 2026).': [
+  'I Belgien är det tvärtom: 1.8.1 är dagtaxa och 1.8.2 nattaxa. 2.8.1 och 2.8.2 är den el du matar in (belgiskt nätbolag Fluvius, november 2026).': [
     ('Fluvius', 'https://www.fluvius.be/sites/fluvius/files/2023-10/handleiding-dm-elek-sagemcom-xs212-xt211.pdf'),
   ],
   'Paneler som är anslutna till nätet är då avstängda, även i sol. Enligt nederländska regler stänger växelriktaren av sig själv, så att ingen el går ut på nätet medan montörer arbetar på det (nederländsk motor- och konsumentorganisation ANWB, på nederländska, november 2026).': [
@@ -6688,7 +6688,7 @@ const faqLinks = <String, List<(String, String)>>{
   'Paneler som er koblet til nettet, er da av, også i sol. Etter nederlandske regler slår vekselretteren seg av selv, så det ikke går strøm ut på nettet mens montører jobber på det (nederlandsk motor- og forbrukerorganisasjon ANWB, på nederlandsk, november 2026).': [
     ('ANWB', 'https://www.anwb.nl/energie/zonnepanelen/waarom-zonnepanelen-uit-gaan-bij-een-stroomstoring-en-hoe-je-dat-voorkomt'),
   ],
-  'Panelene og kablene til omformeren er fortsatt strømførende så lenge det faller lys på dem. Ikke rør dem (NIPV, på nederlandsk).': [
+  'Panelene og kablene til vekselretteren er fortsatt strømførende så lenge det faller lys på dem. Ikke rør dem (NIPV, på nederlandsk).': [
     ('NIPV', 'https://nipv.nl/wp-content/uploads/2025/06/20250501-VRU-NIPV-Kennisdocument-zonnepanelen.pdf'),
   ],
   'Ingen konto, ingen reklame. Hva appen sender og ikke sender, står i personvernerklæringen.': [
@@ -6766,7 +6766,7 @@ const faqLinks = <String, List<(String, String)>>{
   'Nyderlandų ugniagesių duomenimis, iš visų elektros prietaisų džiovyklė dažniausiai sukelia gaisrą. Visada gerai išvalykite jos filtrus (brandweer.nl, olandų kalba).': [
     ('brandweer.nl, olandų kalba', 'https://www.brandweer.nl/onderwerpen/elektrische-apparaten/'),
   ],
-  'Programėlė orų prognozę paverčia jūsų modulių elektra. Prognozė niekada nebūna tiksli: kitaip judantis debesis, rūkas ar dulkės turi įtakos. Orų prognozė nemato sniego ant jūsų plokščių. Apsnigtos plokštės pagamina beveik nieko, net kai šviečia saulė (CBS, Nyderlandų statistikos tarnyba, 2026 m. gruodis). Neatsakykite į „Ar vakar buvo tikslu?“ už tokią dieną, tada programėlė iš jos neišmoks nieko klaidingo.': [
+  'Programėlė orų prognozę paverčia jūsų modulių elektra. Prognozė niekada nebūna tiksli: kitaip judantis debesis, rūkas ar dulkės turi įtakos. Orų prognozė nemato sniego ant jūsų modulių. Apsnigti moduliai beveik nieko nepagamina, net kai šviečia saulė (CBS, Nyderlandų statistikos tarnyba, 2026 m. gruodis). Neatsakykite į „Ar vakar buvo tikslu?“ už tokią dieną, tada programėlė iš jos neišmoks nieko klaidingo.': [
     ('CBS, Nyderlandų statistikos tarnyba', 'https://www.cbs.nl/nl-nl/longread/diversen/2023/onderzoek-naar-productiefactoren-zonnestroom-in-2022/2-het-schatten-van-zonnestroomproductie'),
   ],
   'kWp (kilovatas piko galios) yra visų jūsų modulių bendra galia, kaip nurodyta pasiūlyme. 1 kWp yra 1000 Wp (Nyderlandų vartotojų konsultavimo organizacija Milieu Centraal, olandų kalba, 2026 m. lapkritis).': [
@@ -6787,7 +6787,7 @@ const faqLinks = <String, List<(String, String)>>{
   'Prie tinklo prijungti moduliai tada išjungti, net saulėje. Pagal Nyderlandų taisykles inverteris išsijungia pats, kad į tinklą neitų elektra, kol jį taiso montuotojai (Nyderlandų vairuotojų ir vartotojų klubas ANWB, olandų kalba, 2026 m. lapkritis).': [
     ('ANWB', 'https://www.anwb.nl/energie/zonnepanelen/waarom-zonnepanelen-uit-gaan-bij-een-stroomstoring-en-hoe-je-dat-voorkomt'),
   ],
-  'Plokštės ir kabeliai iki keitiklio vis tiek lieka su įtampa, kol ant jų krenta šviesa. Nelieskite jų (NIPV, olandų k.).': [
+  'Moduliai ir kabeliai iki inverterio vis tiek lieka su įtampa, kol ant jų krenta šviesa. Nelieskite jų (NIPV, olandų kalba).': [
     ('NIPV', 'https://nipv.nl/wp-content/uploads/2025/06/20250501-VRU-NIPV-Kennisdocument-zonnepanelen.pdf'),
   ],
   'Jokios paskyros, jokių reklamų. Ką programėlė siunčia ir ko nesiunčia, parašyta privatumo politikoje.': [
@@ -6853,7 +6853,7 @@ const faqLinks = <String, List<(String, String)>>{
   'Panely připojené k síti jsou pak vypnuté, i na slunci. Podle nizozemských pravidel se střídač sám vypne, aby do sítě nešel proud, když na ní pracují technici (nizozemský motoristický a spotřebitelský klub ANWB, v nizozemštině, listopad 2026).': [
     ('ANWB', 'https://www.anwb.nl/energie/zonnepanelen/waarom-zonnepanelen-uit-gaan-bij-een-stroomstoring-en-hoe-je-dat-voorkomt'),
   ],
-  'Panely a kabely ke střídači jsou dál pod napětím, dokud na ně dopadá světlo. Nesahej na ně (NIPV, nizozemsky).': [
+  'Panely a kabely ke střídači jsou dál pod napětím, dokud na ně dopadá světlo. Nesahejte na ně (NIPV, v nizozemštině).': [
     ('NIPV', 'https://nipv.nl/wp-content/uploads/2025/06/20250501-VRU-NIPV-Kennisdocument-zonnepanelen.pdf'),
   ],
   'Žádný účet, žádné reklamy. Co aplikace posílá a co ne, najdete v zásadách ochrany soukromí.': [
@@ -6865,7 +6865,7 @@ const faqLinks = <String, List<(String, String)>>{
   'A holland tűzoltóság szerint az összes elektromos készülék közül a szárító okoz a leggyakrabban tüzet. Mindig tisztítsd ki alaposan a szűrőit (brandweer.nl, hollandul).': [
     ('brandweer.nl, hollandul', 'https://www.brandweer.nl/onderwerpen/elektrische-apparaten/'),
   ],
-  'Az app az időjárás-előrejelzést a paneleid áramává alakítja. Egy előrejelzés soha nem pontos: egy másként mozgó felhő, köd vagy por is számít. Az előrejelzés nem látja a havat a paneleiden. Hóval borítva a panelek szinte semmit sem termelnek, napsütésben sem (CBS, holland statisztikai hivatal, 2026. december). Ilyen napra ne válaszolj a „Bevált a tegnapi becslés?” kérdésre, így az alkalmazás nem tanul belőle rosszat.': [
+  'Az app az időjárás-előrejelzést a paneleid áramává alakítja. Egy előrejelzés soha nem pontos: egy másként mozgó felhő, köd vagy por is számít. Az előrejelzés nem látja a havat a paneleiden. Hóval borítva a panelek szinte semmit sem termelnek, napsütésben sem (CBS, holland statisztikai hivatal, 2026. december). Ilyen napra ne válaszolj a „Bevált a tegnapi becslés?” kérdésre, így az app nem tanul belőle rosszat.': [
     ('CBS, holland statisztikai hivatal', 'https://www.cbs.nl/nl-nl/longread/diversen/2023/onderzoek-naar-productiefactoren-zonnestroom-in-2022/2-het-schatten-van-zonnestroomproductie'),
   ],
   'A kWp (kilowatt-csúcs) az összes paneled együttes teljesítménye, ahogy az árajánlatod megadja. 1 kWp 1000 Wp (holland fogyasztói tanácsadás, Milieu Centraal, hollandul, 2026. november).': [
@@ -6919,7 +6919,7 @@ const faqLinks = <String, List<(String, String)>>{
   'I pannelli collegati alla rete sono allora spenti, anche con il sole. Secondo le regole olandesi, l’inverter si spegne da solo, così non va corrente in rete mentre i tecnici ci lavorano (club olandese di automobilisti e consumatori ANWB, in olandese, novembre 2026).': [
     ('ANWB', 'https://www.anwb.nl/energie/zonnepanelen/waarom-zonnepanelen-uit-gaan-bij-een-stroomstoring-en-hoe-je-dat-voorkomt'),
   ],
-  'I pannelli e i cavi verso l\'inverter restano comunque sotto tensione finché la luce li colpisce. Non toccarli (NIPV, in olandese).': [
+  'I pannelli e i cavi verso l’inverter restano comunque sotto tensione finché la luce li colpisce. Non toccarli (NIPV, in olandese).': [
     ('NIPV', 'https://nipv.nl/wp-content/uploads/2025/06/20250501-VRU-NIPV-Kennisdocument-zonnepanelen.pdf'),
   ],
   'Nessun account, nessuna pubblicità. Che cosa invia l’app e che cosa no è nell’informativa sulla privacy.': [
@@ -6931,7 +6931,7 @@ const faqLinks = <String, List<(String, String)>>{
   'Según los bomberos neerlandeses, de todos los aparatos eléctricos la secadora es el que más a menudo provoca un incendio. Limpia siempre bien sus filtros (brandweer.nl, en neerlandés).': [
     ('brandweer.nl, en neerlandés', 'https://www.brandweer.nl/onderwerpen/elektrische-apparaten/'),
   ],
-  'La app convierte la previsión del tiempo en luz de tus placas. Una previsión nunca es exacta: una nube que se mueve de otra manera, la niebla o el polvo marcan la diferencia. La previsión no ve la nieve sobre tus paneles. Con nieve encima, los paneles no producen casi nada, aunque haga sol (CBS, instituto de estadística neerlandés, diciembre de 2026). No respondas a «¿Acertó ayer?» para un día así; así la app no aprende nada erróneo.': [
+  'La app convierte la previsión del tiempo en luz de tus placas. Una previsión nunca es exacta: una nube que se mueve de otra manera, la niebla o el polvo marcan la diferencia. La previsión no ve la nieve sobre tus placas. Con nieve encima, las placas no producen casi nada, aunque haga sol (CBS, instituto de estadística neerlandés, diciembre de 2026). No respondas a «¿Acertó ayer?» para un día así; así la app no aprende nada erróneo.': [
     ('CBS, instituto de estadística neerlandés', 'https://www.cbs.nl/nl-nl/longread/diversen/2023/onderzoek-naar-productiefactoren-zonnestroom-in-2022/2-het-schatten-van-zonnestroomproductie'),
   ],
   'El kWp (kilovatio pico) es la potencia de todas tus placas juntas, tal como figura en tu presupuesto. 1 kWp son 1000 Wp (organismo neerlandés de información al consumidor Milieu Centraal, en neerlandés, noviembre de 2026).': [
@@ -6979,13 +6979,13 @@ const faqLinks = <String, List<(String, String)>>{
   'Na Alemanha: 1.8.0 é a eletricidade que consome da rede, 2.8.0 a que injeta (operador de rede alemão e-netz Südhessen, em alemão, novembro de 2026).': [
     ('e-netz Südhessen', 'https://www.e-netz-suedhessen.de/ablesen-messen/zaehlerwissen/stromzaehler'),
   ],
-  'Na Bélgica é ao contrário: 1.8.1 é a tarifa diurna e 1.8.2 a noturna. 2.8.1 e 2.8.2 é a eletricidade que injeta (operador de rede belga Fluvius, novembro de 2026).': [
+  'Na Bélgica é ao contrário: 1.8.1 é a tarifa diurna e 1.8.2 a noturna. 2.8.1 e 2.8.2 são a eletricidade que injeta (operador de rede belga Fluvius, novembro de 2026).': [
     ('Fluvius', 'https://www.fluvius.be/sites/fluvius/files/2023-10/handleiding-dm-elek-sagemcom-xs212-xt211.pdf'),
   ],
   'Os painéis ligados à rede ficam então desligados, mesmo com sol. Segundo as regras neerlandesas, o inversor desliga-se sozinho, para que não vá corrente para a rede enquanto os técnicos trabalham nela (clube neerlandês de automobilistas e consumidores ANWB, em neerlandês, novembro de 2026).': [
     ('ANWB', 'https://www.anwb.nl/energie/zonnepanelen/waarom-zonnepanelen-uit-gaan-bij-een-stroomstoring-en-hoe-je-dat-voorkomt'),
   ],
-  'Os painéis e os cabos até ao inversor continuam sob tensão enquanto lhes chegar luz. Não lhes toques (NIPV, em neerlandês).': [
+  'Os painéis e os cabos até ao inversor continuam sob tensão enquanto lhes chegar luz. Não lhes toque (NIPV, em neerlandês).': [
     ('NIPV', 'https://nipv.nl/wp-content/uploads/2025/06/20250501-VRU-NIPV-Kennisdocument-zonnepanelen.pdf'),
   ],
   'Sem conta, sem anúncios. O que a app envia e não envia está na política de privacidade.': [
@@ -7066,22 +7066,22 @@ const faqLinks = <String, List<(String, String)>>{
   'アプリは天気予報を、ご自身のパネルの発電量に換算しています。予報は決して完全ではありません。雲の動きの違い、霧、ほこりなどで変わります。パネルの上の雪は天気予報には分かりません。雪が積もったパネルは、晴れていてもほとんど発電しません（CBS、オランダ統計局、2026年12月）。そのような日は「昨日は合っていましたか？」に答えないでください。そうすればアプリが誤って学ぶことはありません。': [
     ('CBS、オランダ統計局', 'https://www.cbs.nl/nl-nl/longread/diversen/2023/onderzoek-naar-productiefactoren-zonnestroom-in-2022/2-het-schatten-van-zonnestroomproductie'),
   ],
-  'kWp（キロワットピーク）は、見積書に書かれた、パネル全体の出力です。1 kWp は 1000 Wp です（オランダの消費者向け情報機関 Milieu Centraal、オランダ語、2026年11月）。': [
+  'kWp（キロワットピーク）は、見積書に書かれた、パネル全体の出力です。1kWpは1000Wpです（オランダの消費者向け情報機関Milieu Centraal、オランダ語、2026年11月）。': [
     ('Milieu Centraal', 'https://www.milieucentraal.nl/energie-besparen/zonnepanelen/kosten-en-opbrengst-zonnepanelen/'),
   ],
   '予備（リザーブ）：停電などに備えて残しておく蓄電池の一部です。その分はふだんは使いません（solaranlage-ratgeber.de、ドイツ語、2026年11月）。': [
     ('solaranlage-ratgeber.de', 'https://www.solaranlage-ratgeber.de/photovoltaik/photovoltaik-technik/photovoltaik-auch-bei-stromausfall-nutzen'),
   ],
-  'オランダでは：1.8.1 と 1.8.2 は電力網から買った電気（夜間と通常の料金）です。2.8.1 と 2.8.2 は送り出した電気です。1 と 2、+T1 と -T1 など、別のコードを表示するメーターもあります。その場合、マイナスは送り出した電気を表します（オランダの送配電事業者 Liander、オランダ語、2026年11月）。': [
+  'オランダでは：1.8.1と1.8.2は電力網から買った電気（夜間と通常の料金）です。2.8.1と2.8.2は送り出した電気です。1と2、+T1と-T1など、別のコードを表示するメーターもあります。その場合、マイナスは送り出した電気を表します（オランダの送配電事業者Liander、オランダ語、2026年11月）。': [
     ('Liander', 'https://www.liander.nl/meters-en-meterstanden/meterstanden-aflezen-en-doorgeven'),
   ],
-  'ドイツでは：1.8.0 は電力網から買った電気、2.8.0 は送り出した電気です（ドイツの送配電事業者 e-netz Südhessen、ドイツ語、2026年11月）。': [
+  'ドイツでは：1.8.0は電力網から買った電気、2.8.0は送り出した電気です（ドイツの送配電事業者e-netz Südhessen、ドイツ語、2026年11月）。': [
     ('e-netz Südhessen', 'https://www.e-netz-suedhessen.de/ablesen-messen/zaehlerwissen/stromzaehler'),
   ],
-  'ベルギーでは逆です：1.8.1 は昼間料金、1.8.2 は夜間料金です。2.8.1 と 2.8.2 は送り出した電気です（ベルギーの送配電事業者 Fluvius、2026年11月）。': [
+  'ベルギーでは逆です：1.8.1は昼間料金、1.8.2は夜間料金です。2.8.1と2.8.2は送り出した電気です（ベルギーの送配電事業者Fluvius、2026年11月）。': [
     ('Fluvius', 'https://www.fluvius.be/sites/fluvius/files/2023-10/handleiding-dm-elek-sagemcom-xs212-xt211.pdf'),
   ],
-  '電力網につながったパネルは、晴れていても止まります。作業員が電力網で作業している間に電気が流れないよう、パワーコンディショナーが規則により自動で止まるからです（オランダの自動車・消費者団体 ANWB、オランダ語、2026年11月）。': [
+  '電力網につながったパネルは、晴れていても止まります。作業員が電力網で作業している間に電気が流れないよう、パワーコンディショナーが規則により自動で止まるからです（オランダの自動車・消費者団体ANWB、オランダ語、2026年11月）。': [
     ('ANWB', 'https://www.anwb.nl/energie/zonnepanelen/waarom-zonnepanelen-uit-gaan-bij-een-stroomstoring-en-hoe-je-dat-voorkomt'),
   ],
   '光が当たっている間は、パネルとパワーコンディショナーまでのケーブルには電気が来ています。触らないでください（NIPV、オランダ語）。': [
@@ -7099,7 +7099,7 @@ const faqLinks = <String, List<(String, String)>>{
   'Segundo os bombeiros holandeses, de todos os aparelhos elétricos a secadora é a que mais causa incêndios. Limpe sempre bem os filtros (brandweer.nl, em holandês).': [
     ('brandweer.nl, em holandês', 'https://www.brandweer.nl/onderwerpen/elektrische-apparaten/'),
   ],
-  'O app transforma a previsão do tempo em energia dos seus painéis. Uma previsão nunca é exata: uma nuvem que se move de outro jeito, neblina ou poeira fazem diferença. A previsão não vê neve nos seus painéis. Cobertos de neve, os painéis quase não produzem nada, mesmo com sol (CBS, instituto de estatística holandês, dezembro de 2026). Não responda "Ontem deu certo?" para um dia assim; assim o app não aprende nada errado.': [
+  'O app transforma a previsão do tempo em energia dos seus painéis. Uma previsão nunca é exata: uma nuvem que se move de outro jeito, neblina ou poeira fazem diferença. A previsão não vê neve nos seus painéis. Cobertos de neve, os painéis quase não produzem nada, mesmo com sol (CBS, instituto de estatística holandês, dezembro de 2026). Não responda “Ontem deu certo?” para um dia assim; assim o app não aprende nada errado.': [
     ('CBS, instituto de estatística holandês', 'https://www.cbs.nl/nl-nl/longread/diversen/2023/onderzoek-naar-productiefactoren-zonnestroom-in-2022/2-het-schatten-van-zonnestroomproductie'),
   ],
   'O kWp (quilowatt-pico) é a potência de todos os seus painéis juntos, como consta no orçamento. 1 kWp é 1000 Wp (órgão holandês de orientação ao consumidor Milieu Centraal, em holandês, novembro de 2026).': [
@@ -7114,7 +7114,7 @@ const faqLinks = <String, List<(String, String)>>{
   'Na Alemanha: 1.8.0 é a energia que você consome da rede, 2.8.0 a que você injeta (distribuidora alemã e-netz Südhessen, em alemão, novembro de 2026).': [
     ('e-netz Südhessen', 'https://www.e-netz-suedhessen.de/ablesen-messen/zaehlerwissen/stromzaehler'),
   ],
-  'Na Bélgica é o contrário: 1.8.1 é a tarifa diurna e 1.8.2 a noturna. 2.8.1 e 2.8.2 é a energia que você injeta (distribuidora belga Fluvius, novembro de 2026).': [
+  'Na Bélgica é o contrário: 1.8.1 é a tarifa diurna e 1.8.2 a noturna. 2.8.1 e 2.8.2 são a energia que você injeta (distribuidora belga Fluvius, novembro de 2026).': [
     ('Fluvius', 'https://www.fluvius.be/sites/fluvius/files/2023-10/handleiding-dm-elek-sagemcom-xs212-xt211.pdf'),
   ],
   'Os painéis ligados à rede ficam desligados, mesmo com sol. Pelas regras holandesas, o inversor se desliga sozinho, para que não vá energia para a rede enquanto os técnicos trabalham nela (clube holandês de motoristas e consumidores ANWB, em holandês, novembro de 2026).': [
@@ -7132,7 +7132,7 @@ const faqLinks = <String, List<(String, String)>>{
   'Hollanda itfaiyesine göre tüm elektrikli cihazlar arasında en sık yangına yol açan kurutma makinesidir. Filtrelerini her zaman iyice temizleyin (brandweer.nl, Felemenkçe).': [
     ('brandweer.nl, Felemenkçe', 'https://www.brandweer.nl/onderwerpen/elektrische-apparaten/'),
   ],
-  'Uygulama hava tahminini panellerinizin elektriğine çevirir. Bir tahmin hiçbir zaman kesin değildir: farklı hareket eden bir bulut, sis veya toz fark yaratır. Hava tahmini panellerinizdeki karı görmez. Kar kaplı paneller güneşte bile neredeyse hiç üretmez (CBS, Hollanda İstatistik Kurumu, Aralık 2026). Böyle bir gün için "Dün doğru muydu?" sorusunu yanıtlamayın; böylece uygulama yanlış bir şey öğrenmez.': [
+  'Uygulama hava tahminini panellerinizin elektriğine çevirir. Bir tahmin hiçbir zaman kesin değildir: farklı hareket eden bir bulut, sis veya toz fark yaratır. Hava tahmini panellerinizdeki karı görmez. Kar kaplı paneller güneşte bile neredeyse hiç üretmez (CBS, Hollanda İstatistik Kurumu, Aralık 2026). Böyle bir gün için “Dün doğru muydu?” sorusunu yanıtlamayın; böylece uygulama yanlış bir şey öğrenmez.': [
     ('CBS, Hollanda İstatistik Kurumu', 'https://www.cbs.nl/nl-nl/longread/diversen/2023/onderzoek-naar-productiefactoren-zonnestroom-in-2022/2-het-schatten-van-zonnestroomproductie'),
   ],
   'kWp (kilovat-tepe), teklifinizde yazdığı gibi tüm panellerinizin toplam gücüdür. 1 kWp, 1000 Wp\'dir (Hollanda tüketici bilgilendirme kuruluşu Milieu Centraal, Felemenkçe, Kasım 2026).': [
@@ -7150,10 +7150,10 @@ const faqLinks = <String, List<(String, String)>>{
   'Belçika\'da tersidir: 1.8.1 gündüz tarifesi, 1.8.2 gece tarifesidir. 2.8.1 ve 2.8.2 şebekeye verdiğiniz elektriktir (Belçikalı dağıtım şirketi Fluvius, Kasım 2026).': [
     ('Fluvius', 'https://www.fluvius.be/sites/fluvius/files/2023-10/handleiding-dm-elek-sagemcom-xs212-xt211.pdf'),
   ],
-  'Şebekeye bağlı paneller o zaman güneşte bile kapalıdır. Hollanda kurallarına göre inverter kendini kapatır, böylece teknisyenler şebekede çalışırken şebekeye elektrik gitmez (Hollanda sürücüler ve tüketiciler kulübü ANWB, Felemenkçe, Kasım 2026).': [
+  'Şebekeye bağlı paneller o zaman güneşte bile kapalıdır. Hollanda kurallarına göre invertör kendini kapatır, böylece teknisyenler şebekede çalışırken şebekeye elektrik gitmez (Hollanda sürücüler ve tüketiciler kulübü ANWB, Felemenkçe, Kasım 2026).': [
     ('ANWB', 'https://www.anwb.nl/energie/zonnepanelen/waarom-zonnepanelen-uit-gaan-bij-een-stroomstoring-en-hoe-je-dat-voorkomt'),
   ],
-  'Paneller ve invertöre giden kablolar, üzerlerine ışık düştüğü sürece yine de gerilim altındadır. Onlara dokunma (NIPV, Felemenkçe).': [
+  'Paneller ve invertöre giden kablolar, üzerlerine ışık düştüğü sürece yine de gerilim altındadır. Onlara dokunmayın (NIPV, Felemenkçe).': [
     ('NIPV', 'https://nipv.nl/wp-content/uploads/2025/06/20250501-VRU-NIPV-Kennisdocument-zonnepanelen.pdf'),
   ],
   'Hesap yok, reklam yok. Uygulamanın neyi gönderip neyi göndermediği gizlilik politikasında yazar.': [

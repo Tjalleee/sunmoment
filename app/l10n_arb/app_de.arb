@@ -134,7 +134,7 @@
   "omvormerUitleg": "Wie viel Watt darf dein Set liefern? Das steht auf dem Wechselrichter oder in der Anleitung.",
   "grpApp": "App",
   "panelenAantal": "{n, plural, one{{n} Modul} other{{n} Module}}",
-  "timerBereikHint": "Schau, wie hoch die Zahl gehen kann, z. B. 24 Std.",
+  "timerBereikHint": "Schau, wie hoch die Zahl gehen kann, z. B. 24 Std.",
   "checkGeplandUit": "",
   "@checkGeplandUit": {
     "x-dart-only": true,
@@ -207,7 +207,7 @@
   },
   "eindtijd": "Endzeit auf {tijd} stellen",
   "startOm": "Um {tijd} starten",
-  "momentVoorbij": "Zu spät für einen Durchgang mit Sonne.",
+  "momentVoorbij": "Zu spät für einen ganzen Durchgang mit Sonne.",
   "zetNuAan": "Jetzt einschalten",
   "geenApparaten": "Wähle in den Einstellungen, welche Geräte geplant werden sollen.",
   "drogerNaThuiskomst": "Den Trockner planen wir nur, wenn jemand zu Hause ist – laut deinen Einstellungen ist während des sonnigsten Teils des Tages niemand zu Hause.",
@@ -464,7 +464,7 @@
   "jaarOpbrengst": "Wie viele kWh haben deine Module letztes Jahr erzeugt? Das steht in der App deines Wechselrichters. Trägst du die Zahl ein, rechnet die App genauer mit deinen Modulen.",
   "jaarOpbrengstKort": "Ertrag letztes Jahr (optional)",
   "jaarOpbrengstFout": "Gib bitte eine ganze Zahl ein, zum Beispiel 3500.",
-  "jaarOpbrengstVreemd": "Diese Zahl passt nicht zu diesen Modulen. Prüf die Anzahl der Nullen.",
+  "jaarOpbrengstVreemd": "Diese Zahl ist für diese Module ungewöhnlich. Prüf die Anzahl der Nullen.",
   "batterijVraag": "Hast du einen Speicher für deinen Solarstrom?",
   "batterijNee": "Nein",
   "batterijThuis": "Heimspeicher",
@@ -1053,8 +1053,8 @@
   "uitnodigingGeldig": "Der Code funktioniert einmal, 10 Minuten lang.",
   "uitnodigingMaken": "Einladung wird erstellt…",
   "uitnodigingGeenVerbinding": "Keine Verbindung zum Kopplungsserver. Versuch es noch einmal.",
-  "uitnodigingVerzoek": "{naam} möchte sich verbinden. Welche Zahl steht auf diesem Handy?",
-  "uitnodigingVerzoekZonderNaam": "Ein Handy möchte sich verbinden. Welche Zahl steht auf diesem Handy?",
+  "uitnodigingVerzoek": "{naam} möchte sich verbinden. Welche Zahl steht auf dem anderen Handy?",
+  "uitnodigingVerzoekZonderNaam": "Ein Handy möchte sich verbinden. Welche Zahl steht auf dem anderen Handy?",
   "uitnodigingWeigerKnop": "Kenne ich nicht, ablehnen",
   "uitnodigingGeweigerd": "Abgelehnt. Es wurde nichts geteilt.",
   "uitnodigingKlaar": "Verbunden. Ihr teilt jetzt die Daten des Haushalts.",
@@ -1273,9 +1273,9 @@
   "koppelCloudLeeg": "Dein Schlüssel funktioniert, aber in deinem Konto bei {merk} ist keine Anlage. Erstelle den Schlüssel in dem Konto, zu dem deine Anlage gehört.",
   "koppelFoxServerNakijken": "Hast du oben den Server gewählt, bei dem du dich anmeldest?",
   "koppelViaInternetKort": "über das Internet",
-  "koppelCloudSleutelIntrekken": "Der Schlüssel wurde von diesem Telefon gelöscht. Lösche ihn auch in deinem Konto bei {merk}.",
+  "koppelCloudSleutelIntrekken": "Der Schlüssel wurde von diesem Handy gelöscht. Lösche ihn auch in deinem Konto bei {merk}.",
   "koppelOntkoppelVraag": "Trennen?",
-  "koppelOntkoppelUitleg": "Die App hört auf zu lesen und löscht den Schlüssel oder das Passwort von diesem Telefon. Du kannst später wieder verbinden.",
+  "koppelOntkoppelUitleg": "Die App hört auf zu lesen und löscht den Schlüssel oder das Passwort von diesem Handy. Du kannst später wieder verbinden.",
   "koppelOntkoppelUitlegZonderSleutel": "Die App hört auf zu lesen. Du kannst später wieder verbinden.",
   "koppelToonSleutel": "Text zeigen",
   "koppelVerbergSleutel": "Text verbergen",
@@ -1312,9 +1312,9 @@
   "@prijsEigenNegatief": {
     "x-dart-only": true,
     "x-dart-reason": "parameter isToday (bool)",
-    "x-dart": "String prijsEigenNegatief(String van, String tot, {required bool isToday}) =>\n      \"Dein eigener Preis ist ${isToday ? \"heute\" : \"morgen\"} von $van bis $tot unter null: Dann bekommst du Geld für den Strom, den du nutzt. Was ohnehin laufen muss: dann.\";"
+    "x-dart": "String prijsEigenNegatief(String van, String tot, {required bool isToday}) =>\n      \"Dein eigener Preis ist ${isToday ? \"heute\" : \"morgen\"} von $van bis $tot unter null: Dann bekommst du Geld für den Strom, den du nutzt. Was ohnehin laufen muss, lässt du am besten dann laufen.\";"
   },
-  "prijsEigenNegatiefNu": "Dein eigener Preis ist jetzt unter null, bis {tot}: Du bekommst Geld für den Strom, den du nutzt. Was ohnehin laufen muss: jetzt.",
+  "prijsEigenNegatiefNu": "Dein eigener Preis ist jetzt unter null, bis {tot}: Du bekommst Geld für den Strom, den du nutzt. Was ohnehin laufen muss, lässt du am besten jetzt laufen.",
   "eigenPrijsBekendTot": "Deine Preise sind bis {moment} bekannt.",
   "eigenPrijsBekendVandaag": "Deine Preise für heute sind bekannt. Die für morgen kommen meist im Lauf des Nachmittags.",
   "eigenPrijsBekendMorgen": "Deine Preise für heute und morgen sind bekannt.",
@@ -1445,10 +1445,10 @@
   "grafiekAlleenOpen": "Gemessen, während die App offen war.",
   "grafiekGeenMeting": "Gemessene Diagramme erscheinen, sobald du einen Zähler, Wechselrichter oder Speicher verbindest.",
   "grafiekNogNiets": "Noch nichts zu zeigen.",
-  "grafiekSemZon": "Sonne: höchstens {kw} um {tijd}.",
+  "grafiekSemZon": "Sonne: Höchstwert {kw} um {tijd}.",
   "grafiekSemNet": "Aus dem Netz {vanNet}, ins Netz {naarNet}.",
   "grafiekSemBatterij": "Speicher jetzt {nu}, niedrigster Stand {laag}, höchster Stand {hoog}.",
-  "grafiekSemApparaat": "{naam}: höchstens {kw}, heute {kwh}.",
+  "grafiekSemApparaat": "{naam}: Höchstwert {kw}, heute {kwh}.",
   "grafiekSemDagen": "Sonne {zon}, aus dem Netz {vanNet}, ins Netz {naarNet}.",
   "grafiekNu": "Jetzt",
   "grafiekGoedkoopsteUur": "Günstigste Stunde",
@@ -2476,7 +2476,7 @@
   "@gratisVoorJou": {
     "x-dart-only": true,
     "x-dart-reason": "parameter zelf (bool)",
-    "x-dart": "String gratisVoorJou(int dagen, {bool zelf = false}) => zelf\n      ? \"Du hast keine Solarmodule und zahlst den ganzen Tag denselben Preis. Dann gibt es nichts zu sperren: Alles in der App bleibt kostenlos. Kommen Module, günstige Stunden oder Stundenpreise dazu, kannst du hier selbst den kostenlosen Testzeitraum von $dagen Tagen starten.\"\n      : \"Du hast keine Solarmodule und zahlst den ganzen Tag denselben Preis. Dann gibt es nichts zu sperren: Alles in der App bleibt kostenlos. Kommen Module, günstige Stunden oder Stundenpreise dazu, beginnt dann der kostenlose Testzeitraum von $dagen Tagen.\";"
+    "x-dart": "String gratisVoorJou(int dagen, {bool zelf = false}) => zelf\n      ? \"Du hast keine Solarmodule und zahlst den ganzen Tag denselben Preis. Dann gibt es nichts freizuschalten: Alles in der App bleibt kostenlos. Kommen Module, günstige Stunden oder Stundenpreise dazu, kannst du hier selbst den kostenlosen Testzeitraum von $dagen Tagen starten.\"\n      : \"Du hast keine Solarmodule und zahlst den ganzen Tag denselben Preis. Dann gibt es nichts freizuschalten: Alles in der App bleibt kostenlos. Kommen Module, günstige Stunden oder Stundenpreise dazu, beginnt dann der kostenlose Testzeitraum von $dagen Tagen.\";"
   },
   "koopMens": "Dein Kauf bezahlt die Wettervorhersagen und hält die App frei von Werbung, ganz ohne SunMoment-Konto.",
   "vergelijkEenUitleg": "Du zahlst den ganzen Tag denselben Preis. Würde dir ein Tarif mit günstigen Stunden Geld sparen? Gib die Preise eines Angebots ein, das du selbst gefunden hast.",
@@ -2787,9 +2787,9 @@
   "@prijsKansNegatief": {
     "x-dart-only": true,
     "x-dart-reason": "parameter isToday (bool)",
-    "x-dart": "String prijsKansNegatief(String van, String tot, {required bool isToday}) =>\n      \"${isToday ? \"Heute\" : \"Morgen\"} von $van bis $tot kann der Preis negativ sein. Das ist eine Schätzung, also nicht sicher. Was ohnehin laufen muss: dann.\";"
+    "x-dart": "String prijsKansNegatief(String van, String tot, {required bool isToday}) =>\n      \"${isToday ? \"Heute\" : \"Morgen\"} von $van bis $tot kann der Preis negativ sein. Das ist eine Schätzung, also nicht sicher. Was ohnehin laufen muss, lässt du am besten dann laufen.\";"
   },
-  "prijsKansNegatiefNu": "Der Preis kann jetzt negativ sein, bis {tot}. Das ist eine Schätzung, also nicht sicher. Was ohnehin laufen muss: jetzt.",
+  "prijsKansNegatiefNu": "Der Preis kann jetzt negativ sein, bis {tot}. Das ist eine Schätzung, also nicht sicher. Was ohnehin laufen muss, lässt du am besten jetzt laufen.",
   "prijsKansNegatiefZon": "Zwischen {van} und {tot} kann der Preis negativ sein: Einspeisen kann dich dann Geld kosten. Verbrauche dann möglichst viel selbst.",
   "schattingBeurt": "Geschätzter Preis während des Durchgangs: im Schnitt {prijs} pro kWh, wahrscheinlich zwischen {lo} und {hi}. Zu einem gewöhnlichen Zeitpunkt ({van}–{tot}) an diesem Tag: im Schnitt {gewoon}. Eine Schätzung, kein Börsenpreis.",
   "beursBeurt": "Börsenpreis während des Durchgangs: im Schnitt {prijs} pro kWh. Zu einem gewöhnlichen Zeitpunkt ({van}–{tot}) an diesem Tag: im Schnitt {gewoon}.",
@@ -2823,7 +2823,7 @@
   "@ogSomKrap": {
     "x-dart-only": true,
     "x-dart-reason": "call to approxKwh",
-    "x-dart": "String ogSomKrap(String reserve) =>\n      'Knapp heißt: Die Batterie fällt unter deine Reserve (${approxKwh(reserve)}) oder wird leer.';"
+    "x-dart": "String ogSomKrap(String reserve) =>\n      'Knapp heißt: Die Batterie liegt am Ende des Tages unter ${approxKwh(reserve)} oder wird leer. So viel hält die App selbst als Reserve zurück.';"
   },
   "taalLandWijzig": "Ändern",
   "beveiligingMail": "Sicherheitsproblem? Schreib uns eine E-Mail.",
@@ -2858,7 +2858,7 @@
     "x-dart-reason": "$huisHebCode is not a simple parameter",
     "x-dart": "String get huisQrUitleg =>\n      'Nebeneinander? Scanne diesen Code mit dem anderen Handy: $huisHebCode, dann $huisScan.';"
   },
-  "huisQrLabel": "Code als QR-Code. Mit dem anderen Telefon scannen",
+  "huisQrLabel": "Code als QR-Code. Mit dem anderen Handy scannen",
   "huisScan": "Code scannen",
   "huisScanUitleg": "Halte die Kamera auf den QR-Code auf dem anderen Handy.",
   "huisGeenCamera": "Die Kamera funktioniert hier nicht. Füge den Code ein oder tippe ihn ab.",
@@ -3266,9 +3266,9 @@
   "@prijsNegatief": {
     "x-dart-only": true,
     "x-dart-reason": "parameter isToday (bool)",
-    "x-dart": "String prijsNegatief(String van, String tot, {required bool isToday}) =>\n      \"Der Börsenpreis ist ${isToday ? \"heute\" : \"morgen\"} von $van bis $tot unter null. Strom ist dann am günstigsten am Tag. Was ohnehin laufen muss: dann.\";"
+    "x-dart": "String prijsNegatief(String van, String tot, {required bool isToday}) =>\n      \"Der Börsenpreis ist ${isToday ? \"heute\" : \"morgen\"} von $van bis $tot unter null. Günstiger wird Strom an diesem Tag nicht. Was ohnehin laufen muss, lässt du am besten dann laufen.\";"
   },
-  "prijsNegatiefNu": "Der Börsenpreis ist jetzt unter null, bis {tot}. Strom ist jetzt am günstigsten am Tag. Was ohnehin laufen muss: jetzt.",
+  "prijsNegatiefNu": "Der Börsenpreis ist jetzt unter null, bis {tot}. Günstiger wird Strom heute nicht. Was ohnehin laufen muss, lässt du am besten jetzt laufen.",
   "prijsBron": "Börsenpreise (dynamischer Tarif): Energinet (www.energidataservice.dk), CC BY 4.0. Die App ordnet sie pro Tag.",
   "prijsBronAemo": "Börsenpreise (dynamischer Tarif) in Australien. Quelle: AEMO. Die App ordnet sie pro Tag.",
   "prijsSchattingBron": "Geschätzte Stundenpreise: eine eigene Schätzung von SunMoment, kein Börsenpreis. Erstellt aus Börsenpreisen der Nachbarländer (Quelle: Energinet, www.energidataservice.dk) und deutschen Prognosen (Quelle: Bundesnetzagentur | SMARD.de), CC BY 4.0, bearbeitet. Der echte Preis kann abweichen.",
@@ -3314,9 +3314,9 @@
   "@prijsNegatiefVerwacht": {
     "x-dart-only": true,
     "x-dart-reason": "parameter isToday (bool)",
-    "x-dart": "String prijsNegatiefVerwacht(String van, String tot,\n          {required bool isToday}) =>\n      \"Der erwartete Großhandelspreis ist ${isToday ? \"heute\" : \"morgen\"} von $van bis $tot unter null. Strom ist dann wahrscheinlich am günstigsten am Tag. Was ohnehin laufen muss: dann.\";"
+    "x-dart": "String prijsNegatiefVerwacht(String van, String tot,\n          {required bool isToday}) =>\n      \"Der erwartete Großhandelspreis ist ${isToday ? \"heute\" : \"morgen\"} von $van bis $tot unter null. Günstiger wird Strom an diesem Tag wahrscheinlich nicht. Was ohnehin laufen muss, lässt du am besten dann laufen.\";"
   },
-  "prijsNegatiefNuVerwacht": "Der erwartete Großhandelspreis ist jetzt unter null, bis {tot}. Strom ist jetzt wahrscheinlich am günstigsten am Tag. Was ohnehin laufen muss: jetzt.",
+  "prijsNegatiefNuVerwacht": "Der erwartete Großhandelspreis ist jetzt unter null, bis {tot}. Günstiger wird Strom heute wahrscheinlich nicht. Was ohnehin laufen muss, lässt du am besten jetzt laufen.",
   "beursBeurtVerwacht": "Erwarteter Großhandelspreis während des Durchgangs: im Schnitt {prijs} pro kWh. Zu einem gewöhnlichen Zeitpunkt ({van}–{tot}) an diesem Tag: im Schnitt {gewoon}.",
   "prijsMeldingNegVerwachtTitel": "Erwarteter Großhandelspreis unter 0: {venster}",
   "tariefBedoelJe": "Das ist zu viel für 1 kWh. Meinst du {amount}?",
@@ -3957,7 +3957,7 @@
   "accuLaadPas": "Lass deinen Speicher heute erst gegen {tijd} laden. Dann hat er noch Platz, wenn deine Module mehr liefern, als du einspeisen darfst. Nicht jede Speicher-App kann eine Startzeit einstellen.",
   "accuLaadPasMorgen": "Lass deinen Speicher morgen erst gegen {tijd} laden. Dann hat er noch Platz, wenn deine Module mehr liefern, als du einspeisen darfst. Nicht jede Speicher-App kann eine Startzeit einstellen.",
   "accuLaadPasWinst": "Wenn die Sonne wie erwartet kommt, behältst du so etwa {kwh} kWh Sonnenstrom, der sonst über deiner Einspeisegrenze von {watt} W verloren ginge.",
-  "huisCameraUit": "SunMoment darf die Kamera noch nicht nutzen. Erlaube die Kamera in den Einstellungen deines Telefons. Oder füge den Code ein oder tippe ihn ab.",
+  "huisCameraUit": "SunMoment darf die Kamera noch nicht nutzen. Erlaube die Kamera in den Einstellungen deines Handys. Oder füge den Code ein oder tippe ihn ab.",
   "allInNetzentgelt": "",
   "@allInNetzentgelt": {
     "x-dart-only": true,
@@ -4091,7 +4091,7 @@
   },
   "vergelijkGoedkoopHoger": "Der Preis in den günstigen Stunden ist höher als in den teuren Stunden. Stimmt das?",
   "somTipDoeIk": "Ein Tipp zählt, sobald du auf „{doeIk}“ tippst.",
-  "gratisVoorJouProefAl": "Du hast keine Solarmodule und zahlst den ganzen Tag denselben Preis. Dann gibt es nichts zu sperren: Alles in der App bleibt kostenlos. Kommen Module, günstige Stunden oder Stundenpreise dazu, beginnt kein neuer kostenloser Testzeitraum. Dein früherer Testzeitraum gilt weiter.",
+  "gratisVoorJouProefAl": "Du hast keine Solarmodule und zahlst den ganzen Tag denselben Preis. Dann gibt es nichts freizuschalten: Alles in der App bleibt kostenlos. Kommen Module, günstige Stunden oder Stundenpreise dazu, beginnt kein neuer kostenloser Testzeitraum. Dein früherer Testzeitraum gilt weiter.",
   "verhuisFoutTeGroot": "Diese Datei ist zu groß. Eine Datei von SunMoment ist viel kleiner. Wähle die Datei, die dein altes Handy erstellt hat.",
   "bronnenData": "Orte: GeoNames (CC BY 4.0). Stromverlauf von Geräten: REFIT, University of Strathclyde (CC BY 4.0). Sonnenjahr pro Ort: PVGIS, © Europäische Union. Die App hat diese Daten bearbeitet.",
   "terugleverGrensUitlegPlan": "Leer = keine Grenze. Dein Netzbetreiber oder Installateur weiß es. Die App legt schwere Geräte dann lieber in die Stunden, in denen deine Sonne über diese Grenze kommt.",
@@ -4107,7 +4107,7 @@
   "klaarVoorUitleg": "Muss es rechtzeitig fertig sein? Dann wählt die App den besten Moment, der davor endet.",
   "klaarVoorGeen": "Keine feste Zeit",
   "klaarVoorKost": "{naam} fertig vor {tijd}: etwa {kwh} weniger eigene Sonne als im besten Moment.",
-  "klaarVoorPastNiet": "{naam} fertig vor {tijd}: Das passt heute nicht in deine Sonne.",
+  "klaarVoorPastNiet": "{naam} fertig vor {tijd}: Dafür reicht deine Sonne heute nicht.",
   "accuNetLaden": "Morgen füllt die Sonne deinen Speicher nicht. Willst du ihn heute Nacht in den günstigen Stunden laden ({van}–{tot})? Dann reichen etwa {lo} bis {hi} kWh. Nur geschätzt: Die App ist nicht mit deinem Speicher verbunden, kennt den echten Stand nicht und steuert nichts.",
   "accuNetNiet": "Morgen füllt die Sonne deinen Speicher. Laden aus dem Netz ist heute Nacht dann nicht nötig. Nur geschätzt: Die App ist nicht mit deinem Speicher verbunden, kennt den echten Stand nicht und steuert nichts.",
   "accuNetLadenGemeten": "Morgen füllt die Sonne deinen Speicher nicht. Willst du ihn heute Nacht in den günstigen Stunden laden ({van}–{tot})? Dann reichen etwa {lo} bis {hi} kWh. Geschätzt ab dem jetzigen Stand deines verbundenen Speichers. Die App steuert nichts.",
@@ -4190,7 +4190,7 @@
   "gebruiktAanname": "Das ist ein üblicher Durchgang: Die App geht von diesem Verbrauch aus.",
   "aannameProgramma": "{naam}: Ein Programm dauert für die App {duur}.",
   "timerAndersKop": "Passt es nicht genau?",
-  "timerAndersUitleg": "Kann deine Maschine nur eine Startzeit, etwa Start um 10:00? Wähle dann „{geen}“ und stell die Zeit selbst ein. Die App plant dann nur an Tagen, an denen jemand zu Hause ist. Geht dein Timer nicht so kurz, wie die App sagt? Dann schalte die Maschine im Moment selbst ein.",
+  "timerAndersUitleg": "Kann deine Maschine nur eine Startzeit, etwa Start um 10:00? Wähle dann „{geen}“ und stell die Zeit selbst ein. Die App plant dann nur an Tagen, an denen jemand zu Hause ist. Geht dein Timer nicht so kurz, wie die App sagt? Dann schalte die Maschine zu dem Zeitpunkt selbst ein.",
   "accuStekkerNietVol": "",
   "@accuStekkerNietVol": {
     "x-dart-only": true,

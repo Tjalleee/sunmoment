@@ -143,6 +143,20 @@ void main() {
     expect(lost, isEmpty, reason: 'hosts the system no longer reaches');
     expect(reached, greaterThan(0));
   });
+
+  // Android 7.0 and 7.1 lack the root of Let's Encrypt (ISRG Root X1); the
+  // app brings it along for those versions
+  // (res/xml/network_security_config.xml, res/raw/isrg_root_x1.pem). Let's
+  // Encrypt keeps this page to try exactly that
+  // (https://letsencrypt.org/certificates/, "Test websites").
+  test('HTTPS: the system trusts a Let\'s Encrypt certificate, also on '
+      'Android 7', () async {
+    final system = osHttpClient();
+    final failure =
+        await _reach(system, 'https://valid.x1.test-certs.letsencrypt.org/');
+    system.close();
+    expect(failure, isNull);
+  });
 }
 
 /// Null when [url] answered (any status), else the kind of failure.

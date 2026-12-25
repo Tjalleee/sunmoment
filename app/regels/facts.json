@@ -12,10 +12,10 @@
         "name": "Staatsblad 2025, 17 (Wet van 18 december 2024, einde salderen)",
         "url": "https://zoek.officielebekendmakingen.nl/stb-2025-17.html",
         "doc": "internal notes",
-        "checked": "2026-12-03"
+        "checked": "2026-12-24"
       },
       "review_by": "2027-05-21",
-      "note": "Art. V lid 1: in force from 1 January 2027. Art. I-B: art. 2.31 Energiewet (netting) lapses; art. II-A: art. 50 lid 2 Wet belastingen op milieugrondslag (netting for the energy tax) lapses, so energy tax and VAT are paid on all power from the grid."
+      "note": "Art. V lid 1: in force from 1 January 2027. Art. I-B: art. 2.31 Energiewet (netting) lapses; art. II-A: art. 50 lid 2 Wet belastingen op milieugrondslag (netting for the energy tax) lapses, so energy tax and VAT are paid on all power from the grid. Re-read 24 December 2026 in Staatsblad 2025, 17: \"Artikel 2.31 vervalt.\" and Art. V: \"1. Deze wet treedt in werking met ingang van 1 januari 2027.\" Rijksoverheid the same day: \"De salderingsregeling stopt vanaf 1 januari 2027.\" ACM (https://consument.acm.nl/elektriciteit-en-gas/duurzame-energie/wat-is-salderen): \"U betaalt energiebelasting en btw over alle elektriciteit die u van uw leverancier afneemt.\" Nothing changed."
     },
     {
       "id": "nl-feed-in-minimum",
@@ -28,10 +28,10 @@
         "name": "Energiewet, artikel 2.34 (tekst vanaf 1 januari 2027)",
         "url": "https://wetten.overheid.nl/BWBR0050714/2027-01-01",
         "doc": "internal notes",
-        "checked": "2026-12-03"
+        "checked": "2026-12-24"
       },
       "review_by": "2027-05-21",
-      "note": "Lid 9: one supplier for supply and feed-in, small connection: \"tot 1 januari 2030 niet minder dan 50% van de voor de te leveren elektriciteit overeengekomen prijs\". The law says \"overeengekomen prijs\"; \"kale leveringstarief\" is ACM's reading, so the sentence does not say it. Re-read 3 December 2026 in Staatsblad 2025, 17 (wetten.overheid.nl only showed a browser check): \"Aan artikel 2.34 worden vijf leden toegevoegd\", lid 9 as quoted; Art. V: \"Deze wet treedt in werking met ingang van 1 januari 2027.\""
+      "note": "Lid 9: one supplier for supply and feed-in, small connection: \"tot 1 januari 2030 niet minder dan 50% van de voor de te leveren elektriciteit overeengekomen prijs\". The law says \"overeengekomen prijs\"; \"kale leveringstarief\" is ACM's reading, so the sentence does not say it. Re-read 3 December 2026 in Staatsblad 2025, 17 (wetten.overheid.nl only showed a browser check): \"Aan artikel 2.34 worden vijf leden toegevoegd\", lid 9 as quoted; Art. V: \"Deze wet treedt in werking met ingang van 1 januari 2027.\" Re-read 24 December 2026 in Staatsblad 2025, 17: lid 9 as quoted, nothing changed. How the government and the regulator put it the same day: Rijksoverheid (Salderingsregeling): \"Tot 2030 moet deze vergoeding minimaal 50% van het kale leveringstarief van stroom zijn.\"; ACM (https://consument.acm.nl/elektriciteit-en-gas/duurzame-energie/wat-is-salderen): \"Tot 1 januari 2030 is dit minstens 50% van de prijs die u betaalt voor elektriciteit zonder energiebelasting en btw.\""
     },
     {
       "id": "nl-feed-in-costs",

@@ -9,7 +9,6 @@ library;
 import 'dart:async' show unawaited;
 
 import 'package:flutter/material.dart';
-import 'package:flutter/services.dart' show Clipboard, ClipboardData;
 
 import '../../config.dart' show backupSecretsOn;
 import '../../core/place_clock.dart' show placeNow, placeTime;
@@ -21,6 +20,7 @@ import '../../data/settings.dart' show Settings;
 import '../../data/tibber_prices.dart' show kTibberSecretKey;
 import '../../devices/device_config.dart' show legacySecretKey;
 import '../../devices/home_connect_store.dart' show kHomeConnectSecretId;
+import '../../feedback/system.dart' show copySecretText;
 import '../../l10n/strings.dart';
 import '../app_icon.dart';
 import '../announce.dart' show showSaidBar;
@@ -230,7 +230,10 @@ class _NewPassphraseDialogState extends State<_NewPassphraseDialog> {
     final p = _suggested;
     if (p == null) return;
     final messenger = ScaffoldMessenger.maybeOf(context);
-    await Clipboard.setData(ClipboardData(text: p));
+    // The passphrase opens the device keys in a backup file: copied as a
+    // secret (marked sensitive, gone after five minutes), like the
+    // pairing code.
+    await copySecretText(p);
     if (messenger != null) showSaidBar(messenger, S.backupSleutelsGekopieerd);
   }
 

@@ -613,7 +613,7 @@
   },
   "avondmelding": "Õhtune teade: homne plaan",
   "privacyBronnen": "Privaatsus ja allikad",
-  "privacyTekst": "Kontot pole vaja ja äpp ei saada meile midagi, mida me lugeda saaksime. Meieni jõuab ainult tagasisidesõnum, mille sa ise saadad.\n\nIlmaprognoosi küsib su telefon ise (andmed ilmateenistustelt, näiteks Saksa ilmateenistuselt DWD). Prognoos on sinu enda koha jaoks ja äpp ühendab selle sinu enda päikesepaneelide, katuse ja seadmetega. Igas riigis küsib äpp prognoosi esmalt meie oma ilmafailidest Bunny.netis (Euroopa ettevõte). Et su asukoht jääks privaatseks, laadib su telefon sealt alla suure ala ilma. Sellest valib telefon ise prognoosi sinu enda koha jaoks, umbes 10 km suuruse ruudu. Nii ei saa keegi teada, kus sa elad, ja prognoos on ikkagi kohalik. Kui meie ilmafailidest prognoosi ei saa, küsib Android-telefon seda Bright Skylt. Äpp saadab siis sinu asukoha, ümardatuna umbes 10 km suuruseks alaks. Nagu iga internetipäringu puhul, näeb ilmateenus, mille poole äpp pöördub, su IP-aadressi.\n\niPhone'is või iPadis küsib äpp ilma ainult meie oma ilmafailidest Bunny.netis, igas riigis.\n\nKui sa peret ei ühenda, jäävad kõik su seaded sinu telefoni. Kui ühendad oma pere, liigub sinu nimekiri sellest, millise seadme millal käivitasid, krüpteeritult läbi meie väikese skripti Bunny.netis. Krüpteeritult liiguvad kaasa ka sinu kodu seaded (näiteks su asukoht, katus, seadmed ja leping), et pereliige saaks need ühe nupuga üle võtta. Meie ei saa neid andmeid lugeda. Kaasa läheb ka see, millise seadme märkisid täna kui „Juba tehtud“. Seda ei arvestata kunagi säästuna.\n\nBörsihinnaga lepingu korral laadib su telefon Bunny.netist ka sinu hinnapiirkonna hinnafaili. Austraalias (v.a Lääne-Austraalia ja Põhjaterritoorium) on see sinu NEM-i piirkonna fail. Kui valid Taanis oma võrguettevõtja, laadib telefon ka selle tariififaili. Sinu asukohta ei saadeta. Iga päringu puhul, ka Androidis, näeb teenus sinu IP-aadressi, nagu iga veebisaidi puhul.",
+  "privacyTekst": "Kontot pole vaja ja äpp ei saada meile midagi, mida me lugeda saaksime. Meieni jõuab ainult tagasisidesõnum, mille sa ise saadad.\n\nIlmaprognoosi küsib su telefon ise (andmed ilmateenistustelt, näiteks Saksa ilmateenistuselt DWD). Prognoos on sinu enda koha jaoks ja äpp ühendab selle sinu enda päikesepaneelide, katuse ja seadmetega. Igas riigis küsib äpp prognoosi esmalt meie oma ilmafailidest Bunny.netis (Euroopa ettevõte). Et su asukoht jääks privaatseks, laadib su telefon sealt alla suure ala ilma. Sellest valib telefon ise prognoosi sinu enda koha jaoks, umbes 10 km suuruse ruudu. Nii ei saa keegi teada, kus sa elad, ja prognoos on ikkagi kohalik. Kui meie ilmafailidest prognoosi ei saa, küsib Android-telefon seda Bright Skylt. Äpp saadab siis sinu asukoha, ümardatuna umbes 10 km suuruseks alaks. Nagu iga internetipäringu puhul, näeb ilmateenus, mille poole äpp pöördub, su IP-aadressi.\n\niPhone'is või iPadis küsib äpp ilma ainult meie oma ilmafailidest Bunny.netis, igas riigis.\n\nKui sa peret ei ühenda, jäävad kõik su seaded sinu telefoni. Kui ühendad oma pere, liigub sinu nimekiri sellest, millise seadme millal käivitasid, krüpteeritult läbi meie väikese skripti Bunny.netis. Krüpteeritult liiguvad kaasa ka sinu kodu seaded (näiteks su asukoht, katus, seadmed ja leping), et pereliige saaks need ühe nupuga üle võtta. Meie ei saa neid andmeid lugeda. Kaasa läheb ka see, millise seadme märkisid täna kui „Juba tehtud“. Seda ei arvestata kunagi säästuna.\n\nBörsihinnaga lepingu korral laadib su telefon Bunny.netist ka sinu hinnapiirkonna hinnafaili. Austraalias (v.a Lääne-Austraalia ja Põhjaterritoorium) on see sinu NEM-i piirkonna fail. Kui valid Taanis oma võrguettevõtja, laadib telefon ka selle tariififaili. Sinu asukohta ei saadeta. Iga päringu puhul, ka Androidis, näeb teenus sinu IP-aadressi, nagu iga veebisaidi puhul.",
   "privacyTekstKoppelen": "Kui ühendad arvesti, inverteri või aku, loeb su telefon seda ainult siis, kui äpp on avatud: enamasti otse sinu enda wifis, mõne kaubamärgi puhul tootja teenuse kaudu võtmega, mille teed seal ise. See võti läheb ainult sellele tootjale, mitte meile. Kui ühendad ka oma leibkonna, liiguvad seadme aadress (ilma võtmeta) ja selle mõõtmised krüpteeritult kaasa.",
   "privacyVerklaring": "Täielik privaatsuspoliitika",
   "ossLicenties": "Avatud lähtekoodi litsentsid",
@@ -783,7 +783,7 @@
   "deMeestalNl": "Hollandis on see siis enamasti samuti nii.",
   "deMeestalBe": "Belgias on see siis enamasti samuti nii.",
   "deAdviesDynamisch": "Börsihinnaga lepingu puhul on siis parem võrku mitte anda. Vajadusel lülita inverter selle äpis välja. Kasuta suuri seadmeid neil tundidel.",
-  "deAdviesVast": "Fikseeritud hinna või netoarvestusega ei pea sa midagi tegema. Kasuta lihtsalt oma päikeseenergiat.",
+  "deAdviesVast": "Fikseeritud hinna või netoarveldusega ei pea sa midagi tegema. Kasuta lihtsalt oma päikeseenergiat.",
   "deGoedkoopst": "Saksamaa hinna järgi on kolm odavaimat tundi {uren}. Need on enamasti ka sinu jaoks odavaimad.",
   "deBron": "Saksamaa börsihinna põhjal, mitte sinu enda hinna. Allikas: Energinet (energidataservice.dk).",
   "deBronEigen": "Allikas: Saksamaa börsihind, Energinet (energidataservice.dk).",
@@ -921,7 +921,7 @@
   "@widgetWachtVoor": {
     "x-dart-only": true,
     "x-dart-reason": "parameter onzeker (bool)",
-    "x-dart": "String widgetWachtVoor(int weekday, {bool onzeker = false}) => 'Oota ${weekdagLang(weekday)}ni${onzeker ? ' (veel ebakindel)' : ''}';"
+    "x-dart": "String widgetWachtVoor(int weekday, {bool onzeker = false}) => 'Oota ${const ['esmaspäevani', 'teisipäevani', 'kolmapäevani', 'neljapäevani', 'reedeni', 'laupäevani', 'pühapäevani'][weekday - 1]}${onzeker ? ' (veel ebakindel)' : ''}';"
   },
   "weekTitelApparaten": "",
   "@weekTitelApparaten": {
@@ -1136,7 +1136,7 @@
   "voorbeeldLabel": "Näide, mitte sinu kodu",
   "voorbeeldDag": "Päikeseline päev. Parim aeg sinu seadmetele on {from}–{to}.",
   "voorbeeldRegel": "{name}: lülita sisse kell {at}",
-  "voorbeeldUitleg": "Nii näeb Täna välja. Pärast seadistamist arvestab rakendus sinu asukoha, paneelide ja seadmetega. Summasid näed alles oma andmetega.",
+  "voorbeeldUitleg": "Nii näeb välja vaade „Täna“. Pärast seadistamist arvestab rakendus sinu asukoha, paneelide ja seadmetega. Summasid näed alles oma andmetega.",
   "stekkerTitel": "Nutipistik (Shelly)",
   "stekkerUitleg": "Lülita seade sisse Shelly pistikuga oma wifis. Ainult siis, kui sina nuppu vajutad, mitte kunagi ise. Mitte kuivatile. Lase seadmel töötada ainult siis, kui see on ohutu. Töötab ainult seadmega, mis jätkab pärast voolukatkestust ise juba valitud programmiga. Proovi seda enne.",
   "stekkerAdres": "Pistiku aadress: {name}",
@@ -1234,7 +1234,7 @@
   "koppelStapNeurio": "Sisesta oma Neurio anduri või Generac PWRview IP-aadress; leiad selle oma ruuterist. Rakendus loeb andurit sinu enda võrgus, ilma kontota.",
   "koppelStapSolakon": "Sinu Solakon ONE peab olema sinu võrgus ja Modbus TCP peab olema sisse lülitatud. Sisesta siia selle IP-aadress; leiad selle oma ruuterist. Elektrivõrku näeb rakendus ainult siis, kui Solakoni arvesti on ühendatud. Rakendus ainult loeb.",
   "koppelStapSunEnergyXt": "Lülita SunEnergyXT rakenduses sisse oma aku kohalik režiim. Sisesta siia oma aku IP-aadress; leiad selle SunEnergyXT rakendusest. Rakendus ainult kuulab ega saada akule midagi. Test võib kesta kuni 11 sekundit. Kuni kohalik režiim on sees, ei saa SunEnergyXT rakendus akut juhtida ja strateegia muutmine pilve kaudu on blokeeritud. Selle tühistamiseks lülita kohalik režiim uuesti välja.",
-  "koppelLoginFout": "Seade ei võta parooli ega tokenit vastu. Kontrolli seda, sisesta see uuesti ja puuduta Testi.",
+  "koppelLoginFout": "Seade ei võta parooli ega tõendit vastu. Kontrolli seda, sisesta see uuesti ja puuduta Testi.",
   "koppelFritzGeblokkeerd": "Sinu FRITZ!Box blokeerib pärast vale parooli sisselogimise mõneks ajaks. Oota paar minutit, kontrolli parooli ja puuduta Testi.",
   "koppelFritzStrooilicht": "FRITZ!Smart Energy 250 näeb hajavalgust. Kontrolli, et see oleks arvesti optilise pordi peal otse ja kindlalt.",
   "koppelFritzGeenWaarden": "FRITZ!Smart Energy 250 ei saa praegu sinu arvestilt väärtusi. Kas see on arvesti optilise pordi peal? Proovi minuti pärast uuesti.",
@@ -1354,7 +1354,7 @@
   "koppelToestemming": "Kas äpp tohib su koduvõrku kasutada? Lülita sisse Kohalik võrk: Seaded → SunMoment.",
   "koppelOnbekend": "See seade annab vastuse, mida äpp ei tunne. Kas valitud mark on õige? Siis saada meile allolev testiaruanne.",
   "amKoppelWachtwoordGevraagd": "See seade küsib parooli. Rakendus ei logi sisse, seega ei saa see seadet praegu lugeda.",
-  "amKoppelWachtwoordInvullen": "See seade küsib parooli või tokenit. Sisesta see allpool ja puuduta uuesti Testi.",
+  "amKoppelWachtwoordInvullen": "See seade küsib parooli või tõendit. Sisesta see allpool ja puuduta uuesti Testi.",
   "amKoppelBezet": "Seade vastab, kuid teised rakendused loevad seda praegu. Proovi minuti pärast uuesti.",
   "amKoppelMeterPin": "Sinu WattWächter ei saa arvestilt veel võimsust. Kas see on arvesti optilise pordi peal? Kui see ikka midagi ei anna, ava esmalt arvesti PIN-kood.",
   "amKoppelEsphomeNamen": "Sinu ESPHome-lugejal pole andureid nimedega „Power Consumed“ ja „Power Produced“. Rakendus loeb ainult neid nimesid, nagu SlimmeLezeril.",
@@ -1450,10 +1450,10 @@
   "grafiekAlleenOpen": "Mõõdetud ajal, kui rakendus oli lahti.",
   "grafiekGeenMeting": "Mõõdetud graafikud tulevad, kui ühendad arvesti, inverteri või aku.",
   "grafiekNogNiets": "Veel pole midagi näidata.",
-  "grafiekSemZon": "Päike: kõige rohkem {kw} kell {tijd}.",
+  "grafiekSemZon": "Päike: kõrgeim {kw} kell {tijd}.",
   "grafiekSemNet": "Võrgust {vanNet}, võrku {naarNet}.",
   "grafiekSemBatterij": "Aku praegu {nu}, madalaim {laag}, kõrgeim {hoog}.",
-  "grafiekSemApparaat": "{naam}: kõige rohkem {kw}, täna {kwh}.",
+  "grafiekSemApparaat": "{naam}: kõrgeim {kw}, täna {kwh}.",
   "grafiekSemDagen": "Päike {zon}, võrgust {vanNet}, võrku {naarNet}.",
   "grafiekNu": "Nüüd",
   "grafiekGoedkoopsteUur": "Odavaim tund",
@@ -1573,7 +1573,7 @@
     "x-dart": "String kleinApparaat(String id) => switch (id) { 'ebike' => \"elektrijalgratas\", 'laptop' => \"sülearvuti\", 'phone' => \"telefon või akupank\", 'tools' => \"tööriistade akud\", 'mower' => \"robotniiduk\", _ => id };"
   },
   "kleineApparatenVraag": "Mida sa meelsasti päikesevoolu abil laed?",
-  "kleineApparatenUitleg": "Täna näitab siis, millal su paneelid selleks piisavalt annavad. Iga laadija võimsus on hinnang.",
+  "kleineApparatenUitleg": "Vaade „Täna“ näitab siis, millal su paneelid selleks piisavalt annavad. Iga laadija võimsus on hinnang.",
   "kleinApparaatWatt": "",
   "@kleinApparaatWatt": {
     "x-dart-only": true,
@@ -1648,7 +1648,12 @@
   "piekNotitieAlgemeen": "Üksteise järel, mitte korraga: nii jääb su suurim tarbimine madalaks ja koos sellega osa võrgutasust.",
   "gratisTot24Kwh": "Nendel tundidel on tasuta kuni 24 kWh päevas. Sellest üle maksad teiste tundide odavaima hinna. Vaata oma lepingust.",
   "eersteWeekSaldeert": "Sul on veel netoarveldus kuni aastani {jaar}. Seni muudab kellaaeg sinu arvet vähe. Pärast seda: {kop}.",
-  "tariefTerugSaldeert": "Sul on veel netoarveldus kuni aastani {jaar}. Kirjuta müügihinna lahtrisse, kui palju su elektrimüüja maksab võrku antud elektri kWh eest. See läheb arvesse alates aastast {jaar}. Ei tea? Jäta lahter tühjaks.",
+  "tariefTerugSaldeert": "",
+  "@tariefTerugSaldeert": {
+    "x-dart-only": true,
+    "x-dart-reason": "$tariefTerugKort is not a simple parameter",
+    "x-dart": "String tariefTerugSaldeert(int jaar) =>\n      \"Sul on veel netoarveldus kuni aastani $jaar. Kirjuta lahtrisse „$tariefTerugKort“, kui palju su elektrimüüja maksab võrku antud elektri kWh eest. See läheb arvesse alates aastast $jaar. Ei tea? Jäta lahter tühjaks.\";"
+  },
   "gebruiktKwh": "",
   "@gebruiktKwh": {
     "x-dart-only": true,
@@ -2221,8 +2226,18 @@
   },
   "proefBegonnenTitel": "Sinu prooviaeg algas",
   "proefBegonnenTekst": "Rakendus saab sind nüüd päriselt aidata. Seepärast algab täna sinu tasuta {dagen}-päevane prooviaeg. Tahtsid rakendust lihtsalt proovida? Muuda seaded {proberen} päeva jooksul tagasi, siis seda prooviaega ei arvestata. Seda saab teha ainult ühe korra.",
-  "avondNachtStil": "Ajad {van}–{tot} on planeerimisest väljas. Seepärast seda teadet ei tule: rakendus ei planeeri siis öösse midagi.",
-  "avondNachtBuitenStil": "Ajad {van}–{tot} on planeerimisest väljas. See teade tuleb ainult odava öö kohta väljaspool neid tunde.",
+  "avondNachtStil": "",
+  "@avondNachtStil": {
+    "x-dart-only": true,
+    "x-dart-reason": "$stilleUrenTitel is not a simple parameter",
+    "x-dart": "String avondNachtStil(String van, String tot) =>\n      '„$stilleUrenTitel“ on sees ($van\\u2060–\\u2060$tot). Seepärast seda teadet ei tule: rakendus ei planeeri siis öösse midagi.';"
+  },
+  "avondNachtBuitenStil": "",
+  "@avondNachtBuitenStil": {
+    "x-dart-only": true,
+    "x-dart-reason": "$stilleUrenTitel is not a simple parameter",
+    "x-dart": "String avondNachtBuitenStil(String van, String tot) =>\n      '„$stilleUrenTitel“ on sees ($van\\u2060–\\u2060$tot). See teade tuleb ainult odava öö kohta väljaspool neid tunde.';"
+  },
   "stilleUrenAuto": "Ei kehti auto kohta: see laeb vaikselt.",
   "autoBoilerWarmtepompTitel": "Auto, boiler ja soojuspump",
   "warmtepompRegel": "",
@@ -2282,7 +2297,7 @@
   "agendaTitel": "Lülita sisse: {apparaat}",
   "agendaMislukt": "Selles telefonis ei leitud kalendrit.",
   "csvKnop": "Logi tabelina (CSV)",
-  "fooiUitleg": "Jootraha aitab maksta ilma, elektrihindade ja kaaselanikega jagamise serverite ning arenduse enda kulude eest, näiteks GitHubi. Nii jääb SunMoment reklaamideta ja kontota ning tasuta neile, kes maksta ei saa. Jootraha on vabatahtlik: sa ei saa selle eest midagi lisaks.",
+  "fooiUitleg": "Jootraha aitab maksta ilma, elektrihindade ja perega jagamise serverite ning arenduse enda kulude eest, näiteks GitHubi. Nii jääb SunMoment reklaamideta ja kontota ning tasuta neile, kes maksta ei saa. Jootraha on vabatahtlik: sa ei saa selle eest midagi lisaks.",
   "fooiKnop": "Jootraha {prijs}",
   "fooiDank": "Aitäh jootraha eest.",
   "fooiMinder": "Ühe võrra vähem",
@@ -2357,7 +2372,7 @@
   "huisInstellingenKlaar": "Seaded üle võetud",
   "huisInstellingenFout": "See ei õnnestunud. Proovi hiljem uuesti.",
   "huisInstellingenDelen": "Su pere saab ka sinu koha, katuse, seadmed, taimerid, lepingu, hinnad ja auto, krüpteeritult, et nad saaksid need üle võtta. Iseenesest seda kunagi ei juhtu. Nad näevad ka selle telefoni nime.",
-  "huisInstellingenDelenAan": "Jaga minu seadeid leibkonnaga",
+  "huisInstellingenDelenAan": "Jaga minu seadeid perega",
   "wegVanTot": "Ära {van} kuni {tot} (k.a)",
   "wegVandaag": "",
   "@wegVandaag": {
@@ -2397,7 +2412,7 @@
   "@privacyPuntenWeer": {
     "x-dart-only": true,
     "x-dart-reason": "returns List<String>",
-    "x-dart": "List<String> get privacyPuntenWeer => const [\n        \"Sinu telefon küsib ilmaprognoosi ise (andmed ilmateenistustelt, näiteks Saksa ilmateenistuselt DWD). Nagu iga internetipäringu puhul, näeb ilmaallikas sinu IP-aadressi.\",\n        \"Sinu prognoos on tehtud sinu enda koha jaoks. Su telefon laadib meie ilmafailidest Bunny.netis alla suure ala ja valib sellest ise sinu koha. Nii ei saa keegi teada, kus sa elad. Nagu iga internetipäringu puhul, näeb Bunny.net sinu IP-aadressi, kuid mitte sinu kohta ega sinu seadeid.\",\n        \"Bright Sky on ainult varuks: kui meie oma ilmafailidest prognoosi ei saa, küsib Android-telefon ilma Bright Skylt. Bright Sky saab siis sinu asukoha, ümardatuna umbes 10 km suuruseks alaks. Mitte iPhone'is ja iPadis.\",\n      ];"
+    "x-dart": "List<String> get privacyPuntenWeer => const [\n        \"Sinu telefon küsib ilmaprognoosi ise (andmed ilmateenistustelt, näiteks Saksa ilmateenistuselt DWD). Nagu iga internetipäringu puhul, näeb ilmaallikas sinu IP-aadressi.\",\n        \"Sinu prognoos on tehtud sinu enda koha jaoks. Su telefon laadib meie ilmafailidest Bunny.netis alla suure ala ja valib sellest ise sinu koha. Nii ei saa keegi teada, kus sa elad. Nagu iga internetipäringu puhul, näeb Bunny.net sinu IP-aadressi, kuid mitte sinu kohta ega sinu seadeid.\",\n        \"Bright Sky on ainult varuks: kui meie oma ilmafailidest prognoosi ei saa, küsib Android-telefon ilma Bright Skylt. Bright Sky saab siis sinu asukoha, ümardatuna umbes 10\\u00A0km suuruseks alaks. Mitte iPhone'is ja iPadis.\",\n      ];"
   },
   "privacyPuntenHuisgenoten": "",
   "@privacyPuntenHuisgenoten": {
@@ -2481,7 +2496,7 @@
   "@gratisVoorJou": {
     "x-dart-only": true,
     "x-dart-reason": "parameter zelf (bool)",
-    "x-dart": "String gratisVoorJou(int dagen, {bool zelf = false}) => zelf\n      ? \"Sul pole päikesepaneele ja maksad kogu päeva sama hinda. Siis pole midagi lukustada: kõik rakenduses jääb tasuta. Kui lisanduvad paneelid, odavad tunnid või tunnihinnad, saad $dagen-päevase tasuta prooviaja siin ise käivitada.\"\n      : \"Sul pole päikesepaneele ja maksad kogu päeva sama hinda. Siis pole midagi lukustada: kõik rakenduses jääb tasuta. Kui lisanduvad paneelid, odavad tunnid või tunnihinnad, algab siis $dagen-päevane tasuta prooviaeg.\";"
+    "x-dart": "String gratisVoorJou(int dagen, {bool zelf = false}) => zelf\n      ? \"Sul pole päikesepaneele ja maksad kogu päeva sama hinda. Siis pole midagi avada: kõik rakenduses jääb tasuta. Kui lisanduvad paneelid, odavad tunnid või tunnihinnad, saad $dagen-päevase tasuta prooviaja siin ise käivitada.\"\n      : \"Sul pole päikesepaneele ja maksad kogu päeva sama hinda. Siis pole midagi avada: kõik rakenduses jääb tasuta. Kui lisanduvad paneelid, odavad tunnid või tunnihinnad, algab siis $dagen-päevane tasuta prooviaeg.\";"
   },
   "koopMens": "Sinu ost maksab ilmaennustuste eest ja hoiab rakenduse reklaamideta ning ilma SunMomenti kontota.",
   "vergelijkEenUitleg": "Maksad kogu päeva sama hinda. Kas odavate tundidega leping säästaks sulle raha? Sisesta hinnad pakkumisest, mille ise leidsid.",
@@ -2700,7 +2715,7 @@
     "x-dart": "String get onlineHuis =>\n      '$huisTitel (Bunny.net)';"
   },
   "onlineStuurtGebied": "Saadetud: suur ala su asukoha ümber (umbes ühe riigi suurune). Mitte see, kus sa elad.",
-  "onlineStuurtPlaats": "Saadetud: su asukoht umbes 10 km täpsusega ja kuupäev",
+  "onlineStuurtPlaats": "Saadetud: su asukoht umbes 10 km täpsusega ja kuupäev",
   "onlineStuurtZone": "Saadetud: su hinnapiirkond ja kuupäev",
   "onlineStuurtNetbedrijf": "Saadetud: su võrguettevõte",
   "onlineStuurtNiets": "Saadetud: mitte midagi sinu kohta",
@@ -2818,7 +2833,7 @@
   "@ogSomKrap": {
     "x-dart-only": true,
     "x-dart-reason": "call to approxKwh",
-    "x-dart": "String ogSomKrap(String reserve) =>\n      'Napp tähendab: aku langeb alla su reservi (${approxKwh(reserve)}) või saab tühjaks.';"
+    "x-dart": "String ogSomKrap(String reserve) =>\n      'Napp tähendab: aku on päeva lõpus alla ${approxKwh(reserve)} või saab tühjaks. Nii palju jätab rakendus ise varuks.';"
   },
   "taalLandWijzig": "Muuda",
   "beveiligingMail": "Turvaprobleem? Saada meile e-kiri.",
@@ -4071,7 +4086,7 @@
   },
   "vergelijkGoedkoopHoger": "Hind odavatel tundidel on kõrgem kui kallitel tundidel. Kas see on õige?",
   "somTipDoeIk": "Nõuanne läheb arvesse kohe, kui puudutad „{doeIk}“.",
-  "gratisVoorJouProefAl": "Sul pole päikesepaneele ja maksad kogu päeva sama hinda. Siis pole midagi lukustada: kõik rakenduses jääb tasuta. Kui lisanduvad paneelid, odavad tunnid või tunnihinnad, uut tasuta prooviaega ei alga. Sinu varasem prooviaeg kehtib edasi.",
+  "gratisVoorJouProefAl": "Sul pole päikesepaneele ja maksad kogu päeva sama hinda. Siis pole midagi avada: kõik rakenduses jääb tasuta. Kui lisanduvad paneelid, odavad tunnid või tunnihinnad, uut tasuta prooviaega ei alga. Sinu varasem prooviaeg kehtib edasi.",
   "verhuisFoutTeGroot": "See fail on liiga suur. SunMomenti fail on palju väiksem. Vali fail, mille vana telefon lõi.",
   "bronnenData": "Kohad: GeoNames (CC BY 4.0). Seadmete voolutarbimise kulg: REFIT, University of Strathclyde (CC BY 4.0). Koha päikeseaasta: PVGIS, © Euroopa Liit. Rakendus on neid andmeid töödelnud.",
   "terugleverGrensUitlegPlan": "Tühi = piiri pole. Sinu võrguettevõte või paigaldaja teab seda. Rakendus paneb rasked seadmed siis pigem tundidesse, kus sinu päike läheb üle selle piiri.",
@@ -4229,7 +4244,7 @@
   "onlineRegelsVerlopen": "Tagasivõetud reeglite loend aegus {datum}. Rakendus kasutab seda edasi, kuid uuemat ei saanud.",
   "verhuisSleutelsInBestand": "Selles failis on sinu seadmete võtmed, krüpteeritult. Hoia oma salafraas käepärast.",
   "nieuweTelefoonSleutels": "Taasta seadmete võtmed",
-  "huisMetingenDelenAan": "Jaga minu mõõtmisi leibkonnaga",
+  "huisMetingenDelenAan": "Jaga minu mõõtmisi perega",
   "uitnodigingGastMislukt": "See telefon ei saanud ühendust salvestada. Küsi uut koodi.",
   "uitnodigingWachtOvername": "Ootan, kuni teine telefon selle vastu võtab…",
   "uitnodigingNietOvergenomen": "Teine telefon ei võtnud seda vastu. Loo uus kood.",

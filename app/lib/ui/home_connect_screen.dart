@@ -202,6 +202,14 @@ class _HomeConnectScreenState extends State<HomeConnectScreen> {
     }
   }
 
+  /// Opens Home Connect's login page. An address that is not on Home
+  /// Connect's own domain is copied, never opened by the app.
+  Future<void> _openLogin(HcDeviceAuth auth) {
+    final page = auth.loginPage;
+    return openOrCopy(context, page ?? auth.verificationUriComplete,
+        open: page != null);
+  }
+
   Future<void> _startLink() async {
     setState(() {
       _busy = true;
@@ -211,7 +219,7 @@ class _HomeConnectScreenState extends State<HomeConnectScreen> {
       final auth = await _hc.startLogin();
       if (!mounted) return;
       setState(() => _auth = auth);
-      await openOrCopy(context, auth.verificationUriComplete);
+      await _openLogin(auth);
       final r = await _hc.waitForLogin(auth,
           cancelled: () => !mounted || _auth != auth);
       if (!mounted || _auth != auth) return;
@@ -380,8 +388,7 @@ class _HomeConnectScreenState extends State<HomeConnectScreen> {
               Wrap(spacing: 8, runSpacing: 8, children: [
                 FilledButton(
                   key: const ValueKey('hc_open'),
-                  onPressed: () =>
-                      unawaited(openOrCopy(context, auth.verificationUriComplete)),
+                  onPressed: () => unawaited(_openLogin(auth)),
                   child: Text(S.hcOpenPagina),
                 ),
                 OutlinedButton(

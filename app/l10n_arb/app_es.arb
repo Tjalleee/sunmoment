@@ -450,7 +450,7 @@
   "@huisBericht": {
     "x-dart-only": true,
     "x-dart-reason": "$instellingen is not a simple parameter",
-    "x-dart": "String huisBericht(String code) =>\n      'Conecta tu SunMoment con el mío: $instellingen → $grpApp → $huisTitel → $huisHebCode.\\n\\n$code';"
+    "x-dart": "String huisBericht(String code) =>\n      'Conecta tu SunMoment con el mío: $instellingen → $grpApp → $huisTitel → $huisHebCode. No compartas este código con nadie más.\\n\\n$code';"
   },
   "zonweekSamen": "Juntos: {runs}× con tu sol esta semana",
   "widgetProefVoorbij": "Prueba terminada · abre SunMoment",
@@ -659,7 +659,7 @@
   "avondmelding": "Notificación de la noche: plan de mañana",
   "privacyBronnen": "Privacidad y fuentes",
   "privacyTekst": "No necesitas cuenta y la app no nos envía nada que podamos leer. Solo recibimos los mensajes que tú nos envíes.\n\nPara el tiempo, tu teléfono pide él mismo una previsión (datos de servicios meteorológicos como el alemán DWD). La previsión es para tu propio sitio, y la app la combina con tus propias placas, tu tejado y tus aparatos. En todos los países, la app la pide primero a nuestros propios archivos meteorológicos en Bunny.net (una empresa europea). Para que tu ubicación siga siendo privada, allí tu teléfono descarga el tiempo de una región grande. De ella, el propio teléfono elige la previsión para tu sitio, un cuadrado de unos 10 km. Así nadie sabe dónde vives, y la previsión sigue siendo local. Si nuestros archivos meteorológicos fallan, un teléfono Android la pide a Bright Sky. La app envía entonces tu ubicación, redondeada a una zona de unos 10 km. Como en cualquier petición por internet, el servicio meteorológico al que pregunta la app ve tu dirección IP.\n\nEn un iPhone o iPad, la app pide el tiempo solo a nuestros propios archivos meteorológicos en Bunny.net, en todos los países.\n\nSi no conectas tu hogar, todos tus ajustes se quedan en tu teléfono. Si conectas tu hogar, tus propios ciclos pasan cifrados por nuestro pequeño script en Bunny.net; nosotros no podemos leerlos. Si conectas tu hogar, también van cifrados los ajustes de tu casa (como tu localidad, tejado, aparatos y contrato), para que alguien de tu hogar pueda adoptarlos con un botón. No podemos leerlos. También va qué aparato marcaste hoy como «Ya hecho». Eso nunca cuenta como ahorro.\n\nCon una tarifa dinámica, tu teléfono también descarga de Bunny.net el archivo de precios de tu zona de precios. En Australia (salvo Australia Occidental y el Territorio del Norte) es el archivo de tu región del NEM. En Dinamarca, si eliges tu distribuidora, descarga también su archivo de tarifas. Tu localidad no se envía. En cada petición, también en Android, el servicio ve tu dirección IP, como en cualquier web.",
-  "privacyTekstKoppelen": "Si conectas un contador, un inversor o una batería, tu teléfono los lee solo mientras la app está abierta: normalmente directamente en tu propia wifi, en unas pocas marcas a través del servicio del fabricante, con una clave que creas tú allí. Esa clave solo va a ese fabricante, no a nosotros. Si también conectas tu hogar, la dirección del aparato (sin clave) y sus mediciones viajan cifradas.",
+  "privacyTekstKoppelen": "Si conectas un contador, un inversor o una batería, tu teléfono los lee solo mientras la app está abierta: normalmente directamente en tu propio wifi, en unas pocas marcas a través del servicio del fabricante, con una clave que creas tú allí. Esa clave solo va a ese fabricante, no a nosotros. Si también conectas tu hogar, la dirección del aparato (sin clave) y sus mediciones viajan cifradas.",
   "privacyVerklaring": "Política de privacidad completa",
   "ossLicenties": "Licencias de código abierto",
   "weerdataLicentie": "Licencia de los datos meteorológicos (CC BY 4.0)",
@@ -909,7 +909,7 @@
   "@accuRegelMorgen": {
     "x-dart-only": true,
     "x-dart-reason": "parameter tot (String?), ochtend (bool)",
-    "x-dart": "String accuRegelMorgen(String kwh, {String? tot, bool ochtend = false}) =>\n      \"Tu batería: mañana por la noche ${approxKwh(kwh)}${ochtend ? ', suficiente hasta la mañana' : tot == null ? '' : ', suficiente hasta ${approx(tot)}'}\";"
+    "x-dart": "String accuRegelMorgen(String kwh, {String? tot, bool ochtend = false}) =>\n      \"Tu batería: mañana por la noche ${approxKwh(kwh)}${ochtend ? ', suficiente hasta la mañana' : tot == null ? '' : ', suficiente hasta ${_las(tot)} aprox.'}\";"
   },
   "accuRijMorgen": "",
   "@accuRijMorgen": {
@@ -942,7 +942,7 @@
     "x-inherited": true
   },
   "codeInwisselen": "Canjear un código",
-  "huisTeGroot": "Hay demasiado para compartir. Las personas de tu hogar no ven por ahora los nuevos usos de este teléfono. Inténtalo de nuevo más tarde.",
+  "huisTeGroot": "Hay demasiado para compartir. Las personas de tu hogar no ven por ahora los nuevos ciclos de este teléfono. Inténtalo de nuevo más tarde.",
   "accuWhyStandOm": "",
   "@accuWhyStandOm": {
     "x-dart-only": true,
@@ -1187,7 +1187,7 @@
   "geldTerugIos": "¿No te convence? Puedes pedir a Apple un reembolso: reportaproblem.apple.com.",
   "widgetProefNietGestart": "Prueba aún no iniciada · abre SunMoment",
   "koppelTitelProef": "Conecta tu contador o inversor (prueba)",
-  "koppelProefUitleg": "Nuevo: la app solo lee, en tu propia wifi. Un informe de prueba nos ayuda.",
+  "koppelProefUitleg": "Nuevo: la app solo lee, en tu propio wifi. Un informe de prueba nos ayuda.",
   "koppelStuurVerslag": "Enviar informe de prueba",
   "koppelVerslagVraag": "Funciona. ¿Quieres ayudarnos? Envía el breve informe de prueba. No incluye ninguna dirección ni número de serie.",
   "verdictGeschat": "{oordeel} (estimado)",
@@ -1345,7 +1345,7 @@
   "koppelFritzGeenWaarden": "El FRITZ!Smart Energy 250 no recibe ahora valores de tu contador. ¿Está en el puerto óptico del contador? Vuelve a intentarlo dentro de un minuto.",
   "koppelSolakonMeter": "Contador Solakon o pinza amperimétrica conectados",
   "koppelStekkerVraag": "¿Qué hay detrás de este enchufe? La app usa un enchufe solo para placas de balcón, nunca como tu conexión a la red.",
-  "koppelStekkerBalkon": "Panel de balcón",
+  "koppelStekkerBalkon": "Placas de balcón",
   "koppelStekkerAnders": "Otra cosa",
   "koppelSunEnergyXtLokaal": "Conviene saberlo: mientras el modo local esté activado, ya no puedes controlar la batería con la app SunEnergyXT. Si vuelves a desactivar el modo local, podrás de nuevo, pero entonces esta app ya no puede leer la batería.",
   "koppelStapMennekes": "Pide a tu instalador que active en tu cargador el servidor Modbus TCP para sistemas de gestión de energía. Escribe aquí la dirección IP de tu cargador. Funciona con AMTRON 4You 500 y 4Business 700. La app solo lee.",
@@ -1393,8 +1393,8 @@
   "koppelGekoppeld": "Conectado: {label}. La app muestra ahora tus mediciones reales.",
   "koppelTestBezig": "Probando…",
   "koppelNietOpIphone": "Esta marca aún no funciona en iPhone. La app no la lee aquí.",
-  "koppelIntroCloud": "Conecta tu contador, inversor, batería, cargador del coche o bomba de calor. Entonces la app muestra lo que de verdad generas y usas ahora. La app solo lee: la mayoría de las marcas en tu propia wifi, unas pocas por internet con tu propia clave.",
-  "koppelProefUitlegCloud": "Nuevo: la app solo lee, en tu propia wifi o por internet con tu propia clave. Un informe de prueba nos ayuda.",
+  "koppelIntroCloud": "Conecta tu contador, inversor, batería, cargador del coche o bomba de calor. Entonces la app muestra lo que de verdad generas y usas ahora. La app solo lee: la mayoría de las marcas en tu propio wifi, unas pocas por internet con tu propia clave.",
+  "koppelProefUitlegCloud": "Nuevo: la app solo lee, en tu propio wifi o por internet con tu propia clave. Un informe de prueba nos ayuda.",
   "koppelSerienummerKort": "Escribe el número de serie completo de tu PVS, como en la etiqueta.",
   "koppelGekoppeldKort": "conectado",
   "koppelGeluktWatt": "Hecho: tu contador dice ahora {w} W.",
@@ -1635,7 +1635,7 @@
   "@gelijkeDagen": {
     "x-dart-only": true,
     "x-dart-reason": "call to weekdagLang",
-    "x-dart": "String gelijkeDagen(String woord, int weekday) =>\n      \"Desde mañana: $woord hasta el ${weekdagLang(weekday)}.\";"
+    "x-dart": "String gelijkeDagen(String woord, int weekday) =>\n      \"Desde mañana: $woord hasta el ${weekdagLang(weekday)} incluido.\";"
   },
   "zonKomtNietOp": "Estos días el sol no sale aquí.",
   "gebruikGoedkopeUren": "Usa las horas baratas.",
@@ -1693,7 +1693,7 @@
     "x-dart": "String kleinApparaat(String id) => switch (id) { 'ebike' => \"bici eléctrica\", 'laptop' => \"portátil\", 'phone' => \"móvil o batería externa\", 'tools' => \"baterías de herramientas\", 'mower' => \"robot cortacésped\", _ => id };"
   },
   "kleineApparatenVraag": "¿Qué te gusta cargar con energía solar?",
-  "kleineApparatenUitleg": "Hoy te dirá cuándo tus placas dan suficiente para ello. La potencia de cada cargador es una estimación.",
+  "kleineApparatenUitleg": "La pantalla Hoy te dirá cuándo tus placas dan suficiente para ello. La potencia de cada cargador es una estimación.",
   "kleinApparaatWatt": "",
   "@kleinApparaatWatt": {
     "x-dart-only": true,
@@ -1968,7 +1968,7 @@
   "@accuRegel": {
     "x-dart-only": true,
     "x-dart-reason": "parameter tot (String?), ochtend (bool)",
-    "x-dart": "String accuRegel(String kwh, {String? tot, bool ochtend = false}) =>\n      \"Tu batería: esta noche ${approxKwh(kwh)}${ochtend ? ', suficiente hasta la mañana' : tot == null ? '' : ', suficiente hasta ${approx(tot)}'}\";"
+    "x-dart": "String accuRegel(String kwh, {String? tot, bool ochtend = false}) =>\n      \"Tu batería: esta noche ${approxKwh(kwh)}${ochtend ? ', suficiente hasta la mañana' : tot == null ? '' : ', suficiente hasta ${_las(tot)} aprox.'}\";"
   },
   "accuVolRond": "",
   "@accuVolRond": {
@@ -2425,14 +2425,14 @@
   "avondNachtStil": "",
   "@avondNachtStil": {
     "x-dart-only": true,
-    "x-dart-reason": "call to _las",
-    "x-dart": "String avondNachtStil(String van, String tot) =>\n      'No se planifica nada entre ${_las(van)} y ${_las(tot)}. Por eso este aviso no llega: la app no planifica nada de noche.';"
+    "x-dart-reason": "$stilleUrenTitel is not a simple parameter",
+    "x-dart": "String avondNachtStil(String van, String tot) =>\n      '«$stilleUrenTitel» está activado ($van\\u2060–\\u2060$tot). Por eso este aviso no llega: la app no planifica nada de noche.';"
   },
   "avondNachtBuitenStil": "",
   "@avondNachtBuitenStil": {
     "x-dart-only": true,
-    "x-dart-reason": "call to _las",
-    "x-dart": "String avondNachtBuitenStil(String van, String tot) =>\n      'No se planifica nada entre ${_las(van)} y ${_las(tot)}. Este aviso solo llega para una noche barata fuera de esas horas.';"
+    "x-dart-reason": "$stilleUrenTitel is not a simple parameter",
+    "x-dart": "String avondNachtBuitenStil(String van, String tot) =>\n      '«$stilleUrenTitel» está activado ($van\\u2060–\\u2060$tot). Este aviso solo llega para una noche barata fuera de esas horas.';"
   },
   "stilleUrenAuto": "No vale para el coche: carga sin ruido.",
   "autoBoilerWarmtepompTitel": "Coche, agua caliente y bomba de calor",
@@ -2465,7 +2465,7 @@
   "huisNaamNieuw": "Nombre de la nueva vivienda",
   "huisNaamThuis": "Casa",
   "huisNaamVakantie": "Casa de vacaciones",
-  "huisNieuwStart": "La nueva vivienda empieza con los mismos ajustes, sin registro. Después elige en los ajustes su lugar y sus placas.",
+  "huisNieuwStart": "La nueva vivienda empieza con los mismos ajustes, sin registro. Después elige en Ajustes su lugar y sus placas.",
   "huisWisselMislukt": "No se ha podido cambiar. Sigues en {name}. Inténtalo más tarde.",
   "huisWisselVraag": "¿Cambiar a {name}? La app se reinicia con los ajustes y el registro de esa vivienda.",
   "huisWisselen": "Cambiar",
@@ -2820,7 +2820,7 @@
     "x-dart-reason": "parameter datum (String?)",
     "x-dart": "String verhuisVervangUitleg(String? datum) => datum == null\n      ? 'Los ajustes y el registro de este teléfono se sustituirán por los del archivo.'\n      : 'Los ajustes y el registro de este teléfono se sustituirán por los del archivo del ${datumEind(datum)}';"
   },
-  "verhuisHuisgenoten": "Las personas de tu hogar lo notarán: se sustituyen los usos de este teléfono.",
+  "verhuisHuisgenoten": "Las personas de tu hogar lo notarán: se sustituyen los ciclos de este teléfono.",
   "verhuisAlleenHuis": "Solo se sustituye la vivienda {naam}. Tus otras viviendas se quedan como están.",
   "verhuisHuizenNietMee": "Las otras viviendas del archivo no se añaden: {namen}.",
   "verhuisHuizenErbij": "Se añaden las otras viviendas del archivo: {namen}.",
@@ -2916,7 +2916,7 @@
     "x-dart": "String get nieuwTekst =>\n      \"Ahora puedes conectar tu contador, tu inversor o tu batería doméstica, normalmente en tu propio wifi. Así ves lo que de verdad pasa ahora, también en gráficos en «$meerKnop».\";"
   },
   "onlineTitel": "¿Qué hizo la app en internet?",
-  "onlineUitleg": "Las últimas 50 veces que la app descargó o envió algo por internet. Esta lista se queda en tu teléfono. ¿Pone «Error»? Es normal si no tuviste internet un rato. La app lo vuelve a intentar más tarde. Bunny.net y Bright Sky son los servidores donde la app descarga el tiempo y los precios. No están en esta lista: compras, propinas y valoraciones. Eso lo gestiona tu teléfono con Google Play o la App Store.",
+  "onlineUitleg": "Las últimas 50 veces que la app descargó o envió algo por internet. Esta lista se queda en tu teléfono. ¿Pone «Error»? Es normal si no tuviste internet un rato. La app lo vuelve a intentar más tarde. Bunny.net y Bright Sky son los servidores donde la app descarga el tiempo y los precios. No están en esta lista: compras, propinas y valoraciones. Eso lo gestiona tu teléfono con Google Play o el App Store.",
   "onlineLeeg": "Nada todavía.",
   "onlineWissen": "Borrar la lista",
   "onlineVaakGelezen": "Lo que la app lee en internet cada minuto, como un aparato vía internet, aparece aquí solo las últimas 10 veces.",
@@ -3079,7 +3079,7 @@
   "@ogSomKrap": {
     "x-dart-only": true,
     "x-dart-reason": "call to approxKwh",
-    "x-dart": "String ogSomKrap(String reserve) =>\n      'Justo significa: la batería baja de tu reserva (${approxKwh(reserve)}) o se agota.';"
+    "x-dart": "String ogSomKrap(String reserve) =>\n      'Justo significa: la batería acaba el día por debajo de ${approxKwh(reserve)}, o se agota. La app se guarda esa cantidad como reserva.';"
   },
   "taalLandWijzig": "Cambiar",
   "beveiligingMail": "¿Un problema de seguridad? Escríbenos un correo.",
@@ -3766,7 +3766,7 @@
   "geenVoorstel": "Sin propuesta",
   "heroTimerNu": "Programa ahora: {namen}",
   "heroAanNu": "Enciende ahora: {namen}",
-  "statusTimerNu": "Programar ya",
+  "statusTimerNu": "Programa ya",
   "statusAanNu": "Enciende ya",
   "timerGezet": "Programado",
   "timerGezetRond": "",
@@ -4129,7 +4129,7 @@
   "regelFeitMinimumTitel": "Pago mínimo por la electricidad vertida",
   "regelFeitMinimum": "¿Tienes una sola comercializadora para consumir y verter, y una conexión normal de vivienda? Entonces por la electricidad vertida recibes al menos la mitad del precio que acordaste por la electricidad. Esta regla se aplica hasta 2030.",
   "regelFeitKostenTitel": "Costes de vertido",
-  "regelFeitKosten": "¿Tu proveedor te cobra costes por la electricidad que viertes a la red? Desde 2027 esos costes aparecen por kWh en tu factura. Tu contrato dice cómo los calcula tu proveedor.",
+  "regelFeitKosten": "¿Tu comercializadora te cobra costes por la electricidad que viertes a la red? Desde 2027 esos costes aparecen por kWh en tu factura. Tu contrato dice cómo los calcula tu comercializadora.",
   "regelFeitTijdTitel": "Tarifa con precios por horas",
   "regelFeitTijd": "Las grandes comercializadoras deben ofrecerte una tarifa cuyo precio cambia según la hora del día si tienes un contador inteligente. Pídesela a tu comercializadora.",
   "regelFeitOverschotTitel": "Excedentes compensados cada mes",
@@ -4337,7 +4337,7 @@
     "x-dart-reason": "call to _las",
     "x-dart": "String accuLaadPasMorgen(String tijd) =>\n      \"Deja que tu batería cargue mañana a partir de ${_las(tijd)}, no antes. Así aún tiene sitio cuando tu sol pase de tu límite. No todas las apps de batería permiten fijar una hora de inicio.\";"
   },
-  "accuLaadPasWinst": "Si el sol llega como se espera, así conservas unos {kwh} kWh de sol que, si no, se perderían por encima de tu límite de inyección de {watt} W.",
+  "accuLaadPasWinst": "Si el sol llega como se espera, así conservas unos {kwh} kWh de sol que, si no, se perderían por encima de tu límite de vertido de {watt} W.",
   "huisCameraUit": "SunMoment aún no puede usar la cámara. Activa la cámara en los ajustes de tu teléfono. O pega o escribe el código.",
   "allInNetzentgelt": "",
   "@allInNetzentgelt": {
@@ -4461,9 +4461,9 @@
   "@aannameOgReserve": {
     "x-dart-only": true,
     "x-dart-reason": "call to percent",
-    "x-dart": "String aannameOgReserve(int pct) =>\n      \"¿Baja tu batería del ${percent(pct)} de la parte usable? Entonces la app dice que el día va justo. Es tu reserva, por si la previsión del tiempo falla.\";"
+    "x-dart": "String aannameOgReserve(int pct) =>\n      \"¿Baja tu batería del ${percent(pct)} de la parte utilizable? Entonces la app dice que el día va justo. Es tu reserva, por si la previsión del tiempo falla.\";"
   },
-  "aannameOgStart": "¿La app no sabe cuánto tiene tu batería? Entonces calcula como si la parte usable estuviera a la mitad.",
+  "aannameOgStart": "¿La app no sabe cuánto tiene tu batería? Entonces calcula como si la parte utilizable estuviera a la mitad.",
   "aannameOgWeg": "",
   "@aannameOgWeg": {
     "x-dart-only": true,
@@ -4583,7 +4583,7 @@
   "frAchtUren": "En Francia, un contador con horas valle tiene 8 horas valle al día. Has puesto {duur}. ¿Falta un tramo, por ejemplo por la tarde?",
   "totaalBeurten": "{runs}× con tu sol",
   "hetHelePlan": "El plan completo",
-  "gebruiktAanname": "Es un uso normal: la app supone este consumo.",
+  "gebruiktAanname": "Es un ciclo normal: la app supone este consumo.",
   "aannameProgramma": "{naam}: para la app un programa dura {duur}.",
   "timerAndersKop": "¿No encaja del todo?",
   "timerAndersUitleg": "¿Tu máquina solo deja elegir una hora de inicio, como inicio a las 10:00? Elige entonces «{geen}» y pon esa hora tú. La app solo planifica entonces los días en que hay alguien en casa. ¿Tu temporizador no baja tanto como dice la app? Entonces enciende la máquina en ese mismo momento.",

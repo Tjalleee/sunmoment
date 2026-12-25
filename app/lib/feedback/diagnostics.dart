@@ -27,6 +27,21 @@ const lastBackgroundRunKey = 'last_background_run';
 /// one problem named first ([notificationProblem]).
 const backgroundRunStaleAfter = Duration(hours: 36);
 
+/// How far after "now" a kept moment may lie and still count as fresh: a
+/// clock that was corrected by a little. Further ahead, the phone's clock
+/// was wrong then or was set back since, and the moment says nothing.
+const clockSlack = Duration(hours: 1);
+
+/// Whether [at] is fresh at [nowUtc]: younger than
+/// [backgroundRunStaleAfter], and not dated after now by more than
+/// [clockSlack]. A run dated a year ahead (the clock was wrong that
+/// night) otherwise counted as recent for a year, also when the phone
+/// held every run back since. The next real run writes a good moment.
+bool freshAt(DateTime? at, DateTime nowUtc) =>
+    at != null &&
+    nowUtc.difference(at) < backgroundRunStaleAfter &&
+    at.difference(nowUtc) <= clockSlack;
+
 Future<void> recordBackgroundRun(DateTime nowUtc) => SharedPreferencesAsync()
     .setString(lastBackgroundRunKey, nowUtc.toIso8601String());
 
@@ -255,8 +270,7 @@ typedef CheckItem = ({bool ok, String text});
 List<CheckItem> notificationCheck(Diagnostics d, {required DateTime nowUtc}) {
   final run = d.lastBackgroundRunUtc;
   // The chain runs once a night; older than ~1.5 days means Android held it.
-  final runRecent =
-      run != null && nowUtc.difference(run) < backgroundRunStaleAfter;
+  final runRecent = freshAt(run, nowUtc);
   final now = placeNow();
   final s = d.settings;
   // Update 2 (u2msg, D85): the pause holds for "Nu goedkoop" alone too
@@ -306,8 +320,7 @@ List<CheckItem> notificationChecklist(Diagnostics d,
     ...notificationCheck(d, nowUtc: nowUtc),
     if (d.settings?.hasPanels ?? false)
       (
-        ok: fetched != null &&
-            nowUtc.difference(fetched) < backgroundRunStaleAfter,
+        ok: freshAt(fetched, nowUtc),
         text: S.checkWeerbericht(
             fetched == null ? null : shownLocal(fetched)),
       ),
@@ -384,8 +397,7 @@ String _plannedText(Diagnostics d) {
     return (text: S.checkGeplandTijdzone, fix: null, battery: false);
   }
   final run = d.lastBackgroundRunUtc;
-  final runOld =
-      run != null && nowUtc.difference(run) >= backgroundRunStaleAfter;
+  final runOld = run != null && !freshAt(run, nowUtc);
   // r4-d: a paused or away day is never a missed morning.
   final lines = dayLines(d.morningDays, now,
       pendingDay: d.morningPendingDay, quietOn: s?.quietOn);

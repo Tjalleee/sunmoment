@@ -246,7 +246,7 @@ class StringsPl extends Strings {
   @override
   String panelenAantal(int n) => '$n ${_plural(n, one: 'panel', few: 'panele', many: 'paneli')}';
   @override
-  String get timerBereikHint => 'Sprawdź, do ilu godzin da się ustawić, np. 24 godz.';
+  String get timerBereikHint => 'Sprawdź, do ilu godzin da się ustawić, np. 24\u00A0godz.';
   @override
   String get checkGeplandUit =>
       'Brak zaplanowanego porannego powiadomienia: jest wyłączone. Włącz je w '
@@ -547,7 +547,7 @@ class StringsPl extends Strings {
       'Nie udało się połączyć. Sprawdź połączenie z internetem i spróbuj ponownie.';
   @override
   String get huisGeenCodeOpKlembord =>
-      'W schowku nie ma kodu gospodarstwa. Skopiuj cały kod i wklej go ponownie.';
+      'W schowku nie ma kodu do połączenia. Skopiuj cały kod i wklej go ponownie.';
   @override
   String get huisBezigBijwerken =>
       'Aktualizowanie…';
@@ -936,7 +936,7 @@ class StringsPl extends Strings {
       "Używaj SunMoment za darmo";
   @override
   String get gratisVragenUitleg =>
-      "Każdy zasługuje na to, by mądrze korzystać z własnego słońca lub tanich godzin, nawet gdy przez jakiś czas brakuje pieniędzy. Każdej kWh własnego prądu ze słońca, którą zużyjesz sam, nie musisz brać z sieci. Dlatego możesz też używać SunMoment za darmo. Dostajesz wszystko na tym telefonie i nie musisz niczego wyjaśniać.";
+      "Każdy zasługuje na to, by mądrze korzystać z własnego słońca lub tanich godzin, nawet gdy przez jakiś czas brakuje pieniędzy. Każdej kWh własnego prądu ze słońca, którą zużyjesz na miejscu, nie musisz brać z sieci. Dlatego możesz też używać SunMoment za darmo. Dostajesz wszystko na tym telefonie i nie musisz niczego wyjaśniać.";
   @override
   String get gratisVragenUitleg2 =>
       "Gdy twoja sytuacja się poprawi, zawsze możesz kupić aplikację albo dać napiwek. Tak pomagasz też innym, których na to nie stać.";
@@ -1054,7 +1054,7 @@ class StringsPl extends Strings {
       "Może działać z timerem, gdy nie ma cię w domu.";
   @override
   String get thuisAlleenAan =>
-      "Wtedy planujemy ją tylko, gdy ktoś jest w domu. W dniu, gdy cię nie ma, czeka, aż wrócisz.";
+      "Wtedy planujemy to urządzenie tylko, gdy ktoś jest w domu. W dniu, gdy cię nie ma, czeka, aż wrócisz.";
   @override
   String nietThuisOpDag(String names, {required bool isToday}) => isToday
       ? "$names: dziś w ciągu dnia nikogo nie ma w domu."
@@ -1369,7 +1369,7 @@ class StringsPl extends Strings {
   String get codeInwisselen => 'Zrealizuj kod';
   @override
   String get huisTeGroot =>
-      'Jest za dużo do udostępnienia. Domownicy na razie nie widzą nowych uruchomień z tego telefonu. Spróbuj ponownie później.';
+      'Jest za dużo do udostępnienia. Domownicy na razie nie widzą nowych cykli z tego telefonu. Spróbuj ponownie później.';
   // u1money agent (update 1, dims 4, 5, 23, 28; logica-audit-30-2026-11-20.md).
   @override
   String accuWhyStandOm(String tijd, String kwh) =>
@@ -1503,7 +1503,7 @@ class StringsPl extends Strings {
       "Tego nie da się cofnąć. Chcesz zachować swoje dane? Najpierw dotknij „$knop”.";
   @override
   String allesWissenHuizen(String namen) =>
-      "Usunięte zostaną też Twoje inne domy: $namen.";
+      "Usunięte zostaną też twoje inne domy: $namen.";
   @override
   String get allesWissenHuishouden =>
       "Ten telefon opuści też twój dom. Pozostali domownicy zachowają swoje dane.";
@@ -1722,7 +1722,7 @@ class StringsPl extends Strings {
       "Tutaj panele nie mogą być podłączane wtyczką do gniazdka. Tylko uprawniony elektryk może podłączyć je na stałe.";
   @override
   String get stekkerRegelsOnbekend =>
-      "Nie znamy zasad dotyczących zestawów balkonowych w twoim kraju. Ile watów wolno i czy możesz sam podłączyć zestaw do gniazdka, zależy od kraju. Sprawdź lokalne przepisy przed podłączeniem.";
+      "Nie znamy zasad dotyczących zestawów balkonowych w twoim kraju. Ile watów wolno i czy możesz samodzielnie podłączyć zestaw do gniazdka, zależy od kraju. Sprawdź lokalne przepisy przed podłączeniem.";
   // RES-KOPPEL-2: brand steps and the sign switch.
   @override
   String get koppelStapShelly =>
@@ -1942,13 +1942,13 @@ class StringsPl extends Strings {
       "Włącz gniazdkiem";
   @override
   String get stekkerFout =>
-      "Gniazdko nie odpowiedziało. Włącz urządzenie sam.";
+      "Gniazdko nie odpowiedziało. Włącz urządzenie ręcznie.";
   @override
   String get stekkerWachtwoord =>
       "Hasło gniazdka (tylko jeśli zostało ustawione)";
   @override
   String get stekkerFoutWachtwoord =>
-      "Gniazdko prosi o hasło albo hasło jest błędne. Włącz urządzenie sam.";
+      "Gniazdko prosi o hasło albo hasło jest błędne. Włącz urządzenie ręcznie.";
   @override
   String get stekkerFoutGeweigerd =>
       "Gniazdko nie chce się włączyć: zabezpieczyło się (za duża moc, przegrzanie lub błąd napięcia). Urządzenie nie jest włączone.";
@@ -1957,7 +1957,7 @@ class StringsPl extends Strings {
       "Gniazdko jest włączone, ale timer w gniazdku sam je wyłączy za $minutes min. Jeśli twój program trwa dłużej, wyłącz ten timer w aplikacji Shelly.";
   @override
   String get stekkerFoutHttps =>
-      "To gniazdko komunikuje się tylko w sposób bezpieczny (HTTPS, jak nowe Shelly). Aplikacja nie potrafi tego jeszcze na iPhonie i iPadzie. Włącz urządzenie sam.";
+      "To gniazdko komunikuje się tylko w sposób bezpieczny (HTTPS, jak nowe Shelly). Aplikacja nie potrafi tego jeszcze na iPhonie i iPadzie. Włącz urządzenie ręcznie.";
   @override
   String get stekkerFoutAnder =>
       "Pod tym adresem odpowiada inne urządzenie niż wcześniej. Nic nie zostało włączone. Jeśli to twoje nowe gniazdko, wpisz adres ponownie.";
@@ -2023,10 +2023,10 @@ class StringsPl extends Strings {
       "Rozłącz";
   @override
   String koppelLaatstGezien(String tijd) =>
-      "ostatnio widziany o $tijd";
+      "ostatnio widziano o $tijd";
   @override
   String get koppelNogNietGezien =>
-      "jeszcze nie widziany";
+      "jeszcze nie widziano";
   @override
   String koppelGeluktTerug(String kw) =>
       "Gotowe: licznik mówi, że teraz oddajesz do sieci $kw\u00A0kW.";
@@ -2131,10 +2131,10 @@ class StringsPl extends Strings {
       "Modbus TCP włącza się w aplikacji SEMS+. GoodWe nie mówi, czy da się to zrobić zwykłym kontem właściciela. Jeśli ci się nie uda, zrobi to twój instalator. Aplikacja tylko czyta.";
   @override
   String get koppelWaaromKebaP30 =>
-      "Przełącznik DIP jest wewnątrz ładowarki. Żeby się do niego dostać, trzeba zdjąć obudowę, a pod nią jest napięcie sieciowe. To praca dla elektryka: nie otwieraj ładowarki sam.";
+      "Przełącznik DIP jest wewnątrz ładowarki. Żeby się do niego dostać, trzeba zdjąć obudowę, a pod nią jest napięcie sieciowe. To praca dla elektryka: nie otwieraj ładowarki samodzielnie.";
   @override
   String get koppelWaaromHomevolt =>
-      "Lokalny interfejs Homevolta jest fabrycznie wyłączony. Włączyć go może tylko pomoc techniczna Tibbera; najpierw sprawdza, czy da się to zrobić dla twojej baterii. Potem sam ustawiasz hasło do strony internetowej swojego Homevolta.";
+      "Lokalny interfejs Homevolta jest fabrycznie wyłączony. Włączyć go może tylko pomoc techniczna Tibbera; najpierw sprawdza, czy da się to zrobić dla twojej baterii. Potem samodzielnie ustawiasz hasło do strony internetowej swojego Homevolta.";
   @override
   String get koppelWaaromPowerfox =>
       "powerfox udostępnia lokalny interfejs poweropti tylko z płatną usługą PRO. Bez PRO aplikacja nie odczyta twojego poweropti, nawet z właściwym ID urządzenia.";
@@ -2272,7 +2272,7 @@ class StringsPl extends Strings {
       "Przyciski nie zostały naciśnięte. Dotknij „Testuj” jeszcze raz.";
   @override
   String get koppelCertAnders =>
-      "To urządzenie pokazuje inny certyfikat niż za pierwszym razem. Dlatego aplikacja się z nim nie łączy. Czy wymieniłeś urządzenie? Odłącz je i połącz ponownie.";
+      "To urządzenie pokazuje inny certyfikat niż za pierwszym razem. Dlatego aplikacja się z nim nie łączy. Urządzenie zostało wymienione? Odłącz je i połącz ponownie.";
   @override
   String get koppelGroepWarmtepomp =>
       "Pompa ciepła";
@@ -2290,7 +2290,7 @@ class StringsPl extends Strings {
       "Przez internet, z twoim własnym kluczem";
   @override
   String get koppelGroepCloudUitleg =>
-      "Dla marek, których aplikacja nie może odczytać w twoim wifi, albo gdy to nie działa. Klucz tworzysz sam na swoim koncie u marki.";
+      "Dla marek, których aplikacja nie może odczytać w twoim wifi, albo gdy to nie działa. Klucz tworzysz samodzielnie na swoim koncie u marki.";
   @override
   String get koppelWerktViaInternet =>
       "Działa przez internet: aplikacja odczytuje serwer marki, nie urządzenie w twoim wifi.";
@@ -2308,7 +2308,7 @@ class StringsPl extends Strings {
       "Dane idą z serwera $merk prosto do tego telefonu, z twoim własnym kluczem. Nie ma po drodze żadnego naszego serwera. Klucz zostaje tylko na tym telefonie, w jego bezpiecznym magazynie. Chcesz przestać? Rozłącz tutaj albo usuń klucz na swoim koncie u $merk.";
   @override
   String koppelKlaarCloud(String merk) =>
-      "Przygotuj: klucz, który sam tworzysz na swoim koncie u $merk.";
+      "Przygotuj: klucz, który samodzielnie tworzysz na swoim koncie u $merk.";
   @override
   String get koppelCloudSleutel =>
       "Twój własny klucz";
@@ -2317,10 +2317,10 @@ class StringsPl extends Strings {
       "Masz w VRM więcej niż jedną instalację. Wybierz poniżej, którą aplikacja ma odczytywać; zostanie od razu przetestowana.";
   @override
   String koppelCloudSleutelWeg(String merk) =>
-      "Klucz nie działa (już). Utwórz nowy na swoim koncie u $merk, wklej go tutaj i dotknij Testuj.";
+      "Klucz (już) nie działa. Utwórz nowy na swoim koncie u $merk, wklej go tutaj i dotknij Testuj.";
   @override
   String koppelVervangt(String oud, String nieuw) =>
-      "$oud zostanie zastąpiony przez $nieuw. Aplikacja odczytuje jedno urządzenie każdego rodzaju.";
+      "$nieuw zastąpi $oud. Aplikacja odczytuje jedno urządzenie każdego rodzaju.";
   @override
   String get koppelAdresKloptNiet =>
       "Ten adres jest niepoprawny. Wygląda mniej więcej tak: 192.168.1.23.";
@@ -2398,13 +2398,13 @@ class StringsPl extends Strings {
       "Z własnym kontem Tibber";
   @override
   String get eigenPrijsUitleg =>
-      "Masz umowę dynamiczną w Tibber? Zaloguj się wtedy własnym kontem Tibber. Aplikacja planuje wtedy według Twojej własnej ceny za każdy kwadrans, wszystko wliczone. To wersja beta, tylko w wersjach testowych.";
+      "Masz umowę dynamiczną w Tibber? Zaloguj się wtedy własnym kontem Tibber. Aplikacja planuje wtedy według twojej własnej ceny za każdy kwadrans, wszystko wliczone. To wersja beta, tylko w wersjach testowych.";
   @override
   String get eigenPrijsWaarom =>
       "Dlaczego?";
   @override
   String get eigenPrijsWaaromTekst =>
-      "Ceny trafiają z Tibber prosto na ten telefon. Nie ma po drodze żadnego naszego serwera. Twoje logowanie pozostaje zaszyfrowane na tym telefonie. Chcesz przestać? Dotknij tutaj Odłącz: aplikacja usunie wtedy Twoje logowanie i ceny. Gdy włączysz szyfrowaną kopię zapasową kluczy połączeń, Twoje logowanie trafi do kopii, zaszyfrowane Twoim hasłem. Zgodę całkowicie wycofasz na swoim koncie Tibber.";
+      "Ceny trafiają z Tibber prosto na ten telefon. Nie ma po drodze żadnego naszego serwera. Twoje logowanie pozostaje zaszyfrowane na tym telefonie. Chcesz przestać? Dotknij tutaj Odłącz: aplikacja usunie wtedy twoje logowanie i ceny. Gdy włączysz szyfrowaną kopię zapasową kluczy połączeń, twoje logowanie trafi do kopii, zaszyfrowane twoim hasłem. Zgodę całkowicie wycofasz na swoim koncie Tibber.";
   @override
   String get eigenPrijsInloggen =>
       "Zaloguj się w Tibber";
@@ -2419,10 +2419,10 @@ class StringsPl extends Strings {
       "Połącz";
   @override
   String get eigenPrijsGekoppeld =>
-      "Połączono. Aplikacja planuje według Twojej własnej ceny.";
+      "Połączono. Aplikacja planuje według twojej własnej ceny.";
   @override
   String get eigenPrijsBron =>
-      "Źródło: Tibber (Twoja własna umowa)";
+      "Źródło: Tibber (twoja własna umowa)";
   @override
   String get eigenPrijsOntkoppel =>
       "Odłącz";
@@ -2437,7 +2437,7 @@ class StringsPl extends Strings {
       "Który dom?";
   @override
   String get eigenPrijsGeenHuis =>
-      "Na Twoim koncie Tibber nie ma żadnego domu.";
+      "Na twoim koncie Tibber nie ma żadnego domu.";
   @override
   String prijsEigenNegatief(String van, String tot, {required bool isToday}) =>
       "Twoja własna cena jest ujemna ${isToday ? "dziś" : "jutro"} od $van do $tot: dostajesz wtedy pieniądze za zużyty prąd. To, co i tak musi pracować, włącz właśnie wtedy.";
@@ -2458,10 +2458,10 @@ class StringsPl extends Strings {
       "Z Tibber nie przyszły jeszcze żadne ceny. Aplikacja spróbuje ponownie później.";
   @override
   String eigenPrijsMuntNiet(String munt) =>
-      "Twoja cena Tibber jest w walucie $munt. Aplikacja nie obsługuje jeszcze tej waluty, więc planuje bez Twojej ceny.";
+      "Twoja cena Tibber jest w walucie $munt. Aplikacja nie obsługuje jeszcze tej waluty, więc planuje bez twojej ceny.";
   @override
   String eigenPrijsMuntAnders(String munt, String hier) =>
-      "Twoja cena Tibber jest w walucie $munt, ale aplikacja liczy tu w walucie $hier. Dlatego planuje bez Twojej ceny.";
+      "Twoja cena Tibber jest w walucie $munt, ale aplikacja liczy tu w walucie $hier. Dlatego planuje bez twojej ceny.";
   @override
   String get eigenPrijsVerkeerdAdres =>
       "To nie jest adres po zalogowaniu. Skopiuj adres strony SunMoment i wklej go tutaj.";
@@ -2479,13 +2479,13 @@ class StringsPl extends Strings {
       "Odłączyć?";
   @override
   String get eigenPrijsOntkoppelVraag =>
-      "Aplikacja usunie Twoje logowanie do Tibber i ceny z tego telefonu. Potem znów będzie planować bez Twojej ceny.";
+      "Aplikacja usunie twoje logowanie do Tibber i ceny z tego telefonu. Potem znów będzie planować bez twojej ceny.";
   @override
   String get onlineEigenPrijs =>
       "Twoja własna cena prądu, w Tibber";
   @override
   String get onlineStuurtEigenAccount =>
-      "Wysłano: Twoje własne logowanie do Tibber. Odebrano: Twoje własne ceny.";
+      "Wysłano: twoje własne logowanie do Tibber. Odebrano: twoje własne ceny.";
   @override
   String get onlineViaInternet =>
       "Urządzenie połączone przez internet twoim własnym kluczem jest na tej liście.";
@@ -2591,7 +2591,7 @@ class StringsPl extends Strings {
       "Dla Bosch, Siemens, Neff, Gaggenau i Constructa. Aplikacja widzi, kiedy pralka, suszarka lub zmywarka kończy pracę.";
   @override
   String get hcWaarom =>
-      "Logujesz się na stronie Home Connect, w swojej przeglądarce. Aplikacja nigdy nie widzi hasła. Klucz zostaje na tym telefonie. Tylko gdy włączysz szyfrowaną kopię zapasową kluczy połączeń, trafia do kopii, zaszyfrowany Twoim hasłem. Aplikacja uruchamia coś tylko wtedy, gdy dotkniesz.";
+      "Logujesz się na stronie Home Connect, w swojej przeglądarce. Aplikacja nigdy nie widzi hasła. Klucz zostaje na tym telefonie. Tylko gdy włączysz szyfrowaną kopię zapasową kluczy połączeń, trafia do kopii, zaszyfrowany twoim hasłem. Aplikacja uruchamia coś tylko wtedy, gdy dotkniesz.";
   @override
   String get hcKoppel =>
       "Połącz Home Connect";
@@ -2708,7 +2708,7 @@ class StringsPl extends Strings {
       "Twoje urządzenie nie podaje jeszcze godziny startu. Sprawdź na urządzeniu, czy czas jest ustawiony.";
   @override
   String get hcNietInAccount =>
-      "Tego urządzenia nie ma już na Twoim koncie Home Connect.";
+      "Tego urządzenia nie ma już na twoim koncie Home Connect.";
   @override
   String hcVoegEerstToe(String machines) =>
       "W Home Connect: $machines. Najpierw dodaj je do swoich urządzeń w aplikacji.";
@@ -2905,7 +2905,7 @@ class StringsPl extends Strings {
   @override
   String get winkelBezig => "Trwa przetwarzanie, chwilę…";
   @override
-  String get terugbetaaldTekst => "Pełna wersja jest wyłączona: sklep nie pokazuje już Twojego zakupu. Dzieje się tak po zwrocie pieniędzy albo gdy w sklepie jest zalogowane inne konto.";
+  String get terugbetaaldTekst => "Pełna wersja jest wyłączona: sklep nie pokazuje już twojego zakupu. Dzieje się tak po zwrocie pieniędzy albo gdy w sklepie jest zalogowane inne konto.";
   // R9B end
   // R8B (review 8, 14 November 2026)
   @override
@@ -3217,7 +3217,7 @@ class StringsPl extends Strings {
       "Połączono. Ustawień domowników jeszcze tu nie ma. Odpowiedz na pytania tutaj.";
   @override
   String get huisgenootStartOffline =>
-      "Brak internetu. Spróbuj ponownie później albo odpowiedz na pytania sam.";
+      "Brak internetu. Spróbuj ponownie później albo odpowiedz na pytania samodzielnie.";
   @override
   String herinnerMeOm(String tijd) =>
       "Przypomnij mi o $tijd";
@@ -3460,7 +3460,7 @@ class StringsPl extends Strings {
       "Tutaj twój zestaw może oddawać łącznie najwyżej $watts\u00A0W.";
   @override
   String get stekkerRegelsVerschilt =>
-      "Ile watów wolno i czy możesz sam go podłączyć, zależy od kraju.";
+      "Ile watów wolno i czy możesz samodzielnie go podłączyć, zależy od kraju.";
   @override
   String get stekkerRegelsKnop =>
       "Zobacz zasady tam, gdzie mieszkasz";
@@ -3655,7 +3655,7 @@ class StringsPl extends Strings {
       "około $tijd";
   @override
   String ogRendement(int pct) =>
-      "Z tego, co trafia do akumulatora, wraca około ${percent(pct)}. Ta liczba pochodzi od jednego producenta akumulatorów litowych (Tesla Powerwall 3, karta danych 2023).";
+      "Z tego, co trafia do akumulatora, wraca około ${percent(pct)}. Ta liczba pochodzi od jednego producenta akumulatorów litowych (Tesla Powerwall 3, karta katalogowa 2023).";
   @override
   String ogRendementLood(int pct) =>
       "Z tego, co trafia do akumulatora kwasowo-ołowiowego, wraca około ${percent(pct)}. Ta liczba pochodzi z badania dla Departamentu Energii USA (PNNL, 2020).";
@@ -3909,7 +3909,7 @@ class StringsPl extends Strings {
       "Telefony domowników łączą się teraz zaproszeniem ważnym 10 minut. Telefon, który jest już połączony, zatwierdza nowy. Potem dzielicie się też połączonymi urządzeniami i ich pomiarami.";
   @override
   String get nieuwSleutels =>
-      "Nowość: klucze urządzeń mogą trafić do kopii zapasowej, zaszyfrowane frazą hasła, którą znasz tylko Ty. Wtedy na nowym telefonie nie trzeba ponownie łączyć urządzeń.";
+      "Nowość: klucze urządzeń mogą trafić do kopii zapasowej, zaszyfrowane frazą hasła, którą znasz tylko ty. Wtedy na nowym telefonie nie trzeba ponownie łączyć urządzeń.";
   @override
   String get nieuwJapan =>
       "Nowość w Japonii: aplikacja zna teraz ceny prądu z JEPX dla twojego obszaru. Twoja cena zmienia się co godzinę? Wybierz wtedy „$contractUur”.";
@@ -4067,7 +4067,7 @@ class StringsPl extends Strings {
       "To połączenie należy do domu „$naam”. Aplikacja udostępnia cykle i ustawienia tylko wtedy, gdy ten dom jest używany.";
   @override
   String get huisAlleenZon =>
-      "Liczą się tylko cykle na słońcu. „Już zrobione” widzą też domownicy, tylko dziś. „Nie dziś” zostaje tylko u ciebie. Widzą też, o której włączyłeś urządzenie.";
+      "Liczą się tylko cykle na słońcu. „Już zrobione” widzą też domownicy, tylko dziś. „Nie dziś” zostaje tylko u ciebie. Widzą też, o której urządzenie zostało włączone.";
   @override
   String huisInstellingenVanTelefoon(int n) =>
       "Przejmij ustawienia z telefonu $n";
@@ -4483,8 +4483,8 @@ class StringsPl extends Strings {
       "Wszystko jest dla ciebie bezpłatne";
   @override
   String gratisVoorJou(int dagen, {bool zelf = false}) => zelf
-      ? "Nie masz paneli słonecznych i płacisz tę samą cenę przez cały dzień. Nie ma więc czego blokować: wszystko w aplikacji zostaje bezpłatne. Jeśli dojdą panele, tanie godziny albo ceny godzinowe, możesz tutaj samodzielnie włączyć bezpłatny okres próbny ($dagen ${_plural(dagen, one: "dzień", few: "dni", many: "dni")})."
-      : "Nie masz paneli słonecznych i płacisz tę samą cenę przez cały dzień. Nie ma więc czego blokować: wszystko w aplikacji zostaje bezpłatne. Jeśli dojdą panele, tanie godziny albo ceny godzinowe, zacznie się wtedy bezpłatny okres próbny ($dagen ${_plural(dagen, one: "dzień", few: "dni", many: "dni")}).";
+      ? "Nie masz paneli słonecznych i płacisz tę samą cenę przez cały dzień. Nie ma więc czego odblokowywać: wszystko w aplikacji zostaje bezpłatne. Jeśli dojdą panele, tanie godziny albo ceny godzinowe, możesz tutaj samodzielnie włączyć bezpłatny okres próbny ($dagen ${_plural(dagen, one: "dzień", few: "dni", many: "dni")})."
+      : "Nie masz paneli słonecznych i płacisz tę samą cenę przez cały dzień. Nie ma więc czego odblokowywać: wszystko w aplikacji zostaje bezpłatne. Jeśli dojdą panele, tanie godziny albo ceny godzinowe, zacznie się wtedy bezpłatny okres próbny ($dagen ${_plural(dagen, one: "dzień", few: "dni", many: "dni")}).";
   @override
   String get koopMens =>
       "Twój zakup opłaca prognozy pogody i utrzymuje aplikację bez reklam i bez konta SunMoment.";
@@ -4760,7 +4760,7 @@ class StringsPl extends Strings {
   // Ronde 8 (AI23).
   @override
   String get verhuisHuisgenoten =>
-      'Domownicy to zauważą: uruchomienia z tego telefonu zostaną zastąpione.';
+      'Domownicy to zauważą: cykle z tego telefonu zostaną zastąpione.';
   @override
   String verhuisAlleenHuis(String naam) =>
       "Zastąpiony zostanie tylko dom $naam. Twoje inne domy zostaną bez zmian.";
@@ -4874,7 +4874,7 @@ class StringsPl extends Strings {
       'Wysłano: duży obszar wokół twojej miejscowości (mniej więcej wielkości kraju). Nie to, gdzie mieszkasz.';
   @override
   String get onlineStuurtPlaats =>
-      'Wysłano: twoja miejscowość, zaokrąglona do ok. 10 km, i data';
+      'Wysłano: twoja miejscowość, zaokrąglona do ok. 10\u00A0km, i data';
   @override
   String get onlineStuurtZone =>
       'Wysłano: twoja strefa cenowa i data';
@@ -5068,10 +5068,10 @@ class StringsPl extends Strings {
       'Słońce: ${approxKwh(zon)}. Stałe zużycie: ${approxKwh(vast)}. Zaplanowane cykle: ${approxKwh(beurten)}.';
   @override
   String ogSomBatterij(String begin, String eind) =>
-      'Bateria: ${approxKwh(begin)} na początku dnia, ${approxKwh(eind)} na końcu.';
+      'Akumulator: ${approxKwh(begin)} na początku dnia, ${approxKwh(eind)} na końcu.';
   @override
   String ogSomKrap(String reserve) =>
-      'Ciasno oznacza: akumulator spada poniżej rezerwy (${approxKwh(reserve)}) lub się rozładowuje.';
+      'Ciasno oznacza: na koniec dnia akumulator ma mniej niż ${approxKwh(reserve)} albo się rozładowuje. Tyle aplikacja sama zostawia jako rezerwę.';
   @override
   String get taalLandWijzig => 'Zmień';
   @override
@@ -5959,7 +5959,7 @@ class StringsPl extends Strings {
   @override
   String klaarRondZin(String tijd) => 'Gotowe około $tijd.';
   @override
-  String startZelfRond(String tijd) => 'Włączy się sama około $tijd.';
+  String startZelfRond(String tijd) => 'Włączy się samoczynnie około $tijd.';
   @override
   String timersMorgen(int n, {String? vanaf}) =>
       'Ustaw ${_plural(n, one: 'timer', few: 'timery', many: 'timery')} '
@@ -6282,7 +6282,7 @@ class StringsPl extends Strings {
             ),
             (
               'Zgłoś też swój magazyn energii',
-              'Twój akumulator jest podłączony do sieci i ma moc 0,8\u00A0kW lub więcej? Wtedy zarejestruj go sam przez energieleveren.nl.',
+              'Twój akumulator jest podłączony do sieci i ma moc 0,8\u00A0kW lub więcej? Wtedy zarejestruj go samodzielnie przez energieleveren.nl.',
             ),
             (
               'Panele słoneczne na domu: 0% VAT',
@@ -6446,7 +6446,7 @@ class StringsPl extends Strings {
             ),
             (
               'Każdy sprzedawca musi oferować taryfę dynamiczną',
-              'Od 2025 roku każdy sprzedawca prądu musi oferować taryfę dynamiczną. Potrzebujesz do niej inteligentnego licznika. Możesz sam o niego poprosić; jednorazowa opłata do 100 euro uchodzi za rozsądną.',
+              'Od 2025 roku każdy sprzedawca prądu musi oferować taryfę dynamiczną. Potrzebujesz do niej inteligentnego licznika. Możesz samodzielnie o niego poprosić; jednorazowa opłata do 100 euro uchodzi za rozsądną.',
             ),
             (
               'Cena giełdowa zmienia się co kwadrans',
@@ -6488,7 +6488,7 @@ class StringsPl extends Strings {
             ),
             (
               'Nowe instalacje: operator może ograniczyć oddawanie do 70%',
-              'W nowych lub rozbudowanych instalacjach operator sieci może ograniczyć oddawaną moc do 70% mocy paneli. Dom oddaje wtedy tylko ok. 2% mniej rocznie. W słoneczne południa zużywaj więcej sam.',
+              'W nowych lub rozbudowanych instalacjach operator sieci może ograniczyć oddawaną moc do 70% mocy paneli. Dom oddaje wtedy tylko ok. 2% mniej rocznie. W słoneczne południa zużywaj więcej na miejscu.',
             ),
             _weetje1,
             (
@@ -6519,8 +6519,8 @@ class StringsPl extends Strings {
               'Od 1 października do 31 marca opłata sieciowa będzie niższa każdej nocy od 23:00 do 05:00, po raz pierwszy w październiku 2027. Operator sieci musi móc odczytywać twój licznik co kwadrans.',
             ),
             (
-              'Pomiar co kwadrans: często włączysz go sam',
-              'Do tańszej opłaty sieciowej latem potrzebujesz inteligentnego licznika, który mierzy co kwadrans. Zwykle możesz to włączyć sam w portalu klienta.',
+              'Pomiar co kwadrans: często włączysz go samodzielnie',
+              'Do tańszej opłaty sieciowej latem potrzebujesz inteligentnego licznika, który mierzy co kwadrans. Zwykle możesz to włączyć samodzielnie w portalu klienta.',
             ),
             (
               'Umowa dynamiczna nie dla każdego',
@@ -6567,7 +6567,7 @@ class StringsPl extends Strings {
             ),
             (
               "Wielu operatorów sieci: najwyżej 70% mocy",
-              "Wielu operatorów sieci (np. CKW i WWZ) pozwala nowym instalacjom i instalacjom z nowym falownikiem oddawać do sieci najwyżej 70% mocy paneli. Od 1 stycznia 2026 r. prawo pozwala im w ten sposób ograniczyć najwyżej 3% rocznej produkcji. W słoneczne południa zużywaj więcej sam.",
+              "Wielu operatorów sieci (np. CKW i WWZ) pozwala nowym instalacjom i instalacjom z nowym falownikiem oddawać do sieci najwyżej 70% mocy paneli. Od 1 stycznia 2026 r. prawo pozwala im w ten sposób ograniczyć najwyżej 3% rocznej produkcji. W słoneczne południa zużywaj więcej na miejscu.",
             ),
             (
               'Od 2027 r. zapłata za oddany prąd może zależeć od ceny rynkowej',
@@ -6884,7 +6884,7 @@ class StringsPl extends Strings {
               'Nawet przy tanich godzinach po południu zostaje ci w nocy co najmniej 5 tanich godzin z rzędu, między 23:00 a 7:00.',
             ),
             (
-              'Bojler z programatorem? Przestaw go sam',
+              'Bojler z programatorem? Przestaw go ręcznie',
               'Bojler podłączony do licznika sam dostosuje się do nowych tanich godzin. Jeśli używasz ręcznego programatora, pamiętaj, by go zmienić, gdy zmienią się twoje godziny.',
             ),
             (
@@ -6915,7 +6915,7 @@ class StringsPl extends Strings {
             ),
             (
               'Zimą unikaj godzin 17:00⁠–⁠21:00',
-              'Od 1 października do 31 marca większość operatorów sieci stosuje najwyższą taryfę od 17:00 do 21:00. W Radius zimą 2026\u2060–\u206027 to około 96 øre za kWh, wobec około 11 øre w nocy.',
+              'Od 1 października do 31 marca większość operatorów sieci stosuje najwyższą taryfę od 17:00 do 21:00. W Radius zimą 2026\u2060–\u206027 to około 100 øre za kWh, wobec około 11 øre w nocy.',
             ),
             (
               'Podatek od prądu prawie zerowy w 2026 i 2027 r.',
@@ -7020,7 +7020,7 @@ class StringsPl extends Strings {
             ),
             (
               'Panele słoneczne lubią chłód',
-              'Ogniwa słoneczne zwykle działają najlepiej w niskich temperaturach. Słoneczny, chłodny dzień jest więc dobry dla Twoich paneli.',
+              'Ogniwa słoneczne zwykle działają najlepiej w niskich temperaturach. Słoneczny, chłodny dzień jest więc dobry dla twoich paneli.',
             ),
             (
               'Pranie: większość energii grzeje wodę',
@@ -7210,7 +7210,7 @@ class StringsPl extends Strings {
       'Automatyczna kopia zapasowa';
   @override
   String get backupUitleg =>
-      'Aplikacja sama zapisuje kopię twoich danych w folderze, który wybierzesz, na przykład Dokumenty albo karta SD. Dzieje się to, gdy otwierasz aplikację: raz w tygodniu, a po zmianie najwyżej raz dziennie. Zostają 2 najnowsze kopie. Zanim otworzysz plik, aplikacja zapisuje tam też kopię. Zostaje, dopóki sam jej nie usuniesz. Nie potrzebujesz konta, a aplikacja nic nam nie wysyła. Folder jest tylko na tym telefonie? Wtedy kopia przepadnie, jeśli telefon zginie lub się zepsuje. Dlatego lepiej wybierz kartę SD albo od czasu do czasu przenoś pliki także gdzie indziej.';
+      'Aplikacja sama zapisuje kopię twoich danych w folderze, który wybierzesz, na przykład Dokumenty albo karta SD. Dzieje się to, gdy otwierasz aplikację: raz w tygodniu, a po zmianie najwyżej raz dziennie. Zostają 2 najnowsze kopie. Zanim otworzysz plik, aplikacja zapisuje tam też kopię. Zostaje, dopóki samodzielnie jej nie usuniesz. Nie potrzebujesz konta, a aplikacja nic nam nie wysyła. Folder jest tylko na tym telefonie? Wtedy kopia przepadnie, jeśli telefon zginie lub się zepsuje. Dlatego lepiej wybierz kartę SD albo od czasu do czasu przenoś pliki także gdzie indziej.';
   @override
   String backupMap(String map) => 'Folder: $map';
   @override
@@ -7326,7 +7326,7 @@ class StringsPl extends Strings {
       "Najwyżej 60% do sieci";
   @override
   String get regelFeitExportgrens =>
-      "Dopóki nie ma inteligentnego licznika, panele z taryfą za oddawaną energię mogą oddawać najwyżej 60% swojej mocy. Reszta przepada: w słoneczne południa zużyj ją sam, na przykład na samochód, bojler lub domowy magazyn energii.";
+      "Dopóki nie ma inteligentnego licznika, panele z taryfą za oddawaną energię mogą oddawać najwyżej 60% swojej mocy. Reszta przepada: w słoneczne południa zużyj ją na miejscu, na przykład na samochód, bojler lub domowy magazyn energii.";
   @override
   String get regelFeitNettariefTijdTitel =>
       "Opłata sieciowa zależna od godziny";
@@ -7719,7 +7719,7 @@ class StringsPl extends Strings {
   // estimate from today's (and tomorrow's) hourly prices, not the bill.
   @override
   String vergelijkUurGoedkoperSchatting(String verschil) =>
-      "Przy cenach godzinowych, które aplikacja zna teraz, płaciłbyś ok. $verschil za kWh mniej niż przy tej stałej cenie. Jeden lub dwa dni mówią niewiele o całym roku.";
+      "Przy cenach godzinowych, które aplikacja zna teraz, twoja cena byłaby o ok. $verschil za kWh niższa niż ta stała cena. Jeden lub dwa dni mówią niewiele o całym roku.";
   @override
   String vergelijkVastGoedkoperSchatting(String verschil) =>
       "Przy cenach godzinowych, które aplikacja zna teraz, ta stała cena byłaby o ok. $verschil za kWh niższa. Jeden lub dwa dni mówią niewiele o całym roku.";
@@ -7838,7 +7838,7 @@ class StringsPl extends Strings {
   // after a move in Denmark.
   @override
   String get netbedrijfVerhuisd =>
-      "Przeprowadziłeś się. Możesz mieć teraz innego operatora sieci.";
+      "Po przeprowadzce możesz mieć innego operatora sieci.";
   // Fixer 39: help under the car questions in Settings.
   @override
   String get autoFaseUitleg =>
@@ -7908,7 +7908,7 @@ class StringsPl extends Strings {
   // fixer 50 (r131): no new trial is promised once one has started.
   @override
   String get gratisVoorJouProefAl =>
-      "Nie masz paneli słonecznych i płacisz tę samą cenę przez cały dzień. Nie ma więc czego blokować: wszystko w aplikacji zostaje bezpłatne. Jeśli dojdą panele, tanie godziny albo ceny godzinowe, nowy bezpłatny okres próbny się nie zacznie. Nadal obowiązuje twój wcześniejszy okres próbny.";
+      "Nie masz paneli słonecznych i płacisz tę samą cenę przez cały dzień. Nie ma więc czego odblokowywać: wszystko w aplikacji zostaje bezpłatne. Jeśli dojdą panele, tanie godziny albo ceny godzinowe, nowy bezpłatny okres próbny się nie zacznie. Nadal obowiązuje twój wcześniejszy okres próbny.";
 
   // Cluster delta (29 Nov 2026): A-11 H4, a picked file larger than the
   // limit says so.
@@ -7936,7 +7936,7 @@ class StringsPl extends Strings {
       "We Włoszech większość domów ma 3\u00A0kW; licznik pozwala na co najmniej 10% więcej, czyli około 3,3\u00A0kW.";
   @override
   String eigenGrensNotitie(String kw) =>
-      "Jedno po drugim, nie naraz: to pomaga nie przekroczyć Twojego limitu $kw.";
+      "Jedno po drugim, nie naraz: to pomaga nie przekroczyć twojego limitu $kw.";
   @override
   String eigenGrensBoven(String tijd, String kw, String grens) =>
       "Około $tijd twój plan pobiera łącznie mniej więcej $kw. To więcej niż twój limit $grens. Włącz jedno urządzenie później.";
@@ -7982,10 +7982,10 @@ class StringsPl extends Strings {
       "Jutro słońce naładuje twój magazyn energii do pełna. Ładowanie z sieci tej nocy nie jest wtedy potrzebne. Szacunek na podstawie obecnego poziomu twojego połączonego magazynu energii. Aplikacja niczym nie steruje.";
   @override
   String get accuZonderPanelen =>
-      "Bez paneli twój akumulator ładuje się tylko z sieci.";
+      "Bez paneli twój magazyn energii ładuje się tylko z sieci.";
   @override
   String accuNetPct(String lo, String hi) =>
-      "To około $lo–$hi% Twojego akumulatora.";
+      "To około $lo–$hi% twojego magazynu energii.";
   @override
   String get accuNetPiek =>
       "Ładuj powoli, rozkładając na te godziny, nie z pełną mocą: wtedy ładowanie nie ustawi nowego szczytu miesiąca.";
@@ -8125,16 +8125,16 @@ class StringsPl extends Strings {
   // Open findings (30 Nov 2026): honderd perspectieven, verwerking-stap4.
   @override
   String ogGeneratorNietNodig({required bool isToday}) =>
-      "Agregat: ${isToday ? 'dziś' : 'jutro'} niepotrzebny. Słońce i tak naładuje magazyn do pełna.";
+      "Agregat: ${isToday ? 'dziś' : 'jutro'} niepotrzebny. Słońce i tak naładuje akumulator do pełna.";
   @override
   String ogWeerVoor(String plaats) =>
       "Pogoda dotyczy miejsca $plaats. Jesteś gdzie indziej? Wybierz miejsce w ustawieniach.";
   @override
   String panelenMeerDan(int max, String pad) =>
-      "Więcej niż $max? Wybierz $max. W $pad dodasz resztę jako drugą połać dachu.";
+      "Więcej niż $max? Wybierz $max. W $pad dodasz resztę jako drugą część dachu.";
   @override
   String get aannamePanelenGeschat =>
-      "Liczba paneli jest szacunkowa: przy konfiguracji jeszcze jej nie znałeś.";
+      "Liczba paneli jest szacunkowa: przy konfiguracji nie była jeszcze znana.";
   @override
   String get accuStandHuisUitleg =>
       "Sprawdź w aplikacji magazynu energii lub falownika. Wpisz podany tam procent.";
@@ -8143,7 +8143,7 @@ class StringsPl extends Strings {
       "Do tego dochodzi opłata dystrybucyjna twojego operatora. Aplikacja ją uwzględnia.";
   @override
   String frAchtUren(String duur) =>
-      "We Francji licznik z tańszymi godzinami ma 8 tańszych godzin na dobę. Wpisałeś $duur. Czy brakuje jakiegoś bloku, np. po południu?";
+      "We Francji licznik z tańszymi godzinami ma 8 tańszych godzin na dobę. Wpisano $duur. Czy brakuje jakiegoś bloku, np. po południu?";
   @override
   String totaalBeurten(int runs) =>
       '$runs× na prądzie z własnych paneli';
@@ -8152,7 +8152,7 @@ class StringsPl extends Strings {
       "Cały plan";
   @override
   String get gebruiktAanname =>
-      "To zwykłe uruchomienie: aplikacja zakłada takie zużycie.";
+      "To zwykły cykl: aplikacja zakłada takie zużycie.";
   @override
   String aannameProgramma(String naam, String duur) =>
       "$naam: dla aplikacji program trwa $duur.";
@@ -8161,7 +8161,7 @@ class StringsPl extends Strings {
       "Nie do końca pasuje?";
   @override
   String timerAndersUitleg(String geen) =>
-      "Czy w twoim urządzeniu możesz ustawić tylko godzinę startu, np. start o 10:00? Wybierz wtedy „$geen” i ustaw tę godzinę sam. Aplikacja planuje wtedy tylko w dni, gdy ktoś jest w domu. Twój timer nie da się ustawić tak krótko, jak mówi aplikacja? Włącz wtedy urządzenie w tej chwili sam.";
+      "Czy w twoim urządzeniu możesz ustawić tylko godzinę startu, np. start o 10:00? Wybierz wtedy „$geen” i ustaw tę godzinę samodzielnie. Aplikacja planuje wtedy tylko w dni, gdy ktoś jest w domu. Twój timer nie da się ustawić tak krótko, jak mówi aplikacja? Włącz wtedy urządzenie w tej chwili ręcznie.";
   @override
   String accuStekkerNietVol(String kwh) =>
       "Twój magazyn energii do gniazdka nie naładuje się do pełna: słońce doda do niego ${approxKwh(kwh)}. To, co włączasz w dzień, idzie prosto z paneli.";
@@ -8274,7 +8274,7 @@ class StringsPl extends Strings {
       "Zabierz też klucze urządzeń (zaszyfrowane)";
   @override
   String get backupSleutelsUitleg =>
-      "Wtedy na nowym telefonie nie trzeba ponownie łączyć urządzeń. Klucze trafiają do pliku zaszyfrowane, z frazą hasła, którą znasz tylko Ty.";
+      "Wtedy na nowym telefonie nie trzeba ponownie łączyć urządzeń. Klucze trafiają do pliku zaszyfrowane, z frazą hasła, którą znasz tylko ty.";
   @override
   String get backupSleutelsKies =>
       "Wybierz frazę hasła";
@@ -8301,7 +8301,7 @@ class StringsPl extends Strings {
       "Przywrócić klucze urządzeń?";
   @override
   String get backupSleutelsTerugUitleg =>
-      "W tym pliku są klucze Twoich urządzeń, zaszyfrowane. Wpisz frazę hasła, aby je przywrócić. Pomijasz ten krok? Wtedy połączysz urządzenia ponownie.";
+      "W tym pliku są klucze twoich urządzeń, zaszyfrowane. Wpisz frazę hasła, aby je przywrócić. Pomijasz ten krok? Wtedy połączysz urządzenia ponownie.";
   @override
   String get backupSleutelsFout =>
       "Ta fraza hasła jest błędna. Spróbuj ponownie.";
@@ -8322,10 +8322,10 @@ class StringsPl extends Strings {
       'Kod do połączenia. Użyj Kopiuj lub Udostępnij.';
   @override
   String get backupSleutelsNietMee =>
-      "Klucze Twoich urządzeń nie mogły tym razem trafić do pliku. Spróbuj później.";
+      "Klucze twoich urządzeń nie mogły tym razem trafić do pliku. Spróbuj później.";
   @override
   String get backupMetSleutels =>
-      "Z kluczami Twoich urządzeń, zaszyfrowanymi.";
+      "Z kluczami twoich urządzeń, zaszyfrowanymi.";
   @override
   String get backupZonderSleutels =>
       "Bez kluczy urządzeń. Utwórz nową kopię.";
@@ -8370,7 +8370,7 @@ class StringsPl extends Strings {
       "Zaloguj się ponownie";
   @override
   String get verhuisSleutelsInBestand =>
-      "W tym pliku są klucze Twoich urządzeń, zaszyfrowane. Miej frazę hasła pod ręką.";
+      "W tym pliku są klucze twoich urządzeń, zaszyfrowane. Miej frazę hasła pod ręką.";
   @override
   String get nieuweTelefoonSleutels =>
       "Przywróć klucze urządzeń";

@@ -1140,7 +1140,7 @@
   "voorbeeldLabel": "Exempel, inte ditt hem",
   "voorbeeldDag": "En solig dag. Bästa tiden för dina apparater är mellan {from} och {to}.",
   "voorbeeldRegel": "{name}: sätt på den kl. {at}",
-  "voorbeeldUitleg": "Så ser Idag ut. När appen är inställd räknar den med din plats, dina paneler och apparater. Belopp ser du först med dina egna uppgifter.",
+  "voorbeeldUitleg": "Så ser I dag ut. När appen är inställd räknar den med din plats, dina paneler och apparater. Belopp ser du först med dina egna uppgifter.",
   "stekkerTitel": "Smart kontakt (Shelly)",
   "stekkerUitleg": "Slå på en apparat med en Shelly-kontakt i ditt eget wifi. Bara när du trycker på knappen, aldrig av sig själv. Inte för torktumlaren. Låt bara en apparat gå när det är säkert. Fungerar bara med en apparat som själv fortsätter med det valda programmet efter ett strömavbrott. Prova det först.",
   "stekkerAdres": "Kontaktens adress för {name}",
@@ -1430,7 +1430,7 @@
     "x-dart": "String liveBatterij(int pct) =>\n      \"Ditt batteri är ${percent(pct)} fullt.\";"
   },
   "liveBatterijVol": "Batteriet är fullt: det du sätter på nu kommer från solen.",
-  "liveGemetenDoor": "Mätt av din {bron} kl. {tijd}",
+  "liveGemetenDoor": "Uppmätt av din {bron} kl. {tijd}",
   "grafiekTitel": "Diagram",
   "grafiekStroom": "El",
   "grafiekGisteren": "I går",
@@ -1467,7 +1467,7 @@
   "grafiekGemiddeld": "Snitt",
   "grafiekSamenVandaag": "Totalt i dag",
   "grafiekTotNu": "Hittills",
-  "grafiekNietGemeten": "Inte mätt",
+  "grafiekNietGemeten": "Inte uppmätt",
   "grafiekToonTabel": "Visa som tabell",
   "grafiekVerbergTabel": "Dölj tabell",
   "grafiekKTijd": "Tid",
@@ -1577,7 +1577,7 @@
     "x-dart": "String kleinApparaat(String id) => switch (id) { 'ebike' => \"elcykel\", 'laptop' => \"laptop\", 'phone' => \"telefon eller powerbank\", 'tools' => \"verktygsbatterier\", 'mower' => \"robotgräsklippare\", _ => id };"
   },
   "kleineApparatenVraag": "Vad laddar du gärna med solel?",
-  "kleineApparatenUitleg": "Idag visar då när dina paneler ger tillräckligt. Effekten för varje laddare är en uppskattning.",
+  "kleineApparatenUitleg": "I dag visar då när dina paneler ger tillräckligt. Effekten för varje laddare är en uppskattning.",
   "kleinApparaatWatt": "",
   "@kleinApparaatWatt": {
     "x-dart-only": true,
@@ -2486,7 +2486,7 @@
   "@gratisVoorJou": {
     "x-dart-only": true,
     "x-dart-reason": "parameter zelf (bool)",
-    "x-dart": "String gratisVoorJou(int dagen, {bool zelf = false}) => zelf\n      ? \"Du har inga solpaneler och betalar samma pris hela dagen. Då finns det inget att låsa: allt i appen förblir gratis. Om du skaffar paneler, billiga timmar eller timpriser kan du själv starta den kostnadsfria provperioden på $dagen dagar här.\"\n      : \"Du har inga solpaneler och betalar samma pris hela dagen. Då finns det inget att låsa: allt i appen förblir gratis. Om du skaffar paneler, billiga timmar eller timpriser börjar den kostnadsfria provperioden på $dagen dagar då.\";"
+    "x-dart": "String gratisVoorJou(int dagen, {bool zelf = false}) => zelf\n      ? \"Du har inga solpaneler och betalar samma pris hela dagen. Då finns det inget att låsa upp: allt i appen förblir gratis. Om du skaffar paneler, billiga timmar eller timpriser kan du själv starta den kostnadsfria provperioden på $dagen dagar här.\"\n      : \"Du har inga solpaneler och betalar samma pris hela dagen. Då finns det inget att låsa upp: allt i appen förblir gratis. Om du skaffar paneler, billiga timmar eller timpriser börjar den kostnadsfria provperioden på $dagen dagar då.\";"
   },
   "koopMens": "Ditt köp betalar för väderprognoserna och håller appen fri från reklam och utan SunMoment-konto.",
   "vergelijkEenUitleg": "Du betalar samma pris hela dagen. Skulle ett avtal med billiga timmar spara pengar åt dig? Fyll i priserna från ett erbjudande som du själv har hittat.",
@@ -2833,7 +2833,7 @@
   "@ogSomKrap": {
     "x-dart-only": true,
     "x-dart-reason": "call to approxKwh",
-    "x-dart": "String ogSomKrap(String reserve) =>\n      'Knappt betyder: batteriet sjunker under din reserv (${approxKwh(reserve)}) eller tar slut.';"
+    "x-dart": "String ogSomKrap(String reserve) =>\n      'Knappt betyder: batteriet ligger vid dagens slut under ${approxKwh(reserve)} eller tar slut. Så mycket håller appen själv kvar som reserv.';"
   },
   "taalLandWijzig": "Ändra",
   "beveiligingMail": "Säkerhetsproblem? Mejla oss.",
@@ -3293,12 +3293,12 @@
   "schattingBand": "Ibland ser du ett intervall: ”troligen mellan … och …”. I {n} av 10 fall låg det riktiga priset inom intervallet.",
   "schattingNietTeMeten": "Vi kan inte mäta det för just ditt land, eftersom vi inte har det riktiga priset. Därför mäter vi i liknande områden där vi känner till det riktiga priset. I ditt land kan uppskattningen ligga längre ifrån.",
   "schattingAchterafGemeten": "Vi mäter det genom att efteråt jämföra uppskattningen med det riktiga priset.",
-  "schattingGemetenOp": "Mätt på: {waar}.",
+  "schattingGemetenOp": "Uppmätt på: {waar}.",
   "schattingZekerHoog": "Hur säkert: högt.",
   "schattingZekerMiddel": "Hur säkert: medel. Använd uppskattningen som en riktning, inte som ett löfte.",
   "schattingZekerLaag": "Hur säkert: lågt. Använd uppskattningen bara som en grov riktning.",
   "schattingBijgewerkt": "Siffrorna uppdaterades den {datum}.",
-  "schattingBronnenUitleg": "Uppskattningen är vårt eget arbete, gjort av öppna data. Vi har bearbetat de data. De som skapat datan har varken gjort eller godkänt uppskattningen.",
+  "schattingBronnenUitleg": "Uppskattningen är vårt eget arbete, gjort av öppna data. Vi har bearbetat dessa data. De som skapat datan har varken gjort eller godkänt uppskattningen.",
   "schattingNiet": "Inget om dig följer med: appen hämtar bara filen för ditt prisområde, och den är densamma för alla där. Som vid varje förfrågan ser servern din IP-adress (se integritetspolicyn). Vi använder inga betalda data från elbörsen, bara öppna data med licens eller med skriftligt tillstånd.",
   "schattingTwijfel": "Osäker? Titta i din elleverantörs app: där står ditt riktiga pris.",
   "schattingWebsite": "Mer förklaring på vår webbplats",
@@ -4101,7 +4101,7 @@
   },
   "vergelijkGoedkoopHoger": "Priset under de billiga timmarna är högre än under de dyra timmarna. Stämmer det?",
   "somTipDoeIk": "Ett tips räknas så fort du trycker på ”{doeIk}”.",
-  "gratisVoorJouProefAl": "Du har inga solpaneler och betalar samma pris hela dagen. Då finns det inget att låsa: allt i appen förblir gratis. Om du skaffar paneler, billiga timmar eller timpriser börjar ingen ny kostnadsfri provperiod. Din tidigare provperiod gäller fortfarande.",
+  "gratisVoorJouProefAl": "Du har inga solpaneler och betalar samma pris hela dagen. Då finns det inget att låsa upp: allt i appen förblir gratis. Om du skaffar paneler, billiga timmar eller timpriser börjar ingen ny kostnadsfri provperiod. Din tidigare provperiod gäller fortfarande.",
   "verhuisFoutTeGroot": "Den här filen är för stor. En fil från SunMoment är mycket mindre. Välj filen som din gamla telefon skapade.",
   "bronnenData": "Orter: GeoNames (CC BY 4.0). Apparaters elförbrukning över tid: REFIT, University of Strathclyde (CC BY 4.0). Solår per ort: PVGIS, © Europeiska unionen. Appen har bearbetat dessa data.",
   "terugleverGrensUitlegPlan": "Tomt = ingen gräns. Ditt nätbolag eller din installatör vet det. Appen lägger då hellre tunga apparater i de timmar då din sol går över gränsen.",
@@ -4193,7 +4193,7 @@
   "panelenMeerDan": "Fler än {max}? Välj {max}. Under {pad} lägger du resten på en andra takyta.",
   "aannamePanelenGeschat": "Antalet paneler är en uppskattning: du visste det inte än när du ställde in appen.",
   "accuStandHuisUitleg": "Titta i appen för ditt batteri eller din växelriktare. Fyll i procenten som står där.",
-  "allInZonderNettarief": "Nätelavgiften från ditt nätbolag kommer till. Appen räknar med den.",
+  "allInZonderNettarief": "Nätavgiften från ditt nätbolag tillkommer. Appen räknar med den.",
   "frAchtUren": "I Frankrike har en mätare med lågpristimmar 8 sådana timmar per dag. Du fyllde i {duur}. Saknas ett block, till exempel på eftermiddagen?",
   "totaalBeurten": "{runs}× på egen solel",
   "hetHelePlan": "Hela planen",
@@ -4267,7 +4267,7 @@
   "@uitnodigingGeenGetal": {
     "x-dart-only": true,
     "x-dart-reason": "$uitnodigingWeigerKnop is not a simple parameter",
-    "x-dart": "String get uitnodigingGeenGetal =>\n      \"Ser du ingen siffra på den nya telefonen? Tryck då på ”$uitnodigingWeigerKnop”.\";"
+    "x-dart": "String get uitnodigingGeenGetal =>\n      \"Ser du inget tal på den nya telefonen? Tryck då på ”$uitnodigingWeigerKnop”.\";"
   },
   "uitnodigingBlijvenProberen": "Ingen anslutning. Vi fortsätter att försöka.",
   "iKwpSamen": "Totalt ungefär {totaal} kWp ({wp} per panel)",

@@ -1932,7 +1932,7 @@ final class StringsSv extends Strings {
       "$name: sätt på den kl. $at";
   @override
   String get voorbeeldUitleg =>
-      "Så ser Idag ut. När appen är inställd räknar den med din plats, dina paneler och apparater. Belopp ser du först med dina egna uppgifter.";
+      "Så ser I dag ut. När appen är inställd räknar den med din plats, dina paneler och apparater. Belopp ser du först med dina egna uppgifter.";
   // Afgewezen-C (18 Dec 2026): the smart plug, off by default.
   @override
   String get stekkerTitel =>
@@ -2872,7 +2872,7 @@ final class StringsSv extends Strings {
       "Hittills";
   @override
   String get grafiekNietGemeten =>
-      "Inte mätt";
+      "Inte uppmätt";
   @override
   String get grafiekToonTabel =>
       "Visa som tabell";
@@ -2887,7 +2887,7 @@ final class StringsSv extends Strings {
       "Dag";
   @override
   String liveGemetenDoor(String bron, String tijd) =>
-      "Mätt av din $bron kl. $tijd";
+      "Uppmätt av din $bron kl. $tijd";
   // R9B (review 9, 14 November 2026)
   @override
   String rekenhulpSaldeert(String? kosten, String? later, int? vanaf) {
@@ -3012,7 +3012,7 @@ final class StringsSv extends Strings {
   @override
   String get kleineApparatenVraag => "Vad laddar du gärna med solel?";
   @override
-  String get kleineApparatenUitleg => "Idag visar då när dina paneler ger tillräckligt. Effekten för varje laddare är en uppskattning.";
+  String get kleineApparatenUitleg => "I dag visar då när dina paneler ger tillräckligt. Effekten för varje laddare är en uppskattning.";
   @override
   String kleinApparaatWatt(int lo, int hi) => approx('$lo–${watt(hi)}');
   @override
@@ -4473,8 +4473,8 @@ final class StringsSv extends Strings {
       "Allt är gratis för dig";
   @override
   String gratisVoorJou(int dagen, {bool zelf = false}) => zelf
-      ? "Du har inga solpaneler och betalar samma pris hela dagen. Då finns det inget att låsa: allt i appen förblir gratis. Om du skaffar paneler, billiga timmar eller timpriser kan du själv starta den kostnadsfria provperioden på $dagen dagar här."
-      : "Du har inga solpaneler och betalar samma pris hela dagen. Då finns det inget att låsa: allt i appen förblir gratis. Om du skaffar paneler, billiga timmar eller timpriser börjar den kostnadsfria provperioden på $dagen dagar då.";
+      ? "Du har inga solpaneler och betalar samma pris hela dagen. Då finns det inget att låsa upp: allt i appen förblir gratis. Om du skaffar paneler, billiga timmar eller timpriser kan du själv starta den kostnadsfria provperioden på $dagen dagar här."
+      : "Du har inga solpaneler och betalar samma pris hela dagen. Då finns det inget att låsa upp: allt i appen förblir gratis. Om du skaffar paneler, billiga timmar eller timpriser börjar den kostnadsfria provperioden på $dagen dagar då.";
   @override
   String get koopMens =>
       "Ditt köp betalar för väderprognoserna och håller appen fri från reklam och utan SunMoment-konto.";
@@ -5061,7 +5061,7 @@ final class StringsSv extends Strings {
       'Batteri: ${approxKwh(begin)} i början av dagen, ${approxKwh(eind)} i slutet.';
   @override
   String ogSomKrap(String reserve) =>
-      'Knappt betyder: batteriet sjunker under din reserv (${approxKwh(reserve)}) eller tar slut.';
+      'Knappt betyder: batteriet ligger vid dagens slut under ${approxKwh(reserve)} eller tar slut. Så mycket håller appen själv kvar som reserv.';
   @override
   String get taalLandWijzig => 'Ändra';
   @override
@@ -5723,7 +5723,7 @@ final class StringsSv extends Strings {
       "Vi mäter det genom att efteråt jämföra uppskattningen med det riktiga priset.";
   @override
   String schattingGemetenOp(String waar) =>
-      "Mätt på: $waar.";
+      "Uppmätt på: $waar.";
   @override
   String get schattingZekerHoog =>
       "Hur säkert: högt.";
@@ -5738,7 +5738,7 @@ final class StringsSv extends Strings {
       "Siffrorna uppdaterades den $datum.";
   @override
   String get schattingBronnenUitleg =>
-      "Uppskattningen är vårt eget arbete, gjort av öppna data. Vi har bearbetat de data. De som skapat datan har varken gjort eller godkänt uppskattningen.";
+      "Uppskattningen är vårt eget arbete, gjort av öppna data. Vi har bearbetat dessa data. De som skapat datan har varken gjort eller godkänt uppskattningen.";
   @override
   String get schattingNiet =>
       "Inget om dig följer med: appen hämtar bara filen för ditt prisområde, och den är densamma för alla där. Som vid varje förfrågan ser servern din IP-adress (se integritetspolicyn). Vi använder inga betalda data från elbörsen, bara öppna data med licens eller med skriftligt tillstånd.";
@@ -6308,7 +6308,7 @@ final class StringsSv extends Strings {
       ),
       (
         'Plug-in-solceller: håll dig under 800\u00A0W',
-        'Under 800 W med en digital mätare behöver du inte anmäla dem. Med en gammal mätare måste du meddela Fluvius inom 30 dagar.',
+        'Under 800\u00A0W med en digital mätare behöver du inte anmäla dem. Med en gammal mätare måste du meddela Fluvius inom 30 dagar.',
       ),
       (
         'Se din förbrukning i Mijn Fluvius',
@@ -6388,7 +6388,7 @@ final class StringsSv extends Strings {
       ),
       (
         'Plug-in-solceller: el som du skickar ut ger nästan ingenting',
-        'Plug-in-anläggningar får ha upp till 800 W växelriktare och 2\u00A0000 W paneler. Registrera dem i Marktstammdatenregister. El som går ut på nätet ersätts nästan aldrig.',
+        'Plug-in-anläggningar får ha upp till 800\u00A0W växelriktare och 2\u00A0000\u00A0W paneler. Registrera dem i Marktstammdatenregister. El som går ut på nätet ersätts nästan aldrig.',
       ),
       _weetje1,
       (
@@ -6740,7 +6740,7 @@ final class StringsSv extends Strings {
       ),
       (
         'Plug-in-solceller är tillåtna sedan den 27\u00A0augusti 2026',
-        'I England, Skottland och Wales får du använda ett godkänt plug-in-paket på upp till 800 W per bostad. Köp ett komplett paket. Det är ännu inte tillåtet i Nordirland.',
+        'I England, Skottland och Wales får du använda ett godkänt plug-in-paket på upp till 800\u00A0W per bostad. Köp ett komplett paket. Det är ännu inte tillåtet i Nordirland.',
       ),
       (
         'Ingen moms på el till den 31\u00A0mars 2027',
@@ -6887,7 +6887,7 @@ final class StringsSv extends Strings {
       ),
       (
         'Undvik kl. 17\u2060–\u206021 på vintern',
-        'Från den 1 oktober till den 31 mars tar de flesta nätbolag sin högsta tariff från kl. 17:00 till 21:00. Hos Radius är det vintern 2026\u2060–\u206027 cirka 96 øre per kWh mot cirka 11 øre på natten.',
+        'Från den 1 oktober till den 31 mars tar de flesta nätbolag sin högsta tariff från kl. 17:00 till 21:00. Hos Radius är det vintern 2026\u2060–\u206027 cirka 100 øre per kWh mot cirka 11 øre på natten.',
       ),
       (
         'Elskatten är nästan noll 2026 och 2027',
@@ -7883,7 +7883,7 @@ final class StringsSv extends Strings {
   // fixer 50 (r131): no new trial is promised once one has started.
   @override
   String get gratisVoorJouProefAl =>
-      "Du har inga solpaneler och betalar samma pris hela dagen. Då finns det inget att låsa: allt i appen förblir gratis. Om du skaffar paneler, billiga timmar eller timpriser börjar ingen ny kostnadsfri provperiod. Din tidigare provperiod gäller fortfarande.";
+      "Du har inga solpaneler och betalar samma pris hela dagen. Då finns det inget att låsa upp: allt i appen förblir gratis. Om du skaffar paneler, billiga timmar eller timpriser börjar ingen ny kostnadsfri provperiod. Din tidigare provperiod gäller fortfarande.";
 
   // Cluster delta (29 Nov 2026): A-11 H4, a picked file larger than the
   // limit says so.
@@ -8115,7 +8115,7 @@ final class StringsSv extends Strings {
       "Titta i appen för ditt batteri eller din växelriktare. Fyll i procenten som står där.";
   @override
   String get allInZonderNettarief =>
-      "Nätelavgiften från ditt nätbolag kommer till. Appen räknar med den.";
+      "Nätavgiften från ditt nätbolag tillkommer. Appen räknar med den.";
   @override
   String frAchtUren(String duur) =>
       "I Frankrike har en mätare med lågpristimmar 8 sådana timmar per dag. Du fyllde i $duur. Saknas ett block, till exempel på eftermiddagen?";
@@ -8363,7 +8363,7 @@ final class StringsSv extends Strings {
       "Den andra telefonen tog inte emot. Skapa en ny kod.";
   @override
   String get uitnodigingGeenGetal =>
-      "Ser du ingen siffra på den nya telefonen? Tryck då på ”$uitnodigingWeigerKnop”.";
+      "Ser du inget tal på den nya telefonen? Tryck då på ”$uitnodigingWeigerKnop”.";
   @override
   String get uitnodigingBlijvenProberen =>
       "Ingen anslutning. Vi fortsätter att försöka.";

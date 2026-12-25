@@ -208,6 +208,10 @@ void main() {
       expect(second, isNot(first));
       expect(field('backup_sleutels_zin2'), second);
       await t.tap(find.byKey(const ValueKey('backup_sleutels_kopieer')));
+      // No native side in this test: the secret copy falls back to the
+      // ordinary clipboard, one step later.
+      await t.runAsync(
+          () => Future<void>.delayed(const Duration(milliseconds: 50)));
       await t.pump();
       expect(copied, [second]);
       // An own one that is easy to guess.

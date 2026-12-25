@@ -432,7 +432,7 @@ class StringsFr extends Strings {
       'Il est fermé aux nouvelles installations. Activez-le si votre installation en bénéficie encore\u00A0: l’app en tient alors compte.';
   @override
   String get oudeRegelingAlleenGeld =>
-      'Activé\u00A0: l’app ne donne plus de conseil financier, car avec ce dispositif l’heure change peu sur votre facture. Les heures de soleil restent.';
+      'Activé\u00A0: l’app ne donne plus de conseil financier, car avec ce régime l’heure change peu sur votre facture. Les heures de soleil restent.';
   @override
   String get land => 'Pays';
   @override
@@ -976,7 +976,7 @@ class StringsFr extends Strings {
   String zonweek(int n) => n == 0 ? 'Pas encore de cycle au soleil cette semaine' : '$n× au soleil cette semaine';
   @override
   String get huisVol =>
-      'Ce foyer est complet\u00A0: il accepte 8 téléphones. Les anciens téléphones qui n’ont pas été déliés comptent pendant 90 jours. Touchez alors «\u00A0$huisNieuweCode\u00A0» et envoyez le nouveau code aux autres.';
+      'Ce foyer est complet\u00A0: il accepte 8 téléphones. Les anciens téléphones qui n’ont pas été dissociés comptent pendant 90 jours. Touchez alors «\u00A0$huisNieuweCode\u00A0» et envoyez le nouveau code aux autres.';
   // free1 (kFreeOnRequest)
   @override
   String get gratisVragenKnop =>
@@ -1295,7 +1295,7 @@ class StringsFr extends Strings {
       "Non renseigné";
   @override
   String get deAdviesEigenApp =>
-      "Regardez votre propre appli de prix\u00A0; si le prix y est négatif, mieux vaut ne pas injecter.";
+      "Regardez votre propre app de prix\u00A0; si le prix y est négatif, mieux vaut ne pas injecter.";
   @override
   String get gbMeterOpGmt => 'Mon compteur reste à l’heure GMT toute l’année';
   @override
@@ -2914,7 +2914,7 @@ class StringsFr extends Strings {
       "Total aujourd’hui";
   @override
   String get grafiekTotNu =>
-      "Jusqu'à présent";
+      "Jusqu’à présent";
   @override
   String get grafiekNietGemeten =>
       "Non mesuré";
@@ -3166,7 +3166,7 @@ class StringsFr extends Strings {
       "Vous êtes encore en compensation jusqu’en $jaar. D’ici là, l’horaire change peu votre facture. Ensuite\u00A0: $kop.";
   @override
   String tariefTerugSaldeert(int jaar) =>
-      "Vous êtes encore en compensation jusqu’en $jaar. Indiquez, au tarif de rachat, ce que votre fournisseur paie par kWh pour le courant que vous injectez. Cela compte à partir de $jaar. Vous ne savez pas\u00A0? Laissez le champ vide.";
+      "Vous êtes encore en compensation jusqu’en $jaar. Indiquez, dans «\u00A0$tariefTerugKort\u00A0», ce que votre fournisseur paie par kWh pour le courant que vous injectez. Cela compte à partir de $jaar. Vous ne savez pas\u00A0? Laissez le champ vide.";
   @override
   String gebruiktKwh(String kwh) =>
       "${approxStart(withKwh(kwh))} consommés";
@@ -3262,7 +3262,7 @@ class StringsFr extends Strings {
       "L’app ne demande pas votre position. Tapez simplement votre ville.";
   @override
   String get huisgenootStart =>
-      "Quelqu’un du foyer a déjà SunMoment\u00A0? Scannez le code";
+      "Quelqu’un du foyer a déjà SunMoment\u00A0? Scannez ou collez le code";
   @override
   String get huisgenootStartGeen =>
       "Vous êtes relié. Les réglages de votre foyer ne sont pas encore là. Répondez aux questions ici.";
@@ -3340,7 +3340,7 @@ class StringsFr extends Strings {
       "Quelques éléments ne sont pas dans le fichier. Réglez-les ici.";
   @override
   String get nieuweTelefoonHuis =>
-      "Votre foyer était relié\u00A0? Si vous le pouvez encore, déliez d’abord votre ancien téléphone. Reliez ensuite ce téléphone.";
+      "Votre foyer était relié\u00A0? Si vous le pouvez encore, dissociez d’abord votre ancien téléphone. Reliez ensuite ce téléphone.";
   @override
   String get nieuweTelefoonHuisKnop =>
       "Relier ce téléphone";
@@ -3409,7 +3409,7 @@ class StringsFr extends Strings {
       "Oui, ma borne s’en charge elle-même";
   @override
   String warmtepompProgramma(String from, String to) =>
-      "Chauffe-eau\u00A0: réglez le programme d’eau chaude de votre pompe à chaleur sur $from⁠–⁠$to.";
+      "Eau chaude\u00A0: réglez le programme d’eau chaude de votre pompe à chaleur sur $from⁠–⁠$to.";
   @override
   String get warmtepompTemperatuur =>
       "Choisi par l’app\u00A0: un jour avec des prévisions, la température compte. À partir de 18\u00A0°C, l’app ne compte rien\u00A0; en cas de gel, toute la puissance\u00A0; entre les deux, une partie.";
@@ -4081,10 +4081,10 @@ class StringsFr extends Strings {
       "L’app peut maintenant vraiment vous aider. Votre essai gratuit de $dagen jours commence donc aujourd’hui. Vous vouliez juste essayer\u00A0? Remettez vos réglages comme avant sous ${_plural(proberen, one: '$proberen jour', other: '$proberen jours')}, et cet essai ne compte pas. C’est possible une fois.";
   @override
   String avondNachtStil(String van, String tot) =>
-      "Rien n’est planifié entre $van et $tot. Vous ne recevrez donc pas cette notification\u00A0: l’app ne planifie rien la nuit.";
+      "«\u00A0$stilleUrenTitel\u00A0» est activé ($van\u2060–\u2060$tot). Vous ne recevrez donc pas cette notification\u00A0: l’app ne planifie rien la nuit.";
   @override
   String avondNachtBuitenStil(String van, String tot) =>
-      "Rien n’est planifié entre $van et $tot. Cette notification ne vient que pour une nuit bon marché en dehors de ces heures.";
+      "«\u00A0$stilleUrenTitel\u00A0» est activé ($van\u2060–\u2060$tot). Cette notification ne vient que pour une nuit bon marché en dehors de ces heures.";
   @override
   String get stilleUrenAuto => 'Ne vaut pas pour la voiture\u00A0: elle se recharge sans bruit.';
   @override
@@ -4254,7 +4254,7 @@ class StringsFr extends Strings {
       "Journal en tableur (CSV)";
   @override
   String get fooiUitleg =>
-      "Un pourboire aide à payer les serveurs de la météo, des prix de l’électricité et du partage avec les colocataires, ainsi que les frais de développement eux-mêmes, comme GitHub. Ainsi, SunMoment reste sans publicité et sans compte, et gratuit pour qui ne peut pas payer. Le pourboire est facultatif\u00A0: il ne débloque rien de plus dans l’app.";
+      "Un pourboire aide à payer les serveurs de la météo, des prix de l’électricité et du partage avec le foyer, ainsi que les frais de développement eux-mêmes, comme GitHub. Ainsi, SunMoment reste sans publicité et sans compte, et gratuit pour qui ne peut pas payer. Le pourboire est facultatif\u00A0: il ne débloque rien de plus dans l’app.";
   @override
   String fooiKnop(String prijs) =>
       "Pourboire de $prijs";
@@ -4321,7 +4321,7 @@ class StringsFr extends Strings {
       "Que donneraient $watt W sur mon balcon\u00A0?";
   @override
   String get balkonUitleg =>
-      "Un simple essai : vos réglages ne changent pas. L’app compte avec 2 panneaux solaires ordinaires (860 Wc en tout). Choisissez ci-dessous la puissance de votre kit.";
+      "Un simple essai : vos réglages ne changent pas. L’app compte avec 2 panneaux solaires ordinaires (860\u00A0Wc en tout). Choisissez ci-dessous la puissance de votre kit.";
   @override
   String get balkonRechtop =>
       "Vertical (sur la rambarde du balcon)";
@@ -4393,7 +4393,7 @@ class StringsFr extends Strings {
   // Finding 25 (kShareSettingsChoice, off): the switch for the above.
   @override
   String get huisInstellingenDelenAan =>
-      "Partager mes réglages avec mes colocataires";
+      "Partager mes réglages avec mon foyer";
   @override
   String wegVanTot(String van, String tot) =>
       "Absent du $van au $tot";
@@ -4501,7 +4501,7 @@ class StringsFr extends Strings {
       "Envoyez quelques chiffres, après les avoir lus vous-même";
   @override
   String get helpVerbeterenUitleg =>
-      "SunMoment n’a aucun logiciel de pistage. Vous voulez aider\u00A0? Envoyez alors ces chiffres. Vous les voyez ci-dessous, exactement comme ils iront dans le mail. Rien ne part tout seul\u00A0: vous envoyez le mail vous-même, et vous pouvez d’abord supprimer ce que vous voulez.";
+      "SunMoment n’a aucun logiciel de pistage. Vous voulez aider\u00A0? Envoyez alors ces chiffres. Vous les voyez ci-dessous, exactement comme ils iront dans l’e-mail. Rien ne part tout seul\u00A0: vous envoyez l’e-mail vous-même, et vous pouvez d’abord supprimer ce que vous voulez.";
   // end r4-s
 
   // r4-n (review 4, #11): how this language writes an estimate and a
@@ -5105,7 +5105,7 @@ class StringsFr extends Strings {
       'Batterie\u00A0: ${approxKwh(begin)} en début de journée, ${approxKwh(eind)} à la fin.';
   @override
   String ogSomKrap(String reserve) =>
-      '«\u00A0Juste\u00A0» veut dire\u00A0: la batterie descend sous votre réserve (${approxKwh(reserve)}) ou se vide.';
+      '«\u00A0Juste\u00A0» veut dire\u00A0: la batterie finit la journée sous ${approxKwh(reserve)}, ou se vide. L’app garde elle-même cette quantité en réserve.';
   @override
   String get taalLandWijzig => 'Modifier';
   @override
@@ -5596,7 +5596,7 @@ class StringsFr extends Strings {
       'Pour un chalet, un bateau, un camping-car ou une maison avec seulement des panneaux et une batterie. L’app compte alors en kWh et en batterie, pas en argent.';
   @override
   String get ogTitel =>
-      'Autonome et batterie';
+      'Hors réseau et batterie';
   @override
   String ogKort(String kwh, int pct) =>
       'Batterie $kwh\u00A0kWh, ${percent(pct)} utilisable';
@@ -6205,7 +6205,7 @@ class StringsFr extends Strings {
   String feedbackNaar(String email) => 'Notre adresse e-mail\u00A0: $email';
   @override
   String get feedbackUitleg =>
-      'Quelque chose ne va pas, ou une idée\u00A0? Votre message part avec votre propre app de mail ou de messagerie. Écrivez en français, sans souci.';
+      'Quelque chose ne va pas, ou une idée\u00A0? Votre message part avec votre propre app d’e-mail ou de messagerie. Écrivez en français, sans souci.';
   @override
   String feedbackSoort(FeedbackKind k) => switch (k) {
     FeedbackKind.fout => 'Quelque chose ne va pas',
@@ -6220,7 +6220,7 @@ class StringsFr extends Strings {
   String get feedbackTechInfo => 'Joindre les infos techniques';
   @override
   String get feedbackTechUitleg =>
-      'Cela nous aide à corriger les problèmes. Ni nom ni adresse, mais votre lieu et vos réglages\u00A0: vous voyez ci-dessous exactement ce qui est joint. Votre app de messagerie envoie toutefois votre adresse e-mail.';
+      'Cela nous aide à corriger les problèmes. Ni nom ni adresse, mais votre lieu et vos réglages\u00A0: vous voyez ci-dessous exactement ce qui est joint. Votre app d’e-mail envoie toutefois votre adresse e-mail.';
   @override
   String get feedbackVersturen => 'Envoyer';
   @override
@@ -6946,7 +6946,7 @@ class StringsFr extends Strings {
       ),
       (
         'Évitez 17\u2060–\u206021\u00A0h en hiver',
-        'Du 1er\u00A0octobre au 31\u00A0mars, la plupart des gestionnaires de réseau appliquent leur tarif le plus élevé de 17\u00A0h à 21\u00A0h. Chez Radius, c’est environ 96\u00A0øre par kWh à l’hiver 2026\u2060–\u206027, contre environ 11\u00A0øre la nuit.',
+        'Du 1er\u00A0octobre au 31\u00A0mars, la plupart des gestionnaires de réseau appliquent leur tarif le plus élevé de 17\u00A0h à 21\u00A0h. Chez Radius, c’est environ 100\u00A0øre par kWh à l’hiver 2026\u2060–\u206027, contre environ 11\u00A0øre la nuit.',
       ),
       (
         'La taxe sur l’électricité est presque nulle en 2026 et 2027',
@@ -7961,7 +7961,7 @@ class StringsFr extends Strings {
       "Puissance maximale de votre raccordement";
   @override
   String get eigenGrensUitleg =>
-      "Vide = pas de limite. Par exemple votre disjoncteur principal ou la puissance de votre contrat. L’app vous prévient si votre plan dépasse cette limite en tout. Elle ne déplace rien d’elle-même. En kW\u00A0: 3 × 25\u00A0A font environ 17 kW, 1 × 40\u00A0A environ 9 kW, 9 kVA environ 9 kW.";
+      "Vide = pas de limite. Par exemple votre disjoncteur principal ou la puissance de votre contrat. L’app vous prévient si votre plan dépasse cette limite en tout. Elle ne déplace rien d’elle-même. En kW\u00A0: 3 × 25\u00A0A font environ 17 kW, 1 × 40\u00A0A environ 9 kW, 9\u00A0kVA environ 9 kW.";
   @override
   String get eigenGrensIt =>
       "En Italie, la plupart des logements ont 3\u00A0kW\u00A0; le compteur tolère au moins 10\u00A0% de plus, soit environ 3,3\u00A0kW.";
@@ -8159,7 +8159,7 @@ class StringsFr extends Strings {
       "Groupe électrogène\u00A0: inutile ${isToday ? 'aujourd’hui' : 'demain'}. Le soleil remplit la batterie de toute façon.";
   @override
   String ogWeerVoor(String plaats) =>
-      "La météo est celle de $plaats. Vous êtes ailleurs\u00A0? Choisissez le lieu dans les Réglages.";
+      "La météo est celle de $plaats. Vous êtes ailleurs\u00A0? Choisissez le lieu dans les Paramètres.";
   @override
   String panelenMeerDan(int max, String pad) =>
       "Plus de $max\u00A0? Choisissez $max. Dans $pad, ajoutez le reste comme deuxième pan de toit.";
@@ -8192,7 +8192,7 @@ class StringsFr extends Strings {
       "Ça ne correspond pas tout à fait\u00A0?";
   @override
   String timerAndersUitleg(String geen) =>
-      "Votre machine ne propose qu’une heure de départ, comme départ à 10:00\u00A0? Choisissez alors «\u00A0$geen\u00A0» et réglez cette heure vous-même. L’app ne planifie alors que les jours où quelqu’un est à la maison. Votre minuterie ne descend pas aussi bas que l’app l’indique\u00A0? Lancez alors la machine au moment même.";
+      "Votre machine ne propose qu’une heure de départ, comme départ à 10:00\u00A0? Choisissez alors «\u00A0$geen\u00A0» et réglez cette heure vous-même. L’app ne planifie alors que les jours où quelqu’un est à la maison. Votre départ différé ne descend pas aussi bas que l’app l’indique\u00A0? Lancez alors la machine au moment même.";
   @override
   String accuStekkerNietVol(String kwh) =>
       "Votre batterie à brancher ne se remplit pas\u00A0: votre soleil y met ${approxKwh(kwh)}. Ce que vous lancez en journée vient directement de vos panneaux.";
@@ -8311,7 +8311,7 @@ class StringsFr extends Strings {
       "Choisissez une phrase secrète";
   @override
   String get backupSleutelsWaarschuwing =>
-      "Utilisez au moins 10 caractères. Sans cette phrase secrète, vous ne pourrez pas remettre les clés. Nous ne pourrons pas vous aider. Notez-la dans un endroit sûr.";
+      "Utilisez au moins 10 caractères. Sans cette phrase secrète, vous ne pourrez pas restaurer les clés. Nous ne pourrons pas vous aider. Notez-la dans un endroit sûr.";
   @override
   String get backupSleutelsVeld =>
       "Phrase secrète";
@@ -8329,10 +8329,10 @@ class StringsFr extends Strings {
       "Activer";
   @override
   String get backupSleutelsTerugVraag =>
-      "Remettre les clés des appareils\u00A0?";
+      "Restaurer les clés des appareils\u00A0?";
   @override
   String get backupSleutelsTerugUitleg =>
-      "Ce fichier contient vos clés d’appareils, chiffrées. Saisissez votre phrase secrète pour les remettre. Vous passez cette étape\u00A0? Alors vous reconnectez vos appareils.";
+      "Ce fichier contient vos clés d’appareils, chiffrées. Saisissez votre phrase secrète pour les restaurer. Vous passez cette étape\u00A0? Alors vous reconnectez vos appareils.";
   @override
   String get backupSleutelsFout =>
       "Cette phrase secrète n’est pas correcte. Réessayez.";
@@ -8341,10 +8341,10 @@ class StringsFr extends Strings {
       "Passer";
   @override
   String get backupSleutelsKlaar =>
-      "Vos clés d’appareils sont remises.";
+      "Vos clés d’appareils sont restaurées.";
   @override
   String get backupSleutelsMislukt =>
-      "La remise n’a pas marché. Reconnectez vos appareils.";
+      "La restauration n’a pas marché. Reconnectez vos appareils.";
   @override
   String backupSleutelsOpnieuw(String namen) =>
       "Reconnectez-vous à ces appareils\u00A0: $namen.";
@@ -8404,10 +8404,10 @@ class StringsFr extends Strings {
       "Ce fichier contient vos clés d’appareils, chiffrées. Gardez votre phrase secrète à portée de main.";
   @override
   String get nieuweTelefoonSleutels =>
-      "Remettre les clés d’appareils";
+      "Restaurer les clés d’appareils";
   @override
   String get huisMetingenDelenAan =>
-      "Partager mes mesures avec mes colocataires";
+      "Partager mes mesures avec mon foyer";
   @override
   String get uitnodigingGastMislukt =>
       "Ce téléphone n’a pas pu enregistrer la liaison. Demandez un nouveau code.";

@@ -9,12 +9,16 @@ import 'announce.dart';
 /// open, the address goes to the clipboard and a short message says so,
 /// so a source can still be checked.
 ///
-/// Only a web page (https) is handed to the system; anything else (an
-/// address from a server's answer, such as Home Connect's login page) is
+/// Only a web page (https) is handed to the system; anything else is
 /// copied instead. The native side refuses it too; here it is tested.
-Future<void> openOrCopy(BuildContext context, String url) async {
+///
+/// [open] false: never opened, only copied. For an address from a
+/// server's answer that is not on that service's own domain (Home
+/// Connect's login page).
+Future<void> openOrCopy(BuildContext context, String url,
+    {bool open = true}) async {
   final messenger = ScaffoldMessenger.maybeOf(context);
-  if (isWebLink(url) && await openLinkForTest(url)) return;
+  if (open && isWebLink(url) && await openLinkForTest(url)) return;
   await Clipboard.setData(ClipboardData(text: url));
   // Group J (v2): said on an iPhone too: VoiceOver does not read the bar
   // by itself, and the link "did nothing" ([showSaidBar]).

@@ -6905,7 +6905,7 @@ final class StringsNl extends Strings {
       ),
       (
         'Vermijd 17\u2060–\u206021\u00A0uur in de winter',
-        'Van 1 oktober tot 31 maart rekenen de meeste netbedrijven van 17:00 tot 21:00 hun hoogste tarief. Bij Radius is dat in de winter van 2026\u2060–\u206027 zo\'n 96\u00A0øre per kWh, tegen zo\'n 11\u00A0øre \'s nachts.',
+        'Van 1 oktober tot 31 maart rekenen de meeste netbedrijven van 17:00 tot 21:00 hun hoogste tarief. Bij Radius is dat in de winter van 2026\u2060–\u206027 zo\'n 100\u00A0øre per kWh, tegen zo\'n 11\u00A0øre \'s nachts.',
       ),
       (
         'Elektriciteitsbelasting is bijna nul in 2026 en 2027',

@@ -16,7 +16,7 @@
   "boilerZonderPanelenDal": "سخان الماء: دعه يسخّن في ساعاتك الرخيصة ({hours}).",
   "boilerZonderPanelenVenster": "سخان الماء: دعه يسخّن في أرخص الساعات ({window}).",
   "boilerZonderPanelen": "سخان الماء: دعه يسخّن في أرخص الساعات.",
-  "boilerVoetZonderPanelen": "لا تضبط سخان الماء على أقل من ⁦60 °C⁩.",
+  "boilerVoetZonderPanelen": "لا تضبط سخان الماء على أقل من ⁦60 °C⁩.",
   "pHerinneringMislukt": "تعذّر ضبط التذكير. حاول مرة أخرى.",
   "vMeldingVervallen": "تغيّر وقت البدء: أُلغي الإشعار المحدد الساعة {tijd}.",
   "pHeroAllesGeregeld": "كل شيء جاهز لليوم.",
@@ -285,7 +285,7 @@
   "besparingOudeZonderBedrag": "مع {scheme} تساوي الكهرباء التي تصدّرها تقريبًا قيمة الكهرباء التي تستخدمها بنفسك. التوقيت يهمّ حينها للشمس أساسًا، لا لمالك. تبقى أوقات الشمس كما هي.",
   "oudeRegelingVraag": "هل ما زلت على النظام القديم ({scheme})؟",
   "oudeRegelingUitleg": "إنه مغلق أمام الأنظمة الجديدة. فعّل هذا إذا كان نظامك لا يزال مشمولًا به: عندها يحسب التطبيق على أساسه.",
-  "oudeRegelingAlleenGeld": "مفعّل: لا يقدّم التطبيق نصائح مالية بعد الآن، لأن الوقت لا يغيّر فاتورتك كثيراً مع هذا النظام. تبقى ساعات الشمس.",
+  "oudeRegelingAlleenGeld": "مفعّل: لا يقدّم التطبيق نصائح مالية بعد الآن، لأن الوقت لا يغيّر فاتورتك كثيرًا مع هذا النظام. تبقى ساعات الشمس.",
   "besparingModel": "",
   "@besparingModel": {
     "x-dart-only": true,
@@ -609,7 +609,7 @@
   "@auto2Advies": {
     "x-dart-only": true,
     "x-dart-reason": "call to _ltr",
-    "x-dart": "String auto2Advies(String from, String to, int amps, String kwh) =>\n      'السيارة الثانية: اضبط تيار الشحن على ${_ltr('$amps\\u00A0A')}، من $from إلى $to. نحو ${_ltr('$kwh kWh')} من سطحك.';"
+    "x-dart": "String auto2Advies(String from, String to, int amps, String kwh) =>\n      'السيارة الثانية: اضبط تيار الشحن على ${_ltr('$amps\\u00A0A')}، من $from إلى $to. نحو ${_ltr('$kwh\\u00A0kWh')} من سطحك.';"
   },
   "qAuto2NietThuis": "",
   "@qAuto2NietThuis": {
@@ -1205,7 +1205,7 @@
   "geldTerugIos": "غير راضٍ؟ يمكنك أن تطلب استرداد مالك من Apple: reportaproblem.apple.com",
   "widgetProefNietGestart": "لم تبدأ الفترة التجريبية بعد · افتح SunMoment",
   "koppelTitelProef": "اربط عدّادك أو العاكس (تجريبي)",
-  "koppelProefUitleg": "جديد: التطبيق يقرأ فقط، داخل شبكة Wi-Fi الخاصة بك. تقرير الاختبار يساعدنا.",
+  "koppelProefUitleg": "جديد: التطبيق يقرأ فقط، داخل شبكة الواي فاي الخاصة بك. تقرير الاختبار يساعدنا.",
   "koppelStuurVerslag": "أرسل تقرير الاختبار",
   "koppelVerslagVraag": "نجح الأمر. هل تريد مساعدتنا؟ أرسل تقرير الاختبار القصير. لا يحتوي على عنوان أو رقم تسلسلي.",
   "verdictGeschat": "{oordeel} (تقديري)",
@@ -1243,7 +1243,12 @@
   "liveMinderZon": "الألواح تنتج الآن أقل من المتوقع.",
   "liveOmvormerStoring": "العاكس لديك يبلّغ عن عطل. انظر في تطبيقه الخاص أو اتصل بالفني الذي ركّبه.",
   "batterijCheckVraag": "ماذا ستفعل بطارية منزلية؟",
-  "batterijCheckUitkomst": "مع بطارية سعتها {size} كيلوواط ساعة: نحو {low}–{high} كيلوواط ساعة يوميًا من البطارية لبيتك خلال الأيام الـ{n} القادمة.",
+  "batterijCheckUitkomst": "",
+  "@batterijCheckUitkomst": {
+    "x-dart-only": true,
+    "x-dart-reason": "call to _ltr",
+    "x-dart": "String batterijCheckUitkomst(String size, String low, String high, int n) =>\n      \"مع بطارية سعتها $size كيلوواط ساعة: نحو ${_ltr('$low–$high')} كيلوواط ساعة يوميًا من البطارية لبيتك خلال الأيام الـ$n القادمة.\";"
+  },
   "batterijCheckGeen": "في الأيام القادمة يبقى القليل جدًا من الشمس لشحن بطارية.",
   "batterijCheckUitleg": "تقدير من توقعات الطقس والاستهلاك الذي يحسب به التطبيق (90٪ قابلة للاستخدام، كفاءة 89٪). ليس نصيحة بالشراء، ولا يقول شيئًا عن مدة استرداد التكلفة.",
   "autoKmKnop": "من الكيلومترات",
@@ -1256,7 +1261,7 @@
   "voorbeeldRegel": "{name}: شغّلها الساعة {at}",
   "voorbeeldUitleg": "هكذا تبدو شاشة اليوم. بعد الإعداد يحسب التطبيق بمكانك وألواحك وأجهزتك. لا تظهر المبالغ إلا ببياناتك أنت.",
   "stekkerTitel": "قابس ذكي (Shelly)",
-  "stekkerUitleg": "شغّل جهازًا بقابس Shelly على شبكة wifi الخاصة بك. فقط عندما تضغط الزر، وليس من تلقاء نفسه أبدًا. ليس للمجفف. لا تشغّل جهازًا إلا إذا كان ذلك آمنًا. يعمل فقط مع جهاز يكمل البرنامج الذي اخترته بنفسه بعد انقطاع الكهرباء. جرّب ذلك أولًا.",
+  "stekkerUitleg": "شغّل جهازًا بقابس Shelly على شبكة الواي فاي الخاصة بك. فقط عندما تضغط الزر، وليس من تلقاء نفسه أبدًا. ليس للمجفف. لا تشغّل جهازًا إلا إذا كان ذلك آمنًا. يعمل فقط مع جهاز يكمل البرنامج الذي اخترته بنفسه بعد انقطاع الكهرباء. جرّب ذلك أولًا.",
   "stekkerAdres": "عنوان القابس لـ{name}",
   "stekkerKnop": "شغّل عبر القابس",
   "stekkerFout": "لم يستجب القابس. شغّل الجهاز بنفسك.",
@@ -1373,7 +1378,7 @@
   "koppelSunEnergyXtLokaal": "من المفيد أن تعرف: ما دام الوضع المحلي مشغّلًا، لن تستطيع التحكم في البطارية من تطبيق SunEnergyXT. إذا أوقفت الوضع المحلي مرة أخرى، تستطيع ذلك من جديد، لكن عندها لا يستطيع هذا التطبيق قراءة البطارية.",
   "koppelStapMennekes": "اطلب من المركِّب تشغيل خادم Modbus TCP لأنظمة إدارة الطاقة في شاحنك. اكتب هنا عنوان IP لشاحنك. يعمل مع AMTRON 4You 500 و4Business 700. التطبيق يقرأ فقط.",
   "koppelWaaromMennekes": "حسب الدليل المختصر من MENNEKES، لا يجوز تشغيل خادم Modbus TCP في الشاحن إلا لكهربائي مختص. لهذا تطلب ذلك من المركِّب.",
-  "koppelStapSolarAssistant": "تحتاج واجهة API المحلية في SolarAssistant إلى كلمة مرور محلية: عيّنها في «Configuration ← Configure local access». اكتب هنا عنوان IP لجهاز SolarAssistant والصق أدناه رمز وصول من جهاز SolarAssistant. التطبيق يقرأ فقط.",
+  "koppelStapSolarAssistant": "تحتاج واجهة API المحلية في SolarAssistant إلى كلمة مرور محلية: عيّنها في «Configuration → Configure local access». اكتب هنا عنوان IP لجهاز SolarAssistant والصق أدناه رمز وصول من جهاز SolarAssistant. التطبيق يقرأ فقط.",
   "koppelStapSunStrong": "اكتب هنا عنوان IP لجهاز PVS5 أو PVS6؛ ستجده في الراوتر. اكتب أدناه الرقم التسلسلي لجهاز PVS؛ تجده في تطبيق SunStrong Connect أو على الملصق. يلزم برنامج ثابت 2025.06 أو أحدث في PVS6، و2025.11 أو أحدث في PVS5. التطبيق يقرأ فقط.",
   "koppelWaaromSunStrong": "تشتق SunStrong كلمة مرور واجهة API المحلية لجهاز PVS من رقمه التسلسلي. يحسبها التطبيق بنفسه من الرقم التسلسلي ولا يعرضها أبدًا. تبقى كلمة المرور هذه فقط على هذا الهاتف، في مخزنه الآمن؛ أما الرقم التسلسلي فلا.",
   "koppelStapBosch": "يعمل مع K 40 RF (MX400) من Bosch وBuderus وIVT، برنامج ثابت 15.00.01 أو أحدث. اكتب هنا عنوان IP للبوابة؛ ستجده في الراوتر. اكتب أدناه Login وPass من ملصق البوابة. اضغط معًا لمدة ثانية واحدة على زرّي WLAN وWireless في البوابة (تومض الأضواء بالأزرق) ثم اضغط على اختبار خلال 5 دقائق. التطبيق يقرأ فقط.",
@@ -1467,7 +1472,7 @@
   "koppelTestBezig": "جارٍ الاختبار…",
   "koppelNietOpIphone": "هذه العلامة لا تعمل على iPhone بعد. لا يقرؤها التطبيق هنا.",
   "koppelIntroCloud": "اربط عدّادك أو عاكسك أو بطاريتك أو شاحن سيارتك أو مضخة الحرارة. عندها يعرض التطبيق ما تنتجه وتستهلكه فعلًا الآن. التطبيق يقرأ فقط: معظم العلامات داخل الواي فاي عندك، وبعضها عبر الإنترنت بمفتاحك الخاص.",
-  "koppelProefUitlegCloud": "جديد: التطبيق يقرأ فقط، داخل شبكة Wi-Fi الخاصة بك أو عبر الإنترنت بمفتاحك الخاص. تقرير الاختبار يساعدنا.",
+  "koppelProefUitlegCloud": "جديد: التطبيق يقرأ فقط، داخل شبكة الواي فاي الخاصة بك أو عبر الإنترنت بمفتاحك الخاص. تقرير الاختبار يساعدنا.",
   "koppelSerienummerKort": "اكتب الرقم التسلسلي الكامل لجهاز PVS كما على الملصق.",
   "koppelGekoppeldKort": "مربوط",
   "koppelGeluktWatt": "",
@@ -1561,7 +1566,7 @@
   "amKoppelBezet": "الجهاز يستجيب، لكن تطبيقات أخرى تقرؤه الآن. حاول مرة أخرى بعد دقيقة.",
   "amKoppelMeterPin": "لا يتلقى WattWächter بعد أي قدرة من عدّادك. هل هو على المنفذ البصري للعدّاد؟ إن لم يُعطِ شيئًا بعد، فافتح أولًا رمز PIN لعدّادك.",
   "amKoppelEsphomeNamen": "لا يحتوي قارئ ESPHome لديك على مستشعرات باسم «Power Consumed» و«Power Produced». يقرأ التطبيق هذين الاسمين فقط، كما هما في SlimmeLezer.",
-  "amKoppelLocalNaam": "ألا ينجح الاسم؟ اكتب إذن عنوان IP؛ تجده في جهاز التوجيه لديك.",
+  "amKoppelLocalNaam": "ألا ينجح الاسم؟ اكتب إذن عنوان IP؛ تجده في الراوتر لديك.",
   "amKoppelShellyGeenEm": "لا يحتوي جهاز Shelly هذا على عدّاد طاقة يقرؤه التطبيق. يقرأ التطبيق Shelly Pro 3EM أو Pro EM أو EM Gen3.",
   "amKoppelGeenMeterData": "الجهاز يستجيب، لكنه لا يتلقى الآن بيانات من عدّادك. هل هو موصول جيدًا بمنفذ العدّاد؟ حاول مرة أخرى بعد دقيقة.",
   "amKoppelHaGeenSensoren": "يستجيب Home Assistant، لكن لوحة الطاقة لديك لا تعرف بعد الشبكة أو الألواح أو البطارية. اضبطها هناك ثم اضغط على اختبار مرة أخرى.",
@@ -1580,13 +1585,13 @@
   "hcGekoppeld": "تم الربط مع Home Connect.",
   "hcGeenMachines": "لا يعرض Home Connect أي غسالة أو مجفف أو غسالة صحون.",
   "hcKiesMachine": "أي جهاز هذا؟",
-  "hcNietGekozen": "لم يُختر بعد. انقر للاختيار.",
+  "hcNietGekozen": "لم يُختر بعد. اضغط للاختيار.",
   "hcOntkoppelVraag": "يُحذف مفتاح Home Connect من هذا الهاتف. لن تلاحظ أجهزتك شيئًا. يبقى الإذن الذي منحته قائمًا لدى Home Connect إلى أن تسحبه هناك.",
   "hcKlaarOm": "ينتهي عند {tijd} (حسب جهازك)",
   "hcStartOm": "يبدأ عند {tijd} (حسب جهازك)",
   "hcNaAdvies": "هذا بعد النصيحة بـ {duur}.",
   "hcVoorAdvies": "هذا قبل النصيحة بـ {duur}.",
-  "hcZoalsAdvies": "هذا هو النصيحة تمامًا.",
+  "hcZoalsAdvies": "هذه هي النصيحة تمامًا.",
   "hcGeenEindtijd": "ليس لجهازك وقت انتهاء بعد.",
   "hcZetEindtijd": "اضبط وقت الانتهاء على {tijd}",
   "hcZetStarttijd": "اضبط وقت البدء على {tijd}",
@@ -1632,11 +1637,26 @@
     "x-dart-reason": "call to _ltr",
     "x-dart": "String livePanelen(String kw) =>\n      \"ألواحك تعطي الآن ${_ltr('$kw\\u00A0kW')}.\";"
   },
-  "liveAutoLaadt": "سيارتك تُشحن الآن بقدرة {kw} kW.",
-  "liveAutosLaden": "سياراتك تُشحن الآن معًا بقدرة {kw} kW.",
+  "liveAutoLaadt": "",
+  "@liveAutoLaadt": {
+    "x-dart-only": true,
+    "x-dart-reason": "call to _ltr",
+    "x-dart": "String liveAutoLaadt(String kw) =>\n      \"سيارتك تُشحن الآن بقدرة ${_ltr('$kw\\u00A0kW')}.\";"
+  },
+  "liveAutosLaden": "",
+  "@liveAutosLaden": {
+    "x-dart-only": true,
+    "x-dart-reason": "call to _ltr",
+    "x-dart": "String liveAutosLaden(String kw) =>\n      \"سياراتك تُشحن الآن معًا بقدرة ${_ltr('$kw\\u00A0kW')}.\";"
+  },
   "liveAutoDuurUur": "هذا الشحن يأتي الآن من الشبكة، في ساعة غالية.",
   "liveWachtAlsHetKan": "الألواح تنتج الآن أقل بكثير من المتوقع. انتظر إن أمكن.",
-  "warmtepompNuGemeten": "المقيس الآن: {kw} kW.",
+  "warmtepompNuGemeten": "",
+  "@warmtepompNuGemeten": {
+    "x-dart-only": true,
+    "x-dart-reason": "call to _ltr",
+    "x-dart": "String warmtepompNuGemeten(String kw) =>\n      \"المقيس الآن: ${_ltr('$kw\\u00A0kW')}.\";"
+  },
   "liveBatterij": "",
   "@liveBatterij": {
     "x-dart-only": true,
@@ -1906,7 +1926,12 @@
     "x-dart": "String get gratisTot24Kwh =>\n      'في هذه الساعات، المجاني هو ${_ltr('24\\u00A0kWh')} في اليوم على الأكثر. وما يزيد على ذلك تدفع عنه أرخص سعر في الساعات الأخرى. راجع عقدك.';"
   },
   "eersteWeekSaldeert": "ما زال لديك صافي القياس حتى {jaar}. حتى ذلك الحين لا يغيّر التوقيت فاتورتك كثيرًا. بعد ذلك: {kop}.",
-  "tariefTerugSaldeert": "ما زال لديك صافي القياس حتى {jaar}. اكتب في خانة المقابل ما يدفعه مورّدك لكل كيلوواط ساعة تصدّره إلى الشبكة. يُحتسب ذلك ابتداءً من {jaar}. لا تعرف؟ اترك الخانة فارغة.",
+  "tariefTerugSaldeert": "",
+  "@tariefTerugSaldeert": {
+    "x-dart-only": true,
+    "x-dart-reason": "$tariefTerugKort is not a simple parameter",
+    "x-dart": "String tariefTerugSaldeert(int jaar) =>\n      \"ما زال لديك صافي القياس حتى $jaar. اكتب في خانة «$tariefTerugKort» ما يدفعه مورّدك لكل كيلوواط ساعة تصدّره إلى الشبكة. يُحتسب ذلك ابتداءً من $jaar. لا تعرف؟ اترك الخانة فارغة.\";"
+  },
   "gebruiktKwh": "",
   "@gebruiktKwh": {
     "x-dart-only": true,
@@ -1965,7 +1990,7 @@
   "@proefStartIosLater": {
     "x-dart-only": true,
     "x-dart-reason": "call to proefStartKnop",
-    "x-dart": "String proefStartIosLater(int dagen) =>\n      \"على iPhone و iPad تبدأ الفترة التجريبية بنفسك، بزر «${proefStartKnop(dagen)}» في $instellingen ← $volledigTitel. لا يُدفع أي شيء تلقائيًا أبدًا.\";"
+    "x-dart": "String proefStartIosLater(int dagen) =>\n      \"على iPhone وiPad تبدأ الفترة التجريبية بنفسك، بزر «${proefStartKnop(dagen)}» في $instellingen ← $volledigTitel. لا يُدفع أي شيء تلقائيًا أبدًا.\";"
   },
   "geldTerugAndroid": "",
   "@geldTerugAndroid": {
@@ -1976,7 +2001,7 @@
   "bekijkVolledig": "اعرض النسخة الكاملة",
   "typJePlaats": "اكتب اسم مدينتك",
   "geenGpsRegel": "لا يطلب التطبيق موقعك. اكتب اسم مدينتك فقط.",
-  "huisgenootStart": "هل يستخدم أحد أهل بيتك SunMoment بالفعل؟ امسح الرمز",
+  "huisgenootStart": "هل يستخدم أحد أهل بيتك SunMoment بالفعل؟ امسح الرمز أو الصقه",
   "huisgenootStartGeen": "تم الربط. إعدادات أهل بيتك لم تصل بعد. أجب عن الأسئلة هنا.",
   "huisgenootStartOffline": "لا يوجد إنترنت. حاول مرة أخرى لاحقًا، أو أجب عن الأسئلة بنفسك.",
   "herinnerMeOm": "ذكّرني الساعة {tijd}",
@@ -2600,8 +2625,18 @@
     "x-dart-reason": "call to _ayyam",
     "x-dart": "String proefBegonnenTekst(int dagen, int proberen) =>\n      'يمكن للتطبيق الآن أن يساعدك فعلًا. لذلك تبدأ اليوم فترتك التجريبية المجانية لمدة ${_ayyam(dagen, gen: true)}. هل كانت مجرد تجربة؟ أعد إعداداتك كما كانت خلال ${_ayyam(proberen, gen: true)}، فلا تُحسب هذه الفترة التجريبية. يمكن ذلك مرة واحدة.';"
   },
-  "avondNachtStil": "لا يُخطط لشيء بين {van} و{tot}. لذلك لا يصل هذا الإشعار: لا يخطط التطبيق حينها لشيء في الليل.",
-  "avondNachtBuitenStil": "لا يُخطط لشيء بين {van} و{tot}. يصل هذا الإشعار فقط لليلة رخيصة خارج هذه الساعات.",
+  "avondNachtStil": "",
+  "@avondNachtStil": {
+    "x-dart-only": true,
+    "x-dart-reason": "$stilleUrenTitel is not a simple parameter",
+    "x-dart": "String avondNachtStil(String van, String tot) =>\n      '«$stilleUrenTitel» مفعّل (${_ltr('$van\\u2060–\\u2060$tot')}). لذلك لا يصل هذا الإشعار: لا يخطط التطبيق حينها لشيء في الليل.';"
+  },
+  "avondNachtBuitenStil": "",
+  "@avondNachtBuitenStil": {
+    "x-dart-only": true,
+    "x-dart-reason": "$stilleUrenTitel is not a simple parameter",
+    "x-dart": "String avondNachtBuitenStil(String van, String tot) =>\n      '«$stilleUrenTitel» مفعّل (${_ltr('$van\\u2060–\\u2060$tot')}). يصل هذا الإشعار فقط لليلة رخيصة خارج هذه الساعات.';"
+  },
   "stilleUrenAuto": "لا ينطبق على السيارة: فهي تشحن بهدوء.",
   "autoBoilerWarmtepompTitel": "السيارة وسخان الماء والمضخة الحرارية",
   "warmtepompRegel": "",
@@ -2697,7 +2732,7 @@
   "@allInVoorbeeld": {
     "x-dart-only": true,
     "x-dart-reason": "call to _ltr",
-    "x-dart": "String allInVoorbeeld(String beurs, String prijs) =>\n      \"مثال: عند سعر بورصة قدره ${_ltr(beurs)} لكل kWh تدفع ${_ltr(prijs)} لكل kWh.\";"
+    "x-dart": "String allInVoorbeeld(String beurs, String prijs) =>\n      \"مثال: عند سعر في سوق الكهرباء قدره ${_ltr(beurs)} لكل kWh تدفع ${_ltr(prijs)} لكل kWh.\";"
   },
   "beurtKost": "",
   "@beurtKost": {
@@ -2766,7 +2801,7 @@
   "huisInstellingenKlaar": "تم أخذ الإعدادات",
   "huisInstellingenFout": "لم ينجح ذلك. حاول مرة أخرى لاحقًا.",
   "huisInstellingenDelen": "يحصل أهل بيتك أيضًا على مكانك وسطحك وأجهزتك ومؤقتاتك وعقدك وأسعارك وسيارتك، مشفّرة، ليأخذوها إن أرادوا. لا يحدث ذلك من تلقاء نفسه أبدًا. يرون أيضًا اسم هذا الهاتف.",
-  "huisInstellingenDelenAan": "مشاركة إعداداتي مع أفراد المنزل",
+  "huisInstellingenDelenAan": "مشاركة إعداداتي مع أهل البيت",
   "wegVanTot": "خارج البيت من {van} حتى {tot} ضمنًا",
   "wegVandaag": "",
   "@wegVandaag": {
@@ -2894,7 +2929,7 @@
   "@gratisVoorJou": {
     "x-dart-only": true,
     "x-dart-reason": "parameter zelf (bool)",
-    "x-dart": "String gratisVoorJou(int dagen, {bool zelf = false}) => zelf\n      ? \"ليست لديك ألواح شمسية وتدفع السعر نفسه طوال اليوم. إذن لا يوجد ما يُقفل: كل ما في التطبيق يبقى مجانيًا. إذا أضفت ألواحًا أو ساعات رخيصة أو أسعارًا بالساعة، يمكنك أن تبدأ بنفسك من هنا الفترة التجريبية المجانية لمدة ${_ayyam(dagen, gen: true)}.\"\n      : \"ليست لديك ألواح شمسية وتدفع السعر نفسه طوال اليوم. إذن لا يوجد ما يُقفل: كل ما في التطبيق يبقى مجانيًا. إذا أضفت ألواحًا أو ساعات رخيصة أو أسعارًا بالساعة، تبدأ عندها الفترة التجريبية المجانية لمدة ${_ayyam(dagen, gen: true)}.\";"
+    "x-dart": "String gratisVoorJou(int dagen, {bool zelf = false}) => zelf\n      ? \"ليست لديك ألواح شمسية وتدفع السعر نفسه طوال اليوم. إذن لا يوجد ما يحتاج إلى فتح: كل ما في التطبيق يبقى مجانيًا. إذا أضفت ألواحًا أو ساعات رخيصة أو أسعارًا بالساعة، يمكنك أن تبدأ بنفسك من هنا الفترة التجريبية المجانية لمدة ${_ayyam(dagen, gen: true)}.\"\n      : \"ليست لديك ألواح شمسية وتدفع السعر نفسه طوال اليوم. إذن لا يوجد ما يحتاج إلى فتح: كل ما في التطبيق يبقى مجانيًا. إذا أضفت ألواحًا أو ساعات رخيصة أو أسعارًا بالساعة، تبدأ عندها الفترة التجريبية المجانية لمدة ${_ayyam(dagen, gen: true)}.\";"
   },
   "koopMens": "شراؤك يغطي تكاليف توقعات الطقس، ويُبقي التطبيق بلا إعلانات وبلا حساب في SunMoment.",
   "vergelijkEenUitleg": "تدفع السعر نفسه طوال اليوم. هل يوفّر لك عقد بساعات رخيصة المال؟ أدخل أسعار عرض وجدته بنفسك.",
@@ -3291,7 +3326,7 @@
   "@ogSomKrap": {
     "x-dart-only": true,
     "x-dart-reason": "call to _kwh",
-    "x-dart": "String ogSomKrap(String reserve) =>\n      '«ضيّق» يعني: تنزل البطارية تحت احتياطك (${_kwh(reserve)}) أو تفرغ.';"
+    "x-dart": "String ogSomKrap(String reserve) =>\n      '«ضيّق» يعني: تكون البطارية في آخر اليوم تحت الاحتياط (${_kwh(reserve)}) أو تفرغ. هذا الاحتياط يبقيه التطبيق نفسه.';"
   },
   "taalLandWijzig": "تغيير",
   "beveiligingMail": "مشكلة أمنية؟ راسلنا بالبريد الإلكتروني.",
@@ -4584,7 +4619,12 @@
   "netbedrijfVerhuisd": "لقد انتقلت. ربما تغيّرت شركة الشبكة لديك الآن.",
   "autoFaseUitleg": "المهم هو طريقة شحن سيارتك، وليس توصيل منزلك. لا تعرف؟ اختر طورًا واحدًا.",
   "ampUitleg": "تجد هذا في التطبيق أو على لوحة بيانات الشاحن. وإذا كانت سيارتك تشحن بتيار أقل، فاختر ما تتحمّله السيارة.",
-  "autoGemeten": "قاسه شاحن السيارة: {kw} kW.",
+  "autoGemeten": "",
+  "@autoGemeten": {
+    "x-dart-only": true,
+    "x-dart-reason": "call to _ltr",
+    "x-dart": "String autoGemeten(String kw) =>\n      \"قاسه شاحن السيارة: ${_ltr('$kw\\u00A0kW')}.\";"
+  },
   "autoGemetenOvernemen": "استخدام هذه القيمة",
   "autoZelfUitleg": "عندها لا يعطي التطبيق أوقات شحن لسيارتك.",
   "autoOp1FaseStroom": "",
@@ -4639,7 +4679,7 @@
   },
   "vergelijkGoedkoopHoger": "السعر في الساعات الرخيصة أعلى من السعر في الساعات الغالية. هل هذا صحيح؟",
   "somTipDoeIk": "تُحسب النصيحة بمجرد أن تضغط على «{doeIk}».",
-  "gratisVoorJouProefAl": "ليست لديك ألواح شمسية وتدفع السعر نفسه طوال اليوم. إذن لا يوجد ما يُقفل: كل ما في التطبيق يبقى مجانيًا. إذا أضفت ألواحًا أو ساعات رخيصة أو أسعارًا بالساعة، فلن تبدأ فترة تجريبية مجانية جديدة. تبقى فترتك التجريبية السابقة سارية.",
+  "gratisVoorJouProefAl": "ليست لديك ألواح شمسية وتدفع السعر نفسه طوال اليوم. إذن لا يوجد ما يحتاج إلى فتح: كل ما في التطبيق يبقى مجانيًا. إذا أضفت ألواحًا أو ساعات رخيصة أو أسعارًا بالساعة، فلن تبدأ فترة تجريبية مجانية جديدة. تبقى فترتك التجريبية السابقة سارية.",
   "verhuisFoutTeGroot": "هذا الملف كبير جدًا. ملف SunMoment أصغر بكثير. اختر الملف الذي أنشأه هاتفك القديم.",
   "bronnenData": "الأماكن: GeoNames (CC BY 4.0). منحنيات استهلاك الأجهزة: REFIT، University of Strathclyde (CC BY 4.0). السنة الشمسية لكل مكان: PVGIS، © الاتحاد الأوروبي. عدّل التطبيق هذه البيانات.",
   "terugleverGrensUitlegPlan": "فارغ = بلا حد. يعرفه مشغّل الشبكة أو المركّب. عندها يضع التطبيق الأجهزة الثقيلة غالبًا في الساعات التي تتجاوز فيها شمسك هذا الحد.",
@@ -4817,7 +4857,7 @@
   "onlineRegelsVerlopen": "انتهت صلاحية قائمة القواعد المسحوبة في {datum}. لا يزال التطبيق يستخدمها، لكنه لم يتمكن من الحصول على قائمة أحدث.",
   "verhuisSleutelsInBestand": "في هذا الملف مفاتيح أجهزتك، مشفّرة. أبقِ عبارة المرور في متناول يدك.",
   "nieuweTelefoonSleutels": "استرجاع مفاتيح الأجهزة",
-  "huisMetingenDelenAan": "مشاركة قياساتي مع أفراد المنزل",
+  "huisMetingenDelenAan": "مشاركة قياساتي مع أهل البيت",
   "uitnodigingGastMislukt": "تعذّر على هذا الهاتف حفظ الربط. اطلب رمزًا جديدًا.",
   "uitnodigingWachtOvername": "في انتظار أن يستلمه الهاتف الآخر…",
   "uitnodigingNietOvergenomen": "لم يستلمه الهاتف الآخر. أنشئ رمزًا جديدًا.",

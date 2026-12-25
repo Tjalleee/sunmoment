@@ -101,6 +101,7 @@ void main() {
     legalChangeNoticeEnabled = kLegalChangeNotice;
     debugWhatsNewHousemates = null;
     debugWhatsNewBuildName = null;
+    debugWhatsNewSeenBefore = null;
     deviceLinkOn = kDeviceLink;
     chartsEnabled = kCharts;
     backupSecretsOn = kBackupSecrets;
@@ -108,8 +109,10 @@ void main() {
     useLanguage(AppLanguage.nl);
   });
 
-  test('the card is for 1.0.33, and what it tells is on in the release', () {
-    expect(kWhatsNewVersion, '1.0.33');
+  test('the news of 1.0.33 is still told, and it is on in the release', () {
+    // The card of the next version repeats it for a phone that did not see
+    // it (test/whats_new_1034_test.dart).
+    expect(kWhatsNewPrevious, '1.0.33');
     expect(kDeviceLinkForAll, isTrue);
     expect(kCharts, isTrue);
     expect(kSafePairForAll, isTrue);

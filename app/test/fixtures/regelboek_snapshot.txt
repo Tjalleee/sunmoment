@@ -24,7 +24,7 @@ world TH: gap 1.0..2.5 THB | old - | plug 800
 world SG: gap 0.06..0.1 SGD | old - | plug 800
 world BG: gap 0.08..0.1 EUR | old - | plug 800
 world SK: gap 0.11..0.19 EUR | old - | plug 800
-world MD: gap 0.4..1.5 MDL | old contorizare netă | plug 800
+world MD: gap 0.03..2.3 MDL | old contorizare netă | plug 800
 world BR: gap 0.1..0.2 BRL | old GD I, compensação integral até 2045 para pedidos antes de 7/1/2023 | plug 800
 world CL: gap 90.0..130.0 CLP | old - | plug 800
 world PE: gap 0.6..0.72 PEN | old - | plug 800
@@ -277,7 +277,7 @@ world TH: gap 1.0..2.5 THB | old - | plug 800
 world SG: gap 0.06..0.1 SGD | old - | plug 800
 world BG: gap 0.08..0.1 EUR | old - | plug 800
 world SK: gap 0.11..0.19 EUR | old - | plug 800
-world MD: gap 0.4..1.5 MDL | old contorizare netă | plug 800
+world MD: gap 0.03..2.3 MDL | old contorizare netă | plug 800
 world BR: gap 0.1..0.2 BRL | old GD I, compensação integral até 2045 para pedidos antes de 7/1/2023 | plug 800
 world CL: gap 90.0..130.0 CLP | old - | plug 800
 world PE: gap 0.6..0.72 PEN | old - | plug 800
@@ -530,7 +530,7 @@ world TH: gap 1.0..2.5 THB | old - | plug 800
 world SG: gap 0.06..0.1 SGD | old - | plug 800
 world BG: gap 0.08..0.1 EUR | old - | plug 800
 world SK: gap 0.11..0.19 EUR | old - | plug 800
-world MD: gap 0.4..1.5 MDL | old contorizare netă | plug 800
+world MD: gap 0.03..2.3 MDL | old contorizare netă | plug 800
 world BR: gap 0.11..0.27 BRL | old GD I, compensação integral até 2045 para pedidos antes de 7/1/2023 | plug 800
 world CL: gap 90.0..130.0 CLP | old - | plug 800
 world PE: gap 0.6..0.72 PEN | old - | plug 800
@@ -634,8 +634,8 @@ world MY-12: gap - | old - | nets true | plug 800
 world MY-13: gap - | old - | nets false | plug 800
 world MY-14: gap 0.15..0.2 MYR | old NEM | nets false | plug 800
 world US-AK: gap - | old - | nets true | plug 800
-town Las Vegas (Nevada): gap - | old - | nets true | peak dailyPeaks | zone-netting false
-town Henderson, NV: gap - | old - | nets true | peak dailyPeaks | zone-netting false
+town Las Vegas (Nevada): gap - | old - | nets true | peak - | zone-netting false
+town Henderson, NV: gap - | old - | nets true | peak - | zone-netting false
 town Paradise, NV: gap - | old - | nets false | peak - | zone-netting false
 town Reno: gap - | old - | nets false | peak - | zone-netting false
 town Kelowna: gap - | old - | nets true | peak - | zone-netting false
@@ -780,7 +780,7 @@ world TH: gap 1.0..2.5 THB | old - | plug 800
 world SG: gap 0.06..0.1 SGD | old - | plug 800
 world BG: gap 0.08..0.1 EUR | old - | plug 800
 world SK: gap 0.11..0.19 EUR | old - | plug 800
-world MD: gap 0.4..1.5 MDL | old contorizare netă | plug 800
+world MD: gap 0.03..2.3 MDL | old contorizare netă | plug 800
 world BR: gap 0.11..0.27 BRL | old GD I, compensação integral até 2045 para pedidos antes de 7/1/2023 | plug 800
 world CL: gap 90.0..130.0 CLP | old - | plug 800
 world PE: gap 0.6..0.72 PEN | old - | plug 800
@@ -1030,7 +1030,7 @@ world TH: gap 1.0..2.5 THB | old - | plug 800
 world SG: gap 0.06..0.1 SGD | old - | plug 800
 world BG: gap 0.08..0.1 EUR | old - | plug 800
 world SK: gap 0.11..0.19 EUR | old - | plug 800
-world MD: gap 0.4..1.5 MDL | old - | plug 800
+world MD: gap 0.03..2.3 MDL | old - | plug 800
 world BR: gap 0.11..0.27 BRL | old GD I, compensação integral até 2045 para pedidos antes de 7/1/2023 | plug 800
 world CL: gap 90.0..130.0 CLP | old - | plug 800
 world PE: gap 0.6..0.72 PEN | old - | plug 800
@@ -1280,7 +1280,7 @@ world TH: gap 1.0..2.5 THB | old - | plug 800
 world SG: gap 0.06..0.1 SGD | old - | plug 800
 world BG: gap 0.08..0.1 EUR | old - | plug 800
 world SK: gap 0.11..0.19 EUR | old - | plug 800
-world MD: gap 0.4..1.5 MDL | old - | plug 800
+world MD: gap 0.03..2.3 MDL | old - | plug 800
 world BR: gap 0.11..0.27 BRL | old GD I, compensação integral até 2045 para pedidos antes de 7/1/2023 | plug 800
 world CL: gap 90.0..130.0 CLP | old - | plug 800
 world PE: gap 0.6..0.72 PEN | old - | plug 800
@@ -1933,18 +1933,18 @@ mk_nt: Висока/ниска тарифа | EVN Home | 13:00–15:00, 22:00–
 th_tou: TOU 1.3 | ERC, MEA | 22:00–09:00 | weekend true | holidays th | proposal false | bands offPeak,peak | THB | MEA and PEA base rate, without Ft and 7% VAT
   2026-11: 707831443 0/714/0/546
   2026-12: 345932941 0/756/0/546
-  2027-1: 887817357 0/756/0/546
+  2027-1: 563870541 0/782/0/520
   2027-2: 163868255 0/656/0/520
   2027-3: 376796941 0/704/0/598
-  2027-4: 1010749395 0/688/0/572
-  2027-5: 457852045 0/756/0/546
-  2027-6: 302829523 0/688/0/572
-  2027-7: 965979597 0/730/0/572
-  2027-8: 676163021 0/730/0/572
+  2027-4: 505195219 0/792/0/468
+  2027-5: 427258381 0/808/0/494
+  2027-6: 1010591379 0/714/0/546
+  2027-7: 963705677 0/782/0/520
+  2027-8: 560202893 0/756/0/546
   2027-9: 1046859731 0/688/0/572
-  2027-10: 887817357 0/756/0/546
+  2027-10: 766933837 0/782/0/520
   2027-11: 926142419 0/688/0/572
-  2027-12: 10974989 0/704/0/598
+  2027-12: 309822605 0/756/0/546
   2028-1: 457852045 0/756/0/546
   2028-2: 188741529 0/672/0/546
 th_tou_pea: TOU 1.2.2 | ERC, PEA | 22:00–09:00 | weekend true | holidays th_pea | proposal false | bands offPeak,peak | THB | PEA base rate, without Ft and 7% VAT
@@ -2564,7 +2564,7 @@ uy 2027: 1-1 1-6 2-8 2-9 3-25 3-26 4-19 5-1 5-17 6-19 7-18 8-25 10-11 11-2 12-25
 uy 2028: 1-1 2-28 2-29 4-13 4-14 5-1 7-18 8-25 12-25
 uy 2029: 1-1 2-12 2-13 3-29 3-30 5-1 7-18 8-25 12-25
 th 2026: 1-1 3-3 4-6 4-13 4-14 4-15 5-1 5-4 5-31 6-3 7-28 7-29 7-30 8-12 10-13 10-23 12-5 12-10 12-31
-th 2027: 
+th 2027: 1-1 2-21 4-6 4-13 4-14 4-15 5-1 5-4 5-20 6-3 7-18 7-19 7-28 8-12 10-13 10-23 12-5 12-10 12-31
 th 2028: 
 th 2029: 
 th_pea 2026: 1-1 3-3 4-6 4-13 4-14 4-15 5-1 5-4 5-31 6-3 7-28 7-29 7-30 8-12 10-13 10-23 12-5 12-10 12-31

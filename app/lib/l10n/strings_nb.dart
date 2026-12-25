@@ -32,7 +32,7 @@ final class StringsNb extends Strings {
       "Varmtvann: la det varme opp i de billigste timene.";
   @override
   String get boilerVoetZonderPanelen =>
-      "Still ikke berederen under 60 °C.";
+      "Still ikke berederen under 60 °C.";
   @override
   String vMeldingVervallen(String tijd) =>
       "Starten er flyttet: varselet ditt kl. $tijd er avlyst.";
@@ -809,7 +809,7 @@ final class StringsNb extends Strings {
   String get auto2ThuisVraag => "Når står bil nummer to hjemme på dagtid?";
   @override
   String get auto2Uitleg =>
-      "Bil nummer to får solen som er igjen mens den første lader. De billige timene og varselet gjelder den første bilen.";
+      "Bil nummer to får sola som er igjen mens den første lader. De billige timene og varselet gjelder den første bilen.";
   @override
   String auto2Advies(String from, String to, int amps, String kwh) =>
       'Bil nummer to: still ladestrømmen på $amps\u00A0A, fra kl. $from til $to. Ca. $kwh\u00A0kWh fra taket ditt.';
@@ -895,7 +895,7 @@ final class StringsNb extends Strings {
   String get privacyBronnen => 'Personvern og kilder';
   @override
   String get privacyTekst =>
-      'Du trenger ingen konto. Appen sender oss ingen opplysninger om deg som vi kan lese. Vi kan bare lese en tilbakemelding som du selv sender.\n\nFor været spør telefonen din selv om et værvarsel (data fra værtjenester som den tyske DWD). Værvarselet gjelder ditt eget sted, og appen kobler det sammen med dine egne solcellepaneler, taket ditt og apparatene dine. I alle land spør appen først våre egne værfiler hos Bunny.net (et europeisk selskap). For å holde stedet ditt privat henter telefonen din der været for et stort område. Fra det velger telefonen selv værvarselet for ditt eget sted, en rute på ca. 10 km. Slik får ingen vite det nøyaktige stedet ditt, og værvarselet er likevel lokalt. Lykkes det ikke med værfilene våre, spør en Android-telefon Bright Sky. Appen sender da stedet ditt, avrundet til et område på ca. 10 km. Som ved enhver forespørsel på internett ser værtjenesten appen spør, IP-adressen din.\n\nPå en iPhone eller iPad spør appen bare våre egne værfiler hos Bunny.net om været, i alle land.\n\nUten kobling blir alle innstillingene dine på telefonen din. Kobler du sammen husstanden din, går dine egne kjøringer kryptert via det lille skriptet vårt hos Bunny.net; vi kan ikke lese dem. Kobler du sammen husstanden din, går også innstillingene for hjemmet ditt kryptert med (som stedet, taket, apparatene og avtalen din), slik at noen i husstanden kan ta dem over med én knapp. Vi kan ikke lese dem. I tillegg følger det med hvilket apparat du i dag har merket som «Allerede gjort». Det teller aldri som en besparelse.\n\nMed en dynamisk strømavtale henter telefonen også prisfilen for prisområdet ditt hos Bunny.net. I Australia (unntatt Western Australia og Northern Territory) er det filen for NEM-regionen din. Velger du nettselskap i Danmark, henter den også tariffilen deres. Stedet ditt sendes ikke med. Ved hver forespørsel, også på Android, ser tjenesten IP-adressen din, som ved ethvert nettsted.';
+      'Du trenger ingen konto. Appen sender oss ingen opplysninger om deg som vi kan lese. Vi kan bare lese en tilbakemelding som du selv sender.\n\nFor været spør telefonen din selv om et værvarsel (data fra værtjenester som den tyske DWD). Værvarselet gjelder ditt eget sted, og appen kobler det sammen med dine egne solcellepaneler, taket ditt og apparatene dine. I alle land spør appen først våre egne værfiler hos Bunny.net (et europeisk selskap). For å holde stedet ditt privat henter telefonen din der været for et stort område. Fra det velger telefonen selv værvarselet for ditt eget sted, en rute på ca. 10 km. Slik får ingen vite det nøyaktige stedet ditt, og værvarselet er likevel lokalt. Lykkes det ikke med værfilene våre, spør en Android-telefon Bright Sky. Appen sender da stedet ditt, avrundet til et område på ca. 10 km. Som ved enhver forespørsel på internett ser værtjenesten appen spør, IP-adressen din.\n\nPå en iPhone eller iPad spør appen bare våre egne værfiler hos Bunny.net om været, i alle land.\n\nUten kobling blir alle innstillingene dine på telefonen din. Kobler du sammen husstanden din, går dine egne kjøringer kryptert via det lille skriptet vårt hos Bunny.net; vi kan ikke lese dem. Kobler du sammen husstanden din, går også innstillingene for hjemmet ditt kryptert med (som stedet, taket, apparatene og avtalen din), slik at noen i husstanden kan ta dem over med én knapp. Vi kan ikke lese dem. I tillegg følger det med hvilket apparat du i dag har merket som «Allerede gjort». Det teller aldri som en besparelse.\n\nMed en dynamisk strømavtale henter telefonen også prisfilen for prisområdet ditt hos Bunny.net. I Australia (unntatt Western Australia og Northern Territory) er det filen for NEM-regionen din. Velger du nettselskap i Danmark, henter den også tariffilen deres. Stedet ditt sendes ikke med. Ved hver forespørsel, også på Android, ser tjenesten IP-adressen din, som ved ethvert nettsted.';
   @override
   String get privacyTekstKoppelen =>
       "Kobler du til en måler, vekselretter eller et batteri, leser telefonen din den av bare mens appen er åpen: som regel direkte på ditt eget wifi, for noen få merker via produsentens tjeneste med en nøkkel du lager der selv. Den nøkkelen går bare til den produsenten, ikke til oss. Kobler du også til husstanden din, sendes enhetens adresse (uten nøkkel) og målingene kryptert med.";
@@ -1578,7 +1578,7 @@ final class StringsNb extends Strings {
       "Oversikter";
   @override
   String get kanaalOverzichtUitleg =>
-      "Søndag kveld ukens beste vaskedag, og den 1. måneden din på egen solstrøm";
+      "Søndag kveld: ukens beste vaskedag. Den 1. i måneden: forrige måned på egen solstrøm.";
   @override
   String gisterenVergeleken(String verwacht, String echt) =>
       "I går: ventet $verwacht, faktisk $echt.";
@@ -2235,16 +2235,16 @@ final class StringsNb extends Strings {
       "Ifølge hurtigveiledningen fra MENNEKES er det bare en kvalifisert elektriker som får slå på Modbus TCP-serveren i laderen. Derfor ber du installatøren din om det.";
   @override
   String get koppelStapSolarAssistant =>
-      "Det lokale API-et til SolarAssistant trenger et lokalt passord: velg det under «Configuration → Configure local access». Skriv inn IP-adressen til SolarAssistant-en din her, og lim inn et token fra SolarAssistant-en nedenfor. Appen bare leser.";
+      "Det lokale API-et til SolarAssistant trenger et lokalt passord: velg det under «Configuration → Configure local access». Skriv inn IP-adressen til SolarAssistant-en din her, og lim inn et token fra SolarAssistant-en nedenfor. Appen leser bare.";
   @override
   String get koppelStapSunStrong =>
-      "Skriv inn IP-adressen til PVS5 eller PVS6 her; du finner den i ruteren. Skriv inn serienummeret til PVS-en nedenfor; det står i SunStrong Connect-appen eller på etiketten. Krever fastvare 2025.06 eller nyere på en PVS6, 2025.11 eller nyere på en PVS5. Appen bare leser.";
+      "Skriv inn IP-adressen til PVS5 eller PVS6 her; du finner den i ruteren. Skriv inn serienummeret til PVS-en nedenfor; det står i SunStrong Connect-appen eller på etiketten. Krever fastvare 2025.06 eller nyere på en PVS6, 2025.11 eller nyere på en PVS5. Appen leser bare.";
   @override
   String get koppelWaaromSunStrong =>
       "SunStrong lager passordet til det lokale API-et på PVS-en din av serienummeret. Appen regner det ut selv fra serienummeret og viser det aldri. Bare det passordet blir på denne telefonen, i den sikre lagringen; serienummeret gjør ikke det.";
   @override
   String get koppelStapBosch =>
-      "Virker med K 40 RF (MX400) fra Bosch, Buderus og IVT, fastvare 15.00.01 eller nyere. Skriv inn IP-adressen til gatewayen her; du finner den i ruteren. Skriv inn Login og Pass fra etiketten på gatewayen nedenfor. Trykk på knappene WLAN og Wireless på gatewayen samtidig i 1 sekund (lampene blinker blått), og trykk på Test innen 5 minutter. Appen bare leser.";
+      "Virker med K 40 RF (MX400) fra Bosch, Buderus og IVT, fastvare 15.00.01 eller nyere. Skriv inn IP-adressen til gatewayen her; du finner den i ruteren. Skriv inn Login og Pass fra etiketten på gatewayen nedenfor. Trykk på knappene WLAN og Wireless på gatewayen samtidig i 1 sekund (lampene blinker blått), og trykk på Test innen 5 minutter. Appen leser bare.";
   @override
   String get koppelWaaromBosch =>
       "Bosch ber én gang om Login og Pass fra etiketten og et trykk på knappene: slik viser du at du kommer til gatewayen. Appen bruker passordet fra etiketten én gang for å få et token og lagrer det ikke. Bare tokenet blir på denne telefonen, i den sikre lagringen.";
@@ -4187,7 +4187,7 @@ final class StringsNb extends Strings {
       "I volt";
   @override
   String get ogVoltUitleg =>
-      "Mål spenningen når batteriet verken har ladet eller levert strøm på 6 timer. For eksempel tidlig om morgenen, før solen står på panelene, med så mye som mulig slått av. Under belastning ser batteriet tommere ut enn det er. Tabellen er fra Trojan, for åpne blybatterier ved 25\u00A0°C. For AGM eller gel er det et anslag.";
+      "Mål spenningen når batteriet verken har ladet eller levert strøm på 6 timer. For eksempel tidlig om morgenen, før sola står på panelene, med så mye som mulig slått av. Under belastning ser batteriet tommere ut enn det er. Tabellen er fra Trojan, for åpne blybatterier ved 25\u00A0°C. For AGM eller gel er det et anslag.";
   @override
   String get inAgenda =>
       "Legg til i kalenderen";
@@ -4220,7 +4220,7 @@ final class StringsNb extends Strings {
       "Antall";
   @override
   String get fooiAantalInPlay =>
-      "Mer enn ett? Velg antallet på betalingsskjermen i Google Play.";
+      "Mer enn én? Velg antallet på betalingsskjermen i Google Play.";
   // r4-m3 (review 4, #44 #41 #51)
   @override
   String get allInTitel =>
@@ -5054,7 +5054,7 @@ final class StringsNb extends Strings {
       'Batteri: ${approxKwh(begin)} ved starten av dagen, ${approxKwh(eind)} ved slutten.';
   @override
   String ogSomKrap(String reserve) =>
-      'Knapt betyr: batteriet faller under reserven din (${approxKwh(reserve)}) eller går tomt.';
+      'Knapt betyr: batteriet er ved dagens slutt under ${approxKwh(reserve)} eller går tomt. Så mye holder appen selv av som reserve.';
   @override
   String get taalLandWijzig => 'Endre';
   @override
@@ -5179,7 +5179,7 @@ final class StringsNb extends Strings {
       'Kjøringer siden $sinds: $beurten. Med de billige timene dine kostet de ${approx(eigen)}, med én pris ${approx(een)}.';
   @override
   String contractCheckNogNiet(int beurten, int nodig) =>
-      'Kjøringer forrige måned: $beurten av $nodig. Kontraktsjekken vises fra $nodig kjøringer.';
+      'Kjøringer forrige måned: $beurten av $nodig. Avtalesjekken vises fra $nodig kjøringer.';
   @override
   String get contractCheckPast =>
       'For disse apparatene passer avtalen din.';
@@ -6300,7 +6300,7 @@ final class StringsNb extends Strings {
       ),
       (
         'Plug-in-solceller: hold deg under 800 W',
-        'Under 800 W med en digital måler trenger du ikke å melde dem. Med en gammel måler må du gi Fluvius beskjed innen 30 dager.',
+        'Under 800\u00A0W med en digital måler trenger du ikke å melde dem. Med en gammel måler må du gi Fluvius beskjed innen 30 dager.',
       ),
       (
         'Se forbruket ditt i Mijn Fluvius',
@@ -6380,7 +6380,7 @@ final class StringsNb extends Strings {
       ),
       (
         'Plug-in-solceller: strøm du sender ut, gir nesten ingenting',
-        'Plug-in-anlegg kan ha opptil 800 W vekselretter og 2 000 W paneler. Registrer dem i Marktstammdatenregister. Strøm som går ut på nettet, blir nesten aldri betalt.',
+        'Plug-in-anlegg kan ha opptil 800\u00A0W vekselretter og 2 000\u00A0W paneler. Registrer dem i Marktstammdatenregister. Strøm som går ut på nettet, blir nesten aldri betalt.',
       ),
       _weetje1,
       (
@@ -6512,7 +6512,7 @@ final class StringsNb extends Strings {
       ),
       // Fixer 62: the plug-in rule's reporting duty (weetjes_bronnen.dart).
       (
-        'Plug-in-solceller: under 800 W',
+        'Plug-in-solceller: under 800\u00A0W',
         'Under 800 watt trenger du ingen nettilknytningsavtale. Gi nettselskapet ditt beskjed to uker før du slår anlegget på.',
       ),
       (
@@ -6596,7 +6596,7 @@ final class StringsNb extends Strings {
       ),
       (
         "En bil står stille 23 timer i døgnet",
-        "Ifølge EnergieSchweiz står en personbil i snitt stille 23 timer i døgnet. Det er altså ofte tid til å lade en elbil mens solen skinner.",
+        "Ifølge EnergieSchweiz står en personbil i snitt stille 23 timer i døgnet. Det er altså ofte tid til å lade en elbil mens sola skinner.",
       ),
     ],
     Country.li => const [
@@ -6654,7 +6654,7 @@ final class StringsNb extends Strings {
       ),
       // Fixer 62: the plug-in rule's reporting duty (weetjes_bronnen.dart).
       (
-        'Plug-in-solceller: opptil 600 W',
+        'Plug-in-solceller: opptil 600\u00A0W',
         'Små plug-in-solcelleanlegg er tillatt opptil 600 watt. Registrer anlegget ditt hos LKW. LKW tilpasser måleren din gratis.',
       ),
     ],
@@ -6732,7 +6732,7 @@ final class StringsNb extends Strings {
       ),
       (
         'Plug-in-solceller er tillatt siden 27. august 2026',
-        'I England, Skottland og Wales kan du bruke ett godkjent plug-in-sett på opptil 800 W per bolig. Kjøp et komplett sett. Det er ennå ikke tillatt i Nord-Irland.',
+        'I England, Skottland og Wales kan du bruke ett godkjent plug-in-sett på opptil 800\u00A0W per bolig. Kjøp et komplett sett. Det er ennå ikke tillatt i Nord-Irland.',
       ),
       (
         'Ingen moms på strøm til 31. mars 2027',
@@ -6786,7 +6786,7 @@ final class StringsNb extends Strings {
       ),
       (
         'Shetland: mai er solrikere enn juni',
-        'I Lerwick på Shetland skinner solen i snitt rundt 192 timer i mai, mer enn i juni (148 timer). I desember er det bare rundt 21 timer.',
+        'I Lerwick på Shetland skinner sola i snitt rundt 192 timer i mai, mer enn i juni (148 timer). I desember er det bare rundt 21 timer.',
       ),
       (
         'Nord-Irland: Economy 7 følger klokka',
@@ -6794,7 +6794,7 @@ final class StringsNb extends Strings {
       ),
       (
         'Nord-Irland: mai er den mest solrike måneden',
-        'I Nord-Irland skinner solen mest i mai og minst i desember. Juli og august har ofte mindre sol enn man tror, med mer skyer og vestavind.',
+        'I Nord-Irland skinner sola mest i mai og minst i desember. Juli og august har ofte mindre sol enn man tror, med mer skyer og vestavind.',
       ),
     ],
     Country.fr => const [
@@ -6869,7 +6869,7 @@ final class StringsNb extends Strings {
       ),
       (
         'Hjemmebatteri: sjelden lønnsomt i Frankrike',
-        'Ifølge photovoltaique.info lønner et batteri for din egen solstrøm seg sjelden i Frankrike, fordi det koster mye. Kjør heller maskinene når solen skinner.',
+        'Ifølge photovoltaique.info lønner et batteri for din egen solstrøm seg sjelden i Frankrike, fordi det koster mye. Kjør heller maskinene når sola skinner.',
       ),
     ],
     Country.dk => const [
@@ -6879,7 +6879,7 @@ final class StringsNb extends Strings {
       ),
       (
         'Unngå kl. 17⁠–⁠21 om vinteren',
-        'Fra 1. oktober til 31. mars tar de fleste nettselskapene sin høyeste tariff fra kl. 17:00 til 21:00. Hos Radius er det vinteren 2026\u2060–\u206027 ca. 96 øre per kWh mot ca. 11 øre om natten.',
+        'Fra 1. oktober til 31. mars tar de fleste nettselskapene sin høyeste tariff fra kl. 17:00 til 21:00. Hos Radius er det vinteren 2026\u2060–\u206027 ca. 100 øre per kWh mot ca. 11 øre om natten.',
       ),
       (
         'Elavgiften er nesten null i 2026 og 2027',
@@ -7624,7 +7624,7 @@ final class StringsNb extends Strings {
       "Vekselretteren din får mate inn høyst";
   @override
   String get terugleverGrensUitleg =>
-      "Tom = ingen grense. Nettselskapet eller installatøren din vet det. Appen bruker det bare til når batteriet ditt lader.";
+      "Tomt = ingen grense. Nettselskapet eller installatøren din vet det. Appen bruker det bare til når batteriet ditt lader.";
   @override
   String accuLaadPas(String tijd) =>
       "Vent med å lade batteriet ditt til rundt $tijd i dag. Da har det fortsatt plass når sola di kommer over grensen din. Ikke alle batteriapper kan stille inn et starttidspunkt.";

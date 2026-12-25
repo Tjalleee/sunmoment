@@ -1,5 +1,9 @@
 <?xml version="1.0" encoding="utf-8"?>
 <!-- The notification icon is looked up by name at runtime: keep it when
-     unused resources are shrunk away (the horizon one: kNewLook). -->
+     unused resources are shrunk away (the horizon one: kNewLook).
+     The root certificate is named only in
+     res/xml/network_security_config.xml (Android 7.0 and 7.1); an emptied
+     file there would break every HTTPS request, so it is kept by name
+     too. -->
 <resources xmlns:tools="http://schemas.android.com/tools"
-    tools:keep="@drawable/ic_stat_sunmoment,@drawable/ic_stat_sunmoment_horizon" />
+    tools:keep="@drawable/ic_stat_sunmoment,@drawable/ic_stat_sunmoment_horizon,@raw/isrg_root_x1" />

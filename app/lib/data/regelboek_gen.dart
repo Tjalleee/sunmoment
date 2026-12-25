@@ -7,7 +7,7 @@ import '../core/tariff.dart' show Band;
 import 'places.dart' show Region;
 
 const savingsRules = <SavingsRule>[
-  SavingsRule(RuleMeta('gap-nl', sourceName: 'Keuze.nl, terugleververgoeding vanaf 2027 per leverancier (1 februari 2026)', sourceUrl: 'https://www.keuze.nl/nieuws/nu-weten-we-het-echt-zeker-je-zonnestroom-is-vanaf-2027-niks-meer-waard', sourceDoc: 'internal notes', checked: '2026-10-25', reviewBy: '2027-02-01', hideAfter: '2027-08-01'), 'NL', 0.22, 0.3, 'EUR'),
+  SavingsRule(RuleMeta('gap-nl', sourceName: 'CBS StatLine 85592NED (leveringstarief) en Staatscourant 2026, 41510 (energiebelasting 2027); the range is a calculation', sourceUrl: 'https://www.cbs.nl/nl-nl/cijfers/detail/85592NED', sourceDoc: 'internal notes', checked: '2026-12-24', reviewBy: '2027-02-01', hideAfter: '2027-08-01'), 'NL', 0.22, 0.3, 'EUR'),
   SavingsRule(RuleMeta('gap-be', sourceName: 'Eneco, tariefkaart Eneco Power Fix One, Vlaanderen en Wallonië (december 2026; main input, the range is a calculation)', sourceUrl: 'https://cdn.eneco.be/downloads/nl/general/tk/BC_032_012612_NL_ENECO_POWER_FIX_ONE.pdf', sourceDoc: 'internal notes', checked: '2026-12-06', reviewBy: '2027-01-31', hideAfter: '2027-07-31'), 'BE', 0.2, 0.35, 'EUR'),
   SavingsRule(RuleMeta('gap-be-vlg', sourceName: 'Eneco, tariefkaart Eneco Power Fix One, Vlaanderen en Wallonië (december 2026; main input, the range is a calculation)', sourceUrl: 'https://cdn.eneco.be/downloads/nl/general/tk/BC_032_012612_NL_ENECO_POWER_FIX_ONE.pdf', sourceDoc: 'internal notes', checked: '2026-12-06', reviewBy: '2027-01-31', hideAfter: '2027-07-31'), 'BE-VLG', 0.2, 0.28, 'EUR'),
   SavingsRule(RuleMeta('gap-be-wal', sourceName: 'Eneco, tariefkaart Eneco Power Fix One, Vlaanderen en Wallonië (december 2026; main input, the range is a calculation)', sourceUrl: 'https://cdn.eneco.be/downloads/nl/general/tk/BC_032_012612_NL_ENECO_POWER_FIX_ONE.pdf', sourceDoc: 'internal notes', checked: '2026-12-06', reviewBy: '2027-01-31', hideAfter: '2027-07-31'), 'BE-WAL', 0.27, 0.35, 'EUR'),
@@ -21,7 +21,7 @@ const savingsRules = <SavingsRule>[
   SavingsRule(RuleMeta('gap-fr', sourceName: 'Photovoltaique.info, Tarif de vente ≤ 100kWc (arrêté tarifaire en vigueur)', sourceUrl: 'https://www.photovoltaique.info/fr/tarifs-dachat-et-autoconsommation/tarifs-dachat/arrete-tarifaire-en-vigueur/tarifs-de-vente-et-primes-autoconsommation-100kwc/', sourceDoc: 'internal notes', checked: '2026-12-24', reviewBy: '2027-04-25', hideAfter: '2027-10-25'), 'FR', 0.12, 0.19, 'EUR'),
   SavingsRule(RuleMeta('gap-dk', sourceName: 'Skattestyrelsen, midlertidig nedsættelse af elafgiften i 2026 og 2027', sourceUrl: 'https://skat.dk/erhverv/afgifter-paa-varer-og-ydelser-punktafgifter/nyhedsbrev-afgifter/midlertidig-nedsaettelse-af-elafgiften-i-2026-og-2027', sourceDoc: 'internal notes', checked: '2026-12-23', reviewBy: '2027-10-01', hideAfter: '2028-04-01', validUntil: '2027-12-31'), 'DK', 0.3, 0.7, 'DKK'),
   SavingsRule(RuleMeta('gap-lu', sourceName: 'ILR, tarifs d’utilisation du réseau d’électricité 2026', sourceUrl: 'https://www.ilr.lu/wp-content/uploads/ilr-elc-dec-2025-12-22-E25-41-44-Tariff-sheet-GRD-elec-2026.pdf', sourceDoc: 'internal notes', checked: '2026-12-22', reviewBy: '2026-12-31', hideAfter: '2027-06-30', validUntil: '2026-12-31'), 'LU', 0.03, 0.12, 'EUR'),
-  SavingsRule(RuleMeta('gap-lu-2027', sourceName: 'MECO, State aid to reduce electricity bills (electricity price subsidy for households; the range is a calculation)', sourceUrl: 'https://meco.gouvernement.lu/en/domaines-activites/energie/marches-de-lenergie/subvention-electricite.html', sourceDoc: 'internal notes', checked: '2026-12-22', reviewBy: '2027-01-31', hideAfter: '2027-07-31', validFrom: '2027-01-01', validUntil: '2027-12-31'), 'LU', 0.03, 0.12, 'EUR'),
+  SavingsRule(RuleMeta('gap-lu-2027', sourceName: 'MECO, State aid to reduce electricity bills (electricity price subsidy for households; the range is a calculation)', sourceUrl: 'https://meco.gouvernement.lu/en/domaines-activites/energie/marches-de-lenergie/subvention-electricite.html', sourceDoc: 'internal notes', checked: '2026-12-24', reviewBy: '2027-01-31', hideAfter: '2027-07-31', validFrom: '2027-01-01', validUntil: '2027-12-31'), 'LU', 0.03, 0.12, 'EUR'),
   SavingsRule(RuleMeta('gap-it', sourceName: 'ARERA, I numeri della Relazione Annuale 2025 (press release, 2026): average household price 2025 35.12 c€/kWh', sourceUrl: 'https://www.arera.it/fileadmin/allegati/com_stampa/26/Comunicato_stampa_ARERA__I_numeri_della_Relazione_Annuale_2025.pdf', sourceDoc: 'internal notes', checked: '2026-12-04', reviewBy: '2027-04-25', hideAfter: '2027-10-25'), 'IT', 0.1, 0.2, 'EUR'),
   SavingsRule(RuleMeta('gap-es', sourceName: 'Real Decreto 244/2019, art. 14 (BOE)', sourceUrl: 'https://www.boe.es/buscar/act.php?id=BOE-A-2019-5089', sourceDoc: 'internal notes', checked: '2026-11-29', reviewBy: '2027-04-25', hideAfter: '2027-10-25'), 'ES', 0.07, 0.15, 'EUR'),
   SavingsRule(RuleMeta('gap-pt', sourceName: 'ERSE, Tarifas de eletricidade 2026 (comunicado)', sourceUrl: 'https://www.erse.pt/media/5dypdjby/comunicado-tarifas-ele_2026.pdf', sourceDoc: 'internal notes', checked: '2026-11-29', reviewBy: '2027-04-25', hideAfter: '2027-10-25'), 'PT', 0.1, 0.15, 'EUR'),
@@ -47,7 +47,7 @@ const savingsRules = <SavingsRule>[
   SavingsRule(RuleMeta('gap-sg', sourceName: 'SP Group, tariff information Q4 2026 (31.16 c/kWh incl. GST; network 6.10 c)', sourceUrl: 'https://www.spgroup.com.sg/our-services/utilities/tariff-information', sourceDoc: 'internal notes', checked: '2026-11-16', reviewBy: '2027-05-01', hideAfter: '2027-11-01'), 'SG', 0.06, 0.1, 'SGD'),
   SavingsRule(RuleMeta('gap-bg', sourceName: 'КЕВР, Решение № Ц-8 от 30.06.2026 г.', sourceUrl: 'https://www.dker.bg/uploads/reshenia/2026/res-c-8-2026.pdf', sourceDoc: 'internal notes', checked: '2026-12-24', reviewBy: '2027-05-01', hideAfter: '2027-11-01'), 'BG', 0.08, 0.1, 'EUR'),
   SavingsRule(RuleMeta('gap-sk', sourceName: 'ZSE, Cenník za dodávku prebytkov elektriny; SPP household price list from 1 July 2026', sourceUrl: 'https://zse.sk/dokumenty/cennik-za-dodavku-prebytkov-elektriny.pdf', sourceDoc: 'internal notes', checked: '2026-11-29', reviewBy: '2027-05-01', hideAfter: '2027-11-01'), 'SK', 0.11, 0.19, 'EUR'),
-  SavingsRule(RuleMeta('gap-md', sourceName: 'Premier Energy, Mecanismul de facturare netă', sourceUrl: 'https://premierenergy.md/mecanismul-de-facturare-neta/', sourceDoc: 'internal notes', checked: '2026-11-29', reviewBy: '2027-05-01', hideAfter: '2027-11-01'), 'MD', 0.4, 1.5, 'MDL'),
+  SavingsRule(RuleMeta('gap-md', sourceName: 'Premier Energy, Mecanismul de facturare netă', sourceUrl: 'https://premierenergy.md/mecanismul-de-facturare-neta/', sourceDoc: 'internal notes', checked: '2026-12-24', reviewBy: '2027-05-01', hideAfter: '2027-11-01'), 'MD', 0.03, 2.3, 'MDL'),
   SavingsRule(RuleMeta('gap-br', sourceName: 'Lei 14.300/2022, art. 27 (Ministério de Minas e Energia)', sourceUrl: 'https://www.gov.br/mme/pt-br/acesso-a-informacao/legislacao/leis/lei-n-14-300-2022.pdf', sourceDoc: 'internal notes', checked: '2026-12-10', reviewBy: '2026-12-31', hideAfter: '2027-06-30', validUntil: '2026-12-31'), 'BR', 0.1, 0.2, 'BRL'),
   SavingsRule(RuleMeta('gap-br-2027', sourceName: 'ANEEL, Resolução Homologatória nº 3.570/2026 (Enel RJ), Tabelas 2 e 4; Lei 14.300/2022, art. 27', sourceUrl: 'https://www.enel.com.br/content/dam/enel-br/Tarifas/SEI_48500.030702_2025_70%20REH%203570-2026.pdf', sourceDoc: 'internal notes', checked: '2026-12-03', reviewBy: '2027-03-15', hideAfter: '2027-09-15', validFrom: '2027-01-01'), 'BR', 0.11, 0.27, 'BRL'),
   SavingsRule(RuleMeta('gap-cl', sourceName: 'SEC, Generación Ciudadana (Ley 20.571); text of DFL 4 art. 149 bis via iura.cl', sourceUrl: 'https://www.sec.cl/GDA/', sourceDoc: 'internal notes', checked: '2026-12-24', reviewBy: '2027-02-01', hideAfter: '2027-08-01'), 'CL', 90, 130, 'CLP'),
@@ -59,7 +59,7 @@ const savingsRules = <SavingsRule>[
   SavingsRule(RuleMeta('gap-ma', sourceName: 'ANRE, tarif de l\'excédent 1 mars 2026 - 28 février 2027', sourceUrl: 'https://anre.ma/actualites/lanre-fixe-le-tarif-de-lexcedent-de-lenergie-electrique-pour-la-periode-de-regulation-allant-du-1er-mars-2026-au-28-fevrier-2027/', sourceDoc: 'internal notes', checked: '2026-12-24', reviewBy: '2027-03-01', hideAfter: '2027-09-01'), 'MA', 0.81, 1.48, 'MAD'),
   SavingsRule(RuleMeta('gap-na', sourceName: 'ECB, Schedule of Approved Tariffs, City of Windhoek (valid from 09/2026)', sourceUrl: 'https://www.ecb.org.na/wp-content/uploads/2026/09/CoW-2026.pdf', sourceDoc: 'internal notes', checked: '2026-12-24', reviewBy: '2027-08-01', hideAfter: '2028-02-01'), 'NA', 0.57, 1.34, 'NAD'),
   SavingsRule(RuleMeta('gap-us-ca', sourceName: 'CPUC, NEM Revisit Proceeding (R.20-08-020)', sourceUrl: 'https://www.cpuc.ca.gov/nemrevisit', sourceDoc: 'internal notes', checked: '2026-12-06', reviewBy: '2027-01-15', hideAfter: '2027-07-15'), 'US-CA', 0.2, 0.35, 'USD', notTowns: ['Los Angeles', 'Sacramento']),
-  SavingsRule(RuleMeta('gap-us-hi', sourceName: 'Hawaiian Electric, Smart Renewable Energy Export (export rates 2024-2026)', sourceUrl: 'https://www.hawaiianelectric.com/products-and-services/smart-renewable-energy-programs/smart-renewable-energy-export', sourceDoc: 'internal notes', checked: '2026-12-22', reviewBy: '2026-12-31', hideAfter: '2027-06-30', validUntil: '2026-12-31'), 'US-HI', 0.25, 0.35, 'USD'),
+  SavingsRule(RuleMeta('gap-us-hi', sourceName: 'Hawaiian Electric, Smart Renewable Energy Export (export rates 2024-2026)', sourceUrl: 'https://www.hawaiianelectric.com/products-and-services/smart-renewable-energy-programs/smart-renewable-energy-export', sourceDoc: 'internal notes', checked: '2026-12-24', reviewBy: '2026-12-31', hideAfter: '2027-06-30', validUntil: '2026-12-31'), 'US-HI', 0.25, 0.35, 'USD'),
   SavingsRule(RuleMeta('gap-us-az', sourceName: 'Tucson Electric Power, RCP export rate (\$0.0462, 1 October 2026 to 30 September 2027)', sourceUrl: 'https://www.tep.com/rcp/', sourceDoc: 'internal notes', checked: '2026-11-16', reviewBy: '2027-05-01', hideAfter: '2027-11-01'), 'US-AZ', 0.06, 0.1, 'USD'),
   SavingsRule(RuleMeta('gap-us-ut', sourceName: 'Rocky Mountain Power, Schedule 137 (Utah PSC docket 26-035-T03, from 1 March 2026: 4.033–4.855 ¢)', sourceUrl: 'https://pscdocs.utah.gov/electric/26docs/26035T03/343554Trf1-26-2026.pdf', sourceDoc: 'internal notes', checked: '2026-11-16', reviewBy: '2027-05-01', hideAfter: '2027-11-01'), 'US-UT', 0.06, 0.09, 'USD'),
   SavingsRule(RuleMeta('gap-us-in', sourceName: 'AES Indiana, Rider 16 EDG (5.4325 ¢, effective 27 July 2026)', sourceUrl: 'https://www.aesindiana.com/sites/aesvault.com/files/2026-07/Rider-16-EDG-46258-Effective-07-27-26.pdf', sourceDoc: 'internal notes', checked: '2026-11-16', reviewBy: '2027-05-01', hideAfter: '2027-11-01'), 'US-IN', 0.08, 0.12, 'USD'),
@@ -234,7 +234,7 @@ const capacityRules = <CapacityRule>[
   CapacityRule(RuleMeta('capacity-es', sourceName: 'BOE, Circular 3/2020 CNMC, art. 9.4 a) 1)', sourceUrl: 'https://www.boe.es/buscar/act.php?id=BOE-A-2020-1066', sourceDoc: 'internal notes', checked: '2026-12-05', reviewBy: '2027-12-01'), 'ES', CapacityForm.powerCut, advice: true),
   CapacityRule(RuleMeta('capacity-no', sourceName: 'Forskrift om kontroll av nettvirksomhet, § 14-2 (Lovdata)', sourceUrl: 'https://lovdata.no/dokument/SF/forskrift/1999-03-11-302', sourceDoc: 'internal notes', checked: '2026-12-24', reviewBy: '2027-03-01', validFrom: '2022-07-01'), 'NO', CapacityForm.demandSteps, advice: true),
   CapacityRule(RuleMeta('capacity-si', sourceName: 'Agencija za energijo (URO), Dogovorjena obračunska moč', sourceUrl: 'https://www.uro.si/prenova-omreznine/dogovorjena-obracunska-moc', sourceDoc: 'internal notes', checked: '2026-12-24', reviewBy: '2027-06-01'), 'SI', CapacityForm.agreedPowerBlocks, advice: true),
-  CapacityRule(RuleMeta('capacity-us-nv-s', sourceName: 'NV Energy, Daily Demand fact sheet (2026-06)', sourceUrl: 'https://www.nvenergy.com/publish/content/dam/nvenergy/brochures_arch/help/brochures/Daily-Demand-Fact-Sheet.pdf', sourceDoc: 'internal notes', checked: '2026-12-06', reviewBy: '2027-03-01', validFrom: '2027-01-01'), 'US-NV', CapacityForm.dailyPeaks, advice: true, towns: ['Las Vegas (Nevada)', 'Henderson, NV', 'North Las Vegas, NV']),
+  CapacityRule(RuleMeta('capacity-us-nv-s', sourceName: 'NV Energy, Daily Demand fact sheet (2026-06)', sourceUrl: 'https://www.nvenergy.com/publish/content/dam/nvenergy/brochures_arch/help/brochures/Daily-Demand-Fact-Sheet.pdf', sourceDoc: 'internal notes', checked: '2026-12-24', reviewBy: '2027-01-15', validFrom: '2027-07-01'), 'US-NV', CapacityForm.dailyPeaks, advice: true, towns: ['Las Vegas (Nevada)', 'Henderson, NV', 'North Las Vegas, NV']),
 ];
 
 const gridPeakRules = <GridPeakRule>[
@@ -244,7 +244,7 @@ const gridPeakRules = <GridPeakRule>[
 const plugInRules = <PlugInRule>[
   PlugInRule(RuleMeta('plug-ch', sourceName: 'ESTI, Mitteilung Plug & Play PV (Bulletin 7/2014)', sourceUrl: 'https://www.esti.admin.ch/inhalte/pdf/MUB/Deutsch/Mitteilungen/2014_2013/2014-07_plug-play_d.pdf', sourceDoc: 'internal notes', checked: '2026-12-04', reviewBy: '2027-11-01', hideAfter: '2028-05-01'), 'CH', 600),
   PlugInRule(RuleMeta('plug-li', sourceName: 'LKW, Plug-und-Play-Photovoltaikanlagen', sourceUrl: 'https://www.lkw.li/angebot-und-leistungen/photovoltaik/plug-und-play-photovoltaikanlagen.html', sourceDoc: 'internal notes', checked: '2026-11-24', reviewBy: '2027-11-01', hideAfter: '2028-05-01'), 'LI', 600),
-  PlugInRule(RuleMeta('plug-nl', sourceName: 'Research report only (no official page found, 15 November 2026)', sourceDoc: 'internal notes', checked: '2026-11-15', reviewBy: '2027-05-15', hideAfter: '2027-11-15'), 'NL', 800),
+  PlugInRule(RuleMeta('plug-nl', sourceName: 'Research report only (no official page found, 24 December 2026)', sourceDoc: 'internal notes', checked: '2026-12-24', reviewBy: '2027-05-15', hideAfter: '2027-11-15'), 'NL', 800),
   PlugInRule(RuleMeta('plug-be', sourceName: 'Vlaanderen.be, Stekkerzonnepanelen en stekkerbatterijen in Vlaanderen', sourceUrl: 'https://www.vlaanderen.be/bouwen-wonen-en-energie/groene-energie/zonnepanelen/stekkerzonnepanelen-en-stekkerbatterijen-in-vlaanderen', sourceDoc: 'internal notes', checked: '2026-11-15', reviewBy: '2027-05-15', hideAfter: '2027-11-15'), 'BE-VLG', 800, below: true, register: true),
   PlugInRule(RuleMeta('plug-be-wal', sourceName: 'CWaPE, Communication CD-25d17-CWaPE-0078, Installation de kits photovoltaïques "Plug & Play" en Région wallonne (17 April 2025)', sourceUrl: 'https://www.cwape.be/sites/default/files/cwape-documents/2025.04.17-0078-Communication%20photovolta%C3%AFque%20plug%20%26%20play.pdf', sourceDoc: 'internal notes', checked: '2026-12-24', reviewBy: '2027-05-15', hideAfter: '2027-11-15'), 'BE-WAL', 800),
   PlugInRule(RuleMeta('plug-be-bru', sourceName: 'Research report only (no official page opened, 23 November 2026)', sourceDoc: 'internal notes', checked: '2026-11-23', reviewBy: '2027-05-15', hideAfter: '2027-11-15'), 'BE-BRU', 800),
@@ -298,8 +298,8 @@ const questionRules = <QuestionRule>[
 ];
 
 const factRules = <FactRule>[
-  FactRule(RuleMeta('nl-netting-ends', sourceName: 'Staatsblad 2025, 17 (Wet van 18 december 2024, einde salderen)', sourceUrl: 'https://zoek.officielebekendmakingen.nl/stb-2025-17.html', sourceDoc: 'internal notes', checked: '2026-12-03', reviewBy: '2027-05-21', validFrom: '2027-01-01'), 'NL', FactKind.nettingEnds),
-  FactRule(RuleMeta('nl-feed-in-minimum', sourceName: 'Energiewet, artikel 2.34 (tekst vanaf 1 januari 2027)', sourceUrl: 'https://wetten.overheid.nl/BWBR0050714/2027-01-01', sourceDoc: 'internal notes', checked: '2026-12-03', reviewBy: '2027-05-21', validFrom: '2027-01-01', validUntil: '2029-12-31'), 'NL', FactKind.feedInMinimum),
+  FactRule(RuleMeta('nl-netting-ends', sourceName: 'Staatsblad 2025, 17 (Wet van 18 december 2024, einde salderen)', sourceUrl: 'https://zoek.officielebekendmakingen.nl/stb-2025-17.html', sourceDoc: 'internal notes', checked: '2026-12-24', reviewBy: '2027-05-21', validFrom: '2027-01-01'), 'NL', FactKind.nettingEnds),
+  FactRule(RuleMeta('nl-feed-in-minimum', sourceName: 'Energiewet, artikel 2.34 (tekst vanaf 1 januari 2027)', sourceUrl: 'https://wetten.overheid.nl/BWBR0050714/2027-01-01', sourceDoc: 'internal notes', checked: '2026-12-24', reviewBy: '2027-05-21', validFrom: '2027-01-01', validUntil: '2029-12-31'), 'NL', FactKind.feedInMinimum),
   FactRule(RuleMeta('nl-feed-in-costs', sourceName: 'Staatscourant 2026, 28208 (Wijziging van de Energieregeling)', sourceUrl: 'https://zoek.officielebekendmakingen.nl/stcrt-2026-28208.html', sourceDoc: 'internal notes', checked: '2026-12-24', reviewBy: '2027-05-21', validFrom: '2027-01-01'), 'NL', FactKind.feedInCosts),
   FactRule(RuleMeta('nz-time-varying-offer', sourceName: 'Electricity Authority, Time-varying price plan requirements – Retailer Guidance', sourceUrl: 'https://www.ea.govt.nz/documents/8427/Time-varying_price_plan_requirements_-_Retailer_Guidance.pdf', sourceDoc: 'internal notes', checked: '2026-12-04', reviewBy: '2027-06-01', validFrom: '2026-10-01'), 'NZ', FactKind.timeVaryingOffer),
   FactRule(RuleMeta('es-surplus-capped', sourceName: 'Real Decreto 244/2019, art. 14.3 (BOE)', sourceUrl: 'https://www.boe.es/buscar/act.php?id=BOE-A-2019-5089', sourceDoc: 'internal notes', checked: '2026-12-05', reviewBy: '2027-06-01'), 'ES', FactKind.surplusCapped),
@@ -399,7 +399,7 @@ const holidayRules = <HolidayRule>[
     HolidayDay(HolidayKind.easter, -3, 0, 0, 2028, null),
     HolidayDay(HolidayKind.easter, -2, 0, 0, 2028, null),
   ]),
-  HolidayRule(RuleMeta('th', sourceName: 'MEA, วันที่คิดค่าไฟฟ้าเป็น Off Peak (ประกาศ กฟน. ที่ 32-2568 วัน TOU ปี 2569)', sourceUrl: 'https://www.mea.or.th/electricity/electricity-tariffs/off-peak', sourceDoc: 'internal notes', checked: '2026-12-22', reviewBy: '2027-01-15'), 'th', [
+  HolidayRule(RuleMeta('th', sourceName: 'MEA, วันที่คิดค่าไฟฟ้าเป็น Off Peak (ประกาศ กฟน. ที่ 32-2568 วัน TOU ปี 2569; ที่ 81-2569 วัน TOU ปี 2570)', sourceUrl: 'https://www.mea.or.th/electricity/electricity-tariffs/off-peak', sourceDoc: 'internal notes', checked: '2026-12-24', reviewBy: '2027-12-15'), 'th', [
     HolidayDay(HolidayKind.date, 2026, 1, 1),
     HolidayDay(HolidayKind.date, 2026, 3, 3),
     HolidayDay(HolidayKind.date, 2026, 4, 6),
@@ -419,6 +419,25 @@ const holidayRules = <HolidayRule>[
     HolidayDay(HolidayKind.date, 2026, 12, 5),
     HolidayDay(HolidayKind.date, 2026, 12, 10),
     HolidayDay(HolidayKind.date, 2026, 12, 31),
+    HolidayDay(HolidayKind.date, 2027, 1, 1),
+    HolidayDay(HolidayKind.date, 2027, 2, 21),
+    HolidayDay(HolidayKind.date, 2027, 4, 6),
+    HolidayDay(HolidayKind.date, 2027, 4, 13),
+    HolidayDay(HolidayKind.date, 2027, 4, 14),
+    HolidayDay(HolidayKind.date, 2027, 4, 15),
+    HolidayDay(HolidayKind.date, 2027, 5, 1),
+    HolidayDay(HolidayKind.date, 2027, 5, 4),
+    HolidayDay(HolidayKind.date, 2027, 5, 20),
+    HolidayDay(HolidayKind.date, 2027, 6, 3),
+    HolidayDay(HolidayKind.date, 2027, 7, 18),
+    HolidayDay(HolidayKind.date, 2027, 7, 19),
+    HolidayDay(HolidayKind.date, 2027, 7, 28),
+    HolidayDay(HolidayKind.date, 2027, 8, 12),
+    HolidayDay(HolidayKind.date, 2027, 10, 13),
+    HolidayDay(HolidayKind.date, 2027, 10, 23),
+    HolidayDay(HolidayKind.date, 2027, 12, 5),
+    HolidayDay(HolidayKind.date, 2027, 12, 10),
+    HolidayDay(HolidayKind.date, 2027, 12, 31),
   ]),
   HolidayRule(RuleMeta('th_pea', sourceName: 'PEA, ปฏิทินวัน Off Peak อัตรา TOU 2570 / 2027 (กองอัตราและธุรกิจไฟฟ้า, ธันวาคม 2569)', sourceUrl: 'https://www.pea.co.th/sites/default/files/users/user34/calendar%20TOU-70.jpg', sourceDoc: 'internal notes', checked: '2026-12-22', reviewBy: '2027-12-15'), 'th_pea', [
     HolidayDay(HolidayKind.date, 2026, 1, 1),
@@ -862,7 +881,7 @@ const tariffRules = <TariffRule>[
         ]),
       ],
   ),
-  TariffRule(RuleMeta('dk_net', sourceName: 'Energinet, Energi Data Service DatahubPricelist (CC BY 4.0); N1 press release via Ritzau', sourceUrl: 'https://api.energidataservice.dk/dataset/DatahubPricelist', sourceDoc: 'internal notes', checked: '2026-11-24', reviewBy: '2027-03-01', hideAfter: '2027-09-01'),
+  TariffRule(RuleMeta('dk_net', sourceName: 'Energinet, Energi Data Service DatahubPricelist (CC BY 4.0); N1 press release via Ritzau', sourceUrl: 'https://api.energidataservice.dk/dataset/DatahubPricelist', sourceDoc: 'internal notes', checked: '2026-12-24', reviewBy: '2027-03-01', hideAfter: '2027-09-01'),
       id: 'dk_net', name: 'Nettarif', label: 'DataHub',
       where: [
       ],
@@ -969,7 +988,7 @@ const tariffRules = <TariffRule>[
         ]),
       ],
   ),
-  TariffRule(RuleMeta('th_tou', sourceName: 'MEA, Off-peak days (ERC announcement on TOU periods, 7 April 2023)', sourceUrl: 'https://www.mea.or.th/electricity/electricity-tariffs/off-peak', sourceDoc: 'internal notes', checked: '2026-11-29', reviewBy: '2027-06-01', hideAfter: '2027-12-01'),
+  TariffRule(RuleMeta('th_tou', sourceName: 'MEA, Off-peak days (ERC announcement on TOU periods, 7 April 2023)', sourceUrl: 'https://www.mea.or.th/electricity/electricity-tariffs/off-peak', sourceDoc: 'internal notes', checked: '2026-12-24', reviewBy: '2027-06-01', hideAfter: '2027-12-01'),
       id: 'th_tou', name: 'TOU 1.3', label: 'ERC, MEA',
       where: [
         TariffWhere('TH', auto: false),
@@ -1030,7 +1049,7 @@ const tariffRules = <TariffRule>[
         ]),
       ],
   ),
-  TariffRule(RuleMeta('lk_tou', sourceName: 'PUCSL, Approved tariff table May 2026 (Annex 2)', sourceUrl: 'https://www.pucsl.gov.lk/wp-content/uploads/2026/05/Annex-2-Approved-Tariff-Tabel_May-2026.pdf', sourceDoc: 'internal notes', checked: '2026-12-22', reviewBy: '2026-12-31', hideAfter: '2027-06-30'),
+  TariffRule(RuleMeta('lk_tou', sourceName: 'PUCSL, Approved tariff table May 2026 (Annex 2)', sourceUrl: 'https://www.pucsl.gov.lk/wp-content/uploads/2026/05/Annex-2-Approved-Tariff-Tabel_May-2026.pdf', sourceDoc: 'internal notes', checked: '2026-12-24', reviewBy: '2026-12-31', hideAfter: '2027-06-30'),
       id: 'lk_tou', name: 'Domestic Time of Use', label: 'PUCSL',
       where: [
         TariffWhere('LK', auto: false),
@@ -1246,7 +1265,7 @@ const tariffRules = <TariffRule>[
         TariffPrice(Band.peak, 0.361878),
       ],
   ),
-  TariffRule(RuleMeta('uy_trt', sourceName: 'Decreto N° 339/025, Fijación de tarifas de UTE, enero 2026 (IMPO)', sourceUrl: 'https://www.impo.com.uy/bases/decretos/339-2025', sourceDoc: 'internal notes', checked: '2026-12-22', reviewBy: '2026-12-31', hideAfter: '2027-06-30'),
+  TariffRule(RuleMeta('uy_trt', sourceName: 'Decreto N° 339/025, Fijación de tarifas de UTE, enero 2026 (IMPO)', sourceUrl: 'https://www.impo.com.uy/bases/decretos/339-2025', sourceDoc: 'internal notes', checked: '2026-12-24', reviewBy: '2026-12-31', hideAfter: '2027-06-30'),
       id: 'uy_trt', name: 'Triple Horario', label: 'UTE, Decreto 339/025',
       where: [
         TariffWhere('UY'),
@@ -1271,7 +1290,7 @@ const tariffRules = <TariffRule>[
         TariffPrice(Band.offPeak, 2.98),
       ],
   ),
-  TariffRule(RuleMeta('uy_trd', sourceName: 'Decreto N° 339/025, Fijación de tarifas de UTE, enero 2026 (IMPO)', sourceUrl: 'https://www.impo.com.uy/bases/decretos/339-2025', sourceDoc: 'internal notes', checked: '2026-12-22', reviewBy: '2026-12-31', hideAfter: '2027-06-30'),
+  TariffRule(RuleMeta('uy_trd', sourceName: 'Decreto N° 339/025, Fijación de tarifas de UTE, enero 2026 (IMPO)', sourceUrl: 'https://www.impo.com.uy/bases/decretos/339-2025', sourceDoc: 'internal notes', checked: '2026-12-24', reviewBy: '2026-12-31', hideAfter: '2027-06-30'),
       id: 'uy_trd', name: 'Doble Horario', label: 'UTE, Decreto 339/025',
       where: [
         TariffWhere('UY'),
@@ -1416,7 +1435,7 @@ const tariffRules = <TariffRule>[
         TariffPrice(Band.offPeak, 3.0094),
       ],
   ),
-  TariffRule(RuleMeta('cr_cnfl_trh', sourceName: 'ARESEP, RE-0072-IE-2025 (tarifas 2026), CNFL sistema de distribución, T-RH', sourceUrl: 'https://coopeguanacaste.com/wp-content/uploads/2025/12/Anexo-ALCA161_16_12_2025-RE-0072-IE-2025.pdf', sourceDoc: 'internal notes', checked: '2026-12-22', reviewBy: '2026-12-31', hideAfter: '2027-06-30', validFrom: '2026-01-01'),
+  TariffRule(RuleMeta('cr_cnfl_trh', sourceName: 'ARESEP, RE-0072-IE-2025 (tarifas 2026), CNFL sistema de distribución, T-RH', sourceUrl: 'https://coopeguanacaste.com/wp-content/uploads/2025/12/Anexo-ALCA161_16_12_2025-RE-0072-IE-2025.pdf', sourceDoc: 'internal notes', checked: '2026-12-24', reviewBy: '2026-12-31', hideAfter: '2027-06-30', validFrom: '2026-01-01'),
       id: 'cr_cnfl_trh', name: 'T-RH (residencial horaria)', label: 'CNFL',
       where: [
         TariffWhere('CR', towns: ['San José'], auto: false),
@@ -1438,7 +1457,7 @@ const tariffRules = <TariffRule>[
         TariffPrice(Band.offPeak, 23.1),
       ],
   ),
-  TariffRule(RuleMeta('cr_esph_trh', sourceName: 'ARESEP, RE-0072-IE-2025 (tarifas 2026), ESPH sistema de distribución, T-RH', sourceUrl: 'https://coopeguanacaste.com/wp-content/uploads/2025/12/Anexo-ALCA161_16_12_2025-RE-0072-IE-2025.pdf', sourceDoc: 'internal notes', checked: '2026-12-22', reviewBy: '2026-12-31', hideAfter: '2027-06-30', validFrom: '2026-01-01'),
+  TariffRule(RuleMeta('cr_esph_trh', sourceName: 'ARESEP, RE-0072-IE-2025 (tarifas 2026), ESPH sistema de distribución, T-RH', sourceUrl: 'https://coopeguanacaste.com/wp-content/uploads/2025/12/Anexo-ALCA161_16_12_2025-RE-0072-IE-2025.pdf', sourceDoc: 'internal notes', checked: '2026-12-24', reviewBy: '2026-12-31', hideAfter: '2027-06-30', validFrom: '2026-01-01'),
       id: 'cr_esph_trh', name: 'T-RH (residencial horaria)', label: 'ESPH',
       where: [
         TariffWhere('CR', towns: ['Heredia'], auto: false),
@@ -1459,7 +1478,7 @@ const tariffRules = <TariffRule>[
         TariffPrice(Band.offPeak, 57.5),
       ],
   ),
-  TariffRule(RuleMeta('cr_ice_trh', sourceName: 'ARESEP, RE-0072-IE-2025 (tarifas 2026), ICE sistema de distribución, T-RH', sourceUrl: 'https://coopeguanacaste.com/wp-content/uploads/2025/12/Anexo-ALCA161_16_12_2025-RE-0072-IE-2025.pdf', sourceDoc: 'internal notes', checked: '2026-12-22', reviewBy: '2026-12-31', hideAfter: '2027-06-30', validFrom: '2026-01-01'),
+  TariffRule(RuleMeta('cr_ice_trh', sourceName: 'ARESEP, RE-0072-IE-2025 (tarifas 2026), ICE sistema de distribución, T-RH', sourceUrl: 'https://coopeguanacaste.com/wp-content/uploads/2025/12/Anexo-ALCA161_16_12_2025-RE-0072-IE-2025.pdf', sourceDoc: 'internal notes', checked: '2026-12-24', reviewBy: '2026-12-31', hideAfter: '2027-06-30', validFrom: '2026-01-01'),
       id: 'cr_ice_trh', name: 'T-RH (residencial horaria)', label: 'ICE',
       where: [
         TariffWhere('CR', notTowns: ['San José', 'Heredia', 'Cartago', 'Quesada'], auto: false),

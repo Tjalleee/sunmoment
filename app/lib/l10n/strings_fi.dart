@@ -894,7 +894,7 @@ class StringsFi extends Strings {
   String get privacyBronnen => 'Yksityisyys ja lähteet';
   @override
   String get privacyTekst =>
-      'Tiliä ei tarvita, eikä sovellus lähetä meille mitään, mitä voisimme lukea. Meille tulee vain palauteviesti, jonka lähetät itse.\n\nPuhelimesi hakee sääennusteen itse (tiedot sääpalveluilta, kuten Saksan DWD:ltä). Ennuste koskee omaa paikkaasi, ja sovellus yhdistää sen omiin aurinkopaneeleihisi, kattoosi ja laitteisiisi. Kaikissa maissa sovellus kysyy ensin omista säätiedostoistamme Bunny.netistä (eurooppalainen yritys). Jotta sijaintisi pysyy yksityisenä, puhelimesi lataa sieltä laajan alueen sään. Siitä puhelin valitsee itse ennusteen omalle paikallesi, noin 10 km:n ruudulle. Näin kukaan ei saa tietää, missä asut, ja ennuste on silti paikallinen. Jos säätiedostomme eivät vastaa, Android-puhelin kysyy Bright Skyltä. Silloin sovellus lähettää sijaintisi pyöristettynä noin 10 km:n alueeksi. Kuten kaikissa verkkopyynnöissä, sääpalvelu, jolta sovellus kysyy, näkee IP-osoitteesi.\n\niPhonessa tai iPadissa sovellus hakee sään vain omista säätiedostoistamme Bunny.netissä, kaikissa maissa.\n\nIlman yhdistämistä kaikki asetuksesi pysyvät puhelimessasi. Jos yhdistät kotiväkesi, luettelosi siitä, minkä laitteen käynnistit ja milloin, kulkee salattuna pienen Bunny.net-skriptimme kautta. Silloin myös kotisi asetukset kulkevat salattuina (kuten paikkakuntasi, kattosi, laitteesi ja sopimuksesi), jotta kotiväkesi jäsen voi ottaa ne käyttöön yhdellä painikkeella. Me emme voi lukea mitään näistä. Mukana kulkee myös tieto siitä, minkä laitteen merkitsit tänään valinnalla ”Jo tehty”. Sitä ei koskaan lasketa säästöksi.\n\nPörssisähkösopimuksella puhelimesi hakee Bunny.netistä myös hinta-alueesi hintatiedoston. Australiassa (paitsi Länsi-Australiassa ja Pohjoisterritoriossa) se on NEM-alueesi tiedosto. Kun valitset Tanskassa verkkoyhtiösi, puhelin hakee myös yhtiön tariffitiedoston. Paikkakuntaasi ei lähetetä. Jokaisessa pyynnössä, myös Androidilla, palvelu näkee IP-osoitteesi, kuten millä tahansa verkkosivulla.';
+      'Tiliä ei tarvita, eikä sovellus lähetä meille mitään, mitä voisimme lukea. Meille tulee vain palauteviesti, jonka lähetät itse.\n\nPuhelimesi hakee sääennusteen itse (tiedot sääpalveluilta, kuten Saksan DWD:ltä). Ennuste koskee omaa paikkaasi, ja sovellus yhdistää sen omiin aurinkopaneeleihisi, kattoosi ja laitteisiisi. Kaikissa maissa sovellus kysyy ensin omista säätiedostoistamme Bunny.netistä (eurooppalainen yritys). Jotta sijaintisi pysyy yksityisenä, puhelimesi lataa sieltä laajan alueen sään. Siitä puhelin valitsee itse ennusteen omalle paikallesi, noin 10\u00A0km:n ruudulle. Näin kukaan ei saa tietää, missä asut, ja ennuste on silti paikallinen. Jos säätiedostomme eivät vastaa, Android-puhelin kysyy Bright Skyltä. Silloin sovellus lähettää sijaintisi pyöristettynä noin 10\u00A0km:n alueeksi. Kuten kaikissa verkkopyynnöissä, sääpalvelu, jolta sovellus kysyy, näkee IP-osoitteesi.\n\niPhonessa tai iPadissa sovellus hakee sään vain omista säätiedostoistamme Bunny.netissä, kaikissa maissa.\n\nIlman yhdistämistä kaikki asetuksesi pysyvät puhelimessasi. Jos yhdistät kotiväkesi, luettelosi siitä, minkä laitteen käynnistit ja milloin, kulkee salattuna pienen Bunny.net-skriptimme kautta. Silloin myös kotisi asetukset kulkevat salattuina (kuten paikkakuntasi, kattosi, laitteesi ja sopimuksesi), jotta kotiväkesi jäsen voi ottaa ne käyttöön yhdellä painikkeella. Me emme voi lukea mitään näistä. Mukana kulkee myös tieto siitä, minkä laitteen merkitsit tänään valinnalla ”Jo tehty”. Sitä ei koskaan lasketa säästöksi.\n\nPörssisähkösopimuksella puhelimesi hakee Bunny.netistä myös hinta-alueesi hintatiedoston. Australiassa (paitsi Länsi-Australiassa ja Pohjoisterritoriossa) se on NEM-alueesi tiedosto. Kun valitset Tanskassa verkkoyhtiösi, puhelin hakee myös yhtiön tariffitiedoston. Paikkakuntaasi ei lähetetä. Jokaisessa pyynnössä, myös Androidilla, palvelu näkee IP-osoitteesi, kuten millä tahansa verkkosivulla.';
   @override
   String get privacyTekstKoppelen =>
       "Jos yhdistät mittarin, invertterin tai akun, puhelimesi lukee sitä vain, kun sovellus on auki: yleensä suoraan omassa wifi-verkossasi, muutaman merkin kohdalla valmistajan palvelun kautta avaimella, jonka luot siellä itse. Avain menee vain tälle valmistajalle, ei meille. Jos yhdistät myös kotiväkesi, laitteen osoite (ilman avainta) ja sen mittaukset kulkevat salattuina mukana.";
@@ -1924,7 +1924,7 @@ class StringsFi extends Strings {
       "$name: käynnistä klo $at";
   @override
   String get voorbeeldUitleg =>
-      "Tältä Tänään näyttää. Asetusten jälkeen sovellus laskee sinun paikkakunnallasi, paneeleillasi ja laitteillasi. Summat näet vasta omilla tiedoillasi.";
+      "Tältä Tänään-näkymä näyttää. Asetusten jälkeen sovellus laskee sinun paikkakunnallasi, paneeleillasi ja laitteillasi. Summat näet vasta omilla tiedoillasi.";
   // Afgewezen-C (18 Dec 2026): the smart plug, off by default.
   @override
   String get stekkerTitel =>
@@ -2201,7 +2201,7 @@ class StringsFi extends Strings {
       "Ota SunEnergyXT-sovelluksessa akkusi paikallinen tila käyttöön. Kirjoita tähän akkusi IP-osoite; löydät sen SunEnergyXT-sovelluksesta. Sovellus vain kuuntelee eikä lähetä akulle mitään. Testi voi kestää jopa 11 sekuntia. Niin kauan kuin paikallinen tila on käytössä, SunEnergyXT-sovellus ei voi ohjata akkua ja strategian muutokset pilven kautta on estetty. Poista paikallinen tila käytöstä, jos haluat perua tämän.";
   @override
   String get koppelLoginFout =>
-      "Laite ei hyväksy salasanaa tai tunnusta. Tarkista se, kirjoita se uudelleen ja napauta Testaa.";
+      "Laite ei hyväksy salasanaa tai tokenia. Tarkista se, kirjoita se uudelleen ja napauta Testaa.";
   @override
   String get koppelFritzGeblokkeerd =>
       "FRITZ!Box estää kirjautumisen hetkeksi väärän salasanan jälkeen. Odota muutama minuutti, tarkista salasana ja napauta Testaa.";
@@ -2402,7 +2402,7 @@ class StringsFi extends Strings {
       "Miksi?";
   @override
   String get eigenPrijsWaaromTekst =>
-      "Hinnat tulevat Tibberiltä suoraan tähän puhelimeen. Välissä ei ole meidän palvelintamme. Kirjautumisesi pysyy salattuna tässä puhelimessa. Haluatko lopettaa? Napauta tästä Katkaise yhteys: sovellus poistaa silloin kirjautumisesi ja hintasi. Jos otat käyttöön yhteysavainten salatun varmuuskopion, kirjautumisesi menee varmuuskopioon salasanalauseellasi salattuna. Lupasi perut kokonaan Tibber-tililläsi.";
+      "Hinnat tulevat Tibberiltä suoraan tähän puhelimeen. Välissä ei ole meidän palvelintamme. Kirjautumisesi pysyy salattuna tässä puhelimessa. Haluatko lopettaa? Napauta tästä Katkaise yhteys: sovellus poistaa silloin kirjautumisesi ja hintasi. Jos otat käyttöön yhteysavainten salatun varmuuskopion, kirjautumisesi menee varmuuskopioon salalauseellasi salattuna. Lupasi perut kokonaan Tibber-tililläsi.";
   @override
   String get eigenPrijsInloggen =>
       "Kirjaudu Tibberiin";
@@ -2552,7 +2552,7 @@ class StringsFi extends Strings {
       'Tämä laite pyytää salasanaa. Sovellus ei kirjaudu sisään, joten se ei voi lukea laitetta nyt.';
   @override
   String get amKoppelWachtwoordInvullen =>
-      'Tämä laite pyytää salasanaa tai tunnusta. Kirjoita se alle ja napauta Testaa uudelleen.';
+      'Tämä laite pyytää salasanaa tai tokenia. Kirjoita se alle ja napauta Testaa uudelleen.';
   @override
   String get amKoppelBezet =>
       'Laite vastaa, mutta muut sovellukset lukevat sitä juuri nyt. Yritä uudelleen minuutin päästä.';
@@ -2589,7 +2589,7 @@ class StringsFi extends Strings {
       "Bosch, Siemens, Neff, Gaggenau ja Constructa. Sovellus näkee, milloin pesukoneesi, kuivausrumpusi tai astianpesukoneesi on valmis.";
   @override
   String get hcWaarom =>
-      "Kirjaudut Home Connectin omalla sivulla, selaimessasi. Sovellus ei koskaan näe salasanaasi. Avain jää tähän puhelimeen. Vain jos otat käyttöön yhteysavainten salatun varmuuskopion, se menee varmuuskopioon salasanalauseellasi salattuna. Sovellus käynnistää jotain vain, kun sinä napautat.";
+      "Kirjaudut Home Connectin omalla sivulla, selaimessasi. Sovellus ei koskaan näe salasanaasi. Avain jää tähän puhelimeen. Vain jos otat käyttöön yhteysavainten salatun varmuuskopion, se menee varmuuskopioon salalauseellasi salattuna. Sovellus käynnistää jotain vain, kun sinä napautat.";
   @override
   String get hcKoppel =>
       "Yhdistä Home Connect";
@@ -2825,7 +2825,7 @@ class StringsFi extends Strings {
       "Vielä ei ole mitään näytettävää.";
   @override
   String grafiekSemZon(String kw, String tijd) =>
-      "Aurinko: enintään $kw klo $tijd.";
+      "Aurinko: korkeimmillaan $kw klo $tijd.";
   @override
   String grafiekSemNet(String vanNet, String naarNet) =>
       "Verkosta $vanNet, verkkoon $naarNet.";
@@ -2834,7 +2834,7 @@ class StringsFi extends Strings {
       "Akku nyt $nu, alin $laag, ylin $hoog.";
   @override
   String grafiekSemApparaat(String naam, String kw, String kwh) =>
-      "$naam: enintään $kw, tänään $kwh.";
+      "$naam: korkeimmillaan $kw, tänään $kwh.";
   @override
   String grafiekSemDagen(String zon, String vanNet, String naarNet) =>
       "Aurinko $zon, verkosta $vanNet, verkkoon $naarNet.";
@@ -3004,7 +3004,7 @@ class StringsFi extends Strings {
   @override
   String get kleineApparatenVraag => "Mitä lataat mielelläsi aurinkosähköllä?";
   @override
-  String get kleineApparatenUitleg => "Tänään kertoo sitten, milloin paneelisi antavat siihen tarpeeksi. Jokaisen laturin teho on arvio.";
+  String get kleineApparatenUitleg => "Tänään-näkymä kertoo sitten, milloin paneelisi antavat siihen tarpeeksi. Jokaisen laturin teho on arvio.";
   @override
   String kleinApparaatWatt(int lo, int hi) => approx('$lo–${watt(hi)}');
   @override
@@ -3113,7 +3113,7 @@ class StringsFi extends Strings {
       "Sinulla on vielä nettolaskutus vuoteen $jaar asti. Siihen asti ajankohta vaikuttaa laskuusi vain vähän. Sen jälkeen: $kop.";
   @override
   String tariefTerugSaldeert(int jaar) =>
-      "Sinulla on vielä nettolaskutus vuoteen $jaar asti. Kirjoita myyntihinnan kohtaan, mitä sähköyhtiösi maksaa kilowattitunnilta verkkoon syöttämästäsi sähköstä. Se lasketaan vuodesta $jaar alkaen. Etkö tiedä? Jätä kenttä tyhjäksi.";
+      "Sinulla on vielä nettolaskutus vuoteen $jaar asti. Kirjoita kohtaan ”$tariefTerugKort”, mitä sähköyhtiösi maksaa kilowattitunnilta verkkoon syöttämästäsi sähköstä. Se lasketaan vuodesta $jaar alkaen. Etkö tiedä? Jätä kenttä tyhjäksi.";
   @override
   String gebruiktKwh(String kwh) =>
       "${approxStart(withKwh(kwh))} käytetty";
@@ -4034,10 +4034,10 @@ class StringsFi extends Strings {
       'Sovellus voi nyt todella auttaa sinua. Siksi ilmainen $dagen päivän kokeilusi alkaa tänään. Halusitko vain kokeilla? Palauta asetuksesi $proberen päivän kuluessa, niin tätä kokeilua ei lasketa. Tämä onnistuu kerran.';
   @override
   String avondNachtStil(String van, String tot) =>
-      '”Ei suunnittelua klo $van–$tot” on päällä. Siksi tätä ilmoitusta ei tule: sovellus ei silloin suunnittele mitään yölle.';
+      '”$stilleUrenTitel” on päällä ($van\u2060–\u2060$tot). Siksi tätä ilmoitusta ei tule: sovellus ei silloin suunnittele mitään yölle.';
   @override
   String avondNachtBuitenStil(String van, String tot) =>
-      '”Ei suunnittelua klo $van–$tot” on päällä. Tämä ilmoitus tulee vain halvasta yöstä näiden tuntien ulkopuolella.';
+      '”$stilleUrenTitel” on päällä ($van\u2060–\u2060$tot). Tämä ilmoitus tulee vain halvasta yöstä näiden tuntien ulkopuolella.';
   @override
   String get stilleUrenAuto => 'Ei koske autoa: se latautuu äänettömästi.';
   @override
@@ -4207,7 +4207,7 @@ class StringsFi extends Strings {
       "Loki taulukkona (CSV)";
   @override
   String get fooiUitleg =>
-      "Tippi auttaa maksamaan sään, sähkön hintojen ja kämppäkavereiden kanssa jakamisen palvelimet sekä itse kehityksen kulut, kuten GitHubin. Näin SunMoment pysyy ilman mainoksia ja ilman tiliä, ja maksuttomana niille, jotka eivät voi maksaa. Tippi on vapaaehtoinen, eikä sillä saa sovellukseen mitään lisää.";
+      "Tippi auttaa maksamaan sään, sähkön hintojen ja kotiväen kanssa jakamisen palvelimet sekä itse kehityksen kulut, kuten GitHubin. Näin SunMoment pysyy ilman mainoksia ja ilman tiliä, ja maksuttomana niille, jotka eivät voi maksaa. Tippi on vapaaehtoinen, eikä sillä saa sovellukseen mitään lisää.";
   @override
   String fooiKnop(String prijs) =>
       "Tippi $prijs";
@@ -4346,7 +4346,7 @@ class StringsFi extends Strings {
   // Finding 25 (kShareSettingsChoice, off): the switch for the above.
   @override
   String get huisInstellingenDelenAan =>
-      "Jaa asetukseni kotitalouden kanssa";
+      "Jaa asetukseni kotiväen kanssa";
   @override
   String wegVanTot(String van, String tot) =>
       "Poissa $van–$tot";
@@ -4402,7 +4402,7 @@ class StringsFi extends Strings {
   List<String> get privacyPuntenWeer => const [
         "Puhelimesi hakee sääennusteen itse (tiedot sääpalveluilta, kuten Saksan DWD:ltä). Kuten missä tahansa verkkopyynnössä, säälähde näkee IP-osoitteesi.",
         "Ennusteesi tehdään omalle paikallesi. Puhelimesi lataa laajan alueen omista säätiedostoistamme Bunny.netissä ja valitsee siitä itse paikkasi. Näin kukaan ei saa tietää, missä asut. Kuten missä tahansa verkkopyynnössä, Bunny.net näkee IP-osoitteesi, mutta ei paikkaasi eikä asetuksiasi.",
-        "Bright Sky on vain varalla: jos omat säätiedostomme eivät vastaa, Android-puhelin kysyy säätä Bright Skyltä. Silloin Bright Sky saa sijaintisi pyöristettynä noin 10 km:n alueeksi. Ei iPhonessa eikä iPadissa.",
+        "Bright Sky on vain varalla: jos omat säätiedostomme eivät vastaa, Android-puhelin kysyy säätä Bright Skyltä. Silloin Bright Sky saa sijaintisi pyöristettynä noin 10\u00A0km:n alueeksi. Ei iPhonessa eikä iPadissa.",
       ];
   @override
   List<String> get privacyPuntenHuisgenoten => const [
@@ -4471,8 +4471,8 @@ class StringsFi extends Strings {
       "Kaikki on sinulle maksutonta";
   @override
   String gratisVoorJou(int dagen, {bool zelf = false}) => zelf
-      ? "Sinulla ei ole aurinkopaneeleja ja maksat saman hinnan koko päivän. Silloin ei ole mitään lukittavaa: kaikki sovelluksessa pysyy maksuttomana. Jos saat paneelit, halvat tunnit tai tuntihinnat, voit itse aloittaa $dagen päivän maksuttoman kokeilun täältä."
-      : "Sinulla ei ole aurinkopaneeleja ja maksat saman hinnan koko päivän. Silloin ei ole mitään lukittavaa: kaikki sovelluksessa pysyy maksuttomana. Jos saat paneelit, halvat tunnit tai tuntihinnat, $dagen päivän maksuton kokeilu alkaa silloin.";
+      ? "Sinulla ei ole aurinkopaneeleja ja maksat saman hinnan koko päivän. Silloin ei ole mitään avattavaa: kaikki sovelluksessa pysyy maksuttomana. Jos saat paneelit, halvat tunnit tai tuntihinnat, voit itse aloittaa $dagen päivän maksuttoman kokeilun täältä."
+      : "Sinulla ei ole aurinkopaneeleja ja maksat saman hinnan koko päivän. Silloin ei ole mitään avattavaa: kaikki sovelluksessa pysyy maksuttomana. Jos saat paneelit, halvat tunnit tai tuntihinnat, $dagen päivän maksuton kokeilu alkaa silloin.";
   @override
   String get koopMens =>
       "Ostoksesi maksaa sääennusteet ja pitää sovelluksen vapaana mainoksista ilman SunMoment-tiliä.";
@@ -4862,7 +4862,7 @@ class StringsFi extends Strings {
       'Lähetetty: laaja alue paikkakuntasi ympäriltä (suunnilleen maan kokoinen). Ei sitä, missä asut.';
   @override
   String get onlineStuurtPlaats =>
-      'Lähetetty: paikkakuntasi noin 10 km:n tarkkuudella ja päivämäärä';
+      'Lähetetty: paikkakuntasi noin 10\u00A0km:n tarkkuudella ja päivämäärä';
   @override
   String get onlineStuurtZone =>
       'Lähetetty: hinta-alueesi ja päivämäärä';
@@ -5058,7 +5058,7 @@ class StringsFi extends Strings {
       'Akku: ${approxKwh(begin)} päivän alussa, ${approxKwh(eind)} lopussa.';
   @override
   String ogSomKrap(String reserve) =>
-      'Tiukka tarkoittaa: akku laskee varantosi (${approxKwh(reserve)}) alle tai tyhjenee.';
+      'Tiukka tarkoittaa: akku on päivän lopussa alle ${approxKwh(reserve)} tai tyhjenee. Sen verran sovellus jättää itse varalle.';
   @override
   String get taalLandWijzig => 'Muuta';
   @override
@@ -6884,7 +6884,7 @@ class StringsFi extends Strings {
       ),
       (
         'Vältä talvella klo 17⁠–⁠21',
-        'Useimmat verkkoyhtiöt perivät 1.10.–31.3. korkeimman tariffinsa klo 17–21. Radiuksella se on talvella 2026\u2060–\u206027 noin 96 äyriä/kWh, kun yöllä noin 11 äyriä.',
+        'Useimmat verkkoyhtiöt perivät 1.10.–31.3. korkeimman tariffinsa klo 17–21. Radiuksella se on talvella 2026\u2060–\u206027 noin 100 äyriä/kWh, kun yöllä noin 11 äyriä.',
       ),
       (
         'Sähkövero on lähes nolla vuosina 2026 ja 2027',
@@ -7877,7 +7877,7 @@ class StringsFi extends Strings {
   // fixer 50 (r131): no new trial is promised once one has started.
   @override
   String get gratisVoorJouProefAl =>
-      "Sinulla ei ole aurinkopaneeleja ja maksat saman hinnan koko päivän. Silloin ei ole mitään lukittavaa: kaikki sovelluksessa pysyy maksuttomana. Jos saat paneelit, halvat tunnit tai tuntihinnat, uutta maksutonta kokeilua ei ala. Aiempi kokeilusi on yhä voimassa.";
+      "Sinulla ei ole aurinkopaneeleja ja maksat saman hinnan koko päivän. Silloin ei ole mitään avattavaa: kaikki sovelluksessa pysyy maksuttomana. Jos saat paneelit, halvat tunnit tai tuntihinnat, uutta maksutonta kokeilua ei ala. Aiempi kokeilusi on yhä voimassa.";
 
   // Cluster delta (29 Nov 2026): A-11 H4, a picked file larger than the
   // limit says so.
@@ -8345,7 +8345,7 @@ class StringsFi extends Strings {
       "Palauta laiteavaimet";
   @override
   String get huisMetingenDelenAan =>
-      "Jaa mittaukseni kotitalouden kanssa";
+      "Jaa mittaukseni kotiväen kanssa";
   @override
   String get uitnodigingGastMislukt =>
       "Tämä puhelin ei voinut tallentaa yhteyttä. Pyydä uusi koodi.";

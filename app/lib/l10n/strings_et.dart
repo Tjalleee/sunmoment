@@ -893,7 +893,7 @@ class StringsEt extends Strings {
   String get privacyBronnen => 'Privaatsus ja allikad';
   @override
   String get privacyTekst =>
-      'Kontot pole vaja ja äpp ei saada meile midagi, mida me lugeda saaksime. Meieni jõuab ainult tagasisidesõnum, mille sa ise saadad.\n\nIlmaprognoosi küsib su telefon ise (andmed ilmateenistustelt, näiteks Saksa ilmateenistuselt DWD). Prognoos on sinu enda koha jaoks ja äpp ühendab selle sinu enda päikesepaneelide, katuse ja seadmetega. Igas riigis küsib äpp prognoosi esmalt meie oma ilmafailidest Bunny.netis (Euroopa ettevõte). Et su asukoht jääks privaatseks, laadib su telefon sealt alla suure ala ilma. Sellest valib telefon ise prognoosi sinu enda koha jaoks, umbes 10 km suuruse ruudu. Nii ei saa keegi teada, kus sa elad, ja prognoos on ikkagi kohalik. Kui meie ilmafailidest prognoosi ei saa, küsib Android-telefon seda Bright Skylt. Äpp saadab siis sinu asukoha, ümardatuna umbes 10 km suuruseks alaks. Nagu iga internetipäringu puhul, näeb ilmateenus, mille poole äpp pöördub, su IP-aadressi.\n\niPhone\'is või iPadis küsib äpp ilma ainult meie oma ilmafailidest Bunny.netis, igas riigis.\n\nKui sa peret ei ühenda, jäävad kõik su seaded sinu telefoni. Kui ühendad oma pere, liigub sinu nimekiri sellest, millise seadme millal käivitasid, krüpteeritult läbi meie väikese skripti Bunny.netis. Krüpteeritult liiguvad kaasa ka sinu kodu seaded (näiteks su asukoht, katus, seadmed ja leping), et pereliige saaks need ühe nupuga üle võtta. Meie ei saa neid andmeid lugeda. Kaasa läheb ka see, millise seadme märkisid täna kui „Juba tehtud“. Seda ei arvestata kunagi säästuna.\n\nBörsihinnaga lepingu korral laadib su telefon Bunny.netist ka sinu hinnapiirkonna hinnafaili. Austraalias (v.a Lääne-Austraalia ja Põhjaterritoorium) on see sinu NEM-i piirkonna fail. Kui valid Taanis oma võrguettevõtja, laadib telefon ka selle tariififaili. Sinu asukohta ei saadeta. Iga päringu puhul, ka Androidis, näeb teenus sinu IP-aadressi, nagu iga veebisaidi puhul.';
+      'Kontot pole vaja ja äpp ei saada meile midagi, mida me lugeda saaksime. Meieni jõuab ainult tagasisidesõnum, mille sa ise saadad.\n\nIlmaprognoosi küsib su telefon ise (andmed ilmateenistustelt, näiteks Saksa ilmateenistuselt DWD). Prognoos on sinu enda koha jaoks ja äpp ühendab selle sinu enda päikesepaneelide, katuse ja seadmetega. Igas riigis küsib äpp prognoosi esmalt meie oma ilmafailidest Bunny.netis (Euroopa ettevõte). Et su asukoht jääks privaatseks, laadib su telefon sealt alla suure ala ilma. Sellest valib telefon ise prognoosi sinu enda koha jaoks, umbes 10\u00A0km suuruse ruudu. Nii ei saa keegi teada, kus sa elad, ja prognoos on ikkagi kohalik. Kui meie ilmafailidest prognoosi ei saa, küsib Android-telefon seda Bright Skylt. Äpp saadab siis sinu asukoha, ümardatuna umbes 10\u00A0km suuruseks alaks. Nagu iga internetipäringu puhul, näeb ilmateenus, mille poole äpp pöördub, su IP-aadressi.\n\niPhone\'is või iPadis küsib äpp ilma ainult meie oma ilmafailidest Bunny.netis, igas riigis.\n\nKui sa peret ei ühenda, jäävad kõik su seaded sinu telefoni. Kui ühendad oma pere, liigub sinu nimekiri sellest, millise seadme millal käivitasid, krüpteeritult läbi meie väikese skripti Bunny.netis. Krüpteeritult liiguvad kaasa ka sinu kodu seaded (näiteks su asukoht, katus, seadmed ja leping), et pereliige saaks need ühe nupuga üle võtta. Meie ei saa neid andmeid lugeda. Kaasa läheb ka see, millise seadme märkisid täna kui „Juba tehtud“. Seda ei arvestata kunagi säästuna.\n\nBörsihinnaga lepingu korral laadib su telefon Bunny.netist ka sinu hinnapiirkonna hinnafaili. Austraalias (v.a Lääne-Austraalia ja Põhjaterritoorium) on see sinu NEM-i piirkonna fail. Kui valid Taanis oma võrguettevõtja, laadib telefon ka selle tariififaili. Sinu asukohta ei saadeta. Iga päringu puhul, ka Androidis, näeb teenus sinu IP-aadressi, nagu iga veebisaidi puhul.';
   @override
   String get privacyTekstKoppelen =>
       "Kui ühendad arvesti, inverteri või aku, loeb su telefon seda ainult siis, kui äpp on avatud: enamasti otse sinu enda wifis, mõne kaubamärgi puhul tootja teenuse kaudu võtmega, mille teed seal ise. See võti läheb ainult sellele tootjale, mitte meile. Kui ühendad ka oma leibkonna, liiguvad seadme aadress (ilma võtmeta) ja selle mõõtmised krüpteeritult kaasa.";
@@ -1194,7 +1194,7 @@ class StringsEt extends Strings {
       "Börsihinnaga lepingu puhul on siis parem võrku mitte anda. Vajadusel lülita inverter selle äpis välja. Kasuta suuri seadmeid neil tundidel.";
   @override
   String get deAdviesVast =>
-      "Fikseeritud hinna või netoarvestusega ei pea sa midagi tegema. Kasuta lihtsalt oma päikeseenergiat.";
+      "Fikseeritud hinna või netoarveldusega ei pea sa midagi tegema. Kasuta lihtsalt oma päikeseenergiat.";
   @override
   String deGoedkoopst(String uren) =>
       "Saksamaa hinna järgi on kolm odavaimat tundi $uren. Need on enamasti ka sinu jaoks odavaimad.";
@@ -1472,7 +1472,7 @@ class StringsEt extends Strings {
       'Kui see ei saa oodata, on ${isToday ? 'täna' : 'homme'} umbes kella '
       '$venster sinu parim võimalus (osaliselt oma päikeseenergia).';
   @override
-  String widgetWachtVoor(int weekday, {bool onzeker = false}) => 'Oota ${weekdagLang(weekday)}ni${onzeker ? ' (veel ebakindel)' : ''}';
+  String widgetWachtVoor(int weekday, {bool onzeker = false}) => 'Oota ${const ['esmaspäevani', 'teisipäevani', 'kolmapäevani', 'neljapäevani', 'reedeni', 'laupäevani', 'pühapäevani'][weekday - 1]}${onzeker ? ' (veel ebakindel)' : ''}';
   @override
   String weekTitelApparaten(int weekday) =>
       'Nädala parim päev: ${weekdagLang(weekday)}';
@@ -1922,7 +1922,7 @@ class StringsEt extends Strings {
       "$name: lülita sisse kell $at";
   @override
   String get voorbeeldUitleg =>
-      "Nii näeb Täna välja. Pärast seadistamist arvestab rakendus sinu asukoha, paneelide ja seadmetega. Summasid näed alles oma andmetega.";
+      "Nii näeb välja vaade „Täna“. Pärast seadistamist arvestab rakendus sinu asukoha, paneelide ja seadmetega. Summasid näed alles oma andmetega.";
   // Afgewezen-C (18 Dec 2026): the smart plug, off by default.
   @override
   String get stekkerTitel =>
@@ -2199,7 +2199,7 @@ class StringsEt extends Strings {
       "Lülita SunEnergyXT rakenduses sisse oma aku kohalik režiim. Sisesta siia oma aku IP-aadress; leiad selle SunEnergyXT rakendusest. Rakendus ainult kuulab ega saada akule midagi. Test võib kesta kuni 11 sekundit. Kuni kohalik režiim on sees, ei saa SunEnergyXT rakendus akut juhtida ja strateegia muutmine pilve kaudu on blokeeritud. Selle tühistamiseks lülita kohalik režiim uuesti välja.";
   @override
   String get koppelLoginFout =>
-      "Seade ei võta parooli ega tokenit vastu. Kontrolli seda, sisesta see uuesti ja puuduta Testi.";
+      "Seade ei võta parooli ega tõendit vastu. Kontrolli seda, sisesta see uuesti ja puuduta Testi.";
   @override
   String get koppelFritzGeblokkeerd =>
       "Sinu FRITZ!Box blokeerib pärast vale parooli sisselogimise mõneks ajaks. Oota paar minutit, kontrolli parooli ja puuduta Testi.";
@@ -2550,7 +2550,7 @@ class StringsEt extends Strings {
       'See seade küsib parooli. Rakendus ei logi sisse, seega ei saa see seadet praegu lugeda.';
   @override
   String get amKoppelWachtwoordInvullen =>
-      'See seade küsib parooli või tokenit. Sisesta see allpool ja puuduta uuesti Testi.';
+      'See seade küsib parooli või tõendit. Sisesta see allpool ja puuduta uuesti Testi.';
   @override
   String get amKoppelBezet =>
       'Seade vastab, kuid teised rakendused loevad seda praegu. Proovi minuti pärast uuesti.';
@@ -2823,7 +2823,7 @@ class StringsEt extends Strings {
       "Veel pole midagi näidata.";
   @override
   String grafiekSemZon(String kw, String tijd) =>
-      "Päike: kõige rohkem $kw kell $tijd.";
+      "Päike: kõrgeim $kw kell $tijd.";
   @override
   String grafiekSemNet(String vanNet, String naarNet) =>
       "Võrgust $vanNet, võrku $naarNet.";
@@ -2832,7 +2832,7 @@ class StringsEt extends Strings {
       "Aku praegu $nu, madalaim $laag, kõrgeim $hoog.";
   @override
   String grafiekSemApparaat(String naam, String kw, String kwh) =>
-      "$naam: kõige rohkem $kw, täna $kwh.";
+      "$naam: kõrgeim $kw, täna $kwh.";
   @override
   String grafiekSemDagen(String zon, String vanNet, String naarNet) =>
       "Päike $zon, võrgust $vanNet, võrku $naarNet.";
@@ -3002,7 +3002,7 @@ class StringsEt extends Strings {
   @override
   String get kleineApparatenVraag => "Mida sa meelsasti päikesevoolu abil laed?";
   @override
-  String get kleineApparatenUitleg => "Täna näitab siis, millal su paneelid selleks piisavalt annavad. Iga laadija võimsus on hinnang.";
+  String get kleineApparatenUitleg => "Vaade „Täna“ näitab siis, millal su paneelid selleks piisavalt annavad. Iga laadija võimsus on hinnang.";
   @override
   String kleinApparaatWatt(int lo, int hi) => approx('$lo–${watt(hi)}');
   @override
@@ -3111,7 +3111,7 @@ class StringsEt extends Strings {
       "Sul on veel netoarveldus kuni aastani $jaar. Seni muudab kellaaeg sinu arvet vähe. Pärast seda: $kop.";
   @override
   String tariefTerugSaldeert(int jaar) =>
-      "Sul on veel netoarveldus kuni aastani $jaar. Kirjuta müügihinna lahtrisse, kui palju su elektrimüüja maksab võrku antud elektri kWh eest. See läheb arvesse alates aastast $jaar. Ei tea? Jäta lahter tühjaks.";
+      "Sul on veel netoarveldus kuni aastani $jaar. Kirjuta lahtrisse „$tariefTerugKort“, kui palju su elektrimüüja maksab võrku antud elektri kWh eest. See läheb arvesse alates aastast $jaar. Ei tea? Jäta lahter tühjaks.";
   @override
   String gebruiktKwh(String kwh) =>
       "${approxStart(withKwh(kwh))} kasutatud";
@@ -4032,10 +4032,10 @@ class StringsEt extends Strings {
       'Rakendus saab sind nüüd päriselt aidata. Seepärast algab täna sinu tasuta $dagen-päevane prooviaeg. Tahtsid rakendust lihtsalt proovida? Muuda seaded $proberen päeva jooksul tagasi, siis seda prooviaega ei arvestata. Seda saab teha ainult ühe korra.';
   @override
   String avondNachtStil(String van, String tot) =>
-      'Ajad $van–$tot on planeerimisest väljas. Seepärast seda teadet ei tule: rakendus ei planeeri siis öösse midagi.';
+      '„$stilleUrenTitel“ on sees ($van\u2060–\u2060$tot). Seepärast seda teadet ei tule: rakendus ei planeeri siis öösse midagi.';
   @override
   String avondNachtBuitenStil(String van, String tot) =>
-      'Ajad $van–$tot on planeerimisest väljas. See teade tuleb ainult odava öö kohta väljaspool neid tunde.';
+      '„$stilleUrenTitel“ on sees ($van\u2060–\u2060$tot). See teade tuleb ainult odava öö kohta väljaspool neid tunde.';
   @override
   String get stilleUrenAuto => 'Ei kehti auto kohta: see laeb vaikselt.';
   @override
@@ -4205,7 +4205,7 @@ class StringsEt extends Strings {
       "Logi tabelina (CSV)";
   @override
   String get fooiUitleg =>
-      "Jootraha aitab maksta ilma, elektrihindade ja kaaselanikega jagamise serverite ning arenduse enda kulude eest, näiteks GitHubi. Nii jääb SunMoment reklaamideta ja kontota ning tasuta neile, kes maksta ei saa. Jootraha on vabatahtlik: sa ei saa selle eest midagi lisaks.";
+      "Jootraha aitab maksta ilma, elektrihindade ja perega jagamise serverite ning arenduse enda kulude eest, näiteks GitHubi. Nii jääb SunMoment reklaamideta ja kontota ning tasuta neile, kes maksta ei saa. Jootraha on vabatahtlik: sa ei saa selle eest midagi lisaks.";
   @override
   String fooiKnop(String prijs) =>
       "Jootraha $prijs";
@@ -4344,7 +4344,7 @@ class StringsEt extends Strings {
   // Finding 25 (kShareSettingsChoice, off): the switch for the above.
   @override
   String get huisInstellingenDelenAan =>
-      "Jaga minu seadeid leibkonnaga";
+      "Jaga minu seadeid perega";
   @override
   String wegVanTot(String van, String tot) =>
       "Ära $van kuni $tot (k.a)";
@@ -4400,7 +4400,7 @@ class StringsEt extends Strings {
   List<String> get privacyPuntenWeer => const [
         "Sinu telefon küsib ilmaprognoosi ise (andmed ilmateenistustelt, näiteks Saksa ilmateenistuselt DWD). Nagu iga internetipäringu puhul, näeb ilmaallikas sinu IP-aadressi.",
         "Sinu prognoos on tehtud sinu enda koha jaoks. Su telefon laadib meie ilmafailidest Bunny.netis alla suure ala ja valib sellest ise sinu koha. Nii ei saa keegi teada, kus sa elad. Nagu iga internetipäringu puhul, näeb Bunny.net sinu IP-aadressi, kuid mitte sinu kohta ega sinu seadeid.",
-        "Bright Sky on ainult varuks: kui meie oma ilmafailidest prognoosi ei saa, küsib Android-telefon ilma Bright Skylt. Bright Sky saab siis sinu asukoha, ümardatuna umbes 10 km suuruseks alaks. Mitte iPhone'is ja iPadis.",
+        "Bright Sky on ainult varuks: kui meie oma ilmafailidest prognoosi ei saa, küsib Android-telefon ilma Bright Skylt. Bright Sky saab siis sinu asukoha, ümardatuna umbes 10\u00A0km suuruseks alaks. Mitte iPhone'is ja iPadis.",
       ];
   @override
   List<String> get privacyPuntenHuisgenoten => const [
@@ -4469,8 +4469,8 @@ class StringsEt extends Strings {
       "Kõik on sinu jaoks tasuta";
   @override
   String gratisVoorJou(int dagen, {bool zelf = false}) => zelf
-      ? "Sul pole päikesepaneele ja maksad kogu päeva sama hinda. Siis pole midagi lukustada: kõik rakenduses jääb tasuta. Kui lisanduvad paneelid, odavad tunnid või tunnihinnad, saad $dagen-päevase tasuta prooviaja siin ise käivitada."
-      : "Sul pole päikesepaneele ja maksad kogu päeva sama hinda. Siis pole midagi lukustada: kõik rakenduses jääb tasuta. Kui lisanduvad paneelid, odavad tunnid või tunnihinnad, algab siis $dagen-päevane tasuta prooviaeg.";
+      ? "Sul pole päikesepaneele ja maksad kogu päeva sama hinda. Siis pole midagi avada: kõik rakenduses jääb tasuta. Kui lisanduvad paneelid, odavad tunnid või tunnihinnad, saad $dagen-päevase tasuta prooviaja siin ise käivitada."
+      : "Sul pole päikesepaneele ja maksad kogu päeva sama hinda. Siis pole midagi avada: kõik rakenduses jääb tasuta. Kui lisanduvad paneelid, odavad tunnid või tunnihinnad, algab siis $dagen-päevane tasuta prooviaeg.";
   @override
   String get koopMens =>
       "Sinu ost maksab ilmaennustuste eest ja hoiab rakenduse reklaamideta ning ilma SunMomenti kontota.";
@@ -4860,7 +4860,7 @@ class StringsEt extends Strings {
       'Saadetud: suur ala su asukoha ümber (umbes ühe riigi suurune). Mitte see, kus sa elad.';
   @override
   String get onlineStuurtPlaats =>
-      'Saadetud: su asukoht umbes 10 km täpsusega ja kuupäev';
+      'Saadetud: su asukoht umbes 10\u00A0km täpsusega ja kuupäev';
   @override
   String get onlineStuurtZone =>
       'Saadetud: su hinnapiirkond ja kuupäev';
@@ -5056,7 +5056,7 @@ class StringsEt extends Strings {
       'Aku: ${approxKwh(begin)} päeva alguses, ${approxKwh(eind)} lõpus.';
   @override
   String ogSomKrap(String reserve) =>
-      'Napp tähendab: aku langeb alla su reservi (${approxKwh(reserve)}) või saab tühjaks.';
+      'Napp tähendab: aku on päeva lõpus alla ${approxKwh(reserve)} või saab tühjaks. Nii palju jätab rakendus ise varuks.';
   @override
   String get taalLandWijzig => 'Muuda';
   @override
@@ -6879,7 +6879,7 @@ class StringsEt extends Strings {
       ),
       (
         'Väldi talvel kella 17⁠–⁠21',
-        '1. oktoobrist 31. märtsini küsib enamik võrguettevõtteid kõrgeimat tariifi kella 17–21. Radiuse juures on see talvel 2026\u2060–\u206027 umbes 96 eeri kWh kohta, öösel umbes 11 eeri.',
+        '1. oktoobrist 31. märtsini küsib enamik võrguettevõtteid kõrgeimat tariifi kella 17–21. Radiuse juures on see talvel 2026\u2060–\u206027 umbes 100 eeri kWh kohta, öösel umbes 11 eeri.',
       ),
       (
         'Elektriaktsiis on 2026. ja 2027. aastal peaaegu null',
@@ -7865,7 +7865,7 @@ class StringsEt extends Strings {
   // fixer 50 (r131): no new trial is promised once one has started.
   @override
   String get gratisVoorJouProefAl =>
-      "Sul pole päikesepaneele ja maksad kogu päeva sama hinda. Siis pole midagi lukustada: kõik rakenduses jääb tasuta. Kui lisanduvad paneelid, odavad tunnid või tunnihinnad, uut tasuta prooviaega ei alga. Sinu varasem prooviaeg kehtib edasi.";
+      "Sul pole päikesepaneele ja maksad kogu päeva sama hinda. Siis pole midagi avada: kõik rakenduses jääb tasuta. Kui lisanduvad paneelid, odavad tunnid või tunnihinnad, uut tasuta prooviaega ei alga. Sinu varasem prooviaeg kehtib edasi.";
 
   // Cluster delta (29 Nov 2026): A-11 H4, a picked file larger than the
   // limit says so.
@@ -8333,7 +8333,7 @@ class StringsEt extends Strings {
       "Taasta seadmete võtmed";
   @override
   String get huisMetingenDelenAan =>
-      "Jaga minu mõõtmisi leibkonnaga";
+      "Jaga minu mõõtmisi perega";
   @override
   String get uitnodigingGastMislukt =>
       "See telefon ei saanud ühendust salvestada. Küsi uut koodi.";

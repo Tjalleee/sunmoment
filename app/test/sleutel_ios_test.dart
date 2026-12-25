@@ -4,6 +4,7 @@
 // in for it here). On Android nothing changes: the key stays in the record
 // (backup is off there).
 import 'dart:convert';
+import 'dart:io';
 
 import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
@@ -189,5 +190,25 @@ void main() {
     expect(androidLibraries, contains('CameraX'));
     expect(apache2Licence, contains('Version 2.0, January 2004'));
     expect(apache2Licence.trim(), endsWith('END OF TERMS AND CONDITIONS'));
+  });
+
+  test('L14: Protocol Buffers (in AndroidX DataStore) has its BSD text on '
+      'the Android licence page', () {
+    expect(protobufLicence, contains('Copyright 2008 Google Inc.'));
+    // The three clauses and the disclaimer.
+    expect(protobufLicence,
+        contains('Redistributions in binary form must reproduce'));
+    expect(protobufLicence, contains('Neither the name of Google Inc.'));
+    expect(protobufLicence,
+        contains('EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE'));
+    final main = File('lib/main.dart').readAsStringSync();
+    final android = main.indexOf(
+        "['Android libraries: AndroidX, CameraX, Kotlin and others']");
+    final proto = main.indexOf('protobufLicence');
+    expect(android, greaterThan(0));
+    expect(proto, greaterThan(android), reason: 'in the Android-only part');
+    // The plugin that brings DataStore along is still a dependency.
+    expect(File('pubspec.yaml').readAsStringSync(),
+        contains('shared_preferences:'));
   });
 }

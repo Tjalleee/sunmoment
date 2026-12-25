@@ -2,8 +2,10 @@ import 'package:flutter/foundation.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
 import '../config.dart';
+import '../core/tariff.dart' show ContractKind;
 import '../l10n/strings.dart';
-import 'day_prices.dart' show hasHourlyPriceSource, jepxZoneFor;
+import 'day_prices.dart'
+    show energinetPricesStopped, hasHourlyPriceSource, jepxZoneFor;
 import 'settings.dart';
 import '../feedback/error_log.dart';
 
@@ -29,7 +31,20 @@ import '../feedback/error_log.dart';
 /// the JEPX hourly prices ([kJepxPrices]). Before them, behind
 /// [kLegalChangeNotice], the line that the terms and the privacy statement
 /// changed.
-const kWhatsNewVersion = '1.0.33';
+///
+/// 1.0.34: the hourly prices that stopped on 24 December 2026 in Germany,
+/// Luxembourg, Denmark and the places in Sweden and Norway
+/// ([energinetPricesStopped]): a household that chose "Elk uur een andere
+/// prijs" there reads it on the card, with the way to "Stroom en prijs".
+/// The terms and the privacy statement changed with it, so the line behind
+/// [kLegalChangeNotice] stays. The news of 1.0.33 follows for a phone that
+/// did not see that card ([kWhatsNewPrevious]: half of the Android phones
+/// never got 1.0.33); a phone that saw it gets only what is new now.
+const kWhatsNewVersion = '1.0.34';
+
+/// The version before [kWhatsNewVersion] whose news the card repeats for a
+/// phone that has not seen it.
+const kWhatsNewPrevious = '1.0.33';
 
 /// The version whose card was seen (or skipped by a new installation).
 const whatsNewSeenKey = 'whats_new_seen_v1';
@@ -43,13 +58,23 @@ String? debugWhatsNewBuildName;
 
 String get _thisBuild => debugWhatsNewBuildName ?? _buildName;
 
+/// The card this phone had seen before the one of [kWhatsNewVersion], as
+/// [whatsNewDue] last read it; null: none, or not read yet. Kept when the
+/// new card is marked as seen, so an open card does not change its lines.
+String? _seenBefore;
+
+/// Tests: the card this phone saw before this version's.
+@visibleForTesting
+set debugWhatsNewSeenBefore(String? v) => _seenBefore = v;
+
 /// Whether the card is due: this build carries news and this phone has
 /// not seen it. Never throws (false when storage cannot be read).
 Future<bool> whatsNewDue() async {
   if (_thisBuild != kWhatsNewVersion) return false;
   try {
-    return await SharedPreferencesAsync().getString(whatsNewSeenKey) !=
-        kWhatsNewVersion;
+    final seen = await SharedPreferencesAsync().getString(whatsNewSeenKey);
+    if (seen != kWhatsNewVersion) _seenBefore = seen;
+    return seen != kWhatsNewVersion;
   } catch (_) {
     return false;
   }
@@ -102,11 +127,33 @@ WhatsNewKind whatsNewKindOf(Settings s) {
 /// GROUP-Z (angle 259): behind [legalChangeNoticeEnabled] the list starts
 /// with the line that the terms or the privacy statement changed, for
 /// every kind of household (no button: the line says where they are).
-List<WhatsNewItem> whatsNewItems(Settings s) => [
-      if (legalChangeNoticeEnabled)
-        (text: S.nieuwJuridisch, go: WhatsNewGo.none),
-      ..._newsItems(s),
-    ];
+///
+/// 1.0.34: then, where the hourly prices stopped and the household chose
+/// them ([hourlyPricesStoppedFor]), that the app no longer shows them,
+/// with the way to "Stroom en prijs". The news of [kWhatsNewPrevious]
+/// follows only on a phone that did not see that card; when nothing else
+/// applies it follows as well, so the card is never empty.
+List<WhatsNewItem> whatsNewItems(Settings s) {
+  final now = <WhatsNewItem>[
+    if (legalChangeNoticeEnabled)
+      (text: S.nieuwJuridisch, go: WhatsNewGo.none),
+    if (hourlyPricesStoppedFor(s))
+      (text: S.contractUurGestopt, go: WhatsNewGo.contract),
+  ];
+  return [
+    ...now,
+    if (now.isEmpty || _seenBefore != kWhatsNewPrevious) ..._newsItems(s),
+  ];
+}
+
+/// Whether this household chose hourly prices in a place where the app
+/// showed them until 24 December 2026 and no longer does. Not off-grid:
+/// nothing is bought there. Loading switches [Settings.dynamicContract] off
+/// in these places, so the answer to the contract question counts too.
+bool hourlyPricesStoppedFor(Settings s) =>
+    s.offGrid == null &&
+    (s.dynamicContract || s.contract?.kind == ContractKind.dynamic) &&
+    energinetPricesStopped(s);
 
 /// Tests: whether housemates can link here (else: a sync server is set,
 /// as for the group "Huisgenoten" in Settings).

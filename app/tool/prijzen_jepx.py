@@ -4,8 +4,10 @@
 
     <out>/prijs/v1/<AREA>/<YYYY-MM-DD>.json      (JP1 .. JP9)
 
-Behind the app switch kJepxPrices (off). In no workflow: the owner decides
-(internal notes, row JEPX; internal notes).
+Behind the app switch kJepxPrices (on since 23 December 2026). The price
+workflow (.github/workflows/prijzen.yml) runs it every day through
+prijzen.py --markt jepx, with JEPX_MIRROR_OK=1 (internal notes, row
+JEPX).
 
 Source: JEPX, spot market summary (read 22-12-2026):
 https://www.jepx.jp/electricpower/market-data/spot/ , button

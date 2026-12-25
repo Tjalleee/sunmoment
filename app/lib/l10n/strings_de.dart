@@ -243,7 +243,7 @@ final class StringsDe extends Strings {
   String panelenAantal(int n) => _plural(n, one: '$n Modul', other: '$n Module');
   @override
   String get timerBereikHint =>
-      'Schau, wie hoch die Zahl gehen kann, z. B. 24 Std.';
+      'Schau, wie hoch die Zahl gehen kann, z. B. 24 Std.';
   @override
   String get checkGeplandUit =>
       'Kein Morgenhinweis geplant: Er ist aus. Schalte ihn ein unter '
@@ -343,7 +343,7 @@ final class StringsDe extends Strings {
   String startOm(String tijd) => 'Um $tijd starten';
   @override
   String get momentVoorbij =>
-      'Zu spät für einen Durchgang mit Sonne.';
+      'Zu spät für einen ganzen Durchgang mit Sonne.';
   @override
   String get zetNuAan => 'Jetzt einschalten';
   @override
@@ -666,7 +666,7 @@ final class StringsDe extends Strings {
   String get jaarOpbrengstFout => 'Gib bitte eine ganze Zahl ein, zum Beispiel 3500.';
   @override
   String get jaarOpbrengstVreemd =>
-      'Diese Zahl passt nicht zu diesen Modulen. Prüf die Anzahl der Nullen.';
+      'Diese Zahl ist für diese Module ungewöhnlich. Prüf die Anzahl der Nullen.';
   @override
   String get batterijVraag =>
       'Hast du einen Speicher für deinen Solarstrom?';
@@ -2366,13 +2366,13 @@ final class StringsDe extends Strings {
       "über das Internet";
   @override
   String koppelCloudSleutelIntrekken(String merk) =>
-      "Der Schlüssel wurde von diesem Telefon gelöscht. Lösche ihn auch in deinem Konto bei $merk.";
+      "Der Schlüssel wurde von diesem Handy gelöscht. Lösche ihn auch in deinem Konto bei $merk.";
   @override
   String get koppelOntkoppelVraag =>
       "Trennen?";
   @override
   String get koppelOntkoppelUitleg =>
-      "Die App hört auf zu lesen und löscht den Schlüssel oder das Passwort von diesem Telefon. Du kannst später wieder verbinden.";
+      "Die App hört auf zu lesen und löscht den Schlüssel oder das Passwort von diesem Handy. Du kannst später wieder verbinden.";
   @override
   String get koppelOntkoppelUitlegZonderSleutel =>
       "Die App hört auf zu lesen. Du kannst später wieder verbinden.";
@@ -2471,10 +2471,10 @@ final class StringsDe extends Strings {
       "In deinem Tibber-Konto ist kein Zuhause.";
   @override
   String prijsEigenNegatief(String van, String tot, {required bool isToday}) =>
-      "Dein eigener Preis ist ${isToday ? "heute" : "morgen"} von $van bis $tot unter null: Dann bekommst du Geld für den Strom, den du nutzt. Was ohnehin laufen muss: dann.";
+      "Dein eigener Preis ist ${isToday ? "heute" : "morgen"} von $van bis $tot unter null: Dann bekommst du Geld für den Strom, den du nutzt. Was ohnehin laufen muss, lässt du am besten dann laufen.";
   @override
   String prijsEigenNegatiefNu(String tot) =>
-      "Dein eigener Preis ist jetzt unter null, bis $tot: Du bekommst Geld für den Strom, den du nutzt. Was ohnehin laufen muss: jetzt.";
+      "Dein eigener Preis ist jetzt unter null, bis $tot: Du bekommst Geld für den Strom, den du nutzt. Was ohnehin laufen muss, lässt du am besten jetzt laufen.";
   @override
   String eigenPrijsBekendTot(String moment) =>
       "Deine Preise sind bis $moment bekannt.";
@@ -2858,7 +2858,7 @@ final class StringsDe extends Strings {
       "Noch nichts zu zeigen.";
   @override
   String grafiekSemZon(String kw, String tijd) =>
-      "Sonne: höchstens $kw um $tijd.";
+      "Sonne: Höchstwert $kw um $tijd.";
   @override
   String grafiekSemNet(String vanNet, String naarNet) =>
       "Aus dem Netz $vanNet, ins Netz $naarNet.";
@@ -2867,7 +2867,7 @@ final class StringsDe extends Strings {
       "Speicher jetzt $nu, niedrigster Stand $laag, höchster Stand $hoog.";
   @override
   String grafiekSemApparaat(String naam, String kw, String kwh) =>
-      "$naam: höchstens $kw, heute $kwh.";
+      "$naam: Höchstwert $kw, heute $kwh.";
   @override
   String grafiekSemDagen(String zon, String vanNet, String naarNet) =>
       "Sonne $zon, aus dem Netz $vanNet, ins Netz $naarNet.";
@@ -4504,8 +4504,8 @@ final class StringsDe extends Strings {
       "Alles ist für dich kostenlos";
   @override
   String gratisVoorJou(int dagen, {bool zelf = false}) => zelf
-      ? "Du hast keine Solarmodule und zahlst den ganzen Tag denselben Preis. Dann gibt es nichts zu sperren: Alles in der App bleibt kostenlos. Kommen Module, günstige Stunden oder Stundenpreise dazu, kannst du hier selbst den kostenlosen Testzeitraum von $dagen Tagen starten."
-      : "Du hast keine Solarmodule und zahlst den ganzen Tag denselben Preis. Dann gibt es nichts zu sperren: Alles in der App bleibt kostenlos. Kommen Module, günstige Stunden oder Stundenpreise dazu, beginnt dann der kostenlose Testzeitraum von $dagen Tagen.";
+      ? "Du hast keine Solarmodule und zahlst den ganzen Tag denselben Preis. Dann gibt es nichts freizuschalten: Alles in der App bleibt kostenlos. Kommen Module, günstige Stunden oder Stundenpreise dazu, kannst du hier selbst den kostenlosen Testzeitraum von $dagen Tagen starten."
+      : "Du hast keine Solarmodule und zahlst den ganzen Tag denselben Preis. Dann gibt es nichts freizuschalten: Alles in der App bleibt kostenlos. Kommen Module, günstige Stunden oder Stundenpreise dazu, beginnt dann der kostenlose Testzeitraum von $dagen Tagen.";
   @override
   String get koopMens =>
       "Dein Kauf bezahlt die Wettervorhersagen und hält die App frei von Werbung, ganz ohne SunMoment-Konto.";
@@ -5043,10 +5043,10 @@ final class StringsDe extends Strings {
       'Preise: die festen Preise zu diesen Zeiten ($bron).';
   @override
   String prijsKansNegatief(String van, String tot, {required bool isToday}) =>
-      "${isToday ? "Heute" : "Morgen"} von $van bis $tot kann der Preis negativ sein. Das ist eine Schätzung, also nicht sicher. Was ohnehin laufen muss: dann.";
+      "${isToday ? "Heute" : "Morgen"} von $van bis $tot kann der Preis negativ sein. Das ist eine Schätzung, also nicht sicher. Was ohnehin laufen muss, lässt du am besten dann laufen.";
   @override
   String prijsKansNegatiefNu(String tot) =>
-      "Der Preis kann jetzt negativ sein, bis $tot. Das ist eine Schätzung, also nicht sicher. Was ohnehin laufen muss: jetzt.";
+      "Der Preis kann jetzt negativ sein, bis $tot. Das ist eine Schätzung, also nicht sicher. Was ohnehin laufen muss, lässt du am besten jetzt laufen.";
   @override
   String prijsKansNegatiefZon(String van, String tot) =>
       "Zwischen $van und $tot kann der Preis negativ sein: Einspeisen kann dich dann Geld kosten. Verbrauche dann möglichst viel selbst.";
@@ -5092,7 +5092,7 @@ final class StringsDe extends Strings {
       'Batterie: ${approxKwh(begin)} am Tagesanfang, ${approxKwh(eind)} am Ende.';
   @override
   String ogSomKrap(String reserve) =>
-      'Knapp heißt: Die Batterie fällt unter deine Reserve (${approxKwh(reserve)}) oder wird leer.';
+      'Knapp heißt: Die Batterie liegt am Ende des Tages unter ${approxKwh(reserve)} oder wird leer. So viel hält die App selbst als Reserve zurück.';
   @override
   String get taalLandWijzig => 'Ändern';
   @override
@@ -5133,7 +5133,7 @@ final class StringsDe extends Strings {
       'Nebeneinander? Scanne diesen Code mit dem anderen Handy: $huisHebCode, dann $huisScan.';
   @override
   String get huisQrLabel =>
-      'Code als QR-Code. Mit dem anderen Telefon scannen';
+      'Code als QR-Code. Mit dem anderen Handy scannen';
   @override
   String get huisScan =>
       'Code scannen';
@@ -5697,10 +5697,10 @@ final class StringsDe extends Strings {
       'Strom ist ${isToday ? 'heute' : 'morgen'} $venster teuer.';
   @override
   String prijsNegatief(String van, String tot, {required bool isToday}) =>
-      "Der Börsenpreis ist ${isToday ? "heute" : "morgen"} von $van bis $tot unter null. Strom ist dann am günstigsten am Tag. Was ohnehin laufen muss: dann.";
+      "Der Börsenpreis ist ${isToday ? "heute" : "morgen"} von $van bis $tot unter null. Günstiger wird Strom an diesem Tag nicht. Was ohnehin laufen muss, lässt du am besten dann laufen.";
   @override
   String prijsNegatiefNu(String tot) =>
-      "Der Börsenpreis ist jetzt unter null, bis $tot. Strom ist jetzt am günstigsten am Tag. Was ohnehin laufen muss: jetzt.";
+      "Der Börsenpreis ist jetzt unter null, bis $tot. Günstiger wird Strom heute nicht. Was ohnehin laufen muss, lässt du am besten jetzt laufen.";
   @override
   String get prijsBron =>
       'Börsenpreise (dynamischer Tarif): Energinet (www.energidataservice.dk), CC BY 4.0. Die App ordnet sie pro Tag.';
@@ -5804,10 +5804,10 @@ final class StringsDe extends Strings {
   @override
   String prijsNegatiefVerwacht(String van, String tot,
           {required bool isToday}) =>
-      "Der erwartete Großhandelspreis ist ${isToday ? "heute" : "morgen"} von $van bis $tot unter null. Strom ist dann wahrscheinlich am günstigsten am Tag. Was ohnehin laufen muss: dann.";
+      "Der erwartete Großhandelspreis ist ${isToday ? "heute" : "morgen"} von $van bis $tot unter null. Günstiger wird Strom an diesem Tag wahrscheinlich nicht. Was ohnehin laufen muss, lässt du am besten dann laufen.";
   @override
   String prijsNegatiefNuVerwacht(String tot) =>
-      "Der erwartete Großhandelspreis ist jetzt unter null, bis $tot. Strom ist jetzt wahrscheinlich am günstigsten am Tag. Was ohnehin laufen muss: jetzt.";
+      "Der erwartete Großhandelspreis ist jetzt unter null, bis $tot. Günstiger wird Strom heute wahrscheinlich nicht. Was ohnehin laufen muss, lässt du am besten jetzt laufen.";
   @override
   String beursBeurtVerwacht(
           String prijs, String gewoon, String van, String tot) =>
@@ -6925,7 +6925,7 @@ final class StringsDe extends Strings {
       ),
       (
         'Im Winter 17\u2060–\u206021\u00A0Uhr meiden',
-        'Vom 1. Oktober bis 31. März verlangen die meisten Netzbetreiber von 17:00 bis 21:00 ihren höchsten Tarif. Bei Radius sind es im Winter 2026\u2060–\u206027 etwa 96\u00A0Øre pro kWh, nachts etwa 11\u00A0Øre.',
+        'Vom 1. Oktober bis 31. März verlangen die meisten Netzbetreiber von 17:00 bis 21:00 ihren höchsten Tarif. Bei Radius sind es im Winter 2026\u2060–\u206027 etwa 100\u00A0Øre pro kWh, nachts etwa 11\u00A0Øre.',
       ),
       (
         'Stromsteuer 2026 und 2027 fast null',
@@ -7681,7 +7681,7 @@ final class StringsDe extends Strings {
   // screen; the phone has a camera.
   @override
   String get huisCameraUit =>
-      "SunMoment darf die Kamera noch nicht nutzen. Erlaube die Kamera in den Einstellungen deines Telefons. Oder füge den Code ein oder tippe ihn ab.";
+      "SunMoment darf die Kamera noch nicht nutzen. Erlaube die Kamera in den Einstellungen deines Handys. Oder füge den Code ein oder tippe ihn ab.";
   // fixer 18 (kritisch-270 r50, r53, r54): grid fee per kWh,
   // Energinet's tariffs, Norgespris, equal band prices.
   @override
@@ -7917,7 +7917,7 @@ final class StringsDe extends Strings {
   // fixer 50 (r131): no new trial is promised once one has started.
   @override
   String get gratisVoorJouProefAl =>
-      "Du hast keine Solarmodule und zahlst den ganzen Tag denselben Preis. Dann gibt es nichts zu sperren: Alles in der App bleibt kostenlos. Kommen Module, günstige Stunden oder Stundenpreise dazu, beginnt kein neuer kostenloser Testzeitraum. Dein früherer Testzeitraum gilt weiter.";
+      "Du hast keine Solarmodule und zahlst den ganzen Tag denselben Preis. Dann gibt es nichts freizuschalten: Alles in der App bleibt kostenlos. Kommen Module, günstige Stunden oder Stundenpreise dazu, beginnt kein neuer kostenloser Testzeitraum. Dein früherer Testzeitraum gilt weiter.";
 
   // Cluster delta (29 Nov 2026): A-11 H4, a picked file larger than the
   // limit says so.
@@ -7973,7 +7973,7 @@ final class StringsDe extends Strings {
       "$naam fertig vor $tijd: etwa $kwh weniger eigene Sonne als im besten Moment.";
   @override
   String klaarVoorPastNiet(String naam, String tijd) =>
-      "$naam fertig vor $tijd: Das passt heute nicht in deine Sonne.";
+      "$naam fertig vor $tijd: Dafür reicht deine Sonne heute nicht.";
   @override
   String accuNetLaden(String van, String tot, String lo, String hi) =>
       "Morgen füllt die Sonne deinen Speicher nicht. Willst du ihn heute Nacht in den günstigen Stunden laden ($van–$tot)? Dann reichen etwa $lo bis $hi\u00A0kWh. Nur geschätzt: Die App ist nicht mit deinem Speicher verbunden, kennt den echten Stand nicht und steuert nichts.";
@@ -8170,7 +8170,7 @@ final class StringsDe extends Strings {
       "Passt es nicht genau?";
   @override
   String timerAndersUitleg(String geen) =>
-      "Kann deine Maschine nur eine Startzeit, etwa Start um 10:00? Wähle dann „$geen“ und stell die Zeit selbst ein. Die App plant dann nur an Tagen, an denen jemand zu Hause ist. Geht dein Timer nicht so kurz, wie die App sagt? Dann schalte die Maschine im Moment selbst ein.";
+      "Kann deine Maschine nur eine Startzeit, etwa Start um 10:00? Wähle dann „$geen“ und stell die Zeit selbst ein. Die App plant dann nur an Tagen, an denen jemand zu Hause ist. Geht dein Timer nicht so kurz, wie die App sagt? Dann schalte die Maschine zu dem Zeitpunkt selbst ein.";
   @override
   String accuStekkerNietVol(String kwh) =>
       "Dein Steckerspeicher wird nicht voll: Deine Sonne lädt ${approxKwh(kwh)} hinein. Was du tagsüber laufen lässt, kommt direkt von deinen Modulen.";
@@ -8219,10 +8219,10 @@ final class StringsDe extends Strings {
       'Keine Verbindung zum Kopplungsserver. Versuch es noch einmal.';
   @override
   String uitnodigingVerzoek(String naam) =>
-      '$naam möchte sich verbinden. Welche Zahl steht auf diesem Handy?';
+      '$naam möchte sich verbinden. Welche Zahl steht auf dem anderen Handy?';
   @override
   String get uitnodigingVerzoekZonderNaam =>
-      'Ein Handy möchte sich verbinden. Welche Zahl steht auf diesem Handy?';
+      'Ein Handy möchte sich verbinden. Welche Zahl steht auf dem anderen Handy?';
   @override
   String get uitnodigingWeigerKnop =>
       'Kenne ich nicht, ablehnen';

@@ -273,7 +273,10 @@ void main() {
       expect(ruleLines(gap), contains(S.regelWaardeSchatting));
       expect(ruleLines(gap)[1], contains('0,22'));
       expect(ruleLines(gap)[1], contains('0,30'));
-      expect(gap.meta.sourceUrl, startsWith('https://www.keuze.nl/'));
+      // 24 December 2026: the range is recounted from official figures
+      // (CBS StatLine 85592NED and Staatscourant 2026, 41510); the
+      // amounts did not change, the source is now the official table.
+      expect(gap.meta.sourceUrl, startsWith('https://www.cbs.nl/'));
     });
 
     test('the facts of the law, each with its official page', () {

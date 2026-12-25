@@ -65,11 +65,25 @@ void main() {
     expect(pea.bandAt(_d('2027-05-03 12:00')), Band.peak);
   });
 
-  test('MEA keeps its own set: no PEA dates before MEA publishes 2570', () {
+  test('MEA keeps its own set, with its own 2570 list', () {
+    // MEA published its 2570 (2027) column on 24 December 2026
+    // ("ประกาศ กฟน. ที่ 81-2569 วัน TOU ปี 2570"): 19 days, read on the page
+    // itself that day. Before, the set had no 2027 days and New Year's
+    // Day at noon counted as peak.
     expect(_preset('th_tou').holidays?.name, 'th');
     expect(_preset('th_tou_pea').holidays?.name, 'th_pea');
-    expect(holidaysIn(HolidaySet.byName('th')!, 2027), isEmpty);
-    expect(mea.bandAt(_d('2027-01-01 12:00')), Band.peak);
+    final th = HolidaySet.byName('th')!;
+    expect(holidaysIn(th, 2027), hasLength(19));
+    expect(mea.bandAt(_d('2027-01-01 12:00')), Band.offPeak);
+    // วันฉัตรมงคล, Tuesday 4 May 2570: off-peak all day.
+    expect(mea.bandAt(_d('2027-05-04 12:00')), Band.offPeak);
+    // A substitute day is no TOU holiday for MEA either.
+    expect(mea.bandAt(_d('2027-05-03 12:00')), Band.peak);
+    // MEA lists the days on a weekend too; its working days are PEA's.
+    final weekdays = holidaysIn(th, 2027)
+        .where((d) => d.weekday <= DateTime.friday)
+        .toSet();
+    expect(weekdays, holidaysIn(HolidaySet.byName('th_pea')!, 2027).toSet());
   });
 
   test('2026: PEA and MEA mark the same weekdays', () {

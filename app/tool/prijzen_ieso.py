@@ -4,8 +4,10 @@
 
     <out>/prijs/v1/ON/<YYYY-MM-DD>.json
 
-Behind the app switch kIesoPrices (off). In no workflow: the owner decides
-(internal notes, row IESO; internal notes).
+Behind the app switch kIesoPrices (off: a product decision). The price
+workflow (.github/workflows/prijzen.yml) already runs it every day through
+prijzen.py --markt ieso, so the files are there; the app reads them only
+with the switch on (internal notes, row IESO).
 
 Source: IESO public reports (read 22-12-2026),
 https://reports-public.ieso.ca/public/DAHourlyOntarioZonalPrice/ : one XML

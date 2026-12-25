@@ -5,10 +5,29 @@
      kDeviceLinkForAll in app/lib/config.dart is true use
      src/link/res/xml/network_security_config.xml instead, which allows
      plain HTTP for a meter or inverter in the home wifi (KOPPEL-1). -->
+<!-- Android 7.0 and 7.1 (API 24 and 25) read this file; Android 8.0 and
+     later read res/xml-v26/network_security_config.xml, which trusts the
+     system store only. The two must stay the same apart from the one
+     extra certificate (a test and tool/koppelen_platform.py check that).
+     Why: Android 7.0 does not know the root ISRG Root X1 (Let's Encrypt),
+     which the system store has from Android 7.1.1 on
+     (https://letsencrypt.org/docs/certificate-compatibility/, read
+     24 December 2026). A server with a Let's Encrypt certificate (Bright
+     Sky, the second weather source on Android) is then refused. The
+     system store stays trusted; res/raw/isrg_root_x1.pem is added, as
+     "Trust additional CAs" describes
+     (https://developer.android.com/privacy-and-security/security-config,
+     read 24 December 2026).
+     Why not for every Android version: the same page says that with a
+     certificate from the app's own resources Android no longer checks
+     certificate transparency by default (Android 17 does that check by
+     default). On Android 8.0 and later the root is in the system store
+     anyway, so nothing is added there. -->
 <network-security-config>
     <base-config cleartextTrafficPermitted="false">
         <trust-anchors>
             <certificates src="system" />
+            <certificates src="@raw/isrg_root_x1" />
         </trust-anchors>
     </base-config>
 </network-security-config>

@@ -494,16 +494,73 @@
         },
         {
           "date": "2026-12-31"
+        },
+        {
+          "date": "2027-01-01"
+        },
+        {
+          "date": "2027-02-21"
+        },
+        {
+          "date": "2027-04-06"
+        },
+        {
+          "date": "2027-04-13"
+        },
+        {
+          "date": "2027-04-14"
+        },
+        {
+          "date": "2027-04-15"
+        },
+        {
+          "date": "2027-05-01"
+        },
+        {
+          "date": "2027-05-04"
+        },
+        {
+          "date": "2027-05-20"
+        },
+        {
+          "date": "2027-06-03"
+        },
+        {
+          "date": "2027-07-18"
+        },
+        {
+          "date": "2027-07-19"
+        },
+        {
+          "date": "2027-07-28"
+        },
+        {
+          "date": "2027-08-12"
+        },
+        {
+          "date": "2027-10-13"
+        },
+        {
+          "date": "2027-10-23"
+        },
+        {
+          "date": "2027-12-05"
+        },
+        {
+          "date": "2027-12-10"
+        },
+        {
+          "date": "2027-12-31"
         }
       ],
       "source": {
-        "name": "MEA, วันที่คิดค่าไฟฟ้าเป็น Off Peak (ประกาศ กฟน. ที่ 32-2568 วัน TOU ปี 2569)",
+        "name": "MEA, วันที่คิดค่าไฟฟ้าเป็น Off Peak (ประกาศ กฟน. ที่ 32-2568 วัน TOU ปี 2569; ที่ 81-2569 วัน TOU ปี 2570)",
         "url": "https://www.mea.or.th/electricity/electricity-tariffs/off-peak",
         "doc": "internal notes",
-        "checked": "2026-12-22"
+        "checked": "2026-12-24"
       },
-      "review_by": "2027-01-15",
-      "note": "The table \"วันหยุดราชการปกติที่คิดค่าไฟฟ้าเป็นช่วงเวลา Off Peak สำหรับผู้ใช้ไฟฟ้าอัตรา TOU\", column 2569 (= 2026): 19 days. ERC rule of 7 April 2023: off-peak all day on Saturday, Sunday, Labour Day and ordinary public holidays, \"แต่ไม่รวมถึงวันพืชมงคล วันหยุดชดเชย และวันหยุดราชการเพิ่มเป็นกรณีพิเศษ\" (not Royal Ploughing Day, substitute days or extra days off). The list for 2570 (2027) is not published yet: then holidays count as working days (the safe side). Rules check 3 December 2026: the page still has columns 2568 and 2569 only (the 2567 list was posted on 19 December 2566); a cabinet decision on the 2570 holidays was not found. Review again before the list runs out. Rules check 10 December 2026: the MEA page still has columns 2568 and 2569 only (the 2569 list is dated 24 December 2568); no 2570 list yet. From 1 January 2027 holidays count as working days (the safe side) until the list is out: review in January. Rules check 22 December 2026: the MEA page still has columns 2568 and 2569 only; no 2570 (2027) list yet. From 1 January 2027 holidays count as working days (the safe side) until the list is out."
+      "review_by": "2027-12-15",
+      "note": "The table \"วันหยุดราชการปกติที่คิดค่าไฟฟ้าเป็นช่วงเวลา Off Peak สำหรับผู้ใช้ไฟฟ้าอัตรา TOU\". Column 2569 (= 2026): 19 days. Column 2570 (= 2027), on the page since 24 December 2026 (attachment \"ประกาศ กฟน. ที่ 81-2569 วัน TOU ปี 2570\"; on 22 December the page still had 2568 and 2569 only): 19 days, read from the page itself: \"1 มกราคม\", \"21 กุมภาพันธ์\" (วันมาฆบูชา), \"6 เมษายน\", \"13 เมษายน\", \"14 เมษายน\", \"15 เมษายน\", \"1 พฤษภาคม\", \"4 พฤษภาคม\", \"20 พฤษภาคม\" (วันวิสาขบูชา), \"3 มิถุนายน\", \"18 กรกฎาคม\" (วันอาสาฬหบูชา), \"19 กรกฎาคม\" (วันเข้าพรรษา), \"28 กรกฎาคม\", \"12 สิงหาคม\", \"13 ตุลาคม\", \"23 ตุลาคม\", \"5 ธันวาคม\", \"10 ธันวาคม\", \"31 ธันวาคม\". The 14 working days among them are the same as in PEA's 2570 calendar (set \"th_pea\"); the other five fall on a Saturday or Sunday. ERC rule of 7 April 2023: off-peak all day on Saturday, Sunday, Labour Day and ordinary public holidays, \"แต่ไม่รวมถึงวันพืชมงคล วันหยุดชดเชย และวันหยุดราชการเพิ่มเป็นกรณีพิเศษ\" (not Royal Ploughing Day, substitute days or extra days off). After the last listed year holidays count as working days (the safe side). The list for 2571 (2028) is due in December 2027: review then."
     },
     {
       "id": "th_pea",

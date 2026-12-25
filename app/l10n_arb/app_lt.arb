@@ -139,7 +139,7 @@
   "omvormerUitleg": "Kiek vatų gali tiekti jūsų rinkinys? Tai rasite ant inverterio arba instrukcijoje.",
   "grpApp": "Programėlė",
   "panelenAantal": "{n} {n, plural, one{modulis} few{moduliai} other{modulių}}",
-  "timerBereikHint": "Pažiūrėkite, iki kiek valandų galima nustatyti, pvz., 24 val.",
+  "timerBereikHint": "Pažiūrėkite, iki kiek valandų galima nustatyti, pvz., 24 val.",
   "checkGeplandUit": "",
   "@checkGeplandUit": {
     "x-dart-only": true,
@@ -612,7 +612,7 @@
   },
   "avondmelding": "Vakarinis pranešimas: rytojaus planas",
   "privacyBronnen": "Privatumas ir šaltiniai",
-  "privacyTekst": "Paskyros nereikia, o programėlė mums nesiunčia nieko, ką galėtume perskaityti. Mus pasiekia tik atsiliepimo žinutė, kurią išsiunčiate patys.\n\nOrų prognozės jūsų telefonas prašo pats (orų tarnybų, pavyzdžiui, Vokietijos DWD, duomenys). Prognozė skirta jūsų vietai, o programėlė ją sujungia su jūsų saulės moduliais, stogu ir prietaisais. Visose šalyse programėlė pirmiausia klausia mūsų pačių orų failų Bunny.net (Europos įmonė). Kad jūsų vieta liktų privati, iš ten telefonas atsisiunčia didelio regiono orus. Iš jų telefonas pats išsirenka prognozę jūsų vietai, maždaug 10 km kvadratui. Taip niekas nesužino, kur gyvenate, o prognozė vis tiek vietinė. Jei iš mūsų orų failų nepavyksta, Android telefonas klausia Bright Sky. Tada programėlė siunčia jūsų vietą, suapvalintą iki maždaug 10 km ploto. Kaip ir per bet kurią interneto užklausą, orų tarnyba, kurios klausiama, mato jūsų IP adresą.\n\niPhone ar iPad įrenginyje programėlė orų prašo tik iš mūsų pačių orų failų Bunny.net, bet kurioje šalyje.\n\nBe susiejimo visi jūsų nustatymai lieka telefone. Jei susiejate namiškius, jūsų ciklai užšifruoti keliauja per mūsų nedidelį scenarijų Bunny.net; mes jų perskaityti negalime. Jei susiejate namiškius, užšifruoti keliauja ir jūsų namų nustatymai (pvz., vieta, stogas, prietaisai ir sutartis), kad namiškis galėtų juos perimti vienu mygtuku. Mes jų perskaityti negalime. Taip pat perduodama, kurį prietaisą šiandien pažymėjote kaip Jau padaryta. Tai niekada neskaičiuojama kaip sutaupymas.\n\nSu dinamine sutartimi telefonas iš Bunny.net taip pat atsisiunčia jūsų kainų zonos kainų failą. Australijoje (išskyrus Vakarų Australiją ir Šiaurės teritoriją) tai jūsų NEM regiono failas. Danijoje pasirinkus tinklo bendrovę, jis atsisiunčia ir jos tarifų failą. Jūsų vietovė nesiunčiama. Per kiekvieną užklausą, taip pat ir Android telefone, paslauga mato jūsų IP adresą, kaip ir bet kurioje svetainėje.",
+  "privacyTekst": "Paskyros nereikia, o programėlė mums nesiunčia nieko, ką galėtume perskaityti. Mus pasiekia tik atsiliepimo žinutė, kurią išsiunčiate patys.\n\nOrų prognozės jūsų telefonas prašo pats (orų tarnybų, pavyzdžiui, Vokietijos DWD, duomenys). Prognozė skirta jūsų vietai, o programėlė ją sujungia su jūsų saulės moduliais, stogu ir prietaisais. Visose šalyse programėlė pirmiausia klausia mūsų pačių orų failų Bunny.net (Europos įmonė). Kad jūsų vieta liktų privati, iš ten telefonas atsisiunčia didelio regiono orus. Iš jų telefonas pats išsirenka prognozę jūsų vietai, maždaug 10 km kvadratui. Taip niekas nesužino, kur gyvenate, o prognozė vis tiek vietinė. Jei iš mūsų orų failų nepavyksta, Android telefonas klausia Bright Sky. Tada programėlė siunčia jūsų vietą, suapvalintą iki maždaug 10 km ploto. Kaip ir per bet kurią interneto užklausą, orų tarnyba, kurios klausiama, mato jūsų IP adresą.\n\niPhone ar iPad įrenginyje programėlė orų prašo tik iš mūsų pačių orų failų Bunny.net, bet kurioje šalyje.\n\nBe susiejimo visi jūsų nustatymai lieka telefone. Jei susiejate namiškius, jūsų ciklai užšifruoti keliauja per mūsų nedidelį scenarijų Bunny.net; mes jų perskaityti negalime. Jei susiejate namiškius, užšifruoti keliauja ir jūsų namų nustatymai (pvz., vieta, stogas, prietaisai ir sutartis), kad namiškis galėtų juos perimti vienu mygtuku. Mes jų perskaityti negalime. Taip pat perduodama, kurį prietaisą šiandien pažymėjote kaip Jau padaryta. Tai niekada neskaičiuojama kaip sutaupymas.\n\nSu dinamine sutartimi telefonas iš Bunny.net taip pat atsisiunčia jūsų kainų zonos kainų failą. Australijoje (išskyrus Vakarų Australiją ir Šiaurės teritoriją) tai jūsų NEM regiono failas. Danijoje pasirinkus tinklo bendrovę, jis atsisiunčia ir jos tarifų failą. Jūsų vietovė nesiunčiama. Per kiekvieną užklausą, taip pat ir Android telefone, paslauga mato jūsų IP adresą, kaip ir bet kurioje svetainėje.",
   "privacyTekstKoppelen": "Jei prijungiate skaitiklį, keitiklį ar bateriją, jūsų telefonas juos nuskaito tik kol programėlė atidaryta: dažniausiai tiesiai jūsų „Wi-Fi“ tinkle, kelių prekių ženklų atveju per gamintojo paslaugą, su raktu, kurį ten susikuriate patys. Tas raktas siunčiamas tik tam gamintojui, ne mums. Jei susiejate ir namų ūkį, įrenginio adresas (be rakto) ir jo matavimai siunčiami užšifruoti.",
   "privacyVerklaring": "Visa privatumo politika",
   "ossLicenties": "Atvirojo kodo licencijos",
@@ -673,8 +673,8 @@
   "timerMerkBron": "Tai paimta iš gamintojo instrukcijos arba pagalbos puslapio. Kitas modelis gali veikti kitaip. Tada pažiūrėkite prietaiso instrukcijoje.",
   "timerHulpMerkNiet": "Jūsų gamintojo nėra sąraše? Kiekvienas gamintojas tai vadina savaip. Pažiūrėkite prietaiso instrukcijoje.",
   "thuisAlleenTitel": "Tik kai kas nors yra namie",
-  "thuisAlleenUit": "Ji gali veikti su laikmačiu, kai jūsų nėra namie.",
-  "thuisAlleenAan": "Tada ją planuojame tik tada, kai kas nors yra namie. Dieną, kai jūsų nėra, ji palauks, kol grįšite.",
+  "thuisAlleenUit": "Prietaisas gali veikti su laikmačiu, kai jūsų nėra namie.",
+  "thuisAlleenAan": "Tada prietaisą planuojame tik tada, kai kas nors yra namie. Dieną, kai jūsų nėra, jis palauks, kol grįšite.",
   "nietThuisOpDag": "",
   "@nietThuisOpDag": {
     "x-dart-only": true,
@@ -1046,7 +1046,7 @@
   "koppelStapMarstek": "Marstek programėlėje įjunkite Open API. Jei nepavyksta, paklauskite Marstek pagalbos. Čia įveskite baterijos IP adresą.",
   "koppelStapHomey": "Homey programėlėje, Energy Dongle nustatymuose, įjunkite vietinę API. Ten matysite ir IP adresą. Programėlė skaito tik nešifruotą skaitiklį, kaip Nyderlanduose ir Belgijoje.",
   "koppelStapSparky": "Vietinė API įjungta nuo programinės įrangos 95 (Flint: 105). Patikrinti galite Chargee programėlėje: Profile → My House → Local API. Programėlė skaito tik nešifruotą skaitiklį, kaip Nyderlanduose ir Belgijoje.",
-  "koppelStapSmartGateways": "Prijunk šliuzą prie savo wifi, kaip nurodyta Smart Gateways instrukcijoje. Įvesk čia šliuzo IP adresą; jį rasi savo maršrutizatoriuje. Programėlė skaito 82 prievadą.",
+  "koppelStapSmartGateways": "Prijunkite šliuzą prie savo wifi, kaip nurodyta Smart Gateways instrukcijoje. Įveskite čia šliuzo IP adresą; jį rasite savo maršrutizatoriuje. Programėlė skaito 82 prievadą.",
   "koppelStapEvcc": "Įveskite čia įrenginio, kuriame veikia evcc, IP adresą; jį rasite savo maršruto parinktuve. Programėlė iš evcc skaito jūsų namų bateriją, jūsų modulius ir tai, ką dabar krauna jūsų įkroviklis, prievadas 7070. Ji nieko nevaldo. Jei evcc turi tinklo skaitiklį, programėlė skaito ir tai, ką jis matuoja.",
   "koppelStapIammeter": "Prijunkite savo IAMMETER prie savo wifi. Įveskite čia jo IP adresą; jį rasite savo maršruto parinktuve. Programėlė skaito tik galią, be IAMMETER debesies.",
   "koppelStapIotawatt": "IoTaWatt programoje pavadinkite tinklo jungties seriją Grid, o modulių seriją Solar. Prie Grid įjunkite „Allow negative values“, kad programėlė matytų, kada atiduodate energiją į tinklą. Ar jūsų IoTaWatt turi slaptažodį? Tada programėlė kol kas negali jo nuskaityti. Slaptažodį palikite.",
@@ -1135,7 +1135,7 @@
   "voorbeeldLabel": "Pavyzdys, ne jūsų namai",
   "voorbeeldDag": "Saulėta diena. Geriausias laikas jūsų prietaisams – nuo {from} iki {to}.",
   "voorbeeldRegel": "{name}: įjunkite {at}",
-  "voorbeeldUitleg": "Taip atrodo „Šiandien“. Nustačius programėlė skaičiuoja pagal jūsų vietą, modulius ir prietaisus. Sumas matysite tik su savo duomenimis.",
+  "voorbeeldUitleg": "Taip atrodo langas „Šiandien“. Nustačius programėlė skaičiuoja pagal jūsų vietą, modulius ir prietaisus. Sumas matysite tik su savo duomenimis.",
   "stekkerTitel": "Išmanusis kištukas (Shelly)",
   "stekkerUitleg": "Įjunkite prietaisą Shelly kištuku savo wifi tinkle. Tik kai paspaudžiate mygtuką, niekada savaime. Ne džiovyklei. Leiskite prietaisui veikti tik tada, kai tai saugu. Veikia tik su prietaisu, kuris po elektros dingimo pats tęsia jau pasirinktą programą. Pirmiausia tai išbandykite.",
   "stekkerAdres": "Kištuko adresas: {name}",
@@ -1316,9 +1316,9 @@
   "@prijsEigenNegatief": {
     "x-dart-only": true,
     "x-dart-reason": "parameter isToday (bool)",
-    "x-dart": "String prijsEigenNegatief(String van, String tot, {required bool isToday}) =>\n      \"Jūsų kaina ${isToday ? \"šiandien\" : \"rytoj\"} nuo $van iki $tot žemiau nulio: tada už sunaudotą elektrą jums sumokama. Ką vis tiek reikia įjungti: tada.\";"
+    "x-dart": "String prijsEigenNegatief(String van, String tot, {required bool isToday}) =>\n      \"Jūsų kaina ${isToday ? \"šiandien\" : \"rytoj\"} nuo $van iki $tot žemiau nulio: tada už sunaudotą elektrą jums sumokama. Ką vis tiek reikia įjungti, įjunkite tada.\";"
   },
-  "prijsEigenNegatiefNu": "Jūsų kaina dabar neigiama, iki {tot}: už sunaudotą elektrą jums sumokama. Ką vis tiek reikia įjungti: dabar.",
+  "prijsEigenNegatiefNu": "Jūsų kaina dabar neigiama, iki {tot}: už sunaudotą elektrą jums sumokama. Ką vis tiek reikia įjungti, įjunkite dabar.",
   "eigenPrijsBekendTot": "Jūsų kainos žinomos iki: {moment}.",
   "eigenPrijsBekendVandaag": "Jūsų šiandienos kainos žinomos. Rytdienos paprastai atkeliauja per popietę.",
   "eigenPrijsBekendMorgen": "Jūsų šiandienos ir rytdienos kainos žinomos.",
@@ -1449,10 +1449,10 @@
   "grafiekAlleenOpen": "Išmatuota, kol programėlė buvo atidaryta.",
   "grafiekGeenMeting": "Išmatuoti grafikai atsiras, kai susiesite skaitiklį, inverterį ar bateriją.",
   "grafiekNogNiets": "Kol kas nėra ką rodyti.",
-  "grafiekSemZon": "Saulė: daugiausia {kw} {tijd}.",
+  "grafiekSemZon": "Saulė: aukščiausia {kw} {tijd}.",
   "grafiekSemNet": "Iš tinklo {vanNet}, į tinklą {naarNet}.",
   "grafiekSemBatterij": "Baterija dabar {nu}, mažiausiai {laag}, daugiausia {hoog}.",
-  "grafiekSemApparaat": "{naam}: daugiausia {kw}, šiandien {kwh}.",
+  "grafiekSemApparaat": "{naam}: aukščiausia {kw}, šiandien {kwh}.",
   "grafiekSemDagen": "Saulė {zon}, iš tinklo {vanNet}, į tinklą {naarNet}.",
   "grafiekNu": "Dabar",
   "grafiekGoedkoopsteUur": "Pigiausia valanda",
@@ -1572,7 +1572,7 @@
     "x-dart": "String kleinApparaat(String id) => switch (id) { 'ebike' => \"elektrinis dviratis\", 'laptop' => \"nešiojamasis kompiuteris\", 'phone' => \"telefonas arba išorinė baterija\", 'tools' => \"įrankių akumuliatoriai\", 'mower' => \"robotas vejapjovė\", _ => id };"
   },
   "kleineApparatenVraag": "Ką mėgstate krauti saulės energija?",
-  "kleineApparatenUitleg": "Šiandien tada parodys, kada jūsų moduliai duoda pakankamai. Kiekvieno kroviklio galia yra įvertis.",
+  "kleineApparatenUitleg": "Langas „Šiandien“ tada parodys, kada jūsų moduliai duoda pakankamai. Kiekvieno kroviklio galia yra įvertis.",
   "kleinApparaatWatt": "",
   "@kleinApparaatWatt": {
     "x-dart-only": true,
@@ -2225,8 +2225,18 @@
   },
   "proefBegonnenTitel": "Jūsų bandomasis laikotarpis prasidėjo",
   "proefBegonnenTekst": "Dabar programėlė tikrai gali jums padėti. Todėl nuo šiandien prasideda jūsų nemokamas {dagen} {dagen, plural, one{dienos} few{dienų} other{dienų}} bandomasis laikotarpis. Norėjote tik išbandyti? Per {proberen} {proberen, plural, one{dieną} few{dienas} other{dienų}} grąžinkite ankstesnius nustatymus, ir šis bandomasis laikotarpis nebus įskaičiuotas. Tai galima padaryti tik vieną kartą.",
-  "avondNachtStil": "Tarp {van} ir {tot} nieko neplanuojama. Todėl šis pranešimas neateina: naktį programėlė tada nieko neplanuoja.",
-  "avondNachtBuitenStil": "Tarp {van} ir {tot} nieko neplanuojama. Šis pranešimas ateina tik apie pigią naktį už šių valandų ribų.",
+  "avondNachtStil": "",
+  "@avondNachtStil": {
+    "x-dart-only": true,
+    "x-dart-reason": "$stilleUrenTitel is not a simple parameter",
+    "x-dart": "String avondNachtStil(String van, String tot) =>\n      '„$stilleUrenTitel“ įjungta ($van\\u2060–\\u2060$tot). Todėl šis pranešimas neateina: naktį programėlė tada nieko neplanuoja.';"
+  },
+  "avondNachtBuitenStil": "",
+  "@avondNachtBuitenStil": {
+    "x-dart-only": true,
+    "x-dart-reason": "$stilleUrenTitel is not a simple parameter",
+    "x-dart": "String avondNachtBuitenStil(String van, String tot) =>\n      '„$stilleUrenTitel“ įjungta ($van\\u2060–\\u2060$tot). Šis pranešimas ateina tik apie pigią naktį už šių valandų ribų.';"
+  },
   "stilleUrenAuto": "Netaikoma automobiliui: jis kraunasi tyliai.",
   "autoBoilerWarmtepompTitel": "Automobilis, vandens šildytuvas ir šilumos siurblys",
   "warmtepompRegel": "",
@@ -2401,7 +2411,7 @@
   "@privacyPuntenWeer": {
     "x-dart-only": true,
     "x-dart-reason": "returns List<String>",
-    "x-dart": "List<String> get privacyPuntenWeer => const [\n        \"Orų prognozės jūsų telefonas prašo pats (orų tarnybų, pavyzdžiui, Vokietijos DWD, duomenys). Kaip ir per bet kokią interneto užklausą, orų šaltinis mato jūsų IP adresą.\",\n        \"Jūsų prognozė sudaroma būtent jūsų vietai. Telefonas iš mūsų orų failų Bunny.net atsisiunčia didelį regioną ir pats išsirenka jūsų vietą. Taip niekas nesužino, kur gyvenate. Kaip ir per bet kokią interneto užklausą, Bunny.net mato jūsų IP adresą, bet ne jūsų vietą ir ne jūsų nustatymus.\",\n        \"Bright Sky yra tik atsarginis šaltinis: jei iš mūsų pačių orų failų nepavyksta, Android telefonas orų klausia Bright Sky. Tada Bright Sky gauna jūsų vietą, suapvalintą iki maždaug 10 km ploto. Ne iPhone ir iPad.\",\n      ];"
+    "x-dart": "List<String> get privacyPuntenWeer => const [\n        \"Orų prognozės jūsų telefonas prašo pats (orų tarnybų, pavyzdžiui, Vokietijos DWD, duomenys). Kaip ir per bet kokią interneto užklausą, orų šaltinis mato jūsų IP adresą.\",\n        \"Jūsų prognozė sudaroma būtent jūsų vietai. Telefonas iš mūsų orų failų Bunny.net atsisiunčia didelį regioną ir pats išsirenka jūsų vietą. Taip niekas nesužino, kur gyvenate. Kaip ir per bet kokią interneto užklausą, Bunny.net mato jūsų IP adresą, bet ne jūsų vietą ir ne jūsų nustatymus.\",\n        \"Bright Sky yra tik atsarginis šaltinis: jei iš mūsų pačių orų failų nepavyksta, Android telefonas orų klausia Bright Sky. Tada Bright Sky gauna jūsų vietą, suapvalintą iki maždaug 10\\u00A0km ploto. Ne iPhone ir iPad.\",\n      ];"
   },
   "privacyPuntenHuisgenoten": "",
   "@privacyPuntenHuisgenoten": {
@@ -2485,7 +2495,7 @@
   "@gratisVoorJou": {
     "x-dart-only": true,
     "x-dart-reason": "parameter zelf (bool)",
-    "x-dart": "String gratisVoorJou(int dagen, {bool zelf = false}) => zelf\n      ? \"Neturite saulės modulių ir visą dieną mokate tą pačią kainą. Tada nėra ką užrakinti: viskas programėlėje lieka nemokama. Jei atsiras moduliai, pigios valandos ar valandinės kainos, nemokamą $dagen ${_plural(dagen, one: 'dienos', few: 'dienų', other: 'dienų')} bandomąjį laikotarpį galėsite pradėti patys čia.\"\n      : \"Neturite saulės modulių ir visą dieną mokate tą pačią kainą. Tada nėra ką užrakinti: viskas programėlėje lieka nemokama. Jei atsiras moduliai, pigios valandos ar valandinės kainos, tada prasidės nemokamas $dagen ${_plural(dagen, one: 'dienos', few: 'dienų', other: 'dienų')} bandomasis laikotarpis.\";"
+    "x-dart": "String gratisVoorJou(int dagen, {bool zelf = false}) => zelf\n      ? \"Neturite saulės modulių ir visą dieną mokate tą pačią kainą. Tada nėra ko atrakinti: viskas programėlėje lieka nemokama. Jei atsiras moduliai, pigios valandos ar valandinės kainos, nemokamą $dagen ${_plural(dagen, one: 'dienos', few: 'dienų', other: 'dienų')} bandomąjį laikotarpį galėsite pradėti patys čia.\"\n      : \"Neturite saulės modulių ir visą dieną mokate tą pačią kainą. Tada nėra ko atrakinti: viskas programėlėje lieka nemokama. Jei atsiras moduliai, pigios valandos ar valandinės kainos, tada prasidės nemokamas $dagen ${_plural(dagen, one: 'dienos', few: 'dienų', other: 'dienų')} bandomasis laikotarpis.\";"
   },
   "koopMens": "Jūsų pirkinys apmoka orų prognozes, o programėlė lieka be reklamų ir be SunMoment paskyros.",
   "vergelijkEenUitleg": "Visą dieną mokate tą pačią kainą. Ar sutartis su pigiomis valandomis sutaupytų pinigų? Įveskite kainas iš pasiūlymo, kurį radote patys.",
@@ -2704,7 +2714,7 @@
     "x-dart": "String get onlineHuis =>\n      '$huisTitel (Bunny.net)';"
   },
   "onlineStuurtGebied": "Išsiųsta: didelė sritis aplink jūsų vietovę (maždaug šalies dydžio). Ne ten, kur gyvenate.",
-  "onlineStuurtPlaats": "Išsiųsta: jūsų vietovė, suapvalinta iki maždaug 10 km, ir data",
+  "onlineStuurtPlaats": "Išsiųsta: jūsų vietovė, suapvalinta iki maždaug 10 km, ir data",
   "onlineStuurtZone": "Išsiųsta: jūsų kainų zona ir data",
   "onlineStuurtNetbedrijf": "Išsiųsta: jūsų tinklo operatorius",
   "onlineStuurtNiets": "Išsiųsta: nieko apie jus",
@@ -2786,9 +2796,9 @@
   "@prijsKansNegatief": {
     "x-dart-only": true,
     "x-dart-reason": "parameter isToday (bool)",
-    "x-dart": "String prijsKansNegatief(String van, String tot, {required bool isToday}) =>\n      \"${isToday ? \"Šiandien\" : \"Rytoj\"} nuo $van iki $tot kaina gali būti neigiama. Tai įvertis, todėl tai nėra tikra. Ką vis tiek reikia įjungti: tada.\";"
+    "x-dart": "String prijsKansNegatief(String van, String tot, {required bool isToday}) =>\n      \"${isToday ? \"Šiandien\" : \"Rytoj\"} nuo $van iki $tot kaina gali būti neigiama. Tai įvertis, todėl tai nėra tikra. Ką vis tiek reikia įjungti, įjunkite tada.\";"
   },
-  "prijsKansNegatiefNu": "Kaina dabar gali būti neigiama, iki {tot}. Tai įvertis, todėl tai nėra tikra. Ką vis tiek reikia įjungti: dabar.",
+  "prijsKansNegatiefNu": "Kaina dabar gali būti neigiama, iki {tot}. Tai įvertis, todėl tai nėra tikra. Ką vis tiek reikia įjungti, įjunkite dabar.",
   "prijsKansNegatiefZon": "Nuo {van} iki {tot} kaina gali būti neigiama: tada elektros atidavimas į tinklą gali jums kainuoti pinigų. Tada verta kuo daugiau suvartoti patiems.",
   "schattingBeurt": "Įvertinta kaina ciklo metu: vidutiniškai {prijs} už kWh, tikriausiai nuo {lo} iki {hi}. Įprastu metu ({van}–{tot}) tą dieną: vidutiniškai {gewoon}. Tai įvertis, ne biržos kaina.",
   "beursBeurt": "Biržos kaina ciklo metu: vidutiniškai {prijs} už kWh. Įprastu metu ({van}–{tot}) tą dieną: vidutiniškai {gewoon}.",
@@ -2822,7 +2832,7 @@
   "@ogSomKrap": {
     "x-dart-only": true,
     "x-dart-reason": "call to approxKwh",
-    "x-dart": "String ogSomKrap(String reserve) =>\n      'Įtempta reiškia: akumuliatorius nukrenta žemiau jūsų rezervo (${approxKwh(reserve)}) arba išsikrauna.';"
+    "x-dart": "String ogSomKrap(String reserve) =>\n      'Įtempta reiškia: dienos pabaigoje akumuliatoriuje lieka mažiau nei ${approxKwh(reserve)} arba jis išsikrauna. Tiek programėlė pati palieka atsargai.';"
   },
   "taalLandWijzig": "Keisti",
   "beveiligingMail": "Saugumo problema? Parašykite mums el. laišką.",
@@ -3153,7 +3163,7 @@
     "x-dart-reason": "parameter geld (bool)",
     "x-dart": "String overzichtUitleg({required bool geld}) => geld\n      ? 'Įvertis: kiek maždaug sunaudoja kiekvienas ciklas. Pinigai: papildoma jūsų saulės energija, padauginta iš to, kiek jos kWh vertesnė už parduotą.'\n      : 'Įvertis: kiek maždaug sunaudoja kiekvienas ciklas.';"
   },
-  "overzichtSamen": "Savaitė ir mėnuo skaičiuoja visus namus. Nuo pradžios: tik jūsų ciklai.",
+  "overzichtSamen": "Į savaitę ir mėnesį įskaičiuojami ir namiškiai. Nuo pradžios: tik jūsų ciklai.",
   "voorwaarden": "Sąlygos",
   "koopGeldTerug": "Nepatiko? Per 14 dienų atgausite pinigus.",
   "ogVraag": "Neprijungta prie elektros tinklo (namas, namelis, laivas, kemperis)",
@@ -3265,9 +3275,9 @@
   "@prijsNegatief": {
     "x-dart-only": true,
     "x-dart-reason": "parameter isToday (bool)",
-    "x-dart": "String prijsNegatief(String van, String tot, {required bool isToday}) =>\n      \"Biržos kaina ${isToday ? \"šiandien\" : \"rytoj\"} nuo $van iki $tot žemiau nulio. Tada elektra pigiausia per dieną. Ką vis tiek reikia įjungti: tada.\";"
+    "x-dart": "String prijsNegatief(String van, String tot, {required bool isToday}) =>\n      \"Biržos kaina ${isToday ? \"šiandien\" : \"rytoj\"} nuo $van iki $tot žemiau nulio. Tada elektra pigiausia per dieną. Ką vis tiek reikia įjungti, įjunkite tada.\";"
   },
-  "prijsNegatiefNu": "Biržos kaina dabar neigiama, iki {tot}. Dabar elektra pigiausia per dieną. Ką vis tiek reikia įjungti: dabar.",
+  "prijsNegatiefNu": "Biržos kaina dabar neigiama, iki {tot}. Dabar elektra pigiausia per dieną. Ką vis tiek reikia įjungti, įjunkite dabar.",
   "prijsBron": "Biržos kainos (dinaminė sutartis): Energinet (www.energidataservice.dk), CC BY 4.0. Programėlė jas surikiuoja kiekvienai dienai.",
   "prijsBronAemo": "Biržos kainos (dinaminė sutartis) Australijoje. Šaltinis: AEMO. Programėlė jas surikiuoja kiekvienai dienai.",
   "prijsSchattingBron": "Apskaičiuotos valandinės kainos: mūsų pačių įvertis, ne biržos kaina. Sudaryta iš kaimyninių šalių biržos kainų (Šaltinis: Energinet, www.energidataservice.dk) ir Vokietijos prognozių (Šaltinis: Bundesnetzagentur | SMARD.de), CC BY 4.0, apdorota. Tikroji kaina gali skirtis.",
@@ -3313,9 +3323,9 @@
   "@prijsNegatiefVerwacht": {
     "x-dart-only": true,
     "x-dart-reason": "parameter isToday (bool)",
-    "x-dart": "String prijsNegatiefVerwacht(String van, String tot,\n          {required bool isToday}) =>\n      \"Numatoma didmeninė kaina ${isToday ? \"šiandien\" : \"rytoj\"} nuo $van iki $tot žemiau nulio. Tada elektra greičiausiai pigiausia per dieną. Ką vis tiek reikia įjungti: tada.\";"
+    "x-dart": "String prijsNegatiefVerwacht(String van, String tot,\n          {required bool isToday}) =>\n      \"Numatoma didmeninė kaina ${isToday ? \"šiandien\" : \"rytoj\"} nuo $van iki $tot žemiau nulio. Tada elektra greičiausiai pigiausia per dieną. Ką vis tiek reikia įjungti, įjunkite tada.\";"
   },
-  "prijsNegatiefNuVerwacht": "Numatoma didmeninė kaina dabar neigiama, iki {tot}. Dabar elektra greičiausiai pigiausia per dieną. Ką vis tiek reikia įjungti: dabar.",
+  "prijsNegatiefNuVerwacht": "Numatoma didmeninė kaina dabar neigiama, iki {tot}. Dabar elektra greičiausiai pigiausia per dieną. Ką vis tiek reikia įjungti, įjunkite dabar.",
   "beursBeurtVerwacht": "Numatoma didmeninė kaina ciklo metu: vidutiniškai {prijs} už kWh. Įprastu metu ({van}–{tot}) tą dieną: vidutiniškai {gewoon}.",
   "prijsMeldingNegVerwachtTitel": "Numatoma didmeninė kaina žemiau 0: {venster}",
   "tariefBedoelJe": "Tai per daug už 1 kWh. Gal turite omenyje {amount}?",
@@ -3474,7 +3484,7 @@
   "geenVoorstel": "Be pasiūlymo",
   "heroTimerNu": "Nustatykite laikmatį dabar: {namen}",
   "heroAanNu": "Įjunkite dabar: {namen}",
-  "statusTimerNu": "Nustatykite laikmatį",
+  "statusTimerNu": "Nustatykite laikmatį dabar",
   "statusAanNu": "Įjunkite dabar",
   "timerGezet": "Laikmatis nustatytas",
   "timerGezetRond": "Laikmatis nustatytas · pradžia apie {tijd}",
@@ -3598,7 +3608,7 @@
   "widgetPinKnop": "Pridėti valdiklį",
   "nietNu": "Ne dabar",
   "feedbackTitel": "Atsiliepimai ir pagalba",
-  "feedbackUitleg": "Kažkas neveikia arba turite idėją? Žinutė siunčiama per jūsų pačių el. pašto ar pokalbių programėlę. Rašykite lietuviškai.",
+  "feedbackUitleg": "Kažkas neveikia arba turite idėją? Žinutė siunčiama per jūsų pačių el. pašto ar pokalbių programėlę. Galite rašyti lietuviškai.",
   "feedbackNaar": "Mūsų el. pašto adresas: {email}",
   "feedbackSoort": "",
   "@feedbackSoort": {
@@ -3737,7 +3747,7 @@
   "apparaatWeg": "Prietaisas pašalintas.",
   "naamNodig": "Pirmiausia įveskite pavadinimą",
   "prijzenWissen": "Išvalyti kainas",
-  "ogBatterijPerDag": "Baterija pagal dienas",
+  "ogBatterijPerDag": "Akumuliatorius pagal dienas",
   "nachtMagWel": "Naktį tinka",
   "faqNietGevonden": "Klausimas nerastas.",
   "faqZoeken": "Ieškoti klausimuose",
@@ -4080,7 +4090,7 @@
   },
   "vergelijkGoedkoopHoger": "Kaina pigiomis valandomis yra didesnė nei brangiomis valandomis. Ar tai teisinga?",
   "somTipDoeIk": "Patarimas įskaičiuojamas, kai tik paliečiate „{doeIk}“.",
-  "gratisVoorJouProefAl": "Neturite saulės modulių ir visą dieną mokate tą pačią kainą. Tada nėra ką užrakinti: viskas programėlėje lieka nemokama. Jei atsiras moduliai, pigios valandos ar valandinės kainos, naujas nemokamas bandomasis laikotarpis neprasidės. Galioja jūsų ankstesnis bandomasis laikotarpis.",
+  "gratisVoorJouProefAl": "Neturite saulės modulių ir visą dieną mokate tą pačią kainą. Tada nėra ko atrakinti: viskas programėlėje lieka nemokama. Jei atsiras moduliai, pigios valandos ar valandinės kainos, naujas nemokamas bandomasis laikotarpis neprasidės. Galioja jūsų ankstesnis bandomasis laikotarpis.",
   "verhuisFoutTeGroot": "Šis failas per didelis. SunMoment failas yra daug mažesnis. Pasirinkite failą, kurį sukūrė senasis telefonas.",
   "bronnenData": "Vietovės: GeoNames (CC BY 4.0). Prietaisų elektros naudojimo eiga: REFIT, University of Strathclyde (CC BY 4.0). Vietovės saulės metai: PVGIS, © Europos Sąjunga. Programėlė šiuos duomenis apdorojo.",
   "terugleverGrensUitlegPlan": "Tuščia = ribos nėra. Jūsų tinklo operatorius arba montuotojas tai žino. Tada programėlė sunkius prietaisus mieliau dės į valandas, kai jūsų saulė viršija tą ribą.",
@@ -4101,7 +4111,7 @@
   "accuNetNiet": "Rytoj saulė jūsų bateriją pripildys. Krauti iš tinklo šiąnakt tada nereikia. Tik įvertis: programėlė nesujungta su jūsų baterija, nežino tikrojo lygio ir nieko nevaldo.",
   "accuNetLadenGemeten": "Rytoj saulė jūsų baterijos nepripildys. Norite ją įkrauti šiąnakt pigiomis valandomis ({van}–{tot})? Tada pakaks maždaug {lo}–{hi} kWh. Įvertis pagal dabartinį jūsų sujungtos baterijos lygį. Programėlė nieko nevaldo.",
   "accuNetNietGemeten": "Rytoj saulė jūsų bateriją pripildys. Krauti iš tinklo šiąnakt tada nereikia. Įvertis pagal dabartinį jūsų sujungtos baterijos lygį. Programėlė nieko nevaldo.",
-  "accuZonderPanelen": "Be plokščių jūsų baterija kraunasi tik iš tinklo.",
+  "accuZonderPanelen": "Be modulių jūsų baterija kraunasi tik iš tinklo.",
   "accuNetDynamisch": "Kai kainos kinta kas valandą, programėlė nepataria, ar šiąnakt krauti bateriją iš tinklo: tam reikia pastovių pigių valandų.",
   "accuNetPct": "Tai maždaug {lo}–{hi} % jūsų baterijos.",
   "accuNetPiek": "Kraukite lėtai, paskirstę per tas valandas, ne visa galia: tada įkrovimas nesukurs naujos mėnesio smailės.",
@@ -4110,8 +4120,8 @@
   "vergelijkMetPanelen": "Su saulės moduliais šis skaičiavimas apima tik elektrą, kurią imate iš tinklo.",
   "salderenPerTijdvak": "Čia elektra užskaitoma pagal laiko zonas: dieną į tinklą atiduota saulės elektra paprastai skaičiuojama mažiau, kai elektrą naudojate vakare. Todėl dieną naudoti ją patiems apsimoka.",
   "regelPiekPerDag": "Dalis jūsų tinklo mokesčio priklauso nuo kiekvienos dienos ketvirčio valandos, kai suvartojote daugiausia. Šios dienos piko vertės sudedamos per visą sąskaitą. Daug didelių prietaisų vienu metu jį padidina.",
-  "regelPiekAfschakelen": "Turi sutartinę galią. Jei vienu metu naudoji daugiau, skaitiklis atjungia elektrą ir turi ją vėl įjungti. Daug didelių prietaisų vienu metu gali ją išjungti.",
-  "piekNotitieAfschakelen": "Vienas po kito, ne kartu: taip neviršysi sutartinės galios ir skaitiklis neatjungs elektros.",
+  "regelPiekAfschakelen": "Turite sutartinę galią. Jei vienu metu naudojate daugiau, skaitiklis atjungia elektrą ir turite ją vėl įjungti. Daug didelių prietaisų vienu metu gali ją išjungti.",
+  "piekNotitieAfschakelen": "Vienas po kito, ne kartu: taip neviršysite sutartinės galios ir skaitiklis neatjungs elektros.",
   "contractTot": "Sutartis galioja iki",
   "contractTotUitleg": "Įrašysite pabaigos datą? Tada maždaug prieš šešias savaites pamatysite vieną ramią kortelę, kad peržiūrėtumėte sutartį.",
   "nietIngevuld": "Neužpildyta",

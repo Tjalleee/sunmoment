@@ -91,7 +91,7 @@ class StringsHe extends Strings {
       '$name: רחוק מדי בשביל הטיימר — לכוון מחר החל מ-$tijd.';
   @override
   String get fSpecialAlVoorbij =>
-      "שעת הסיום הזאת כבר עברה היום. בחרו שעה מאוחרת יותר.";
+      "שעת הסיום הזאת כבר עברה היום. יש לבחור שעה מאוחרת יותר.";
   // Research of 29 November 2026 (rule-book code).
   @override
   String besparingOudeZonderBedrag(String scheme) =>
@@ -172,7 +172,7 @@ class StringsHe extends Strings {
   String get geenVerwachting =>
       'עדיין אין תחזית ליום הזה. כדאי לבדוק שוב מאוחר יותר.';
   @override
-  String get bewaarDeWas => 'אם זה לא יכול לחכות: בעיקר חשמל מהרשת. אם אפשר, בחרו בתוכנית אקו: היא צורכת פחות חשמל.';
+  String get bewaarDeWas => 'אם זה לא יכול לחכות: בעיקר חשמל מהרשת. אם אפשר, כדאי לבחור בתוכנית אקו: היא צורכת פחות חשמל.';
 
   @override
   String weekdagKort(int weekday) =>
@@ -809,7 +809,7 @@ class StringsHe extends Strings {
       'מה זה אומר לגבי האפליקציה? עם סוללה ביתית התזמון פחות חשוב: הסוללה '
       'כבר אוגרת את העודף. עם סוללה לשקע בלבד התזמון עדיין משתלם: מכונת '
       'כביסה צורכת בערך 2,000 וואט בזמן החימום, הרבה יותר ממה שהסוללה נותנת.\n\n'
-      'הפסקת חשמל? סוללה מזינה את הבית רק אם הותקנה עם חיבור גיבוי. שאלו את המתקין.';
+      'הפסקת חשמל? סוללה מזינה את הבית רק אם הותקנה עם חיבור גיבוי. כדאי לשאול את המתקין.';
   @override
   String get infoThuisTitel => 'למה השאלה הזו?';
   @override
@@ -821,7 +821,7 @@ class StringsHe extends Strings {
       'גם כשאין אף אחד בבית. את המייבש האפליקציה מתכננת רק לזמן שמישהו בבית: '
       'בטוח יותר להיות שם. עם התראת הערב יודעים כבר בערב הקודם איך לכוון '
       'את הטיימר.\n\n'
-      '• במהלך היום גם המקרר, הראוטר ומכשירים אחרים משתמשים בחשמל מהשמש. '
+      '• במהלך היום גם המקרר, הנתב ומכשירים אחרים משתמשים בחשמל מהשמש. '
       'כך נשאר פחות למכונת הכביסה. '
       'כשמישהו בבית, הצריכה הזאת גבוהה יותר: האפליקציה מניחה כ־400\u00A0וואט, אחרת 250\u00A0וואט. '
       'לכן האפליקציה מתכננת אז קצת יותר בזהירות.';
@@ -834,7 +834,7 @@ class StringsHe extends Strings {
       "הרכב השני מקבל את השמש שנשארת בזמן שהראשון נטען. השעות הזולות וההתראה נשארות לרכב הראשון.";
   @override
   String auto2Advies(String from, String to, int amps, String kwh) =>
-      'רכב שני: לכוון את זרם הטעינה ל-${_ltr('$amps\u00A0A')}, מ-$from עד $to. בערך ${_ltr('$kwh kWh')} מהגג שלך.';
+      'רכב שני: לכוון את זרם הטעינה ל-${_ltr('$amps\u00A0A')}, מ-$from עד $to. בערך ${_ltr('$kwh\u00A0kWh')} מהגג שלך.';
   @override
   String qAuto2NietThuis(String from, String to, int amps) =>
       "רכב שני: הוא בכל זאת בבית? אז מ-${_ltr(from)} עד ${_ltr(to)}, ב-${_ltr('$amps\u00A0A')}.";
@@ -1807,7 +1807,7 @@ class StringsHe extends Strings {
       'חיבור המונה או הממיר שלך (ניסיון)';
   @override
   String get koppelProefUitleg =>
-      'חדש: האפליקציה רק קוראת, ברשת ה-Wi-Fi שלך. דוח בדיקה עוזר לנו.';
+      'חדש: האפליקציה רק קוראת, ברשת ה-wifi שלך. דוח בדיקה עוזר לנו.';
   @override
   String get koppelStuurVerslag =>
       'לשלוח דוח בדיקה';
@@ -1868,7 +1868,7 @@ class StringsHe extends Strings {
       "לא עונה, למרות שהמכשיר השני שלך עונה. האם הוא דולק, או שהנתב נתן לו כתובת IP אחרת?";
   @override
   String tKoppelMetingVan(String tijd) =>
-      "שימו לב: לפי השעון של המכשיר עצמו, המדידה הזאת היא מ-$tijd. האם המכשיר עדיין מקבל נתונים, והאם השעון שלו מכוון?";
+      "לתשומת לב: לפי השעון של המכשיר עצמו, המדידה הזאת היא מ-$tijd. האם המכשיר עדיין מקבל נתונים, והאם השעון שלו מכוון?";
   @override
   String get koppelPoortDicht =>
       "המכשיר נמצא, אבל לא נותן לאפליקציה להיכנס. כנראה החיבור עדיין כבוי.";
@@ -1910,7 +1910,7 @@ class StringsHe extends Strings {
       "מה הייתה עושה סוללה ביתית?";
   @override
   String batterijCheckUitkomst(String size, String low, String high, int n) =>
-      "עם סוללה של $size קוט״ש: בערך $low–$high קוט״ש ביום מהסוללה לבית שלך, ב-$n הימים הקרובים.";
+      "עם סוללה של $size קוט״ש: בערך ${_ltr('$low–$high')} קוט״ש ביום מהסוללה לבית שלך, ב-$n הימים הקרובים.";
   @override
   String get batterijCheckGeen =>
       "בימים הקרובים נשאר מעט מדי שמש כדי לטעון סוללה.";
@@ -2222,7 +2222,7 @@ class StringsHe extends Strings {
       "באפליקציית SunEnergyXT יש להפעיל את המצב המקומי של הסוללה. כאן מקלידים את כתובת ה-IP של הסוללה; אפשר למצוא אותה באפליקציית SunEnergyXT. האפליקציה רק מאזינה ולא שולחת דבר לסוללה. בדיקה יכולה להימשך עד 11 שניות. כל עוד המצב המקומי פעיל, אפליקציית SunEnergyXT לא יכולה לשלוט בסוללה ושינויי אסטרטגיה דרך הענן חסומים. כדי לבטל זאת יש לכבות שוב את המצב המקומי.";
   @override
   String get koppelLoginFout =>
-      "המכשיר לא מקבל את הסיסמה או את הטוקן. יש לבדוק אותם, להקליד שוב ולהקיש על בדיקה.";
+      "המכשיר לא מקבל את הסיסמה או את האסימון. יש לבדוק אותם, להקליד שוב ולהקיש על בדיקה.";
   @override
   String get koppelFritzGeblokkeerd =>
       "ה-FRITZ!Box חוסם התחברות לזמן מה אחרי סיסמה שגויה. יש לחכות כמה דקות, לבדוק את הסיסמה ולהקיש על בדיקה.";
@@ -2255,7 +2255,7 @@ class StringsHe extends Strings {
       "לפי המדריך המקוצר של MENNEKES, רק חשמלאי מוסמך רשאי להפעיל את שרת ה-Modbus TCP בעמדת הטעינה. לכן מבקשים זאת מהמתקין.";
   @override
   String get koppelStapSolarAssistant =>
-      "ה-API המקומי של SolarAssistant צריך סיסמה מקומית: אפשר להגדיר אותה ב-„Configuration ← Configure local access”. כאן מקלידים את כתובת ה-IP של ה-SolarAssistant, ולמטה מדביקים אסימון מה-SolarAssistant. האפליקציה רק קוראת.";
+      "ה-API המקומי של SolarAssistant צריך סיסמה מקומית: אפשר להגדיר אותה ב-„Configuration → Configure local access”. כאן מקלידים את כתובת ה-IP של ה-SolarAssistant, ולמטה מדביקים אסימון מה-SolarAssistant. האפליקציה רק קוראת.";
   @override
   String get koppelStapSunStrong =>
       "כאן מקלידים את כתובת ה-IP של ה-PVS5 או ה-PVS6; אפשר למצוא אותה בנתב. למטה מקלידים את המספר הסידורי של ה-PVS; הוא מופיע באפליקציית SunStrong Connect או על המדבקה. נדרשת קושחה 2025.06 ומעלה ב-PVS6, ו-2025.11 ומעלה ב-PVS5. האפליקציה רק קוראת.";
@@ -2387,7 +2387,7 @@ class StringsHe extends Strings {
       "אפשר לחבר מונה, ממיר, סוללה, עמדת טעינה או משאבת חום. אז האפליקציה מראה כמה באמת מיוצר ונצרך עכשיו. האפליקציה רק קוראת: רוב המותגים ברשת ה-wifi שלך, כמה דרך האינטרנט עם מפתח משלך.";
   @override
   String get koppelProefUitlegCloud =>
-      "חדש: האפליקציה רק קוראת, ברשת ה-Wi-Fi שלך או דרך האינטרנט עם מפתח משלך. דוח בדיקה עוזר לנו.";
+      "חדש: האפליקציה רק קוראת, ברשת ה-wifi שלך או דרך האינטרנט עם מפתח משלך. דוח בדיקה עוזר לנו.";
   @override
   String get koppelSerienummerKort =>
       "יש להקליד את המספר הסידורי המלא של ה-PVS, כמו על התווית.";
@@ -2573,7 +2573,7 @@ class StringsHe extends Strings {
       'המכשיר הזה מבקש סיסמה. האפליקציה לא מתחברת עם סיסמה, ולכן לא יכולה לקרוא אותו כרגע.';
   @override
   String get amKoppelWachtwoordInvullen =>
-      'המכשיר הזה מבקש סיסמה או טוקן. יש למלא אותם למטה ולהקיש שוב על בדיקה.';
+      'המכשיר הזה מבקש סיסמה או אסימון. יש למלא אותם למטה ולהקיש שוב על בדיקה.';
   @override
   String get amKoppelBezet =>
       'המכשיר עונה, אבל אפליקציות אחרות קוראות אותו כרגע. אפשר לנסות שוב בעוד דקה.';
@@ -2625,7 +2625,7 @@ class StringsHe extends Strings {
       "העתקת הקוד";
   @override
   String get hcWachten =>
-      "ממתין להתחברות…";
+      "ממתינים להתחברות…";
   @override
   String get hcVerlopen =>
       "תוקף הקוד פג. אפשר לנסות שוב.";
@@ -2755,10 +2755,10 @@ class StringsHe extends Strings {
   // Owner, 19 Dec 2026: the car chargers read through evcc.
   @override
   String liveAutoLaadt(String kw) =>
-      "הרכב נטען עכשיו ב-$kw\u00A0kW.";
+      "הרכב נטען עכשיו ב-${_ltr('$kw\u00A0kW')}.";
   @override
   String liveAutosLaden(String kw) =>
-      "הרכבים נטענים עכשיו יחד ב-$kw\u00A0kW.";
+      "הרכבים נטענים עכשיו יחד ב-${_ltr('$kw\u00A0kW')}.";
   @override
   String get liveAutoDuurUur =>
       "הטעינה הזו מגיעה עכשיו מהרשת, בשעה יקרה.";
@@ -2767,7 +2767,7 @@ class StringsHe extends Strings {
       "הפאנלים מפיקים כרגע הרבה פחות מהצפוי. כדאי לחכות אם אפשר.";
   @override
   String warmtepompNuGemeten(String kw) =>
-      "נמדד עכשיו: $kw\u00A0kW.";
+      "נמדד עכשיו: ${_ltr('$kw\u00A0kW')}.";
   @override
   String liveBatterij(int pct) =>
       "הסוללה שלך מלאה ב-${percent(pct)}.";
@@ -2810,7 +2810,7 @@ class StringsHe extends Strings {
       "מחירי חשמל";
   @override
   String get grafiekPrijsZonderBedrag =>
-      "גבוה יותר הוא יקר יותר. סכומים מופיעים אחרי שממלאים מחיר משלך לכל kWh.";
+      "גבוה יותר הוא יקר יותר. סכומים מופיעים אחרי שממלאים מחיר משלך לכל קוט״ש.";
   @override
   String get grafiekPrijsOnderNul =>
       "מתחת לקו המחיר נמוך מאפס.";
@@ -2888,10 +2888,10 @@ class StringsHe extends Strings {
       "לא נמדד";
   @override
   String get grafiekToonTabel =>
-      "הצג כטבלה";
+      "הצגה כטבלה";
   @override
   String get grafiekVerbergTabel =>
-      "הסתר טבלה";
+      "הסתרת הטבלה";
   @override
   String get grafiekKTijd =>
       "שעה";
@@ -3030,7 +3030,7 @@ class StringsHe extends Strings {
   String kleinApparaatWatt(int lo, int hi) => approx('${_ltr('$lo–$hi')} וואט');
   @override
   String kleineApparatenMoment(String van, String tot, List<String> namen) =>
-      "מ-${_ltr(van)} עד ${_ltr(tot)} הפאנלים נותנים מספיק ל: ${namen.join(', ')}.";
+      "מ-${_ltr(van)} עד ${_ltr(tot)} הפאנלים נותנים מספיק עבור: ${namen.join(', ')}.";
   @override
   String get balkonsetKnop => "ערכת מרפסת";
   @override
@@ -3134,7 +3134,7 @@ class StringsHe extends Strings {
       "עד $jaar עדיין יש לך מונה נטו. עד אז השעה משנה מעט בחשבון. אחר כך: $kop.";
   @override
   String tariefTerugSaldeert(int jaar) =>
-      "עד $jaar עדיין יש לך מונה נטו. בשדה של התשלום על ייצוא כדאי לכתוב כמה ספק החשמל משלם על כל קוט״ש שמייצאים לרשת. זה נחשב החל מ-$jaar. לא ידוע? אפשר להשאיר את השדה ריק.";
+      "עד $jaar עדיין יש לך מונה נטו. בשדה „$tariefTerugKort” כדאי לכתוב כמה ספק החשמל משלם על כל קוט״ש שמייצאים לרשת. זה נחשב החל מ-$jaar. לא ידוע? אפשר להשאיר את השדה ריק.";
   @override
   String gebruiktKwh(String kwh) =>
       "${approxStart(withKwh(kwh))} נצרכו";
@@ -4047,10 +4047,10 @@ class StringsHe extends Strings {
       'עכשיו האפליקציה באמת יכולה לעזור, ולכן תקופת הניסיון החינמית בת ${_yamim(dagen)} מתחילה היום. רק רצית לנסות? אפשר להחזיר את ההגדרות למצבן הקודם תוך ${_yamim(proberen)}, ותקופת הניסיון הזו לא תיספר. אפשר לעשות זאת פעם אחת.';
   @override
   String avondNachtStil(String van, String tot) =>
-      'אין תכנון בין $van ל־$tot. לכן ההתראה הזו לא מגיעה: האפליקציה לא מתכננת אז כלום בלילה.';
+      '„$stilleUrenTitel” פועל (${_ltr('$van\u2060–\u2060$tot')}). לכן ההתראה הזו לא מגיעה: האפליקציה לא מתכננת אז כלום בלילה.';
   @override
   String avondNachtBuitenStil(String van, String tot) =>
-      'אין תכנון בין $van ל־$tot. ההתראה הזו מגיעה רק על לילה זול מחוץ לשעות האלה.';
+      '„$stilleUrenTitel” פועל (${_ltr('$van\u2060–\u2060$tot')}). ההתראה הזו מגיעה רק על לילה זול מחוץ לשעות האלה.';
   @override
   String get stilleUrenAuto => 'לא חל על הרכב: הוא נטען בשקט.';
   @override
@@ -4437,7 +4437,7 @@ class StringsHe extends Strings {
       "בלי חשבון";
   @override
   String get belofteAccountCheck =>
-      "אינך פותח אצלנו חשבון ואינך מתחבר אלינו.";
+      "לא פותחים אצלנו חשבון ואף פעם לא מתחברים אלינו.";
   @override
   String get belofteTracking =>
       "בלי מעקב";
@@ -4538,7 +4538,7 @@ class StringsHe extends Strings {
       "במחירים האלה זה עולה בערך אותו דבר.";
   @override
   String get vergelijkZonderPrijzen =>
-      "מלא את שני המחירים למעלה, ואז האפליקציה משווה.";
+      "יש למלא את שני המחירים למעלה, ואז האפליקציה משווה.";
   @override
   String get vergelijkGrens =>
       "כאן נספר רק המחיר לקוט״ש. תשלומים חודשיים קבועים והנחות לא נכללים; כדאי להשוות אותם בעצמך. האפליקציה לא מזכירה ספקים.";
@@ -5052,10 +5052,10 @@ class StringsHe extends Strings {
       'האפליקציה בוחרת את הזמן הזול ביותר שעוד אפשרי.';
   @override
   String get somGoedkoopBeurt =>
-      'בכל הפעלה מסתכלים על הפרש המחיר: מחיר ההשוואה פחות המחיר באותו רגע. ההפרש הזה כפול ה-kWh של ההפעלה הוא החיסכון שלך. מחשבים לפי המחירים שלך מהרגע שסימנת.';
+      'בכל הפעלה מסתכלים על הפרש המחיר: מחיר ההשוואה פחות המחיר באותו רגע. ההפרש הזה כפול הקוט״ש של ההפעלה הוא החיסכון שלך. מחשבים לפי המחירים שלך מהרגע שסימנת.';
   @override
   String get somTip =>
-      'לכל טיפ: ה־kWh מהמקור × המחיר שלך.';
+      'לכל טיפ: הקוט״ש מהמקור × המחיר שלך.';
   @override
   String somMetUren(String som) =>
       'עם השעות הזולות שלך: $som';
@@ -5076,7 +5076,7 @@ class StringsHe extends Strings {
       'סוללה: ${_kwh(begin)} בתחילת היום, ${_kwh(eind)} בסופו.';
   @override
   String ogSomKrap(String reserve) =>
-      '„דחוק” פירושו: הסוללה יורדת מתחת לרזרבה שלך (${_kwh(reserve)}) או מתרוקנת.';
+      '„דחוק” פירושו: בסוף היום הסוללה מתחת לרזרבה (${_kwh(reserve)}), או מתרוקנת. את הרזרבה הזו האפליקציה עצמה משאירה.';
   @override
   String get taalLandWijzig => 'שינוי';
   @override
@@ -5117,7 +5117,7 @@ class StringsHe extends Strings {
       'יושבים זה ליד זה? אפשר לסרוק את הקוד הזה בטלפון השני: „$huisHebCode”, ואז „$huisScan”.';
   @override
   String get huisQrLabel =>
-      'הקוד כקוד QR. סרקו אותו בטלפון השני';
+      'הקוד כקוד QR. סורקים אותו בטלפון השני';
   @override
   String get huisScan =>
       'סריקת הקוד';
@@ -5694,7 +5694,7 @@ class StringsHe extends Strings {
       "במה אנחנו לא משתמשים";
   @override
   String get schattingEigen =>
-      "המחירים לפי שעה באפליקציה הם הערכה ש־SunMoment מכינה בעצמה. זה לא מחיר הבורסה האמיתי, והמחיר האמיתי יכול להיות שונה. לכן בהערכה לא מוצג סכום של כמה עולה לך kWh.";
+      "המחירים לפי שעה באפליקציה הם הערכה ש־SunMoment מכינה בעצמה. זה לא מחיר הבורסה האמיתי, והמחיר האמיתי יכול להיות שונה. לכן בהערכה לא מוצג סכום של כמה עולה לך קוט״ש.";
   @override
   String get schattingMethodeNu =>
       "בורסת החשמל מפרסמת כל יום את המחירים לפי שעה של מחר. לאפליקציה אין את המחירים האלה למדינה שלך, ולכן אנחנו מחשבים אותם בעצמנו. אנחנו מתחילים ממחירי הבורסה של מדינות שכנות, כפי ש-Energinet מפרסמת אותם ברישיון פתוח, ומתקנים אותם לפי תחזיות של רוח, שמש וצריכת חשמל בגרמניה ובדנמרק.";
@@ -5709,7 +5709,7 @@ class StringsHe extends Strings {
       "אם מסתכלים על 3 השעות הזולות ביותר ביום, ההערכה צדקה בממוצע ב־$n מתוך 10.";
   @override
   String schattingBand(int n) =>
-      "לפעמים מוצג טווח: ״כנראה בין … ל־…״. ב־$n מתוך 10 מקרים המחיר האמיתי היה בתוך הטווח הזה.";
+      "לפעמים מוצג טווח: „כנראה בין … ל־…”. ב־$n מתוך 10 מקרים המחיר האמיתי היה בתוך הטווח הזה.";
   @override
   String get schattingNietTeMeten =>
       "אנחנו לא יכולים למדוד את זה למדינה שלך עצמה, כי אין לנו את המחיר האמיתי. לכן אנחנו מודדים באזורים דומים שבהם אנחנו יודעים את המחיר האמיתי. במדינה שלך ההערכה יכולה להיות רחוקה יותר.";
@@ -5815,7 +5815,7 @@ class StringsHe extends Strings {
   String get tariefWeetNiet => 'לא ידוע לי';
   @override
   String get btwFout =>
-      "הזינו אחוז בין 0 ל־50, למשל 18 או 9.5.";
+      "יש להזין אחוז בין 0 ל־50, למשל 18 או 9.5.";
   @override
   String get tariefFout => 'להזין סכום לקוט״ש, עם פסיק או נקודה.';
   @override
@@ -6866,7 +6866,7 @@ class StringsHe extends Strings {
       ),
       (
         'להימנע מ-\u206617:00⁠–⁠21:00\u2069 בחורף',
-        'מ-1 באוקטובר עד 31 במרץ רוב חברות הרשת גובות את התעריף הגבוה ביותר שלהן מ-17:00 עד 21:00. ב-Radius זה בערך \u206696 øre\u2069 לקוט״ש בחורף 2026\u2060–\u206027, לעומת בערך \u206611 øre\u2069 בלילה.',
+        'מ-1 באוקטובר עד 31 במרץ רוב חברות הרשת גובות את התעריף הגבוה ביותר שלהן מ-17:00 עד 21:00. ב-Radius זה בערך \u2066100 øre\u2069 לקוט״ש בחורף 2026\u2060–\u206027, לעומת בערך \u206611 øre\u2069 בלילה.',
       ),
       (
         'מס החשמל כמעט אפס ב-2026 וב-2027',
@@ -7663,7 +7663,7 @@ class StringsHe extends Strings {
   // estimate from today's (and tomorrow's) hourly prices, not the bill.
   @override
   String vergelijkUurGoedkoperSchatting(String verschil) =>
-      "עם המחירים לפי שעה שהאפליקציה מכירה עכשיו, היית משלם בערך ${_ltr(verschil)} פחות לקוט״ש מאשר במחיר הקבוע הזה. יום או יומיים אומרים מעט על שנה שלמה.";
+      "עם המחירים לפי שעה שהאפליקציה מכירה עכשיו, התשלום היה בערך ${_ltr(verschil)} פחות לקוט״ש מאשר במחיר הקבוע הזה. יום או יומיים אומרים מעט על שנה שלמה.";
   @override
   String vergelijkVastGoedkoperSchatting(String verschil) =>
       "עם המחירים לפי שעה שהאפליקציה מכירה עכשיו, המחיר הקבוע הזה היה נמוך בערך ב־${_ltr(verschil)} לקוט״ש. יום או יומיים אומרים מעט על שנה שלמה.";
@@ -7735,7 +7735,7 @@ class StringsHe extends Strings {
       "הגדרת את האפליקציה מחדש? אז יש לבחור את „$bestand”. יש בו את הנתונים שלך מקודם.";
   @override
   String get backupTelefoonKwijt =>
-      "התיקייה בטלפון הזה? אז העותק ייעלם אם הטלפון יאבד או יישבר. לכן שמרו מדי פעם את הקובץ גם במקום אחר.";
+      "התיקייה בטלפון הזה? אז העותק ייעלם אם הטלפון יאבד או יישבר. לכן כדאי לשמור מדי פעם את הקובץ גם במקום אחר.";
   // Fixer 55 (reviews 137, 142): the copy kept before a file is read
   // in, and "Nu een back-up maken" saying it worked.
   @override
@@ -7752,7 +7752,7 @@ class StringsHe extends Strings {
   // Fixer 58 (review 146): plug-be, from [watts] register, not a ban.
   @override
   String stekkerAanmeldenVanaf(int watts) =>
-      "יש לך מונה דיגיטלי והפאנלים לשקע שלך מספקים פחות מ-$watts וואט? אז אין צורך לרשום אותם. בכל מקרה אחר, רשום אותם אצל מפעיל הרשת.";
+      "יש לך מונה דיגיטלי והפאנלים לשקע שלך מספקים פחות מ-$watts וואט? אז אין צורך לרשום אותם. בכל מקרה אחר, יש לרשום אותם אצל מפעיל הרשת.";
   // Fixer 59 (r147, r150, r152): plug-in rule lines without a firm
   // legal claim, the reporting duty in Belgium, and the Dutch off-peak
   // price check.
@@ -7789,10 +7789,10 @@ class StringsHe extends Strings {
       "מה שקובע הוא איך הרכב נטען, לא החיבור של הבית. אם זה לא ידוע, יש לבחור פאזה אחת.";
   @override
   String get ampUitleg =>
-      "הנתון מופיע באפליקציה או על תווית הנתונים של המטען. אם הרכב עצמו נטען בזרם נמוך יותר, בחרו את מה שהרכב מקבל.";
+      "הנתון מופיע באפליקציה או על תווית הנתונים של המטען. אם הרכב עצמו נטען בזרם נמוך יותר, יש לבחור את מה שהרכב מקבל.";
   @override
   String autoGemeten(String kw) =>
-      "נמדד בעמדת הטעינה שלך: $kw\u00A0kW.";
+      "נמדד בעמדת הטעינה שלך: ${_ltr('$kw\u00A0kW')}.";
   @override
   String get autoGemetenOvernemen =>
       "להשתמש בזה";
@@ -7806,7 +7806,7 @@ class StringsHe extends Strings {
   @override
   String autoAanname(int amps, String where, {bool phases = true}) => phases
       ? "האפליקציה מחשבת בינתיים עם פאזה אחת וזרם טעינה של ${_ltr('$amps\u00A0A')}. יש לך 3 פאזות או זרם אחר? אז כדאי לשנות את זה ב$where."
-      : "האפליקציה מחשבת בינתיים עם פאזה אחת וזרם טעינה של ${_ltr('$amps\u00A0A')}. טוען בזרם אחר? אפשר לשנות את זה כאן: $where.";
+      : "האפליקציה מחשבת בינתיים עם פאזה אחת וזרם טעינה של ${_ltr('$amps\u00A0A')}. הטעינה בזרם אחר? אפשר לשנות את זה כאן: $where.";
   // fixer 42 (review r110/r116): the fridge's energy label gives kWh
   // per year, not Wh per day; the estimate dialog asks for that.
   @override
@@ -7893,7 +7893,7 @@ class StringsHe extends Strings {
   String get eigenGrensDeBoiler => "הדוד";
   @override
   String get eigenGrensAuto =>
-      "הרכב נטען אז? בחרו זרם טעינה נמוך יותר או טענו מאוחר יותר.";
+      "הרכב נטען אז? אפשר לבחור זרם טעינה נמוך יותר או לטעון מאוחר יותר.";
   @override
   String get klaarVoor =>
       "מוכן לפני";
@@ -7932,7 +7932,7 @@ class StringsHe extends Strings {
       "זה בערך $lo עד $hi% מהסוללה שלך.";
   @override
   String get accuNetPiek =>
-      "טען לאט, בפיזור על פני השעות האלה, לא בהספק מלא: כך הטעינה לא יוצרת שיא חודשי חדש.";
+      "כדאי לטעון לאט, בפיזור על פני השעות האלה, לא בהספק מלא: כך הטעינה לא יוצרת שיא חודשי חדש.";
   @override
   String get accuNetGrens =>
       "כדאי לטעון לאט, בפיזור על פני השעות האלה, לא בהספק מלא: כך הבית, יחד עם הרכב ומכשירים אחרים, נשאר בקלות רבה יותר מתחת לגבול שלך.";
@@ -7952,7 +7952,7 @@ class StringsHe extends Strings {
       "יש לך הספק מוסכם בחוזה. אם משתמשים ביותר בבת אחת, המונה מנתק את החשמל וצריך להחזיר אותו. הרבה מכשירים גדולים בבת אחת עלולים לגרום לכך.";
   @override
   String get piekNotitieAfschakelen =>
-      "אחד אחרי השני, לא בבת אחת: כך תישאר מתחת להספק המוסכם והמונה לא ינתק את החשמל.";
+      "אחד אחרי השני, לא בבת אחת: כך נשארים מתחת להספק המוסכם והמונה לא ינתק את החשמל.";
 
   // Cluster epsilon (29 Nov 2026): Today and Settings features
   // (A-25: E19, V15, N16, E20).

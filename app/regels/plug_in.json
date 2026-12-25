@@ -34,11 +34,12 @@
       "where": "NL",
       "watts": 800,
       "source": {
-        "name": "Research report only (no official page found, 15 November 2026)",
+        "name": "Research report only (no official page found, 24 December 2026)",
         "doc": "internal notes",
-        "checked": "2026-11-15"
+        "checked": "2026-12-24"
       },
-      "review_by": "2027-05-15"
+      "review_by": "2027-05-15",
+      "note": "No Dutch law or regulation with a watt limit for plug-in panels was found; looked again on 24 December 2026 (nothing on rijksoverheid.nl or nvwa.nl). What standards and advice bodies do say: NEN (12 August 2024, https://www.nen.nl/nieuws/elektrotechniek/zonnepanelen-in-het-stopcontact-denk-na-over-de-risico-s-/): \"PV-installaties moeten worden aangesloten op aparte eindgroepen\" and \"Het is dus niet toegestaan om een omvormer met zonnepanelen op een willekeurig stopcontact aan te sluiten.\" (the installation standard NEN 1010). Milieu Centraal (\"Laatst gewijzigd: 30 juni 2026\", https://www.milieucentraal.nl/energie-besparen/zonnepanelen/zonnepanelen-met-een-stekker/): \"Sluit maximaal 800 Watt aan zonnepanelen per groep aan.\", \"Als je zelf deze panelen aansluit, hoef je je niet aan deze regels te houden, want het is geen wet.\" and \"Meld de panelen aan bij de netbeheerder.\" RVO guide for installers (https://www.rvo.nl/sites/default/files/2022-09/Handreiking-energieopslag-en-netinpassing-voor-installateurs-zonnestroom.pdf): \"Omvormersystemen met een vermogen van meer dan 800 watt vallen onder de Requirements for Generators (afgekort RfG).\" So 800 W is advice and the size of the sets on sale, not an official limit. The entry keeps no source link on purpose: the app then says that no official limit was found and that it counts with sets up to 800 watt."
     },
     {
       "id": "plug-be",

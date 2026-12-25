@@ -193,7 +193,10 @@ void main() {
         for (final (name, text, must) in _cases(s)) {
           expect(text.trim(), isNotEmpty, reason: '${lang.name} $name');
           for (final m in must) {
-            expect(text, contains(m), reason: '${lang.name} $name: $m');
+            // Hebrew writes the unit in its own letters in running text.
+            final unit = lang == AppLanguage.he && m == 'kWh';
+            expect(text, unit ? anyOf(contains(m), contains('קוט״ש')) : contains(m),
+                reason: '${lang.name} $name: $m');
           }
           // No Dutch left in another language.
           if (lang != AppLanguage.nl && name != 'somPrijzenEigen') {

@@ -148,7 +148,7 @@ class StringsHu extends Strings {
   String get geenVerwachting =>
       'Erre a napra még nincs előrejelzés. Nézz vissza később.';
   @override
-  String get bewaarDeWas => 'Ha nem várhat: főleg hálózati áram. Ha lehet, válassza az eco programot: kevesebb áramot fogyaszt.';
+  String get bewaarDeWas => 'Ha nem várhat: főleg hálózati áram. Ha lehet, válaszd az eco programot: kevesebb áramot fogyaszt.';
 
   @override
   String weekdagKort(int weekday) =>
@@ -811,7 +811,7 @@ class StringsHu extends Strings {
       'akkumulátorod van, az időzítés még megéri: a mosógép vízmelegítés '
       'közben kb. 2000 wattot vesz fel, sokkal többet, mint amennyit az '
       'akku lead.\n\n'
-      'Áramszünet? Az akkumulátor csak akkor látja el az otthonát, ha tartalékáramú bekötéssel telepítették. Kérdezze meg a telepítőt.';
+      'Áramszünet? Az akkumulátor csak akkor látja el az otthonodat, ha tartalékáramú bekötéssel telepítették. Kérdezd meg a telepítőt.';
   @override
   String get infoThuisTitel => 'Miért ez a kérdés?';
   @override
@@ -919,7 +919,7 @@ class StringsHu extends Strings {
   String get privacyBronnen => 'Adatvédelem és források';
   @override
   String get privacyTekst =>
-      'Nem kell fiók. Az app nem küld nekünk rólad olyan adatot, amelyet el tudnánk olvasni. Csak azt a visszajelzést tudjuk elolvasni, amelyet te magad küldesz.\n\nAz időjárás-előrejelzést maga a telefonod kéri le (meteorológiai szolgálatok, például a német DWD adatai). Az előrejelzés a saját helyedre szól, és az app összekapcsolja a saját napelemeiddel, a tetőddel és a készülékeiddel. Minden országban az app először a Bunny.net-nél (európai cég) tárolt saját időjárási fájljainkat kérdezi. Hogy a helyed titokban maradjon, a telefonod onnan egy nagy terület időjárását tölti le. Ebből a telefon maga választja ki a saját helyed előrejelzését, egy kb. 10 km-es négyzetet. Így senki nem tudja meg, hol laksz, és az előrejelzés mégis helyi. Ha az időjárási fájljaink nem válaszolnak, egy androidos telefon a Bright Skyt kérdezi. Ilyenkor az app a helyedet küldi el, kb. 10 km-es területre kerekítve. Mint minden internetes kérésnél, a megkérdezett időjárás-szolgáltatás látja az IP-címedet.\n\niPhone-on és iPaden az app csak a saját időjárási fájljainkból kéri le az időjárást a Bunny.net-nél, minden országban.\n\nÖsszekapcsolás nélkül minden beállításod a telefonodon marad. Ha összekapcsolod a háztartásodat, a saját indításaid titkosítva mennek át a Bunny.net-nél futó kis szkriptünkön; mi nem tudjuk elolvasni őket. Ha összekapcsolod a háztartásodat, titkosítva az otthonod beállításai is mennek (például a helyed, a tetőd, a készülékeid és a szerződésed), hogy egy háztartástag egy gombbal átvehesse őket. Mi nem tudjuk elolvasni őket. Az is átmegy, melyik készüléket jelölted ma „Már kész”-nek. Ez soha nem számít megtakarításnak.\n\nDinamikus szerződéssel a telefonod a Bunny.net-ről az árzónád árfájlját is letölti. Ausztráliában (Nyugat-Ausztrália és az Északi terület kivételével) ez a NEM-régiód fájlja. Ha Dániában kiválasztod a hálózati társaságodat, annak tarifafájlját is letölti. A településedet az app nem küldi el. Minden kérésnél, Androidon is, a szolgáltatás látja az IP-címedet, mint bármely weboldalnál.';
+      'Nem kell fiók. Az app nem küld nekünk rólad olyan adatot, amelyet el tudnánk olvasni. Csak azt a visszajelzést tudjuk elolvasni, amelyet te magad küldesz.\n\nAz időjárás-előrejelzést maga a telefonod kéri le (meteorológiai szolgálatok, például a német DWD adatai). Az előrejelzés a saját helyedre szól, és az app összekapcsolja a saját napelemeiddel, a tetőddel és a készülékeiddel. Minden országban az app először a Bunny.net-nél (európai cég) tárolt saját időjárási fájljainkat kérdezi. Hogy a helyed titokban maradjon, a telefonod onnan egy nagy terület időjárását tölti le. Ebből a telefon maga választja ki a saját helyed előrejelzését, egy kb. 10\u00A0km-es négyzetet. Így senki nem tudja meg, hol laksz, és az előrejelzés mégis helyi. Ha az időjárási fájljaink nem válaszolnak, egy androidos telefon a Bright Skyt kérdezi. Ilyenkor az app a helyedet küldi el, kb. 10\u00A0km-es területre kerekítve. Mint minden internetes kérésnél, a megkérdezett időjárás-szolgáltatás látja az IP-címedet.\n\niPhone-on és iPaden az app csak a saját időjárási fájljainkból kéri le az időjárást a Bunny.net-nél, minden országban.\n\nÖsszekapcsolás nélkül minden beállításod a telefonodon marad. Ha összekapcsolod a háztartásodat, a saját indításaid titkosítva mennek át a Bunny.net-nél futó kis szkriptünkön; mi nem tudjuk elolvasni őket. Ha összekapcsolod a háztartásodat, titkosítva az otthonod beállításai is mennek (például a helyed, a tetőd, a készülékeid és a szerződésed), hogy egy háztartástag egy gombbal átvehesse őket. Mi nem tudjuk elolvasni őket. Az is átmegy, melyik készüléket jelölted ma „Már kész”-nek. Ez soha nem számít megtakarításnak.\n\nDinamikus szerződéssel a telefonod a Bunny.net-ről az árzónád árfájlját is letölti. Ausztráliában (Nyugat-Ausztrália és az Északi terület kivételével) ez a NEM-régiód fájlja. Ha Dániában kiválasztod a hálózati társaságodat, annak tarifafájlját is letölti. A településedet az app nem küldi el. Minden kérésnél, Androidon is, a szolgáltatás látja az IP-címedet, mint bármely weboldalnál.';
   @override
   String get privacyTekstKoppelen =>
       "Ha mérőt, invertert vagy akkumulátort csatlakoztatsz, a telefonod csak akkor olvassa ki, amikor az app nyitva van: többnyire közvetlenül a saját wifidben, néhány márkánál a gyártó szolgáltatásán keresztül, egy kulccsal, amelyet ott magad hozol létre. Ez a kulcs csak ahhoz a gyártóhoz megy, hozzánk nem. Ha a háztartásodat is összekapcsolod, az eszköz címe (kulcs nélkül) és mért értékei titkosítva mennek velük.";
@@ -1949,7 +1949,7 @@ class StringsHu extends Strings {
       "$name: kapcsold be $at-kor";
   @override
   String get voorbeeldUitleg =>
-      "Így néz ki a Ma. A beállítás után az app a te helyeddel, paneleiddel és készülékeiddel számol. Összegeket csak a saját adataiddal látsz.";
+      "Így néz ki a Ma képernyő. A beállítás után az app a te helyeddel, paneleiddel és készülékeiddel számol. Összegeket csak a saját adataiddal látsz.";
   // Afgewezen-C (18 Dec 2026): the smart plug, off by default.
   @override
   String get stekkerTitel =>
@@ -2463,10 +2463,10 @@ class StringsHu extends Strings {
       "A Tibber-fiókodban nincs otthon.";
   @override
   String prijsEigenNegatief(String van, String tot, {required bool isToday}) =>
-      "A saját ára ${isToday ? "ma" : "holnap"} $van és $tot között nulla alatt van: ekkor pénzt kap a felhasznált áramért. Amit úgyis el kell indítani, azt akkor indítsa el.";
+      "A saját árad ${isToday ? "ma" : "holnap"} $van és $tot között nulla alatt van: ekkor pénzt kapsz a felhasznált áramért. Amit úgyis el kell indítani, azt akkor indítsd el.";
   @override
   String prijsEigenNegatiefNu(String tot) =>
-      "A saját ára most nulla alatt van, $tot-ig: pénzt kap a felhasznált áramért. Amit úgyis el kell indítani, azt most indítsa el.";
+      "A saját árad most nulla alatt van, $tot-ig: pénzt kapsz a felhasznált áramért. Amit úgyis el kell indítani, azt most indítsd el.";
   @override
   String eigenPrijsBekendTot(String moment) =>
       "Az áraid eddig ismertek: $moment.";
@@ -2571,7 +2571,7 @@ class StringsHu extends Strings {
       "Használhatja az app az otthoni hálózatot? Kapcsold be a Helyi hálózat lehetőséget: Beállítások → SunMoment.";
   @override
   String get koppelOnbekend =>
-      "A készülék olyan választ ad, amit az app nem ismer. Jó márkát választottál? Akkor küldd el nekünk a lenti tesztjelentést.";
+      "Ez az eszköz olyan választ ad, amit az app nem ismer. Jó márkát választottál? Akkor küldd el nekünk a lenti tesztjelentést.";
   @override
   String get amKoppelWachtwoordGevraagd =>
       'Ez az eszköz jelszót kér. Az app nem jelentkezik be, ezért most nem tudja kiolvasni.';
@@ -2850,7 +2850,7 @@ class StringsHu extends Strings {
       "Még nincs mit mutatni.";
   @override
   String grafiekSemZon(String kw, String tijd) =>
-      "Nap: legfeljebb $kw, $tijd.";
+      "Nap: legmagasabb $kw, $tijd.";
   @override
   String grafiekSemNet(String vanNet, String naarNet) =>
       "A hálózatból $vanNet, a hálózatba $naarNet.";
@@ -2859,7 +2859,7 @@ class StringsHu extends Strings {
       "Akkumulátor most $nu, legalacsonyabb $laag, legmagasabb $hoog.";
   @override
   String grafiekSemApparaat(String naam, String kw, String kwh) =>
-      "$naam: legfeljebb $kw, ma $kwh.";
+      "$naam: legmagasabb $kw, ma $kwh.";
   @override
   String grafiekSemDagen(String zon, String vanNet, String naarNet) =>
       "Nap $zon, a hálózatból $vanNet, a hálózatba $naarNet.";
@@ -3029,7 +3029,7 @@ class StringsHu extends Strings {
   @override
   String get kleineApparatenVraag => "Mit töltesz szívesen napárammal?";
   @override
-  String get kleineApparatenUitleg => "A Ma ekkor megmutatja, mikor ad a paneled elég áramot hozzá. A töltők teljesítménye becslés.";
+  String get kleineApparatenUitleg => "A Ma képernyő ekkor megmutatja, mikor adnak a paneleid elég áramot hozzá. A töltők teljesítménye becslés.";
   @override
   String kleinApparaatWatt(int lo, int hi) => approx('$lo–${watt(hi)}');
   @override
@@ -4053,10 +4053,10 @@ class StringsHu extends Strings {
       'Az app most már tényleg tud segíteni. Ezért mától fut az ingyenes, $dagen napos próbaidőszakod. Csak ki akartad próbálni? Állítsd vissza a beállításaidat $proberen napon belül, és ez a próbaidőszak nem számít bele. Erre csak egyszer van lehetőség.';
   @override
   String avondNachtStil(String van, String tot) =>
-      '$van és $tot között nincs tervezés. Ezért ez az értesítés nem jön: az app ilyenkor éjjelre nem tervez semmit.';
+      'Az „$stilleUrenTitel” be van kapcsolva ($van\u2060–\u2060$tot). Ezért ez az értesítés nem jön: az app ilyenkor éjjelre nem tervez semmit.';
   @override
   String avondNachtBuitenStil(String van, String tot) =>
-      '$van és $tot között nincs tervezés. Ez az értesítés csak egy olcsó éjszakáról jön, ezeken az órákon kívül.';
+      'Az „$stilleUrenTitel” be van kapcsolva ($van\u2060–\u2060$tot). Ez az értesítés csak egy olcsó éjszakáról jön, ezeken az órákon kívül.';
   @override
   String get stilleUrenAuto => 'Az autóra nem vonatkozik: az csendben tölt.';
   @override
@@ -4421,7 +4421,7 @@ class StringsHu extends Strings {
   List<String> get privacyPuntenWeer => const [
         "Az időjárás-előrejelzést maga a telefonod kéri le (meteorológiai szolgálatok, például a német DWD adatai). Mint minden internetes kérésnél, az időjárás-forrás látja az IP-címedet.",
         "Az előrejelzésed a saját helyedre készül. A telefonod egy nagy területet tölt le a saját időjárási fájljainkból a Bunny.net-nél, és maga választja ki belőle a helyedet. Így senki nem tudja meg, hol laksz. Mint minden internetes kérésnél, a Bunny.net látja az IP-címedet, de a helyedet és a beállításaidat nem.",
-        "A Bright Sky csak tartalék: ha a saját időjárási fájljaink nem válaszolnak, egy androidos telefon a Bright Skytól kéri le az időjárást. Ilyenkor a Bright Sky a helyedet kapja meg, kb. 10 km-es területre kerekítve. iPhone-on és iPaden nem.",
+        "A Bright Sky csak tartalék: ha a saját időjárási fájljaink nem válaszolnak, egy androidos telefon a Bright Skytól kéri le az időjárást. Ilyenkor a Bright Sky a helyedet kapja meg, kb. 10\u00A0km-es területre kerekítve. iPhone-on és iPaden nem.",
       ];
   @override
   List<String> get privacyPuntenHuisgenoten => const [
@@ -4881,7 +4881,7 @@ class StringsHu extends Strings {
       'Elküldve: egy nagy terület a településed körül (nagyjából egy ország méretű). Nem az, ahol laksz.';
   @override
   String get onlineStuurtPlaats =>
-      'Elküldve: a településed, kb. 10 km-re kerekítve, és a dátum';
+      'Elküldve: a településed, kb. 10\u00A0km-re kerekítve, és a dátum';
   @override
   String get onlineStuurtZone =>
       'Elküldve: az árzónád és a dátum';
@@ -5028,10 +5028,10 @@ class StringsHu extends Strings {
       'Árak: az ezekhez az órákhoz tartozó fix árak ($bron).';
   @override
   String prijsKansNegatief(String van, String tot, {required bool isToday}) =>
-      "${isToday ? "Ma" : "Holnap"} $van és $tot között negatív lehet az ár. Ez becslés, ezért nem biztos. Amit úgyis el kell indítani, azt akkor indítsa el.";
+      "${isToday ? "Ma" : "Holnap"} $van és $tot között negatív lehet az ár. Ez becslés, ezért nem biztos. Amit úgyis el kell indítani, azt akkor indítsd el.";
   @override
   String prijsKansNegatiefNu(String tot) =>
-      "Az ár most negatív lehet, $tot-ig. Ez becslés, ezért nem biztos. Amit úgyis el kell indítani, azt most indítsa el.";
+      "Az ár most negatív lehet, $tot-ig. Ez becslés, ezért nem biztos. Amit úgyis el kell indítani, azt most indítsd el.";
   @override
   String prijsKansNegatiefZon(String van, String tot) =>
       "$van és $tot között negatív lehet az ár: a betáplálás akkor pénzbe kerülhet neked. Akkor használj el magad, amennyit csak tudsz.";
@@ -5077,7 +5077,7 @@ class StringsHu extends Strings {
       'Akkumulátor: ${approxKwh(begin)} a nap elején, ${approxKwh(eind)} a végén.';
   @override
   String ogSomKrap(String reserve) =>
-      'Szűkös: az akkumulátor a tartalékod (${approxKwh(reserve)}) alá esik, vagy lemerül.';
+      'Szűkös: az akkumulátor a nap végén ${approxKwh(reserve)} alatt van, vagy lemerül. Ennyit tart meg az app magától tartaléknak.';
   @override
   String get taalLandWijzig => 'Módosítás';
   @override
@@ -5682,10 +5682,10 @@ class StringsHu extends Strings {
       'Az áram ${isToday ? 'ma' : 'holnap'} $venster drága.';
   @override
   String prijsNegatief(String van, String tot, {required bool isToday}) =>
-      "A tőzsdei ár ${isToday ? "ma" : "holnap"} $van és $tot között nulla alatt van. Az áram akkor a legolcsóbb a nap folyamán. Amit úgyis el kell indítani, azt akkor indítsa el.";
+      "A tőzsdei ár ${isToday ? "ma" : "holnap"} $van és $tot között nulla alatt van. Az áram akkor a legolcsóbb a nap folyamán. Amit úgyis el kell indítani, azt akkor indítsd el.";
   @override
   String prijsNegatiefNu(String tot) =>
-      "A tőzsdei ár most nulla alatt van, $tot-ig. Az áram most a legolcsóbb a nap folyamán. Amit úgyis el kell indítani, azt most indítsa el.";
+      "A tőzsdei ár most nulla alatt van, $tot-ig. Az áram most a legolcsóbb a nap folyamán. Amit úgyis el kell indítani, azt most indítsd el.";
   @override
   String get prijsBron =>
       'Tőzsdei árak (dinamikus szerződés): Energinet (www.energidataservice.dk), CC BY 4.0. Az app naponta rangsorolja őket.';
@@ -5789,10 +5789,10 @@ class StringsHu extends Strings {
   @override
   String prijsNegatiefVerwacht(String van, String tot,
           {required bool isToday}) =>
-      "A várható nagykereskedelmi ár ${isToday ? "ma" : "holnap"} $van és $tot között nulla alatt van. Az áram akkor valószínűleg a legolcsóbb a nap folyamán. Amit úgyis el kell indítani, azt akkor indítsa el.";
+      "A várható nagykereskedelmi ár ${isToday ? "ma" : "holnap"} $van és $tot között nulla alatt van. Az áram akkor valószínűleg a legolcsóbb a nap folyamán. Amit úgyis el kell indítani, azt akkor indítsd el.";
   @override
   String prijsNegatiefNuVerwacht(String tot) =>
-      "A várható nagykereskedelmi ár most nulla alatt van, $tot-ig. Az áram most valószínűleg a legolcsóbb a nap folyamán. Amit úgyis el kell indítani, azt most indítsa el.";
+      "A várható nagykereskedelmi ár most nulla alatt van, $tot-ig. Az áram most valószínűleg a legolcsóbb a nap folyamán. Amit úgyis el kell indítani, azt most indítsd el.";
   @override
   String beursBeurtVerwacht(
           String prijs, String gewoon, String van, String tot) =>
@@ -6909,7 +6909,7 @@ class StringsHu extends Strings {
             ),
             (
               'Télen kerüld a 17:00⁠–⁠21:00 közötti időt',
-              'Október 1. és március 31. között a legtöbb hálózati társaság 17:00 és 21:00 között számolja fel a legmagasabb díját. A Radiusnál ez a 2026\u2060–\u206027-es télen kb. 96 øre kWh-nként, éjjel pedig kb. 11 øre.',
+              'Október 1. és március 31. között a legtöbb hálózati társaság 17:00 és 21:00 között számolja fel a legmagasabb díját. A Radiusnál ez a 2026\u2060–\u206027-es télen kb. 100 øre kWh-nként, éjjel pedig kb. 11 øre.',
             ),
             (
               'Az áramadó 2026-ban és 2027-ben szinte nulla',
@@ -7313,7 +7313,7 @@ class StringsHu extends Strings {
       "Nincs díj negatív áraknál";
   @override
   String get regelFeitNegatief =>
-      "Az újabb napelemek nem feltétlenül kapnak díjat a hálózatba táplált áramért, amíg a tőzsdei ár nulla alatt van. Ilyenkor használja a saját napenergiáját, például a mosógéphez.";
+      "Az újabb napelemek nem feltétlenül kapnak díjat a hálózatba táplált áramért, amíg a tőzsdei ár nulla alatt van. Ilyenkor használd a saját napenergiádat, például a mosógéphez.";
   @override
   String get regelFeitExportgrensTitel =>
       "Legfeljebb 60% a hálózatba";
@@ -7897,7 +7897,7 @@ class StringsHu extends Strings {
   // fixer 50 (r131): no new trial is promised once one has started.
   @override
   String get gratisVoorJouProefAl =>
-      "Nincsenek napelemeid, és egész nap ugyanazt az árat fizeted. Így nincs mit lezárni: az appban minden ingyenes marad. Ha napelem, olcsó órák vagy órás árak kerülnek be, nem indul új ingyenes próbaidőszak. A korábbi próbaidőszakod marad érvényben.";
+      "Nincsenek napelemeid, és egész nap ugyanazt az árat fizeted. Így nincs mit feloldanod: az appban minden ingyenes marad. Ha napelem, olcsó órák vagy órás árak kerülnek be, nem indul új ingyenes próbaidőszak. A korábbi próbaidőszakod marad érvényben.";
 
   // Cluster delta (29 Nov 2026): A-11 H4, a picked file larger than the
   // limit says so.
@@ -7977,7 +7977,7 @@ class StringsHu extends Strings {
       "Ez nagyjából az akkumulátorod $lo–$hi%-a.";
   @override
   String get accuNetPiek =>
-      "Lassan töltsön, ezekre az órákra elosztva, ne teljes teljesítménnyel: így a töltés nem okoz új havi csúcsot.";
+      "Lassan tölts, ezekre az órákra elosztva, ne teljes teljesítménnyel: így a töltés nem okoz új havi csúcsot.";
   @override
   String get accuNetGrens =>
       "Lassan tölts, ezekre az órákra elosztva, ne teljes teljesítménnyel: így az otthonod az autóval és más készülékekkel együtt könnyebben a saját határod alatt marad.";

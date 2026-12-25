@@ -287,10 +287,10 @@ void main() {
         }
       }
     }
-    // The Dutch amount, opened on 25 October; a country without rules:
-    // none.
+    // The oldest Dutch rule still in use, opened on 4 December; a country
+    // without rules: none.
     expect(oldestRuleCheck('NL', today: '2026-10-01'),
-        DateTime(2026, 10, 25));
+        DateTime(2026, 12, 4));
     expect(oldestRuleCheck('ZZ'), isNull);
   });
 

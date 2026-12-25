@@ -136,7 +136,7 @@
   "deel": "Partea {n}",
   "geenAutoBoiler": "Fără mașină electrică sau boiler",
   "omvormerVraag": "Puterea invertorului tău",
-  "omvormerUitleg": "Câți wați are voie să dea sistemul tău? Găsești asta pe invertor sau în manual.",
+  "omvormerUitleg": "Câți wați are voie să dea kitul tău? Găsești asta pe invertor sau în manual.",
   "grpApp": "Aplicația",
   "panelenAantal": "{n, plural, one{{n} panou} few{{n} panouri} other{{n} de panouri}}",
   "timerBereikHint": "Vezi până la ce număr merge, de ex. 24 h.",
@@ -252,7 +252,7 @@
   "besparingOudeVergoeding": "Cu {scheme} primești pentru curentul livrat în rețea un tarif fix mai mare decât prețul curentului din rețea. Folosirea lui acasă nu aduce atunci bani, până la încheierea schemei.",
   "besparingOudeZonderBedrag": "Cu {scheme}, curentul livrat în rețea valorează cam cât cel folosit de tine. Ora contează atunci mai ales pentru soare, nu pentru bani. Orele de soare rămân.",
   "oudeRegelingVraag": "Mai beneficiezi de regimul vechi ({scheme})?",
-  "oudeRegelingUitleg": "Nu mai e deschisă sistemelor noi. Activează asta dacă sistemul tău încă face parte din ea: atunci aplicația ține cont de ea.",
+  "oudeRegelingUitleg": "Nu mai e deschis sistemelor noi. Activează asta dacă sistemul tău încă face parte din el: atunci aplicația ține cont de el.",
   "oudeRegelingAlleenGeld": "Pornit: aplicația nu mai dă sfaturi despre bani, pentru că în acest regim ora schimbă puțin factura. Orele de soare rămân.",
   "besparingModel": "Din 2027, o gospodărie medie cu panouri solare economisește în jur de 10⁠–⁠70 € pe an (estimare) dacă mașina de spălat, mașina de spălat vase și uscătorul merg cu propria energie solară. Cu un boiler electric sau o mașină electrică pot fi 40⁠–⁠370 € pe an.",
   "besparingAlgemeen": "Mașina de spălat, mașina de spălat vase și uscătorul pot muta împreună cam 50⁠–⁠220 kWh pe an în orele cu soare. Un kWh consumat de tine valorează cam cu {gap} mai mult decât unul livrat în rețea. Asta înseamnă cam {perYear} pe an. Cu un boiler electric sau o mașină electrică poate fi mult mai mult.",
@@ -384,7 +384,7 @@
   },
   "huisCodeEigen": "Acesta e codul acestui telefon. Introdu codul de pe celălalt telefon.",
   "huisKoppelenMislukt": "Conectarea nu a reușit. Verifică conexiunea la internet și încearcă din nou.",
-  "huisGeenCodeOpKlembord": "Nu există niciun cod de gospodărie în clipboard. Copiază tot codul și lipește-l din nou.",
+  "huisGeenCodeOpKlembord": "Nu există niciun cod al familiei în clipboard. Copiază tot codul și lipește-l din nou.",
   "huisBezigBijwerken": "Se actualizează…",
   "huisPlakken": "Lipește",
   "huisKoppelen": "Conectează",
@@ -404,7 +404,7 @@
   "@huisBericht": {
     "x-dart-only": true,
     "x-dart-reason": "$instellingen is not a simple parameter",
-    "x-dart": "String huisBericht(String code) =>\n      'Conectează-ți SunMoment cu al meu: $instellingen, apoi $grpApp, apoi $huisTitel, apoi $huisHebCode.\\n\\n$code';"
+    "x-dart": "String huisBericht(String code) =>\n      'Conectează-ți SunMoment cu al meu: $instellingen, apoi $grpApp, apoi $huisTitel, apoi $huisHebCode. Nu da acest cod nimănui altcuiva.\\n\\n$code';"
   },
   "zonweekSamen": "Împreună: {runs, plural, one{o dată} few{de {runs} ori} other{de {runs} de ori}} cu energie solară săptămâna asta",
   "widgetProefVoorbij": "Perioada de probă s-a încheiat · deschide SunMoment",
@@ -545,7 +545,7 @@
   "@infoStekker": {
     "x-dart-only": true,
     "x-dart-reason": "parameter general (bool)",
-    "x-dart": "String infoStekker(int watts, {bool general = false}) =>\n      'Panourile plug-in (de balcon) sunt câteva panouri pe care le conectezi chiar '\n      'tu la priză. ${general ? 'Câți wați sunt permiși diferă de la o țară la alta.' : 'Împreună pot da cel mult ${_plural(watts, one: '$watts watt', few: '$watts wați', other: '$watts de wați')}.'}\\n\\n'\n      'La „$omvormerVraag” alege câți wați are voie să dea sistemul tău. '\n      'Ai și panouri pe acoperiș? Atunci asta contează doar pentru panourile '\n      'plug-in, nu pentru acoperiș.';"
+    "x-dart": "String infoStekker(int watts, {bool general = false}) =>\n      'Panourile plug-in (de balcon) sunt câteva panouri pe care le conectezi chiar '\n      'tu la priză. ${general ? 'Câți wați sunt permiși diferă de la o țară la alta.' : 'Împreună pot da cel mult ${_plural(watts, one: '$watts watt', few: '$watts wați', other: '$watts de wați')}.'}\\n\\n'\n      'La „$omvormerVraag” alege câți wați are voie să dea kitul tău. '\n      'Ai și panouri pe acoperiș? Atunci asta contează doar pentru panourile '\n      'plug-in, nu pentru acoperiș.';"
   },
   "infoBatterijTitel": "Baterie de casă sau baterie plug-in?",
   "infoBatterij": "Baterie de casă: o baterie mare (adesea de 5 până la 15 kWh) pe care o montează un instalator. Stochează o mare parte din energia ta solară în timpul zilei.\n\nBaterie plug-in: o baterie mai mică (adesea de 1 până la 3 kWh) pe care o conectezi chiar tu la priză. De obicei dă cel mult 800 de wați. Câți wați sunt permiși diferă de la o țară la alta.\n\nLe poți avea pe amândouă. Atunci alege-le pe amândouă.\n\nCe înseamnă asta pentru aplicație? Cu o baterie de casă, ora contează mai puțin: bateria stochează deja surplusul. Doar cu o baterie plug-in, ora contează în continuare: o mașină de spălat consumă cam 2.000 de wați când încălzește apa, mult mai mult decât dă bateria.\n\nPană de curent? O baterie alimentează casa doar dacă a fost instalată cu o conexiune de rezervă. Întreabă instalatorul.",
@@ -612,7 +612,7 @@
   },
   "avondmelding": "Notificarea de seară: planul pentru mâine",
   "privacyBronnen": "Confidențialitate și surse",
-  "privacyTekst": "Nu ai nevoie de cont, iar aplicația nu ne trimite nimic din ce am putea citi. Ne ajunge doar un mesaj de feedback pe care ni-l trimiți tu.\n\nPentru vreme, telefonul tău cere singur o prognoză (date de la servicii meteo precum cel german, DWD). Prognoza e pentru locul tău, iar aplicația o combină cu propriile tale panouri, cu acoperișul și cu aparatele tale. În orice țară, aplicația cere prognoza mai întâi din propriile noastre fișiere meteo de la Bunny.net (o firmă europeană). Ca locul tău să rămână privat, acolo telefonul descarcă vremea pentru o regiune mare. Din ea, telefonul alege singur prognoza pentru locul tău, un pătrat de circa 10 km. Așa nimeni nu află unde locuiești, iar prognoza rămâne locală. Dacă fișierele noastre meteo nu merg, un telefon cu Android cere prognoza de la Bright Sky. Aplicația trimite atunci locul tău, rotunjit la o zonă de circa 10 km. Ca la orice cerere pe internet, serviciul meteo întrebat îți vede adresa IP.\n\nPe un iPhone sau iPad, aplicația ia vremea doar din propriile noastre fișiere meteo de la Bunny.net, în orice țară.\n\nFără conectare, toate setările tale rămân pe telefon. Dacă îți conectezi familia, pornirile tale trec criptate prin micul nostru script de la Bunny.net; noi nu le putem citi. Dacă îți conectezi familia, merg criptate și setările casei tale (cum ar fi localitatea, acoperișul, aparatele și contractul), ca un membru al familiei să le poată prelua cu un singur buton. Noi nu le putem citi. Trece și ce aparat ai marcat azi ca Deja făcut. Asta nu contează niciodată ca economie.\n\nCu un contract dinamic, telefonul descarcă de la Bunny.net și fișierul de prețuri al zonei tale de preț. În Australia (fără Australia de Vest și Teritoriul de Nord), este fișierul regiunii tale din NEM. În Danemarca, dacă îți alegi operatorul de rețea, descarcă și fișierul lui de tarife. Localitatea ta nu este trimisă. La fiecare cerere, și pe Android, serviciul îți vede adresa IP, ca la orice site.",
+  "privacyTekst": "Nu ai nevoie de cont, iar aplicația nu ne trimite nimic din ce am putea citi. Ne ajunge doar un mesaj de feedback pe care ni-l trimiți tu.\n\nPentru vreme, telefonul tău cere singur o prognoză (date de la servicii meteo precum cel german, DWD). Prognoza e pentru locul tău, iar aplicația o combină cu propriile tale panouri, cu acoperișul și cu aparatele tale. În orice țară, aplicația cere prognoza mai întâi din propriile noastre fișiere meteo de la Bunny.net (o firmă europeană). Ca locul tău să rămână privat, acolo telefonul descarcă vremea pentru o regiune mare. Din ea, telefonul alege singur prognoza pentru locul tău, un pătrat de circa 10 km. Așa nimeni nu află unde locuiești, iar prognoza rămâne locală. Dacă fișierele noastre meteo nu merg, un telefon cu Android cere prognoza de la Bright Sky. Aplicația trimite atunci locul tău, rotunjit la o zonă de circa 10 km. Ca la orice cerere pe internet, serviciul meteo întrebat îți vede adresa IP.\n\nPe un iPhone sau iPad, aplicația ia vremea doar din propriile noastre fișiere meteo de la Bunny.net, în orice țară.\n\nFără conectare, toate setările tale rămân pe telefon. Dacă îți conectezi familia, pornirile tale trec criptate prin micul nostru script de la Bunny.net; noi nu le putem citi. Dacă îți conectezi familia, merg criptate și setările casei tale (cum ar fi localitatea, acoperișul, aparatele și contractul), ca un membru al familiei să le poată prelua cu un singur buton. Noi nu le putem citi. Trece și ce aparat ai marcat azi ca Deja făcut. Asta nu contează niciodată ca economie.\n\nCu un contract dinamic, telefonul descarcă de la Bunny.net și fișierul de prețuri al zonei tale de preț. În Australia (fără Australia de Vest și Teritoriul de Nord), este fișierul regiunii tale din NEM. În Danemarca, dacă îți alegi operatorul de rețea, descarcă și fișierul lui de tarife. Localitatea ta nu este trimisă. La fiecare cerere, și pe Android, serviciul îți vede adresa IP, ca la orice site.",
   "privacyTekstKoppelen": "Dacă conectezi un contor, un invertor sau o baterie, telefonul îl citește doar cât timp aplicația este deschisă: de obicei direct în propriul tău wifi, la câteva mărci prin serviciul producătorului, cu o cheie pe care ți-o faci chiar tu acolo. Cheia aceea merge doar la acel producător, nu la noi. Dacă îți conectezi și familia, adresa dispozitivului (fără cheie) și măsurătorile lui merg criptate.",
   "privacyVerklaring": "Politica de confidențialitate completă",
   "ossLicenties": "Licențe open-source",
@@ -679,7 +679,7 @@
   "timerHulpMerkNiet": "Marca ta nu e aici? Fiecare marcă îi spune altfel. Uită-te în manualul mașinii.",
   "thuisAlleenTitel": "Doar dacă e cineva acasă",
   "thuisAlleenUit": "Poate merge cu temporizatorul când nu ești acasă.",
-  "thuisAlleenAan": "Atunci o planificăm doar când e cineva acasă. Într-o zi în care nu ești acasă, așteaptă până te întorci.",
+  "thuisAlleenAan": "Atunci planificăm aparatul doar când e cineva acasă. Într-o zi în care nu ești acasă, așteaptă până te întorci.",
   "nietThuisOpDag": "",
   "@nietThuisOpDag": {
     "x-dart-only": true,
@@ -1135,7 +1135,7 @@
   "autoKmKnop": "Din kilometri",
   "autoKmVeld": "Kilometri între două încărcări",
   "autoVerbruikVeld": "Consumul mașinii tale (kWh la 100 km, apare pe ecranul mașinii)",
-  "autoTweeAutos": "Două mașini la un singur încărcător? Adună cât încarcă împreună.",
+  "autoTweeAutos": "Două mașini la o singură stație de încărcare? Adună cât încarcă împreună.",
   "voorbeeldKnop": "Așa arată o zi (exemplu)",
   "voorbeeldLabel": "Exemplu, nu casa ta",
   "voorbeeldDag": "O zi însorită. Cel mai bun moment pentru aparatele tale e între {from} și {to}.",
@@ -1454,10 +1454,10 @@
   "grafiekAlleenOpen": "Măsurat cât timp aplicația a fost deschisă.",
   "grafiekGeenMeting": "Graficele măsurate apar după ce conectezi un contor, un invertor sau o baterie.",
   "grafiekNogNiets": "Încă nu e nimic de arătat.",
-  "grafiekSemZon": "Soare: cel mult {kw} la {tijd}.",
+  "grafiekSemZon": "Soare: maximum {kw} la {tijd}.",
   "grafiekSemNet": "Din rețea {vanNet}, în rețea {naarNet}.",
   "grafiekSemBatterij": "Baterie acum {nu}, cel mai jos {laag}, cel mai sus {hoog}.",
-  "grafiekSemApparaat": "{naam}: cel mult {kw}, azi {kwh}.",
+  "grafiekSemApparaat": "{naam}: maximum {kw}, azi {kwh}.",
   "grafiekSemDagen": "Soare {zon}, din rețea {vanNet}, în rețea {naarNet}.",
   "grafiekNu": "Acum",
   "grafiekGoedkoopsteUur": "Cea mai ieftină oră",
@@ -1577,7 +1577,7 @@
     "x-dart": "String kleinApparaat(String id) => switch (id) { 'ebike' => \"bicicletă electrică\", 'laptop' => \"laptop\", 'phone' => \"telefon sau baterie externă\", 'tools' => \"acumulatori de scule\", 'mower' => \"robot de tuns iarba\", _ => id };"
   },
   "kleineApparatenVraag": "Ce îți place să încarci cu energie solară?",
-  "kleineApparatenUitleg": "Azi îți arată atunci când panourile tale dau destul pentru asta. Puterea fiecărui încărcător este o estimare.",
+  "kleineApparatenUitleg": "Ecranul Azi îți arată atunci când panourile tale dau destul pentru asta. Puterea fiecărui încărcător este o estimare.",
   "kleinApparaatWatt": "",
   "@kleinApparaatWatt": {
     "x-dart-only": true,
@@ -1652,7 +1652,12 @@
   "piekNotitieAlgemeen": "Unul după altul, nu deodată: așa consumul tău maxim rămâne mic, și odată cu el o parte din taxa de rețea.",
   "gratisTot24Kwh": "În aceste ore sunt gratuiți cel mult 24 kWh pe zi. Peste această limită plătești cel mai mic tarif din celelalte ore. Verifică în contractul tău.",
   "eersteWeekSaldeert": "Ai încă compensare până în {jaar}. Până atunci ora schimbă puțin factura. După aceea: {kop}.",
-  "tariefTerugSaldeert": "Ai încă compensare până în {jaar}. La prețul de livrare în rețea, scrie cât plătește furnizorul pe kWh pentru curentul pe care îl dai în rețea. Asta contează din {jaar}. Nu știi? Lasă câmpul gol.",
+  "tariefTerugSaldeert": "",
+  "@tariefTerugSaldeert": {
+    "x-dart-only": true,
+    "x-dart-reason": "$tariefTerugKort is not a simple parameter",
+    "x-dart": "String tariefTerugSaldeert(int jaar) =>\n      \"Ai încă compensare până în $jaar. La „$tariefTerugKort”, scrie cât plătește furnizorul pe kWh pentru curentul pe care îl dai în rețea. Asta contează din $jaar. Nu știi? Lasă câmpul gol.\";"
+  },
   "gebruiktKwh": "",
   "@gebruiktKwh": {
     "x-dart-only": true,
@@ -1804,7 +1809,7 @@
     "x-dart": "String autoRest(String kwh, {String? from, String? to}) =>\n      from == null || to == null ? \"Restul (${approxKwh(kwh)}) vine din rețea.\" : \"Restul (${approxKwh(kwh)}): de la $from la $to.\";"
   },
   "autoDeelsNet": "O parte vine din rețea.",
-  "autoZelf": "Da, încărcătorul meu se descurcă singur",
+  "autoZelf": "Da, stația mea de încărcare se descurcă singură",
   "warmtepompProgramma": "Apă caldă: setează programul de apă caldă al pompei de căldură la {from}⁠–⁠{to}.",
   "warmtepompTemperatuur": "Ales de aplicație: într-o zi cu prognoză contează temperatura. De la 18 °C în sus aplicația nu ia în calcul nimic, la îngheț ia toată puterea, iar între acestea doar o parte.",
   "autoNietThuis": "Mașina este totuși acasă? Atunci de la {from} la {to}, la {amps} A.",
@@ -2216,7 +2221,7 @@
     "x-dart-reason": "parameter isToday (bool)",
     "x-dart": "String autoTeWeinig3Fasen(String kw, {bool isToday = true}) =>\n      (isToday\n          ? 'Pe 3 faze rămâne azi prea puțin soare: e nevoie de cel puțin $kw.'\n          : 'Pe 3 faze rămâne mâine prea puțin soare: e nevoie de cel puțin $kw.');"
   },
-  "autoOp1Fase": "Pe 1 fază se poate de la {van} la {tot}, dacă încărcătorul sau mașina permite.",
+  "autoOp1Fase": "Pe 1 fază se poate de la {van} la {tot}, dacă stația de încărcare sau mașina permite.",
   "widgetKlaar": "gata {tijd}",
   "eersteWeekBedrag": "",
   "@eersteWeekBedrag": {
@@ -2226,8 +2231,18 @@
   },
   "proefBegonnenTitel": "Perioada ta de probă a început",
   "proefBegonnenTekst": "Acum aplicația te poate ajuta cu adevărat. De aceea, perioada ta de probă gratuită de {dagen, plural, one{{dagen} zi} few{{dagen} zile} other{{dagen} de zile}} începe de azi. Voiai doar să încerci aplicația? Readu setările cum erau în cel mult {proberen, plural, one{{proberen} zi} few{{proberen} zile} other{{proberen} de zile}} și această perioadă de probă nu se mai socotește. Se poate o singură dată.",
-  "avondNachtStil": "Nu se planifică nimic între {van} și {tot}. De aceea această notificare nu vine: noaptea aplicația nu planifică nimic.",
-  "avondNachtBuitenStil": "Nu se planifică nimic între {van} și {tot}. Această notificare vine doar pentru o noapte ieftină în afara acestor ore.",
+  "avondNachtStil": "",
+  "@avondNachtStil": {
+    "x-dart-only": true,
+    "x-dart-reason": "$stilleUrenTitel is not a simple parameter",
+    "x-dart": "String avondNachtStil(String van, String tot) =>\n      'Opțiunea „$stilleUrenTitel” e pornită ($van\\u2060–\\u2060$tot). De aceea această notificare nu vine: noaptea aplicația nu planifică nimic.';"
+  },
+  "avondNachtBuitenStil": "",
+  "@avondNachtBuitenStil": {
+    "x-dart-only": true,
+    "x-dart-reason": "$stilleUrenTitel is not a simple parameter",
+    "x-dart": "String avondNachtBuitenStil(String van, String tot) =>\n      'Opțiunea „$stilleUrenTitel” e pornită ($van\\u2060–\\u2060$tot). Această notificare vine doar pentru o noapte ieftină în afara acestor ore.';"
+  },
   "stilleUrenAuto": "Nu și pentru mașină: se încarcă fără zgomot.",
   "autoBoilerWarmtepompTitel": "Mașină, boiler și pompă de căldură",
   "warmtepompRegel": "",
@@ -2259,7 +2274,7 @@
   "huisNaamNieuw": "Numele noii locuințe",
   "huisNaamThuis": "Acasă",
   "huisNaamVakantie": "Casă de vacanță",
-  "huisNieuwStart": "Noua locuință pornește cu aceleași setări, fără jurnal. Apoi alege în setări locul și panourile ei.",
+  "huisNieuwStart": "Noua locuință pornește cu aceleași setări, fără jurnal. Apoi alege în Setări locul și panourile ei.",
   "huisWisselMislukt": "Schimbarea nu a mers. Rămâi la {name}. Încearcă din nou mai târziu.",
   "huisWisselVraag": "Treci la {name}? Aplicația repornește cu setările și jurnalul acelei locuințe.",
   "huisWisselen": "Schimbă",
@@ -2289,7 +2304,7 @@
   "csvKnop": "Jurnal ca foaie de calcul (CSV)",
   "fooiUitleg": "Un bacșiș ajută la plata serverelor pentru vreme, prețurile curentului și partajarea cu cei cu care locuiești, și a costurilor dezvoltării în sine, cum ar fi GitHub. Așa SunMoment rămâne fără reclame și fără cont, și gratuit pentru cine nu poate plăti. Bacșișul e benevol: nu primești nimic în plus pentru el.",
   "fooiKnop": "Bacșiș {prijs}",
-  "fooiDank": "Îți mulțumesc mult pentru bacșiș.",
+  "fooiDank": "Mulțumim pentru bacșiș.",
   "fooiMinder": "Unul mai puțin",
   "fooiMeer": "Unul mai mult",
   "fooiAantal": "Număr de bacșișuri",
@@ -2402,7 +2417,7 @@
   "@privacyPuntenWeer": {
     "x-dart-only": true,
     "x-dart-reason": "returns List<String>",
-    "x-dart": "List<String> get privacyPuntenWeer => const [\n        \"Telefonul tău cere singur prognoza (date de la servicii meteo precum cel german, DWD). Ca la orice cerere pe internet, sursa meteo îți vede adresa IP.\",\n        \"Prognoza ta e făcută pentru locul tău. Telefonul descarcă o regiune mare din fișierele noastre meteo de la Bunny.net și își alege singur locul tău. Așa nimeni nu află unde locuiești. Ca la orice cerere pe internet, Bunny.net îți vede adresa IP, dar nu și locul tău sau setările tale.\",\n        \"Bright Sky e doar o rezervă: dacă propriile noastre fișiere meteo nu merg, un telefon cu Android cere vremea de la Bright Sky. Bright Sky primește atunci locul tău, rotunjit la o zonă de circa 10 km. Nu pe iPhone și iPad.\",\n      ];"
+    "x-dart": "List<String> get privacyPuntenWeer => const [\n        \"Telefonul tău cere singur prognoza (date de la servicii meteo precum cel german, DWD). Ca la orice cerere pe internet, sursa meteo îți vede adresa IP.\",\n        \"Prognoza ta e făcută pentru locul tău. Telefonul descarcă o regiune mare din fișierele noastre meteo de la Bunny.net și își alege singur locul tău. Așa nimeni nu află unde locuiești. Ca la orice cerere pe internet, Bunny.net îți vede adresa IP, dar nu și locul tău sau setările tale.\",\n        \"Bright Sky e doar o rezervă: dacă propriile noastre fișiere meteo nu merg, un telefon cu Android cere vremea de la Bright Sky. Bright Sky primește atunci locul tău, rotunjit la o zonă de circa 10\\u00A0km. Nu pe iPhone și iPad.\",\n      ];"
   },
   "privacyPuntenHuisgenoten": "",
   "@privacyPuntenHuisgenoten": {
@@ -2705,7 +2720,7 @@
     "x-dart": "String get onlineHuis =>\n      '$huisTitel (Bunny.net)';"
   },
   "onlineStuurtGebied": "Trimis: o zonă mare în jurul localității tale (cam cât o țară). Nu locul unde stai.",
-  "onlineStuurtPlaats": "Trimis: localitatea ta, rotunjită la circa 10 km, și data",
+  "onlineStuurtPlaats": "Trimis: localitatea ta, rotunjită la circa 10 km, și data",
   "onlineStuurtZone": "Trimis: zona ta de preț și data",
   "onlineStuurtNetbedrijf": "Trimis: operatorul tău de rețea",
   "onlineStuurtNiets": "Trimis: nimic despre tine",
@@ -2823,7 +2838,7 @@
   "@ogSomKrap": {
     "x-dart-only": true,
     "x-dart-reason": "call to approxKwh",
-    "x-dart": "String ogSomKrap(String reserve) =>\n      'La limită înseamnă: bateria coboară sub rezerva ta (${approxKwh(reserve)}) sau se golește.';"
+    "x-dart": "String ogSomKrap(String reserve) =>\n      'La limită înseamnă: la sfârșitul zilei bateria e sub ${approxKwh(reserve)} sau se golește. Atât păstrează aplicația ca rezervă.';"
   },
   "taalLandWijzig": "Schimbă",
   "beveiligingMail": "Problemă de securitate? Scrie-ne un e-mail.",
@@ -3480,7 +3495,7 @@
   "geenVoorstel": "Nicio propunere",
   "heroTimerNu": "Setează acum temporizatorul: {namen}",
   "heroAanNu": "Pornește acum: {namen}",
-  "statusTimerNu": "Setează temporizatorul",
+  "statusTimerNu": "Setează acum temporizatorul",
   "statusAanNu": "Pornește acum",
   "timerGezet": "Temporizator setat",
   "timerGezetRond": "Temporizator setat · pornește pe la {tijd}",
@@ -3757,7 +3772,7 @@
   "widgetHandmatig": "Nu merge? Ține apăsat pe ecranul de pornire și alege Widgeturi → SunMoment.",
   "avondVroegst": "Nu mai devreme de {tijd}: notificarea de seară e despre mâine.",
   "huisNietBijgewerkt": "Încă neactualizat. Încearcă din nou mai târziu.",
-  "aiSyncGeenVerbinding": "Nu există conexiune la internet. Gospodăria va fi actualizată imediat ce există din nou conexiune.",
+  "aiSyncGeenVerbinding": "Nu există conexiune la internet. Familia va fi actualizată imediat ce există din nou conexiune.",
   "aiSyncHalf": "Ce au făcut ceilalți din familie a sosit. Ce a făcut acest telefon se trimite data viitoare.",
   "aiWachttijdVoorbij": "Timpul de așteptare a trecut. Încearcă din nou acum.",
   "aiNieuweCodeLater": "Celelalte telefoane vor afla imediat ce există din nou conexiune.",
@@ -4031,10 +4046,10 @@
   "verhuisKopieMislukt": "Copia nu a reușit. Nu s-a schimbat nimic. Vrei totuși să muți datele? Atunci oprește mai întâi copia de rezervă automată.",
   "backupVoorOverzetten": "Vrei să revii la cum era înainte de mutarea unui fișier? Alege fișierul care are „voor-overzetten” în nume.",
   "backupGemaakt": "Copie de rezervă făcută.",
-  "stekkerAanmeldenVanaf": "Ai un contor digital și setul tău livrează mai puțin de {watts} W? Atunci nu trebuie să îl înregistrezi. În toate celelalte cazuri, înregistrează-l la operatorul de rețea.",
-  "regelStekkerGeenGrens": "Nu am găsit aici o limită oficială. Aplicația calculează cu seturi de cel mult {watts} W.",
-  "regelStekkerMelden": "Anunță setul la operatorul de rețea.",
-  "regelStekkerVlaanderen": "Sub {watts} W și cu un contor digital nu trebuie să anunți setul. De la {watts} W în sus, sau cu un contor vechi, anunță-l la operatorul de rețea.",
+  "stekkerAanmeldenVanaf": "Ai un contor digital și kitul tău livrează mai puțin de {watts} W? Atunci nu trebuie să îl înregistrezi. În toate celelalte cazuri, înregistrează-l la operatorul de rețea.",
+  "regelStekkerGeenGrens": "Nu am găsit aici o limită oficială. Aplicația calculează cu kituri de cel mult {watts} W.",
+  "regelStekkerMelden": "Anunță kitul la operatorul de rețea.",
+  "regelStekkerVlaanderen": "Sub {watts} W și cu un contor digital nu trebuie să anunți kitul. De la {watts} W în sus, sau cu un contor vechi, anunță-l la operatorul de rețea.",
   "nlDalNietAltijdGoedkoper": "Verifică și dacă orele ieftine costă chiar mai puțin. La mulți furnizori costă la fel.",
   "regelPiekReferentie": "Tarif de rețea peste puterea ta de referință",
   "regelUiterlijkVanaf": "Se aplică cel târziu de la {datum}. În unele zone de rețea, mai devreme.",
@@ -4108,7 +4123,7 @@
   "klaarVoorGeen": "Fără oră fixă",
   "klaarVoorKost": "{naam} gata înainte de {tijd}: cam {kwh} mai puțin soare propriu decât la cel mai bun moment.",
   "klaarVoorPastNiet": "{naam} gata înainte de {tijd}: azi nu încape în soarele tău.",
-  "accuNetLaden": "Mâine soarele nu îți umple bateria. Vrei s-o încarci la noapte în orele ieftine ({van}–{tot})? Atunci îți sunt de ajuns cam {lo}–{hi} kWh. Estimare fără conexiune: aplicația nu știe nivelul real și nu comandă nimic.",
+  "accuNetLaden": "Mâine soarele nu îți umple bateria. Vrei s-o încarci la noapte în orele ieftine ({van}–{tot})? Atunci îți sunt de ajuns cam {lo}–{hi} kWh. Doar o estimare: aplicația nu e conectată la bateria ta, nu știe nivelul real și nu comandă nimic.",
   "accuNetNiet": "Mâine soarele îți umple bateria. Încărcarea din rețea la noapte nu e atunci necesară. Doar o estimare: aplicația nu e conectată la bateria ta, nu știe nivelul real și nu comandă nimic.",
   "accuNetLadenGemeten": "Mâine soarele nu îți umple bateria. Vrei s-o încarci la noapte în orele ieftine ({van}–{tot})? Atunci îți sunt de ajuns cam {lo}–{hi} kWh. O estimare după nivelul actual al bateriei tale conectate. Aplicația nu comandă nimic.",
   "accuNetNietGemeten": "Mâine soarele îți umple bateria. Încărcarea din rețea la noapte nu e atunci necesară. O estimare după nivelul actual al bateriei tale conectate. Aplicația nu comandă nimic.",
@@ -4195,7 +4210,7 @@
   "@accuStekkerNietVol": {
     "x-dart-only": true,
     "x-dart-reason": "call to approxKwh",
-    "x-dart": "String accuStekkerNietVol(String kwh) =>\n      \"Bateria ta la priză nu se umple: soarele tău pune în ea ${approxKwh(kwh)}. Ce pornești ziua vine direct de la panouri.\";"
+    "x-dart": "String accuStekkerNietVol(String kwh) =>\n      \"Bateria ta plug-in nu se umple: soarele tău pune în ea ${approxKwh(kwh)}. Ce pornești ziua vine direct de la panouri.\";"
   },
   "kaartSluitenVan": "Închide: {titel}",
   "geteldAls": "Socotit ca {bedrag} pe kWh.",

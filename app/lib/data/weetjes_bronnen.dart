@@ -400,6 +400,10 @@ List<WeetjeInfo> weetjesInfo(Country c) => switch (c) {
           // D4: the 2027 subsidy of 4 ct/kWh is in the tripartite addendum
           // of 29 October 2026, an agreement, not yet a law in force:
           // hidden until a law text confirms it (the 2026 subsidy: MECO).
+          // 24 December 2026: parliament adopted the law on 16 December
+          // 2026 (government communiqué of 17 December) and MECO's page
+          // says "from 1 August 2026 to 31 December 2027"; the law text
+          // in the Journal officiel was not found yet, so it stays hidden.
           WeetjeInfo([Bron('Gouvernement du Luxembourg', 'https://gouvernement.lu/dam-assets/images-documents/actualites/2026/10-octobre/29-suivi-tripartite/docs/avenant-accord-tripartite-29-oct-2026.pdf')], null, false, '2028-01-01', true),
           // The rule book (capacity.json, capacity-lu). Kept last, as
           // capacity-at is for Austria (the rule's weetje closes the list).
@@ -479,7 +483,14 @@ List<WeetjeInfo> weetjesInfo(Country c) => switch (c) {
         ],
       Country.dk => const [
           WeetjeInfo([Bron('DI Energi', 'https://www.danskindustri.dk/brancher/di-energi/nyhedsarkiv/nyheder/2026/05/status-pa-energipriserne-uge-14-172/'), Bron('Forbrugerrådet Tænk', 'https://taenk.dk/forbrugerliv/bolig/saelge-af-overskudsstroem-fra-solcelleanlaeg')]),
-          WeetjeInfo([Bron('Bolius', 'https://www.bolius.dk/elpriser-saa-meget-dyrere-er-de-om-vinteren-98479'), Bron('Cerius/Radius', 'https://via.ritzau.dk/pressemeddelelse/15188238/den-1-oktober-traeder-elnettets-vinterpriser-igen-i-kraft')]),
+          // 24 December 2026: Radius' "Nettarif C" in the DataHub price list
+          // (Energinet), without VAT: 17:00-21:00 0.955573 kr. per kWh from
+          // 1 October 2026 and 1.043399 from 1 January 2027; at night
+          // 0.106175 and 0.115933. The text names about 100 and about 11
+          // øre, which fits both halves of the winter. It names the winter
+          // of 2026-27: hidden from 1 October 2027, when the next winter
+          // tariff starts.
+          WeetjeInfo([Bron('Energinet', 'https://www.energidataservice.dk/tso-electricity/DatahubPricelist'), Bron('Bolius', 'https://www.bolius.dk/elpriser-saa-meget-dyrere-er-de-om-vinteren-98479'), Bron('Cerius/Radius', 'https://via.ritzau.dk/pressemeddelelse/15188238/den-1-oktober-traeder-elnettets-vinterpriser-igen-i-kraft')], null, false, '2027-10-01'),
           // Research of 24 November 2026: the law text first.
           WeetjeInfo([Bron('Retsinformation', 'https://www.retsinformation.dk/eli/lta/2025/1775/pdf'), Bron('Skattestyrelsen', 'https://skat.dk/erhverv/afgifter-paa-varer-og-ydelser-punktafgifter/nyhedsbrev-afgifter/midlertidig-nedsaettelse-af-elafgiften-i-2026-og-2027'), Bron('Bolius', 'https://www.bolius.dk/elafgiften-saenkes-til-et-minimum-i-2026-og-2027-saa-meget-betyder-det-for-din-elregning-100110')], null, false, '2028-01-01'),
           WeetjeInfo([Bron('Folketinget', 'https://www.ft.dk/samling/20241/spoergsmaal/s1065/svar/2137587/3018414.pdf'), Bron('Ingeniøren', 'https://ing.dk/artikel/ikeas-nye-altansolceller-rives-vaek-bare-ikke-i-danmark')]),

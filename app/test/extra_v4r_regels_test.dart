@@ -202,8 +202,9 @@ void main() {
   });
 
   test('R9: a holiday list without days this year says so', () {
-    // MEA's list (set "th") has the days of 2026 only; its 2027 list is
-    // not out yet. PEA's (th_pea) has 2027.
+    // MEA's list (set "th") has the days of 2026 and, since 24 December
+    // 2026, of 2027; the 2028 list is not out yet. PEA's (th_pea) has
+    // 2027 as well.
     String? line(String tariff, DateTime now) {
       final e = rulesFor(['TH'], const TariffPlace(Country.world, cc: 'TH'),
               now: now, tariffId: tariff)
@@ -215,7 +216,9 @@ void main() {
 
     final jan = DateTime(2027, 1, 5, 12);
     expect(line('th_tou', DateTime(2026, 12, 22, 12)), isNull);
-    expect(line('th_tou', jan), S.rFeestdagenJaarOntbreekt);
+    expect(line('th_tou', jan), isNull);
+    expect(line('th_tou', DateTime(2028, 1, 5, 12)),
+        S.rFeestdagenJaarOntbreekt);
     expect(line('th_tou_pea', jan), isNull);
   });
 }

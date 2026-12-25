@@ -40,7 +40,6 @@ const _numberWithoutDate = {
   'fr: No more solar bonus for new systems',
   'fr: Tempo: save solar for the red days',
   'dk: Using your own solar power still beats selling it',
-  'dk: Avoid 17:00\u2060–\u206021:00 in winter',
 };
 
 /// §4.3 point 3: rules of the rule book that cite only a research report

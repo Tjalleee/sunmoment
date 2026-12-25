@@ -41,6 +41,31 @@ import 'home_connect_store.dart';
 /// The two hosts the link may talk to (config.dart).
 const kHomeConnectHosts = {'api.home-connect.com', 'simulator.home-connect.com'};
 
+/// Home Connect's own domain: every host its documentation names is under
+/// it (api., simulator. and developer.home-connect.com;
+/// https://api-docs.home-connect.com/general/ and /authorization/, read
+/// 24 December 2026).
+const kHcLoginDomain = 'home-connect.com';
+
+/// Whether [url] is a login page the app opens by itself: https, without
+/// a user name, on Home Connect's own domain ([kHcLoginDomain]).
+///
+/// The address comes from the service's answer (`verification_uri`). The
+/// documentation gives it as a placeholder and names no host for it, so
+/// the rule is the domain, not one host. An address anywhere else is
+/// never opened by the app; the screen copies it instead.
+bool isHomeConnectLoginPage(String url) {
+  final u = Uri.tryParse(url);
+  if (u == null ||
+      u.scheme != 'https' ||
+      !url.startsWith('https://') ||
+      u.userInfo.isNotEmpty) {
+    return false;
+  }
+  final host = u.host.toLowerCase();
+  return host == kHcLoginDomain || host.endsWith('.$kHcLoginDomain');
+}
+
 /// The media type of the API (§1.4, quickstart examples).
 const kHcMediaType = 'application/vnd.bsh.sdk.v1+json';
 
@@ -93,6 +118,15 @@ class HcDeviceAuth {
       required this.verificationUriComplete,
       this.expiresIn = 300,
       this.interval = 5});
+
+  /// The page the app may open by itself ([isHomeConnectLoginPage]): the
+  /// one with the code filled in, else the plain one (the user types the
+  /// code), else null.
+  String? get loginPage => isHomeConnectLoginPage(verificationUriComplete)
+      ? verificationUriComplete
+      : isHomeConnectLoginPage(verificationUri)
+          ? verificationUri
+          : null;
 }
 
 /// One poll of the token address.

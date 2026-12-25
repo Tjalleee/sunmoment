@@ -248,7 +248,7 @@ class StringsLt extends Strings {
   String panelenAantal(int n) =>
       '$n ${_plural(n, one: 'modulis', few: 'moduliai', other: 'modulių')}';
   @override
-  String get timerBereikHint => 'Pažiūrėkite, iki kiek valandų galima nustatyti, pvz., 24 val.';
+  String get timerBereikHint => 'Pažiūrėkite, iki kiek valandų galima nustatyti, pvz., 24\u00A0val.';
   @override
   String get checkGeplandUit =>
       'Rytinis pranešimas nesuplanuotas: jis išjungtas. Įjunkite jį skiltyje '
@@ -900,7 +900,7 @@ class StringsLt extends Strings {
   String get privacyBronnen => 'Privatumas ir šaltiniai';
   @override
   String get privacyTekst =>
-      'Paskyros nereikia, o programėlė mums nesiunčia nieko, ką galėtume perskaityti. Mus pasiekia tik atsiliepimo žinutė, kurią išsiunčiate patys.\n\nOrų prognozės jūsų telefonas prašo pats (orų tarnybų, pavyzdžiui, Vokietijos DWD, duomenys). Prognozė skirta jūsų vietai, o programėlė ją sujungia su jūsų saulės moduliais, stogu ir prietaisais. Visose šalyse programėlė pirmiausia klausia mūsų pačių orų failų Bunny.net (Europos įmonė). Kad jūsų vieta liktų privati, iš ten telefonas atsisiunčia didelio regiono orus. Iš jų telefonas pats išsirenka prognozę jūsų vietai, maždaug 10 km kvadratui. Taip niekas nesužino, kur gyvenate, o prognozė vis tiek vietinė. Jei iš mūsų orų failų nepavyksta, Android telefonas klausia Bright Sky. Tada programėlė siunčia jūsų vietą, suapvalintą iki maždaug 10 km ploto. Kaip ir per bet kurią interneto užklausą, orų tarnyba, kurios klausiama, mato jūsų IP adresą.\n\niPhone ar iPad įrenginyje programėlė orų prašo tik iš mūsų pačių orų failų Bunny.net, bet kurioje šalyje.\n\nBe susiejimo visi jūsų nustatymai lieka telefone. Jei susiejate namiškius, jūsų ciklai užšifruoti keliauja per mūsų nedidelį scenarijų Bunny.net; mes jų perskaityti negalime. Jei susiejate namiškius, užšifruoti keliauja ir jūsų namų nustatymai (pvz., vieta, stogas, prietaisai ir sutartis), kad namiškis galėtų juos perimti vienu mygtuku. Mes jų perskaityti negalime. Taip pat perduodama, kurį prietaisą šiandien pažymėjote kaip Jau padaryta. Tai niekada neskaičiuojama kaip sutaupymas.\n\nSu dinamine sutartimi telefonas iš Bunny.net taip pat atsisiunčia jūsų kainų zonos kainų failą. Australijoje (išskyrus Vakarų Australiją ir Šiaurės teritoriją) tai jūsų NEM regiono failas. Danijoje pasirinkus tinklo bendrovę, jis atsisiunčia ir jos tarifų failą. Jūsų vietovė nesiunčiama. Per kiekvieną užklausą, taip pat ir Android telefone, paslauga mato jūsų IP adresą, kaip ir bet kurioje svetainėje.';
+      'Paskyros nereikia, o programėlė mums nesiunčia nieko, ką galėtume perskaityti. Mus pasiekia tik atsiliepimo žinutė, kurią išsiunčiate patys.\n\nOrų prognozės jūsų telefonas prašo pats (orų tarnybų, pavyzdžiui, Vokietijos DWD, duomenys). Prognozė skirta jūsų vietai, o programėlė ją sujungia su jūsų saulės moduliais, stogu ir prietaisais. Visose šalyse programėlė pirmiausia klausia mūsų pačių orų failų Bunny.net (Europos įmonė). Kad jūsų vieta liktų privati, iš ten telefonas atsisiunčia didelio regiono orus. Iš jų telefonas pats išsirenka prognozę jūsų vietai, maždaug 10\u00A0km kvadratui. Taip niekas nesužino, kur gyvenate, o prognozė vis tiek vietinė. Jei iš mūsų orų failų nepavyksta, Android telefonas klausia Bright Sky. Tada programėlė siunčia jūsų vietą, suapvalintą iki maždaug 10\u00A0km ploto. Kaip ir per bet kurią interneto užklausą, orų tarnyba, kurios klausiama, mato jūsų IP adresą.\n\niPhone ar iPad įrenginyje programėlė orų prašo tik iš mūsų pačių orų failų Bunny.net, bet kurioje šalyje.\n\nBe susiejimo visi jūsų nustatymai lieka telefone. Jei susiejate namiškius, jūsų ciklai užšifruoti keliauja per mūsų nedidelį scenarijų Bunny.net; mes jų perskaityti negalime. Jei susiejate namiškius, užšifruoti keliauja ir jūsų namų nustatymai (pvz., vieta, stogas, prietaisai ir sutartis), kad namiškis galėtų juos perimti vienu mygtuku. Mes jų perskaityti negalime. Taip pat perduodama, kurį prietaisą šiandien pažymėjote kaip Jau padaryta. Tai niekada neskaičiuojama kaip sutaupymas.\n\nSu dinamine sutartimi telefonas iš Bunny.net taip pat atsisiunčia jūsų kainų zonos kainų failą. Australijoje (išskyrus Vakarų Australiją ir Šiaurės teritoriją) tai jūsų NEM regiono failas. Danijoje pasirinkus tinklo bendrovę, jis atsisiunčia ir jos tarifų failą. Jūsų vietovė nesiunčiama. Per kiekvieną užklausą, taip pat ir Android telefone, paslauga mato jūsų IP adresą, kaip ir bet kurioje svetainėje.';
   @override
   String get privacyTekstKoppelen =>
       "Jei prijungiate skaitiklį, keitiklį ar bateriją, jūsų telefonas juos nuskaito tik kol programėlė atidaryta: dažniausiai tiesiai jūsų „Wi-Fi“ tinkle, kelių prekių ženklų atveju per gamintojo paslaugą, su raktu, kurį ten susikuriate patys. Tas raktas siunčiamas tik tam gamintojui, ne mums. Jei susiejate ir namų ūkį, įrenginio adresas (be rakto) ir jo matavimai siunčiami užšifruoti.";
@@ -1055,10 +1055,10 @@ class StringsLt extends Strings {
       "Tik kai kas nors yra namie";
   @override
   String get thuisAlleenUit =>
-      "Ji gali veikti su laikmačiu, kai jūsų nėra namie.";
+      "Prietaisas gali veikti su laikmačiu, kai jūsų nėra namie.";
   @override
   String get thuisAlleenAan =>
-      "Tada ją planuojame tik tada, kai kas nors yra namie. Dieną, kai jūsų nėra, ji palauks, kol grįšite.";
+      "Tada prietaisą planuojame tik tada, kai kas nors yra namie. Dieną, kai jūsų nėra, jis palauks, kol grįšite.";
   @override
   String nietThuisOpDag(String names, {required bool isToday}) => isToday
       ? "$names: šiandien dieną nieko nėra namie."
@@ -1754,7 +1754,7 @@ class StringsLt extends Strings {
       "Vietinė API įjungta nuo programinės įrangos 95 (Flint: 105). Patikrinti galite Chargee programėlėje: Profile → My House → Local API. Programėlė skaito tik nešifruotą skaitiklį, kaip Nyderlanduose ir Belgijoje.";
   @override
   String get koppelStapSmartGateways =>
-      "Prijunk šliuzą prie savo wifi, kaip nurodyta Smart Gateways instrukcijoje. Įvesk čia šliuzo IP adresą; jį rasi savo maršrutizatoriuje. Programėlė skaito 82 prievadą.";
+      "Prijunkite šliuzą prie savo wifi, kaip nurodyta Smart Gateways instrukcijoje. Įveskite čia šliuzo IP adresą; jį rasite savo maršrutizatoriuje. Programėlė skaito 82 prievadą.";
   @override
   String get koppelStapEvcc =>
       "Įveskite čia įrenginio, kuriame veikia evcc, IP adresą; jį rasite savo maršruto parinktuve. Programėlė iš evcc skaito jūsų namų bateriją, jūsų modulius ir tai, ką dabar krauna jūsų įkroviklis, prievadas 7070. Ji nieko nevaldo. Jei evcc turi tinklo skaitiklį, programėlė skaito ir tai, ką jis matuoja.";
@@ -1930,7 +1930,7 @@ class StringsLt extends Strings {
       "$name: įjunkite $at";
   @override
   String get voorbeeldUitleg =>
-      "Taip atrodo „Šiandien“. Nustačius programėlė skaičiuoja pagal jūsų vietą, modulius ir prietaisus. Sumas matysite tik su savo duomenimis.";
+      "Taip atrodo langas „Šiandien“. Nustačius programėlė skaičiuoja pagal jūsų vietą, modulius ir prietaisus. Sumas matysite tik su savo duomenimis.";
   // Afgewezen-C (18 Dec 2026): the smart plug, off by default.
   @override
   String get stekkerTitel =>
@@ -2444,10 +2444,10 @@ class StringsLt extends Strings {
       "Jūsų Tibber paskyroje nėra jokio namo.";
   @override
   String prijsEigenNegatief(String van, String tot, {required bool isToday}) =>
-      "Jūsų kaina ${isToday ? "šiandien" : "rytoj"} nuo $van iki $tot žemiau nulio: tada už sunaudotą elektrą jums sumokama. Ką vis tiek reikia įjungti: tada.";
+      "Jūsų kaina ${isToday ? "šiandien" : "rytoj"} nuo $van iki $tot žemiau nulio: tada už sunaudotą elektrą jums sumokama. Ką vis tiek reikia įjungti, įjunkite tada.";
   @override
   String prijsEigenNegatiefNu(String tot) =>
-      "Jūsų kaina dabar neigiama, iki $tot: už sunaudotą elektrą jums sumokama. Ką vis tiek reikia įjungti: dabar.";
+      "Jūsų kaina dabar neigiama, iki $tot: už sunaudotą elektrą jums sumokama. Ką vis tiek reikia įjungti, įjunkite dabar.";
   @override
   String eigenPrijsBekendTot(String moment) =>
       "Jūsų kainos žinomos iki: $moment.";
@@ -2831,7 +2831,7 @@ class StringsLt extends Strings {
       "Kol kas nėra ką rodyti.";
   @override
   String grafiekSemZon(String kw, String tijd) =>
-      "Saulė: daugiausia $kw $tijd.";
+      "Saulė: aukščiausia $kw $tijd.";
   @override
   String grafiekSemNet(String vanNet, String naarNet) =>
       "Iš tinklo $vanNet, į tinklą $naarNet.";
@@ -2840,7 +2840,7 @@ class StringsLt extends Strings {
       "Baterija dabar $nu, mažiausiai $laag, daugiausia $hoog.";
   @override
   String grafiekSemApparaat(String naam, String kw, String kwh) =>
-      "$naam: daugiausia $kw, šiandien $kwh.";
+      "$naam: aukščiausia $kw, šiandien $kwh.";
   @override
   String grafiekSemDagen(String zon, String vanNet, String naarNet) =>
       "Saulė $zon, iš tinklo $vanNet, į tinklą $naarNet.";
@@ -3010,7 +3010,7 @@ class StringsLt extends Strings {
   @override
   String get kleineApparatenVraag => "Ką mėgstate krauti saulės energija?";
   @override
-  String get kleineApparatenUitleg => "Šiandien tada parodys, kada jūsų moduliai duoda pakankamai. Kiekvieno kroviklio galia yra įvertis.";
+  String get kleineApparatenUitleg => "Langas „Šiandien“ tada parodys, kada jūsų moduliai duoda pakankamai. Kiekvieno kroviklio galia yra įvertis.";
   @override
   String kleinApparaatWatt(int lo, int hi) => approx('$lo–${watt(hi)}');
   @override
@@ -4034,10 +4034,10 @@ class StringsLt extends Strings {
       'Dabar programėlė tikrai gali jums padėti. Todėl nuo šiandien prasideda jūsų nemokamas $dagen ${_plural(dagen, one: 'dienos', few: 'dienų', other: 'dienų')} bandomasis laikotarpis. Norėjote tik išbandyti? Per $proberen ${_plural(proberen, one: 'dieną', few: 'dienas', other: 'dienų')} grąžinkite ankstesnius nustatymus, ir šis bandomasis laikotarpis nebus įskaičiuotas. Tai galima padaryti tik vieną kartą.';
   @override
   String avondNachtStil(String van, String tot) =>
-      'Tarp $van ir $tot nieko neplanuojama. Todėl šis pranešimas neateina: naktį programėlė tada nieko neplanuoja.';
+      '„$stilleUrenTitel“ įjungta ($van\u2060–\u2060$tot). Todėl šis pranešimas neateina: naktį programėlė tada nieko neplanuoja.';
   @override
   String avondNachtBuitenStil(String van, String tot) =>
-      'Tarp $van ir $tot nieko neplanuojama. Šis pranešimas ateina tik apie pigią naktį už šių valandų ribų.';
+      '„$stilleUrenTitel“ įjungta ($van\u2060–\u2060$tot). Šis pranešimas ateina tik apie pigią naktį už šių valandų ribų.';
   @override
   String get stilleUrenAuto => 'Netaikoma automobiliui: jis kraunasi tyliai.';
   @override
@@ -4402,7 +4402,7 @@ class StringsLt extends Strings {
   List<String> get privacyPuntenWeer => const [
         "Orų prognozės jūsų telefonas prašo pats (orų tarnybų, pavyzdžiui, Vokietijos DWD, duomenys). Kaip ir per bet kokią interneto užklausą, orų šaltinis mato jūsų IP adresą.",
         "Jūsų prognozė sudaroma būtent jūsų vietai. Telefonas iš mūsų orų failų Bunny.net atsisiunčia didelį regioną ir pats išsirenka jūsų vietą. Taip niekas nesužino, kur gyvenate. Kaip ir per bet kokią interneto užklausą, Bunny.net mato jūsų IP adresą, bet ne jūsų vietą ir ne jūsų nustatymus.",
-        "Bright Sky yra tik atsarginis šaltinis: jei iš mūsų pačių orų failų nepavyksta, Android telefonas orų klausia Bright Sky. Tada Bright Sky gauna jūsų vietą, suapvalintą iki maždaug 10 km ploto. Ne iPhone ir iPad.",
+        "Bright Sky yra tik atsarginis šaltinis: jei iš mūsų pačių orų failų nepavyksta, Android telefonas orų klausia Bright Sky. Tada Bright Sky gauna jūsų vietą, suapvalintą iki maždaug 10\u00A0km ploto. Ne iPhone ir iPad.",
       ];
   @override
   List<String> get privacyPuntenHuisgenoten => const [
@@ -4471,8 +4471,8 @@ class StringsLt extends Strings {
       "Viskas jums nemokama";
   @override
   String gratisVoorJou(int dagen, {bool zelf = false}) => zelf
-      ? "Neturite saulės modulių ir visą dieną mokate tą pačią kainą. Tada nėra ką užrakinti: viskas programėlėje lieka nemokama. Jei atsiras moduliai, pigios valandos ar valandinės kainos, nemokamą $dagen ${_plural(dagen, one: 'dienos', few: 'dienų', other: 'dienų')} bandomąjį laikotarpį galėsite pradėti patys čia."
-      : "Neturite saulės modulių ir visą dieną mokate tą pačią kainą. Tada nėra ką užrakinti: viskas programėlėje lieka nemokama. Jei atsiras moduliai, pigios valandos ar valandinės kainos, tada prasidės nemokamas $dagen ${_plural(dagen, one: 'dienos', few: 'dienų', other: 'dienų')} bandomasis laikotarpis.";
+      ? "Neturite saulės modulių ir visą dieną mokate tą pačią kainą. Tada nėra ko atrakinti: viskas programėlėje lieka nemokama. Jei atsiras moduliai, pigios valandos ar valandinės kainos, nemokamą $dagen ${_plural(dagen, one: 'dienos', few: 'dienų', other: 'dienų')} bandomąjį laikotarpį galėsite pradėti patys čia."
+      : "Neturite saulės modulių ir visą dieną mokate tą pačią kainą. Tada nėra ko atrakinti: viskas programėlėje lieka nemokama. Jei atsiras moduliai, pigios valandos ar valandinės kainos, tada prasidės nemokamas $dagen ${_plural(dagen, one: 'dienos', few: 'dienų', other: 'dienų')} bandomasis laikotarpis.";
   @override
   String get koopMens =>
       "Jūsų pirkinys apmoka orų prognozes, o programėlė lieka be reklamų ir be SunMoment paskyros.";
@@ -4862,7 +4862,7 @@ class StringsLt extends Strings {
       'Išsiųsta: didelė sritis aplink jūsų vietovę (maždaug šalies dydžio). Ne ten, kur gyvenate.';
   @override
   String get onlineStuurtPlaats =>
-      'Išsiųsta: jūsų vietovė, suapvalinta iki maždaug 10 km, ir data';
+      'Išsiųsta: jūsų vietovė, suapvalinta iki maždaug 10\u00A0km, ir data';
   @override
   String get onlineStuurtZone =>
       'Išsiųsta: jūsų kainų zona ir data';
@@ -5010,10 +5010,10 @@ class StringsLt extends Strings {
       'Kainos: fiksuotos šių valandų kainos ($bron).';
   @override
   String prijsKansNegatief(String van, String tot, {required bool isToday}) =>
-      "${isToday ? "Šiandien" : "Rytoj"} nuo $van iki $tot kaina gali būti neigiama. Tai įvertis, todėl tai nėra tikra. Ką vis tiek reikia įjungti: tada.";
+      "${isToday ? "Šiandien" : "Rytoj"} nuo $van iki $tot kaina gali būti neigiama. Tai įvertis, todėl tai nėra tikra. Ką vis tiek reikia įjungti, įjunkite tada.";
   @override
   String prijsKansNegatiefNu(String tot) =>
-      "Kaina dabar gali būti neigiama, iki $tot. Tai įvertis, todėl tai nėra tikra. Ką vis tiek reikia įjungti: dabar.";
+      "Kaina dabar gali būti neigiama, iki $tot. Tai įvertis, todėl tai nėra tikra. Ką vis tiek reikia įjungti, įjunkite dabar.";
   @override
   String prijsKansNegatiefZon(String van, String tot) =>
       "Nuo $van iki $tot kaina gali būti neigiama: tada elektros atidavimas į tinklą gali jums kainuoti pinigų. Tada verta kuo daugiau suvartoti patiems.";
@@ -5059,7 +5059,7 @@ class StringsLt extends Strings {
       'Akumuliatorius: ${approxKwh(begin)} dienos pradžioje, ${approxKwh(eind)} pabaigoje.';
   @override
   String ogSomKrap(String reserve) =>
-      'Įtempta reiškia: akumuliatorius nukrenta žemiau jūsų rezervo (${approxKwh(reserve)}) arba išsikrauna.';
+      'Įtempta reiškia: dienos pabaigoje akumuliatoriuje lieka mažiau nei ${approxKwh(reserve)} arba jis išsikrauna. Tiek programėlė pati palieka atsargai.';
   @override
   String get taalLandWijzig => 'Keisti';
   @override
@@ -5536,7 +5536,7 @@ class StringsLt extends Strings {
       : 'Įvertis: kiek maždaug sunaudoja kiekvienas ciklas.';
   @override
   String get overzichtSamen =>
-      'Savaitė ir mėnuo skaičiuoja visus namus. Nuo pradžios: tik jūsų ciklai.';
+      'Į savaitę ir mėnesį įskaičiuojami ir namiškiai. Nuo pradžios: tik jūsų ciklai.';
   @override
   String get voorwaarden => 'Sąlygos';
   @override
@@ -5664,10 +5664,10 @@ class StringsLt extends Strings {
       'Elektra ${isToday ? 'šiandien' : 'rytoj'} $venster brangi.';
   @override
   String prijsNegatief(String van, String tot, {required bool isToday}) =>
-      "Biržos kaina ${isToday ? "šiandien" : "rytoj"} nuo $van iki $tot žemiau nulio. Tada elektra pigiausia per dieną. Ką vis tiek reikia įjungti: tada.";
+      "Biržos kaina ${isToday ? "šiandien" : "rytoj"} nuo $van iki $tot žemiau nulio. Tada elektra pigiausia per dieną. Ką vis tiek reikia įjungti, įjunkite tada.";
   @override
   String prijsNegatiefNu(String tot) =>
-      "Biržos kaina dabar neigiama, iki $tot. Dabar elektra pigiausia per dieną. Ką vis tiek reikia įjungti: dabar.";
+      "Biržos kaina dabar neigiama, iki $tot. Dabar elektra pigiausia per dieną. Ką vis tiek reikia įjungti, įjunkite dabar.";
   @override
   String get prijsBron =>
       'Biržos kainos (dinaminė sutartis): Energinet (www.energidataservice.dk), CC BY 4.0. Programėlė jas surikiuoja kiekvienai dienai.';
@@ -5771,10 +5771,10 @@ class StringsLt extends Strings {
   @override
   String prijsNegatiefVerwacht(String van, String tot,
           {required bool isToday}) =>
-      "Numatoma didmeninė kaina ${isToday ? "šiandien" : "rytoj"} nuo $van iki $tot žemiau nulio. Tada elektra greičiausiai pigiausia per dieną. Ką vis tiek reikia įjungti: tada.";
+      "Numatoma didmeninė kaina ${isToday ? "šiandien" : "rytoj"} nuo $van iki $tot žemiau nulio. Tada elektra greičiausiai pigiausia per dieną. Ką vis tiek reikia įjungti, įjunkite tada.";
   @override
   String prijsNegatiefNuVerwacht(String tot) =>
-      "Numatoma didmeninė kaina dabar neigiama, iki $tot. Dabar elektra greičiausiai pigiausia per dieną. Ką vis tiek reikia įjungti: dabar.";
+      "Numatoma didmeninė kaina dabar neigiama, iki $tot. Dabar elektra greičiausiai pigiausia per dieną. Ką vis tiek reikia įjungti, įjunkite dabar.";
   @override
   String beursBeurtVerwacht(
           String prijs, String gewoon, String van, String tot) =>
@@ -5991,7 +5991,7 @@ class StringsLt extends Strings {
   @override
   String heroAanNu(String namen) => 'Įjunkite dabar: $namen';
   @override
-  String get statusTimerNu => 'Nustatykite laikmatį';
+  String get statusTimerNu => 'Nustatykite laikmatį dabar';
   @override
   String get statusAanNu => 'Įjunkite dabar';
   @override
@@ -6159,7 +6159,7 @@ class StringsLt extends Strings {
   String feedbackNaar(String email) => 'Mūsų el. pašto adresas: $email';
   @override
   String get feedbackUitleg =>
-      'Kažkas neveikia arba turite idėją? Žinutė siunčiama per jūsų pačių el. pašto ar pokalbių programėlę. Rašykite lietuviškai.';
+      'Kažkas neveikia arba turite idėją? Žinutė siunčiama per jūsų pačių el. pašto ar pokalbių programėlę. Galite rašyti lietuviškai.';
   @override
   String feedbackSoort(FeedbackKind k) => switch (k) {
         FeedbackKind.fout => 'Kažkas neveikia',
@@ -6901,7 +6901,7 @@ class StringsLt extends Strings {
             ),
             (
               'Žiemą venkite 17:00⁠–⁠21:00',
-              'Nuo spalio 1 d. iki kovo 31 d. dauguma tinklo operatorių taiko didžiausią tarifą nuo 17:00 iki 21:00. Radius 2026\u2060–\u206027 m. žiemą tai apie 96 øre už kWh, palyginti su maždaug 11 øre naktį.',
+              'Nuo spalio 1 d. iki kovo 31 d. dauguma tinklo operatorių taiko didžiausią tarifą nuo 17:00 iki 21:00. Radius 2026\u2060–\u206027 m. žiemą tai apie 100 øre už kWh, palyginti su maždaug 11 øre naktį.',
             ),
             (
               'Elektros mokestis 2026 ir 2027 m. beveik nulinis',
@@ -7162,7 +7162,7 @@ class StringsLt extends Strings {
   @override
   String get prijzenWissen => 'Išvalyti kainas';
   @override
-  String get ogBatterijPerDag => 'Baterija pagal dienas';
+  String get ogBatterijPerDag => 'Akumuliatorius pagal dienas';
   @override
   String get nachtMagWel => 'Naktį tinka';
   @override
@@ -7900,7 +7900,7 @@ class StringsLt extends Strings {
   // fixer 50 (r131): no new trial is promised once one has started.
   @override
   String get gratisVoorJouProefAl =>
-      "Neturite saulės modulių ir visą dieną mokate tą pačią kainą. Tada nėra ką užrakinti: viskas programėlėje lieka nemokama. Jei atsiras moduliai, pigios valandos ar valandinės kainos, naujas nemokamas bandomasis laikotarpis neprasidės. Galioja jūsų ankstesnis bandomasis laikotarpis.";
+      "Neturite saulės modulių ir visą dieną mokate tą pačią kainą. Tada nėra ko atrakinti: viskas programėlėje lieka nemokama. Jei atsiras moduliai, pigios valandos ar valandinės kainos, naujas nemokamas bandomasis laikotarpis neprasidės. Galioja jūsų ankstesnis bandomasis laikotarpis.";
 
   // Cluster delta (29 Nov 2026): A-11 H4, a picked file larger than the
   // limit says so.
@@ -7974,7 +7974,7 @@ class StringsLt extends Strings {
       "Rytoj saulė jūsų bateriją pripildys. Krauti iš tinklo šiąnakt tada nereikia. Įvertis pagal dabartinį jūsų sujungtos baterijos lygį. Programėlė nieko nevaldo.";
   @override
   String get accuZonderPanelen =>
-      "Be plokščių jūsų baterija kraunasi tik iš tinklo.";
+      "Be modulių jūsų baterija kraunasi tik iš tinklo.";
   @override
   String accuNetPct(String lo, String hi) =>
       "Tai maždaug $lo–$hi\u00A0% jūsų baterijos.";
@@ -7997,10 +7997,10 @@ class StringsLt extends Strings {
       "Dalis jūsų tinklo mokesčio priklauso nuo kiekvienos dienos ketvirčio valandos, kai suvartojote daugiausia. Šios dienos piko vertės sudedamos per visą sąskaitą. Daug didelių prietaisų vienu metu jį padidina.";
   @override
   String get regelPiekAfschakelen =>
-      "Turi sutartinę galią. Jei vienu metu naudoji daugiau, skaitiklis atjungia elektrą ir turi ją vėl įjungti. Daug didelių prietaisų vienu metu gali ją išjungti.";
+      "Turite sutartinę galią. Jei vienu metu naudojate daugiau, skaitiklis atjungia elektrą ir turite ją vėl įjungti. Daug didelių prietaisų vienu metu gali ją išjungti.";
   @override
   String get piekNotitieAfschakelen =>
-      "Vienas po kito, ne kartu: taip neviršysi sutartinės galios ir skaitiklis neatjungs elektros.";
+      "Vienas po kito, ne kartu: taip neviršysite sutartinės galios ir skaitiklis neatjungs elektros.";
 
   // Cluster epsilon (29 Nov 2026): Today and Settings features
   // (A-25: E19, V15, N16, E20).

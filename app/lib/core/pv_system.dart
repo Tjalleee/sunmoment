@@ -345,12 +345,40 @@ class PvSystem {
 }
 
 /// One step of weather forecast, all in UTC and SI-ish units.
+///
+/// What each number means in time, per source (so that a new source is
+/// held to the same meaning):
+///
+/// * Light ([ghi], [dni], [dhi]) is always the MEAN over the interval
+///   [startUtc] .. [startUtc] + [duration], never the value at a moment:
+///   [ghi] x the interval's seconds is its energy in J/m². Bright Sky
+///   gives the sum of the 60 minutes BEFORE its timestamp, so its
+///   timestamp is the interval's end. The weather files give hourly
+///   means; the builder makes them from sums or means since the run start, from
+///   three-hour sums, or (one model that gives the value at each whole
+///   hour) as the mean of the hour's two ends.
+/// * [dni] and [dhi] are split from the total with the sun's position at
+///   the MIDDLE of the interval.
+/// * [temperatureC] is not the same everywhere. From Bright Sky it is the
+///   air temperature AT its timestamp, so at the END of the interval
+///   (api.brightsky.dev/openapi.json, read 25 December 2026: "Air
+///   temperature at timestamp", next to "Solar irradiation during
+///   previous 60 minutes"). From the weather files it is the mean of the
+///   hour, taken from the values at its two ends. The difference is at
+///   most half an hour of temperature change and only feeds the panels'
+///   temperature; it is not shown as the weather of a moment.
+/// * [windMs] from Bright Sky is the mean over the interval ("Mean wind
+///   speed during previous hour"); the weather files carry no wind and a
+///   fixed value stands in.
+/// * [estimated] is about the light of the whole interval; the cloud
+///   cover it is estimated from is, as the temperature, the value at the
+///   interval's end.
 class WeatherStep {
   /// Start of the interval (UTC).
   final DateTime startUtc;
   final Duration duration;
 
-  /// Global horizontal irradiance, W/m².
+  /// Global horizontal irradiance, W/m²: the mean over the interval.
   final double ghi;
 
   /// Direct normal irradiance, W/m² (beam, measured perpendicular to the sun).
