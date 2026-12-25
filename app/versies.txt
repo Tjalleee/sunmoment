@@ -68,7 +68,11 @@ ios 89 1.0.31 2026-12-16
 ios 90 1.0.32 2026-12-20
 # Android 90 (1.0.32): built 20 December 2026 (run 50660796358); production rollout started at 20% the same day (run 50677843748); rollout to 100% on 21 December 2026 (run 50769286842).
 android 90 1.0.32 2026-12-20
-# Android 91 (1.0.33): built 23 December 2026 (run 51377703443); production rollout started at 10% the same day (run 51419976396); rollout to 50% on 24 December 2026 (run 51533560617).
+# Android 91 (1.0.33): built 23 December 2026 (run 51377703443); production rollout started at 10% the same day (run 51419976396); rollout to 50% on 24 December 2026 (run 51533560617) and to 100% on 25 December 2026 (run 51748318232).
 android 91 1.0.33 2026-12-23
 # iOS 91 (1.0.33): TestFlight 23 December 2026 (run 51377710092); App Store version 1.0.33 with build 91 made on 23 December 2026 (run 51424889795) and sent to App Review the same day (run 51426030226); ready for distribution on 24 December 2026 (read in run 51677421599).
 ios 91 1.0.33 2026-12-23
+# Android 92 (1.0.34): built 25 December 2026 (run 51722028639); production rollout started at 10% the same day (run 51748498073).
+android 92 1.0.34 2026-12-25
+# iOS 92 (1.0.34): TestFlight 25 December 2026 (run 51722031218); App Store version 1.0.34 with build 92 made the same day (run 51747318299) and sent to App Review the same day (run 51748239814).
+ios 92 1.0.34 2026-12-25

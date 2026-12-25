@@ -1735,6 +1735,9 @@ class StringsTr extends Strings {
   String get koppelStapSmartGateways =>
       "Ağ geçidini Smart Gateways kılavuzunda anlatıldığı gibi wifi ağınıza bağlayın. Ağ geçidinin IP adresini buraya yazın; modeminizde bulabilirsiniz. Uygulama 82 numaralı portu okur.";
   @override
+  String get koppelStapEcoTracker =>
+      "EcoTracker cihazınızın IP adresini buraya yazın; modeminizde bulabilirsiniz. Bağlantı yok mu? everHome uygulamasında Lokaler HTTP-Server seçeneğinin açık olduğunu kontrol edin.";
+  @override
   String get koppelStapEvcc =>
       "evcc'nin çalıştığı cihazın IP adresini buraya yazın; modeminizde bulabilirsiniz. Uygulama evcc'den ev bataryanızı, panellerinizi ve şarj istasyonunuzun şu anda ne şarj ettiğini okur, port 7070. Hiçbir şeyi kontrol etmez. evcc'nin bir şebeke sayacı varsa, uygulama onun ölçtüğünü de okur.";
   @override
@@ -2039,7 +2042,7 @@ class StringsTr extends Strings {
       "Tasmota cihazınızın IP adresini yazın. Akıllı priz için Değer alanını boş bırakın. Sayacınızdaki bir IR okuyucu için betiğinizdeki adı yazın, örneğin SML.Power_curr. Web şifresi varsa onu girin.";
   @override
   String get koppelStapGoodwe =>
-      "Kurulumcunuzdan SEMS+ uygulamasında Modbus TCP'yi açmasını isteyin veya yapabiliyorsanız kendiniz açın. İnvertörünüzün IP adresini buraya yazın. Uygulama yalnızca okur.";
+      "SEMS+ uygulamasında Modbus TCP'yi açın; bunun için invertörünüz internete bağlı olmalıdır. Olmazsa kurulumcunuza sorun. İnvertörünüzün IP adresini buraya yazın. Uygulama yalnızca okur.";
   @override
   String get koppelStapAnker =>
       "Anker uygulamasında üçüncü taraf ayarlarında (Three-Party Control) Modbus TCP'yi açın. Solarbank veya Smart Meter'ınızın IP adresini buraya yazın. Solarbank Max, XE ve 4 E5000 Pro ile çalışır, Solarbank 1, 2 veya 3 ile çalışmaz.";

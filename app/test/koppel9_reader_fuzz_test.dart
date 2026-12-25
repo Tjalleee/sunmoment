@@ -35,6 +35,7 @@ import 'package:sunmoment/devices/readers/bosch_k40.dart';
 import 'package:sunmoment/devices/readers/cfos.dart';
 import 'package:sunmoment/devices/readers/echonet_lite.dart';
 import 'package:sunmoment/devices/readers/ecoflow_modbus.dart';
+import 'package:sunmoment/devices/readers/ecotracker.dart';
 import 'package:sunmoment/devices/readers/esphome_p1.dart';
 import 'package:sunmoment/devices/readers/evcc.dart';
 import 'package:sunmoment/devices/readers/fenecon.dart';
@@ -233,6 +234,8 @@ final Map<String, (String, _Make)> _http = {
       (p) => ApsystemsEz1Reader('127.0.0.1', port: p)),
   'Sparky': ('sparky_local.dart',
       (p) => SparkyLocalReader('127.0.0.1', port: p)),
+  'EcoTracker': ('ecotracker.dart',
+      (p) => EcoTrackerReader('127.0.0.1', port: p)),
   'Smart Gateways': ('smart_gateways.dart',
       (p) => SmartGatewaysReader('127.0.0.1', port: p)),
   'evcc': ('evcc.dart', (p) => EvccReader('127.0.0.1', port: p)),
@@ -426,6 +429,8 @@ final Map<String, (String, LiveReading Function(Object?))> _parsers = {
       (j) => KebaUdpReader.parse(j is Map ? j : {}, _at)),
   'SunEnergyXT': ('sunenergyxt_local.dart',
       (j) => SunEnergyXtLocalReader.parse(j is Map ? j : {}, _at)),
+  'EcoTracker': ('ecotracker.dart',
+      (j) => EcoTrackerReader.parse(j is Map ? j : {}, _at)),
   'Smart Gateways': ('smart_gateways.dart',
       (j) => SmartGatewaysReader.parse(j is Map ? j : {}, _at)),
   'SunStrong': ('sunstrong_pvs.dart',

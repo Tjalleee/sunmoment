@@ -1763,6 +1763,9 @@ class StringsCs extends Strings {
   String get koppelStapSmartGateways =>
       "Připojte bránu ke své wifi podle návodu Smart Gateways. Zadejte sem IP adresu brány; najdete ji ve svém routeru. Aplikace čte port 82.";
   @override
+  String get koppelStapEcoTracker =>
+      "Zadejte sem IP adresu svého EcoTrackeru; najdete ji ve svém routeru. Nejde se připojit? Zkontrolujte v aplikaci everHome, že je Lokaler HTTP-Server zapnutý.";
+  @override
   String get koppelStapEvcc =>
       "Zadejte sem IP adresu zařízení, na kterém běží evcc; najdete ji ve svém routeru. Aplikace čte z evcc vaši domácí baterii, vaše panely a to, co teď nabíjí vaše nabíječka, port 7070. Nic neovládá. Má-li evcc elektroměr sítě, aplikace čte i to, co měří.";
   @override
@@ -2067,7 +2070,7 @@ class StringsCs extends Strings {
       "Zadejte IP adresu svého zařízení Tasmota. U chytré zásuvky nechte pole Hodnota prázdné. U IR čtečky na elektroměru zadejte název ze svého skriptu, například SML.Power_curr. Pokud má webové heslo, vyplňte ho.";
   @override
   String get koppelStapGoodwe =>
-      "Požádejte instalační firmu, ať zapne Modbus TCP v aplikaci SEMS+, nebo ho zapněte sami, pokud můžete. Sem zadejte IP adresu svého střídače. Aplikace jen čte.";
+      "Zapněte Modbus TCP v aplikaci SEMS+; střídač přitom musí být online. Pokud to nejde, požádejte instalační firmu. Sem zadejte IP adresu svého střídače. Aplikace jen čte.";
   @override
   String get koppelStapAnker =>
       "V aplikaci Anker zapněte Modbus TCP v nastavení pro třetí strany (Three-Party Control). Sem zadejte IP adresu své Solarbank nebo Smart Meteru. Funguje se Solarbank Max, XE a 4 E5000 Pro, ne se Solarbank 1, 2 nebo 3.";

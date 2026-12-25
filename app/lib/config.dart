@@ -1100,6 +1100,10 @@ const kDeviceLinkBrands = <String>{
   // SMART-GATEWAYS (18 December 2026): the maker wrote that the gateway
   // is meant for this; local JSON, no account, read only.
   'smartGateways',
+  // ECOTRACKER (25 December 2026): everHome wrote on 23 December 2026 that
+  // the app may read the EcoTracker's local API, also commercially; no
+  // account, read only.
+  'ecoTracker',
   // EVCC (18 December 2026; open-source batteries): evcc documents its state
   // API, it needs no login to read and is MIT licensed.
   'evcc',

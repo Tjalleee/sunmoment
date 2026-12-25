@@ -1750,6 +1750,9 @@ class StringsFi extends Strings {
   String get koppelStapSmartGateways =>
       "Yhdistä yhdyskäytävä wifiisi Smart Gatewaysin ohjeen mukaan. Kirjoita tähän yhdyskäytävän IP-osoite; löydät sen reitittimestäsi. Sovellus lukee porttia 82.";
   @override
+  String get koppelStapEcoTracker =>
+      "Kirjoita tähän EcoTrackerisi IP-osoite; löydät sen reitittimestäsi. Eikö yhteyttä synny? Tarkista everHome-sovelluksesta, että Lokaler HTTP-Server on päällä.";
+  @override
   String get koppelStapEvcc =>
       "Kirjoita tähän sen laitteen IP-osoite, jossa evcc toimii; löydät sen reitittimestäsi. Sovellus lukee evcc:stä kotiakkusi, paneelisi ja sen, mitä latausasemasi nyt lataa, portti 7070. Se ei ohjaa mitään. Jos evcc:ssä on verkkomittari, sovellus lukee myös sen mittaukset.";
   @override
@@ -2054,7 +2057,7 @@ class StringsFi extends Strings {
       "Kirjoita Tasmota-laitteesi IP-osoite. Älypistokkeen kanssa jätä Mittausarvo tyhjäksi. Jos mittarissa on IR-lukija, kirjoita nimi skriptistäsi, esimerkiksi SML.Power_curr. Jos laitteessa on verkkosalasana, täytä se.";
   @override
   String get koppelStapGoodwe =>
-      "Pyydä asentajaasi ottamaan Modbus TCP käyttöön SEMS+-sovelluksessa, tai ota se itse käyttöön, jos voit. Kirjoita tähän invertterisi IP-osoite. Sovellus vain lukee.";
+      "Ota Modbus TCP käyttöön SEMS+-sovelluksessa; invertterin on oltava silloin verkossa. Jos se ei onnistu, pyydä apua asentajalta. Kirjoita tähän invertterisi IP-osoite. Sovellus vain lukee.";
   @override
   String get koppelStapAnker =>
       "Ota Anker-sovelluksessa Modbus TCP käyttöön kolmansien osapuolten asetuksista (Three-Party Control). Kirjoita tähän Solarbankin tai Smart Meterin IP-osoite. Toimii Solarbank Maxin, XE:n ja 4 E5000 Pron kanssa, ei Solarbank 1:n, 2:n tai 3:n kanssa.";

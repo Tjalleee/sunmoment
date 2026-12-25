@@ -1559,6 +1559,9 @@ abstract class Strings {
   String get koppelStapSparky;
   // SMART-GATEWAYS: the steps for the Smart Gateways gateway.
   String get koppelStapSmartGateways;
+  // ECOTRACKER (25 December 2026): "Lokaler HTTP-Server" is the name of
+  // the switch in the everHome app (German only), in every language.
+  String get koppelStapEcoTracker;
   // EVCC (18 December 2026): the step for a home battery read through evcc.
   String get koppelStapEvcc;
   // 19 December 2026: the steps for IAMMETER, IoTaWatt and ECHONET Lite.

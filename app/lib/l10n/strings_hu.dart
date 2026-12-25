@@ -1775,6 +1775,9 @@ class StringsHu extends Strings {
   String get koppelStapSmartGateways =>
       "Csatlakoztasd az átjárót a wifidhez a Smart Gateways útmutatója szerint. Írd be ide az átjáró IP-címét; a routeredben találod. Az app a 82-es portot olvassa.";
   @override
+  String get koppelStapEcoTracker =>
+      "Írd be ide az EcoTrackered IP-címét; a routeredben találod. Nincs kapcsolat? Nézd meg az everHome appban, hogy be van-e kapcsolva a Lokaler HTTP-Server.";
+  @override
   String get koppelStapEvcc =>
       "Írd ide annak az eszköznek az IP-címét, amelyen az evcc fut; a routeredben találod. Az alkalmazás az evcc-ből olvassa a házi akkumulátorodat, a paneleidet és azt, amit a töltőd most tölt, 7070-es port. Semmit sem vezérel. Ha az evcc-nek van hálózati mérője, az alkalmazás azt is olvassa, amit az mér.";
   @override
@@ -2079,7 +2082,7 @@ class StringsHu extends Strings {
       "Írd be a Tasmota-eszközöd IP-címét. Okosdugónál hagyd üresen a Mért érték mezőt. Ha IR-olvasó van a mérődön, írd be a nevet a szkriptedből, például SML.Power_curr. Ha van webes jelszó, add meg.";
   @override
   String get koppelStapGoodwe =>
-      "Kérd meg a telepítőt, hogy kapcsolja be a Modbus TCP-t a SEMS+ appban, vagy kapcsold be te, ha nálad lehet. Írd ide az invertered IP-címét. Az app csak olvas.";
+      "Kapcsold be a Modbus TCP-t a SEMS+ appban; ehhez az inverternek online kell lennie. Ha nem sikerül, kérd meg a telepítőt. Írd ide az invertered IP-címét. Az app csak olvas.";
   @override
   String get koppelStapAnker =>
       "Az Anker appban kapcsold be a Modbus TCP-t a harmadik feles beállításoknál (Three-Party Control). Írd ide a Solarbank vagy a Smart Meter IP-címét. Működik a Solarbank Max, XE és 4 E5000 Pro típussal, a Solarbank 1, 2 és 3 típussal nem.";

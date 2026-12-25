@@ -1816,6 +1816,9 @@ class StringsAr extends Strings {
   String get koppelStapSmartGateways =>
       "وصّل البوابة بشبكة الواي فاي لديك كما يوضح دليل Smart Gateways. اكتب هنا عنوان IP الخاص بالبوابة؛ تجده في جهاز الراوتر. يقرأ التطبيق المنفذ 82.";
   @override
+  String get koppelStapEcoTracker =>
+      "اكتب هنا عنوان IP الخاص بجهاز EcoTracker؛ تجده في جهاز الراوتر. لا يوجد اتصال؟ تحقّق في تطبيق everHome من أن Lokaler HTTP-Server مفعّل.";
+  @override
   String get koppelStapEvcc =>
       "اكتب هنا عنوان IP للجهاز الذي يعمل عليه evcc؛ ستجده في الراوتر. يقرأ التطبيق من evcc بطارية منزلك وألواحك وما يشحنه شاحنك الآن، المنفذ 7070. ولا يتحكم في أي شيء. وإذا كان لدى evcc عدّاد للشبكة، فالتطبيق يقرأ أيضًا ما يقيسه.";
   @override
@@ -2120,7 +2123,7 @@ class StringsAr extends Strings {
       "اكتب عنوان IP لجهاز Tasmota. للمقبس الذكي اترك حقل القيمة فارغًا. ولقارئ الأشعة تحت الحمراء على العدّاد اكتب الاسم من السكربت، مثلًا SML.Power_curr. إن كانت هناك كلمة مرور للويب فأدخلها.";
   @override
   String get koppelStapGoodwe =>
-      "اطلب من المركِّب تشغيل Modbus TCP في تطبيق SEMS+، أو شغّله بنفسك إن استطعت. اكتب هنا عنوان IP للعاكس. التطبيق يقرأ فقط.";
+      "شغّل Modbus TCP بنفسك في تطبيق SEMS+؛ يجب أن يكون العاكس متصلاً بالإنترنت. إذا لم ينجح ذلك، فاطلبه من المركِّب. اكتب هنا عنوان IP للعاكس. التطبيق يقرأ فقط.";
   @override
   String get koppelStapAnker =>
       "في تطبيق Anker، شغّل Modbus TCP في إعدادات الأطراف الثالثة (Three-Party Control). اكتب هنا عنوان IP لجهاز Solarbank أو Smart Meter. يعمل مع Solarbank Max وXE و4 E5000 Pro، ولا يعمل مع Solarbank 1 أو 2 أو 3.";

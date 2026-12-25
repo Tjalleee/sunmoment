@@ -63,6 +63,7 @@ String? deviceBrandKey(DeviceConfig d) => switch (d.protocol) {
       DeviceProtocol.homeyDongle => 'homey',
       DeviceProtocol.sparkyLocal => 'sparky',
       DeviceProtocol.smartGateways => 'smartGateways',
+      DeviceProtocol.ecoTracker => 'ecoTracker',
       DeviceProtocol.evcc => 'evcc',
       DeviceProtocol.iammeter => 'iammeter',
       DeviceProtocol.iotawatt => 'iotawatt',

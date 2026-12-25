@@ -58,6 +58,8 @@ void main() {
         'sparky',
         // SMART-GATEWAYS (18 December 2026): the maker's written yes.
         'smartGateways',
+        // ECOTRACKER (25 December 2026): the maker's written yes.
+        'ecoTracker',
         // EVCC (18 December 2026): open state API, MIT.
         'evcc',
         // 19 December 2026: IoTaWatt and ECHONET Lite (IAMMETER waits).

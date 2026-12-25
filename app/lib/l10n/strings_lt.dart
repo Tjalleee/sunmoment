@@ -1756,6 +1756,9 @@ class StringsLt extends Strings {
   String get koppelStapSmartGateways =>
       "Prijunkite šliuzą prie savo wifi, kaip nurodyta Smart Gateways instrukcijoje. Įveskite čia šliuzo IP adresą; jį rasite savo maršrutizatoriuje. Programėlė skaito 82 prievadą.";
   @override
+  String get koppelStapEcoTracker =>
+      "Įveskite čia savo EcoTracker IP adresą; jį rasite savo maršrutizatoriuje. Nėra ryšio? Patikrinkite everHome programėlėje, ar įjungta Lokaler HTTP-Server.";
+  @override
   String get koppelStapEvcc =>
       "Įveskite čia įrenginio, kuriame veikia evcc, IP adresą; jį rasite savo maršruto parinktuve. Programėlė iš evcc skaito jūsų namų bateriją, jūsų modulius ir tai, ką dabar krauna jūsų įkroviklis, prievadas 7070. Ji nieko nevaldo. Jei evcc turi tinklo skaitiklį, programėlė skaito ir tai, ką jis matuoja.";
   @override
@@ -2060,7 +2063,7 @@ class StringsLt extends Strings {
       "Įveskite savo Tasmota įrenginio IP adresą. Išmaniajam kištukui palikite laukelį Reikšmė tuščią. IR skaitytuvui ant skaitiklio įveskite pavadinimą iš savo scenarijaus, pavyzdžiui, SML.Power_curr. Jei yra žiniatinklio slaptažodis, įveskite jį.";
   @override
   String get koppelStapGoodwe =>
-      "Paprašykite montuotojo įjungti Modbus TCP SEMS+ programėlėje arba įjunkite patys, jei galite. Čia įveskite savo inverterio IP adresą. Programėlė tik skaito.";
+      "Įjunkite Modbus TCP SEMS+ programėlėje; inverteris tuo metu turi būti prisijungęs prie interneto. Jei nepavyksta, paprašykite montuotojo. Čia įveskite savo inverterio IP adresą. Programėlė tik skaito.";
   @override
   String get koppelStapAnker =>
       "Anker programėlėje trečiųjų šalių nustatymuose (Three-Party Control) įjunkite Modbus TCP. Čia įveskite savo Solarbank arba Smart Meter IP adresą. Veikia su Solarbank Max, XE ir 4 E5000 Pro, neveikia su Solarbank 1, 2 ar 3.";

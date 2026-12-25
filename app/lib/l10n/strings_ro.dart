@@ -1779,6 +1779,9 @@ class StringsRo extends Strings {
   String get koppelStapSmartGateways =>
       "Conectează gateway-ul la wifi-ul tău așa cum spune manualul Smart Gateways. Scrie aici adresa IP a gateway-ului; o găsești în router. Aplicația citește portul 82.";
   @override
+  String get koppelStapEcoTracker =>
+      "Scrie aici adresa IP a EcoTracker-ului tău; o găsești în router. Nu se conectează? Verifică în aplicația everHome dacă Lokaler HTTP-Server este pornit.";
+  @override
   String get koppelStapEvcc =>
       "Scrie aici adresa IP a dispozitivului pe care rulează evcc; o găsești în router. Aplicația citește din evcc bateria ta de acasă, panourile tale și ce încarcă acum stația ta, portul 7070. Nu controlează nimic. Dacă evcc are un contor de rețea, aplicația citește și ce măsoară acesta.";
   @override
@@ -2083,7 +2086,7 @@ class StringsRo extends Strings {
       "Scrie adresa IP a dispozitivului Tasmota. Pentru o priză inteligentă, lasă Valoare gol. Pentru un cititor IR pe contor, scrie numele din scriptul tău, de exemplu SML.Power_curr. Dacă are parolă web, completeaz-o.";
   @override
   String get koppelStapGoodwe =>
-      "Roagă-ți instalatorul să pornească Modbus TCP în aplicația SEMS+ sau pornește-l tu, dacă poți. Scrie aici adresa IP a invertorului. Aplicația doar citește.";
+      "Pornește Modbus TCP în aplicația SEMS+; invertorul trebuie să fie conectat la internet. Dacă nu merge, roagă-ți instalatorul. Scrie aici adresa IP a invertorului. Aplicația doar citește.";
   @override
   String get koppelStapAnker =>
       "În aplicația Anker, pornește Modbus TCP la setările pentru terți (Three-Party Control). Scrie aici adresa IP a Solarbank sau a Smart Meter. Funcționează cu Solarbank Max, XE și 4 E5000 Pro, nu cu Solarbank 1, 2 sau 3.";

@@ -51,6 +51,7 @@ import 'readers/peblar.dart';
 import 'readers/warp.dart';
 import 'readers/bluetti_modbus.dart';
 import 'readers/ecoflow_modbus.dart';
+import 'readers/ecotracker.dart';
 import 'readers/fenecon.dart';
 import 'readers/homevolt.dart';
 import 'readers/indevolt.dart';
@@ -180,6 +181,7 @@ DeviceReader? readerFor(DeviceConfig d) => switch (d.protocol) {
       DeviceProtocol.sparkyLocal => SparkyLocalReader(d.host, port: d.port),
       DeviceProtocol.smartGateways =>
         SmartGatewaysReader(d.host, port: d.port),
+      DeviceProtocol.ecoTracker => EcoTrackerReader(d.host, port: d.port),
       DeviceProtocol.evcc => EvccReader(d.host, port: d.port),
       DeviceProtocol.iammeter =>
         IammeterReader(d.host, port: d.port, flip: d.flipSign),

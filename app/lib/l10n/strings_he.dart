@@ -1771,6 +1771,9 @@ class StringsHe extends Strings {
   String get koppelStapSmartGateways =>
       "יש לחבר את השער ל-wifi כפי שמתואר במדריך של Smart Gateways. כאן מקלידים את כתובת ה-IP של השער; אפשר למצוא אותה בנתב. האפליקציה קוראת את פורט 82.";
   @override
+  String get koppelStapEcoTracker =>
+      "כאן מקלידים את כתובת ה-IP של ה-EcoTracker; אפשר למצוא אותה בנתב. אין חיבור? כדאי לבדוק באפליקציית everHome ש-Lokaler HTTP-Server מופעל.";
+  @override
   String get koppelStapEvcc =>
       "יש להקליד כאן את כתובת ה-IP של המכשיר שעליו פועל evcc; אפשר למצוא אותה בנתב. האפליקציה קוראת מ-evcc את הסוללה הביתית, את הפאנלים ואת מה שעמדת הטעינה טוענת עכשיו, פורט 7070. היא לא שולטת בשום דבר. אם ל-evcc יש מונה רשת, האפליקציה קוראת גם את מה שהוא מודד.";
   @override
@@ -2075,7 +2078,7 @@ class StringsHe extends Strings {
       "יש להקליד את כתובת ה-IP של מכשיר ה-Tasmota. עבור שקע חכם משאירים את השדה ערך ריק. עבור קורא IR על המונה מקלידים את השם מהסקריפט, לדוגמה SML.Power_curr. אם יש סיסמת אינטרנט, יש למלא אותה.";
   @override
   String get koppelStapGoodwe =>
-      "כדאי לבקש מהמתקין להפעיל Modbus TCP באפליקציית SEMS+, או להפעיל אותו בעצמך אם אפשר. כאן מקלידים את כתובת ה-IP של הממיר. האפליקציה רק קוראת.";
+      "מפעילים Modbus TCP באפליקציית SEMS+; הממיר צריך להיות מחובר לאינטרנט. אם זה לא מצליח, אפשר לבקש מהמתקין. כאן מקלידים את כתובת ה-IP של הממיר. האפליקציה רק קוראת.";
   @override
   String get koppelStapAnker =>
       "באפליקציית Anker יש להפעיל Modbus TCP בהגדרות לצד שלישי (Three-Party Control). כאן מקלידים את כתובת ה-IP של ה-Solarbank או ה-Smart Meter. עובד עם Solarbank Max, XE ו-4 E5000 Pro, לא עם Solarbank 1, 2 או 3.";

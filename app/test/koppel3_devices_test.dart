@@ -347,7 +347,7 @@ void main() {
         final k = find.byKey(ValueKey('koppel_groep_${g.name}'));
         await toTop(t);
         await t.scrollUntilVisible(k, 100,
-            scrollable: find.byType(Scrollable).first);
+            scrollable: find.byType(Scrollable).first, maxScrolls: 100);
         expect(k, findsOneWidget);
       }
       for (final b in DeviceBrand.values) {
@@ -360,7 +360,7 @@ void main() {
       }
       await t.scrollUntilVisible(
           find.byKey(const ValueKey('koppel_batterij_via')), 100,
-          scrollable: find.byType(Scrollable).first);
+          scrollable: find.byType(Scrollable).first, maxScrolls: 100);
       expect(find.text(S.koppelBatterijViaOmvormer), findsOneWidget);
       expect(DeviceBrand.kostal.group, DeviceKind.inverter);
       expect(DeviceBrand.homewizardV2.group, DeviceKind.p1);

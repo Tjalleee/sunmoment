@@ -45,6 +45,9 @@ enum DeviceProtocol {
   // SMART-GATEWAYS (18 December 2026): the maker's written yes and its
   // local JSON on port 82 (readers/smart_gateways.dart).
   smartGateways('smart_gateways', DeviceKind.p1, 'Smart Gateways'),
+  // ECOTRACKER (25 December 2026): the maker's written yes; local JSON of
+  // everHome's reading head (readers/ecotracker.dart).
+  ecoTracker('ecotracker', DeviceKind.p1, 'EcoTracker'),
   // EVCC (18 December 2026): a home battery through evcc's open state
   // API, port 7070 (readers/evcc.dart).
   evcc('evcc', DeviceKind.battery, 'evcc'),

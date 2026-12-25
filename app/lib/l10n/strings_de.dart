@@ -1783,6 +1783,9 @@ final class StringsDe extends Strings {
   String get koppelStapSmartGateways =>
       "Verbinde das Gateway mit deinem WLAN, wie es die Anleitung von Smart Gateways beschreibt. Gib hier die IP-Adresse des Gateways ein; du findest sie in deinem Router. Die App liest Port 82.";
   @override
+  String get koppelStapEcoTracker =>
+      "Gib hier die IP-Adresse deines EcoTracker ein; du findest sie in deinem Router. Keine Verbindung? Prüfe in der everHome-App, ob Lokaler HTTP-Server eingeschaltet ist.";
+  @override
   String get koppelStapEvcc =>
       "Gib hier die IP-Adresse des Geräts ein, auf dem evcc läuft; du findest sie in deinem Router. Die App liest aus evcc deinen Heimspeicher, deine Module und was deine Wallbox gerade lädt, Port 7070. Sie steuert nichts. Hat evcc einen Netzzähler, liest die App auch, was er misst.";
   @override
@@ -2087,7 +2090,7 @@ final class StringsDe extends Strings {
       "Gib die IP-Adresse deines Tasmota-Geräts ein. Bei einer Steckdose lässt du Messwert leer. Bei einem IR-Lesekopf am Zähler gibst du den Namen aus deinem Skript ein, zum Beispiel SML.Power_curr. Hat es ein Web-Passwort, trag es ein.";
   @override
   String get koppelStapGoodwe =>
-      "Bitte deinen Installateur, Modbus TCP in der SEMS+-App einzuschalten, oder schalte es selbst ein, wenn das bei dir geht. Gib hier die IP-Adresse deines Wechselrichters ein. Die App liest nur.";
+      "Schalte Modbus TCP in der SEMS+-App ein; dein Wechselrichter muss dabei online sein. Klappt das nicht, frag deinen Installateur. Gib hier die IP-Adresse deines Wechselrichters ein. Die App liest nur.";
   @override
   String get koppelStapAnker =>
       "Schalte in der Anker-App bei den Einstellungen für Dritte (Three-Party Control) Modbus TCP ein. Gib hier die IP-Adresse deiner Solarbank oder deines Smart Meter ein. Klappt mit Solarbank Max, XE und 4 E5000 Pro, nicht mit Solarbank 1, 2 oder 3.";

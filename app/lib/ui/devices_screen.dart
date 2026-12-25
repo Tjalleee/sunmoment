@@ -92,6 +92,8 @@ enum DeviceBrand {
   homey(DeviceProtocol.homeyDongle, 'Homey'),
   sparky(DeviceProtocol.sparkyLocal, 'Sparky'),
   smartGateways(DeviceProtocol.smartGateways, 'Smart Gateways'),
+  // ECOTRACKER: everHome's reading head, the maker's yes.
+  ecoTracker(DeviceProtocol.ecoTracker, 'EcoTracker'),
   // EVCC: a home battery through evcc (open source).
   evcc(DeviceProtocol.evcc, 'evcc'),
   // 19 December 2026: IAMMETER, IoTaWatt and ECHONET Lite.
@@ -164,6 +166,7 @@ enum DeviceBrand {
         homey => 'Homey Energy Dongle',
         sparky => 'Chargee Sparky / Flint',
         smartGateways => 'Smart Gateways Smart Meter Gateway',
+        ecoTracker => 'everHome EcoTracker',
         evcc => 'evcc (open source)',
         iammeter => 'IAMMETER WEM3080 / WEM3080T',
         iotawatt => 'IoTaWatt',
@@ -736,7 +739,9 @@ String? deviceFaultText(DeviceBrand b, DeviceException e) {
     case DeviceFault.unknownAnswer
         when (b == DeviceBrand.sessyP1 && detail.startsWith('p1 ')) ||
             (b == DeviceBrand.amsReader && detail == 'meter link') ||
-            ((b == DeviceBrand.youless || b == DeviceBrand.wattwaechter) &&
+            ((b == DeviceBrand.youless ||
+                    b == DeviceBrand.wattwaechter ||
+                    b == DeviceBrand.ecoTracker) &&
                 detail == 'stale'):
       return S.amKoppelGeenMeterData;
     // Home Assistant without grid, panels or battery in its Energy
@@ -1854,6 +1859,7 @@ class _DevicesScreenState extends State<DevicesScreen> {
         DeviceBrand.homey => S.koppelStapHomey,
         DeviceBrand.sparky => S.koppelStapSparky,
         DeviceBrand.smartGateways => S.koppelStapSmartGateways,
+        DeviceBrand.ecoTracker => S.koppelStapEcoTracker,
         DeviceBrand.evcc => S.koppelStapEvcc,
         DeviceBrand.iammeter => S.koppelStapIammeter,
         DeviceBrand.iotawatt => S.koppelStapIotawatt,

@@ -14,7 +14,7 @@
 // [P] "Modbus TCP connection settings": "Port 502"; "Slave ID: Same as the
 //     Modbus RTU slave address; default is 247"; "Noted: When using Modbus
 //     TCP for access, the Modbus TCP function needs to be enabled via
-//     SEMS+." (An installer may have to switch it on.)
+//     SEMS+." (The owner can switch it on; confirmed by the maker, Dec 2026.)
 // [P] §3.1.1: the request carries "The address of first register": the
 //     register numbers below are sent as they are (no −1).
 // [P] §2: a double word is sent in "Two separate forwarding, from the most

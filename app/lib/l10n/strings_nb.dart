@@ -1751,6 +1751,9 @@ final class StringsNb extends Strings {
   String get koppelStapSmartGateways =>
       "Koble gatewayen til wifi-en din slik bruksanvisningen fra Smart Gateways sier. Skriv inn gatewayens IP-adresse her; du finner den i ruteren din. Appen leser port 82.";
   @override
+  String get koppelStapEcoTracker =>
+      "Skriv inn IP-adressen til EcoTracker-en din her; du finner den i ruteren din. Ingen forbindelse? Sjekk i everHome-appen om Lokaler HTTP-Server er slått på.";
+  @override
   String get koppelStapEvcc =>
       "Skriv inn IP-adressen til enheten som evcc kjører på; du finner den i ruteren. Appen leser hjemmebatteriet ditt, panelene dine og hva laderen din lader nå fra evcc, port 7070. Den styrer ingenting. Har evcc en nettmåler, leser appen også det den måler.";
   @override
@@ -2055,7 +2058,7 @@ final class StringsNb extends Strings {
       "Skriv inn IP-adressen til Tasmota-enheten. For en smartplugg lar du Måleverdi stå tom. For en IR-leser på måleren skriver du navnet fra skriptet ditt, for eksempel SML.Power_curr. Har den et webpassord, fyll det inn.";
   @override
   String get koppelStapGoodwe =>
-      "Be installatøren din slå på Modbus TCP i SEMS+-appen, eller slå det på selv hvis du kan. Skriv inn IP-adressen til vekselretteren her. Appen leser bare.";
+      "Slå på Modbus TCP i SEMS+-appen; vekselretteren må være på nett. Går det ikke, spør installatøren din. Skriv inn IP-adressen til vekselretteren her. Appen leser bare.";
   @override
   String get koppelStapAnker =>
       "Slå på Modbus TCP i Anker-appen under innstillingene for tredjeparter (Three-Party Control). Skriv inn IP-adressen til Solarbank eller Smart Meter her. Virker med Solarbank Max, XE og 4 E5000 Pro, ikke med Solarbank 1, 2 eller 3.";

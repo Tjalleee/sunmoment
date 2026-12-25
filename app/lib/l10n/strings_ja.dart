@@ -1698,6 +1698,9 @@ class StringsJa extends Strings {
   String get koppelStapSmartGateways =>
       "Smart Gatewaysの説明書のとおりにゲートウェイをWi-Fiにつないでください。ゲートウェイのIPアドレスをここに入力します。IPアドレスはルーターで確認できます。アプリはポート82を読み取ります。";
   @override
+  String get koppelStapEcoTracker =>
+      "EcoTrackerのIPアドレスをここに入力します。IPアドレスはルーターで確認できます。つながらない場合は、everHomeアプリでLokaler HTTP-Serverがオンになっているか確認してください。";
+  @override
   String get koppelStapEvcc =>
       "evccが動いている機器のIPアドレスをここに入力してください。ルーターで確認できます。アプリはevccから、家庭用蓄電池、ソーラーパネル、充電器が今充電している電力を読み取ります（ポート7070）。何も操作しません。evccに系統メーターがあれば、その計測値も読み取ります。";
   @override
@@ -2002,7 +2005,7 @@ class StringsJa extends Strings {
       "TasmotaデバイスのIPアドレスを入力してください。スマートプラグの場合、測定値は空欄のままにします。メーターのIRリーダーの場合は、スクリプトにある名前を入力します（例：SML.Power_curr）。Webパスワードがあれば入力してください。";
   @override
   String get koppelStapGoodwe =>
-      "SEMS+アプリでModbus TCPをオンにするよう施工業者に頼むか、できる場合はご自身でオンにしてください。ここにパワコンのIPアドレスを入力します。アプリは読み取るだけです。";
+      "SEMS+アプリでModbus TCPをオンにしてください。パワコンがインターネットにつながっている必要があります。うまくいかないときは施工業者に頼んでください。ここにパワコンのIPアドレスを入力します。アプリは読み取るだけです。";
   @override
   String get koppelStapAnker =>
       "Ankerアプリのサードパーティ設定（Three-Party Control）でModbus TCPをオンにしてください。ここにSolarbankまたはSmart MeterのIPアドレスを入力します。Solarbank Max、XE、4 E5000 Proで使えます。Solarbank 1、2、3では使えません。";
