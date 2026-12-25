@@ -100,6 +100,14 @@ const _explainEn = {
 /// update 4: was test/faq_test, which does not exist).
 const faqNettingIndex = 4;
 
+/// Where "My panels yield too little" stands in each list (the same place
+/// in every language): the yield watchdog opens it when the panels lag.
+const faqLowYieldIndex = 19;
+
+/// The question about panels that lag, as the app shows it.
+String faqLowYieldQuestion() =>
+    (faqByLanguage[appLanguage.value] ?? faqEn)[faqLowYieldIndex].$1;
+
 /// Whether [language] reads the English list (no own help page).
 bool faqInEnglish(AppLanguage language) =>
     !faqByLanguage.containsKey(language);
@@ -202,7 +210,11 @@ String faqLinkUrl(String target) =>
 class FaqScreen extends StatefulWidget {
   /// The home's country (batch UI, P019-3), null when not known.
   final Country? country;
-  const FaqScreen({super.key, this.country});
+
+  /// What is searched when the page opens: a question's own words open
+  /// its answer at once.
+  final String query;
+  const FaqScreen({super.key, this.country, this.query = ''});
 
   @override
   State<FaqScreen> createState() => _FaqScreenState();
@@ -237,7 +249,7 @@ bool faqMatchesWords(String text, List<String> words) {
 final _faqFolded = <String, String>{};
 
 class _FaqScreenState extends State<FaqScreen> {
-  final _query = TextEditingController();
+  late final _query = TextEditingController(text: widget.query);
 
   /// Group AL (round 7): each question's fold, by its place in the whole
   /// list, so a search with one hit can open that answer.

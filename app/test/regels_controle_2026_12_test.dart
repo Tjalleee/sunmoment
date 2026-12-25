@@ -8,12 +8,12 @@ import 'package:sunmoment/data/regelboek_gen.dart';
 
 void main() {
   group('rules check of 6 December 2026', () {
-    test('Hawaii: the amount ends with 2026', () {
+    test('Hawaii: the amount ends with March 2027', () {
       // R2 (round 4): Luxembourg has a successor since 22 December 2026
       // (gap-lu-2027, extra_v4r2_regels_2027_test.dart).
       for (final w in ['US-HI']) {
-        expect(savingsRuleAt(w, '2026-12-31'), isNotNull, reason: w);
-        expect(savingsRuleAt(w, '2027-01-01'), isNull, reason: w);
+        expect(savingsRuleAt(w, '2027-03-31'), isNotNull, reason: w);
+        expect(savingsRuleAt(w, '2027-04-01'), isNull, reason: w);
       }
     });
 

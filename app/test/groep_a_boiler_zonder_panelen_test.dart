@@ -88,7 +88,8 @@ void main() {
     test('never before now, and within 24 hours', () {
       final slots = _hours(t0, [
         1, 1, // over at "now" below
-        for (var i = 0; i < 30; i++) i == 26 || i == 27 ? 0.5 : 20.0,
+        for (var i = 0; i < 30; i++)
+          i == 26 || i == 27 ? 0.5 : i == 9 || i == 10 ? 15.0 : 20.0,
       ]);
       final now = t0.add(const Duration(hours: 2));
       final w = boilerCheapWindow(
@@ -287,6 +288,60 @@ void main() {
         await open(t, s);
         expect(
           find.text(S.boilerZonderPanelenVenster('13:00–15:00')),
+          findsOneWidget,
+        );
+        expect(find.text(S.boilerVoetZonderPanelen), findsOneWidget);
+      }),
+    );
+
+    testWidgets(
+      'no panels, hourly prices: tomorrow midday is named as tomorrow',
+      (t) => atRoofTime(19, 0, date: DateTime(2026, 12, 24), () async {
+        // Both days: 13:00-15:00 cheapest; today's is over.
+        final means = [
+          for (var h = 0; h < 24; h++)
+            h == 13 || h == 14
+                ? 20.0
+                : h >= 17 && h <= 20
+                ? 180.0
+                : 90.0,
+        ];
+        String file(int day) => jsonEncode({
+          'v': 1,
+          'zone': 'DE',
+          'day': '2026-12-$day',
+          'start': placeToUtc(DateTime(2026, 12, day)).toIso8601String(),
+          'step': 15,
+          'p': [for (final m in means) ...List.filled(4, m)],
+        });
+        final oldUrl = priceFilesUrl, oldClient = priceHttpClient;
+        addTearDown(() {
+          priceFilesUrl = oldUrl;
+          priceHttpClient = oldClient;
+        });
+        priceFilesUrl = 'https://cdn.example';
+        priceHttpClient = () => MockClient(
+          (req) async => switch (req.url.pathSegments.last) {
+            '2026-12-24.json' => http.Response(file(24), 200),
+            '2026-12-25.json' => http.Response(file(25), 200),
+            _ => http.Response('', 404),
+          },
+        );
+        // Germany: a zone whose hourly prices the app has.
+        final s = Settings(
+          country: Country.de,
+          language: AppLanguage.nl,
+          placeName: 'Frankfurt am Main',
+          lat: 50.1,
+          lon: 8.7,
+          hasPanels: false,
+          panels: 0,
+          applianceIds: {'wasmachine'},
+          boiler: BoilerKind.electric,
+        )..dynamicContract = true;
+        await open(t, s);
+        expect(
+          find.text(S.boilerZonderPanelenVenster('morgen 13:00–15:00')),
           findsOneWidget,
         );
         expect(find.text(S.boilerVoetZonderPanelen), findsOneWidget);

@@ -357,15 +357,16 @@ String _plannedText(Diagnostics d) {
   final s = d.settings;
   final now = placeNow();
   final today = DateTime(now.year, now.month, now.day);
+  // Before the pause: resuming brings no messages without the full version.
+  if (d.unlocked == false) {
+    return (text: S.meldingenVolledig, fix: null, battery: false);
+  }
   final quiet = s == null || !messagesOn(s) ? null : quietThrough(s, today);
   if (quiet != null) {
     return (
         text: S.pauzeCheck(S.datumMetDag(quiet)),
         fix: NotificationFix.resume,
         battery: false);
-  }
-  if (d.unlocked == false) {
-    return (text: S.meldingenVolledig, fix: null, battery: false);
   }
   // C40 (update 1, u1house): "off" only when the evening message is off
   // too; an evening-only home goes on to the permission, the zone and

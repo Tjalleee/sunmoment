@@ -228,7 +228,12 @@ class _FlexCardState extends State<FlexCard> {
             : notice
                 ? S.boilerKlokNu(from, to, clockChanged: clockChanged)
                 : S.boilerKlok(from, to);
-        if (data.hasForecast && !widget.typical) {
+        // Today only until the block is over: later the card does not
+        // know the car's window any more and could say another thing.
+        final blockOver = data.day == today &&
+            !utcNow().isBefore(placeDateUtc(
+                today.year, today.month, today.day, clock.toHour));
+        if (data.hasForecast && !widget.typical && !blockOver) {
           // Group Q (round 4): the car weighted by how much of a step
           // its window covers ([residualAfterCar]), as the second car;
           // a window from 10:30 left the boiler the car's half hour.
@@ -292,7 +297,15 @@ class _FlexCardState extends State<FlexCard> {
                 busy: carBusyFor(settings, data.plan, data.day,
                     steps: data.steps, acKw: data.acKw)) ==
             null) {
-      final one = data.evOnePhase;
+      // The second car's window takes that same sun: then not both.
+      final second = settings.car2HomeOn(data.day) ? data.ev2 : null;
+      final alone = data.evOnePhase;
+      final one = alone != null &&
+              second != null &&
+              second.fromUtc.isBefore(alone.toUtc) &&
+              second.toUtc.isAfter(alone.fromUtc)
+          ? null
+          : alone;
       phases = [
         S.autoTeWeinig3Fasen(
             // Group AF (round 6): at the voltage [evAdvice] counts with.
@@ -336,7 +349,8 @@ class _FlexCardState extends State<FlexCard> {
         // With the charging losses and the country's voltage, as the
         // car's price line counts ([evKwhIn], [evChargeKw]).
         final intoCar = evKwhIn(ev.toUtc.difference(ev.fromUtc),
-            evChargeKw(settings.evLoadPhases, ev.amps!, cc: settings.placeCc));
+            evChargeKw(settings.evLoadPhases, ev.amps!,
+                cc: settings.placeCc, maxAmps: ev.maxAmps));
         final rest = want == null
             ? 0.0
             : want -
@@ -543,7 +557,9 @@ bool evPlugInTooSmall(Settings s) {
   return s.plugInSolar &&
       phases > 0 &&
       s.plugInCapWatts <
-          evChargeKw(phases, s.evMinAmpsUsed, cc: s.placeCc) * 1000;
+          evChargeKw(phases, s.evMinAmpsUsed,
+                  cc: s.placeCc, maxAmps: s.evLoadAmps) *
+              1000;
 }
 
 /// P007-3: when an electric boiler should warm up without enough sun.

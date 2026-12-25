@@ -396,6 +396,10 @@ enum FactKind {
   /// Feed-in costs may be charged; on the bill per kWh fed in.
   feedInCosts,
 
+  /// The supplier may (need not) prevent energy tax twice on power a home
+  /// battery stores and feeds back (Netherlands, from 2027).
+  batteryTax,
+
   /// Large retailers must offer a time-varying price plan to homes with
   /// a smart meter (New Zealand, Electricity Authority).
   timeVaryingOffer,
@@ -641,13 +645,49 @@ class TariffRule {
 
   /// u1price (C42): the summary of the cheap hours on [day] (a
   /// [ruleDay]): the period's own when it has one, else [cheapHours].
+  /// Where the hours of a workday differ per season, those of [day]'s
+  /// month: the summary then only holds what is cheap all year.
   String cheapHoursOn(String day) {
     for (final p in periods) {
       if (p.from != null && day.compareTo(p.from!) < 0) continue;
       if (p.until != null && day.compareTo(p.until!) > 0) continue;
-      return p.cheapHours ?? cheapHours;
+      return _seasonHours(p, day) ?? p.cheapHours ?? cheapHours;
     }
     return cheapHours;
+  }
+
+  /// The cheap hours of a workday in [day]'s month ("02:00–04:00,
+  /// 11:00–15:00"), or null where [p] has one set
+  /// of hours for all months, or no dear hour in this one.
+  static String? _seasonHours(TariffPeriod p, String day) {
+    final month = int.parse(day.substring(5, 7));
+    TariffRow? row;
+    for (final r in p.rows) {
+      if (!r.days.contains('weekday') && !r.days.contains('all')) continue;
+      final m = r.months;
+      if (m != null && !m.contains(month)) continue;
+      row = r;
+      break;
+    }
+    if (row == null || row.months == null) return null;
+    final cheap = List.filled(24 * 60, row.orElse.cheap);
+    for (final h in row.hours) {
+      cheap.fillRange(h.fromMin, h.toMin, h.band.cheap);
+    }
+    if (!cheap.contains(true) || !cheap.contains(false)) return null;
+    String hm(int m) => '${'${m ~/ 60}'.padLeft(2, '0')}:'
+        '${'${m % 60}'.padLeft(2, '0')}';
+    final out = <String>[];
+    for (var i = 0; i < cheap.length; i++) {
+      // A stretch starts here: cheap, and dear the minute before.
+      if (!cheap[i] || cheap[(i - 1) % cheap.length]) continue;
+      var end = i;
+      while (cheap[end % cheap.length]) {
+        end++;
+      }
+      out.add('${hm(i)}–${hm(end % cheap.length)}');
+    }
+    return out.join(', ');
   }
 
   /// The price of [b] at [w], or null without one.

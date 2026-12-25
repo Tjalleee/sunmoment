@@ -82,7 +82,7 @@
   "@bewaarVoor": {
     "x-dart-only": true,
     "x-dart-reason": "parameter isTomorrow (bool), onzeker (bool)",
-    "x-dart": "String bewaarVoor({\n    required int weekday,\n    required bool isTomorrow,\n    required String venster,\n    required bool onzeker,\n  }) =>\n      'Nechte praní na ${isTomorrow ? 'zítřek' : _denAkuzativ[weekday - 1]}: '\n      'tehdy bude víc slunce, kolem $venster '\n      '(${onzeker ? 'zatím nejisté' : 'odhad'}).';"
+    "x-dart": "String bewaarVoor({\n    required int weekday,\n    required bool isTomorrow,\n    required String venster,\n    required bool onzeker,\n  }) =>\n      'Nechte praní na ${isTomorrow ? 'zítřek' : _denAkuzativ[weekday - 1]}: '\n      'to bude víc slunce, kolem $venster '\n      '(${onzeker ? 'zatím nejisté' : 'odhad'}).';"
   },
   "besteKans": "",
   "@besteKans": {
@@ -745,8 +745,8 @@
   "grootVraag": "",
   "@grootVraag": {
     "x-dart-only": true,
-    "x-dart-reason": "parameter boiler (bool)",
-    "x-dart": "String grootVraag({required bool boiler}) => boiler\n      ? 'Nabíjíte doma elektromobil, nebo máte bojler? Spotřebují hodně elektřiny. Aplikace je pak naplánuje také podle vašeho slunce.'\n      : 'Nabíjíte doma elektromobil? Aplikace vám pak řekne i to, kdy je nabíjení nejlevnější.';"
+    "x-dart-reason": "parameter boiler (bool), panels (bool)",
+    "x-dart": "String grootVraag({required bool boiler, bool panels = true}) => boiler && !panels\n      ? 'Nabíjíte doma elektromobil, nebo máte bojler? Spotřebují hodně elektřiny. Aplikace vám pak řekne i nejlevnější hodiny pro ně.'\n      : boiler\n      ? 'Nabíjíte doma elektromobil, nebo máte bojler? Spotřebují hodně elektřiny. Aplikace je pak naplánuje také podle vašeho slunce.'\n      : 'Nabíjíte doma elektromobil? Aplikace vám pak řekne i to, kdy je nabíjení nejlevnější.';"
   },
   "grootTijdschakelaar": "Čas nastavíte jednou. Pak platí na několik příštích týdnů.",
   "kanAltijdBij": "",
@@ -791,7 +791,7 @@
   },
   "deMeestalNl": "V Nizozemsku tomu tak pak většinou je také.",
   "deMeestalBe": "V Belgii tomu tak pak většinou je také.",
-  "deAdviesDynamisch": "S dynamickou smlouvou tehdy raději nedodávejte do sítě. Případně vypněte střídač v jeho aplikaci. Velké spotřebiče pouštějte v těchto hodinách.",
+  "deAdviesDynamisch": "S dynamickou smlouvou v tu dobu raději nedodávejte do sítě. Případně vypněte střídač v jeho aplikaci. Velké spotřebiče pouštějte v těchto hodinách.",
   "deAdviesVast": "S pevnou cenou nebo net meteringem nemusíte nic dělat. Prostě využívejte vlastní solární elektřinu.",
   "deGoedkoopst": "Podle německé ceny jsou tři nejlevnější hodiny {uren}. Většinou jsou nejlevnější i pro vás.",
   "deBron": "Podle německé burzovní ceny, ne vaší vlastní ceny. Zdroj: Energinet (energidataservice.dk).",
@@ -799,8 +799,8 @@
   "deKanOokAt": "V Rakousku může burzovní cena pak také klesnout pod nulu.",
   "deKanOokCh": "Ve Švýcarsku může burzovní cena pak také klesnout pod nulu.",
   "deKanOokCz": "V Česku může burzovní cena pak také klesnout pod nulu.",
-  "de51Nieuw": "Novější instalace v těchto hodinách možná nedostanou žádnou platbu za elektřinu dodanou do sítě. Spotřebujte nebo uložte tehdy vlastní solární elektřinu.",
-  "de51Mogelijk": "Je vaše instalace v provozu od 25. února 2025? Pak v těchto hodinách možná nedostanete žádnou platbu za elektřinu dodanou do sítě. Spotřebujte nebo uložte tehdy vlastní solární elektřinu.",
+  "de51Nieuw": "Novější instalace v těchto hodinách možná nedostanou žádnou platbu za elektřinu dodanou do sítě. Spotřebujte nebo uložte v tu dobu vlastní solární elektřinu.",
+  "de51Mogelijk": "Je vaše instalace v provozu od 25. února 2025? Pak v těchto hodinách možná nedostanete žádnou platbu za elektřinu dodanou do sítě. Spotřebujte nebo uložte v tu dobu vlastní solární elektřinu.",
   "deNieuwVraag": "Instalace v provozu od 25. února 2025",
   "deNieuwUitleg": "Pak v hodinách s burzovní cenou pod nulou možná nedostanete žádnou platbu za elektřinu dodanou do sítě.",
   "de60Voorstel": "Návrh: 60 % výkonu, {watt}. Nové instalace bez chytrého měřiče často nesmějí dodávat víc. Změňte to, pokud je to u vás jinak.",
@@ -918,7 +918,7 @@
   "@wachtVoor": {
     "x-dart-only": true,
     "x-dart-reason": "parameter isTomorrow (bool), onzeker (bool)",
-    "x-dart": "String wachtVoor({\n    required int weekday,\n    required bool isTomorrow,\n    required String venster,\n    required bool onzeker,\n  }) =>\n      'Nechte spotřebiče na ${isTomorrow ? 'zítřek' : _denAkuzativ[weekday - 1]}: '\n      'tehdy bude víc slunce, kolem $venster '\n      '(${onzeker ? 'zatím nejisté' : 'odhad'}).';"
+    "x-dart": "String wachtVoor({\n    required int weekday,\n    required bool isTomorrow,\n    required String venster,\n    required bool onzeker,\n  }) =>\n      'Nechte spotřebiče na ${isTomorrow ? 'zítřek' : _denAkuzativ[weekday - 1]}: '\n      'to bude víc slunce, kolem $venster '\n      '(${onzeker ? 'zatím nejisté' : 'odhad'}).';"
   },
   "besteKansApparaten": "",
   "@besteKansApparaten": {
@@ -1096,6 +1096,8 @@
     "x-dart": "String uitnodigingBericht(String code) =>\n      '$uitnodigingGeldig ${huisBericht(code)}';",
     "x-inherited": true
   },
+  "koppelShellyKanalen": "Sečíst všechny kanály",
+  "koppelShellyKanalenHulp": "Váš Shelly má více kanálů. Měří dohromady celý dům? Zapněte to. Měří některý kanál jen panely nebo jeden spotřebič? Nechte to vypnuté.",
   "koppelTekenOm": "Prohodit plus a minus",
   "koopAccountApple": "Nákup patří k vašemu účtu Apple. Další člen domácnosti s vlastním účtem si kupuje sám.",
   "koopAccountGoogle": "Nákup patří k vašemu účtu Google. Další člen domácnosti s vlastním účtem si kupuje sám.",
@@ -1230,10 +1232,10 @@
   "koppelGroepLaadpaalUitleg": "Řekne aplikaci, zda se vaše auto právě nabíjí.",
   "koppelZoekMerk": "Hledat značku",
   "koppelZoekGeen": "Žádná značka nenalezena.",
-  "koppelZoekViaHub": "Vaše značka tu není? Pokud používáte evcc nebo Home Assistant, připojte raději to: čtou mnoho dalších značek.",
+  "koppelZoekViaHub": "Vaše značka tu není? Pokud používáte evcc nebo Home Assistant, propojte raději to: čtou mnoho dalších značek.",
   "koppelGHomeWizardVraag": "Máte elektroměr HomeWizard nebo Energy Socket?",
-  "koppelGHomeWizardUitleg": "Aplikace neumí přímo číst zařízení HomeWizard. Čtete už svůj HomeWizard ve vlastním Home Assistantu nebo evcc? Pak připojte to: aplikace tam čte váš elektroměr.",
-  "koppelGHomeWizardAndere": "Nebo připojte jinou čtečku P1, kterou aplikace zná:",
+  "koppelGHomeWizardUitleg": "Aplikace neumí přímo číst zařízení HomeWizard. Čtete už svůj HomeWizard ve vlastním Home Assistantu nebo evcc? Pak propojte to: aplikace tam čte váš elektroměr.",
+  "koppelGHomeWizardAndere": "Nebo propojte jinou čtečku P1, kterou aplikace zná:",
   "koppelKlaarToken": "Připravte si: IP adresu a token.",
   "koppelKlaarWachtwoord": "Připravte si: IP adresu a heslo.",
   "koppelKlaarLogin": "Připravte si: IP adresu, uživatelské jméno a heslo.",
@@ -1267,7 +1269,7 @@
   "koppelLabelPass": "Pass (štítek)",
   "koppelDrukKnoppen": "Teď na bráně stiskněte současně na 1 sekundu tlačítka WLAN a Wireless. Aplikace čeká.",
   "koppelKnoppenTeLaat": "Tlačítka nebyla stisknuta. Klepněte znovu na Vyzkoušet.",
-  "koppelCertAnders": "Toto zařízení ukazuje jiný certifikát než poprvé. Proto se s ním aplikace nespojí. Vyměnili jste zařízení? Odpojte ho a připojte znovu.",
+  "koppelCertAnders": "Toto zařízení ukazuje jiný certifikát než poprvé. Proto se s ním aplikace nespojí. Vyměnili jste zařízení? Odpojte ho a propojte znovu.",
   "koppelGroepWarmtepomp": "Tepelné čerpadlo",
   "koppelGroepWarmtepompUitleg": "Řekne aplikaci, kolik teď vaše tepelné čerpadlo odebírá a jak teplý je váš bojler.",
   "koppelGeluktWarmtepomp": "Hotovo: vaše tepelné čerpadlo teď odebírá {kw} kW.",
@@ -1290,18 +1292,18 @@
   "koppelViaInternetKort": "přes internet",
   "koppelCloudSleutelIntrekken": "Klíč byl z tohoto telefonu smazán. Smažte ho také ve svém účtu u {merk}.",
   "koppelOntkoppelVraag": "Odpojit?",
-  "koppelOntkoppelUitleg": "Aplikace přestane číst a smaže klíč nebo heslo z tohoto telefonu. Později můžete znovu připojit.",
-  "koppelOntkoppelUitlegZonderSleutel": "Aplikace přestane číst. Později můžete znovu připojit.",
+  "koppelOntkoppelUitleg": "Aplikace přestane číst a smaže klíč nebo heslo z tohoto telefonu. Později můžete znovu propojit.",
+  "koppelOntkoppelUitlegZonderSleutel": "Aplikace přestane číst. Později můžete znovu propojit.",
   "koppelToonSleutel": "Zobrazit text",
   "koppelVerbergSleutel": "Skrýt text",
   "koppelOpslaanVraag": "Test se povedl. Chcete toto zařízení uložit, než se vrátíte?",
-  "koppelGekoppeld": "Připojeno: {label}. Aplikace teď ukazuje vaše skutečná měření.",
+  "koppelGekoppeld": "Propojeno: {label}. Aplikace teď ukazuje vaše skutečná měření.",
   "koppelTestBezig": "Zkouším…",
   "koppelNietOpIphone": "Tato značka zatím na iPhonu nefunguje. Aplikace ji tu nečte.",
-  "koppelIntroCloud": "Připojte elektroměr, střídač, baterii, nabíječku auta nebo tepelné čerpadlo. Pak aplikace ukáže, kolik teď opravdu vyrábíte a spotřebováváte. Aplikace jen čte: většinu značek ve vaší vlastní wifi, několik přes internet s vaším vlastním klíčem.",
+  "koppelIntroCloud": "Propojte elektroměr, střídač, baterii, nabíječku auta nebo tepelné čerpadlo. Pak aplikace ukáže, kolik teď opravdu vyrábíte a spotřebováváte. Aplikace jen čte: většinu značek ve vaší vlastní wifi, několik přes internet s vaším vlastním klíčem.",
   "koppelProefUitlegCloud": "Novinka: aplikace jen čte, ve vaší vlastní wifi nebo přes internet s vaším vlastním klíčem. Zpráva z testu nám pomůže.",
   "koppelSerienummerKort": "Napište celé sériové číslo svého PVS, jak je na štítku.",
-  "koppelGekoppeldKort": "připojeno",
+  "koppelGekoppeldKort": "propojeno",
   "koppelGeluktWatt": "Hotovo: elektroměr teď ukazuje {w} W.",
   "koppelZoekAantal": "Nalezené značky: {n}",
   "koppelCloudNietBereikbaar": "Server značky teď neodpovídá. Máte internet? Zkuste to znovu za pár minut.",
@@ -1327,7 +1329,7 @@
   "@prijsEigenNegatief": {
     "x-dart-only": true,
     "x-dart-reason": "parameter isToday (bool)",
-    "x-dart": "String prijsEigenNegatief(String van, String tot, {required bool isToday}) =>\n      \"Vaše vlastní cena je ${isToday ? \"dnes\" : \"zítra\"} od $van do $tot pod nulou: za elektřinu, kterou tehdy spotřebujete, dostanete zaplaceno. Co stejně musí běžet: tehdy.\";"
+    "x-dart": "String prijsEigenNegatief(String van, String tot, {required bool isToday}) =>\n      \"Vaše vlastní cena je ${isToday ? \"dnes\" : \"zítra\"} od $van do $tot pod nulou: za elektřinu, kterou v tu dobu spotřebujete, dostanete zaplaceno. Co stejně musí běžet, zapněte v tu dobu.\";"
   },
   "prijsEigenNegatiefNu": "Vaše vlastní cena je teď pod nulou, do {tot}: za elektřinu, kterou spotřebujete, dostanete zaplaceno. Co stejně musí běžet: teď.",
   "eigenPrijsBekendTot": "Vaše ceny jsou známé do: {moment}.",
@@ -1653,7 +1655,7 @@
   "terugleverenLevertNiets": "Tady za elektřinu dodanou do sítě nedostanete nic. Každá kWh, kterou spotřebujete sami, ušetří plnou cenu elektřiny.",
   "terugleverenMinder": "Tady za elektřinu dodanou do sítě dostanete méně, než stojí elektřina ze sítě. Vlastní spotřeba se tedy vyplatí.",
   "terugkoopEigen": "Zde je výkupní cena za elektřinu dodanou do sítě ve vaší vlastní smlouvě s dodavatelem. Zadejte ji u svých cen a aplikace ukáže, co přináší vlastní spotřeba.",
-  "regelPiekNetbedrijf": "Část poplatku za síť závisí na tom, kolik elektřiny odebíráte najednou. Jak se to měří, určuje váš distributor. Mnoho velkých spotřebičů najednou ho obvykle zvyšuje.",
+  "regelPiekNetbedrijf": "Část poplatku za síť závisí na tom, kolik elektřiny odebíráte najednou. Jak se to měří, určuje váš provozovatel sítě. Mnoho velkých spotřebičů najednou ho obvykle zvyšuje.",
   "regelPiekBlokken": "Část poplatku za síť závisí na sjednaném příkonu v každém časovém bloku. Je to průměr vašich pěti nejvyšších čtvrthodin v každém bloku, měřený od října do září. Nad ním platíte příplatek za překročení. Mnoho velkých spotřebičů najednou ho zvyšuje. O změnu sjednaného příkonu můžete požádat provozovatele sítě.",
   "piekNotitieAlgemeen": "Jeden po druhém, ne najednou: tak zůstane vaše nejvyšší spotřeba nízká, a s ní i část poplatku za síť.",
   "gratisTot24Kwh": "V těchto hodinách je zdarma nejvýše 24 kWh denně. Nad tento limit platíte nejnižší sazbu z ostatních hodin. Podívejte se do smlouvy.",
@@ -1784,7 +1786,7 @@
     "x-dart-reason": "parameter isToday (bool)",
     "x-dart": "String prijsVlak({required bool isToday}) =>\n      \"${isToday ? 'Dnes' : 'Zítra'} na denní době skoro nezáleží.\";"
   },
-  "prijsNegatiefZon": "Mezi {van} a {tot} vás dodávka do sítě stojí peníze. Spotřebujte tehdy co nejvíc sami.",
+  "prijsNegatiefZon": "Mezi {van} a {tot} vás dodávka do sítě stojí peníze. Spotřebujte v tu dobu co nejvíc sami.",
   "uurWilIk": "Dejte nám vědět, že to chcete",
   "contractCheckAuto": "Auto se nepočítá. U vás nejspíš dělá největší rozdíl.",
   "contractCheckGroot": "Domácí baterie a tepelné čerpadlo se nepočítají. Výsledek platí jen pro pračku, myčku a sušičku.",
@@ -1798,7 +1800,7 @@
   "exportPerUur": "Za elektřinu dodanou do sítě dostávám každou hodinu jinou cenu",
   "exportPerUurUitleg": "Aplikace pak počítá po hodinách s burzovní cenou. Poplatky ani přirážky vašeho dodavatele aplikace nezná: částka je odhad. Dostáváte za dodanou elektřinu pevnou cenu? Pak to nechte vypnuté.",
   "uurTerugGeenBedrag": "Za elektřinu dodanou do sítě dostáváte každou hodinu jinou cenu. Aplikace umí částku spočítat jen pro dnešek, s dnešními cenami a vaší vlastní cenou za kWh. Proto tu vidíte kWh a ne částku.",
-  "somUurTerug": "Za elektřinu dodanou do sítě dostáváte každou hodinu jinou cenu. Aplikace porovnává s běžnou denní dobou: vaše vlastní cena v průměru za den minus burzovní cena ve slunečných hodinách, vážená podle toho, kolik je tehdy slunce. Dnes je to {gap} na kWh. Poplatek za přetoky u vašeho dodavatele aplikace nezná.",
+  "somUurTerug": "Za elektřinu dodanou do sítě dostáváte každou hodinu jinou cenu. Aplikace porovnává s běžnou denní dobou: vaše vlastní cena v průměru za den minus burzovní cena ve slunečných hodinách, vážená podle toho, kolik je v nich slunce. Dnes je to {gap} na kWh. Poplatek za přetoky u vašeho dodavatele aplikace nezná.",
   "tariefKostenHoe": "Jak platíte poplatek za přetoky?",
   "tariefKostenPerKwh": "Za kWh",
   "tariefKostenVast": "Pevná částka za měsíc nebo pásmo",
@@ -2142,7 +2144,7 @@
     "x-dart": "String get nieuwGrafiekenPrijzen =>\n      \"Nově pod „$meerKnop“: $grafiekTitel. Tam uvidíte dnešní ceny elektřiny a zítřejší, jakmile budou známé.\";"
   },
   "nieuwHuisgenoten": "Domácnost teď propojíte pozvánkou, která platí 10 minut. Telefon, který už je propojený, nový telefon schválí. Pak sdílíte i propojená zařízení a to, co měří.",
-  "nieuwSleutels": "Novinka: klíče zařízení můžou jít do zálohy, zašifrované heslovou frází, kterou znáte jen vy. Pak nemusíte na novém telefonu svá zařízení znovu připojovat.",
+  "nieuwSleutels": "Novinka: klíče zařízení můžou jít do zálohy, zašifrované heslovou frází, kterou znáte jen vy. Pak nemusíte na novém telefonu svá zařízení znovu propojovat.",
   "nieuwJapan": "",
   "@nieuwJapan": {
     "x-dart-only": true,
@@ -2378,6 +2380,7 @@
   },
   "wegTerug": "Jsem zpět",
   "wegWidget": "Jste pryč",
+  "wegWidgetMorgen": "Zítra jste pryč",
   "dakPlatLiggend": "",
   "@dakPlatLiggend": {
     "x-dart-only": true,
@@ -2652,6 +2655,7 @@
     "x-dart-reason": "parameter kwh (String?)",
     "x-dart": "String autoGoedkoop(String from, String to, {String? kwh}) =>\n      kwh == null\n          ? 'Auto: nabíjejte od $from do $to. Tehdy je elektřina nejlevnější.'\n          : 'Auto: nabíjejte od $from do $to ($kwh\\u00A0kWh). Tehdy je elektřina nejlevnější.';"
   },
+  "autoGoedkoopTeKort": "Auto: nabíjejte od {from} do {to} ({kwh} kWh). Jen v levných hodinách se to nestihne.",
   "autoTeKort": "Auto: do {to} není dost času na {kwh} kWh. Nabíjejte od {from} do {to}.",
   "autoTeKortPast": "Za tu dobu se vejde zhruba {fits} kWh. Chcete víc? V části {waar} posuňte čas, kdy má být auto nabité, na později.",
   "autoZelfZetten": "Aplikace sama nabíjení nespustí. Nastavte tento čas v aplikaci auta nebo na nabíječce.",
@@ -2793,10 +2797,10 @@
   "@prijsKansNegatief": {
     "x-dart-only": true,
     "x-dart-reason": "parameter isToday (bool)",
-    "x-dart": "String prijsKansNegatief(String van, String tot, {required bool isToday}) =>\n      \"${isToday ? \"Dnes\" : \"Zítra\"} od $van do $tot může být cena záporná. Je to odhad, takže to není jisté. Co stejně musí běžet: tehdy.\";"
+    "x-dart": "String prijsKansNegatief(String van, String tot, {required bool isToday}) =>\n      \"${isToday ? \"Dnes\" : \"Zítra\"} od $van do $tot může být cena záporná. Je to odhad, takže to není jisté. Co stejně musí běžet, zapněte v tu dobu.\";"
   },
   "prijsKansNegatiefNu": "Cena teď může být záporná, do {tot}. Je to odhad, takže to není jisté. Co stejně musí běžet: teď.",
-  "prijsKansNegatiefZon": "Mezi {van} a {tot} může být cena záporná: dodávka do sítě vás pak může stát peníze. Spotřebujte tehdy co nejvíc sami.",
+  "prijsKansNegatiefZon": "Mezi {van} a {tot} může být cena záporná: dodávka do sítě vás pak může stát peníze. Spotřebujte v tu dobu co nejvíc sami.",
   "schattingBeurt": "Odhadovaná cena během cyklu: průměrně {prijs} za kWh, pravděpodobně mezi {lo} a {hi}. V běžnou dobu ({van}–{tot}) toho dne: průměrně {gewoon}. Odhad, ne burzovní cena.",
   "beursBeurt": "Burzovní cena během cyklu: průměrně {prijs} za kWh. V běžnou dobu ({van}–{tot}) toho dne: průměrně {gewoon}.",
   "beursZonder": "",
@@ -3267,7 +3271,7 @@
   "@prijsNegatief": {
     "x-dart-only": true,
     "x-dart-reason": "parameter isToday (bool)",
-    "x-dart": "String prijsNegatief(String van, String tot, {required bool isToday}) =>\n      \"Burzovní cena je ${isToday ? \"dnes\" : \"zítra\"} od $van do $tot pod nulou. Elektřina je tehdy nejlevnější za celý den. Co stejně musí běžet: tehdy.\";"
+    "x-dart": "String prijsNegatief(String van, String tot, {required bool isToday}) =>\n      \"Burzovní cena je ${isToday ? \"dnes\" : \"zítra\"} od $van do $tot pod nulou. Elektřina je v tu dobu nejlevnější za celý den. Co stejně musí běžet, zapněte v tu dobu.\";"
   },
   "prijsNegatiefNu": "Burzovní cena je teď pod nulou, do {tot}. Elektřina je teď nejlevnější za celý den. Co stejně musí běžet: teď.",
   "prijsBron": "Burzovní ceny (dynamický tarif): Energinet (www.energidataservice.dk), CC BY 4.0. Aplikace je řadí po dnech.",
@@ -3315,7 +3319,7 @@
   "@prijsNegatiefVerwacht": {
     "x-dart-only": true,
     "x-dart-reason": "parameter isToday (bool)",
-    "x-dart": "String prijsNegatiefVerwacht(String van, String tot,\n          {required bool isToday}) =>\n      \"Očekávaná velkoobchodní cena je ${isToday ? \"dnes\" : \"zítra\"} od $van do $tot pod nulou. Elektřina je tehdy nejspíš nejlevnější za celý den. Co stejně musí běžet: tehdy.\";"
+    "x-dart": "String prijsNegatiefVerwacht(String van, String tot,\n          {required bool isToday}) =>\n      \"Očekávaná velkoobchodní cena je ${isToday ? \"dnes\" : \"zítra\"} od $van do $tot pod nulou. Elektřina je v tu dobu nejspíš nejlevnější za celý den. Co stejně musí běžet, zapněte v tu dobu.\";"
   },
   "prijsNegatiefNuVerwacht": "Očekávaná velkoobchodní cena je teď pod nulou, do {tot}. Elektřina je teď nejspíš nejlevnější za celý den. Co stejně musí běžet: teď.",
   "beursBeurtVerwacht": "Očekávaná velkoobchodní cena během cyklu: průměrně {prijs} za kWh. V běžnou dobu ({van}–{tot}) toho dne: průměrně {gewoon}.",
@@ -3787,9 +3791,11 @@
   "regelFeitSalderenTitel": "Konec saldování",
   "regelFeitSalderen": "Saldování už neexistuje. Platíte daň z energie a DPH ze vší elektřiny, kterou odeberete ze sítě. Elektřina dodaná do sítě ji už nesnižuje.",
   "regelFeitMinimumTitel": "Nejnižší platba za dodanou elektřinu",
-  "regelFeitMinimum": "Máte jednoho dodavatele pro odběr i dodávku do sítě a běžnou domácí přípojku? Pak za dodanou elektřinu dostanete aspoň polovinu ceny, kterou jste si za elektřinu sjednali. Toto pravidlo platí do roku 2030.",
+  "regelFeitMinimum": "Máte jednoho dodavatele pro odběr i dodávku do sítě a běžnou domácí přípojku? Pak za dodanou elektřinu dostanete aspoň polovinu ceny, kterou jste si za elektřinu sjednali (bez energetické daně a DPH). Toto pravidlo platí v letech 2027, 2028 a 2029.",
   "regelFeitKostenTitel": "Poplatek za přetoky",
   "regelFeitKosten": "Účtuje si váš dodavatel poplatky za elektřinu, kterou dodáte do sítě? Od roku 2027 jsou na faktuře uvedeny za kWh. Jak je dodavatel počítá, najdete ve smlouvě.",
+  "regelFeitBatterijTitel": "Dvojí daň z energie u domácí baterie",
+  "regelFeitBatterij": "Máte domácí baterii? Od roku 2027 může váš dodavatel zabránit tomu, abyste platili daň z energie dvakrát za elektřinu, kterou uložíte a pak dodáte zpět do sítě. Nemusí to dělat. Zeptejte se svého dodavatele.",
   "regelFeitTijdTitel": "Tarif s cenou podle hodiny",
   "regelFeitTijd": "Velcí dodavatelé vám musí nabídnout tarif, jehož cena se mění podle denní doby, pokud máte chytrý elektroměr. Zeptejte se na něj svého dodavatele.",
   "regelFeitOverschotTitel": "Přetoky zúčtované každý měsíc",
@@ -3935,8 +3941,8 @@
   "specialMenu": "Zvláštní hodiny dnes",
   "specialTitel": "Zvláštní hodiny, jen dnes",
   "specialUitleg": "Poslal vám dodavatel nebo provozovatel sítě zprávu o dnešku? Zadejte sem hodiny. Aplikace dnes plánuje kolem nich. Zítra zmizí.",
-  "specialLieverNiet": "Raději tehdy nepoužívat elektřinu",
-  "specialJuist": "Právě tehdy používat elektřinu (zdarma nebo hodně levně)",
+  "specialLieverNiet": "V tu dobu raději nepoužívat elektřinu",
+  "specialJuist": "Právě v tu dobu používat elektřinu (zdarma nebo hodně levně)",
   "specialVan": "Od kolika hodin?",
   "specialTot": "Do kolika hodin?",
   "specialFout": "Konec musí být po začátku.",
@@ -3944,7 +3950,7 @@
   "@specialWaarom": {
     "x-dart-only": true,
     "x-dart-reason": "parameter avoid (bool)",
-    "x-dart": "String specialWaarom(bool avoid, String from, String to) => avoid\n      ? 'Uvedli jste, že dnes od $from do $to raději nechcete používat elektřinu. Aplikace tehdy nic neplánuje.'\n      : 'Uvedli jste, že elektřina je dnes od $from do $to zdarma nebo hodně levná. Aplikace vybere tyto hodiny, když to jde.';"
+    "x-dart": "String specialWaarom(bool avoid, String from, String to) => avoid\n      ? 'Uvedli jste, že dnes od $from do $to raději nechcete používat elektřinu. Aplikace v tu dobu nic neplánuje.'\n      : 'Uvedli jste, že elektřina je dnes od $from do $to zdarma nebo hodně levná. Aplikace vybere tyto hodiny, když to jde.';"
   },
   "prijsVanafKnop": "Nová cena od data",
   "prijsVanafUitleg": "Například nová smlouva od 1. ledna. Do toho dne aplikace počítá s vaší současnou cenou, potom s novou. Co jste ušetřili v dřívějších letech, se dál počítá se starou cenou. I to, co jste v tom roce ušetřili před tím dnem, se počítá s novou cenou.",
@@ -4202,7 +4208,7 @@
   },
   "huisCodeLabel": "Kód k propojení. Použijte Kopírovat nebo Sdílet.",
   "backupSleutelsTitel": "Vzít s sebou i klíče zařízení (zašifrované)",
-  "backupSleutelsUitleg": "Pak nemusíte na novém telefonu svá zařízení znovu připojovat. Klíče jdou do vašeho souboru zašifrované, s heslovou frází, kterou znáte jen vy.",
+  "backupSleutelsUitleg": "Pak nemusíte na novém telefonu svá zařízení znovu propojovat. Klíče jdou do vašeho souboru zašifrované, s heslovou frází, kterou znáte jen vy.",
   "backupSleutelsKies": "Zvolte heslovou frázi",
   "backupSleutelsWaarschuwing": "Použijte aspoň 10 znaků. Bez této heslové fráze klíče nevrátíte. S tím vám nemůžeme pomoct. Zapište si ji na bezpečné místo.",
   "backupSleutelsVeld": "Heslová fráze",
@@ -4211,11 +4217,11 @@
   "backupSleutelsNietGelijk": "Obě heslové fráze nejsou stejné.",
   "backupSleutelsAan": "Zapnout",
   "backupSleutelsTerugVraag": "Vrátit klíče zařízení?",
-  "backupSleutelsTerugUitleg": "V tomto souboru jsou vaše klíče zařízení, zašifrované. Zadejte heslovou frázi, abyste je vrátili. Přeskočíte to? Pak svá zařízení připojíte znovu.",
+  "backupSleutelsTerugUitleg": "V tomto souboru jsou vaše klíče zařízení, zašifrované. Zadejte heslovou frázi, abyste je vrátili. Přeskočíte to? Pak svá zařízení propojíte znovu.",
   "backupSleutelsFout": "Tato heslová fráze nesedí. Zkuste to znovu.",
   "backupSleutelsOverslaan": "Přeskočit",
   "backupSleutelsKlaar": "Vaše klíče zařízení jsou zpět.",
-  "backupSleutelsMislukt": "Vrácení se nepovedlo. Připojte svá zařízení znovu.",
+  "backupSleutelsMislukt": "Vrácení se nepovedlo. Propojte svá zařízení znovu.",
   "backupSleutelsOpnieuw": "Přihlaste se znovu k těmto propojením: {namen}.",
   "backupSleutelsNietMee": "Klíče zařízení se tentokrát nepodařilo vložit do souboru. Zkuste to později.",
   "backupMetSleutels": "S klíči zařízení, zašifrovanými.",

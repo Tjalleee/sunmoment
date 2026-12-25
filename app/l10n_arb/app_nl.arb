@@ -1602,10 +1602,10 @@
   },
   "grootVraag": "",
   "@grootVraag": {
-    "description": "Today's question about the big users; [boiler]: with panels, where the boilers are asked too (else the car only, on the price).",
+    "description": "Today's question about the big users; [boiler]: where the boilers are asked too (else the car only, on the price). Without [panels] the boiler goes on the cheap hours, so no promise about the sun.",
     "x-dart-only": true,
-    "x-dart-reason": "parameter boiler (bool)",
-    "x-dart": "String grootVraag({required bool boiler}) => boiler\n      ? 'Laad je thuis een elektrische auto op, of heb je een boiler? Die gebruiken veel stroom. Dan plant de app die ook op je zon.'\n      : 'Laad je thuis een elektrische auto op? Dan zegt de app ook wanneer laden het goedkoopst is.';"
+    "x-dart-reason": "parameter boiler (bool), panels (bool)",
+    "x-dart": "String grootVraag({required bool boiler, bool panels = true}) => boiler && !panels\n      ? 'Laad je thuis een elektrische auto op, of heb je een boiler? Die gebruiken veel stroom. Dan noemt de app ook daarvoor de goedkoopste uren.'\n      : boiler\n      ? 'Laad je thuis een elektrische auto op, of heb je een boiler? Die gebruiken veel stroom. Dan plant de app die ook op je zon.'\n      : 'Laad je thuis een elektrische auto op? Dan zegt de app ook wanneer laden het goedkoopst is.';"
   },
   "grootTijdschakelaar": "Je stelt de tijd één keer in. Die tijd past de komende weken.",
   "@grootTijdschakelaar": {
@@ -2524,6 +2524,14 @@
     "x-dart-reason": "$uitnodigingGeldig is not a simple parameter",
     "x-dart": "String uitnodigingBericht(String code) =>\n      '$uitnodigingGeldig ${huisBericht(code)}';",
     "x-inherited": true
+  },
+  "koppelShellyKanalen": "Alle kanalen optellen",
+  "@koppelShellyKanalen": {
+    "description": "A Shelly meter with more than one channel: add them all up."
+  },
+  "koppelShellyKanalenHulp": "Je Shelly heeft meer dan één kanaal. Meten die samen je hele huis? Zet dit dan aan. Meet een kanaal alleen je panelen of één apparaat? Laat dit dan uit.",
+  "@koppelShellyKanalenHulp": {
+    "description": "When to add the channels up: only the owner knows what each clamp measures."
   },
   "koppelTekenOm": "Plus en min omdraaien",
   "koopAccountApple": "Een aankoop hoort bij je Apple-account. Een huisgenoot met een eigen account koopt zelf.",
@@ -5873,6 +5881,10 @@
   },
   "wegTerug": "Ik ben terug",
   "wegWidget": "Je bent weg",
+  "wegWidgetMorgen": "Morgen ben je weg",
+  "@wegWidgetMorgen": {
+    "description": "The widget the evening before the first day away."
+  },
   "dakPlatLiggend": "",
   "@dakPlatLiggend": {
     "description": "A roof type: panels lying (almost) flat.",
@@ -6403,6 +6415,21 @@
     "x-dart-only": true,
     "x-dart-reason": "parameter kwh (String?)",
     "x-dart": "String autoGoedkoop(String from, String to, {String? kwh}) =>\n      kwh == null\n          ? 'Auto: laad van $from tot $to. Dan is stroom het goedkoopst.'\n          : 'Auto: laad van $from tot $to ($kwh\\u00A0kWh). Dan is stroom het goedkoopst.';"
+  },
+  "autoGoedkoopTeKort": "Auto: laad van {from} tot {to} ({kwh} kWh). De goedkope uren alleen zijn daarvoor te kort.",
+  "@autoGoedkoopTeKort": {
+    "description": "[autoGoedkoop] with fixed cheap hours too short for [kwh]: part of the window lies in the dear hours.",
+    "placeholders": {
+      "from": {
+        "type": "String"
+      },
+      "to": {
+        "type": "String"
+      },
+      "kwh": {
+        "type": "String"
+      }
+    }
   },
   "autoTeKort": "Auto: tot {to} is er te weinig tijd voor {kwh} kWh. Laad van {from} tot {to}.",
   "@autoTeKort": {
@@ -9266,12 +9293,17 @@
   "@regelFeitMinimumTitel": {
     "description": "facts.json feed_in_minimum (Energiewet art. 2.34 lid 9)."
   },
-  "regelFeitMinimum": "Heb je één leverancier voor levering én teruglevering, en een gewone huisaansluiting? Dan krijg je voor stroom die je teruglevert minstens de helft van de prijs die je voor stroom afsprak. Deze regel geldt tot 2030.",
+  "regelFeitMinimum": "Heb je één leverancier voor levering én teruglevering, en een gewone huisaansluiting? Dan krijg je voor stroom die je teruglevert minstens de helft van de prijs die je voor stroom afsprak (zonder energiebelasting en btw). Deze regel geldt in 2027, 2028 en 2029.",
   "regelFeitKostenTitel": "Terugleverkosten",
   "@regelFeitKostenTitel": {
     "description": "facts.json feed_in_costs (Stcrt. 2026, 28208)."
   },
   "regelFeitKosten": "Vraagt je leverancier terugleverkosten? Vanaf 2027 staan die per kWh op je factuur. Hoe je leverancier ze berekent, staat in je contract.",
+  "regelFeitBatterijTitel": "Twee keer energiebelasting bij een thuisbatterij",
+  "@regelFeitBatterijTitel": {
+    "description": "facts.json battery_tax (Rijksoverheid, 7 December 2026)."
+  },
+  "regelFeitBatterij": "Heb je een thuisbatterij? Vanaf 2027 kan je leverancier voorkomen dat je twee keer energiebelasting betaalt over stroom die je opslaat en weer teruglevert. Hij hoeft dat niet te doen. Vraag het je leverancier.",
   "regelFeitTijdTitel": "Abonnement met prijzen per uur",
   "@regelFeitTijdTitel": {
     "description": "facts.json time_varying_offer (Electricity Authority, NZ): title and sentence."

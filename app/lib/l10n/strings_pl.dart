@@ -1116,7 +1116,9 @@ class StringsPl extends Strings {
   // end c5pkg3
   // c5pkg2 (concurrentie p2)
   @override
-  String grootVraag({required bool boiler}) => boiler
+  String grootVraag({required bool boiler, bool panels = true}) => boiler && !panels
+      ? 'Czy ładujesz w domu auto elektryczne albo masz bojler? Zużywają dużo prądu. Wtedy aplikacja poda też najtańsze godziny dla nich.'
+      : boiler
       ? 'Czy ładujesz w domu auto elektryczne albo masz bojler? Zużywają dużo prądu. Wtedy aplikacja planuje je też według twojego słońca.'
       : 'Czy ładujesz w domu auto elektryczne? Wtedy aplikacja powie też, kiedy ładowanie jest najtańsze.';
   @override
@@ -1769,6 +1771,12 @@ class StringsPl extends Strings {
   @override
   String get koppelStapAmsReader =>
       "Nadaj swojemu AMS reader stały adres w routerze i wpisz tutaj ten adres IP. Aplikacja odczytuje moc bezpośrednio z czytnika, bez chmury. Hasło na czytniku może pozostać włączone.";
+  @override
+  String get koppelShellyKanalen =>
+      "Zsumuj wszystkie kanały";
+  @override
+  String get koppelShellyKanalenHulp =>
+      "Twój Shelly ma kilka kanałów. Czy razem mierzą cały dom? Włącz tę opcję. Czy któryś kanał mierzy tylko panele albo jedno urządzenie? Zostaw ją wyłączoną.";
   @override
   String get koppelTekenOm =>
       "Zamień plus i minus";
@@ -4373,6 +4381,9 @@ class StringsPl extends Strings {
       "Nie ma cię w domu";
   // r4-m2 (review 4, owner 9 Nov, #35, #43)
   @override
+  String get wegWidgetMorgen =>
+      "Jutro nie ma cię w domu";
+  @override
   String get dakPlatLiggend =>
       'Leżące płasko (${approx('0–5°')})';
   @override
@@ -4778,6 +4789,9 @@ class StringsPl extends Strings {
       kwh == null
           ? 'Auto: ładuj od $from do $to. Wtedy prąd jest najtańszy.'
           : 'Auto: ładuj od $from do $to ($kwh\u00A0kWh). Wtedy prąd jest najtańszy.';
+  @override
+  String autoGoedkoopTeKort(String from, String to, String kwh) =>
+      'Auto: ładuj od $from do $to ($kwh\u00A0kWh). Same tanie godziny na to nie wystarczą.';
   @override
   String autoTeKort(String from, String to, String kwh) =>
       'Auto: do $to zabraknie czasu na $kwh\u00A0kWh. Ładuj od $from do $to.';
@@ -5556,7 +5570,7 @@ class StringsPl extends Strings {
   String get voorwaarden => 'Regulamin';
   @override
   String get koopGeldTerug =>
-      "Aplikacja nie spełnia twoich oczekiwań? W ciągu 14 dni od zakupu możesz otrzymać zwrot pieniędzy.";
+      "Aplikacja nie spełnia twoich oczekiwań? W ciągu 14 dni od zakupu oddamy ci pieniądze.";
   @override
   String get ogVraag =>
       "Bez przyłącza do sieci elektrycznej (dom, domek, łódź, kamper)";
@@ -6285,7 +6299,7 @@ class StringsPl extends Strings {
             ),
             (
               'Zgłoś też swój magazyn energii',
-              'Twój akumulator jest podłączony do sieci i ma moc 0,8\u00A0kW lub więcej? Wtedy zarejestruj go samodzielnie przez energieleveren.nl.',
+              'Twój magazyn energii jest podłączony do sieci i ma moc 0,8\u00A0kW lub więcej? Wtedy zarejestruj go samodzielnie przez energieleveren.nl.',
             ),
             (
               'Panele słoneczne na domu: 0% VAT',
@@ -6351,7 +6365,7 @@ class StringsPl extends Strings {
             ),
             (
               'Osobna taryfa nocna kończy się 1 stycznia 2028 r.',
-              'Wtedy osobna taryfa nocna dla bojlera lub ogrzewania akumulacyjnego całkiem znika, tak jak sygnał, który je włącza. Do tego czasu sieć sama włącza taki bojler: nie potrzebuje on timera.',
+              'Wtedy osobna taryfa nocna dla bojlera lub ogrzewania akumulacyjnego całkiem znika, tak jak sygnał, który je włącza. Do tego czasu sieć sama włącza taki bojler: nie potrzebuje on programatora.',
             ),
             _weetje2,
             (
@@ -6373,7 +6387,7 @@ class StringsPl extends Strings {
             ),
             (
               'Oddawanie do sieci nie liczy się do twojego szczytu',
-              'W taryfie mocowej liczy się tylko prąd, który bierzesz z sieci. Gdy twoje panele oddają dużo prądu, twój szczyt nie rośnie.',
+              'W opłacie zależnej od mocy szczytowej liczy się tylko prąd, który bierzesz z sieci. Gdy twoje panele oddają dużo prądu, twój szczyt nie rośnie.',
             ),
             (
               'Opłaty sieciowe 2027: około 498\u00A0€ rocznie',
@@ -6436,8 +6450,8 @@ class StringsPl extends Strings {
             ),
             // Weetjes editor for Germany, research of 27 November 2026.
             (
-              'Bez VAT na panele słoneczne i baterię',
-              'Za panele słoneczne na domu lub przy nim nie płacisz VAT. Dotyczy to też falownika, montażu i domowej baterii.',
+              'Bez VAT na panele słoneczne i magazyn energii',
+              'Za panele słoneczne na domu lub przy nim nie płacisz VAT. Dotyczy to też falownika, montażu i domowego magazynu energii.',
             ),
             (
               'Najem lub mieszkanie: możesz prosić o panele balkonowe',
@@ -6487,7 +6501,7 @@ class StringsPl extends Strings {
         Country.at => const [
             (
               'Własne zużycie jest zwykle więcej warte',
-              'Wielu dostawców płaci tylko około 2⁠–⁠6 centów za każdą kWh oddaną do sieci (2026). OeMAG płaci cenę rynkową, ustalaną na nowo co miesiąc. Prąd z sieci kosztuje dużo więcej.',
+              'Wielu sprzedawców płaci tylko około 2⁠–⁠6 centów za każdą kWh oddaną do sieci (2026). OeMAG płaci cenę rynkową, ustalaną na nowo co miesiąc. Prąd z sieci kosztuje dużo więcej.',
             ),
             (
               'Nowe instalacje: operator może ograniczyć oddawanie do 70%',
@@ -6531,7 +6545,7 @@ class StringsPl extends Strings {
             ),
             (
               'Taryfa socjalna: 6 centów za kWh energii',
-              'Jeśli jesteś zwolniony z opłaty ORF (nie jako student), za energię płacisz tylko 6 centów za kWh, maksymalnie za 2900 kWh rocznie. Sieć, podatki i opłaty dochodzą osobno.',
+              'Jeśli masz zwolnienie z opłaty ORF (ale nie jako student), za energię płacisz tylko 6 centów za kWh, maksymalnie za 2900 kWh rocznie. Sieć, podatki i opłaty dochodzą osobno.',
             ),
             (
               'Pompa ciepła: do 5000 euro dotacji w 2027',
@@ -6603,7 +6617,7 @@ class StringsPl extends Strings {
             ),
             (
               "Jednorazowa dopłata od 2 kW",
-              "Jednorazową dopłatę Pronovo dostają tylko instalacje o mocy co najmniej 2 kW w stałym miejscu. Mały panel do gniazdka się nie łapie.",
+              "Jednorazową dopłatę Pronovo dostają tylko instalacje o mocy co najmniej 2 kW w stałym miejscu. Mały panel balkonowy jej nie dostaje.",
             ),
             (
               "2027: energia i sieć kosztują prawie tyle samo",
@@ -6685,7 +6699,7 @@ class StringsPl extends Strings {
             ),
             (
               'Co trzeci budynek produkuje prąd ze słońca',
-              'Pod koniec 2025 r. w Liechtensteinie działało 3852 instalacji słonecznych o łącznej mocy 87,1 MWp. Około jednej trzeciej budynków produkuje więc własny prąd ze słońca.',
+              'Pod koniec 2025 r. w Liechtensteinie działały 3852 instalacje słonecznych o łącznej mocy 87,1 MWp. Około jednej trzeciej budynków produkuje więc własny prąd ze słońca.',
             ),
             (
               'Pierz w 20 stopniach',
@@ -6717,7 +6731,7 @@ class StringsPl extends Strings {
             ),
             (
               'Klimabonus od razu z faktury',
-              'Od 1 stycznia 2027 Klimabonus na nowe panele słoneczne, z baterią lub bez, można odjąć od razu z faktury. Firma musi przekazać ci całą kwotę jako rabat.',
+              'Od 1 stycznia 2027 Klimabonus na nowe panele słoneczne, z magazynem energii lub bez, można odjąć od razu z faktury. Firma musi przekazać ci całą kwotę jako rabat.',
             ),
             (
               'Magazyn energii: do 2\u00A0250 euro z Klimabonusu',
@@ -6763,7 +6777,7 @@ class StringsPl extends Strings {
             ),
             (
               'Sprawdź, ile płaci twoja taryfa eksportowa',
-              'Duzi dostawcy muszą płacić więcej niż 0 pensów za każdą oddaną jednostkę. Niektórzy płacą tylko około 3 pensów; taryfy dla własnych klientów płacą często od 12 do 15 pensów. Dostawca, któremu oddajesz prąd, nie musi być twoim dostawcą prądu.',
+              'Duzi sprzedawcy muszą płacić więcej niż 0 pensów za każdą oddaną jednostkę. Niektórzy płacą tylko około 3 pensów; taryfy dla własnych klientów płacą często od 12 do 15 pensów. Firma, której oddajesz prąd, nie musi być twoim sprzedawcą prądu.',
             ),
             (
               'Stary system Feed-in Tariff (FIT)? Liczy się każda zużyta jednostka',
@@ -6816,8 +6830,8 @@ class StringsPl extends Strings {
               'Zgodnie z prawem opóźnionego startu nowej pralki, pralko-suszarki lub zmywarki nie da się ustawić na więcej niż dzień naprzód. Ustaw go więc najwcześniej dzień przed słonecznymi godzinami.',
             ),
             (
-              'Panele na wtyczkę w Anglii: nie na drewnie',
-              'Bez pozwolenia na budowę zestawu solarnego na wtyczkę w Anglii nie wolno mocować do drewnianej ściany, balkonu, płotu ani bramy ani do drewnianej okładziny. Wybierz miejsce, które nie jest z drewna.',
+              'Panele balkonowe w Anglii: nie na drewnie',
+              'Bez pozwolenia na budowę balkonowego zestawu solarnego w Anglii nie wolno mocować do drewnianej ściany, balkonu, płotu ani bramy ani do drewnianej okładziny. Wybierz miejsce, które nie jest z drewna.',
             ),
             (
               'Bez podatku dochodowego od sprzedanego prądu z paneli',
@@ -6843,7 +6857,7 @@ class StringsPl extends Strings {
             ),
             (
               'Koniec premii słonecznej dla nowych instalacji',
-              'Od 5 czerwca 2026 r. nowe instalacje nie dostają już „prime à l\'autoconsommation”, a zapłata za oddany prąd spadła do 0,011 € za kWh. Starsze umowy zachowują swoją stawkę przez 20 lat.',
+              'Od 5 czerwca 2026 r. nowe instalacje nie dostają już „prime à l’autoconsommation”, a zapłata za oddany prąd spadła do 0,011 € za kWh. Starsze umowy zachowują swoją stawkę przez 20 lat.',
             ),
             (
               'Tanie godziny przesuwają się na popołudnie',
@@ -6868,7 +6882,7 @@ class StringsPl extends Strings {
             ),
             (
               '5,5% VAT na małe instalacje słoneczne',
-              'Panele do 9 kW na budynku mieszkalnym mają 5,5% VAT zamiast 20%. Instalator musi mieć certyfikat, a prąd trzeba zużywać na miejscu. Domowy magazyn energii się nie łapie.',
+              'Panele do 9 kW na budynku mieszkalnym mają 5,5% VAT zamiast 20%. Instalator musi mieć certyfikat, a prąd trzeba zużywać na miejscu. Domowy magazyn energii nie jest tym objęty.',
             ),
             (
               'Do 3 kWp: bez podatku od sprzedanego prądu',
@@ -6979,7 +6993,7 @@ class StringsPl extends Strings {
             ),
             (
               'Ulga za montaż paneli lub pompy ciepła',
-              'Robocizna przy panelach słonecznych (także z baterią) lub pompie ciepła liczy się do håndværkerfradrag: do 9200\u00A0kr. na osobę w 2027 r. (9000\u00A0kr. w 2026 r.). Materiały się nie liczą; nie płać gotówką.',
+              'Robocizna przy panelach słonecznych (także z magazynem energii) lub pompie ciepła liczy się do håndværkerfradrag: do 9200\u00A0kr. na osobę w 2027 r. (9000\u00A0kr. w 2026 r.). Materiały się nie liczą; nie płać gotówką.',
             ),
             (
               'Sprzedaż prądu ze słońca: bez podatku do 7000\u00A0kr.',
@@ -6993,7 +7007,7 @@ class StringsPl extends Strings {
             ),
             (
               'Zasady różnią się w zależności od kraju',
-              'System opustów, zapłata za oddany prąd, panele balkonowe i opłaty dystrybucyjne różnią się w zależności od kraju, a czasem regionu. Zapytaj operatora sieci lub dostawcę energii, co dotyczy ciebie.',
+              'System opustów, zapłata za oddany prąd, panele balkonowe i opłaty dystrybucyjne różnią się w zależności od kraju, a czasem regionu. Zapytaj operatora sieci lub sprzedawcę energii, co dotyczy ciebie.',
             ),
             (
               'Panele balkonowe: najpierw sprawdź zasady',
@@ -7051,7 +7065,7 @@ class StringsPl extends Strings {
             ),
             (
               'Hiszpania: cały weekend to tania strefa',
-              'W hiszpańskiej taryfie 2.0TD sobota, niedziela i święta państwowe to przez cały dzień tania strefa. W dni robocze prąd jest najdroższy od 10:00 do 14:00 i od 18:00 do 22:00 (Ceuta i Melilla: godzinę później).',
+              'W hiszpańskiej taryfie 2.0TD sobota, niedziela i święta państwowe o stałej dacie to przez cały dzień tania strefa. W dni robocze prąd jest najdroższy od 10:00 do 14:00 i od 18:00 do 22:00 (Ceuta i Melilla: godzinę później).',
             ),
             (
               'Ontario: bardzo tani prąd w nocy',
@@ -7299,13 +7313,19 @@ class StringsPl extends Strings {
       "Minimalna zapłata za oddany prąd";
   @override
   String get regelFeitMinimum =>
-      "Masz jednego sprzedawcę do zakupu i oddawania prądu oraz zwykłe przyłącze domowe? Wtedy za oddany prąd dostajesz co najmniej połowę uzgodnionej ceny prądu. Ta zasada obowiązuje do 2030 roku.";
+      "Masz jednego sprzedawcę do zakupu i oddawania prądu oraz zwykłe przyłącze domowe? Wtedy za oddany prąd dostajesz co najmniej połowę uzgodnionej ceny prądu (bez podatku energetycznego i VAT). Ta zasada obowiązuje w latach 2027, 2028 i 2029.";
   @override
   String get regelFeitKostenTitel =>
       "Opłaty za oddawanie prądu";
   @override
   String get regelFeitKosten =>
       "Czy twój sprzedawca pobiera opłaty za prąd, który oddajesz do sieci? Od 2027 roku te opłaty są na rachunku podane za kWh. W umowie jest napisane, jak sprzedawca je liczy.";
+  @override
+  String get regelFeitBatterijTitel =>
+      "Podwójny podatek energetyczny przy magazynie energii";
+  @override
+  String get regelFeitBatterij =>
+      "Masz domowy magazyn energii? Od 2027 roku twój sprzedawca może sprawić, że nie zapłacisz dwa razy podatku energetycznego od prądu, który magazynujesz i potem oddajesz do sieci. Nie musi tego robić. Zapytaj swojego sprzedawcę.";
   @override
   String get regelFeitTijdTitel =>
       "Taryfa z cenami zależnymi od godziny";

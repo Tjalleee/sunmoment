@@ -74,10 +74,10 @@ class StringsIt extends Strings {
       "Qui il compenso per l’energia immessa è nel tuo contratto con il fornitore. Inseriscilo tra i tuoi prezzi e l’app mostra quanto vale usare la tua energia.";
   @override
   String get regelPiekNetbedrijf =>
-      "Una parte dei costi di rete dipende da quanta corrente usi contemporaneamente. Il tuo distributore decide come viene misurata. Molti grandi apparecchi insieme di solito la fanno salire.";
+      "Una parte dei costi di rete dipende da quanta corrente usi contemporaneamente. Il tuo gestore di rete decide come viene misurata. Molti grandi apparecchi insieme di solito la fanno salire.";
   @override
   String get regelPiekBlokken =>
-      "Una parte dei costi di rete dipende dalla potenza concordata per fascia oraria. È la media dei tuoi cinque quarti d’ora più alti per fascia, misurati da ottobre a settembre. Se la superi, paghi un extra per l’eccedenza. Molti grandi apparecchi insieme la fanno salire. Puoi chiedere al tuo distributore di cambiare la potenza concordata.";
+      "Una parte dei costi di rete dipende dalla potenza concordata per fascia oraria. È la media dei tuoi cinque quarti d’ora più alti per fascia, misurati da ottobre a settembre. Se la superi, paghi un extra per l’eccedenza. Molti grandi apparecchi insieme la fanno salire. Puoi chiedere al tuo gestore di rete di cambiare la potenza concordata.";
   @override
   String get piekNotitieAlgemeen =>
       "Uno dopo l’altro, non insieme: così il tuo consumo più alto resta basso, e con esso una parte dei costi di rete.";
@@ -538,7 +538,7 @@ class StringsIt extends Strings {
   String get huisTitel => 'Famiglia';
   @override
   String get huisUitleg =>
-      'Collega i telefoni di casa. La scheda della settimana conta allora i cicli di tutti, e vedi cosa ha già avviato qualcun altro. Tutto è crittografato: noi non possiamo leggerlo.';
+      'Collega i telefoni di casa. La scheda della settimana conta allora i cicli di tutti, e vedi cosa ha già avviato qualcun altro. Tutto è cifrato: noi non possiamo leggerlo.';
   @override
   String get huisStart => 'Mostra il mio codice';
   @override
@@ -918,7 +918,7 @@ class StringsIt extends Strings {
   String get privacyBronnen => 'Privacy e fonti';
   @override
   String get privacyTekst =>
-      'Non serve un account e l’app non ci manda niente che possiamo leggere. Riceviamo solo i messaggi di feedback che ci mandi tu.\n\nPer il meteo è il telefono stesso a chiedere una previsione (dati di servizi meteorologici come il tedesco DWD). La previsione è per il tuo punto, e l’app la combina con i tuoi pannelli, il tuo tetto e i tuoi elettrodomestici. In tutti i Paesi l’app chiede prima ai nostri file meteo su Bunny.net (un’azienda europea). Per mantenere privata la tua posizione, lì il telefono scarica il meteo di una regione ampia, poi è il telefono stesso a scegliere la previsione per il tuo punto, un quadrato di circa 10\u00A0km. Così nessuno sa dove abiti, e la previsione resta locale. Se i nostri file meteo non rispondono, un telefono Android chiede a Bright Sky e in quel caso invia la tua posizione, arrotondata a una zona di circa 10 km. Come per ogni richiesta su Internet, il servizio meteo interpellato vede il tuo indirizzo IP.\n\nSu un iPhone o un iPad l’app chiede il meteo solo ai nostri file meteo su Bunny.net, in tutti i Paesi.\n\nSenza collegamento, tutte le tue impostazioni restano sul telefono. Se colleghi la tua famiglia, i tuoi cicli passano crittografati attraverso il nostro piccolo script su Bunny.net; noi non possiamo leggerli. Se colleghi la tua famiglia, partono crittografate anche le impostazioni della tua casa (come località, tetto, elettrodomestici e contratto), così un familiare può riprenderle con un solo pulsante. Noi non possiamo leggerle. Viene trasmesso anche quale elettrodomestico hai segnato oggi come «Già fatto». Non conta mai come risparmio.\n\nCon un contratto dinamico il telefono scarica da Bunny.net anche il file dei prezzi della tua zona di prezzo. In Australia (tranne Australia Occidentale e Territorio del Nord) è il file della tua regione del NEM. In Danimarca, se scegli il tuo gestore di rete, scarica anche il suo file delle tariffe. La tua località non viene inviata. A ogni richiesta, anche su Android, il servizio vede il tuo indirizzo IP, come per qualsiasi sito web.';
+      'Non serve un account e l’app non ci manda niente che possiamo leggere. Riceviamo solo i messaggi di feedback che ci mandi tu.\n\nPer il meteo è il telefono stesso a chiedere una previsione (dati di servizi meteorologici come il tedesco DWD). La previsione è per il tuo punto, e l’app la combina con i tuoi pannelli, il tuo tetto e i tuoi elettrodomestici. In tutti i Paesi l’app chiede prima ai nostri file meteo su Bunny.net (un’azienda europea). Per mantenere privata la tua posizione, lì il telefono scarica il meteo di una regione ampia, poi è il telefono stesso a scegliere la previsione per il tuo punto, un quadrato di circa 10\u00A0km. Così nessuno sa dove abiti, e la previsione resta locale. Se i nostri file meteo non rispondono, un telefono Android chiede a Bright Sky e in quel caso invia la tua posizione, arrotondata a una zona di circa 10 km. Come per ogni richiesta su Internet, il servizio meteo interpellato vede il tuo indirizzo IP.\n\nSu un iPhone o un iPad l’app chiede il meteo solo ai nostri file meteo su Bunny.net, in tutti i Paesi.\n\nSenza collegamento, tutte le tue impostazioni restano sul telefono. Se colleghi la tua famiglia, i tuoi cicli passano cifrati attraverso il nostro piccolo script su Bunny.net; noi non possiamo leggerli. Se colleghi la tua famiglia, partono cifrate anche le impostazioni della tua casa (come località, tetto, elettrodomestici e contratto), così un familiare può riprenderle con un solo pulsante. Noi non possiamo leggerle. Viene trasmesso anche quale elettrodomestico hai segnato oggi come «Già fatto». Non conta mai come risparmio.\n\nCon un contratto dinamico il telefono scarica da Bunny.net anche il file dei prezzi della tua zona di prezzo. In Australia (tranne Australia Occidentale e Territorio del Nord) è il file della tua regione del NEM. In Danimarca, se scegli il tuo gestore di rete, scarica anche il suo file delle tariffe. La tua località non viene inviata. A ogni richiesta, anche su Android, il servizio vede il tuo indirizzo IP, come per qualsiasi sito web.';
   @override
   String get privacyTekstKoppelen =>
       "Se colleghi un contatore, un inverter o una batteria, il telefono li legge solo finché l’app è aperta: di solito direttamente sulla tua rete Wi-Fi, per alcune marche tramite il servizio del produttore, con una chiave che crei tu lì. Quella chiave va solo a quel produttore, non a noi. Se colleghi anche la tua famiglia, l’indirizzo del dispositivo (senza chiave) e le sue misurazioni viaggiano cifrati.";
@@ -1138,7 +1138,9 @@ class StringsIt extends Strings {
   // end c5pkg3
   // c5pkg2 (concurrentie p2)
   @override
-  String grootVraag({required bool boiler}) => boiler
+  String grootVraag({required bool boiler, bool panels = true}) => boiler && !panels
+      ? 'Ricarichi un’auto elettrica a casa o hai uno scaldabagno? Consumano molta corrente. Allora l’app ti dice anche le ore più economiche per usarli.'
+      : boiler
       ? 'Ricarichi un’auto elettrica a casa o hai uno scaldabagno? Consumano molta corrente. Allora l’app li pianifica anche sul tuo sole.'
       : 'Ricarichi un’auto elettrica a casa? Allora l’app ti dice anche quando ricaricare costa meno.';
   @override
@@ -1211,9 +1213,9 @@ class StringsIt extends Strings {
   String deNegatief(String uren, {required bool isToday}) =>
       "In Germania il prezzo di borsa è sotto zero ${isToday ? "oggi" : "domani"} $uren.";
   @override
-  String get deMeestalNl => "Nei Paesi Bassi di solito è così anche lì.";
+  String get deMeestalNl => "Nei Paesi Bassi di solito è così.";
   @override
-  String get deMeestalBe => "In Belgio di solito è così anche lì.";
+  String get deMeestalBe => "In Belgio di solito è così.";
   @override
   String get deAdviesDynamisch =>
       "Con il tuo contratto dinamico, in quelle ore meglio non immettere in rete. Se serve, spegni l’inverter nella sua app. Usa gli apparecchi grandi in quelle ore.";
@@ -1791,6 +1793,12 @@ class StringsIt extends Strings {
   @override
   String get koppelStapAmsReader =>
       "Dai al tuo AMS reader un indirizzo fisso nel router e scrivi qui quell’indirizzo IP. L’app legge la potenza direttamente dal lettore, senza cloud. Una password sul lettore può restare attiva.";
+  @override
+  String get koppelShellyKanalen =>
+      "Somma tutti i canali";
+  @override
+  String get koppelShellyKanalenHulp =>
+      "Il tuo Shelly ha più canali. Insieme misurano tutta la casa? Attiva questa opzione. Un canale misura solo i pannelli o un solo apparecchio? Lasciala disattivata.";
   @override
   String get koppelTekenOm =>
       "Inverti più e meno";
@@ -2606,7 +2614,7 @@ class StringsIt extends Strings {
       'L’app non trova quel valore nel tuo dispositivo Tasmota. Fornisce invece: $paden. Scrivine uno in Valore.';
   @override
   String get koppelGeenThuisAdres =>
-      "Questo non è un indirizzo della tua rete Wi-Fi. L’app non invia niente lì.";
+      "Questo non è un indirizzo della tua rete Wi-Fi. L’app non invia niente a quell’indirizzo.";
   // WITGOED (21 Dec 2026): Home Connect (devices/home_connect.dart).
   @override
   String get hcTitel =>
@@ -4382,6 +4390,9 @@ class StringsIt extends Strings {
       "Sei via";
   // r4-m2 (review 4, owner 9 Nov, #35, #43)
   @override
+  String get wegWidgetMorgen =>
+      "Domani sei via";
+  @override
   String get dakPlatLiggend =>
       'Steso in piano (${approx('0–5°')})';
   @override
@@ -4428,7 +4439,7 @@ class StringsIt extends Strings {
   @override
   List<String> get privacyPuntenHuisgenoten => const [
         "Solo se colleghi la tua famiglia.",
-        "In quel caso l’elenco di quale elettrodomestico hai avviato e quando e le impostazioni della tua casa (località, tetto, elettrodomestici, contratto) passano crittografati attraverso il nostro piccolo script su Bunny.net. Viene trasmesso anche quale elettrodomestico hai segnato oggi come «Già fatto». Non conta mai come risparmio.",
+        "In quel caso l’elenco di quale elettrodomestico hai avviato e quando e le impostazioni della tua casa (località, tetto, elettrodomestici, contratto) passano cifrati attraverso il nostro piccolo script su Bunny.net. Viene trasmesso anche quale elettrodomestico hai segnato oggi come «Già fatto». Non conta mai come risparmio.",
         "Noi non possiamo leggere questi dati. Un familiare riprende le tue impostazioni solo toccando un pulsante, mai in automatico.",
       ];
   @override
@@ -4784,6 +4795,9 @@ class StringsIt extends Strings {
       kwh == null
           ? 'Auto: ricarica dalle $from alle $to. È quando la corrente costa meno.'
           : 'Auto: ricarica dalle $from alle $to ($kwh\u00A0kWh). È quando la corrente costa meno.';
+  @override
+  String autoGoedkoopTeKort(String from, String to, String kwh) =>
+      'Auto: ricarica dalle $from alle $to ($kwh\u00A0kWh). Le ore economiche da sole non bastano.';
   @override
   String autoTeKort(String from, String to, String kwh) =>
       'Auto: fino alle $to non c’è abbastanza tempo per $kwh\u00A0kWh. Ricarica dalle $from alle $to.';
@@ -5561,7 +5575,7 @@ class StringsIt extends Strings {
   String get voorwaarden => 'Termini';
   @override
   String get koopGeldTerug =>
-      "Non ti convince? Puoi chiedere il rimborso entro 14 giorni dall’acquisto.";
+      "Non ti convince? Entro 14 giorni dall’acquisto ti rimborsiamo.";
   @override
   String get ogVraag =>
       "Nessun allaccio alla rete elettrica (casa, baita, barca, camper)";
@@ -5759,7 +5773,7 @@ class StringsIt extends Strings {
       "La stima è un nostro lavoro, fatto con dati aperti. Abbiamo elaborato questi dati. Chi ha creato i dati non ha fatto né approvato la stima.";
   @override
   String get schattingNiet =>
-      "Non viene inviato nulla su di te: l’app scarica solo il file della tua zona di prezzo, uguale per tutti lì. Come per ogni richiesta, il server vede il tuo indirizzo IP (vedi l’informativa sulla privacy). Non usiamo dati a pagamento della borsa elettrica, solo dati aperti con una licenza o con un permesso scritto.";
+      "Non viene inviato nulla su di te: l’app scarica solo il file della tua zona di prezzo, uguale per tutti in quella zona. Come per ogni richiesta, il server vede il tuo indirizzo IP (vedi l’informativa sulla privacy). Non usiamo dati a pagamento della borsa elettrica, solo dati aperti con una licenza o con un permesso scritto.";
   @override
   String get schattingTwijfel =>
       "Hai dubbi? Guarda l’app del tuo fornitore: lì c’è il tuo prezzo vero.";
@@ -6378,7 +6392,7 @@ class StringsIt extends Strings {
       ),
       (
         'Un contatore digitale per tutti entro luglio 2029',
-        'Entro il 1°\u00A0luglio 2029 tutti i vecchi contatori delle Fiandre devono essere sostituiti da un contatore digitale.',
+        'Entro il 1º\u00A0luglio 2029 tutti i vecchi contatori delle Fiandre devono essere sostituiti da un contatore digitale.',
       ),
       (
         'Lo Stroomvoorspeller mostra sole e vento vicino a te',
@@ -6478,7 +6492,7 @@ class StringsIt extends Strings {
       ),
       (
         'Condividere la tua energia solare',
-        'Dal 1°\u00A0giugno 2026 il tuo gestore di rete deve permettere di condividere l’energia del tuo impianto con altri nella sua area di rete (energy sharing). Il resto dell’energia lo comprano ancora da un fornitore.',
+        'Dal 1º\u00A0giugno 2026 il tuo gestore di rete deve permettere di condividere l’energia del tuo impianto con altri nella sua area di rete (energy sharing). Il resto dell’energia lo comprano ancora da un fornitore.',
       ),
     ],
     Country.at => const [
@@ -6498,7 +6512,7 @@ class StringsIt extends Strings {
       _weetje3,
       (
         'Estate: rete più economica dalle 10:00 alle 16:00',
-        'Dal 1° aprile al 30 settembre la tariffa di rete per kWh è più bassa del 20% ogni giorno dalle 10:00 alle 16:00 (2026). Questa fascia oraria torna nel 2027. Serve un contatore intelligente che misuri i consumi ogni quarto d’ora.',
+        'Dal 1º aprile al 30 settembre la tariffa di rete per kWh è più bassa del 20% ogni giorno dalle 10:00 alle 16:00 (2026). Questa fascia oraria torna nel 2027. Serve un contatore intelligente che misuri i consumi ogni quarto d’ora.',
       ),
       // Austria weetjes editor, 27 November 2026 (sources in
       // weetjes_bronnen.dart).
@@ -6516,7 +6530,7 @@ class StringsIt extends Strings {
       ),
       (
         'Da ottobre 2027: rete più economica nelle notti d’inverno',
-        'Dal 1° ottobre al 31 marzo la tariffa di rete sarà più bassa ogni notte dalle 23:00 alle 05:00, per la prima volta a ottobre 2027. Il gestore di rete deve poter leggere il tuo contatore intelligente ogni quarto d’ora.',
+        'Dal 1º ottobre al 31 marzo la tariffa di rete sarà più bassa ogni notte dalle 23:00 alle 05:00, per la prima volta a ottobre 2027. Il gestore di rete deve poter leggere il tuo contatore intelligente ogni quarto d’ora.',
       ),
       (
         'Misura al quarto d’ora: spesso la attivi tu',
@@ -6563,7 +6577,7 @@ class StringsIt extends Strings {
       ),
       (
         'Usare la tua corrente rende di più',
-        'Dal 1° gennaio 2027 la corrente dalla rete costa circa 26.5\u00A0ct. per kWh (mediana). La corrente immessa rende molto meno, quindi usarla tu fa risparmiare di più.',
+        'Dal 1º gennaio 2027 la corrente dalla rete costa circa 26.5\u00A0ct. per kWh (mediana). La corrente immessa rende molto meno, quindi usarla tu fa risparmiare di più.',
       ),
       (
         "Molti gestori di rete: immissione al massimo del 70%",
@@ -6588,7 +6602,7 @@ class StringsIt extends Strings {
       // sources in data/weetjes_bronnen.dart.
       (
         "Condividere il solare con i vicini: 40% in meno sulla rete",
-        "Dal 1° gennaio 2026 puoi formare con i vicini nella stessa area di rete una comunità elettrica locale (CEL). Per la corrente solare condivisa paghi il 40% in meno di tariffa di rete, o il 20% se deve passare da un trasformatore.",
+        "Dal 1º gennaio 2026 puoi formare con i vicini nella stessa area di rete una comunità elettrica locale (CEL). Per la corrente solare condivisa paghi il 40% in meno di tariffa di rete, o il 20% se deve passare da un trasformatore.",
       ),
       (
         "Piccoli impianti: almeno 6\u00A0ct. per kWh",
@@ -6600,7 +6614,7 @@ class StringsIt extends Strings {
       ),
       (
         "Rimunerazione unica da 2 kW",
-        "La rimunerazione unica di Pronovo spetta solo agli impianti di almeno 2 kW in un luogo fisso. Un piccolo pannello a spina non ne ha diritto.",
+        "La rimunerazione unica di Pronovo spetta solo agli impianti di almeno 2 kW in un luogo fisso. Un piccolo pannello plug-in non ne ha diritto.",
       ),
       (
         "2027: energia e rete costano quasi uguale",
@@ -6658,15 +6672,15 @@ class StringsIt extends Strings {
       ),
       (
         'La rete costa meno in estate',
-        'Nel 2027 la rete di LKW costa 6.70\u00A0ct. per kWh dal 1° aprile al 30 settembre. Da ottobre a marzo costa 8.80\u00A0ct. per kWh (IVA esclusa).',
+        'Nel 2027 la rete di LKW costa 6.70\u00A0ct. per kWh dal 1º aprile al 30 settembre. Da ottobre a marzo costa 8.80\u00A0ct. per kWh (IVA esclusa).',
       ),
       (
         'LKWfree: dal 2027 un prezzo per quarto d’ora',
         'Dal 2027 la tariffa dinamica LKWfree segue il prezzo di borsa di ogni quarto d’ora, più 1.40\u00A0ct. per kWh. I prezzi di domani li vedi un giorno prima.',
       ),
       (
-        'Cambiare tariffa? Solo al 1° gennaio o al 1° luglio',
-        'Con LKW puoi cambiare tariffa solo al 1° gennaio o al 1° luglio. Avvisa due mesi prima: per il 1° luglio entro fine aprile.',
+        'Cambiare tariffa? Solo al 1º gennaio o al 1º luglio',
+        'Con LKW puoi cambiare tariffa solo al 1º gennaio o al 1º luglio. Avvisa due mesi prima: per il 1º luglio entro fine aprile.',
       ),
       (
         'Pannelli solari: 650 CHF per kWp dallo Stato',
@@ -6813,8 +6827,8 @@ class StringsIt extends Strings {
         'Per legge la partenza ritardata di una lavatrice, lavasciuga o lavastoviglie nuova non si può impostare per più di un giorno. Programmala quindi al più presto il giorno prima delle ore di sole.',
       ),
       (
-        'Solare a spina in Inghilterra: non sul legno',
-        'Senza permesso edilizio, un kit solare a spina in Inghilterra non può essere fissato a un muro, balcone, recinto o cancello di legno, né a un rivestimento in legno. Scegli un punto che non sia di legno.',
+        'Solare plug-in in Inghilterra: non sul legno',
+        'Senza permesso edilizio, un kit solare plug-in in Inghilterra non può essere fissato a un muro, balcone, recinto o cancello di legno, né a un rivestimento in legno. Scegli un punto che non sia di legno.',
       ),
       (
         'Niente imposta sul reddito per la corrente solare venduta',
@@ -7052,7 +7066,7 @@ class StringsIt extends Strings {
       ),
       (
         'Ontario: corrente molto economica di notte',
-        'Con la tariffa Ultra-Low Overnight in Ontario (Canada), la corrente costa 3,7 centesimi per kWh ogni notte dalle 23:00 alle 07:00. Nei feriali dalle 16:00 alle 21:00 costa 37,7 centesimi. Prezzi in centesimi canadesi, fissati dall’OEB dal 1° novembre 2026.',
+        'Con la tariffa Ultra-Low Overnight in Ontario (Canada), la corrente costa 3,7 centesimi per kWh ogni notte dalle 23:00 alle 07:00. Nei feriali dalle 16:00 alle 21:00 costa 37,7 centesimi. Prezzi in centesimi canadesi, fissati dall’OEB dal 1º novembre 2026.',
       ),
       (
         'Stati Uniti: niente più credito d’imposta solare',
@@ -7295,13 +7309,19 @@ class StringsIt extends Strings {
       "Compenso minimo per l’energia immessa";
   @override
   String get regelFeitMinimum =>
-      "Hai un solo fornitore per prelievo e immissione e un normale allacciamento domestico? Allora per l’energia immessa ricevi almeno la metà del prezzo dell’energia che hai concordato. Questa regola vale fino al 2030.";
+      "Hai un solo fornitore per prelievo e immissione e un normale allacciamento domestico? Allora per l’energia immessa ricevi almeno la metà del prezzo dell’energia che hai concordato (senza imposta sull’energia e IVA). Questa regola vale nel 2027, 2028 e 2029.";
   @override
   String get regelFeitKostenTitel =>
       "Costi di immissione";
   @override
   String get regelFeitKosten =>
       "Il tuo fornitore ti chiede dei costi per l’energia che immetti in rete? Dal 2027 questi costi sono in bolletta per kWh. Nel contratto è scritto come il fornitore li calcola.";
+  @override
+  String get regelFeitBatterijTitel =>
+      "Doppia imposta sull’energia con la batteria";
+  @override
+  String get regelFeitBatterij =>
+      "Hai una batteria domestica? Dal 2027 il tuo fornitore può evitare che paghi due volte l’imposta sull’energia per l’energia che accumuli e poi immetti in rete. Non è obbligato a farlo. Chiedi al tuo fornitore.";
   @override
   String get regelFeitTijdTitel =>
       "Offerta con prezzi a ore";
@@ -7611,7 +7631,7 @@ class StringsIt extends Strings {
       'Ore speciali, solo oggi';
   @override
   String get specialUitleg =>
-      'Il tuo fornitore o distributore ti ha mandato un messaggio per oggi? Inserisci qui le ore. Oggi l’app pianifica tenendone conto. Domani spariscono.';
+      'Il tuo fornitore o gestore di rete ti ha mandato un messaggio per oggi? Inserisci qui le ore. Oggi l’app pianifica tenendone conto. Domani spariscono.';
   @override
   String get specialLieverNiet =>
       'Meglio non usare corrente allora';
@@ -7661,7 +7681,7 @@ class StringsIt extends Strings {
       "Il tuo inverter può immettere al massimo";
   @override
   String get terugleverGrensUitleg =>
-      "Vuoto = nessun limite. Lo sa il tuo distributore o il tuo installatore. L’app lo usa solo per l’ora di carica della tua batteria.";
+      "Vuoto = nessun limite. Lo sa il tuo gestore di rete o il tuo installatore. L’app lo usa solo per l’ora di carica della tua batteria.";
   @override
   String accuLaadPas(String tijd) =>
       "Oggi fai caricare la batteria solo dalle $tijd circa. Così ha ancora spazio quando il tuo sole supera il tuo limite. Non tutte le app della batteria permettono di impostare un’ora di inizio.";
@@ -7919,7 +7939,7 @@ class StringsIt extends Strings {
   // A-17, A-20).
   @override
   String get terugleverGrensUitlegPlan =>
-      "Vuoto = nessun limite. Il tuo distributore o il tuo installatore lo sa. L’app mette allora di preferenza gli apparecchi pesanti nelle ore in cui il tuo sole supera quel limite.";
+      "Vuoto = nessun limite. Il tuo gestore di rete o il tuo installatore lo sa. L’app mette allora di preferenza gli apparecchi pesanti nelle ore in cui il tuo sole supera quel limite.";
   @override
   String get eigenGrens =>
       "Potenza massima della tua utenza";
@@ -8135,7 +8155,7 @@ class StringsIt extends Strings {
       "Guarda nell’app della batteria o dell’inverter. Inserisci la percentuale che vedi lì.";
   @override
   String get allInZonderNettarief =>
-      "A questo si aggiunge la tariffa di rete del tuo distributore. L’app la conta.";
+      "A questo si aggiunge la tariffa di rete del tuo gestore di rete. L’app la conta.";
   @override
   String frAchtUren(String duur) =>
       "In Francia un contatore con ore a basso costo ha 8 ore a basso costo al giorno. Ne hai inserite $duur. Manca una fascia, per esempio il pomeriggio?";

@@ -1,0 +1,31 @@
+name: A rule or tariff for my country is wrong
+description: Feeding in, net metering, balcony solar, cheap hours, holidays.
+body:
+  - type: markdown
+    attributes:
+      value: |
+        What the app knows now, with sources:
+        https://sunmoment.earth/en/solar-rules-by-country/
+  - type: input
+    id: where
+    attributes:
+      label: Country, and region if it matters
+    validations:
+      required: true
+  - type: textarea
+    id: rule
+    attributes:
+      label: What is wrong or missing, and what should it be?
+    validations:
+      required: true
+  - type: input
+    id: source
+    attributes:
+      label: Link to an official page that says so
+      description: A law, a regulator, a government or your grid operator. Without a source we cannot change a rule.
+    validations:
+      required: true
+  - type: input
+    id: since
+    attributes:
+      label: From which day does it apply?

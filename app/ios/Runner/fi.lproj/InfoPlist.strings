@@ -4,7 +4,7 @@
 /* R13B (review 13 #6): never shown (pair_qr.dart opens the camera with
    enableAudio: false); camera_avfoundation can ask for sound, so App Store
    Connect wants a purpose text. */
-"NSMicrophoneUsageDescription" = "Vain kameraa käytetään, ilman ääntä, toisen kotitaloutesi puhelimen koodin skannaamiseen.";
+"NSMicrophoneUsageDescription" = "Vain kameraa käytetään, ilman ääntä, kotiväkesi toisen puhelimen koodin skannaamiseen.";
 
 /* App Store launch audit (23 November 2026): "Save Image" in the share
    sheet of a picture (AppDelegate.swift, shareImage). Add-only.

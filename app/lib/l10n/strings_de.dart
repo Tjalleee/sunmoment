@@ -926,7 +926,7 @@ final class StringsDe extends Strings {
   @override
   String get avondmelding => 'Abendhinweis: Plan für morgen';
   @override
-  String get privacyBronnen => 'Datenschutz & Quellen';
+  String get privacyBronnen => 'Datenschutz und Quellen';
   @override
   String get privacyTekst =>
       'Du brauchst kein Konto. Die App schickt uns keine Daten über dich, die wir lesen können. Lesen können wir nur eine Feedback-Nachricht, die du selbst sendest.\n\nFür das Wetter fragt dein Handy selbst eine Vorhersage ab (Daten von Wetterdiensten wie dem Deutschen Wetterdienst DWD). Die Vorhersage gilt für deinen eigenen Ort, und die App verbindet sie mit deinen eigenen Solarmodulen, deinem Dach und deinen Geräten. In jedem Land fragt die App zuerst bei unseren eigenen Wetterdateien bei Bunny.net (ein europäisches Unternehmen). Damit dein Ort privat bleibt, lädt dein Handy dort das Wetter für ein großes Gebiet. Daraus wählt dein Handy selbst die Vorhersage für deinen eigenen Ort, ein Feld von etwa 10 km. So bekommt niemand deinen genauen Ort, und die Vorhersage ist trotzdem örtlich. Klappt es mit unseren Wetterdateien nicht, fragt ein Android-Handy bei Bright Sky an. Die App schickt dann deinen Ort, gerundet auf ein Gebiet von etwa 10 km. Wie bei jeder Internetanfrage sieht der gefragte Wetterdienst deine IP-Adresse.\n\nAuf einem iPhone oder iPad fragt die App das Wetter nur bei unseren eigenen Wetterdateien bei Bunny.net ab, in jedem Land.\n\nOhne Verbindung bleiben alle deine Einstellungen auf deinem Handy. Verbindest du deinen Haushalt, gehen deine eigenen Durchgänge verschlüsselt über unser kleines Skript bei Bunny.net. Dann gehen auch die Einstellungen deines Hauses verschlüsselt mit, etwa dein Ort, dein Dach, deine Geräte und dein Vertrag. So kann jemand aus dem Haushalt sie mit einem Knopf übernehmen. Wir können das alles nicht lesen. Außerdem geht mit, welches Gerät du heute als „Schon erledigt“ markiert hast. Das zählt nie als Ersparnis.\n\nMit einem dynamischen Tarif holt dein Handy auch die Preisdatei deiner Preiszone bei Bunny.net ab. In Australien (außer Western Australia und dem Northern Territory) ist es die Datei deiner NEM-Region. Wählst du in Dänemark deinen Netzbetreiber, holt es auch dessen Tarifdatei ab. Dein Ort wird nicht mitgeschickt. Bei jeder Anfrage, auch auf Android, sieht der Dienst deine IP-Adresse, wie bei jeder Website.';
@@ -1147,7 +1147,9 @@ final class StringsDe extends Strings {
   // end c5pkg3
   // c5pkg2 (concurrentie p2)
   @override
-  String grootVraag({required bool boiler}) => boiler
+  String grootVraag({required bool boiler, bool panels = true}) => boiler && !panels
+      ? 'Lädst du zu Hause ein E-Auto, oder hast du einen Warmwasserspeicher? Die brauchen viel Strom. Dann nennt dir die App auch dafür die günstigsten Stunden.'
+      : boiler
       ? 'Lädst du zu Hause ein E-Auto, oder hast du einen Warmwasserspeicher? Die brauchen viel Strom. Dann plant die App sie auch nach deiner Sonne.'
       : 'Lädst du zu Hause ein E-Auto? Dann sagt dir die App auch, wann Laden am günstigsten ist.';
   @override
@@ -1800,6 +1802,12 @@ final class StringsDe extends Strings {
   @override
   String get koppelStapAmsReader =>
       "Gib deinem AMS reader in deinem Router eine feste Adresse und gib diese IP-Adresse hier ein. Die App liest die Leistung direkt aus dem Lesegerät, ohne Cloud. Ein Passwort auf dem Lesegerät darf an bleiben.";
+  @override
+  String get koppelShellyKanalen =>
+      "Alle Kanäle zusammenzählen";
+  @override
+  String get koppelShellyKanalenHulp =>
+      "Dein Shelly hat mehrere Kanäle. Messen sie zusammen das ganze Haus? Dann schalte das ein. Misst ein Kanal nur die Module oder ein einzelnes Gerät? Dann lass es aus.";
   @override
   String get koppelTekenOm =>
       "Plus und Minus tauschen";
@@ -4397,6 +4405,9 @@ final class StringsDe extends Strings {
       "Du bist weg";
   // r4-m2 (review 4, owner 9 Nov, #35, #43)
   @override
+  String get wegWidgetMorgen =>
+      "Morgen bist du weg";
+  @override
   String get dakPlatLiggend =>
       'Flach liegend (${approx('0–5°')})';
   @override
@@ -4800,6 +4811,9 @@ final class StringsDe extends Strings {
       kwh == null
           ? 'Auto: Lade von $from bis $to. Dann ist Strom am günstigsten.'
           : 'Auto: Lade von $from bis $to ($kwh\u00A0kWh). Dann ist Strom am günstigsten.';
+  @override
+  String autoGoedkoopTeKort(String from, String to, String kwh) =>
+      'Auto: Lade von $from bis $to ($kwh\u00A0kWh). Die günstigen Stunden allein reichen dafür nicht.';
   @override
   String autoTeKort(String from, String to, String kwh) =>
       'Auto: Bis $to reicht die Zeit nicht für $kwh\u00A0kWh. Lade von $from bis $to.';
@@ -6178,7 +6192,7 @@ final class StringsDe extends Strings {
   String get nietNu => 'Nicht jetzt';
 
   @override
-  String get feedbackTitel => 'Feedback & Hilfe';
+  String get feedbackTitel => 'Feedback und Hilfe';
   @override
   String feedbackNaar(String email) => 'Unsere E-Mail-Adresse: $email';
   @override
@@ -6459,7 +6473,7 @@ final class StringsDe extends Strings {
       ),
       (
         'Jeder Anbieter muss einen dynamischen Tarif anbieten',
-        'Seit 2025 muss jeder Stromanbieter einen dynamischen Tarif anbieten. Dafür brauchst du ein intelligentes Messsystem. Du kannst es selbst verlangen; ein einmaliges Entgelt bis 100\u00A0Euro gilt als angemessen.',
+        'Seit 2025 muss jeder Stromanbieter einen dynamischen Tarif anbieten. Dafür brauchst du ein intelligentes Messsystem (Smart Meter). Du kannst es selbst verlangen; ein einmaliges Entgelt bis 100\u00A0Euro gilt als angemessen.',
       ),
       (
         'Der Börsenpreis ändert sich jede Viertelstunde',
@@ -6572,11 +6586,11 @@ final class StringsDe extends Strings {
     Country.ch => const [
       (
         'Selbst nutzen bringt etwa 15⁠–⁠20\u00A0Rp. pro kWh mehr als einspeisen',
-        'Netzstrom kostet 2026 im Mittel 27.7\u00A0Rp. pro kWh. Für eingespeisten Strom gibt es je nach Energieversorger 6\u2060–\u206013\u00A0Rp.',
+        'Netzstrom kostet 2026 etwa 27.7\u00A0Rp. pro kWh (Median). Für eingespeisten Strom gibt es je nach Energieversorger 6\u2060–\u206013\u00A0Rp.',
       ),
       (
         'Selbst verbrauchen lohnt sich am meisten',
-        'Netzstrom kostet ab 1. Januar 2027 im Mittel etwa 26.5 Rp. pro kWh (Median). Eingespeister Strom bringt viel weniger, also spart Selbstnutzen am meisten.',
+        'Netzstrom kostet ab 1. Januar 2027 etwa 26.5 Rp. pro kWh (Median). Eingespeister Strom bringt viel weniger, also spart Selbstnutzen am meisten.',
       ),
       (
         "Viele Netzbetreiber: höchstens 70\u00A0% Einspeisung",
@@ -6792,8 +6806,8 @@ final class StringsDe extends Strings {
         'Strom von Power NI kostet seit Juli 2026 etwa 34\u00A0Pence pro kWh mit Mehrwertsteuer. Für Einspeisung zahlt Power NI vom 1. Oktober 2026 bis 30. September 2027 11,88\u00A0Pence pro kWh, einmal im Jahr ausgezahlt.',
       ),
       (
-        'Elektroauto: Die Ladestation startet vielleicht später',
-        'Neue Ladestationen zu Hause meiden ab Werk die Stoßzeiten an Werktagen. Das kannst du ändern. Außerdem können sie bis zu einer halben Stunde später starten als eingestellt. Laden kann also nach der gezeigten Zeit beginnen.',
+        'Elektroauto: Die Wallbox startet vielleicht später',
+        'Neue Wallboxen zu Hause meiden ab Werk die Stoßzeiten an Werktagen. Das kannst du ändern. Außerdem können sie bis zu einer halben Stunde später starten als eingestellt. Laden kann also nach der gezeigten Zeit beginnen.',
       ),
       (
         'Den Trockner nur laufen lassen, wenn du zu Hause bist',
@@ -7303,13 +7317,19 @@ final class StringsDe extends Strings {
       "Mindestvergütung für Einspeisung";
   @override
   String get regelFeitMinimum =>
-      "Hast du einen Anbieter für Bezug und Einspeisung und einen normalen Hausanschluss? Dann bekommst du für eingespeisten Strom mindestens die Hälfte des Strompreises, den du vereinbart hast. Diese Regel gilt bis 2030.";
+      "Hast du einen Anbieter für Bezug und Einspeisung und einen normalen Hausanschluss? Dann bekommst du für eingespeisten Strom mindestens die Hälfte des Strompreises, den du vereinbart hast (ohne Energiesteuer und Mehrwertsteuer). Diese Regel gilt 2027, 2028 und 2029.";
   @override
   String get regelFeitKostenTitel =>
       "Einspeisekosten";
   @override
   String get regelFeitKosten =>
       "Verlangt dein Anbieter Einspeisekosten? Ab 2027 stehen sie pro kWh auf deiner Rechnung. Wie dein Anbieter sie berechnet, steht in deinem Vertrag.";
+  @override
+  String get regelFeitBatterijTitel =>
+      "Doppelte Energiesteuer beim Heimspeicher";
+  @override
+  String get regelFeitBatterij =>
+      "Hast du einen Heimspeicher? Ab 2027 kann dein Anbieter verhindern, dass du für Strom, den du speicherst und wieder einspeist, zweimal Energiesteuer zahlst. Er muss das nicht tun. Frag deinen Anbieter.";
   @override
   String get regelFeitTijdTitel =>
       "Tarif mit Preisen nach Uhrzeit";

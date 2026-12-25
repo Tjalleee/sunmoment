@@ -114,12 +114,12 @@ void main() {
           'Mijn energie-app noemt andere uren of prijzen');
     });
 
-    test('the battery answers: three more, before "does not read it"', () {
+    test('the battery answers: three more, before "never controls it"', () {
       final nl = faqByLanguage[AppLanguage.nl]!;
       final b = _index(nl, 'Ik heb een thuisbatterij of stekkerbatterij');
       expect(nl[b].$2, hasLength(8));
-      expect(nl[b].$2.last, 'De app leest je batterij niet uit en stuurt '
-          'hem niet aan.');
+      // Since linking (1.0.33) the app can read a linked battery.
+      expect(nl[b].$2.last, startsWith('De app stuurt je batterij nooit aan.'));
       expect(nl[b].$2[5], contains('vaste goedkope uren'));
       expect(nl[b].$2[5], contains('elk uur'));
     });

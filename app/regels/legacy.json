@@ -22,7 +22,7 @@
       "source": {
         "name": "GSE, Scambio sul Posto",
         "doc": "internal notes",
-        "checked": "2026-11-15",
+        "checked": "2026-12-25",
         "url": "https://www.gse.it/servizi-per-te/fotovoltaico/scambio-sul-posto"
       },
       "review_by": "2027-11-01",
@@ -36,7 +36,7 @@
         "name": "E.ON (grid operator), HMKE bruttó elszámolás",
         "url": "https://www.eon.hu/content/dam/eon/eon-hungary/documents/hmke/dokumentumok/5_412_HMKE_tajekoztato.pdf",
         "doc": "internal notes",
-        "checked": "2026-11-16"
+        "checked": "2026-12-25"
       },
       "review_by": "2027-11-01",
       "note": "Annual netting, 10 years after commissioning, for systems notified by 7 September 2023 and commissioned by 1 January 2026."
@@ -62,7 +62,7 @@
         "name": "Lei 14.300/2022, art. 26 (Ministério de Minas e Energia)",
         "url": "https://www.gov.br/mme/pt-br/acesso-a-informacao/legislacao/leis/lei-n-14-300-2022.pdf",
         "doc": "internal notes",
-        "checked": "2026-11-16"
+        "checked": "2026-12-25"
       },
       "review_by": "2027-11-01",
       "note": "Full compensation for systems applied for before 7 January 2023, until 31 December 2045."
@@ -72,14 +72,15 @@
       "where": "MD",
       "name": "contorizare netă",
       "source": {
-        "name": "Premier Energy, Mecanismul de facturare netă (FAQ 16)",
-        "url": "https://premierenergy.md/mecanismul-de-facturare-neta/",
+        "official": true,
+        "name": "Moldova, nota de fundamentare on prosumers (particip.gov.md); Premier Energy, FAQ 16",
+        "url": "https://particip.gov.md/ro/download_attachment/41819",
         "doc": "internal notes",
-        "checked": "2026-12-06"
+        "checked": "2026-12-25"
       },
       "review_by": "2027-06-01",
       "valid_until": "2027-12-31",
-      "note": "Until the end of 2027 (Premier Energy, FAQ 16). Doubt: a government presentation says \"until 31 December 2026\" (search result only; gov.md could not be opened, nacontrole.md of 29 November 2026): re-check before 31 December 2026. Rules check 6 December 2026: Premier Energy FAQ 16: \"pot beneficia de mecanismul de contorizare netă până la sfârșitul anului 2027.\" The doubt above stays (no government text opened)."
+      "note": "Until the end of 2027 (Premier Energy, FAQ 16). Rules check 6 December 2026: Premier Energy FAQ 16: \"pot beneficia de mecanismul de contorizare netă până la sfârșitul anului 2027.\" Settled 25 December 2026: the ministry's own explanatory note to the bill (https://particip.gov.md/ro/download_attachment/41819) says the same end: existing projects keep the price \"nu mai mult de sfârșitul anului 2027\" and then move from contorizare netă to facturare netă. The earlier doubt (\"31 December 2026\") is dropped. The adopted law was not found."
     },
     {
       "id": "old-id",
@@ -100,13 +101,14 @@
       "where": "PK",
       "name": "net metering",
       "source": {
+        "official": true,
         "name": "NEPRA, S.R.O. 547(I)/2026 (Prosumer Regulations, regulation 21)",
         "url": "https://nepra.org.pk/Legislation/3-Reg/3.35%20NEPRA%20%20Prosumer%20Regulations%202026/S.R.O%20547(1)%202026%20notification%20amendment%20in%20NEPRA%20(Prosumer)%20Regulations%2002-04-2026.PDF",
         "doc": "internal notes",
-        "checked": "2026-11-16"
+        "checked": "2026-12-25"
       },
       "review_by": "2027-11-01",
-      "note": "Systems with an agreement under the 2015 net-metering regulations (before 9 February 2026) keep that billing until the agreement ends; a material change ends it."
+      "note": "Systems with an agreement under the 2015 net-metering regulations (before 9 February 2026) keep that billing until the agreement ends; a material change ends it. The notification, read 25 December 2026: billed \"in accordance with the rate and mechanism provided in the repealed regulations till the expiry of the term of such agreement\"; it ends with a change to the maximum output of the system. In effect since 9 February 2026."
     },
     {
       "id": "old-my",
@@ -271,7 +273,7 @@
         "name": "Hawaiian Electric, Net Energy Metering (closed to new applicants)",
         "url": "https://www.hawaiianelectric.com/products-and-services/smart-renewable-energy-programs/previous-renewable-programs/net-energy-metering-(nem)",
         "doc": "internal notes",
-        "checked": "2026-11-16"
+        "checked": "2026-12-25"
       },
       "review_by": "2027-11-01",
       "note": "Net energy metering, closed to new systems."
@@ -284,7 +286,7 @@
         "name": "BC Hydro, Self-generation (RS 1289 closed, RS 2289 from 1 July 2026)",
         "url": "https://app.bchydro.com/accounts-billing/electrical-connections/customer-generation/self-generation.html",
         "doc": "internal notes",
-        "checked": "2026-11-16"
+        "checked": "2026-12-25"
       },
       "review_by": "2027-11-01",
       "note": "RS 1289, 10 years from its start. Cluster kappa (29 November 2026): BC Hydro only, not the FortisBC area (gap-ca-bc).",
@@ -309,7 +311,7 @@
         "name": "SaskPower, Net Metering FAQs",
         "url": "https://www.saskpower.com/our-power-future/our-electricity/connecting-to-the-power-grid/renewable-energy-solutions/net-metering/net-metering-faqs",
         "doc": "internal notes",
-        "checked": "2026-11-29"
+        "checked": "2026-12-25"
       },
       "review_by": "2027-11-01",
       "note": "The net metering of before November 2019."
@@ -322,7 +324,7 @@
         "name": "Idaho PUC, Order No. 34509 (20 December 2019)",
         "url": "https://puc.idaho.gov/Fileroom/PublicFiles/ELEC/IPC/IPCE1815/OrdNotc/20191220Final%20Order%20No%2034509.pdf",
         "doc": "internal notes",
-        "checked": "2026-11-16"
+        "checked": "2026-12-25"
       },
       "review_by": "2027-11-01",
       "note": "Idaho Power's \"Legacy Systems\" (before 21 December 2019)."
@@ -336,7 +338,7 @@
         "url": "https://ipa.illinois.gov/content/dam/soi/en/web/ipa/documents/power-hour-7-slides-final.pdf",
         "official": true,
         "doc": "internal notes",
-        "checked": "2026-11-29"
+        "checked": "2026-12-25"
       },
       "review_by": "2027-11-01",
       "note": "Full net metering for systems from before 2025, for the life of the system."
@@ -346,12 +348,15 @@
       "where": "US-GA",
       "name": "RNR monthly netting",
       "source": {
-        "name": "Research of 3 November 2026",
+        "official": true,
+        "name": "Georgia Public Service Commission, order in docket 44280 (2022 rate case), RNR monthly netting",
+        "url": "https://services.psc.ga.gov/api/v1/External/Public/Get/Document/DownloadFile/192550/74324",
         "doc": "internal notes",
-        "checked": "2026-11-03"
+        "checked": "2026-12-25"
       },
       "review_by": "2027-11-01",
-      "note": "Georgia Power's closed RNR monthly netting pilot (at most 15 years, until 2038 at the latest)."
+      "note": "Georgia Power's closed RNR monthly netting pilot (at most 15 years, until 2038 at the latest). 25 December 2026: the commission's order in the 2022 rate case (docket 44280): \"The monthly netting pilot will remain capped at 5,000 customers. The 5,000 customers currently on monthly netting will be grandfathered for 15 years effective January 1, 2023.\" So the last day is 31 December 2037.",
+      "valid_until": "2037-12-31"
     },
     {
       "id": "old-us-mi",
@@ -362,7 +367,7 @@
         "url": "https://www.legislature.mi.gov/Laws/MCL?objectName=mcl-460-1183",
         "official": true,
         "doc": "internal notes",
-        "checked": "2026-11-29"
+        "checked": "2026-12-25"
       },
       "review_by": "2027-11-01",
       "note": "DTE Rider 16 and the like, for applications from before 9 May 2019. MCL 460.1183: such a customer may stay \"for up to 10 years from the date of enrollment\", so the last ones end before 9 May 2029 (earlier for older systems). Second source: https://www.michigan.gov/mpsc/-/media/Project/Websites/mpsc/consumer/rate-books/electric/dte/dtee1cur.pdf (Rider 16: \"This Rider is available only to customers participating in this Rider prior to May 9, 2019.\").",
@@ -586,7 +591,7 @@
         "name": "Department of Energy Abu Dhabi, Use of Solar Photovoltaic and Battery Energy Storage Systems for Self Supply (DoE/ED/G04/005, effective 5 February 2026)",
         "url": "https://www.doe.gov.ae/-/media/Project/DOE/Department-Of-Energy/Media-Center-Publications/2026/Feb/PV-and-Battery-Energy-Storage-Systems-For-Self-Supply-Policy.pdf",
         "doc": "internal notes",
-        "checked": "2026-11-29"
+        "checked": "2026-12-25"
       },
       "review_by": "2027-05-29",
       "note": "\"Nothing in this Policy shall be construed as permitting net metering ... unless explicitly authorised by the DoE.\" Change table: \"Policy repeals conflicting regulations; legacy licences remain valid\". So only households with an older licence still net; new systems get nothing for export. End date of the old licences unknown."

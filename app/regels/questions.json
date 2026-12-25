@@ -14,7 +14,7 @@
       "source": {
         "name": "BOE, Circular 3/2020 CNMC, art. 7.3",
         "doc": "internal notes",
-        "checked": "2026-11-15",
+        "checked": "2026-12-25",
         "url": "https://www.boe.es/buscar/act.php?id=BOE-A-2020-1066"
       },
       "review_by": "2027-05-02"
@@ -48,7 +48,7 @@
         "name": "SCE, Time-Of-Use Residential Rate Plans",
         "url": "https://www.sce.com/save-money/rates-financing/residential-rate-plans/time-of-use-plans",
         "doc": "internal notes",
-        "checked": "2026-11-29"
+        "checked": "2026-12-25"
       },
       "review_by": "2027-05-01",
       "note": "SCE's hours only for who says yes; PG&E customers have their own question (q-us-ca-pge). Suggested in the research of 29 November 2026 (verenigde-staten.md, corrections)."
@@ -65,7 +65,7 @@
         "name": "Energy Made Easy (AER), Solar Sharer Offer: what you need to know",
         "url": "https://www.energymadeeasy.gov.au/hot-topics/solar-sharer-offer-what-you-need-to-know",
         "doc": "internal notes",
-        "checked": "2026-11-15"
+        "checked": "2026-12-25"
       },
       "review_by": "2027-05-15"
     },
@@ -81,7 +81,7 @@
         "name": "QCA, Solar sharer offer for regional Queensland, decision notice of 30 June 2026 (tariff 12F)",
         "url": "https://www.qca.org.au/wp-content/uploads/2025/12/sso-final-determination-june-2026.pdf",
         "doc": "internal notes",
-        "checked": "2026-11-29"
+        "checked": "2026-12-25"
       },
       "review_by": "2027-05-15"
     },
@@ -97,7 +97,7 @@
         "name": "Energy Made Easy (AER), Solar Sharer Offer: what you need to know",
         "url": "https://www.energymadeeasy.gov.au/hot-topics/solar-sharer-offer-what-you-need-to-know",
         "doc": "internal notes",
-        "checked": "2026-11-15"
+        "checked": "2026-12-25"
       },
       "review_by": "2027-05-15"
     },
@@ -147,9 +147,9 @@
       "source": {
         "official": true,
         "name": "Colorado PUC, Time of Use Rates",
-        "url": "https://puc.colorado.gov/time-of-use-rates",
+        "url": "https://puc.colorado.gov/puc-home/energy/time-of-use-rates",
         "doc": "internal notes",
-        "checked": "2026-11-29"
+        "checked": "2026-12-25"
       },
       "review_by": "2027-05-01",
       "note": "Xcel's hours only for who says yes: Black Hills and the municipal utilities differ."
@@ -167,7 +167,7 @@
         "name": "APS, Solar Transition",
         "url": "https://www.aps.com/en/Residential/Service-Plans/Understanding-Solar/Solar-Transition",
         "doc": "internal notes",
-        "checked": "2026-11-29"
+        "checked": "2026-12-25"
       },
       "review_by": "2027-05-01",
       "note": "APS's hours only for who says yes: SRP and TEP differ."
@@ -184,7 +184,7 @@
         "name": "Jacana Energy, Residential pricing (electricity pricing order, 1 July 2026 to 30 June 2027)",
         "url": "https://jacanaenergy.com.au/residential/pricing",
         "doc": "internal notes",
-        "checked": "2026-11-29"
+        "checked": "2026-12-25"
       },
       "review_by": "2027-06-01"
     },

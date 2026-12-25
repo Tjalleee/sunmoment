@@ -439,7 +439,7 @@
   },
   "huisCodeEigen": "זה הקוד של הטלפון הזה עצמו. יש להזין את הקוד מהטלפון השני.",
   "huisKoppelenMislukt": "החיבור לא הצליח. כדאי לבדוק את החיבור לאינטרנט ולנסות שוב.",
-  "huisGeenCodeOpKlembord": "אין קוד משק בית בלוח. יש להעתיק את הקוד כולו ולהדביק שוב.",
+  "huisGeenCodeOpKlembord": "אין קוד של בני הבית בלוח. יש להעתיק את הקוד כולו ולהדביק שוב.",
   "huisBezigBijwerken": "מתבצע עדכון…",
   "huisPlakken": "הדבקה",
   "huisKoppelen": "לקשר",
@@ -607,7 +607,7 @@
   "infoBatterijTitel": "סוללה ביתית או סוללה לשקע?",
   "infoBatterij": "סוללה ביתית: סוללה גדולה (לרוב 5 עד 15 קוט״ש) שמתקין מחבר. היא אוגרת הרבה מהאנרגיה הסולארית שלך במהלך היום.\n\nסוללה לשקע: סוללה קטנה יותר (לרוב 1 עד 3 קוט״ש) שמחברים בעצמך לשקע בקיר. היא מספקת בדרך כלל עד 800 וואט. כמה וואט מותר, משתנה ממדינה למדינה.\n\nאפשר שיהיו לך שתיהן. במקרה כזה יש לבחור בשתיהן.\n\nמה זה אומר לגבי האפליקציה? עם סוללה ביתית התזמון פחות חשוב: הסוללה כבר אוגרת את העודף. עם סוללה לשקע בלבד התזמון עדיין משתלם: מכונת כביסה צורכת בערך 2,000 וואט בזמן החימום, הרבה יותר ממה שהסוללה נותנת.\n\nהפסקת חשמל? סוללה מזינה את הבית רק אם הותקנה עם חיבור גיבוי. כדאי לשאול את המתקין.",
   "infoThuisTitel": "למה השאלה הזו?",
-  "infoThuis": "התשובה שלך משנה את התוכנית כך:\n\n• כן: האפליקציה בוחרת לכל מכשיר את השעה השמשית ביותר. מפעילים אותו ידנית, או משתמשים בטיימר.\n\n• לא: מכוונים טיימר למכונת הכביסה ולמדיח, כך שהם פועלים בשמש גם כשאין אף אחד בבית. את המייבש האפליקציה מתכננת רק לזמן שמישהו בבית: בטוח יותר להיות שם. עם התראת הערב יודעים כבר בערב הקודם איך לכוון את הטיימר.\n\n• במהלך היום גם המקרר, הנתב ומכשירים אחרים משתמשים בחשמל מהשמש. כך נשאר פחות למכונת הכביסה. כשמישהו בבית, הצריכה הזאת גבוהה יותר: האפליקציה מניחה כ־400 וואט, אחרת 250 וואט. לכן האפליקציה מתכננת אז קצת יותר בזהירות.",
+  "infoThuis": "התשובה שלך משנה את התוכנית כך:\n\n• כן: האפליקציה בוחרת לכל מכשיר את השעה השמשית ביותר. מפעילים אותו ידנית, או משתמשים בטיימר.\n\n• לא: מכוונים טיימר למכונת הכביסה ולמדיח, כך שהם פועלים בשמש גם כשאין אף אחד בבית. את המייבש האפליקציה מתכננת רק לזמן שמישהו בבית: בטוח יותר להיות שם. עם התראת הערב יודעים כבר בערב הקודם איך לכוון את הטיימר.\n\n• במהלך היום גם המקרר, הנתב ומכשירים אחרים משתמשים בחשמל מהשמש. כך נשאר פחות למכונת הכביסה. כשמישהו בבית, הצריכה הזאת גבוהה יותר: האפליקציה מניחה כ-400 וואט, אחרת 250 וואט. לכן האפליקציה מתכננת אז קצת יותר בזהירות.",
   "autoBoilerTitel": "",
   "@autoBoilerTitel": {
     "x-dart-only": true,
@@ -618,7 +618,7 @@
   "@autoAdvies": {
     "x-dart-only": true,
     "x-dart-reason": "call to _ltr",
-    "x-dart": "String autoAdvies(String from, String to, int amps, String kwh) =>\n      'רכב: לכוון את המטען או את אפליקציית הרכב ל-${_ltr('$amps A')} (זרם טעינה), מ-$from עד $to. בערך ${_ltr('$kwh kWh')} מהגג שלך.';"
+    "x-dart": "String autoAdvies(String from, String to, int amps, String kwh) =>\n      'רכב: לכוון את עמדת הטעינה או את אפליקציית הרכב ל-${_ltr('$amps A')} (זרם טעינה), מ-$from עד $to. בערך ${_ltr('$kwh kWh')} מהגג שלך.';"
   },
   "auto2Vraag": "האם טוענים בבית גם רכב חשמלי שני?",
   "auto2ThuisVraag": "מתי הרכב השני בבית במהלך היום?",
@@ -648,7 +648,7 @@
   "autoGeen": "לא",
   "auto1Fase": "כן, חיבור רגיל (פאזה אחת)",
   "auto3Fasen": "כן, תלת־פאזי (3 פאזות)",
-  "ampVraag": "באיזה זרם (אמפר) לכל פאזה נטען הרכב? יש לבחור את הערך הנמוך מבין השניים: של הרכב או של המטען.",
+  "ampVraag": "באיזה זרם (אמפר) לכל פאזה נטען הרכב? יש לבחור את הערך הנמוך מבין השניים: של הרכב או של עמדת הטעינה.",
   "boilerVraag": "יש לך דוד עם טיימר, או משאבת חום עם מכל מים חמים?",
   "boilerGeen": "לא, או לא ברור לי",
   "boilerElektrisch": "דוד חשמל",
@@ -795,7 +795,7 @@
   "@voorproefGeldVanaf": {
     "x-dart-only": true,
     "x-dart-reason": "call to approx",
-    "x-dart": "String voorproefGeldVanaf(String money, int year) =>\n      \"לפי התעריף שלך זה שווה ${approx(money)} בשנה החל מ־$year.\";"
+    "x-dart": "String voorproefGeldVanaf(String money, int year) =>\n      \"לפי התעריף שלך זה שווה ${approx(money)} בשנה החל מ-$year.\";"
   },
   "voorproefZonderKosten": "יש לך עלות ייצוא? אפשר להזין אותה, והאפליקציה תחשב גם אותה.",
   "margeEigenDagen": "",
@@ -807,8 +807,8 @@
   "grootVraag": "",
   "@grootVraag": {
     "x-dart-only": true,
-    "x-dart-reason": "parameter boiler (bool)",
-    "x-dart": "String grootVraag({required bool boiler}) => boiler\n      ? 'יש אצלך טעינה של רכב חשמלי בבית, או דוד חשמל? הם צורכים הרבה חשמל. אז האפליקציה מתכננת גם אותם לפי השמש שלך.'\n      : 'יש אצלך טעינה של רכב חשמלי בבית? אז האפליקציה תגיד לך גם מתי הכי זול לטעון.';"
+    "x-dart-reason": "parameter boiler (bool), panels (bool)",
+    "x-dart": "String grootVraag({required bool boiler, bool panels = true}) => boiler && !panels\n      ? 'יש אצלך טעינה של רכב חשמלי בבית, או דוד חשמל? הם צורכים הרבה חשמל. אז האפליקציה תגיד לך גם את השעות הזולות ביותר בשבילם.'\n      : boiler\n      ? 'יש אצלך טעינה של רכב חשמלי בבית, או דוד חשמל? הם צורכים הרבה חשמל. אז האפליקציה מתכננת גם אותם לפי השמש שלך.'\n      : 'יש אצלך טעינה של רכב חשמלי בבית? אז האפליקציה תגיד לך גם מתי הכי זול לטעון.';"
   },
   "grootTijdschakelaar": "מכוונים את השעה פעם אחת. השעה הזו מתאימה לשבועות הקרובים.",
   "kanAltijdBij": "",
@@ -924,8 +924,8 @@
   },
   "accuRijMorgen": "{name}: מחר בערב מהסוללה שלך, מ-{tijd}",
   "heleDagGoedkoopMorgen": "מחר התעריף הנמוך שלך חל כל היום. השעה לא משנה.",
-  "frSeizoenUren": "בצרפת השעות הזולות שלך עשויות להשתנות בין קיץ לחורף. כדאי לבדוק אותן בחשבון כשהעונה מתחלפת (1 באפריל ו־1 בנובמבר).",
-  "landVraagPerioden": "האם בחשבון שלך מופיע מחיר שונה לקוט״ש עבור P1, ‏P2 ו־P3?",
+  "frSeizoenUren": "בצרפת השעות הזולות שלך עשויות להשתנות בין קיץ לחורף. כדאי לבדוק אותן בחשבון כשהעונה מתחלפת (1 באפריל ו-1 בנובמבר).",
+  "landVraagPerioden": "האם בחשבון שלך מופיע מחיר שונה לקוט״ש עבור P1, ‏P2 ו-P3?",
   "vandaagTijd": "היום {tijd}",
   "tariefTweeTijden": "תעריף יום ולילה",
   "tariefTijdvakken": "תעריף לפי שעות",
@@ -1021,7 +1021,7 @@
     "x-dart": "String weekTitelApparaten(int weekday) =>\n      'היום הכי טוב השבוע: ${weekdagLang(weekday)}';"
   },
   "bewarenMislukt": "השמירה לא הצליחה. אולי האחסון בטלפון מלא? יש לפנות קצת מקום ולנסות שוב.",
-  "tijdVanTot": "מ־{van} עד {tot}",
+  "tijdVanTot": "משעה {van} עד {tot}",
   "zinTussen": " ",
   "@zinTussen": {
     "x-inherited": true
@@ -1213,6 +1213,8 @@
     "x-dart": "String uitnodigingBericht(String code) =>\n      '$uitnodigingGeldig ${huisBericht(code)}';",
     "x-inherited": true
   },
+  "koppelShellyKanalen": "לסכום את כל הערוצים",
+  "koppelShellyKanalenHulp": "ב-Shelly שלך יש כמה ערוצים. הם מודדים יחד את כל הבית? כדאי להפעיל. ערוץ אחד מודד רק את הפאנלים או מכשיר אחד? כדאי להשאיר כבוי.",
   "koppelTekenOm": "החלפת פלוס ומינוס",
   "koopAccountApple": "הרכישה משויכת לחשבון Apple שלך. בני בית עם חשבון משלהם צריכים לרכוש בעצמם.",
   "koopAccountGoogle": "הרכישה משויכת לחשבון Google שלך. בני בית עם חשבון משלהם צריכים לרכוש בעצמם.",
@@ -1268,7 +1270,7 @@
   "autoKmKnop": "לפי קילומטרים",
   "autoKmVeld": "קילומטרים בין שתי טעינות",
   "autoVerbruikVeld": "צריכת הרכב שלך (קוט״ש ל-100 ק״מ, מופיע במסך הרכב)",
-  "autoTweeAutos": "שני רכבים על מטען אחד? יש לחבר את מה שהם טוענים יחד.",
+  "autoTweeAutos": "שני רכבים על עמדת טעינה אחת? יש לחבר את מה שהם טוענים יחד.",
   "voorbeeldKnop": "כך נראה יום (דוגמה)",
   "voorbeeldLabel": "דוגמה, לא הבית שלך",
   "voorbeeldDag": "יום שמשי. הזמן הכי טוב למכשירים שלך הוא בין {from} ל-{to}.",
@@ -1582,7 +1584,7 @@
   "amKoppelTasmotaPad": "האפליקציה לא מוצאת את הערך הזה במכשיר ה-Tasmota. הוא כן נותן: {paden}. יש להקליד אחד מהם בשדה ערך.",
   "koppelGeenThuisAdres": "זו לא כתובת ב-wifi שלך. האפליקציה לא שולחת לשם דבר.",
   "hcTitel": "מכשירי חשמל דרך Home Connect (בטא)",
-  "hcUitleg": "ל־Bosch, Siemens, Neff, Gaggenau ו־Constructa. האפליקציה רואה מתי מכונת הכביסה, המייבש או מדיח הכלים מסיימים.",
+  "hcUitleg": "ל-Bosch, Siemens, Neff, Gaggenau ו-Constructa. האפליקציה רואה מתי מכונת הכביסה, המייבש או מדיח הכלים מסיימים.",
   "hcWaarom": "ההתחברות נעשית בדף של Home Connect עצמו, בדפדפן. האפליקציה אף פעם לא רואה את הסיסמה. המפתח נשאר בטלפון הזה. רק אם מפעילים את הגיבוי המוצפן של מפתחות החיבור, הוא נכנס לגיבוי, מוצפן בביטוי הסיסמה שלך. האפליקציה מפעילה משהו רק אחרי הקשה.",
   "hcKoppel": "חיבור Home Connect",
   "hcCodeUitleg": "יש להתחבר בדף של Home Connect. מבקשים קוד? אז יש להקליד את הקוד הזה:",
@@ -1591,32 +1593,32 @@
   "hcWachten": "ממתינים להתחברות…",
   "hcVerlopen": "תוקף הקוד פג. אפשר לנסות שוב.",
   "hcGeweigerd": "לא ניתנה הסכמה. שום דבר לא חובר.",
-  "hcGekoppeld": "מחובר ל־Home Connect.",
+  "hcGekoppeld": "מחובר ל-Home Connect.",
   "hcGeenMachines": "Home Connect לא מציג מכונת כביסה, מייבש או מדיח כלים.",
   "hcKiesMachine": "איזו מכונה זו?",
   "hcNietGekozen": "עוד לא נבחר. יש להקיש כדי לבחור.",
   "hcOntkoppelVraag": "המפתח של Home Connect יימחק מהטלפון הזה. המכונות לא ירגישו בכלום. ההרשאה שניתנה נשארת בתוקף ב-Home Connect עד שמבטלים אותה שם.",
-  "hcKlaarOm": "מסתיים ב־{tijd} (לפי המכונה)",
-  "hcStartOm": "מתחיל ב־{tijd} (לפי המכונה)",
+  "hcKlaarOm": "מסתיים ב-{tijd} (לפי המכונה)",
+  "hcStartOm": "מתחיל ב-{tijd} (לפי המכונה)",
   "hcNaAdvies": "זה {duur} אחרי ההמלצה.",
   "hcVoorAdvies": "זה {duur} לפני ההמלצה.",
   "hcZoalsAdvies": "זה בדיוק ההמלצה.",
   "hcGeenEindtijd": "למכונה עוד אין שעת סיום.",
-  "hcZetEindtijd": "לכוון את שעת הסיום ל־{tijd}",
-  "hcZetStarttijd": "לכוון את שעת ההתחלה ל־{tijd}",
+  "hcZetEindtijd": "לכוון את שעת הסיום ל-{tijd}",
+  "hcZetStarttijd": "לכוון את שעת ההתחלה ל-{tijd}",
   "hcBevestigTitel": "לכוון את המכונה?",
-  "hcBevestigEind": "המכונה תתחיל את התוכנית שנבחרה מאוחר יותר ותסיים ב־{tijd}.",
-  "hcBevestigStart": "מדיח הכלים יתחיל את התוכנית שנבחרה ב־{tijd}.",
+  "hcBevestigEind": "המכונה תתחיל את התוכנית שנבחרה מאוחר יותר ותסיים ב-{tijd}.",
+  "hcBevestigStart": "מדיח הכלים יתחיל את התוכנית שנבחרה ב-{tijd}.",
   "hcInstellen": "כיוון",
-  "hcNietVerbonden": "המכונה לא מחוברת עכשיו ל־Home Connect.",
+  "hcNietVerbonden": "המכונה לא מחוברת עכשיו ל-Home Connect.",
   "hcBedieningUit": "יש להפעיל במכונה שליטה מרחוק.",
-  "hcStartUit": "יש להפעיל במכונה הפעלה מרחוק. היא נשארת פעילה כ־24 שעות.",
+  "hcStartUit": "יש להפעיל במכונה הפעלה מרחוק. היא נשארת פעילה כ-24 שעות.",
   "hcLokaalBezig": "מישהו משתמש עכשיו בכפתורי המכונה. אפשר לנסות שוב בעוד רגע.",
   "hcNietKlaar": "המכונה לא מוכנה להתחיל. יש להדליק אותה ולסגור את הדלת.",
   "hcGeenProgramma": "קודם יש לבחור תוכנית במכונה.",
   "hcGelukt": "בוצע. המכונה מכוונת.",
   "hcFout": "Home Connect מדווח: {tekst}",
-  "hcNietBereikbaar": "אין עכשיו גישה ל־Home Connect. אפשר לנסות שוב מאוחר יותר.",
+  "hcNietBereikbaar": "אין עכשיו גישה ל-Home Connect. אפשר לנסות שוב מאוחר יותר.",
   "hcOpnieuwKoppelen": "החיבור כבר לא עובד. יש לחבר את Home Connect מחדש.",
   "hcVernieuw": "קריאה מחדש",
   "hcStaatWacht": "המכונה שלך ממתינה עכשיו לשעת ההתחלה.",
@@ -1721,7 +1723,7 @@
   "@rekenhulpSaldeert": {
     "x-dart-only": true,
     "x-dart-reason": "block body",
-    "x-dart": "String rekenhulpSaldeert(String? kosten, String? later, int? vanaf) {\n    final nu = kosten == null\n        ? \"כל עוד יש לך מונה נטו, השעה לא חוסכת כסף.\"\n        : \"כל עוד יש לך מונה נטו, צריכה עצמית שווה רק את עלויות הייצוא: ${approx(kosten)} לקוט״ש.\";\n    if (later == null || vanaf == null) return nu;\n    return \"$nu החל מ־$vanaf, צריכה עצמית שווה ${approx(later)} לקוט״ש יותר מייצוא לרשת.\";\n  }"
+    "x-dart": "String rekenhulpSaldeert(String? kosten, String? later, int? vanaf) {\n    final nu = kosten == null\n        ? \"כל עוד יש לך מונה נטו, השעה לא חוסכת כסף.\"\n        : \"כל עוד יש לך מונה נטו, צריכה עצמית שווה רק את עלויות הייצוא: ${approx(kosten)} לקוט״ש.\";\n    if (later == null || vanaf == null) return nu;\n    return \"$nu החל מ-$vanaf, צריכה עצמית שווה ${approx(later)} לקוט״ש יותר מייצוא לרשת.\";\n  }"
   },
   "opDag": "",
   "@opDag": {
@@ -1797,7 +1799,7 @@
   "prijsRedenMinstDuur": "הזמן הזול ביותר שמתאים.",
   "jaMeldHetMe": "כן, לעדכן אותי",
   "eenPrijsAnders": "חוזה אחר? אפשר לשנות כאן.",
-  "alElders": "כבר משתמשים ב־SunMoment במקום אחר?",
+  "alElders": "כבר משתמשים ב-SunMoment במקום אחר?",
   "minstDuur": "הכי פחות יקר",
   "landVraagTarief": "",
   "@landVraagTarief": {
@@ -2107,7 +2109,7 @@
     "x-dart": "String autoRest(String kwh, {String? from, String? to}) =>\n      from == null || to == null ? \"השאר (${approxKwh(kwh)}) מגיע מהרשת.\" : \"השאר (${approxKwh(kwh)}): מ-${_ltr(from)} עד ${_ltr(to)}.\";"
   },
   "autoDeelsNet": "חלק מגיע מהרשת.",
-  "autoZelf": "כן, המטען שלי מסדר את זה בעצמו",
+  "autoZelf": "כן, עמדת הטעינה שלי מסדרת את זה בעצמה",
   "warmtepompProgramma": "",
   "@warmtepompProgramma": {
     "x-dart-only": true,
@@ -2609,7 +2611,7 @@
     "x-dart-reason": "parameter isToday (bool)",
     "x-dart": "String autoTeWeinig3Fasen(String kw, {bool isToday = true}) =>\n      (isToday\n          ? 'ב-3 פאזות נשארת היום מעט מדי שמש: צריך לפחות ${_ltr(kw)}.'\n          : 'ב-3 פאזות תישאר מחר מעט מדי שמש: צריך לפחות ${_ltr(kw)}.');"
   },
-  "autoOp1Fase": "בפאזה אחת אפשר מ-{van} עד {tot}, אם המטען או הרכב תומכים בזה.",
+  "autoOp1Fase": "בפאזה אחת אפשר מ-{van} עד {tot}, אם עמדת הטעינה או הרכב תומכים בזה.",
   "widgetKlaar": "סיום {tijd}",
   "eersteWeekBedrag": "",
   "@eersteWeekBedrag": {
@@ -2637,7 +2639,7 @@
   "@warmtepompRegel": {
     "x-dart-only": true,
     "x-dart-reason": "parameter alles (bool), isToday (bool)",
-    "x-dart": "String warmtepompRegel(String kw,\n      {required bool alles, bool isToday = true}) => alles\n      ? (isToday\n          ? 'היום משאבת החום משתמשת בעצמה בשמש (${approx(_ltr('$kw\\u00A0kW'))}). נשאר מעט מדי למכשירים.'\n          : 'מחר משאבת החום תשתמש בעצמה בשמש (${approx(_ltr('$kw\\u00A0kW'))}). נשאר מעט מדי למכשירים.')\n      : 'משאבת החום משתמשת ביום ב־${approx(_ltr('$kw\\u00A0kW'))} מהשמש. השעות מביאות זאת בחשבון.';"
+    "x-dart": "String warmtepompRegel(String kw,\n      {required bool alles, bool isToday = true}) => alles\n      ? (isToday\n          ? 'היום משאבת החום משתמשת בעצמה בשמש (${approx(_ltr('$kw\\u00A0kW'))}). נשאר מעט מדי למכשירים.'\n          : 'מחר משאבת החום תשתמש בעצמה בשמש (${approx(_ltr('$kw\\u00A0kW'))}). נשאר מעט מדי למכשירים.')\n      : 'משאבת החום משתמשת ביום ב-${approx(_ltr('$kw\\u00A0kW'))} מהשמש. השעות מביאות זאת בחשבון.';"
   },
   "huisAnderHuisAan": "לא עודכן: עכשיו פעיל בית אחר.",
   "huisKoppelingHuis": "הקישור הזה שייך ל„{naam}”. האפליקציה משתפת הפעלות והגדרות רק כשהבית הזה פעיל.",
@@ -2695,7 +2697,7 @@
   "@ogGeneratorUitleg": {
     "x-dart-only": true,
     "x-dart-reason": "call to _ltr",
-    "x-dart": "String ogGeneratorUitleg(String kwh) =>\n      \"נספר באותו יום כ־${_ltr('+$kwh')}\\u00A0קוט״ש, ברגע שבו הסוללה הכי ריקה. אלה המספרים שלך.\";"
+    "x-dart": "String ogGeneratorUitleg(String kwh) =>\n      \"נספר באותו יום כ-${_ltr('+$kwh')}\\u00A0קוט״ש, ברגע שבו הסוללה הכי ריקה. אלה המספרים שלך.\";"
   },
   "ogGenerator": "",
   "@ogGenerator": {
@@ -2705,7 +2707,7 @@
   },
   "ogInProcent": "באחוזים",
   "ogInVolt": "בוולט",
-  "ogVoltUitleg": "מודדים את המתח אחרי שהסוללה לא נטענה ולא סיפקה זרם במשך 6 שעות. למשל מוקדם בבוקר, לפני שהשמש מגיעה לפאנלים, כשכמה שיותר מכשירים כבויים. תחת עומס הסוללה נראית ריקה יותר ממה שהיא. הטבלה של Trojan, לסוללות עופרת־חומצה רטובות ב־⁦25 °C⁩. בסוללות AGM או ג׳ל זו הערכה.",
+  "ogVoltUitleg": "מודדים את המתח אחרי שהסוללה לא נטענה ולא סיפקה זרם במשך 6 שעות. למשל מוקדם בבוקר, לפני שהשמש מגיעה לפאנלים, כשכמה שיותר מכשירים כבויים. תחת עומס הסוללה נראית ריקה יותר ממה שהיא. הטבלה של Trojan, לסוללות עופרת־חומצה רטובות ב-⁦25 °C⁩. בסוללות AGM או ג׳ל זו הערכה.",
   "inAgenda": "הוספה ליומן",
   "agendaTitel": "להפעיל: {apparaat}",
   "agendaMislukt": "לא נמצא יומן בטלפון הזה.",
@@ -2780,7 +2782,7 @@
   "@stroomkaartBereik": {
     "x-dart-only": true,
     "x-dart-reason": "call to approx",
-    "x-dart": "String stroomkaartBereik(String laag, String hoog) =>\n      \"לפי המחיר שלך: מ־${approx(laag)} עד ${approx(hoog)} לקוט״ש.\";"
+    "x-dart": "String stroomkaartBereik(String laag, String hoog) =>\n      \"לפי המחיר שלך: מ-${approx(laag)} עד ${approx(hoog)} לקוט״ש.\";"
   },
   "weekroosterTitel": "בבית לפי יום",
   "weekroosterUitleg": "למשל בבית ביום שני ובעבודה ביום רביעי. המייבש ומכשירים בלי טיימר יחכו אז עד שמישהו יהיה בבית.",
@@ -2815,6 +2817,7 @@
   },
   "wegTerug": "חזרתי",
   "wegWidget": "לא בבית",
+  "wegWidgetMorgen": "מחר לא בבית",
   "dakPlatLiggend": "",
   "@dakPlatLiggend": {
     "x-dart-only": true,
@@ -2952,7 +2955,7 @@
   "@vergelijkDrempel": {
     "x-dart-only": true,
     "x-dart-reason": "call to percent",
-    "x-dart": "String vergelijkDrempel(int procent) =>\n      \"שעות זולות חוסכות כסף רק אם יותר מ־${percent(procent)} מהחשמל שלך נצרך בשעות הזולות.\";"
+    "x-dart": "String vergelijkDrempel(int procent) =>\n      \"שעות זולות חוסכות כסף רק אם יותר מ-${percent(procent)} מהחשמל שלך נצרך בשעות הזולות.\";"
   },
   "vergelijkUurUitleg": "יש לך חוזה עם מחירים לפי שעה. כדאי להשוות את מה ששילמת בממוצע למחיר קבוע אחד.",
   "vergelijkGemiddeld": "שולם בממוצע לקוט״ש, הכול כלול (מהחשבון שלך)",
@@ -2967,7 +2970,7 @@
   "@vergelijkVastGoedkoper": {
     "x-dart-only": true,
     "x-dart-reason": "call to _ltr",
-    "x-dart": "String vergelijkVastGoedkoper(String verschil) =>\n      \"המחיר הקבוע הזה נמוך בערך ב־${_ltr(verschil)} לקוט״ש ממה ששילמת עם מחירים לפי שעה.\";"
+    "x-dart": "String vergelijkVastGoedkoper(String verschil) =>\n      \"המחיר הקבוע הזה נמוך בערך ב-${_ltr(verschil)} לקוט״ש ממה ששילמת עם מחירים לפי שעה.\";"
   },
   "vergelijkGelijk": "במחירים האלה זה עולה בערך אותו דבר.",
   "vergelijkZonderPrijzen": "יש למלא את שני המחירים למעלה, ואז האפליקציה משווה.",
@@ -2980,7 +2983,7 @@
   "@regelsNagekeken": {
     "x-dart-only": true,
     "x-dart-reason": "parameter d (DateTime)",
-    "x-dart": "String regelsNagekeken(DateTime d) =>\n      \"הכללים והסכומים של המדינה שלך נבדקו לאחרונה ב־${datumEind(datumMetJaar(d))}\";"
+    "x-dart": "String regelsNagekeken(DateTime d) =>\n      \"הכללים והסכומים של המדינה שלך נבדקו לאחרונה ב-${datumEind(datumMetJaar(d))}\";"
   },
   "stroomEnPrijs": "חשמל ומחיר",
   "zonnepanelenGeen": "פאנלים סולאריים: אין",
@@ -3069,7 +3072,7 @@
   "@verhuisVervangUitleg": {
     "x-dart-only": true,
     "x-dart-reason": "parameter datum (String?)",
-    "x-dart": "String verhuisVervangUitleg(String? datum) => datum == null\n      ? 'ההגדרות והיומן בטלפון הזה יוחלפו באלה שבקובץ.'\n      : 'ההגדרות והיומן בטלפון הזה יוחלפו באלה שבקובץ מ־${datumEind(datum)}';"
+    "x-dart": "String verhuisVervangUitleg(String? datum) => datum == null\n      ? 'ההגדרות והיומן בטלפון הזה יוחלפו באלה שבקובץ.'\n      : 'ההגדרות והיומן בטלפון הזה יוחלפו באלה שבקובץ מ-${datumEind(datum)}';"
   },
   "verhuisHuisgenoten": "בני הבית שלך ישימו לב לזה: ההפעלות מהטלפון הזה יוחלפו.",
   "verhuisAlleenHuis": "רק הבית {naam} יוחלף. שאר הבתים נשארים כמו שהם.",
@@ -3087,7 +3090,7 @@
   "@verhuisNotitie": {
     "x-dart-only": true,
     "x-dart-reason": "$alElders is not a simple parameter",
-    "x-dart": "String get verhuisNotitie =>\n      'ההגדרות והיומן שלך מ־SunMoment. פותחים את SunMoment בטלפון החדש ומקישים במסך הראשון על „$alElders ← $verhuisStart”. או מאוחר יותר: $instellingen ← $grpApp ← $jeGegevens. מופיע בו מקום המגורים שלך: כדאי לשתף אותו רק עם עצמך.';"
+    "x-dart": "String get verhuisNotitie =>\n      'ההגדרות והיומן שלך מ-SunMoment. פותחים את SunMoment בטלפון החדש ומקישים במסך הראשון על „$alElders ← $verhuisStart”. או מאוחר יותר: $instellingen ← $grpApp ← $jeGegevens. מופיע בו מקום המגורים שלך: כדאי לשתף אותו רק עם עצמך.';"
   },
   "verhuisStart": "טלפון חדש או גיבוי? משחזרים את הנתונים",
   "schaduwVraag": "",
@@ -3111,13 +3114,19 @@
   "@autoGoedkoop": {
     "x-dart-only": true,
     "x-dart-reason": "parameter kwh (String?)",
-    "x-dart": "String autoGoedkoop(String from, String to, {String? kwh}) =>\n      kwh == null\n          ? 'רכב: לטעון מ־$from עד $to. אז החשמל הכי זול.'\n          : 'רכב: לטעון מ־$from עד $to (${_ltr('$kwh\\u00A0kWh')}). אז החשמל הכי זול.';"
+    "x-dart": "String autoGoedkoop(String from, String to, {String? kwh}) =>\n      kwh == null\n          ? 'רכב: לטעון מ-$from עד $to. אז החשמל הכי זול.'\n          : 'רכב: לטעון מ-$from עד $to (${_ltr('$kwh\\u00A0kWh')}). אז החשמל הכי זול.';"
+  },
+  "autoGoedkoopTeKort": "",
+  "@autoGoedkoopTeKort": {
+    "x-dart-only": true,
+    "x-dart-reason": "call to _ltr",
+    "x-dart": "String autoGoedkoopTeKort(String from, String to, String kwh) =>\n      'רכב: לטעון מ-$from עד $to (${_ltr('$kwh\\u00A0kWh')}). השעות הזולות לבדן לא מספיקות לזה.';"
   },
   "autoTeKort": "",
   "@autoTeKort": {
     "x-dart-only": true,
     "x-dart-reason": "call to _ltr",
-    "x-dart": "String autoTeKort(String from, String to, String kwh) =>\n      'רכב: עד $to אין מספיק זמן ל־${_ltr('$kwh\\u00A0kWh')}. לטעון מ־$from עד $to.';"
+    "x-dart": "String autoTeKort(String from, String to, String kwh) =>\n      'רכב: עד $to אין מספיק זמן ל-${_ltr('$kwh\\u00A0kWh')}. לטעון מ-$from עד $to.';"
   },
   "autoTeKortPast": "בזמן הזה נכנסים בערך {fits} קוט״ש. רוצים יותר? תחת {waar} אפשר לקבוע שעה מאוחרת יותר שבה הרכב צריך להיות טעון.",
   "autoZelfZetten": "האפליקציה לא מתחילה את הטעינה בעצמה. מגדירים את השעה הזו באפליקציה של הרכב או בעמדת הטעינה.",
@@ -3205,7 +3214,7 @@
   "@waaromGewoon": {
     "x-dart-only": true,
     "x-dart-reason": "call to _kwh",
-    "x-dart": "String waaromGewoon(String kwh, int pct, String van, String tot) =>\n      \"בזמן רגיל (התחלה בין $van ל־$tot) זה בממוצע ${_kwh(kwh)} (${approxPercent(pct)}).\";"
+    "x-dart": "String waaromGewoon(String kwh, int pct, String van, String tot) =>\n      \"בזמן רגיל (התחלה בין $van ל-$tot) זה בממוצע ${_kwh(kwh)} (${approxPercent(pct)}).\";"
   },
   "regelBesteStart": "האפליקציה בודקת כל חצי שעה ובוחרת את ההתחלה שבה השמש מכסה הכי טוב את ההפעלות.",
   "regelNaWas": "המייבש מתחיל רק אחרי שמכונת הכביסה סיימה.",
@@ -3213,11 +3222,11 @@
   "@regelNaVenster": {
     "x-dart-only": true,
     "x-dart-reason": "call to approxPercent",
-    "x-dart": "String regelNaVenster(int pct, int min) =>\n      \"היא כבר לא נכנסת לחלק השמשי ביותר של היום. אחריו השמש עדיין מכסה ${approxPercent(pct)}; מ־${percent(min)} האפליקציה מתכננת אותה בכל זאת.\";"
+    "x-dart": "String regelNaVenster(int pct, int min) =>\n      \"היא כבר לא נכנסת לחלק השמשי ביותר של היום. אחריו השמש עדיין מכסה ${approxPercent(pct)}; מ-${percent(min)} האפליקציה מתכננת אותה בכל זאת.\";"
   },
   "regelNaElkaar": "שני מכשירים אף פעם לא מחממים יחד: הבא מתחיל אחרי שהקודם סיים לחמם.",
   "regelTimerPast": "הטיימר שלך מגיע לכל היותר {uren} קדימה; הזמן הזה בתוך הטווח.",
-  "regelTimerVanaf": "הטיימר שלך מגיע לכל היותר {uren} קדימה. לכן מכוונים אותו מ־{tijd}.",
+  "regelTimerVanaf": "הטיימר שלך מגיע לכל היותר {uren} קדימה. לכן מכוונים אותו מ-{tijd}.",
   "regelThuis": "",
   "@regelThuis": {
     "x-dart-only": true,
@@ -3231,7 +3240,7 @@
   "@waaromTeWeinig": {
     "x-dart-only": true,
     "x-dart-reason": "call to _kwh",
-    "x-dart": "String waaromTeWeinig(String kwh, String grens) =>\n      \"בזמן הטוב ביותר הפאנלים שלך נותנים רק ${_kwh(kwh)} יותר שמש משלך מאשר בזמן רגיל. מתחת ל־${_ltr('$grens\\u00A0kWh')} האפליקציה לא נותנת שעה.\";"
+    "x-dart": "String waaromTeWeinig(String kwh, String grens) =>\n      \"בזמן הטוב ביותר הפאנלים שלך נותנים רק ${_kwh(kwh)} יותר שמש משלך מאשר בזמן רגיל. מתחת ל-${_ltr('$grens\\u00A0kWh')} האפליקציה לא נותנת שעה.\";"
   },
   "waaromBewaar": "",
   "@waaromBewaar": {
@@ -3301,7 +3310,7 @@
     "x-dart-reason": "parameter net (bool)",
     "x-dart": "String beursZonder({required bool net}) => net\n      ? 'כולל תעריף הרשת של חברת הרשת שלך, בלי מסים ובלי התוספת של ספק החשמל.'\n      : 'בלי מסים, דמי רשת והתוספת של ספק החשמל.';"
   },
-  "regelWakker": "מה שמפעילים ביד, ואת המייבש, האפליקציה מתכננת רק בין {van} ל־{tot}.",
+  "regelWakker": "מה שמפעילים ביד, ואת המייבש, האפליקציה מתכננת רק בין {van} ל-{tot}.",
   "regelGoedkoopst": "האפליקציה בוחרת את הזמן הזול ביותר שעוד אפשרי.",
   "somGoedkoopBeurt": "בכל הפעלה מסתכלים על הפרש המחיר: מחיר ההשוואה פחות המחיר באותו רגע. ההפרש הזה כפול הקוט״ש של ההפעלה הוא החיסכון שלך. מחשבים לפי המחירים שלך מהרגע שסימנת.",
   "somTip": "לכל טיפ: הקוט״ש מהמקור × המחיר שלך.",
@@ -3388,7 +3397,7 @@
   "@zonVergelijk": {
     "x-dart-only": true,
     "x-dart-reason": "call to clockTexts",
-    "x-dart": "String get zonVergelijk =>\n      clockTexts('בהשוואה לשעה רגילה בין 07:00 ל־22:00: רק החשמל הנוסף מהשמש שלך נחשב לחיסכון.');"
+    "x-dart": "String get zonVergelijk =>\n      clockTexts('בהשוואה לשעה רגילה בין 07:00 ל-22:00: רק החשמל הנוסף מהשמש שלך נחשב לחיסכון.');"
   },
   "checkGeplandGeenPanelen": "אין התראת בוקר מתוזמנת. זה רגיל כשלא נשאר היום זמן זול, או כשהיום הוא לא אחד מימי ההתראה שלך.",
   "proefStartKort": "הניסיון מתחיל כשלוחצים על הכפתור ונמשך {dagen, plural, one{יום אחד} two{יומיים} other{{dagen} ימים}}.",
@@ -3494,8 +3503,8 @@
     "x-dart-reason": "parameter geld (String?)",
     "x-dart": "String proefResultaat(int beurten, int tips, String kwh, String? geld) =>\n      'בתקופת הניסיון: ${[\n        if (beurten > 0) _plural(beurten, one: 'הפעלה אחת', other: '$beurten הפעלות'),\n        if (tips > 0) _plural(tips, one: 'טיפ אחד', other: '${beurten > 0 ? '-' : ''}$tips טיפים'),\n      ].join(' ו')}, ${_kwh(kwh)} נצרכו${geld == null ? '' : '. זה חסך בערך $geld.'}';"
   },
-  "terugverdienNog": "עוד בערך {beurten, plural, one{הפעלה אחת} other{{beurten} הפעלות}}, ו־{prijs} יחזרו.",
-  "proefAlTerug": "זה כבר יותר מ־{prijs}, המחיר של SunMoment.",
+  "terugverdienNog": "עוד בערך {beurten, plural, one{הפעלה אחת} other{{beurten} הפעלות}}, ו-{prijs} יחזרו.",
+  "proefAlTerug": "זה כבר יותר מ-{prijs}, המחיר של SunMoment.",
   "terugverdiendTitel": "SunMoment כבר החזיר את עצמו (הערכה)",
   "terugverdiendTekst": "מאז שהתחלת, זה חסך לך בערך {bespaard}. SunMoment עלה {prijs}.",
   "eersteWeek": "",
@@ -3534,7 +3543,7 @@
   "@contractDk": {
     "x-dart-only": true,
     "x-dart-reason": "call to clockTexts",
-    "x-dart": "String get contractDk =>\n      clockTexts('כמעט כל חברת רשת גובה יותר בין 17:00 ל־21:00. האפליקציה מתחשבת בזה.');"
+    "x-dart": "String get contractDk =>\n      clockTexts('כמעט כל חברת רשת גובה יותר בין 17:00 ל-21:00. האפליקציה מתחשבת בזה.');"
   },
   "contractUurGeen": "האפליקציה לא יכולה להציג מחירים לפי שעה לאזור שלך. אפשר לראות אותם באפליקציה של ספק החשמל.",
   "contractUurGestopt": "בינתיים האפליקציה כבר לא מציגה כאן מחירים לפי שעה: אסור לנו יותר להשתמש במחירים האלה. אפשר לראות אותם באפליקציה של ספק החשמל.",
@@ -3589,22 +3598,22 @@
   "@goedkoopUitleg": {
     "x-dart-only": true,
     "x-dart-reason": "call to clockTexts",
-    "x-dart": "String get goedkoopUitleg =>\n      clockTexts('בהשוואה למחיר הממוצע בין 07:00 ל־22:00 באותו יום.');"
+    "x-dart": "String get goedkoopUitleg =>\n      clockTexts('בהשוואה למחיר הממוצע בין 07:00 ל-22:00 באותו יום.');"
   },
   "tipKop": "טיפ",
   "tipWas30": "",
   "@tipWas30": {
     "x-dart-only": true,
     "x-dart-reason": "call to _ltr",
-    "x-dart": "String get tipWas30 =>\n      'לכבס ב־${_ltr('30\\u00A0°C')} במקום ${_ltr('40\\u00A0°C')}. זה זול פי 2 עד 3.';"
+    "x-dart": "String get tipWas30 =>\n      'לכבס ב-${_ltr('30\\u00A0°C')} במקום ${_ltr('40\\u00A0°C')}. זה זול פי 2 עד 3.';"
   },
   "tipWasEco": "לבחור בתוכנית eco 40-60. היא צורכת בממוצע 25% פחות חשמל מתוכנית כותנה.",
   "tipWasVol": "לכבס תמיד עם תוף מלא.",
-  "tipVaatEco": "להפעיל את המדיח בתוכנית eco. זה חוסך יותר מ־25% חשמל.",
+  "tipVaatEco": "להפעיל את המדיח בתוכנית eco. זה חוסך יותר מ-25% חשמל.",
   "tipVaatVol": "להפעיל את המדיח רק כשהוא מלא לגמרי. כך הוא פועל לעיתים רחוקות יותר: תמיד מלא במקום מלא בשלושה רבעים חוסך כמעט 20% חשמל.",
   "tipVoorspoelen": "לא לשטוף את הכלים מראש במים חמים.",
   "tipLijn": "היום שמשי. כדאי לתלות את הכביסה בחוץ במקום במייבש.",
-  "tipWarmtepomp": "מייבש עם משאבת חום צורך כ־70% פחות חשמל ממייבש רגיל.",
+  "tipWarmtepomp": "מייבש עם משאבת חום צורך כ-70% פחות חשמל ממייבש רגיל.",
   "tipTekst": "",
   "@tipTekst": {
     "x-dart-only": true,
@@ -3782,26 +3791,26 @@
   "schattingKopGoed": "כמה טובה ההערכה?",
   "schattingKopBronnen": "מקורות",
   "schattingKopNiet": "במה אנחנו לא משתמשים",
-  "schattingEigen": "המחירים לפי שעה באפליקציה הם הערכה ש־SunMoment מכינה בעצמה. זה לא מחיר הבורסה האמיתי, והמחיר האמיתי יכול להיות שונה. לכן בהערכה לא מוצג סכום של כמה עולה לך קוט״ש.",
+  "schattingEigen": "המחירים לפי שעה באפליקציה הם הערכה ש-SunMoment מכינה בעצמה. זה לא מחיר הבורסה האמיתי, והמחיר האמיתי יכול להיות שונה. לכן בהערכה לא מוצג סכום של כמה עולה לך קוט״ש.",
   "schattingMethodeNu": "בורסת החשמל מפרסמת כל יום את המחירים לפי שעה של מחר. לאפליקציה אין את המחירים האלה למדינה שלך, ולכן אנחנו מחשבים אותם בעצמנו. אנחנו מתחילים ממחירי הבורסה של מדינות שכנות, כפי ש-Energinet מפרסמת אותם ברישיון פתוח, ומתקנים אותם לפי תחזיות של רוח, שמש וצריכת חשמל בגרמניה ובדנמרק.",
   "schattingMethodeVooruit": "לימים שעדיין אין להם מחיר, אנחנו מחשבים מראש. אנחנו מסתכלים רק על המחירים האמיתיים של הימים האחרונים באזור הזה, ועל היום והשעה. כאן אנחנו לא משתמשים בתחזיות מזג אוויר. ככל שהיום רחוק יותר, ההערכה פחות בטוחה.",
-  "schattingFout": "בממוצע ההערכה הייתה רחוקה מהמחיר האמיתי בכ־{cent} סנט לקוט״ש.",
-  "schattingTop3": "אם מסתכלים על 3 השעות הזולות ביותר ביום, ההערכה צדקה בממוצע ב־{n} מתוך 10.",
-  "schattingBand": "לפעמים מוצג טווח: „כנראה בין … ל־…”. ב־{n} מתוך 10 מקרים המחיר האמיתי היה בתוך הטווח הזה.",
+  "schattingFout": "בממוצע ההערכה הייתה רחוקה מהמחיר האמיתי בכ-{cent} סנט לקוט״ש.",
+  "schattingTop3": "אם מסתכלים על 3 השעות הזולות ביותר ביום, ההערכה צדקה בממוצע ב-{n} מתוך 10.",
+  "schattingBand": "לפעמים מוצג טווח: „כנראה בין … ל־…”. ב-{n} מתוך 10 מקרים המחיר האמיתי היה בתוך הטווח הזה.",
   "schattingNietTeMeten": "אנחנו לא יכולים למדוד את זה למדינה שלך עצמה, כי אין לנו את המחיר האמיתי. לכן אנחנו מודדים באזורים דומים שבהם אנחנו יודעים את המחיר האמיתי. במדינה שלך ההערכה יכולה להיות רחוקה יותר.",
   "schattingAchterafGemeten": "אנחנו מודדים את זה בהשוואה של ההערכה למחיר האמיתי בדיעבד.",
   "schattingGemetenOp": "נמדד ב: {waar}.",
   "schattingZekerHoog": "רמת ודאות: גבוהה.",
   "schattingZekerMiddel": "רמת ודאות: בינונית. כדאי להשתמש בהערכה ככיוון, לא כהבטחה.",
   "schattingZekerLaag": "רמת ודאות: נמוכה. כדאי להשתמש בהערכה רק ככיוון גס.",
-  "schattingBijgewerkt": "המספרים האלה עודכנו ב־{datum}.",
+  "schattingBijgewerkt": "המספרים האלה עודכנו ב-{datum}.",
   "schattingBronnenUitleg": "ההערכה היא עבודה שלנו, מנתונים פתוחים. עיבדנו את הנתונים האלה. יוצרי הנתונים לא הכינו את ההערכה ולא אישרו אותה.",
   "schattingNiet": "שום דבר עליך לא נשלח: האפליקציה מורידה רק את הקובץ של אזור המחיר שלך, והוא זהה לכל מי שגר שם. כמו בכל בקשה, השרת רואה את כתובת ה-IP שלך (פרטים בהצהרת הפרטיות). אנחנו לא משתמשים בנתונים בתשלום מבורסת החשמל, רק בנתונים פתוחים עם רישיון או עם אישור בכתב.",
-  "schattingTwijfel": "במקרה של ספק, אפשר לבדוק באפליקציה של חברת החשמל שלך: שם מופיע המחיר האמיתי שלך.",
+  "schattingTwijfel": "במקרה של ספק, אפשר לבדוק באפליקציה של ספק החשמל שלך: שם מופיע המחיר האמיתי שלך.",
   "schattingWebsite": "הסבר נוסף באתר שלנו",
   "schattingNietBeschikbaar": "כרגע אין הערכה של המחיר לפי שעה לאזור שלך. האפליקציה לא משתמשת אז במחירים לפי שעה.",
-  "schattingFoutVergelijkbaar": "באזורים שדומים לשלך, ההערכה הייתה רחוקה בממוצע מהמחיר האמיתי בבורסה בכ־{cent} סנט לקוט״ש.",
-  "schattingTop3Vooruit": "קשה לדעת כמה ימים מראש אילו שעות בדיוק יהיו הזולות ביותר. מתוך 3 השעות הזולות ביותר ביום, ההערכה צדקה בממוצע רק ב־{n} מתוך 10, בערך באותה תדירות כמו כשפשוט מסתכלים על השבוע הקודם. ההערכה אומרת בעיקר אם יום יהיה זול או יקר.",
+  "schattingFoutVergelijkbaar": "באזורים שדומים לשלך, ההערכה הייתה רחוקה בממוצע מהמחיר האמיתי בבורסה בכ-{cent} סנט לקוט״ש.",
+  "schattingTop3Vooruit": "קשה לדעת כמה ימים מראש אילו שעות בדיוק יהיו הזולות ביותר. מתוך 3 השעות הזולות ביותר ביום, ההערכה צדקה בממוצע רק ב-{n} מתוך 10, בערך באותה תדירות כמו כשפשוט מסתכלים על השבוע הקודם. ההערכה אומרת בעיקר אם יום יהיה זול או יקר.",
   "schattingAchtervoegsel": " (הערכה)",
   "prijsBronNz": "מחירים לפי שעה בניו זילנד: תחזית של Electricity Authority, CC BY 4.0. האפליקציה מדרגת אותם לפי יום.",
   "prijsBronIeso": "מחירים לפי שעה באונטריו: IESO. © Independent Electricity System Operator; התנאים באתר www.ieso.ca. האפליקציה מדרגת אותם לפי יום.",
@@ -3842,7 +3851,7 @@
   "tariefSaldeerTot": "עד סוף איזו שנה?",
   "tariefWeetNiet": "לא ידוע לי",
   "tariefFout": "להזין סכום לקוט״ש, עם פסיק או נקודה.",
-  "btwFout": "יש להזין אחוז בין 0 ל־50, למשל 18 או 9.5.",
+  "btwFout": "יש להזין אחוז בין 0 ל-50, למשל 18 או 9.5.",
   "tariefSchatting": "הערכה למדינה שלך: קוט״ש שצורכים בעצמך שווה בערך {gap} יותר מקוט״ש שמייצאים.",
   "balkonVergoedingEigenTarief": "מקבלים בכל זאת תשלום על החשמל שמייצאים? אז כדאי להזין את התעריף שלך.",
   "tariefUitnodiging": "כדאי להזין את מחיר החשמל שלך כדי לראות מה זה מניב.",
@@ -4333,9 +4342,11 @@
   "regelFeitSalderenTitel": "אין יותר מונה נטו",
   "regelFeitSalderen": "אין יותר מונה נטו. משלמים מס אנרגיה ומע״מ על כל החשמל שלוקחים מהרשת. החשמל שמייצאים לרשת כבר לא מקוזז ממנו.",
   "regelFeitMinimumTitel": "תשלום מינימלי על חשמל שמייצאים לרשת",
-  "regelFeitMinimum": "ספק אחד גם לקנייה וגם לייצוא לרשת, וחיבור ביתי רגיל? אז מקבלים על החשמל שמייצאים לפחות חצי מהמחיר שסוכם על החשמל. הכלל הזה חל עד 2030.",
+  "regelFeitMinimum": "ספק אחד גם לקנייה וגם לייצוא לרשת, וחיבור ביתי רגיל? אז מקבלים על החשמל שמייצאים לפחות חצי מהמחיר שסוכם על החשמל (בלי מס אנרגיה ומע״מ). הכלל הזה חל בשנים 2027, 2028 ו-2029.",
   "regelFeitKostenTitel": "עלויות ייצוא",
-  "regelFeitKosten": "ספק החשמל גובה תשלום על חשמל שמייצאים לרשת? מ־2027 העלויות האלה מופיעות בחשבון לפי קוט״ש. בחוזה כתוב איך ספק החשמל מחשב אותן.",
+  "regelFeitKosten": "ספק החשמל גובה תשלום על חשמל שמייצאים לרשת? מ-2027 העלויות האלה מופיעות בחשבון לפי קוט״ש. בחוזה כתוב איך ספק החשמל מחשב אותן.",
+  "regelFeitBatterijTitel": "מס אנרגיה כפול עם סוללה ביתית",
+  "regelFeitBatterij": "יש לך סוללה ביתית? מ-2027 ספק החשמל יכול למנוע תשלום כפול של מס אנרגיה על חשמל שאוגרים ומחזירים לרשת. הוא לא חייב לעשות זאת. כדאי לשאול את ספק החשמל.",
   "regelFeitTijdTitel": "תוכנית עם מחירים לפי שעה",
   "regelFeitTijd": "ספקים גדולים חייבים להציע לך תוכנית שהמחיר בה משתנה לפי שעות היום, אם יש לך מונה חכם. אפשר לבקש אותה מהספק שלך.",
   "regelFeitOverschotTitel": "קיזוז העודף בכל חודש",
@@ -4372,7 +4383,7 @@
   "@autoGoedkoopTraag": {
     "x-dart-only": true,
     "x-dart-reason": "call to _ltr",
-    "x-dart": "String autoGoedkoopTraag(String from, String to, int amps) =>\n      'רכב: לטעון מ־$from עד $to בזרם של ${_ltr('$amps\\u00A0A')} לכל פאזה. טעינה איטית שומרת על שיא החודש שלך נמוך.';"
+    "x-dart": "String autoGoedkoopTraag(String from, String to, int amps) =>\n      'רכב: לטעון מ-$from עד $to בזרם של ${_ltr('$amps\\u00A0A')} לכל פאזה. טעינה איטית שומרת על שיא החודש שלך נמוך.';"
   },
   "ampMinVraag": "מאיזה זרם הרכב שלך נטען?",
   "autoTraagVerlies": "טעינה איטית מאבדת מעט יותר חשמל במטען של הרכב.",
@@ -4417,7 +4428,7 @@
   "@stekkerOnderWatt": {
     "x-dart-only": true,
     "x-dart-reason": "call to _ltr",
-    "x-dart": "String stekkerOnderWatt(int watts) => 'פחות מ־${_ltr('$watts\\u00A0W')}';"
+    "x-dart": "String stekkerOnderWatt(int watts) => 'פחות מ-${_ltr('$watts\\u00A0W')}';"
   },
   "onleesbaarBackupTekst": "יש לך גיבוי? אז אפשר לשחזר אותו.",
   "onleesbaarBackupKnop": "שחזור הגיבוי",
@@ -4471,7 +4482,7 @@
   "@snelGepland": {
     "x-dart-only": true,
     "x-dart-reason": "call to approxPercent",
-    "x-dart": "String snelGepland(String tijd, int pct) =>\n      'מתחילים ב־$tijd, כמתוכנן? אז ${approxPercent(pct)} מהחשמל מגיע מהשמש שלך.';"
+    "x-dart": "String snelGepland(String tijd, int pct) =>\n      'מתחילים ב-$tijd, כמתוכנן? אז ${approxPercent(pct)} מהחשמל מגיע מהשמש שלך.';"
   },
   "snelNu": "",
   "@snelNu": {
@@ -4479,12 +4490,12 @@
     "x-dart-reason": "call to approxPercent",
     "x-dart": "String snelNu(int pct) =>\n      'מתחילים עכשיו? אז זה ${approxPercent(pct)}.';"
   },
-  "snelUiterlijk": "עדיף מאוחר יותר? אז מתחילים לכל המאוחר ב־{tijd}. זה כמעט טוב באותה מידה.",
+  "snelUiterlijk": "עדיף מאוחר יותר? אז מתחילים לכל המאוחר ב-{tijd}. זה כמעט טוב באותה מידה.",
   "snelBinnen": "",
   "@snelBinnen": {
     "x-dart-only": true,
     "x-dart-reason": "call to approxPercent",
-    "x-dart": "String snelBinnen(String duur, String tijd, int pct) =>\n      'זה חייב להיות תוך $duur? אז מתחילים ב־$tijd. כך ${approxPercent(pct)} מגיע מהשמש שלך.';"
+    "x-dart": "String snelBinnen(String duur, String tijd, int pct) =>\n      'זה חייב להיות תוך $duur? אז מתחילים ב-$tijd. כך ${approxPercent(pct)} מגיע מהשמש שלך.';"
   },
   "adviesVerschoven": "",
   "@adviesVerschoven": {
@@ -4496,11 +4507,11 @@
   "@zonsverduisteringRegel": {
     "x-dart-only": true,
     "x-dart-reason": "call to percent",
-    "x-dart": "String zonsverduisteringRegel(String venster, int procent) =>\n      \"ליקוי חמה $venster: כאן הירח מסתיר עד כ־${percent(procent)} מהשמש. הפאנלים מייצרים אז פחות חשמל.\";"
+    "x-dart": "String zonsverduisteringRegel(String venster, int procent) =>\n      \"ליקוי חמה $venster: כאן הירח מסתיר עד כ-${percent(procent)} מהשמש. הפאנלים מייצרים אז פחות חשמל.\";"
   },
   "specialMenu": "שעות מיוחדות היום",
   "specialTitel": "שעות מיוחדות, רק היום",
-  "specialUitleg": "קיבלת הודעה מספק החשמל או מחברת החשמל על היום? אפשר להזין כאן את השעות. האפליקציה מתכננת היום סביבן. מחר הן נעלמות.",
+  "specialUitleg": "קיבלת הודעה מספק החשמל או מחברת הרשת על היום? אפשר להזין כאן את השעות. האפליקציה מתכננת היום סביבן. מחר הן נעלמות.",
   "specialLieverNiet": "עדיף לא להשתמש בחשמל אז",
   "specialJuist": "דווקא להשתמש בחשמל אז (בחינם או זול במיוחד)",
   "specialVan": "מאיזו שעה?",
@@ -4510,20 +4521,20 @@
   "@specialWaarom": {
     "x-dart-only": true,
     "x-dart-reason": "parameter avoid (bool)",
-    "x-dart": "String specialWaarom(bool avoid, String from, String to) => avoid\n      ? 'ביקשת לא להשתמש בחשמל היום מ־$from עד $to. האפליקציה לא מתכננת אז כלום.'\n      : 'ציינת שהחשמל היום בחינם או זול במיוחד מ־$from עד $to. האפליקציה בוחרת בשעות האלה כשאפשר.';"
+    "x-dart": "String specialWaarom(bool avoid, String from, String to) => avoid\n      ? 'ביקשת לא להשתמש בחשמל היום מ-$from עד $to. האפליקציה לא מתכננת אז כלום.'\n      : 'ציינת שהחשמל היום בחינם או זול במיוחד מ-$from עד $to. האפליקציה בוחרת בשעות האלה כשאפשר.';"
   },
   "prijsVanafKnop": "מחיר חדש מתאריך מסוים",
-  "prijsVanafUitleg": "למשל חוזה חדש מ־1 בינואר. עד אותו יום האפליקציה מחשבת לפי המחיר של עכשיו, ואחר כך לפי החדש. מה שחסכת בשנים קודמות נשאר מחושב לפי המחיר הישן. גם מה שחסכת באותה שנה לפני אותו יום מחושב לפי המחיר החדש.",
+  "prijsVanafUitleg": "למשל חוזה חדש מ-1 בינואר. עד אותו יום האפליקציה מחשבת לפי המחיר של עכשיו, ואחר כך לפי החדש. מה שחסכת בשנים קודמות נשאר מחושב לפי המחיר הישן. גם מה שחסכת באותה שנה לפני אותו יום מחושב לפי המחיר החדש.",
   "prijsVanafDag": "מתאריך",
-  "prijsVanafRegel": "מ־{datum}: {bedragen}",
+  "prijsVanafRegel": "מ-{datum}: {bedragen}",
   "margeRand": "האפליקציה שומרת מרחק של {min} דקות מתחילת השעות הזולות ומסופן, אם התוכנית עדיין נכנסת. השעון במונה שלך עשוי לסטות מעט. {min} הדקות האלה הן בחירה של האפליקציה עצמה.",
   "margeRandPastNiet": "עם מרחק של {min} דקות מתחילת השעות הזולות או מסופן, התוכנית הזו לא נכנסת. לכן היא קרובה לקצה. כדאי להקפיד על השעה הזו בדיוק.",
   "schaduwUitlegSeizoen": "יש עץ או בית מול השמש? בוחרים עד איזו שעה או מאיזו שעה הפאנלים בצל. בשעות האלה האפליקציה מחשבת רק את האור מהשמיים, לא את השמש עצמה. האפליקציה זוכרת את היום שבו בחרת. בחודשים אחרים השמש נמצאת במקום אחר, ואז האפליקציה מחשבת את השעה בעצמה. עץ שמשיר את העלים שלו לא מתנהג לפי זה.",
   "terugleverGrens": "הממיר שלך רשאי להזרים לרשת לכל היותר",
-  "terugleverGrensUitleg": "ריק = אין מגבלה. חברת החשמל או המתקין יודעים. האפליקציה משתמשת בזה רק לשעת הטעינה של הסוללה.",
+  "terugleverGrensUitleg": "ריק = אין מגבלה. חברת הרשת או המתקין יודעים. האפליקציה משתמשת בזה רק לשעת הטעינה של הסוללה.",
   "accuLaadPas": "כדאי שהסוללה תתחיל להיטען היום רק בסביבות {tijd}. כך יישאר בה מקום כשהשמש שלך תעבור את המגבלה. לא כל אפליקציית סוללה יכולה לקבוע שעת התחלה.",
   "accuLaadPasMorgen": "כדאי שהסוללה תתחיל להיטען מחר רק בסביבות {tijd}. כך יישאר בה מקום כשהשמש שלך תעבור את המגבלה. לא כל אפליקציית סוללה יכולה לקבוע שעת התחלה.",
-  "accuLaadPasWinst": "אם השמש תגיע כצפוי, כך נשמרים כ־⁦{kwh} קוט״ש⁩ של שמש שאחרת היו הולכים לאיבוד מעל מגבלת ההזנה לרשת, ⁦{watt} ואט⁩.",
+  "accuLaadPasWinst": "אם השמש תגיע כצפוי, כך נשמרים כ-⁦{kwh} קוט״ש⁩ של שמש שאחרת היו הולכים לאיבוד מעל מגבלת ההזנה לרשת, ⁦{watt} ואט⁩.",
   "huisCameraUit": "ל-SunMoment עדיין אין הרשאה להשתמש במצלמה. אפשר להפעיל את המצלמה בהגדרות הטלפון. או להדביק או להקליד את הקוד.",
   "allInNetzentgelt": "",
   "@allInNetzentgelt": {
@@ -4565,7 +4576,7 @@
   "@vergelijkVastGoedkoperSchatting": {
     "x-dart-only": true,
     "x-dart-reason": "call to _ltr",
-    "x-dart": "String vergelijkVastGoedkoperSchatting(String verschil) =>\n      \"עם המחירים לפי שעה שהאפליקציה מכירה עכשיו, המחיר הקבוע הזה היה נמוך בערך ב־${_ltr(verschil)} לקוט״ש. יום או יומיים אומרים מעט על שנה שלמה.\";"
+    "x-dart": "String vergelijkVastGoedkoperSchatting(String verschil) =>\n      \"עם המחירים לפי שעה שהאפליקציה מכירה עכשיו, המחיר הקבוע הזה היה נמוך בערך ב-${_ltr(verschil)} לקוט״ש. יום או יומיים אומרים מעט על שנה שלמה.\";"
   },
   "meldingLaterKlaar": "מכוונים מאוחר יותר? יש לבחור את ההגדרה שבה הוא יסיים בסביבות {tijd}.",
   "avondLaatRond": "{name}: שהתוכנית תתחיל מחר בסביבות {tijd}.",
@@ -4601,13 +4612,13 @@
   "stekkerAanmeldenVanaf": "יש לך מונה דיגיטלי והפאנלים לשקע שלך מספקים פחות מ-{watts} וואט? אז אין צורך לרשום אותם. בכל מקרה אחר, יש לרשום אותם אצל מפעיל הרשת.",
   "regelStekkerGeenGrens": "לא מצאנו כאן מגבלה רשמית. האפליקציה מחשבת עם ערכות של עד {watts} וואט.",
   "regelStekkerMelden": "יש לדווח על הערכה למפעיל רשת החשמל.",
-  "regelStekkerVlaanderen": "מתחת ל־{watts} וואט ועם מונה דיגיטלי אין צורך לדווח על הערכה. מ־{watts} וואט ומעלה, או עם מונה ישן, יש לדווח עליה למפעיל רשת החשמל.",
+  "regelStekkerVlaanderen": "מתחת ל-{watts} וואט ועם מונה דיגיטלי אין צורך לדווח על הערכה. מ-{watts} וואט ומעלה, או עם מונה ישן, יש לדווח עליה למפעיל רשת החשמל.",
   "nlDalNietAltijdGoedkoper": "כדאי לבדוק גם אם השעות הזולות באמת זולות יותר. אצל ספקים רבים המחיר זהה.",
   "regelPiekReferentie": "תעריף רשת מעל הספק הייחוס שלך",
   "regelUiterlijkVanaf": "בתוקף לכל המאוחר מ-{datum}. בחלק מאזורי הרשת מוקדם יותר.",
   "netbedrijfVerhuisd": "עברת דירה. ייתכן שחברת הרשת שלך השתנתה.",
   "autoFaseUitleg": "מה שקובע הוא איך הרכב נטען, לא החיבור של הבית. אם זה לא ידוע, יש לבחור פאזה אחת.",
-  "ampUitleg": "הנתון מופיע באפליקציה או על תווית הנתונים של המטען. אם הרכב עצמו נטען בזרם נמוך יותר, יש לבחור את מה שהרכב מקבל.",
+  "ampUitleg": "הנתון מופיע באפליקציה או על תווית הנתונים של עמדת הטעינה. אם הרכב עצמו נטען בזרם נמוך יותר, יש לבחור את מה שהרכב מקבל.",
   "autoGemeten": "",
   "@autoGemeten": {
     "x-dart-only": true,
@@ -4657,7 +4668,7 @@
   "@aannameOgReserve": {
     "x-dart-only": true,
     "x-dart-reason": "call to percent",
-    "x-dart": "String aannameOgReserve(int pct) =>\n      \"הסוללה יורדת מתחת ל־${percent(pct)} מהחלק השמיש? אז האפליקציה קוראת ליום „דחוק”. זו הרזרבה שלך, למקרה שתחזית מזג האוויר טועה.\";"
+    "x-dart": "String aannameOgReserve(int pct) =>\n      \"הסוללה יורדת מתחת ל-${percent(pct)} מהחלק השמיש? אז האפליקציה קוראת ליום „דחוק”. זו הרזרבה שלך, למקרה שתחזית מזג האוויר טועה.\";"
   },
   "aannameOgStart": "האפליקציה לא יודעת כמה הסוללה מלאה? אז היא מחשבת כאילו החלק השמיש מלא למחצה.",
   "aannameOgWeg": "",
@@ -4671,7 +4682,7 @@
   "gratisVoorJouProefAl": "אין לך פאנלים סולאריים, והמחיר שלך זהה כל היום. לכן שום דבר לא נעול: הכול באפליקציה נשאר בחינם. אם יתווספו פאנלים, שעות זולות או מחירים לפי שעה, לא תתחיל תקופת ניסיון חינמית חדשה. תקופת הניסיון הקודמת שלך ממשיכה לחול.",
   "verhuisFoutTeGroot": "הקובץ הזה גדול מדי. קובץ של SunMoment קטן בהרבה. אפשר לבחור את הקובץ שנוצר בטלפון הישן.",
   "bronnenData": "מקומות: GeoNames (CC BY 4.0). עקומות צריכת החשמל של מכשירים: REFIT, University of Strathclyde (CC BY 4.0). שנת שמש לכל מקום: PVGIS, © האיחוד האירופי. האפליקציה עיבדה את הנתונים האלה.",
-  "terugleverGrensUitlegPlan": "ריק = אין מגבלה. חברת החשמל או המתקין יודעים. האפליקציה תעדיף אז לשים מכשירים כבדים בשעות שבהן השמש שלך עוברת את המגבלה.",
+  "terugleverGrensUitlegPlan": "ריק = אין מגבלה. חברת הרשת או המתקין יודעים. האפליקציה תעדיף אז לשים מכשירים כבדים בשעות שבהן השמש שלך עוברת את המגבלה.",
   "eigenGrens": "ההספק המרבי של החיבור שלך",
   "eigenGrensUitleg": "ריק = אין מגבלה. למשל המפסק הראשי או ההספק בחוזה שלך. האפליקציה מזהירה כשהתוכנית שלך עוברת יחד את המגבלה. היא לא מזיזה שום דבר בעצמה. ב-kW: ⁦3 × 25 A⁩ הם בערך ⁦17 kW⁩, ⁦1 × 40 A⁩ בערך ⁦9 kW⁩.",
   "eigenGrensNotitie": "אחד אחרי השני, לא יחד: כך קל יותר להישאר מתחת למגבלה של {kw}.",
@@ -4777,17 +4788,17 @@
     "x-dart": "String ogGeneratorNietNodig({required bool isToday}) =>\n      \"גנרטור: ${isToday ? 'היום' : 'מחר'} לא צריך. השמש ממלאת את הסוללה בכל מקרה.\";"
   },
   "ogWeerVoor": "מזג האוויר הוא של {plaats}. במקום אחר? אפשר לבחור את המקום בהגדרות.",
-  "panelenMeerDan": "יותר מ־{max}? יש לבחור {max}. ב{pad} מוסיפים את השאר כמשטח גג שני.",
+  "panelenMeerDan": "יותר מ-{max}? יש לבחור {max}. ב{pad} מוסיפים את השאר כמשטח גג שני.",
   "aannamePanelenGeschat": "מספר הפאנלים הוא הערכה: בזמן ההגדרה הוא עוד לא היה ידוע.",
   "accuStandHuisUitleg": "אפשר לבדוק באפליקציה של הסוללה או הממיר ולהזין את האחוז שמופיע שם.",
-  "allInZonderNettarief": "לזה מתווסף תעריף הרשת של חברת החשמל. האפליקציה מחשבת אותו.",
+  "allInZonderNettarief": "לזה מתווסף תעריף הרשת של חברת הרשת. האפליקציה מחשבת אותו.",
   "frAchtUren": "בצרפת, למונה עם שעות זולות יש 8 שעות זולות ביום. הוזנו {duur}. אולי חסר טווח, למשל אחר הצהריים?",
   "totaalBeurten": "{runs, plural, one{פעם אחת} two{פעמיים} other{{runs} פעמים}} על השמש",
   "hetHelePlan": "התוכנית כולה",
   "gebruiktAanname": "זו הפעלה רגילה: האפליקציה מניחה את הצריכה הזו.",
   "aannameProgramma": "{naam}: לפי האפליקציה תוכנית נמשכת {duur}.",
   "timerAndersKop": "לא בדיוק מתאים?",
-  "timerAndersUitleg": "המכשיר מאפשר רק שעת התחלה, למשל התחלה ב־10:00? אז יש לבחור ב„{geen}” ולכוון את השעה ידנית. האפליקציה מתכננת אז רק בימים שמישהו בבית. הטיימר לא יורד עד כמה שהאפליקציה אומרת? אז מפעילים את המכשיר באותו רגע.",
+  "timerAndersUitleg": "המכשיר מאפשר רק שעת התחלה, למשל התחלה ב-10:00? אז יש לבחור ב„{geen}” ולכוון את השעה ידנית. האפליקציה מתכננת אז רק בימים שמישהו בבית. הטיימר לא יורד עד כמה שהאפליקציה אומרת? אז מפעילים את המכשיר באותו רגע.",
   "accuStekkerNietVol": "",
   "@accuStekkerNietVol": {
     "x-dart-only": true,
@@ -4795,8 +4806,8 @@
     "x-dart": "String accuStekkerNietVol(String kwh) =>\n      \"הסוללה לשקע שלך לא מתמלאת: השמש שלך מכניסה אליה ${approxKwh(kwh)}. מה שמפעילים ביום מגיע ישר מהפאנלים.\";"
   },
   "kaartSluitenVan": "סגירה: {titel}",
-  "geteldAls": "נספר כ־{bedrag} לקוט״ש.",
-  "ogGeneratorOok": "טוענים מחשמל חוף או בזמן נסיעה? אפשר להזין כאן את השעות ואת ה־kW.",
+  "geteldAls": "נספר כ-{bedrag} לקוט״ש.",
+  "ogGeneratorOok": "טוענים מחשמל חוף או בזמן נסיעה? אפשר להזין כאן את השעות ואת ה-kW.",
   "ecoDuurtLanger": "אבל זה לוקח יותר זמן.",
   "klaarVoorPrijsDuurder": "{naam} (שעת סיום {tijd}): זה יקר יותר מהרגע הזול ביותר.",
   "klaarVoorPrijsPastNiet": "{naam} (שעת סיום {tijd}): זה לא נכנס. בלי שעת הסיום הזו היה רגע מתאים.",
@@ -4843,7 +4854,7 @@
   "backupSleutelsAndere": "משפט סיסמה אחר",
   "backupSleutelsGekopieerd": "משפט הסיסמה הועתק. כדאי לשמור אותו במקום בטוח.",
   "backupSleutelsTeZwak": "קל מדי לנחש את משפט הסיסמה הזה. אפשר להאריך אותו במילים שאין ביניהן קשר, או להשתמש במשפט המוצע.",
-  "onlineRegelsVerlopen": "תוקף רשימת הכללים שבוטלו פג ב־{datum}. האפליקציה עדיין משתמשת בה, אבל לא הצליחה לקבל רשימה חדשה יותר.",
+  "onlineRegelsVerlopen": "תוקף רשימת הכללים שבוטלו פג ב-{datum}. האפליקציה עדיין משתמשת בה, אבל לא הצליחה לקבל רשימה חדשה יותר.",
   "verhuisSleutelsInBestand": "בקובץ הזה נמצאים מפתחות המכשירים, מוצפנים. כדאי להחזיק את משפט הסיסמה בהישג יד.",
   "nieuweTelefoonSleutels": "החזרת מפתחות המכשירים",
   "huisMetingenDelenAan": "שיתוף המדידות שלי עם בני הבית",
@@ -4861,7 +4872,7 @@
   "@iKwpSamen": {
     "x-dart-only": true,
     "x-dart-reason": "call to _ltr",
-    "x-dart": "String iKwpSamen(String totaal, String wp) =>\n      \"בסך הכול כ־${_ltr('$totaal kWp')} ($wp לכל פאנל)\";"
+    "x-dart": "String iKwpSamen(String totaal, String wp) =>\n      \"בסך הכול כ-${_ltr('$totaal kWp')} ($wp לכל פאנל)\";"
   },
   "iOntkoppelenMislukt": "הניתוק לא הצליח. יש לנסות שוב.",
   "iOostEnWest": "מזרח ומערב",
@@ -4883,7 +4894,7 @@
   },
   "lVoorDeZon": "לפני השמש, כדי שמייבש הכביסה יקבל את השמש.",
   "sJaarBedragFout": "להזין סכום לשנה, עם פסיק או נקודה.",
-  "sGetalGroterDanNul": "להזין מספר גדול מ־0.",
+  "sGetalGroterDanNul": "להזין מספר גדול מ-0.",
   "zAccuAannamesEigen": "",
   "@zAccuAannamesEigen": {
     "x-dart-only": true,

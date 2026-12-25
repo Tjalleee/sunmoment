@@ -1140,7 +1140,9 @@ class StringsEn extends Strings {
   // end c5pkg3
   // c5pkg2 (concurrentie p2)
   @override
-  String grootVraag({required bool boiler}) => boiler
+  String grootVraag({required bool boiler, bool panels = true}) => boiler && !panels
+      ? 'Do you charge an electric car at home, or do you have a water heater? They use a lot of power. The app then also tells you the cheapest hours for them.'
+      : boiler
       ? 'Do you charge an electric car at home, or do you have a water heater? They use a lot of power. The app then plans them on your sun too.'
       : 'Do you charge an electric car at home? The app then also tells you when charging is cheapest.';
   @override
@@ -1793,6 +1795,12 @@ class StringsEn extends Strings {
   @override
   String get koppelStapAmsReader =>
       "Give your AMS reader a fixed address in your router and type that IP address here. The app reads the power from the reader itself, without a cloud. A password on the reader can stay on.";
+  @override
+  String get koppelShellyKanalen =>
+      "Add up all channels";
+  @override
+  String get koppelShellyKanalenHulp =>
+      "Your Shelly has more than one channel. Do they measure the whole house together? Turn this on. Does a channel measure only your panels or one appliance? Leave it off.";
   @override
   String get koppelTekenOm =>
       "Swap plus and minus";
@@ -4394,6 +4402,9 @@ class StringsEn extends Strings {
       "You're away";
   // r4-m2 (review 4, owner 9 Nov, #35, #43)
   @override
+  String get wegWidgetMorgen =>
+      "You're away tomorrow";
+  @override
   String get dakPlatLiggend =>
       'Lying flat (${approx('0–5°')})';
   @override
@@ -4796,6 +4807,9 @@ class StringsEn extends Strings {
       kwh == null
           ? 'Car: charge from $from to $to. Electricity is cheapest then.'
           : 'Car: charge from $from to $to ($kwh\u00A0kWh). Electricity is cheapest then.';
+  @override
+  String autoGoedkoopTeKort(String from, String to, String kwh) =>
+      'Car: charge from $from to $to ($kwh\u00A0kWh). The cheap hours alone are too short for that.';
   @override
   String autoTeKort(String from, String to, String kwh) =>
       'Car: there is not enough time until $to for $kwh\u00A0kWh. Charge from $from to $to.';
@@ -7282,13 +7296,19 @@ class StringsEn extends Strings {
       "Minimum payment for power you feed in";
   @override
   String get regelFeitMinimum =>
-      "Do you have one supplier for both buying and feeding in power, and a normal home connection? Then you get at least half of the price you agreed for power, for the power you feed in. This rule applies until 2030.";
+      "Do you have one supplier for both buying and feeding in power, and a normal home connection? Then you get at least half of the price you agreed for power (without energy tax and VAT), for the power you feed in. This rule applies in 2027, 2028 and 2029.";
   @override
   String get regelFeitKostenTitel =>
       "Feed-in costs";
   @override
   String get regelFeitKosten =>
       "Does your supplier charge feed-in costs? From 2027 they are on your bill per kWh. Your contract says how your supplier works them out.";
+  @override
+  String get regelFeitBatterijTitel =>
+      "Energy tax twice with a home battery";
+  @override
+  String get regelFeitBatterij =>
+      "Do you have a home battery? From 2027 your supplier can prevent you from paying energy tax twice on power you store and feed back into the grid. Your supplier does not have to do this. Ask your supplier.";
   @override
   String get regelFeitTijdTitel =>
       "Plan with prices by the hour";

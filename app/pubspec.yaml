@@ -35,7 +35,7 @@ dependencies:
   sunmoment_os:
     path: packages/sunmoment_os
 
-  http: 1.6.0
+  http: 1.7.0
   shared_preferences: 2.5.6
   flutter_local_notifications: 22.3.1
   workmanager: 0.10.10
@@ -43,10 +43,10 @@ dependencies:
   timezone: 0.11.2
   # One clock for "now" (core/place_clock.dart); tests pin it with withClock.
   clock: 1.1.3
-  in_app_purchase: 3.3.1
-  in_app_purchase_android: 0.5.3
+  in_app_purchase: 3.3.2
+  in_app_purchase_android: 0.5.5
   # For AppStore.sync behind "Aankoop herstellen" (lib/billing/shop.dart).
-  in_app_purchase_storekit: 0.4.15
+  in_app_purchase_storekit: 0.4.17+1
   # For the plugin's own Play connection (lib/billing/shop.dart).
   in_app_purchase_platform_interface: 1.4.1
   # End-to-end encryption of the household sync (lib/sync).
@@ -58,9 +58,9 @@ dependencies:
   # drawn with qr (BSD-3-Clause, pure Dart), the other phone's camera frames
   # are read with zxing2 (Apache-2.0, pure Dart, no Google ML Kit / Play
   # services) from the camera plugin (BSD-3-Clause, flutter.dev).
-  qr: 4.0.0
+  qr: 4.0.1
   zxing2: 0.2.4
-  camera: 0.12.1
+  camera: 0.12.2
   # Koppelen (internal notes, KOPPEL-1; besluit 14 nov):
   # mDNS to find a HomeWizard P1 meter in the home wifi (flutter.dev,
   # BSD-3-Clause, pure Dart), and the HomeWizard token in Keychain /

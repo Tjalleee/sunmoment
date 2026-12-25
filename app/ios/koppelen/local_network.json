@@ -17,18 +17,18 @@
     "et": "SunMoment loeb sinu arvestit, inverterit, koduakut või laadijat sinu enda wifis, ainult kui sa seadme ühendad.",
     "fi": "SunMoment lukee mittariasi, invertteriäsi, kotiakkuasi tai latausasemaasi omassa wifissäsi, vain jos yhdistät laitteen.",
     "fr": "SunMoment lit votre compteur, onduleur, batterie ou borne de recharge sur votre propre wifi, seulement si vous connectez l’appareil.",
-    "he": "SunMoment קוראת את המונה, הממיר, הסוללה הביתית או המטען שלך ב-wifi שלך, רק אם חיברת את המכשיר.",
-    "hu": "A SunMoment a saját wifideden olvassa a mérődet, inverteredet, otthoni akkumulátorodat vagy töltődet, csak ha csatlakoztatod.",
-    "it": "SunMoment legge il contatore, l’inverter, la batteria o la wallbox nel tuo wifi, solo se colleghi il dispositivo.",
+    "he": "SunMoment קוראת את המונה, הממיר, הסוללה הביתית או עמדת הטעינה שלך ב-wifi שלך, רק אם חיברת את המכשיר.",
+    "hu": "A SunMoment a saját wifiden olvassa a mérődet, inverteredet, otthoni akkumulátorodat vagy töltődet, csak ha csatlakoztatod.",
+    "it": "SunMoment legge il contatore, l’inverter, la batteria o la wallbox nella tua rete Wi-Fi, solo se colleghi il dispositivo.",
     "ja": "SunMomentは、あなたがつないだ場合だけ、自宅のWi-Fiでメーター、パワコン、蓄電池、充電器を読み取ります。",
-    "lt": "SunMoment skaito jūsų skaitiklį, keitiklį, namų bateriją ar įkroviklį jūsų wifi tinkle, tik jei prietaisą prijungiate.",
-    "nb": "SunMoment leser måleren, vekselretteren, hjemmebatteriet eller laderen din på ditt eget wifi, bare hvis du kobler den til.",
+    "lt": "SunMoment skaito jūsų skaitiklį, inverterį, namų bateriją ar įkroviklį jūsų wifi tinkle, tik jei prietaisą prijungiate.",
+    "nb": "SunMoment leser måleren, vekselretteren, hjemmebatteriet eller ladeboksen din på ditt eget wifi, bare hvis du kobler den til.",
     "nl": "SunMoment leest je meter, omvormer, thuisbatterij of laadpaal in je eigen wifi, alleen als je die koppelt.",
     "pl": "SunMoment odczytuje licznik, falownik, magazyn energii lub ładowarkę w twoim wifi, tylko jeśli połączysz urządzenie.",
-    "pt-BR": "O SunMoment lê seu medidor, inversor, bateria ou carregador no seu próprio wi-fi, só se você conectar o aparelho.",
+    "pt-BR": "O SunMoment lê seu medidor, inversor, bateria ou carregador no seu próprio Wi-Fi, só se você conectar o aparelho.",
     "pt-PT": "O SunMoment lê o seu contador, inversor, bateria ou carregador no seu wifi, só se ligar o aparelho.",
     "ro": "SunMoment citește contorul, invertorul, bateria sau stația de încărcare din wifi-ul tău, doar dacă conectezi dispozitivul.",
     "sv": "SunMoment läser din mätare, växelriktare, hembatteri eller laddbox i ditt eget wifi, bara om du kopplar den.",
-    "tr": "SunMoment, sayacınızı, inverterinizi, ev bataryanızı veya şarj cihazınızı yalnızca bağlarsanız kendi wifi'nizde okur."
+    "tr": "SunMoment, sayacınızı, invertörünüzü, ev bataryanızı veya şarj istasyonunuzu yalnızca bağlarsanız kendi wifi'nizde okur."
   }
 }

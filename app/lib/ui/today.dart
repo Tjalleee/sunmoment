@@ -45,7 +45,7 @@ import '../data/day_skips.dart';
 import '../data/knmi_nl.dart' show KnmiUse;
 import '../data/world_weather.dart' show weatherServicesOf;
 import '../data/access.dart' show freeCheapHours, greyCheapSpans, greyCheapWindows;
-import '../core/tariff.dart' show TariffSchedule;
+import '../core/tariff.dart' show ContractKind, TariffSchedule;
 import '../core/battery.dart'
     show
         kBatteryMorningHour,
@@ -962,9 +962,14 @@ class _TodayScreenState extends State<TodayScreen>
         slots: [for (final day in loaded.prices) ...day],
         nowUtc: utcNow(),
         heatUp: s.boilerProfileNow.duration);
-    return w == null
-        ? null
-        : S.boilerZonderPanelenVenster(windowText(w.fromUtc, w.toUtc));
+    if (w == null) return null;
+    final hours = windowText(w.fromUtc, w.toUtc);
+    // Tomorrow in the daytime (seen in the evening): say so, as the
+    // appliances' runs do ([CheapRun.nextDay]).
+    final from = placeFields(w.fromUtc);
+    final nextDay = from.hour >= kOvernightUntilHour &&
+        !sameDate(from, placeNow());
+    return S.boilerZonderPanelenVenster(nextDay ? S.morgenTijd(hours) : hours);
   }
 
   /// Set by [_evPriceLineBase]: its line says the time is too short.
@@ -980,7 +985,14 @@ class _TodayScreenState extends State<TodayScreen>
     final readyBy = evReadyBy(nowUtc, s.evReadyHour,
         minute: s.evReadyMinuteUsed);
     final slots = _evSlots(loaded, nowUtc);
-    if (slots == null) return _evPriceOnly ? S.autoTijdMaaktNietUit : null;
+    if (slots == null) {
+      // How the home pays is not known, or its cheaper hours are not filled
+      // in yet: no "the time does not matter", as on the widget.
+      final kind = s.contract?.kind ?? ContractKind.unknown;
+      return _evPriceOnly && kind != ContractKind.unknown && !s.timeOfUseChosen
+          ? S.autoTijdMaaktNietUit
+          : null;
+    }
     if (slots.isEmpty) {
       return s.dynamicContract ? S.autoPrijzenNogNiet : null;
     }
@@ -998,7 +1010,13 @@ class _TodayScreenState extends State<TodayScreen>
         EvNoAdvice.noPricesYet => S.autoPrijzenNogNiet,
         // A missing hour in the prices: no promise that they come later.
         EvNoAdvice.gap => null,
-        EvNoAdvice.flat => _evPriceOnly ? S.autoTijdMaaktNietUit : null,
+        // Cheap hours after the car must be full: the prices do differ.
+        EvNoAdvice.flat =>
+          _evPriceOnly &&
+                  !slots.any((h) =>
+                      h.rank == PriceRank.cheap && h.endUtc.isAfter(readyBy))
+              ? S.autoTijdMaaktNietUit
+              : null,
       };
     }
     final from = clockAt(a.fromUtc), to = clockAt(a.toUtc);
@@ -1037,7 +1055,11 @@ class _TodayScreenState extends State<TodayScreen>
             '${S.zinTussen}${S.autoTraagVerlies}';
       }
     }
-    final line = S.autoGoedkoop(from, to, kwh: kwh == null ? null : '$kwh');
+    // Fixed cheap hours shorter than the charge: "then it is cheapest"
+    // would be about dear hours too.
+    final line = kwh != null && !s.dynamicContract && evPartDear(slots, a)
+        ? S.autoGoedkoopTeKort(from, to, '$kwh')
+        : S.autoGoedkoop(from, to, kwh: kwh == null ? null : '$kwh');
     // R6-C (review 6, §1.10): the car and the appliances on the price in
     // the same hours: not at the same time (the month's peak in Flanders,
     // the main fuse on a small connection).
@@ -3637,7 +3659,8 @@ class _TodayScreenState extends State<TodayScreen>
       }
     }
     if (!alsoGoodEnabled) return null;
-    final found = alsoGoodOnSun(plan, main.run, notBeforeUtc: from);
+    final found = alsoGoodOnSun(plan, main.run,
+        notBeforeUtc: from, aroundUtc: main.shownStartUtc);
     if (found == null) return null;
     final at = clockAt(found.startUtc);
     // The head names the appliance already; else the line does.
@@ -4265,6 +4288,7 @@ class _TodayScreenState extends State<TodayScreen>
         if (_greyBatteryLine(plan))
           BatteryPlanLine(
             isToday: _tab == 0,
+            nowUtc: _tab == 0 ? utcNow() : null,
               plan: plan,
               lowSun: true,
               plug: s.estimateIsPlug,
@@ -4325,6 +4349,7 @@ class _TodayScreenState extends State<TodayScreen>
         // R3-B (review 6, §6.6): the one battery line.
         BatteryPlanLine(
             isToday: _tab == 0,
+            nowUtc: _tab == 0 ? utcNow() : null,
             plan: day.plan,
             plug: s.estimateIsPlug,
             limitKw: _exportLimitKw,
@@ -5528,6 +5553,7 @@ class _TodayScreenState extends State<TodayScreen>
     if (plan.battery != null && s.estimateBattery != null) {
       return BatteryPlanLine(
             isToday: _tab == 0,
+            nowUtc: _tab == 0 ? utcNow() : null,
           plan: plan,
           headLater: heroLater,
           plug: s.estimateIsPlug,

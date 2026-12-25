@@ -123,6 +123,7 @@ FACTS = {
     "netting_ends": "nettingEnds",
     "feed_in_minimum": "feedInMinimum",
     "feed_in_costs": "feedInCosts",
+    "battery_tax": "batteryTax",
     "time_varying_offer": "timeVaryingOffer",
     "surplus_capped": "surplusCapped",
     "negative_price_no_payment": "negativePriceNoPayment",
@@ -288,7 +289,9 @@ class Book:
     def __init__(self, rules_dir=RULES, root=ROOT, today=None):
         self.dir = rules_dir
         self.root = root
-        self.today = today or datetime.date.today()
+        # The rule check's day: after midnight in the Netherlands a source
+        # checked "today" is no date in the future for a UTC runner.
+        self.today = today or amsterdam_today()
         self.errors = []
         self.warnings = []
         self.kinds = {}
@@ -354,7 +357,9 @@ class Book:
                           "onderzoeksverslag (source.doc)")
         if url and not re.fullmatch(r"https://[^\s]+", url):
             self.err(tag, "source.url moet met https:// beginnen")
-        if doc and not os.path.exists(os.path.join(self.root, doc)):
+        # The public source has no research reports: nothing to look up there.
+        if (doc and os.path.isdir(os.path.join(self.root, "docs"))
+                and not os.path.exists(os.path.join(self.root, doc))):
             self.err(tag, f"source.doc bestaat niet: {doc}")
         # "official": true marks a page of a government body, regulator or
         # law; only those reach the website's country block (D4).

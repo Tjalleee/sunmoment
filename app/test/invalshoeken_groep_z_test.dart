@@ -203,7 +203,18 @@ void main() {
       final important = ledger.values.any((e) => (e as List).any((x) =>
           (x as Map)['important'] == true &&
           (x['date'] as String).compareTo(released) >= 0));
-      if (!important) expect(kLegalChangeNotice, isFalse);
+      // The card only shows in the build named by kWhatsNewVersion. While
+      // that is the last released version, the switch still describes that
+      // build; the next version has to decide again.
+      final releasedVersion = File('versies.txt')
+          .readAsLinesSync()
+          .map((l) => l.split('#').first.trim())
+          .where((l) => l.isNotEmpty)
+          .map((l) => l.split(RegExp(r'\s+'))[2])
+          .last;
+      if (!important && kWhatsNewVersion != releasedVersion) {
+        expect(kLegalChangeNotice, isFalse);
+      }
     });
   });
 

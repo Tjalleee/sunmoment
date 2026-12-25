@@ -259,7 +259,7 @@ class StringsEs extends Strings {
       'Última actualización automática: $tijd. Hace demasiado tiempo: '
       'Android está frenando la app.';
   @override
-  String actieTimerGezet(String apparaat) => '$apparaat: programado';
+  String actieTimerGezet(String apparaat) => '$apparaat: inicio programado';
   @override
   String get alleenStekker => 'Solo placas enchufables';
   @override
@@ -523,7 +523,7 @@ class StringsEs extends Strings {
   String get huisStart => 'Mostrar mi código';
   @override
   String get huisCodeUitleg =>
-      'Envía este código al otro teléfono e introdúcelo allí en $instellingen → $grpApp → $huisTitel → $huisHebCode. No se lo des a nadie más: con el código se ven tu lugar y tus ajustes, y se puede cambiar lo que compartís.';
+      'Envía este código al otro teléfono e introdúcelo allí en $instellingen → $grpApp → $huisTitel → $huisHebCode. No se lo des a nadie más: con el código se ven tu lugar y tus ajustes, y se puede cambiar lo compartido.';
   @override
   String get huisCodeDelen => 'Compartir código';
   @override
@@ -538,7 +538,7 @@ class StringsEs extends Strings {
       'Este es el código de este teléfono. Escribe el código del otro teléfono.';
   @override
   String get huisKoppelenMislukt =>
-      'No se ha podido vincular. Comprueba la conexión a internet y vuelve a intentarlo.';
+      'No se ha podido conectar. Comprueba la conexión a internet y vuelve a intentarlo.';
   @override
   String get huisGeenCodeOpKlembord =>
       'No hay ningún código de hogar en el portapapeles. Copia el código completo y vuelve a pegarlo.';
@@ -1121,7 +1121,9 @@ class StringsEs extends Strings {
   // end c5pkg3
   // c5pkg2 (concurrentie p2)
   @override
-  String grootVraag({required bool boiler}) => boiler
+  String grootVraag({required bool boiler, bool panels = true}) => boiler && !panels
+      ? '¿Cargas un coche eléctrico en casa o tienes un termo? Gastan mucha electricidad. Entonces la app también te dice las horas más baratas para ellos.'
+      : boiler
       ? '¿Cargas un coche eléctrico en casa o tienes un termo? Gastan mucha electricidad. Entonces la app también los planifica según tu sol.'
       : '¿Cargas un coche eléctrico en casa? Entonces la app también te dice cuándo es más barato cargar.';
   @override
@@ -1382,7 +1384,7 @@ class StringsEs extends Strings {
   // Ronde 8 (AF19).
   @override
   String accuWhyGemetenOm(String tijd, String kwh) =>
-      "A ${_las(tijd)} tu batería vinculada marcaba unos $kwh\u00A0kWh. Desde entonces la app calcula con ese dato.";
+      "A ${_las(tijd)} tu batería conectada marcaba unos $kwh\u00A0kWh. Desde entonces la app calcula con ese dato.";
   // u1today agent (update 1, dims 14, 15, 25; logica-audit-30-2026-11-20.md).
   @override
   String essentieRegel({required bool zon, required bool goedkoop}) =>
@@ -1774,6 +1776,12 @@ class StringsEs extends Strings {
   @override
   String get koppelStapAmsReader =>
       "Dale a tu AMS reader una dirección fija en tu router y escribe aquí esa dirección IP. La app lee la potencia directamente del lector, sin nube. Una contraseña en el lector puede seguir activada.";
+  @override
+  String get koppelShellyKanalen =>
+      "Sumar todos los canales";
+  @override
+  String get koppelShellyKanalenHulp =>
+      "Tu Shelly tiene más de un canal. ¿Miden juntos toda la casa? Activa esto. ¿Algún canal mide solo las placas o un aparato? Déjalo desactivado.";
   @override
   String get koppelTekenOm =>
       "Cambiar el signo (+ y −)";
@@ -2280,7 +2288,7 @@ class StringsEs extends Strings {
       "No se pulsaron los botones. Toca Probar otra vez.";
   @override
   String get koppelCertAnders =>
-      "Este aparato muestra un certificado distinto al de la primera vez. Por eso la app no se conecta a él. ¿Has cambiado el aparato? Desconéctalo y vuelve a vincularlo.";
+      "Este aparato muestra un certificado distinto al de la primera vez. Por eso la app no se conecta a él. ¿Has cambiado el aparato? Desconéctalo y vuelve a conectarlo.";
   @override
   String get koppelGroepWarmtepomp =>
       "Bomba de calor";
@@ -2412,7 +2420,7 @@ class StringsEs extends Strings {
       "¿Por qué?";
   @override
   String get eigenPrijsWaaromTekst =>
-      "Los precios van de Tibber directamente a este teléfono. No hay ningún servidor nuestro en medio. Tu sesión se queda cifrada en este teléfono. ¿Quieres dejarlo? Toca aquí Desconectar: la app borra entonces tu sesión y tus precios. Si activas la copia de seguridad cifrada de las claves de vinculación, tu sesión va en la copia, cifrada con tu frase de contraseña. Para retirar del todo tu permiso, hazlo en tu cuenta de Tibber.";
+      "Los precios van de Tibber directamente a este teléfono. No hay ningún servidor nuestro en medio. Tu sesión se queda cifrada en este teléfono. ¿Quieres dejarlo? Toca aquí Desconectar: la app borra entonces tu sesión y tus precios. Si activas la copia de seguridad cifrada de las claves de los aparatos, tu sesión va en la copia, cifrada con tu frase de contraseña. Para retirar del todo tu permiso, hazlo en tu cuenta de Tibber.";
   @override
   String get eigenPrijsInloggen =>
       "Iniciar sesión en Tibber";
@@ -2475,7 +2483,7 @@ class StringsEs extends Strings {
       "Esta no es la dirección tras iniciar sesión. Copia la dirección de la página de SunMoment y pégala aquí.";
   @override
   String get eigenPrijsGeweigerd =>
-      "No diste permiso a Tibber. No se ha vinculado nada.";
+      "No diste permiso a Tibber. No se ha conectado nada.";
   @override
   String get eigenPrijsNietBereikbaar =>
       "Ahora no se puede contactar con Tibber. Vuelve a intentarlo en un momento con la misma dirección.";
@@ -2599,10 +2607,10 @@ class StringsEs extends Strings {
       "Para Bosch, Siemens, Neff, Gaggenau y Constructa. La app ve cuándo termina tu lavadora, secadora o lavavajillas.";
   @override
   String get hcWaarom =>
-      "Inicias sesión en la página de Home Connect, en tu navegador. La app nunca ve tu contraseña. La clave queda en este teléfono. Solo si activas la copia de seguridad cifrada de las claves de vinculación, va en la copia, cifrada con tu frase de contraseña. La app solo pone algo en marcha cuando tú tocas.";
+      "Inicias sesión en la página de Home Connect, en tu navegador. La app nunca ve tu contraseña. La clave queda en este teléfono. Solo si activas la copia de seguridad cifrada de las claves de los aparatos, va en la copia, cifrada con tu frase de contraseña. La app solo pone algo en marcha cuando tú tocas.";
   @override
   String get hcKoppel =>
-      "Vincular Home Connect";
+      "Conectar Home Connect";
   @override
   String get hcCodeUitleg =>
       "Inicia sesión en la página de Home Connect. ¿Pide un código? Escribe este código:";
@@ -2620,10 +2628,10 @@ class StringsEs extends Strings {
       "El código ha caducado. Inténtalo de nuevo.";
   @override
   String get hcGeweigerd =>
-      "No diste permiso. No se ha vinculado nada.";
+      "No diste permiso. No se ha conectado nada.";
   @override
   String get hcGekoppeld =>
-      "Vinculado con Home Connect.";
+      "Conectado con Home Connect.";
   @override
   String get hcGeenMachines =>
       "Home Connect no muestra ninguna lavadora, secadora ni lavavajillas.";
@@ -2701,7 +2709,7 @@ class StringsEs extends Strings {
       "Home Connect no está disponible ahora. Inténtalo más tarde.";
   @override
   String get hcOpnieuwKoppelen =>
-      "La vinculación ya no funciona. Vuelve a vincular Home Connect.";
+      "La conexión ya no funciona. Vuelve a conectar Home Connect.";
   @override
   String get hcVernieuw =>
       "Leer de nuevo";
@@ -3569,7 +3577,7 @@ class StringsEs extends Strings {
         ('Balance neto',
             'La electricidad que viertes se descuenta de la que tomas de la red.'),
         ('Costes de vertido',
-            'Lo que tu compañía cobra por la electricidad que viertes a la red.'),
+            'Lo que tu comercializadora cobra por la electricidad que viertes a la red.'),
         ('Wp y kWp',
             'Vatio pico: lo máximo que da una placa solar a pleno sol. 1\u00A0kWp son 1000\u00A0Wp.'),
         ('Inversor',
@@ -4236,7 +4244,7 @@ class StringsEs extends Strings {
       "Tu propio precio por kWh";
   @override
   String get allInUitleg =>
-      "Con precios por horas pagas más que el precio de mercado. Escribe lo que se suma por kWh, tal como aparece en tu factura o tu contrato: impuestos y peajes, y el margen de tu comercializadora, ambos sin IVA. Así ves lo que cuesta cada ciclo, en céntimos. Sin estos números solo ves barato y caro. Vacía los campos para borrar tu precio.";
+      "Con precios por hora pagas más que el precio de mercado. Escribe lo que se suma por kWh, tal como aparece en tu factura o tu contrato: impuestos y peajes, y el margen de tu comercializadora, ambos sin IVA. Así ves lo que cuesta cada ciclo, en céntimos. Sin estos números solo ves barato y caro. Vacía los campos para borrar tu precio.";
   @override
   String get allInBelasting =>
       "Impuestos y peajes por kWh (sin IVA)";
@@ -4365,6 +4373,9 @@ class StringsEs extends Strings {
       "Estás fuera";
   // r4-m2 (review 4, owner 9 Nov, #35, #43)
   @override
+  String get wegWidgetMorgen =>
+      "Mañana estás fuera";
+  @override
   String get dakPlatLiggend =>
       'Plano en horizontal (${approx('0–5°')})';
   @override
@@ -4475,8 +4486,8 @@ class StringsEs extends Strings {
       "Todo es gratis para ti";
   @override
   String gratisVoorJou(int dagen, {bool zelf = false}) => zelf
-      ? "No tienes placas solares y pagas el mismo precio todo el día. Entonces no hay nada que bloquear: todo en la app sigue siendo gratis. Si añades placas, horas baratas o precios por horas, podrás empezar aquí la prueba gratuita de $dagen días cuando quieras."
-      : "No tienes placas solares y pagas el mismo precio todo el día. Entonces no hay nada que bloquear: todo en la app sigue siendo gratis. Si añades placas, horas baratas o precios por horas, empezará entonces la prueba gratuita de $dagen días.";
+      ? "No tienes placas solares y pagas el mismo precio todo el día. Entonces no hay nada que bloquear: todo en la app sigue siendo gratis. Si añades placas, horas baratas o precios por hora, podrás empezar aquí la prueba gratuita de $dagen días cuando quieras."
+      : "No tienes placas solares y pagas el mismo precio todo el día. Entonces no hay nada que bloquear: todo en la app sigue siendo gratis. Si añades placas, horas baratas o precios por hora, empezará entonces la prueba gratuita de $dagen días.";
   @override
   String get koopMens =>
       "Tu compra paga las previsiones del tiempo y mantiene la app sin anuncios y sin cuenta de SunMoment.";
@@ -4506,7 +4517,7 @@ class StringsEs extends Strings {
       "Las horas baratas solo ahorran dinero si usas más del ${percent(procent)} de tu electricidad en las horas baratas.";
   @override
   String get vergelijkUurUitleg =>
-      "Tienes un contrato con precios por horas. Compara lo que pagaste de media con un precio fijo.";
+      "Tienes un contrato con precios por hora. Compara lo que pagaste de media con un precio fijo.";
   @override
   String get vergelijkGemiddeld =>
       "Pagado de media por kWh, todo incluido (de tu factura)";
@@ -4515,10 +4526,10 @@ class StringsEs extends Strings {
       "Precio fijo para comparar, todo incluido";
   @override
   String vergelijkUurGoedkoper(String verschil) =>
-      "Con precios por horas pagaste unos $verschil menos por kWh que con este precio fijo.";
+      "Con precios por hora pagaste unos $verschil menos por kWh que con este precio fijo.";
   @override
   String vergelijkVastGoedkoper(String verschil) =>
-      "Este precio fijo es unos $verschil por kWh más bajo que lo que pagaste con precios por horas.";
+      "Este precio fijo es unos $verschil por kWh más bajo que lo que pagaste con precios por hora.";
   @override
   String get vergelijkGelijk =>
       "Con estos precios cuesta más o menos lo mismo.";
@@ -4767,6 +4778,9 @@ class StringsEs extends Strings {
       kwh == null
           ? 'Coche: carga de $from a $to. Es cuando la electricidad es más barata.'
           : 'Coche: carga de $from a $to ($kwh\u00A0kWh). Es cuando la electricidad es más barata.';
+  @override
+  String autoGoedkoopTeKort(String from, String to, String kwh) =>
+      'Coche: carga de $from a $to ($kwh\u00A0kWh). Las horas baratas por sí solas no bastan para eso.';
   @override
   String autoTeKort(String from, String to, String kwh) =>
       'Coche: hasta ${_las(to)} no hay tiempo suficiente para $kwh\u00A0kWh. Carga de $from a $to.';
@@ -5028,7 +5042,7 @@ class StringsEs extends Strings {
       'Precio de mercado durante el ciclo: de media $prijs por kWh. En un momento normal ($van–$tot) ese día: de media $gewoon.';
   @override
   String beursZonder({required bool net}) => net
-      ? 'Con el peaje de tu distribuidora, sin impuestos ni el margen de tu comercializadora.'
+      ? 'Con la tarifa de red de tu distribuidora, sin impuestos ni el margen de tu comercializadora.'
       : 'Sin impuestos, peajes ni el margen de tu comercializadora.';
   @override
   String regelWakker(String van, String tot) =>
@@ -5100,7 +5114,7 @@ class StringsEs extends Strings {
       'Tus placas producen muy poca energía para tus electrodomésticos.';
   @override
   String get huisQrUitleg =>
-      '¿Estáis juntos? Escanea este código con el otro teléfono: toca «Tengo un código» y luego «Escanear el código».';
+      '¿Tienes al lado el otro teléfono? Escanea este código con él: toca «Tengo un código» y luego «Escanear el código».';
   @override
   String get huisQrLabel =>
       'Código QR. Escanéalo con el otro teléfono';
@@ -5545,7 +5559,7 @@ class StringsEs extends Strings {
   String get voorwaarden => 'Condiciones';
   @override
   String get koopGeldTerug =>
-      "¿No te convence? Puedes pedir la devolución de tu dinero en los 14 días siguientes a la compra.";
+      "¿No te convence? En los 14 días siguientes a la compra te devolvemos el dinero.";
   @override
   String get ogVraag =>
       "Sin conexión a la red eléctrica (casa, cabaña, barco, autocaravana)";
@@ -5692,7 +5706,7 @@ class StringsEs extends Strings {
       "Cómo calculamos";
   @override
   String get schattingKopGoed =>
-      "¿Qué tan buena es la estimación?";
+      "¿Es buena la estimación?";
   @override
   String get schattingKopBronnen =>
       "Fuentes";
@@ -6000,7 +6014,7 @@ class StringsEs extends Strings {
   String markeerTimerGezet(String apparaat) =>
       '$timerGezet, $apparaat';
   @override
-  String isTimerGezet(String apparaat) => '$apparaat: programado';
+  String isTimerGezet(String apparaat) => '$apparaat: inicio programado';
   @override
   String dakVerwacht(String kwh, {required bool isToday}) =>
       'Previsto ${isToday ? 'hoy' : 'mañana'}: ${approxKwh(kwh)} de tu tejado';
@@ -6413,7 +6427,7 @@ class StringsEs extends Strings {
       ),
       (
         'Cargador o bomba de calor: la red puede limitarlo',
-        'El operador de red puede limitar la potencia de cargadores, bombas de calor y baterías nuevos, pero nunca apagarlos. Una tarifa de red por horas solo existe con uno de estos aparatos y vale para todo el contador.',
+        'La distribuidora puede limitar la potencia de cargadores, bombas de calor y baterías nuevos, pero nunca apagarlos. Una tarifa de red por horas solo existe con uno de estos aparatos y vale para todo el contador.',
       ),
       // Weetjes editor for Germany, research of 27 November 2026.
       (
@@ -6429,8 +6443,8 @@ class StringsEs extends Strings {
         'Lo que ganan placas de hasta 30\u00A0kWp en una vivienda unifamiliar está libre del impuesto sobre la renta. También el pago por la electricidad que envías a la red.',
       ),
       (
-        'Todo proveedor debe ofrecer una tarifa dinámica',
-        'Desde 2025, todo proveedor de electricidad debe ofrecer una tarifa dinámica. Para ello necesitas un contador inteligente. Puedes pedirlo tú; un pago único de hasta 100\u00A0euros se considera razonable.',
+        'Toda comercializadora debe ofrecer una tarifa dinámica',
+        'Desde 2025, toda comercializadora de electricidad debe ofrecer una tarifa dinámica. Para ello necesitas un contador inteligente. Puedes pedirlo tú; un pago único de hasta 100\u00A0euros se considera razonable.',
       ),
       (
         'El precio de bolsa cambia cada cuarto de hora',
@@ -6462,7 +6476,7 @@ class StringsEs extends Strings {
       ),
       (
         'Compartir tu electricidad solar',
-        'Desde el 1 de junio de 2026, tu operador de red debe permitir compartir la electricidad de tu instalación con otras personas de su zona de red (energy sharing). El resto de su electricidad la siguen comprando a un proveedor.',
+        'Desde el 1 de junio de 2026, tu distribuidora debe permitir compartir la electricidad de tu instalación con otras personas de su zona de red (energy sharing). El resto de su electricidad la siguen comprando a una comercializadora.',
       ),
     ],
     Country.at => const [
@@ -6492,7 +6506,7 @@ class StringsEs extends Strings {
       ),
       (
         'Comunidad energética: menos cargas en la energía compartida',
-        'En una comunidad de energía renovable (EEG) no pagas impuesto eléctrico ni aportación a las renovables por la energía compartida. En la zona local o regional, el peaje de red también es más bajo.',
+        'En una comunidad de energía renovable (EEG) no pagas impuesto eléctrico ni aportación a las renovables por la energía compartida. En la zona local o regional, la tarifa de red también es más baja.',
       ),
       (
         'Un pico corto al encender no cuenta por sí solo',
@@ -6500,11 +6514,11 @@ class StringsEs extends Strings {
       ),
       (
         'Desde octubre de 2027: red más barata en noches de invierno',
-        'Del 1 de octubre al 31 de marzo, el peaje de red será más bajo cada noche de 23:00 a 05:00, por primera vez en octubre de 2027. Tu distribuidora debe poder leer tu contador inteligente cada cuarto de hora.',
+        'Del 1 de octubre al 31 de marzo, la tarifa de red será más baja cada noche de 23:00 a 05:00, por primera vez en octubre de 2027. Tu distribuidora debe poder leer tu contador inteligente cada cuarto de hora.',
       ),
       (
         'Medición cuartohoraria: a menudo la activas tú',
-        'Para el peaje de red más barato en verano necesitas un contador inteligente que mida cada cuarto de hora. Normalmente puedes activarlo tú mismo en el portal de clientes.',
+        'Para la tarifa de red más barata en verano necesitas un contador inteligente que mida cada cuarto de hora. Normalmente puedes activarlo tú mismo en el portal de clientes.',
       ),
       (
         'Un contrato dinámico no conviene a todos',
@@ -6533,7 +6547,7 @@ class StringsEs extends Strings {
       // Fixer 62: the plug-in rule's reporting duty (weetjes_bronnen.dart).
       (
         'Placas enchufables: menos de 800 W',
-        'Por debajo de 800 vatios no necesitas contrato de acceso a la red. Avisa a tu distribuidora dos semanas antes de ponerla en marcha.',
+        'Por debajo de 800 vatios no necesitas contrato de acceso a la red. Avisa a tu distribuidora dos semanas antes de ponerlas en marcha.',
       ),
       (
         'Desde 2027: contará tu cuarto de hora más alto',
@@ -6543,7 +6557,7 @@ class StringsEs extends Strings {
     Country.ch => const [
       (
         'Usar tu propia electricidad da unos 15⁠–⁠20 Rp más por kWh que verterla',
-        'En 2026 la electricidad de la red cuesta unos 27,7 Rp por kWh (mediana). La electricidad solar vertida da 6⁠–⁠13 Rp, según tu compañía eléctrica.',
+        'En 2026 la electricidad de la red cuesta unos 27,7 Rp por kWh (mediana). La electricidad solar vertida da 6⁠–⁠13 Rp, según tu comercializadora.',
       ),
       (
         'Usar tu propia electricidad es lo que más ahorra',
@@ -6555,11 +6569,11 @@ class StringsEs extends Strings {
       ),
       (
         'Desde 2027, lo vertido puede pagarse a precio de mercado',
-        'A partir del 1 de enero de 2027, tu compañía eléctrica puede pagar el precio del momento en que viertes. A mediodía con buen tiempo, ese precio suele ser bajo. Las instalaciones pequeñas mantienen un mínimo legal.',
+        'A partir del 1 de enero de 2027, tu comercializadora puede pagar el precio del momento en que viertes. A mediodía con buen tiempo, ese precio suele ser bajo. Las instalaciones pequeñas mantienen un mínimo legal.',
       ),
       (
         'Revisa tu tarifa de noche y de mediodía',
-        'Muchas compañías eléctricas quitan la tarifa nocturna barata. Algunas abaratan ahora el mediodía. Mira tu hoja de tarifas antes de poner aparatos por la noche.',
+        'Muchas comercializadoras quitan la tarifa nocturna barata. Algunas abaratan ahora el mediodía. Mira tu hoja de tarifas antes de poner aparatos por la noche.',
       ),
       (
         'Placas enchufables: hasta 600 W',
@@ -6576,10 +6590,10 @@ class StringsEs extends Strings {
       ),
       (
         "Instalaciones pequeñas: al menos 6 Rp por kWh",
-        "Las instalaciones de menos de 30 kW reciben por ley al menos 6 Rp por kWh por la electricidad solar vertida. Si el precio de mercado es más bajo, tu gestor de red paga la diferencia cada trimestre.",
+        "Las instalaciones de menos de 30 kW reciben por ley al menos 6 Rp por kWh por la electricidad solar vertida. Si el precio de mercado es más bajo, tu distribuidora paga la diferencia cada trimestre.",
       ),
       (
-        "Paneles muy inclinados: un bono",
+        "Placas muy inclinadas: un bono",
         "¿Tus placas tienen al menos 75 grados de inclinación, como en una fachada? Pronovo añade entonces un bono a la subvención única: 400 CHF por kW si están integradas en la fachada, 200 CHF por kW si están montadas en ella.",
       ),
       (
@@ -6592,7 +6606,7 @@ class StringsEs extends Strings {
       ),
       (
         "Ya se permiten tarifas de red dinámicas",
-        "Desde 2026 tu gestor de red puede cobrar una tarifa de red dinámica que premia el consumo cuando la red está tranquila. Si es su tarifa estándar, también debe ofrecer una tarifa sin parte dinámica.",
+        "Desde 2026 tu distribuidora puede cobrar una tarifa de red dinámica que premia el consumo cuando la red está tranquila. Si es su tarifa estándar, también debe ofrecer una tarifa sin parte dinámica.",
       ),
       (
         "Lavadora: cerca del 10\u00A0% de tu electricidad",
@@ -6722,7 +6736,7 @@ class StringsEs extends Strings {
       ),
       (
         '¿Instalación antigua? Pasa gratis al autoconsumo',
-        '¿Tu instalación antigua vierte toda la electricidad a la red? Puedes pasar a usarla tú mismo sin costes extra. Para ello, contacta con tu gestor de red.',
+        '¿Tu instalación antigua vierte toda la electricidad a la red? Puedes pasar a usarla tú mismo sin costes extra. Para ello, contacta con tu distribuidora.',
       ),
       (
         'Secadora: elige «listo para planchar»',
@@ -6739,7 +6753,7 @@ class StringsEs extends Strings {
     ],
     Country.gb => const [
       (
-        'Tu energía solar vale más que exportarla',
+        'Usar tu energía solar vale más que exportarla',
         'Cada unidad (kWh) que usas tú ahorra unos 33p con el tope de precios (price cap) de enero a marzo de 2027. La mayoría de las tarifas de exportación pagan entre 3p y 15p por unidad.',
       ),
       (
@@ -6778,7 +6792,7 @@ class StringsEs extends Strings {
       // see weetjes_bronnen.dart.
       (
         'Economy 7: las horas baratas suelen ser de noche',
-        'Con Economy 7 tienes siete horas más baratas cada noche, normalmente de 00:00 a 07:00. Las horas exactas dependen de tu proveedor y de tu contador. Mira tu factura.',
+        'Con Economy 7 tienes siete horas más baratas cada noche, normalmente de 00:00 a 07:00. Las horas exactas dependen de tu comercializadora y de tu contador. Mira tu factura.',
       ),
       (
         'La luz es más cara al caer la tarde',
@@ -6786,10 +6800,10 @@ class StringsEs extends Strings {
       ),
       (
         'Cobra por usar menos luz en horas punta',
-        'Con el Demand Flexibility Service de NESO, que gestiona el sistema eléctrico, tu proveedor puede premiarte si usas menos electricidad en horas punta. Necesitas un contador inteligente. Saltarte una vez no cuesta nada.',
+        'Con el Demand Flexibility Service de NESO, que gestiona el sistema eléctrico, tu comercializadora puede premiarte si usas menos electricidad en horas punta. Necesitas un contador inteligente. Saltarte una vez no cuesta nada.',
       ),
       (
-        '¿Qué tan limpia es tu luz? Mira días antes',
+        '¿Es limpia tu luz? Mira días antes',
         'NESO prevé lo limpia que será la electricidad en cada región de Gran Bretaña, con más de cuatro días de antelación, en carbonintensity.org.uk. Pon tus aparatos cuando la luz sea más limpia.',
       ),
       (
@@ -6801,7 +6815,7 @@ class StringsEs extends Strings {
         'Sin licencia de obras, un kit solar enchufable en Inglaterra no puede fijarse a una pared, balcón, valla o puerta de madera, ni a un revestimiento de madera. Elige un sitio que no sea de madera.',
       ),
       (
-        'Sin impuesto sobre la renta por la luz solar que vendes',
+        'Sin impuesto sobre la renta por la electricidad solar que vendes',
         'No pagas impuesto sobre la renta por la electricidad que vendes de las placas de tu casa. Condición: no tener previsto producir mucho más de lo que consume tu casa.',
       ),
       (
@@ -6895,7 +6909,7 @@ class StringsEs extends Strings {
     Country.dk => const [
       (
         'Mejor usar tu energía solar que venderla',
-        'Lo que sobra se paga al precio de mercado hora a hora, a menudo solo unos 20 øre por kWh hacia mediodía en primavera. Comprar electricidad cuesta mucho más, porque se suman los peajes de red y el IVA.',
+        'Lo que sobra se paga al precio de mercado hora a hora, a menudo solo unos 20 øre por kWh hacia mediodía en primavera. Comprar electricidad cuesta mucho más, porque se suman las tarifas de red y el IVA.',
       ),
       (
         'En invierno, evita la franja de 17:00 a 21:00',
@@ -6974,7 +6988,7 @@ class StringsEs extends Strings {
       ),
       (
         'Las reglas cambian de un país a otro',
-        'El balance neto, lo que te pagan por verter, las placas enchufables y los peajes de red cambian de un país a otro, a veces de una región a otra. Pregunta a tu distribuidora o comercializadora qué se aplica en tu caso.',
+        'El balance neto, lo que te pagan por verter, las placas enchufables y las tarifas de red cambian de un país a otro, a veces de una región a otra. Pregunta a tu distribuidora o comercializadora qué se aplica en tu caso.',
       ),
       (
         'Placas enchufables: mira antes las reglas',
@@ -7032,11 +7046,11 @@ class StringsEs extends Strings {
       ),
       (
         'España: todo el fin de semana es valle',
-        'Con la tarifa española 2.0TD, sábado, domingo y festivos nacionales de fecha fija son horas valle todo el día. Entre semana la luz es más cara de 10:00 a 14:00 y de 18:00 a 22:00, y de 0:00 a 8:00 es hora valle (Ceuta y Melilla: una hora más tarde).',
+        'Con la tarifa española 2.0TD, sábado, domingo y festivos nacionales de fecha fija son horas valle todo el día. Entre semana, de 0:00 a 8:00 es hora valle, y la luz es más cara de 10:00 a 14:00 y de 18:00 a 22:00 (en Ceuta y Melilla, estas horas caras empiezan y terminan una hora más tarde).',
       ),
       (
         'Ontario: luz muy barata por la noche',
-        'Con la tarifa Ultra-Low Overnight de Ontario (Canadá), la luz cuesta 3,7 céntimos por kWh cada noche de 23:00 a 07:00. Entre semana de 16:00 a 21:00 cuesta 37,7 céntimos. Precios en centavos canadienses, fijados por la OEB desde el 1 de noviembre de 2026.',
+        'Con la tarifa Ultra-Low Overnight de Ontario (Canadá), la luz cuesta 3,7 centavos por kWh cada noche de 23:00 a 07:00. Entre semana de 16:00 a 21:00 cuesta 37,7 centavos. Precios en centavos canadienses, fijados por la OEB desde el 1 de noviembre de 2026.',
       ),
       (
         'Estados Unidos: ya no hay crédito fiscal solar',
@@ -7280,7 +7294,7 @@ class StringsEs extends Strings {
       "Pago mínimo por la electricidad vertida";
   @override
   String get regelFeitMinimum =>
-      "¿Tienes una sola comercializadora para consumir y verter, y una conexión normal de vivienda? Entonces por la electricidad vertida recibes al menos la mitad del precio que acordaste por la electricidad. Esta regla se aplica hasta 2030.";
+      "¿Tienes una sola comercializadora para consumir y verter, y una conexión normal de vivienda? Entonces por la electricidad vertida recibes al menos la mitad del precio que acordaste por la electricidad (sin impuesto a la energía ni IVA). Esta regla se aplica en 2027, 2028 y 2029.";
   @override
   String get regelFeitKostenTitel =>
       "Costes de vertido";
@@ -7288,8 +7302,14 @@ class StringsEs extends Strings {
   String get regelFeitKosten =>
       "¿Tu comercializadora te cobra costes por la electricidad que viertes a la red? Desde 2027 esos costes aparecen por kWh en tu factura. Tu contrato dice cómo los calcula tu comercializadora.";
   @override
+  String get regelFeitBatterijTitel =>
+      "Doble impuesto sobre la energía con batería";
+  @override
+  String get regelFeitBatterij =>
+      "¿Tienes una batería doméstica? Desde 2027 tu comercializadora puede evitar que pagues dos veces el impuesto sobre la energía por la electricidad que guardas y luego viertes a la red. No está obligada a hacerlo. Pregunta a tu comercializadora.";
+  @override
   String get regelFeitTijdTitel =>
-      "Tarifa con precios por horas";
+      "Tarifa con precios por hora";
   @override
   String get regelFeitTijd =>
       "Las grandes comercializadoras deben ofrecerte una tarifa cuyo precio cambia según la hora del día si tienes un contador inteligente. Pídesela a tu comercializadora.";
@@ -7310,13 +7330,13 @@ class StringsEs extends Strings {
       "Como máximo un 60\u00A0% vertido";
   @override
   String get regelFeitExportgrens =>
-      "Hasta que se instale un contador inteligente, las placas con tarifa de inyección pueden estar limitadas a verter el 60\u00A0% de su potencia. Lo que pase de ahí se pierde: en los mediodías soleados, úsalo tú, por ejemplo para el coche, el termo o la batería.";
+      "Hasta que se instale un contador inteligente, las placas con compensación fija por el vertido pueden estar limitadas a verter el 60\u00A0% de su potencia. Lo que pase de ahí se pierde: en los mediodías soleados, úsalo tú, por ejemplo para el coche, el termo o la batería.";
   @override
   String get regelFeitNettariefTijdTitel =>
       "Peaje de red según la hora";
   @override
   String get regelFeitNettariefTijd =>
-      "Con una bomba de calor, un cargador o una batería doméstica que la distribuidora puede controlar (§ 14a) y un contador inteligente, puedes elegir un peaje de red que cambia según la hora. Tu distribuidora fija las horas cada año.";
+      "Con una bomba de calor, un cargador o una batería doméstica que la distribuidora puede controlar (§ 14a) y un contador inteligente, puedes elegir una tarifa de red que cambia según la hora. Tu distribuidora fija las horas cada año.";
   @override
   String get regelFeitExportVastTitel =>
       "Un poco más por los excedentes, durante nueve años";
@@ -7699,10 +7719,10 @@ class StringsEs extends Strings {
   // estimate from today's (and tomorrow's) hourly prices, not the bill.
   @override
   String vergelijkUurGoedkoperSchatting(String verschil) =>
-      "Con los precios por horas que la app conoce ahora, pagarías unos $verschil menos por kWh que con este precio fijo. Uno o dos días dicen poco sobre un año entero.";
+      "Con los precios por hora que la app conoce ahora, pagarías unos $verschil menos por kWh que con este precio fijo. Uno o dos días dicen poco sobre un año entero.";
   @override
   String vergelijkVastGoedkoperSchatting(String verschil) =>
-      "Con los precios por horas que la app conoce ahora, este precio fijo sería unos $verschil por kWh más bajo. Uno o dos días dicen poco sobre un año entero.";
+      "Con los precios por hora que la app conoce ahora, este precio fijo sería unos $verschil por kWh más bajo. Uno o dos días dicen poco sobre un año entero.";
   // fixer 22: the later line for a timer that counts to the end, the
   // evening clock time with the timer not known, feed-in costs in the
   // new-price sheet.
@@ -7888,7 +7908,7 @@ class StringsEs extends Strings {
   // fixer 50 (r131): no new trial is promised once one has started.
   @override
   String get gratisVoorJouProefAl =>
-      "No tienes placas solares y pagas el mismo precio todo el día. Entonces no hay nada que bloquear: todo en la app sigue siendo gratis. Si añades placas, horas baratas o precios por horas, no empieza una nueva prueba gratuita. Tu prueba anterior sigue contando.";
+      "No tienes placas solares y pagas el mismo precio todo el día. Entonces no hay nada que bloquear: todo en la app sigue siendo gratis. Si añades placas, horas baratas o precios por hora, no empieza una nueva prueba gratuita. Tu prueba anterior sigue contando.";
 
   // Cluster delta (29 Nov 2026): A-11 H4, a picked file larger than the
   // limit says so.
@@ -7947,19 +7967,19 @@ class StringsEs extends Strings {
       "$naam, para terminar antes de ${_las(tijd)}: hoy no cabe en tu sol.";
   @override
   String accuNetLaden(String van, String tot, String lo, String hi) =>
-      "Mañana el sol no llenará tu batería. ¿Quieres cargarla esta noche en las horas baratas ($van–$tot)? Entonces bastan unos $lo a $hi\u00A0kWh. Solo una estimación: la app no está vinculada a tu batería, no conoce el nivel real y no controla nada.";
+      "Mañana el sol no llenará tu batería. ¿Quieres cargarla esta noche en las horas baratas ($van–$tot)? Entonces bastan unos $lo a $hi\u00A0kWh. Solo una estimación: la app no está conectada a tu batería, no conoce el nivel real y no controla nada.";
   @override
   String get accuNetDynamisch =>
       "Con precios que cambian cada hora, la app no da consejo sobre cargar tu batería de la red esta noche: necesita horas baratas fijas.";
   @override
   String get accuNetNiet =>
-      "Mañana el sol llena tu batería. Entonces no hace falta cargarla de la red esta noche. Solo una estimación: la app no está vinculada a tu batería, no conoce el nivel real y no controla nada.";
+      "Mañana el sol llena tu batería. Entonces no hace falta cargarla de la red esta noche. Solo una estimación: la app no está conectada a tu batería, no conoce el nivel real y no controla nada.";
   @override
   String accuNetLadenGemeten(String van, String tot, String lo, String hi) =>
-      "Mañana el sol no llenará tu batería. ¿Quieres cargarla esta noche en las horas baratas ($van–$tot)? Entonces bastan unos $lo a $hi\u00A0kWh. Una estimación a partir del nivel actual de tu batería vinculada. La app no controla nada.";
+      "Mañana el sol no llenará tu batería. ¿Quieres cargarla esta noche en las horas baratas ($van–$tot)? Entonces bastan unos $lo a $hi\u00A0kWh. Una estimación a partir del nivel actual de tu batería conectada. La app no controla nada.";
   @override
   String get accuNetNietGemeten =>
-      "Mañana el sol llena tu batería. Entonces no hace falta cargarla de la red esta noche. Una estimación a partir del nivel actual de tu batería vinculada. La app no controla nada.";
+      "Mañana el sol llena tu batería. Entonces no hace falta cargarla de la red esta noche. Una estimación a partir del nivel actual de tu batería conectada. La app no controla nada.";
   @override
   String get accuZonderPanelen =>
       "Sin placas, tu batería solo se carga de la red.";
@@ -8120,7 +8140,7 @@ class StringsEs extends Strings {
       "Mira en la app de tu batería o de tu inversor. Escribe el porcentaje que aparece.";
   @override
   String get allInZonderNettarief =>
-      "A eso se suma el peaje de red de tu distribuidora. La app sí lo cuenta.";
+      "A eso se suma la tarifa de red de tu distribuidora. La app sí lo cuenta.";
   @override
   String frAchtUren(String duur) =>
       "En Francia, un contador con horas valle tiene 8 horas valle al día. Has puesto $duur. ¿Falta un tramo, por ejemplo por la tarde?";
@@ -8172,7 +8192,7 @@ class StringsEs extends Strings {
       'No actualizado: se eliminó la vivienda de esta conexión, así que la app ya no comparte nada. Para volver a compartir, toca «$huisOntkoppelen». Después pide el código a la otra persona de tu hogar y toca «$huisHebCode».';
   @override
   String get uitnodigingUitleg =>
-      'Envía este código al teléfono nuevo o deja que escanee el código QR. Ese teléfono mostrará un número; toca aquí el mismo número. Solo entonces queda vinculado.';
+      'Envía este código al teléfono nuevo o deja que escanee el código QR. Ese teléfono mostrará un número; toca aquí el mismo número. Solo entonces queda conectado.';
   @override
   String uitnodigingGeldigTot(String tijd) =>
       'Válido hasta ${_las(tijd)}, para un teléfono.';
@@ -8184,13 +8204,13 @@ class StringsEs extends Strings {
       'Creando la invitación…';
   @override
   String get uitnodigingGeenVerbinding =>
-      'Sin conexión con el servidor de vinculación. Inténtalo de nuevo.';
+      'Sin conexión con el servidor que une los teléfonos. Inténtalo de nuevo.';
   @override
   String uitnodigingVerzoek(String naam) =>
-      '$naam quiere vincularse. ¿Qué número aparece en ese teléfono?';
+      '$naam quiere conectarse. ¿Qué número aparece en ese teléfono?';
   @override
   String get uitnodigingVerzoekZonderNaam =>
-      'Un teléfono quiere vincularse. ¿Qué número aparece en ese teléfono?';
+      'Un teléfono quiere conectarse. ¿Qué número aparece en ese teléfono?';
   @override
   String get uitnodigingWeigerKnop =>
       'No lo conozco, rechazar';
@@ -8199,10 +8219,10 @@ class StringsEs extends Strings {
       'Rechazado. No se ha compartido nada.';
   @override
   String get uitnodigingKlaar =>
-      'Vinculado. Ahora compartís los datos de la casa.';
+      'Conectado. Ahora se comparten los datos de la casa.';
   @override
   String get uitnodigingMislukt =>
-      'No se pudo vincular. No se ha compartido nada; crea un código nuevo.';
+      'No se pudo conectar. No se ha compartido nada; crea un código nuevo.';
   @override
   String get uitnodigingFoutGetal =>
       'Ese número no era correcto. No se ha compartido nada; crea un código nuevo.';
@@ -8217,10 +8237,10 @@ class StringsEs extends Strings {
       'Crear un código nuevo';
   @override
   String get uitnodigingGetalTitel =>
-      'Toca este número en el teléfono que ya está vinculado';
+      'Toca este número en el teléfono que ya está conectado';
   @override
   String uitnodigingGetalUitleg(String getal) =>
-      'Toca el número $getal en el teléfono que ya está vinculado.';
+      'Toca el número $getal en el teléfono que ya está conectado.';
   @override
   String get uitnodigingWachten =>
       'Esperando al otro teléfono…';
@@ -8359,7 +8379,7 @@ class StringsEs extends Strings {
       "Compartir mis mediciones con las personas de casa";
   @override
   String get uitnodigingGastMislukt =>
-      "Este teléfono no pudo guardar la vinculación. Pide un código nuevo.";
+      "Este teléfono no pudo guardar la conexión. Pide un código nuevo.";
   @override
   String get uitnodigingWachtOvername =>
       "Esperando a que el otro teléfono lo reciba…";

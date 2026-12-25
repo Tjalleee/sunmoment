@@ -132,4 +132,28 @@ void main() {
       expect(faq[i].$2, hasLength(n), reason: '$l');
     }
   });
+
+  test('a battery: the app reads it only when linked, and never controls it; '
+      'linking, the household and the widget have an answer', () {
+    expect(kDeviceLinkForAll, isTrue,
+        reason: 'without linking these answers must go');
+    expect(kSafePairForAll, isTrue);
+    expect(_answers('Ik heb een thuisbatterij of stekkerbatterij').join(' '),
+        allOf(contains('stuurt je batterij nooit aan'),
+            contains('alleen als je hem koppelt')));
+    final link = _index('Hoe koppel ik mijn meter, omvormer of batterij?');
+    final home = _index('Hoe koppel ik de telefoons in huis?');
+    final widget = _index('Hoe zet ik de widget op mijn startscherm?');
+    expect([link, home, widget], everyElement(greaterThan(0)));
+    for (final MapEntry(key: l, value: faq) in faqByLanguage.entries) {
+      final s = Strings.of(l);
+      String norm(String t) => t.replaceAll('\u00A0', ' ');
+      expect(norm(faq[link].$2.join(' ')), contains(norm(s.koppelTitel)),
+          reason: '$l');
+      // The invitation works for ten minutes.
+      expect(faq[home].$2.join(' '), contains('10'), reason: '$l');
+      expect(norm(faq[widget].$2.join(' ')), contains(norm(s.widgetPinTitel)),
+          reason: '$l');
+    }
+  });
 }

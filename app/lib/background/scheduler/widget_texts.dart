@@ -251,7 +251,18 @@ Future<void> syncWidget(
           ? greyDayEndUtc(day, settings.lat, settings.lon,
               hour: settings.eveningHour, minute: settings.eveningMinute)
           : greyDayEndUtc(day, settings.lat, settings.lon),
-      emptyLine: settings.emptyPlanText,
+      // As Today: "only while someone is home" just when that is the
+      // reason. Runs that do not fit (an own end time, quiet hours) are
+      // named on today's slot; tomorrow's shows on both days, so its line
+      // would name the wrong one.
+      emptyLine: plan == null ||
+              plan.skipped.isEmpty ||
+              plan.skipped.containsValue(SkipReason.notHome)
+          ? settings.emptyPlanText
+          : index == 0 && plan.noRoomForPrice.isNotEmpty
+          ? S.pastNietInZon(S.joinNames(plan.noRoomForPrice.map(S.applianceName)),
+              isToday: true)
+          : null,
     );
   }
 
@@ -271,7 +282,10 @@ Future<void> syncWidget(
     // r4-m1 (review 4, #42): away: one calm line, no runs; off-grid only
     // the battery.
     if (settings.awayOn(day)) {
-      return awayWidgetDay(day, inputs, stale: staleOn(day));
+      return awayWidgetDay(day, inputs,
+          stale: staleOn(day),
+          homeBefore: !settings
+              .awayOn(DateTime(day.year, day.month, day.day - 1)));
     }
     final sunPlan = inputs.hasForecast ? inputs.plan : null;
     if (noSun) {
@@ -593,10 +607,11 @@ List<RunAction> tomorrowWidgetActions(Settings settings,
 
 /// r4-m1 (review 4, #42): the widget on a day of the away period: "Je
 /// bent weg", no runs and no button; off-grid the battery tonight stays
-/// (the only forecast kept while away).
+/// (the only forecast kept while away). [homeBefore]: the first day away:
+/// the evening before, someone is still home ("Morgen ben je weg").
 @visibleForTesting
 WidgetDay awayWidgetDay(DateTime day, DayInputs inputs,
-    {bool stale = false}) {
+    {bool stale = false, bool homeBefore = false}) {
   final outlook = inputs.offGrid;
   final budget = inputs.budget;
   // Fixer 28: no battery figure from a forecast too old for that day.
@@ -605,7 +620,7 @@ WidgetDay awayWidgetDay(DateTime day, DayInputs inputs,
       ? outlook.pct(budget.endKwh)
       : null;
   return WidgetDay(
-    titleBefore: S.wegWidget,
+    titleBefore: homeBefore ? S.wegWidgetMorgen : S.wegWidget,
     titleOnDay: S.wegWidget,
     line: '',
     dayStartUtc: placeDateUtc(day.year, day.month, day.day),

@@ -46,7 +46,7 @@ void main() {
       expect(s.timerHerkenKlaarOver, isNot(contains('inclu')), reason: '$l');
     }
     expect(Strings.of(AppLanguage.fr).timerHerkenStartOver,
-        contains('heure ?'));
+        contains('heure\u00A0?'));
   });
 
   test('pt-PT is formal, ro informal', () {

@@ -6,7 +6,7 @@ import '../config.dart'
         oneHousePlanEnabled,
         ownPowerLimitEnabled,
         stickyPlanEnabled;
-import 'ev_charge.dart' show evPhaseVolts;
+import 'ev_charge.dart' show evChargeKw, evPhaseVolts;
 import 'day_plan.dart';
 import 'place_clock.dart';
 import 'pv_model.dart';
@@ -61,10 +61,14 @@ class FlexAdvice {
   /// Charging current per phase (car only).
   final int? amps;
 
+  /// The highest current set for the charger: it tells the voltage in the
+  /// United States ([evPhaseVolts]; car only).
+  final int? maxAmps;
+
   /// Roughly how much of the roof's power it gets, kWh (an estimate).
   final double kwh;
   const FlexAdvice(
-      {required this.fromUtc, required this.toUtc, this.amps, required this.kwh});
+      {required this.fromUtc, required this.toUtc, this.amps, this.maxAmps, required this.kwh});
 }
 
 /// Power left per step after the house's base load and the planned runs
@@ -183,7 +187,7 @@ FlexAdvice? evAdvice({
   }
   // The kW per ampere at each current ([evPhaseVolts]: 120 V up to 16 A
   // on one phase in the United States), as the car's price line counts.
-  double kwPerAmp(int a) => evPhaseVolts(cc, phases, a) / 1000 * phases;
+  double kwPerAmp(int a) => evPhaseVolts(cc, phases, a, maxAmps: maxAmps) / 1000 * phases;
   final minKw = minAmps * kwPerAmp(minAmps);
   // Group L (yield, round 3): between equally long stretches the one with
   // the most sun wins, as the day's window does ([buildDayPlan]); before,
@@ -271,7 +275,7 @@ FlexAdvice? evAdvice({
     if (!hi.isAfter(lo)) continue;
     kwh += min(residual[i], kw) * hi.difference(lo).inMinutes / 60;
   }
-  return FlexAdvice(fromUtc: from, toUtc: to, amps: amps, kwh: kwh);
+  return FlexAdvice(fromUtc: from, toUtc: to, amps: amps, maxAmps: maxAmps, kwh: kwh);
 }
 
 /// A stretch of time in which the car should not charge (A-13): a heavy
@@ -381,7 +385,7 @@ bool evPartGrid(DayVerdict verdict) => verdict != DayVerdict.zonnig;
 List<double> residualAfterEv(List<WeatherStep> steps, List<double> residual,
     FlexAdvice? ev, int phases, {String? cc}) {
   if (ev == null) return residual;
-  final kw = ev.amps! * evPhaseVolts(cc, phases, ev.amps!) / 1000 * phases;
+  final kw = evChargeKw(phases, ev.amps!, cc: cc, maxAmps: ev.maxAmps);
   return [
     for (var i = 0; i < steps.length; i++)
       !steps[i].startUtc.isBefore(ev.fromUtc) &&
@@ -399,7 +403,7 @@ List<double> residualAfterEv(List<WeatherStep> steps, List<double> residual,
 List<double> residualAfterCar(List<WeatherStep> steps, List<double> residual,
     FlexAdvice? ev, int phases, {String? cc}) {
   if (ev == null || phases <= 0 || ev.amps == null) return residual;
-  final kw = ev.amps! * evPhaseVolts(cc, phases, ev.amps!) / 1000 * phases;
+  final kw = evChargeKw(phases, ev.amps!, cc: cc, maxAmps: ev.maxAmps);
   return [
     for (var i = 0; i < steps.length; i++)
       () {

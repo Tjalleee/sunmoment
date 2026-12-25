@@ -622,7 +622,8 @@ void main() {
       // Research of 29 November 2026: SCE's TOU-D-4-9PM beside it.
       const ca = TariffPlace(Country.world, cc: 'US', adm: 'US-CA');
       expect(presetsFor(ca, now: now).map((p) => p.id),
-          ['us_pge_etouc', 'us_sce_tou_d_4_9pm']);
+          ['us_pge_etouc', 'us_sce_tou_d_4_9pm', 'us_smud_tod',
+            'us_sdge_tou_dr1']);
       expect(defaultPresetFor(ca, now: now), isNull);
     });
 

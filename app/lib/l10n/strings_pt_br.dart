@@ -73,7 +73,7 @@ class StringsPtBr extends Strings {
       "Aqui você recebe pela energia que injeta menos do que custa a da rede. Por isso, usar em casa compensa.";
   @override
   String get terugkoopEigen =>
-      "Aqui o valor pago pela energia injetada está no seu próprio contrato com a fornecedora. Informe esse valor nos seus preços e o app mostra quanto vale usar a sua própria energia.";
+      "Aqui o valor pago pela energia injetada está no seu próprio contrato com o fornecedor. Informe esse valor nos seus preços e o app mostra quanto vale usar a sua própria energia.";
   @override
   String get regelPiekNetbedrijf =>
       "Uma parte da tarifa de rede depende de quanta energia você usa ao mesmo tempo. A distribuidora decide como isso é medido. Muitos aparelhos grandes ao mesmo tempo costumam deixá-la mais cara.";
@@ -391,7 +391,7 @@ class StringsPtBr extends Strings {
   String get welkomTitel => 'O melhor momento para os seus aparelhos';
   @override
   String get welkomUitleg =>
-      "De manhã, o app te diz para quantas horas programar o timer. Se você tem painéis solares, em um dia de sol seu aparelho funciona com seu próprio sol: a energia dos seus próprios painéis. Se você tem horas baratas, o app mostra quais são.";
+      "De manhã, o app diz para quantas horas programar o timer. Se você tem painéis solares, em um dia de sol seu aparelho funciona com seu próprio sol: a energia dos seus próprios painéis. Se você tem horas baratas, o app mostra quais são.";
   @override
   String get welkomAutoBoiler => "Também funciona para o seu carro elétrico e o boiler.";
   @override
@@ -468,7 +468,7 @@ class StringsPtBr extends Strings {
   @override
   String get stap1Titel => 'Onde estão seus painéis?';
   @override
-  String get stap1Uitleg => "Para o clima e os preços da energia da sua região. Sem endereço, sem GPS: basta uma cidade próxima.";
+  String get stap1Uitleg => "Para a previsão do tempo e os preços da energia da sua região. Sem endereço, sem GPS: basta uma cidade próxima.";
   @override
   String get weerdataKort =>
       'Tempo: DWD (CC BY 4.0), convertido em energia solar pelo SunMoment.';
@@ -1142,7 +1142,9 @@ class StringsPtBr extends Strings {
   // end c5pkg3
   // c5pkg2 (concurrentie p2)
   @override
-  String grootVraag({required bool boiler}) => boiler
+  String grootVraag({required bool boiler, bool panels = true}) => boiler && !panels
+      ? 'Você carrega um carro elétrico em casa ou tem um boiler? Eles gastam muita energia. Então o app também diz os horários mais baratos para eles.'
+      : boiler
       ? 'Você carrega um carro elétrico em casa ou tem um boiler? Eles gastam muita energia. Então o app também os planeja com o seu sol.'
       : 'Você carrega um carro elétrico em casa? Então o app também diz quando carregar sai mais barato.';
   @override
@@ -1459,7 +1461,7 @@ class StringsPtBr extends Strings {
       "Os painéis plug-in também contam.";
   @override
   String get adPlaatsUitlegOffGrid =>
-      "Para o clima da sua região. Sem endereço, sem GPS: basta uma cidade próxima.";
+      "Para a previsão do tempo da sua região. Sem endereço, sem GPS: basta uma cidade próxima.";
   // GROUP-O agent (cycle 3, angles 141–150: playful and delightful
   // within the mission, 17 November 2026,
   // internal notes).
@@ -1776,7 +1778,7 @@ class StringsPtBr extends Strings {
       "A API local fica ativa a partir do firmware 95 (Flint: 105). Você pode conferir no app Chargee: Profile → My House → Local API. O app só lê um medidor sem criptografia, como na Holanda e na Bélgica.";
   @override
   String get koppelStapSmartGateways =>
-      "Conecte o gateway ao seu wifi como indica o manual da Smart Gateways. Digite aqui o endereço IP do gateway; você o encontra no seu roteador. O app lê a porta 82.";
+      "Conecte o gateway ao seu Wi-Fi como indica o manual da Smart Gateways. Digite aqui o endereço IP do gateway; você o encontra no seu roteador. O app lê a porta 82.";
   @override
   String get koppelStapEcoTracker =>
       "Digite aqui o endereço IP do seu EcoTracker; você o encontra no seu roteador. Sem conexão? Verifique no app everHome se Lokaler HTTP-Server está ligado.";
@@ -1785,7 +1787,7 @@ class StringsPtBr extends Strings {
       "Digite aqui o endereço IP do dispositivo em que o evcc roda; você encontra no seu roteador. O app lê do evcc sua bateria residencial, seus painéis e o que seu carregador está carregando agora, porta 7070. Ele não controla nada. Se o evcc tiver um medidor de rede, o app também lê o que ele mede.";
   @override
   String get koppelStapIammeter =>
-      "Conecte seu IAMMETER ao seu wifi. Digite aqui o endereço IP; você encontra no seu roteador. O app lê apenas a potência, sem a nuvem da IAMMETER.";
+      "Conecte seu IAMMETER ao seu Wi-Fi. Digite aqui o endereço IP; você encontra no seu roteador. O app lê apenas a potência, sem a nuvem da IAMMETER.";
   @override
   String get koppelStapIotawatt =>
       "No IoTaWatt, chame de Grid a série da sua conexão com a rede e de Solar a dos seus painéis. Ative “Allow negative values” em Grid, para que o app veja quando você injeta na rede. Seu IoTaWatt tem senha? Então o app ainda não consegue lê-lo. Mantenha a senha.";
@@ -1795,6 +1797,12 @@ class StringsPtBr extends Strings {
   @override
   String get koppelStapAmsReader =>
       "Dê ao seu AMS reader um endereço fixo no seu roteador e digite aqui esse endereço IP. O app lê a potência direto do leitor, sem nuvem. Uma senha no leitor pode continuar ativa.";
+  @override
+  String get koppelShellyKanalen =>
+      "Somar todos os canais";
+  @override
+  String get koppelShellyKanalenHulp =>
+      "Seu Shelly tem mais de um canal. Juntos eles medem a casa toda? Ative esta opção. Algum canal mede só os painéis ou um aparelho? Deixe desativada.";
   @override
   String get koppelTekenOm =>
       "Inverter mais e menos";
@@ -1962,7 +1970,7 @@ class StringsPtBr extends Strings {
       "Tomada inteligente (Shelly)";
   @override
   String get stekkerUitleg =>
-      "Ligue um aparelho com uma tomada Shelly no seu próprio wifi. Só quando você aperta o botão, nunca sozinha. Não para a secadora. Deixe um aparelho funcionar só quando for seguro. Só funciona com um aparelho que, depois de uma queda de energia, continua sozinho o programa já escolhido. Teste antes.";
+      "Ligue um aparelho com uma tomada Shelly no seu próprio Wi-Fi. Só quando você aperta o botão, nunca sozinha. Não para a secadora. Deixe um aparelho funcionar só quando for seguro. Só funciona com um aparelho que, depois de uma queda de energia, continua sozinho o programa já escolhido. Teste antes.";
   @override
   String stekkerAdres(String name) =>
       "Endereço da tomada para $name";
@@ -2022,16 +2030,16 @@ class StringsPtBr extends Strings {
       "Conectar o medidor ou o inversor";
   @override
   String get koppelIntro =>
-      "Tem um medidor inteligente ou um inversor no wi-fi? Então o app mostra o que você está gerando de verdade agora. Só leitura, só em casa.";
+      "Tem um medidor inteligente ou um inversor no Wi-Fi? Então o app mostra o que você está gerando de verdade agora. Só leitura, só em casa.";
   @override
   String get koppelZoeken =>
-      "Procurando medidores que se anunciam no wi-fi…";
+      "Procurando medidores que se anunciam no Wi-Fi…";
   @override
   String get koppelZoekOpnieuw =>
       "Procurar de novo";
   @override
   String get koppelNietsGevonden =>
-      "Nenhum medidor se anuncia no wi-fi. A maioria das marcas não faz isso: escolha sua marca abaixo.";
+      "Nenhum medidor se anuncia no Wi-Fi. A maioria das marcas não faz isso: escolha sua marca abaixo.";
   @override
   String get koppelKiesMerk =>
       "Ou escolha sua marca";
@@ -2319,10 +2327,10 @@ class StringsPtBr extends Strings {
       "Pela internet, com sua própria chave";
   @override
   String get koppelGroepCloudUitleg =>
-      "Para marcas que o app não consegue ler no seu wifi, ou quando isso não funciona. Você mesmo cria uma chave na sua conta da marca.";
+      "Para marcas que o app não consegue ler no seu Wi-Fi, ou quando isso não funciona. Você mesmo cria uma chave na sua conta da marca.";
   @override
   String get koppelWerktViaInternet =>
-      "Funciona pela internet: o app lê o servidor da marca, não o aparelho no seu wifi.";
+      "Funciona pela internet: o app lê o servidor da marca, não o aparelho no seu Wi-Fi.";
   @override
   String get koppelStapFoxEss =>
       "Entre no Fox ESS Cloud. No seu centro pessoal, em gerenciamento de API, gere uma chave de API. Escolha abaixo o servidor em que você entra e cole a chave. O app só lê, no máximo uma vez por minuto.";
@@ -2331,7 +2339,7 @@ class StringsPtBr extends Strings {
       "Entre em developer.senec.com com sua conta SENEC. Assine um produto lá; assim você recebe uma chave de assinatura. Cole-a abaixo. O app só lê, no máximo uma vez por minuto.";
   @override
   String get koppelStapVictronVrm =>
-      "A conexão com seu GX no wifi não funciona, ou você não está em casa? Então crie um access token no VRM e cole abaixo. O app só lê, no máximo uma vez por minuto.";
+      "A conexão com seu GX no Wi-Fi não funciona, ou você não está em casa? Então crie um access token no VRM e cole abaixo. O app só lê, no máximo uma vez por minuto.";
   @override
   String koppelWaaromCloud(String merk) =>
       "Os dados vão do servidor da $merk direto para este celular, com sua própria chave. Não há nenhum servidor nosso no meio. A chave fica só neste celular, no armazenamento seguro. Quer parar? Desconecte aqui, ou apague a chave na sua conta da $merk.";
@@ -2394,7 +2402,7 @@ class StringsPtBr extends Strings {
       "Esta marca ainda não funciona no iPhone. O app não a lê aqui.";
   @override
   String get koppelIntroCloud =>
-      "Conecte seu medidor, inversor, bateria, carregador do carro ou bomba de calor. Então o app mostra o que você está gerando e usando de verdade agora. O app só lê: a maioria das marcas no seu wi-fi, algumas pela internet com sua própria chave.";
+      "Conecte seu medidor, inversor, bateria, carregador do carro ou bomba de calor. Então o app mostra o que você está gerando e usando de verdade agora. O app só lê: a maioria das marcas no seu Wi-Fi, algumas pela internet com sua própria chave.";
   @override
   String get koppelProefUitlegCloud =>
       "Novo: o app só lê, na sua própria rede Wi-Fi ou pela internet com sua própria chave. Um relatório de teste nos ajuda.";
@@ -2571,7 +2579,7 @@ class StringsPtBr extends Strings {
       "A API local ainda está desligada.";
   @override
   String get koppelNietBereikbaar =>
-      "Sem conexão. Você está em casa no seu wi-fi?";
+      "Sem conexão. Você está em casa no seu Wi-Fi?";
   @override
   String get koppelToestemming =>
       "O app pode usar sua rede de casa? Ative Rede local em Ajustes → SunMoment.";
@@ -2610,7 +2618,7 @@ class StringsPtBr extends Strings {
       'O app não encontra esse valor no seu dispositivo Tasmota. Ele fornece: $paden. Digite um deles em Valor.';
   @override
   String get koppelGeenThuisAdres =>
-      "Este não é um endereço do seu wi-fi. O app não envia nada para lá.";
+      "Este não é um endereço do seu Wi-Fi. O app não envia nada para lá.";
   // WITGOED (21 Dec 2026): Home Connect (devices/home_connect.dart).
   @override
   String get hcTitel =>
@@ -3110,7 +3118,7 @@ class StringsPtBr extends Strings {
   String meldingLaterStart(String tijd) =>
       'Vai programar mais tarde? Escolha a opção que faz a máquina começar por volta ${_das(tijd)}.';
   @override
-  String laatRondStarten(String tijd) => 'Faça ela começar por volta ${_das(tijd)}';
+  String laatRondStarten(String tijd) => 'Programe para começar por volta ${_das(tijd)}';
   @override
   String get timerWeetNietUitleg =>
       'Você não sabe qual timer sua máquina tem. O app informa a hora em que ela deve começar.';
@@ -3907,13 +3915,13 @@ class StringsPtBr extends Strings {
       "Melhor não à noite?";
   @override
   String get nieuwKoppelenZon =>
-      "Novo: conecte o medidor, o inversor ou a bateria em casa, normalmente no seu próprio wi-fi. Assim o app mostra o que os painéis estão gerando de verdade agora e o que sobra.";
+      "Novo: conecte o medidor, o inversor ou a bateria em casa, normalmente no seu próprio Wi-Fi. Assim o app mostra o que os painéis estão gerando de verdade agora e o que sobra.";
   @override
   String get nieuwKoppelenAccu =>
-      "Novo: conecte o inversor ou a bateria, normalmente no seu próprio wi-fi. Assim o app mostra quão cheia a bateria está de verdade agora e o que os painéis geram.";
+      "Novo: conecte o inversor ou a bateria, normalmente no seu próprio Wi-Fi. Assim o app mostra quão cheia a bateria está de verdade agora e o que os painéis geram.";
   @override
   String get nieuwKoppelenMeter =>
-      "Novo: conecte o medidor inteligente no seu próprio wi-fi. Assim o app mostra o que a sua casa está puxando da rede agora. Só leitura, só em casa.";
+      "Novo: conecte o medidor inteligente no seu próprio Wi-Fi. Assim o app mostra o que a sua casa está puxando da rede agora. Só leitura, só em casa.";
   @override
   String get nieuwGrafieken =>
       "Novo em “$meerKnop”: $grafiekTitel. Ali você vê o que os aparelhos conectados mediram, também por dia.";
@@ -4386,6 +4394,9 @@ class StringsPtBr extends Strings {
       "Você está fora";
   // r4-m2 (review 4, owner 9 Nov, #35, #43)
   @override
+  String get wegWidgetMorgen =>
+      "Amanhã você está fora";
+  @override
   String get dakPlatLiggend =>
       'Deitado na horizontal (${approx('0–5°')})';
   @override
@@ -4724,7 +4735,7 @@ class StringsPtBr extends Strings {
       'Celular novo ou backup? Recupere seus dados';
   @override
   String schaduwVraag({bool balkon = false}) => balkon
-      ? 'Sombra no painel da sacada?'
+      ? 'Sombra no painel da varanda?'
       : 'Sombra no telhado?';
   @override
   String get schaduwUitleg =>
@@ -4789,6 +4800,9 @@ class StringsPtBr extends Strings {
           ? 'Carro: carregue ${_das(from)} ${_as(to)}. É quando a energia é mais barata.'
           : 'Carro: carregue ${_das(from)} ${_as(to)} ($kwh\u00A0kWh). É quando a energia é mais barata.';
   @override
+  String autoGoedkoopTeKort(String from, String to, String kwh) =>
+      'Carro: carregue ${_das(from)} ${_as(to)} ($kwh\u00A0kWh). As horas baratas sozinhas não bastam para isso.';
+  @override
   String autoTeKort(String from, String to, String kwh) =>
       'Carro: ${_ateAs(to)} não dá tempo para $kwh\u00A0kWh. Carregue ${_das(from)} ${_as(to)}.';
   @override
@@ -4851,7 +4865,7 @@ class StringsPtBr extends Strings {
       'Novidades';
   @override
   String get nieuwTekst =>
-      "Agora você pode conectar o medidor, o inversor ou a bateria em casa, normalmente no seu próprio wi-fi. Assim você vê o que está acontecendo de verdade agora, também em gráficos em “$meerKnop”.";
+      "Agora você pode conectar o medidor, o inversor ou a bateria em casa, normalmente no seu próprio Wi-Fi. Assim você vê o que está acontecendo de verdade agora, também em gráficos em “$meerKnop”.";
   @override
   String get onlineTitel =>
       'O que o app fez na internet?';
@@ -5302,7 +5316,7 @@ class StringsPtBr extends Strings {
       'O SunMoment já se pagou (estimativa)';
   @override
   String terugverdiendTekst(String bespaard, String prijs) =>
-      'Desde que você começou, ele te fez economizar ${approx(bespaard)}. O SunMoment custou $prijs.';
+      'Desde que você começou, ele fez você economizar ${approx(bespaard)}. O SunMoment custou $prijs.';
   @override
   String eersteWeek({required bool panelen, bool timer = true, bool knop = true}) => panelen
       ? 'Como funciona: o app escolhe os dias mais ensolarados, cerca de 2 ou 3 por semana, ${timer ? 'e diz para quantas horas programar o timer' : 'e diz a que horas ligar o aparelho'}. Dia nublado? Então ele diz se vale a pena esperar.${knop ? ' Toque em “${timer ? timerGezet : gedaan}” quando fizer; não precisa lembrar de mais nada.' : ''}'
@@ -5565,7 +5579,7 @@ class StringsPtBr extends Strings {
   String get voorwaarden => 'Termos';
   @override
   String get koopGeldTerug =>
-      "Não ficou satisfeito? Pode pedir reembolso até 14 dias após a compra.";
+      "Não ficou satisfeito? Em até 14 dias após a compra, devolvemos seu dinheiro.";
   @override
   String get ogVraag =>
       "Sem ligação com a rede elétrica (casa, cabana, barco, motorhome)";
@@ -6034,7 +6048,7 @@ class StringsPtBr extends Strings {
         'Carro e boiler',
       ];
   @override
-  String actieAangezet(String apparaat) => '$apparaat: ligado';
+  String actieAangezet(String apparaat) => '$apparaat: funcionando';
   @override
   String meldingGenoteerd(String apparaat, {bool timer = false}) =>
       timer
@@ -6046,7 +6060,7 @@ class StringsPtBr extends Strings {
   String markeerAangezet(String apparaat) =>
       '$gedaan, $apparaat';
   @override
-  String isAangezet(String apparaat) => 'Ligado: $apparaat';
+  String isAangezet(String apparaat) => 'Funcionando: $apparaat';
   @override
   String get opbrengstFout => 'Digite um número, por exemplo 12,5.';
   @override
@@ -6388,7 +6402,7 @@ class StringsPtBr extends Strings {
             ),
             (
               'Um medidor digital para todos até julho de 2029',
-              'No mais tardar em 1º\u00A0de julho de 2029, todos os medidores antigos de Flandres precisam ser trocados por um medidor digital.',
+              'Até 1º\u00A0de julho de 2029, todos os medidores antigos de Flandres precisam ser trocados por um medidor digital.',
             ),
             (
               'O Stroomvoorspeller mostra o sol e o vento',
@@ -6498,7 +6512,7 @@ class StringsPtBr extends Strings {
             ),
             (
               'Instalações novas: injeção limitável a 70%',
-              'Em instalações novas ou ampliadas, a operadora da rede pode limitar a injeção a 70% da potência dos painéis. Uma casa injeta assim só cerca de 2% a menos por ano. No meio do dia com sol, consuma mais a sua energia.',
+              'Em instalações novas ou ampliadas, a distribuidora pode limitar a injeção a 70% da potência dos painéis. Uma casa injeta assim só cerca de 2% a menos por ano. No meio do dia com sol, consuma mais a sua energia.',
             ),
             _umDeCadaVez,
             (
@@ -6559,7 +6573,7 @@ class StringsPtBr extends Strings {
             // Fixer 62: the plug-in rule's reporting duty (weetjes_bronnen.dart).
             (
               'Solar plug-in: menos de 800 W',
-              'Abaixo de 800 watts você não precisa de contrato de acesso à rede. Avise o operador da rede duas semanas antes de ligar.',
+              'Abaixo de 800 watts você não precisa de contrato de acesso à rede. Avise a distribuidora duas semanas antes de ligar.',
             ),
             (
               'A partir de 2027: seu quarto de hora mais alto vai contar',
@@ -6589,7 +6603,7 @@ class StringsPtBr extends Strings {
             ),
             (
               'Solar plug-in: até 600 W',
-              'Os pequenos sistemas solares plug-in são permitidos até 600 watts. Avise o operador da rede antes de ligar.',
+              'Os pequenos sistemas solares plug-in são permitidos até 600 watts. Avise a distribuidora antes de ligar.',
             ),
             _umDeCadaVez,
             _bateriaContas,
@@ -6610,7 +6624,7 @@ class StringsPtBr extends Strings {
             ),
             (
               "Subsídio único a partir de 2 kW",
-              "O subsídio único da Pronovo é só para sistemas de pelo menos 2 kW em local fixo. Um painel pequeno de tomada não tem direito.",
+              "O subsídio único da Pronovo é só para sistemas de pelo menos 2 kW em local fixo. Um painel pequeno plug-in não tem direito.",
             ),
             (
               "2027: energia e rede custam quase o mesmo",
@@ -6823,8 +6837,8 @@ class StringsPtBr extends Strings {
               'Por lei, o início programado de uma lavadora, lava e seca ou lava-louças nova não pode ser programado com mais de um dia de antecedência. Então programe no máximo na véspera das horas de sol.',
             ),
             (
-              'Painel de tomada na Inglaterra: não em madeira',
-              'Sem licença de obra, um kit solar de tomada na Inglaterra não pode ser preso em parede, varanda, cerca ou portão de madeira, nem em revestimento de madeira. Escolha um lugar que não seja de madeira.',
+              'Painel plug-in na Inglaterra: não em madeira',
+              'Sem licença de obra, um kit solar plug-in na Inglaterra não pode ser preso em parede, varanda, cerca ou portão de madeira, nem em revestimento de madeira. Escolha um lugar que não seja de madeira.',
             ),
             (
               'Sem imposto de renda sobre a energia solar que você vende',
@@ -6925,7 +6939,7 @@ class StringsPtBr extends Strings {
             ),
             (
               'Evite 17:00⁠–⁠21:00 no inverno',
-              'De 1º de outubro a 31 de março, a maioria das empresas de rede cobra a tarifa mais alta das 17:00 às 21:00. Na Radius, no inverno de 2026\u2060–\u206027, são cerca de 100 øre por kWh, contra cerca de 11 øre à noite.',
+              'De 1º de outubro a 31 de março, a maioria das distribuidoras cobra a tarifa mais alta das 17:00 às 21:00. Na Radius, no inverno de 2026\u2060–\u206027, são cerca de 100 øre por kWh, contra cerca de 11 øre à noite.',
             ),
             (
               'O imposto sobre a energia é quase zero em 2026 e 2027',
@@ -7306,7 +7320,7 @@ class StringsPtBr extends Strings {
       "Pagamento mínimo pela energia injetada";
   @override
   String get regelFeitMinimum =>
-      "Você tem um só fornecedor para consumo e injeção, e uma ligação residencial normal? Então recebe pela energia injetada pelo menos metade do preço que combinou pela energia. Essa regra vale até 2030.";
+      "Você tem um só fornecedor para consumo e injeção, e uma ligação residencial normal? Então recebe pela energia injetada pelo menos metade do preço que combinou pela energia (sem imposto sobre energia nem IVA). Essa regra vale em 2027, 2028 e 2029.";
   @override
   String get regelFeitKostenTitel =>
       "Custos de injeção";
@@ -7314,11 +7328,17 @@ class StringsPtBr extends Strings {
   String get regelFeitKosten =>
       "Seu fornecedor cobra pela energia que você injeta na rede? A partir de 2027, esses custos aparecem por kWh na sua conta. Seu contrato diz como o fornecedor os calcula.";
   @override
+  String get regelFeitBatterijTitel =>
+      "Imposto sobre energia em dobro com bateria";
+  @override
+  String get regelFeitBatterij =>
+      "Você tem uma bateria residencial? A partir de 2027, seu fornecedor pode evitar que você pague duas vezes o imposto sobre energia pela energia que armazena e depois injeta na rede. Ele não é obrigado a fazer isso. Pergunte ao seu fornecedor.";
+  @override
   String get regelFeitTijdTitel =>
       "Plano com preços por horário";
   @override
   String get regelFeitTijd =>
-      "As grandes comercializadoras precisam oferecer um plano cujo preço muda com o horário do dia, se você tiver um medidor inteligente. Peça à sua comercializadora.";
+      "Os grandes fornecedores precisam oferecer um plano cujo preço muda com o horário do dia, se você tiver um medidor inteligente. Peça ao seu fornecedor.";
   @override
   String get regelFeitOverschotTitel =>
       "Excedente compensado todo mês";
@@ -7435,7 +7455,7 @@ class StringsPtBr extends Strings {
       "Horários no horário de $plaats.";
   @override
   String get plaatsUitlegZonder =>
-      "Para os preços da energia e as horas baratas da sua região, e para o clima. Sem endereço, sem GPS: basta uma cidade próxima.";
+      "Para os preços da energia e as horas baratas da sua região, e para a previsão do tempo. Sem endereço, sem GPS: basta uma cidade próxima.";
   @override
   String vasteZonOpener(String van, String tot) =>
       'Dias de sol: todo dia entre $van e $tot. Avisamos se isso mudar.';
@@ -7737,7 +7757,7 @@ class StringsPtBr extends Strings {
       'Vai programar mais tarde? Escolha a opção que faz a máquina terminar por volta ${_das(tijd)}.';
   @override
   String avondLaatRond(String name, String tijd) =>
-      '$name: faça ela começar amanhã por volta ${_das(tijd)}.';
+      '$name: programe para começar amanhã por volta ${_das(tijd)}.';
   @override
   String get prijsVanafKosten =>
       'Os custos de injeção também mudam? Altere-os nesse dia.';

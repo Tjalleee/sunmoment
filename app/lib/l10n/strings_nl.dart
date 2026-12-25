@@ -1135,7 +1135,9 @@ final class StringsNl extends Strings {
   // end c5pkg3
   // c5pkg2 (concurrentie p2)
   @override
-  String grootVraag({required bool boiler}) => boiler
+  String grootVraag({required bool boiler, bool panels = true}) => boiler && !panels
+      ? 'Laad je thuis een elektrische auto op, of heb je een boiler? Die gebruiken veel stroom. Dan noemt de app ook daarvoor de goedkoopste uren.'
+      : boiler
       ? 'Laad je thuis een elektrische auto op, of heb je een boiler? Die gebruiken veel stroom. Dan plant de app die ook op je zon.'
       : 'Laad je thuis een elektrische auto op? Dan zegt de app ook wanneer laden het goedkoopst is.';
   @override
@@ -1787,6 +1789,12 @@ final class StringsNl extends Strings {
   @override
   String get koppelStapAmsReader =>
       "Geef je AMS reader een vast adres in je router en typ dat IP-adres hier. De app leest het vermogen uit de lezer zelf, zonder cloud. Een wachtwoord op de lezer mag aan blijven.";
+  @override
+  String get koppelShellyKanalen =>
+      "Alle kanalen optellen";
+  @override
+  String get koppelShellyKanalenHulp =>
+      "Je Shelly heeft meer dan één kanaal. Meten die samen je hele huis? Zet dit dan aan. Meet een kanaal alleen je panelen of één apparaat? Laat dit dan uit.";
   @override
   String get koppelTekenOm =>
       "Plus en min omdraaien";
@@ -4392,6 +4400,9 @@ final class StringsNl extends Strings {
       "Je bent weg";
   // r4-m2 (review 4, owner 9 Nov, #35, #43)
   @override
+  String get wegWidgetMorgen =>
+      "Morgen ben je weg";
+  @override
   String get dakPlatLiggend =>
       'Plat liggend (${approx('0–5°')})';
   @override
@@ -4788,6 +4799,9 @@ final class StringsNl extends Strings {
       kwh == null
           ? 'Auto: laad van $from tot $to. Dan is stroom het goedkoopst.'
           : 'Auto: laad van $from tot $to ($kwh\u00A0kWh). Dan is stroom het goedkoopst.';
+  @override
+  String autoGoedkoopTeKort(String from, String to, String kwh) =>
+      'Auto: laad van $from tot $to ($kwh\u00A0kWh). De goedkope uren alleen zijn daarvoor te kort.';
   @override
   String autoTeKort(String from, String to, String kwh) =>
       'Auto: tot $to is er te weinig tijd voor $kwh\u00A0kWh. Laad van $from tot $to.';
@@ -7284,13 +7298,19 @@ final class StringsNl extends Strings {
       "Minimale vergoeding voor teruglevering";
   @override
   String get regelFeitMinimum =>
-      "Heb je één leverancier voor levering én teruglevering, en een gewone huisaansluiting? Dan krijg je voor stroom die je teruglevert minstens de helft van de prijs die je voor stroom afsprak. Deze regel geldt tot 2030.";
+      "Heb je één leverancier voor levering én teruglevering, en een gewone huisaansluiting? Dan krijg je voor stroom die je teruglevert minstens de helft van de prijs die je voor stroom afsprak (zonder energiebelasting en btw). Deze regel geldt in 2027, 2028 en 2029.";
   @override
   String get regelFeitKostenTitel =>
       "Terugleverkosten";
   @override
   String get regelFeitKosten =>
       "Vraagt je leverancier terugleverkosten? Vanaf 2027 staan die per kWh op je factuur. Hoe je leverancier ze berekent, staat in je contract.";
+  @override
+  String get regelFeitBatterijTitel =>
+      "Twee keer energiebelasting bij een thuisbatterij";
+  @override
+  String get regelFeitBatterij =>
+      "Heb je een thuisbatterij? Vanaf 2027 kan je leverancier voorkomen dat je twee keer energiebelasting betaalt over stroom die je opslaat en weer teruglevert. Hij hoeft dat niet te doen. Vraag het je leverancier.";
   @override
   String get regelFeitTijdTitel =>
       "Abonnement met prijzen per uur";

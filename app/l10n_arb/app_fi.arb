@@ -380,7 +380,7 @@
   },
   "huisCodeEigen": "Tämä on tämän puhelimen oma koodi. Anna toisen puhelimen koodi.",
   "huisKoppelenMislukt": "Yhdistäminen ei onnistunut. Tarkista internetyhteys ja yritä uudelleen.",
-  "huisGeenCodeOpKlembord": "Leikepöydällä ei ole kotitalouden koodia. Kopioi koko koodi ja liitä uudelleen.",
+  "huisGeenCodeOpKlembord": "Leikepöydällä ei ole kotiväen koodia. Kopioi koko koodi ja liitä uudelleen.",
   "huisBezigBijwerken": "Päivitetään…",
   "huisPlakken": "Liitä",
   "huisKoppelen": "Yhdistä",
@@ -731,8 +731,8 @@
   "grootVraag": "",
   "@grootVraag": {
     "x-dart-only": true,
-    "x-dart-reason": "parameter boiler (bool)",
-    "x-dart": "String grootVraag({required bool boiler}) => boiler\n      ? 'Lataatko sähköautoa kotona vai onko sinulla lämminvesivaraaja? Ne käyttävät paljon sähköä. Sovellus suunnittelee silloin nekin aurinkosi mukaan.'\n      : 'Lataatko sähköautoa kotona? Sovellus kertoo silloin myös, milloin lataus on halvinta.';"
+    "x-dart-reason": "parameter boiler (bool), panels (bool)",
+    "x-dart": "String grootVraag({required bool boiler, bool panels = true}) => boiler && !panels\n      ? 'Lataatko sähköautoa kotona vai onko sinulla lämminvesivaraaja? Ne käyttävät paljon sähköä. Sovellus kertoo silloin niillekin halvimmat tunnit.'\n      : boiler\n      ? 'Lataatko sähköautoa kotona vai onko sinulla lämminvesivaraaja? Ne käyttävät paljon sähköä. Sovellus suunnittelee silloin nekin aurinkosi mukaan.'\n      : 'Lataatko sähköautoa kotona? Sovellus kertoo silloin myös, milloin lataus on halvinta.';"
   },
   "grootTijdschakelaar": "Asetat ajan kerran. Se toimii tulevina viikkoina.",
   "kanAltijdBij": "",
@@ -761,7 +761,7 @@
   "koopPuntAuto": "Auton lataus halpoina tunteina",
   "koopPuntKlein": "Milloin aurinkosähkösi riittää lataamiseen ja pieniin laitteisiin",
   "proefNietGestartKort": "Ilmainen kokeilu ei ole alkanut",
-  "proefWachtGoedkeuring": "Maksuton kokeilu odottaa vielä hyväksyntää. Onko tämä lapsen tili? Silloin vanhemman pitää ensin hyväksyä se omalla laitteellaan. Et maksa siitä mitään.",
+  "proefWachtGoedkeuring": "Ilmainen kokeilu odottaa vielä hyväksyntää. Onko tämä lapsen tili? Silloin vanhemman pitää ensin hyväksyä se omalla laitteellaan. Et maksa siitä mitään.",
   "prijsNegatiefKaal": "",
   "@prijsNegatiefKaal": {
     "x-dart-only": true,
@@ -1077,6 +1077,8 @@
     "x-dart": "String uitnodigingBericht(String code) =>\n      '$uitnodigingGeldig ${huisBericht(code)}';",
     "x-inherited": true
   },
+  "koppelShellyKanalen": "Laske kaikki kanavat yhteen",
+  "koppelShellyKanalenHulp": "Shellyssäsi on useita kanavia. Mittaavatko ne yhdessä koko talon? Laita tämä päälle. Mittaako jokin kanava vain paneeleita tai yhtä laitetta? Jätä tämä pois päältä.",
   "koppelTekenOm": "Vaihda plus ja miinus",
   "koopAccountApple": "Osto kuuluu Apple-tiliisi. Jos kotiväkeesi kuuluvalla on oma tili, hän ostaa sovelluksen itse.",
   "koopAccountGoogle": "Osto kuuluu Google-tiliisi. Jos kotiväkeesi kuuluvalla on oma tili, hän ostaa sovelluksen itse.",
@@ -1122,7 +1124,7 @@
   "autoKmKnop": "Kilometreistä",
   "autoKmVeld": "Kilometrit kahden latauksen välillä",
   "autoVerbruikVeld": "Autosi kulutus (kWh / 100 km, näkyy auton näytöllä)",
-  "autoTweeAutos": "Kaksi autoa samalla laturilla? Laske yhteen, mitä ne lataavat.",
+  "autoTweeAutos": "Kaksi autoa samalla latausasemalla? Laske yhteen, mitä ne lataavat.",
   "voorbeeldKnop": "Tältä päivä näyttää (esimerkki)",
   "voorbeeldLabel": "Esimerkki, ei sinun kotisi",
   "voorbeeldDag": "Aurinkoinen päivä. Paras aika laitteillesi on {from}–{to}.",
@@ -1605,7 +1607,7 @@
   "stilTerug": "Kyllä, olen palannut",
   "stilGeen": "Ei ilmoituksia, kiitos",
   "ietsAnders": "Jotain muuta?",
-  "balkonsetTelt": "Myös parvekkeen paneelisarja lasketaan.",
+  "balkonsetTelt": "Myös parvekepaneeli lasketaan.",
   "weinigZonGoedkoop": "",
   "@weinigZonGoedkoop": {
     "x-dart-only": true,
@@ -1643,7 +1645,7 @@
   "@tariefTerugSaldeert": {
     "x-dart-only": true,
     "x-dart-reason": "$tariefTerugKort is not a simple parameter",
-    "x-dart": "String tariefTerugSaldeert(int jaar) =>\n      \"Sinulla on vielä nettolaskutus vuoteen $jaar asti. Kirjoita kohtaan ”$tariefTerugKort”, mitä sähköyhtiösi maksaa kilowattitunnilta verkkoon syöttämästäsi sähköstä. Se lasketaan vuodesta $jaar alkaen. Etkö tiedä? Jätä kenttä tyhjäksi.\";"
+    "x-dart": "String tariefTerugSaldeert(int jaar) =>\n      \"Sinulla on vielä nettolaskutus vuoteen $jaar asti. Kirjoita kohtaan ”$tariefTerugKort”, mitä sähkönmyyjäsi maksaa kilowattitunnilta verkkoon syöttämästäsi sähköstä. Se lasketaan vuodesta $jaar alkaen. Etkö tiedä? Jätä kenttä tyhjäksi.\";"
   },
   "gebruiktKwh": "",
   "@gebruiktKwh": {
@@ -1781,9 +1783,9 @@
     "x-dart": "String tariefResultaat(String gap) =>\n      \"Oma käyttö on nyt ${approx(gap)} kilowattitunnilta arvokkaampaa kuin verkkoon syöttäminen.\";"
   },
   "exportPerUur": "Myyntihintani vaihtelee tunneittain",
-  "exportPerUurUitleg": "Sovellus laskee silloin tunneittain pörssihinnalla. Sähköyhtiösi maksuja tai lisiä sovellus ei tunne: summa on arvio. Saatko myymästäsi sähköstä kiinteän hinnan? Jätä tämä silloin pois päältä.",
+  "exportPerUurUitleg": "Sovellus laskee silloin tunneittain pörssihinnalla. Sähkönmyyjäsi maksuja tai lisiä sovellus ei tunne: summa on arvio. Saatko myymästäsi sähköstä kiinteän hinnan? Jätä tämä silloin pois päältä.",
   "uurTerugGeenBedrag": "Saat verkkoon syöttämästäsi sähköstä joka tunti eri hinnan. Sovellus voi laskea summan vain tälle päivälle, tämän päivän hinnoilla ja omalla kWh-hinnallasi. Siksi näet tässä kilowattitunnit etkä summaa.",
-  "somUurTerug": "Saat verkkoon syöttämästäsi sähköstä joka tunti eri hinnan. Sovellus vertaa tavalliseen kellonaikaan: oma hintasi päivän keskiarvona miinus pörssihinta aurinkoisina tunteina, painotettuna sen mukaan, paljonko aurinkoa silloin on. Tänään se on {gap} kilowattitunnilta. Sähköyhtiösi maksuja verkkoon syöttämisestä sovellus ei tunne.",
+  "somUurTerug": "Saat verkkoon syöttämästäsi sähköstä joka tunti eri hinnan. Sovellus vertaa tavalliseen kellonaikaan: oma hintasi päivän keskiarvona miinus pörssihinta aurinkoisina tunteina, painotettuna sen mukaan, paljonko aurinkoa silloin on. Tänään se on {gap} kilowattitunnilta. Sähkönmyyjäsi maksuja verkkoon syöttämisestä sovellus ei tunne.",
   "tariefKostenHoe": "Miten myyntimaksusi lasketaan?",
   "tariefKostenPerKwh": "Kilowattitunnilta",
   "tariefKostenVast": "Kiinteä summa kuukaudessa tai portaittain",
@@ -1795,7 +1797,7 @@
     "x-dart": "String autoRest(String kwh, {String? from, String? to}) =>\n      from == null || to == null ? \"Loput (${approxKwh(kwh)}) tulee verkosta.\" : \"Loput (${approxKwh(kwh)}): klo $from–$to.\";"
   },
   "autoDeelsNet": "Osa tulee verkosta.",
-  "autoZelf": "Kyllä, laturini hoitaa sen itse",
+  "autoZelf": "Kyllä, latausasemani hoitaa sen itse",
   "warmtepompProgramma": "Lämmin vesi: aseta lämpöpumpun käyttövesiohjelma välille {from}⁠–⁠{to}.",
   "warmtepompTemperatuur": "Sovelluksen valitsema: päivänä, jolle on ennuste, lämpötila ratkaisee. 18 °C:sta alkaen sovellus ei laske mitään, pakkasella koko tehon ja siltä väliltä osan.",
   "autoNietThuis": "Onko auto sittenkin kotona? Silloin klo {from}–{to}, {amps} A.",
@@ -1922,19 +1924,19 @@
   "@dakKwh": {
     "x-dart-only": true,
     "x-dart-reason": "parameter balkon (bool)",
-    "x-dart": "String dakKwh(String kwh, {bool balkon = false}) =>\n      \"${approxStart(withKwh(kwh))} ${balkon ? 'parvekkeen paneelisarjastasi' : 'katoltasi'}\";"
+    "x-dart": "String dakKwh(String kwh, {bool balkon = false}) =>\n      \"${approxStart(withKwh(kwh))} ${balkon ? 'parvekepaneelistasi' : 'katoltasi'}\";"
   },
   "planExtraKwh": "",
   "@planExtraKwh": {
     "x-dart-only": true,
     "x-dart-reason": "parameter balkon (bool)",
-    "x-dart": "String planExtraKwh(String kwh, {bool balkon = false}) =>\n      \"${approxStart(withKwh(kwh))} lisää ${balkon ? 'parvekkeen paneelisarjastasi' : 'omalta katoltasi'} tämän ajankohdan ansiosta\";"
+    "x-dart": "String planExtraKwh(String kwh, {bool balkon = false}) =>\n      \"${approxStart(withKwh(kwh))} lisää ${balkon ? 'parvekepaneelistasi' : 'omalta katoltasi'} tämän ajankohdan ansiosta\";"
   },
   "waaromDak": "",
   "@waaromDak": {
     "x-dart-only": true,
     "x-dart-reason": "parameter balkon (bool)",
-    "x-dart": "String waaromDak(String kwh, int pct, {bool balkon = false}) =>\n      \"Tämä käyttökerta saa ${approxKwh(kwh)} ${balkon ? 'parvekkeen paneelisarjastasi' : 'katoltasi'}: ${approxPercent(pct)} siitä, mitä se kuluttaa.\";"
+    "x-dart": "String waaromDak(String kwh, int pct, {bool balkon = false}) =>\n      \"Tämä käyttökerta saa ${approxKwh(kwh)} ${balkon ? 'parvekepaneelistasi' : 'katoltasi'}: ${approxPercent(pct)} siitä, mitä se kuluttaa.\";"
   },
   "waaromTijdstip": "",
   "@waaromTijdstip": {
@@ -1952,7 +1954,7 @@
   "@balkonVerwacht": {
     "x-dart-only": true,
     "x-dart-reason": "parameter isToday (bool)",
-    "x-dart": "String balkonVerwacht(String kwh, {required bool isToday}) =>\n      \"Odotettu ${isToday ? 'tänään' : 'huomenna'}: ${approxKwh(kwh)} parvekkeen paneelisarjastasi\";"
+    "x-dart": "String balkonVerwacht(String kwh, {required bool isToday}) =>\n      \"Odotettu ${isToday ? 'tänään' : 'huomenna'}: ${approxKwh(kwh)} parvekepaneelistasi\";"
   },
   "batterijNietOplost": "Tätä akkusi ei ratkaise: kun se on täynnä, loput menee verkkoon. Harmaana päivänä se ei täyty; silloin suora aurinko ratkaisee. Ja raskas käyttökerta illalla tyhjentää sen ennen yötä.",
   "batterijNetLaden": "Sovellus ei vielä laske lataamista verkosta.",
@@ -1966,7 +1968,7 @@
   "@accuBruikbaarHulp": {
     "x-dart-only": true,
     "x-dart-reason": "call to percent",
-    "x-dart": "String get accuBruikbaarHulp =>\n      \"Akun sovelluksessa tätä kutsutaan usein varaukseksi. Varaus ${percent(10)}? Valitse ${percent(90)}. Onko koko jo käytettävä osa? Valitse ${percent(100)}.\";"
+    "x-dart": "String get accuBruikbaarHulp =>\n      \"Akun sovelluksessa tätä kutsutaan usein reserviksi. Reservi ${percent(10)}? Valitse ${percent(90)}. Onko koko jo käytettävä osa? Valitse ${percent(100)}.\";"
   },
   "meerOverBatterij": "Lisää akustasi",
   "onlineThuisnetwerk": "Sovellus lukee yhdistetyt laitteesi omassa kotiverkossasi, kun sovellus on auki. Se ei kulje internetin kautta. Siksi sitä ei ole tässä luettelossa.",
@@ -2021,8 +2023,8 @@
     "x-dart-reason": "$grpApparaten is not a simple parameter",
     "x-dart": "String get tipEigenDroger =>\n      \"Laskettu omalla kuivausrummullasi (katso $grpApparaten).\";"
   },
-  "uurGeenZon": "Jos sinulla on paneelit, sovellus suunnittelee oman aurinkosi mukaan: aurinkoisina tunteina oma sähkösi on halvinta. Harmaina päivinä katso sähköyhtiösi sovelluksesta.",
-  "uurGeenLeverancier": "Katso halvat tunnit sähköyhtiösi sovelluksesta.",
+  "uurGeenZon": "Jos sinulla on paneelit, sovellus suunnittelee oman aurinkosi mukaan: aurinkoisina tunteina oma sähkösi on halvinta. Harmaina päivinä katso sähkönmyyjäsi sovelluksesta.",
+  "uurGeenLeverancier": "Katso halvat tunnit sähkönmyyjäsi sovelluksesta.",
   "uurKiesZelf": "Valitse halvat tuntisi itse",
   "salderenGestoptTitel": "Nettolaskutus on päättynyt",
   "salderenGestoptTekst": "Itse käyttämäsi aurinkosähkö on nyt arvokkaampaa kuin myymäsi sähkö. Syötä uusi myyntihintasi ja myyntimaksusi, niin summa on oikein.",
@@ -2207,7 +2209,7 @@
     "x-dart-reason": "parameter isToday (bool)",
     "x-dart": "String autoTeWeinig3Fasen(String kw, {bool isToday = true}) =>\n      (isToday\n          ? '3-vaiheisena aurinkoa jää tänään liian vähän: siihen tarvitaan vähintään $kw.'\n          : '3-vaiheisena aurinkoa jää huomenna liian vähän: siihen tarvitaan vähintään $kw.');"
   },
-  "autoOp1Fase": "1-vaiheisena se onnistuu klo {van}–{tot}, jos laturi tai auto sen sallii.",
+  "autoOp1Fase": "1-vaiheisena se onnistuu klo {van}–{tot}, jos latausasema tai auto sen sallii.",
   "widgetKlaar": "valmis klo {tijd}",
   "eersteWeekBedrag": "",
   "@eersteWeekBedrag": {
@@ -2318,7 +2320,7 @@
     "x-dart-reason": "call to approxKwh",
     "x-dart": "String voorproefMinder(int n, String kwh) =>\n      \"Kun käytät laitteita ${_plural(n, one: 'kerran', other: '$n kertaa')} viikossa omalla aurinkosähköllä, syötät verkkoon ${approxKwh(kwh)} vähemmän vuodessa. Tämä on arvio.\";"
   },
-  "voorproefStaffels": "Jotkin sähköyhtiöt laskuttavat myyntimaksuja portaittain: tietyn kWh-määrän ylittyessä maksat korkeamman summan. Oma sähköyhtiösi kertoo, miten se menee sinun kohdallasi.",
+  "voorproefStaffels": "Jotkin sähkönmyyjät laskuttavat myyntimaksuja portaittain: tietyn kWh-määrän ylittyessä maksat korkeamman summan. Oma sähkönmyyjäsi kertoo, miten se menee sinun kohdallasi.",
   "balkonTitel": "Mitä {watt} W tuottaisi parvekkeellani?",
   "balkonUitleg": "Vain kokeilu: asetuksesi eivät muutu. Sovellus laskee 2 tavallisella aurinkopaneelilla (yhteensä 860 Wp). Valitse alta, kuinka tehokas sarjasi on.",
   "balkonRechtop": "Pystyssä (parvekkeen kaiteessa)",
@@ -2373,6 +2375,7 @@
   },
   "wegTerug": "Olen palannut",
   "wegWidget": "Olet poissa",
+  "wegWidgetMorgen": "Huomenna olet poissa",
   "dakPlatLiggend": "",
   "@dakPlatLiggend": {
     "x-dart-only": true,
@@ -2647,6 +2650,7 @@
     "x-dart-reason": "parameter kwh (String?)",
     "x-dart": "String autoGoedkoop(String from, String to, {String? kwh}) =>\n      kwh == null\n          ? 'Auto: lataa klo $from–$to. Silloin sähkö on halvinta.'\n          : 'Auto: lataa klo $from–$to ($kwh\\u00A0kWh). Silloin sähkö on halvinta.';"
   },
+  "autoGoedkoopTeKort": "Auto: lataa klo {from}–{to} ({kwh} kWh). Pelkät halvat tunnit eivät riitä siihen.",
   "autoTeKort": "Auto: klo {to} mennessä aika ei riitä {kwh} kWh:n lataukseen. Lataa klo {from}–{to}.",
   "autoTeKortPast": "Siinä ajassa ehtii noin {fits} kWh. Haluatko enemmän? Siirrä kohdassa {waar} aikaa, jolloin auton pitää olla täynnä, myöhemmäksi.",
   "autoZelfZetten": "Sovellus ei aloita latausta itse. Aseta tämä aika auton sovellukseen tai latausasemaan.",
@@ -2678,7 +2682,7 @@
   "@winterTekst": {
     "x-dart-only": true,
     "x-dart-reason": "parameter balkon (bool)",
-    "x-dart": "String winterTekst(int maand, {bool balkon = false}) => balkon\n      ? 'Parvekkeen paneelisarjasi saa vähän aurinkoa suunnilleen ${_kuut[maand - 1]}hun asti. Aurinkoisena päivänä näet silti parhaan hetken täältä.'\n      : 'Kattosi saa vähän aurinkoa suunnilleen ${_kuut[maand - 1]}hun asti. Aurinkoisena päivänä näet silti parhaan hetken täältä.';"
+    "x-dart": "String winterTekst(int maand, {bool balkon = false}) => balkon\n      ? 'Parvekepaneelisi saa vähän aurinkoa suunnilleen ${_kuut[maand - 1]}hun asti. Aurinkoisena päivänä näet silti parhaan hetken täältä.'\n      : 'Kattosi saa vähän aurinkoa suunnilleen ${_kuut[maand - 1]}hun asti. Aurinkoisena päivänä näet silti parhaan hetken täältä.';"
   },
   "netTip": "Sähköverkon hyväksi: käytä klo {van}–{tot} niin vähän sähköä kuin voit. Valot, televisio ja kannettava eivät haittaa.",
   "netTipBron": "Lähde: Alankomaiden hallitus (Rijksoverheid)",
@@ -3152,7 +3156,7 @@
   },
   "overzichtSamen": "Viikossa ja kuukaudessa on mukana koko kotiväki. Alusta asti: vain omat käyttökertasi.",
   "voorwaarden": "Käyttöehdot",
-  "koopGeldTerug": "Etkö ole tyytyväinen? Pyydä rahasi takaisin 14 päivän kuluessa.",
+  "koopGeldTerug": "Etkö ole tyytyväinen? 14 päivän sisällä saat rahasi takaisin.",
   "ogVraag": "Ei liittymää sähköverkkoon (talo, mökki, vene, matkailuauto)",
   "ogVraagUitleg": "Mökille, veneelle, matkailuautolle tai talolle, jossa on vain paneelit ja akku. Sovellus laskee silloin kilowattitunteina ja akkuna, ei rahana.",
   "ogTitel": "Off-grid ja akku",
@@ -3414,13 +3418,13 @@
   "@zonTerugSinds": {
     "x-dart-only": true,
     "x-dart-reason": "parameter d (DateTime), balkon (bool)",
-    "x-dart": "String zonTerugSinds(DateTime d, {bool balkon = false}) => balkon\n      ? 'Näin paljon aurinkoa parvekkeen paneelisarjallasi ei ole ollut ${d.day}. ${maandNaam(d.month)}n jälkeen.'\n      : 'Näin paljon aurinkoa katollasi ei ole ollut ${d.day}. ${maandNaam(d.month)}n jälkeen.';"
+    "x-dart": "String zonTerugSinds(DateTime d, {bool balkon = false}) => balkon\n      ? 'Näin paljon aurinkoa parvekepaneelillasi ei ole ollut ${d.day}. ${maandNaam(d.month)}n jälkeen.'\n      : 'Näin paljon aurinkoa katollasi ei ole ollut ${d.day}. ${maandNaam(d.month)}n jälkeen.';"
   },
   "zonTerugMaanden": "",
   "@zonTerugMaanden": {
     "x-dart-only": true,
     "x-dart-reason": "parameter balkon (bool)",
-    "x-dart": "String zonTerugMaanden(int maanden, {bool balkon = false}) => balkon\n      ? 'Näin paljon aurinkoa parvekkeen paneelisarjallasi ei ole ollut $maanden kuukauteen.'\n      : 'Näin paljon aurinkoa katollasi ei ole ollut $maanden kuukauteen.';"
+    "x-dart": "String zonTerugMaanden(int maanden, {bool balkon = false}) => balkon\n      ? 'Näin paljon aurinkoa parvekepaneelillasi ei ole ollut $maanden kuukauteen.'\n      : 'Näin paljon aurinkoa katollasi ei ole ollut $maanden kuukauteen.';"
   },
   "perWeekKop": "Viikossa",
   "perWeekGeleerd": "Niin usein käynnistit ne.",
@@ -3555,7 +3559,7 @@
   "@uitleg": {
     "x-dart-only": true,
     "x-dart-reason": "block body",
-    "x-dart": "String uitleg(ExplanationKind kind, int pct, {required bool isToday, bool balkon = false}) {\n    final day = isToday ? 'Tänään' : 'Huomenna';\n    final dayLower = isToday ? 'tänään' : 'huomenna';\n    return switch (kind) {\n      ExplanationKind.heat => balkon\n          ? '$day noin ${percent(pct)} vähemmän parvekkeen paneelisarjan kuumuuden vuoksi (arvio).'\n          : '$day noin ${percent(pct)} vähemmän katon kuumuuden vuoksi (arvio).',\n      ExplanationKind.heavyClouds =>\n        'Paksu pilvipeite $dayLower: paneelisi tuottavat vähän.',\n      ExplanationKind.mixedClouds =>\n        '$day luultavasti puolipilvistä: aurinko tulee ja menee.',\n      ExplanationKind.evenGrey =>\n        '$day luultavasti tasaisen harmaata (sumua tai ohut pilvikerros): paneelit tuottavat koko päivän vähemmän.',\n      ExplanationKind.clearCool =>\n        'Selkeää ja tarpeeksi viileää – parhaat olosuhteet paneeleillesi.',\n      ExplanationKind.clearLowSun => balkon\n          ? '$day: selkeää, mutta tähän aikaan vuodesta aurinko on liian matalalla parvekkeen paneelisarjallesi.'\n          : '$day: selkeää, mutta tähän aikaan vuodesta aurinko on liian matalalla katollesi.',\n    };\n  }"
+    "x-dart": "String uitleg(ExplanationKind kind, int pct, {required bool isToday, bool balkon = false}) {\n    final day = isToday ? 'Tänään' : 'Huomenna';\n    final dayLower = isToday ? 'tänään' : 'huomenna';\n    return switch (kind) {\n      ExplanationKind.heat => balkon\n          ? '$day noin ${percent(pct)} vähemmän parvekepaneelin kuumuuden vuoksi (arvio).'\n          : '$day noin ${percent(pct)} vähemmän katon kuumuuden vuoksi (arvio).',\n      ExplanationKind.heavyClouds =>\n        'Paksu pilvipeite $dayLower: paneelisi tuottavat vähän.',\n      ExplanationKind.mixedClouds =>\n        '$day luultavasti puolipilvistä: aurinko tulee ja menee.',\n      ExplanationKind.evenGrey =>\n        '$day luultavasti tasaisen harmaata (sumua tai ohut pilvikerros): paneelit tuottavat koko päivän vähemmän.',\n      ExplanationKind.clearCool =>\n        'Selkeää ja tarpeeksi viileää – parhaat olosuhteet paneeleillesi.',\n      ExplanationKind.clearLowSun => balkon\n          ? '$day: selkeää, mutta tähän aikaan vuodesta aurinko on liian matalalla parvekepaneelillesi.'\n          : '$day: selkeää, mutta tähän aikaan vuodesta aurinko on liian matalalla katollesi.',\n    };\n  }"
   },
   "ochtendTitel": "",
   "@ochtendTitel": {
@@ -3782,9 +3786,11 @@
   "regelFeitSalderenTitel": "Ei enää nettolaskutusta",
   "regelFeitSalderen": "Nettolaskutusta ei enää ole. Maksat energiaveron ja arvonlisäveron kaikesta verkosta ottamastasi sähköstä. Verkkoon syöttämäsi sähkö ei enää vähennä sitä.",
   "regelFeitMinimumTitel": "Vähimmäiskorvaus verkkoon syötetystä sähköstä",
-  "regelFeitMinimum": "Onko sinulla sama myyjä sekä ostolle että syötölle ja tavallinen kotitalousliittymä? Silloin saat syöttämästäsi sähköstä vähintään puolet siitä sähkön hinnasta, josta sovit. Sääntö on voimassa vuoteen 2030 asti.",
+  "regelFeitMinimum": "Onko sinulla sama myyjä sekä ostolle että syötölle ja tavallinen kotitalousliittymä? Silloin saat syöttämästäsi sähköstä vähintään puolet siitä sähkön hinnasta, josta sovit (ilman energiaveroa ja arvonlisäveroa). Sääntö on voimassa vuosina 2027, 2028 ja 2029.",
   "regelFeitKostenTitel": "Myyntimaksut",
   "regelFeitKosten": "Periikö sähkönmyyjäsi maksua verkkoon syöttämästäsi sähköstä? Vuodesta 2027 alkaen nämä syöttömaksut näkyvät laskussasi kilowattituntia kohden. Sopimuksessasi kerrotaan, miten myyjä laskee ne.",
+  "regelFeitBatterijTitel": "Energiavero kahteen kertaan kotiakun kanssa",
+  "regelFeitBatterij": "Onko sinulla kotiakku? Vuodesta 2027 alkaen sähkönmyyjäsi voi estää sen, että maksat energiaveron kahteen kertaan sähköstä, jonka varastoit ja syötät takaisin verkkoon. Myyjän ei ole pakko tehdä niin. Kysy myyjältäsi.",
   "regelFeitTijdTitel": "Sopimus, jossa hinta vaihtelee tunneittain",
   "regelFeitTijd": "Suurten sähkönmyyjien on tarjottava sopimus, jonka hinta vaihtelee vuorokaudenajan mukaan, jos sinulla on älymittari. Kysy sitä sähkönmyyjältäsi.",
   "regelFeitOverschotTitel": "Ylijäämä hyvitetään kuukausittain",
@@ -3848,7 +3854,7 @@
   "@anderDakUitleg": {
     "x-dart-only": true,
     "x-dart-reason": "parameter balkon (bool)",
-    "x-dart": "String anderDakUitleg(String name, {required bool balkon}) => balkon\n      ? \"Uusi paikkasi: $name. Onko parvekkeen paneelisarjasi nyt eri asennossa? Silloin sovellus poistaa varjon, invertterisi tehon ja viime vuoden tuoton. Myös se, mitä sovellus on oppinut parvekkeen paneelisarjastasi, poistuu. Lokisi ja säästösi säilyvät.\"\n      : \"Uusi paikkasi: $name. Toinen katto tai eri paneelit? Silloin sovellus poistaa varjon, invertterisi tehon ja viime vuoden tuoton. Myös se, mitä sovellus on oppinut paneeleistasi, poistuu. Lokisi ja säästösi säilyvät.\";"
+    "x-dart": "String anderDakUitleg(String name, {required bool balkon}) => balkon\n      ? \"Uusi paikkasi: $name. Onko parvekepaneelisi nyt eri asennossa? Silloin sovellus poistaa varjon, invertterisi tehon ja viime vuoden tuoton. Myös se, mitä sovellus on oppinut parvekepaneelistasi, poistuu. Lokisi ja säästösi säilyvät.\"\n      : \"Uusi paikkasi: $name. Toinen katto tai eri paneelit? Silloin sovellus poistaa varjon, invertterisi tehon ja viime vuoden tuoton. Myös se, mitä sovellus on oppinut paneeleistasi, poistuu. Lokisi ja säästösi säilyvät.\";"
   },
   "anderBalkonVraag": "Myös toinen parveke?",
   "anderBalkonJa": "Kyllä, eri paikka",
@@ -4022,7 +4028,7 @@
   "regelStekkerMelden": "Ilmoita sarjasi verkkoyhtiöllesi.",
   "regelStekkerVlaanderen": "Alle {watts} watin sarjaa ei tarvitse ilmoittaa, jos sinulla on digitaalinen mittari. Kun teho on {watts} wattia tai enemmän tai mittari on vanha, ilmoita sarja verkkoyhtiöllesi.",
   "nlDalNietAltijdGoedkoper": "Tarkista myös, ovatko halvat tunnit todella halvempia. Monella myyjällä hinta on sama.",
-  "regelPiekReferentie": "Verkkomaksu viitetehon ylittävästä osasta",
+  "regelPiekReferentie": "Siirtomaksu viitetehon ylittävästä osasta",
   "regelUiterlijkVanaf": "Voimassa viimeistään {datum} alkaen. Joillakin verkkoalueilla aiemmin.",
   "netbedrijfVerhuisd": "Muutit. Verkkoyhtiösi voi nyt olla eri.",
   "autoFaseUitleg": "Kyse on siitä, miten autosi latautuu, ei talosi liittymästä. Etkö tiedä? Valitse 1 vaihe.",

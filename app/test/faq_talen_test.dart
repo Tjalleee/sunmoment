@@ -84,6 +84,13 @@ final _names = <String Function(Strings)>[
   (s) => s.stilleUrenTitel,
   // Own awake hours for the dryer (on since 5 Dec 2026; groep O, ronde 3).
   (s) => s.wakkerUrenTitel,
+  // Linking a meter, the phones in the home, and the widget (25 Dec 2026).
+  (s) => s.koppelTitel,
+  (s) => s.huisStart,
+  (s) => s.huisHebCode,
+  (s) => s.widgetPinTitel,
+  (s) => s.widgetOud,
+  (s) => s.backupSleutelsTitel,
 ];
 
 void main() {

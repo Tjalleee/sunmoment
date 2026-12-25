@@ -34,6 +34,7 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, HERE)
 import prijzen_ieso  # noqa: E402
 import prijzen_jepx  # noqa: E402
+import prijzen_nem  # noqa: E402
 import prijzen_nz  # noqa: E402
 
 FIX = os.path.join(HERE, "..", "test", "fixtures")
@@ -224,6 +225,116 @@ class NzTest(unittest.TestCase):
                 z.writestr("PRSL20261221221029.csv", _read("emi_prsl_2026-12-21_sample.csv"))
             written = prijzen_nz.run(os.path.join(d, "out"), MADE, [zp], self.NOW)
             self.assertEqual(len(written), 2)
+
+
+class OneBadFileTest(unittest.TestCase):
+    """One file that is missing, late or broken never takes the files
+    beside it along."""
+
+    def quiet(self, call, *a):
+        err = io.StringIO()
+        with contextlib.redirect_stderr(err):
+            out = call(*a)
+        return out, err.getvalue()
+
+    def test_jepx_new_fiscal_year_not_there_yet(self):
+        good = _read("jepx_spot_summary_synthetic.csv", "rb")
+        days = [dt.date(2027, 3, 31), dt.date(2027, 4, 1)]
+
+        for new in (RuntimeError("leeg antwoord van JEPX"), b"<html>404</html>"):
+            def download(fy, new=new):
+                if fy == 2026:
+                    return good
+                if isinstance(new, Exception):
+                    raise new
+                return new
+            with mock.patch.object(prijzen_jepx, "_download", download):
+                texts, err = self.quiet(prijzen_jepx.fetch, days)
+            self.assertEqual(texts, [prijzen_jepx.decode(good)])
+            self.assertIn("spot_summary_2027.csv", err)
+
+        def nothing(fy):
+            raise RuntimeError("weg")
+        with mock.patch.object(prijzen_jepx, "_download", nothing), \
+                contextlib.redirect_stderr(io.StringIO()), self.assertRaises(RuntimeError):
+            prijzen_jepx.fetch(days)
+
+    def zipped(self, text):
+        buf = io.BytesIO()
+        with zipfile.ZipFile(buf, "w") as z:
+            z.writestr("a.csv", text)
+        return buf.getvalue()
+
+    def nz_get(self, bodies):
+        def get(url, **_):
+            for key, body in bodies.items():
+                if url.endswith(key):
+                    if isinstance(body, Exception):
+                        raise body
+                    return body
+            raise AssertionError(url)
+        return mock.patch.object(prijzen_nz, "_get", get)
+
+    def page(self, year, *days):
+        return "".join(f'<a href="/Wholesale/Datasets/ForecastPrices/PRSL/{year}/'
+                       f'PRSL{d}.zip">' for d in days).encode()
+
+    def test_nz_first_days_of_january(self):
+        # 1 January 2027 in New Zealand: the page of 2027 answers 404.
+        now = dt.datetime(2026, 12, 31, 14, 0, tzinfo=UTC)
+        with self.nz_get({"PRSL/2027": OSError("404"),
+                          "PRSL/2026": self.page(2026, "20261230", "20261231"),
+                          "PRSL20261231.zip": self.zipped("x")}):
+            self.assertEqual(prijzen_nz.fetch(now), ["x"])
+        with self.nz_get({"PRSL/2027": OSError("404"), "PRSL/2026": OSError("503")}), \
+                self.assertRaises(OSError):
+            prijzen_nz.fetch(now)
+
+    def test_nz_newest_zip_cut_off(self):
+        now = dt.datetime(2026, 12, 21, 14, 0, tzinfo=UTC)
+        with self.nz_get({"PRSL/2026": self.page(2026, "20261220", "20261221"),
+                          "PRSL20261221.zip": self.zipped("x")[:30],
+                          "PRSL20261220.zip": self.zipped("y")}):
+            texts, err = self.quiet(prijzen_nz.fetch, now)
+        self.assertEqual(texts, ["y"])
+        self.assertIn("PRSL20261221.zip", err)
+
+    def test_ieso_unreadable_tomorrow_keeps_today(self):
+        xml = _read("ieso_da_ozp_2026-12-22.xml")
+        d, n = dt.date(2026, 12, 22), dt.date(2026, 12, 23)
+        for bad in (xml[:400], "<html><body>busy</body></html>"):
+            files, err = self.quiet(prijzen_ieso.build, {d: xml, n: bad}, MADE)
+            self.assertEqual(list(files), ["prijs/v1/ON/2026-12-22.json"])
+            self.assertIn("2026-12-23", err)
+
+        def get(url):
+            if "20261223" in url:
+                raise OSError("503")
+            return xml.encode()
+        with mock.patch.object(prijzen_ieso, "_get", get):
+            got, _ = self.quiet(prijzen_ieso.fetch, [d, n])
+        self.assertEqual(list(got), [d])
+
+    def test_nem_one_trading_file_gone(self):
+        now = dt.datetime(2026, 12, 7, 1, 0, tzinfo=prijzen_nem.NEM)
+        pre = "/Reports/Current/PredispatchIS_Reports/PUBLIC_PREDISPATCHIS_202612070100_1.zip"
+        ts = [f"/Reports/Current/TradingIS_Reports/PUBLIC_TRADINGIS_2026120700{m}_1.zip"
+              for m in ("05", "10", "15")]
+
+        def get(url, **_):
+            if url.endswith("PredispatchIS_Reports/"):
+                return f'<A HREF="{pre}">'.encode()
+            if url.endswith("TradingIS_Reports/"):
+                return "".join(f'<A HREF="{t}">' for t in ts).encode()
+            if url.endswith(ts[1]):
+                raise OSError("404")
+            if url.endswith(ts[2]):
+                return b"<html>"
+            return self.zipped("pre" if url.endswith(pre) else "trade")
+        with mock.patch.object(prijzen_nem, "_get", get):
+            (first, texts), err = self.quiet(prijzen_nem.fetch, now)
+        self.assertEqual((first, texts), ("pre", ["trade"]))
+        self.assertEqual(err.count("::warning::"), 2)
 
 
 class PrijzenMarktTest(unittest.TestCase):

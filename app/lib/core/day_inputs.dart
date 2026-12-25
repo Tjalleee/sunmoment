@@ -476,7 +476,7 @@ List<BatteryLoad> flexLoadsOn({
       out.add(BatteryLoad(
           fromUtc: ev.fromUtc,
           toUtc: ev.toUtc,
-          kw: evChargeKw(evPhases, ev.amps!, cc: cc),
+          kw: evChargeKw(evPhases, ev.amps!, cc: cc, maxAmps: ev.maxAmps),
           car: true));
     }
     // kSecondCar: the second car on what the first leaves, as Today.
@@ -497,7 +497,7 @@ List<BatteryLoad> flexLoadsOn({
       out.add(BatteryLoad(
           fromUtc: ev2.fromUtc,
           toUtc: ev2.toUtc,
-          kw: evChargeKw(ev2Phases, ev2.amps!, cc: cc),
+          kw: evChargeKw(ev2Phases, ev2.amps!, cc: cc, maxAmps: ev2.maxAmps),
           car: true));
     }
   }

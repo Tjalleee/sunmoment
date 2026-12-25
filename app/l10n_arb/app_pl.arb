@@ -735,8 +735,8 @@
   "grootVraag": "",
   "@grootVraag": {
     "x-dart-only": true,
-    "x-dart-reason": "parameter boiler (bool)",
-    "x-dart": "String grootVraag({required bool boiler}) => boiler\n      ? 'Czy ładujesz w domu auto elektryczne albo masz bojler? Zużywają dużo prądu. Wtedy aplikacja planuje je też według twojego słońca.'\n      : 'Czy ładujesz w domu auto elektryczne? Wtedy aplikacja powie też, kiedy ładowanie jest najtańsze.';"
+    "x-dart-reason": "parameter boiler (bool), panels (bool)",
+    "x-dart": "String grootVraag({required bool boiler, bool panels = true}) => boiler && !panels\n      ? 'Czy ładujesz w domu auto elektryczne albo masz bojler? Zużywają dużo prądu. Wtedy aplikacja poda też najtańsze godziny dla nich.'\n      : boiler\n      ? 'Czy ładujesz w domu auto elektryczne albo masz bojler? Zużywają dużo prądu. Wtedy aplikacja planuje je też według twojego słońca.'\n      : 'Czy ładujesz w domu auto elektryczne? Wtedy aplikacja powie też, kiedy ładowanie jest najtańsze.';"
   },
   "grootTijdschakelaar": "Godzinę ustawiasz raz. Pasuje na najbliższe tygodnie.",
   "kanAltijdBij": "",
@@ -1086,6 +1086,8 @@
     "x-dart": "String uitnodigingBericht(String code) =>\n      '$uitnodigingGeldig ${huisBericht(code)}';",
     "x-inherited": true
   },
+  "koppelShellyKanalen": "Zsumuj wszystkie kanały",
+  "koppelShellyKanalenHulp": "Twój Shelly ma kilka kanałów. Czy razem mierzą cały dom? Włącz tę opcję. Czy któryś kanał mierzy tylko panele albo jedno urządzenie? Zostaw ją wyłączoną.",
   "koppelTekenOm": "Zamień plus i minus",
   "koopAccountApple": "Zakup jest przypisany do twojego konta Apple. Domownik z własnym kontem musi kupić aplikację sam.",
   "koopAccountGoogle": "Zakup jest przypisany do twojego konta Google. Domownik z własnym kontem musi kupić aplikację sam.",
@@ -2372,6 +2374,7 @@
   },
   "wegTerug": "Jestem z powrotem",
   "wegWidget": "Nie ma cię w domu",
+  "wegWidgetMorgen": "Jutro nie ma cię w domu",
   "dakPlatLiggend": "",
   "@dakPlatLiggend": {
     "x-dart-only": true,
@@ -2645,6 +2648,7 @@
     "x-dart-reason": "parameter kwh (String?)",
     "x-dart": "String autoGoedkoop(String from, String to, {String? kwh}) =>\n      kwh == null\n          ? 'Auto: ładuj od $from do $to. Wtedy prąd jest najtańszy.'\n          : 'Auto: ładuj od $from do $to ($kwh\\u00A0kWh). Wtedy prąd jest najtańszy.';"
   },
+  "autoGoedkoopTeKort": "Auto: ładuj od {from} do {to} ({kwh} kWh). Same tanie godziny na to nie wystarczą.",
   "autoTeKort": "Auto: do {to} zabraknie czasu na {kwh} kWh. Ładuj od {from} do {to}.",
   "autoTeKortPast": "W tym czasie zmieści się około {fits} kWh. Chcesz więcej? W sekcji {waar} ustaw późniejszą godzinę, o której auto ma być naładowane.",
   "autoZelfZetten": "Aplikacja sama nie zaczyna ładowania. Ustaw tę godzinę w aplikacji auta lub na ładowarce.",
@@ -3155,7 +3159,7 @@
   },
   "overzichtSamen": "Tydzień i miesiąc liczą cały dom. Od początku: tylko twoje cykle.",
   "voorwaarden": "Regulamin",
-  "koopGeldTerug": "Aplikacja nie spełnia twoich oczekiwań? W ciągu 14 dni od zakupu możesz otrzymać zwrot pieniędzy.",
+  "koopGeldTerug": "Aplikacja nie spełnia twoich oczekiwań? W ciągu 14 dni od zakupu oddamy ci pieniądze.",
   "ogVraag": "Bez przyłącza do sieci elektrycznej (dom, domek, łódź, kamper)",
   "ogVraagUitleg": "Dla domku, łodzi, kampera lub domu tylko z panelami i akumulatorem. Aplikacja liczy wtedy w kWh i akumulatorze, nie w pieniądzach.",
   "ogTitel": "Off-grid i akumulator",
@@ -3785,9 +3789,11 @@
   "regelFeitSalderenTitel": "Koniec systemu opustów",
   "regelFeitSalderen": "Systemu opustów (net-metering) już nie ma. Płacisz podatek energetyczny i VAT od całego prądu pobranego z sieci. Prąd oddany do sieci już go nie zmniejsza.",
   "regelFeitMinimumTitel": "Minimalna zapłata za oddany prąd",
-  "regelFeitMinimum": "Masz jednego sprzedawcę do zakupu i oddawania prądu oraz zwykłe przyłącze domowe? Wtedy za oddany prąd dostajesz co najmniej połowę uzgodnionej ceny prądu. Ta zasada obowiązuje do 2030 roku.",
+  "regelFeitMinimum": "Masz jednego sprzedawcę do zakupu i oddawania prądu oraz zwykłe przyłącze domowe? Wtedy za oddany prąd dostajesz co najmniej połowę uzgodnionej ceny prądu (bez podatku energetycznego i VAT). Ta zasada obowiązuje w latach 2027, 2028 i 2029.",
   "regelFeitKostenTitel": "Opłaty za oddawanie prądu",
   "regelFeitKosten": "Czy twój sprzedawca pobiera opłaty za prąd, który oddajesz do sieci? Od 2027 roku te opłaty są na rachunku podane za kWh. W umowie jest napisane, jak sprzedawca je liczy.",
+  "regelFeitBatterijTitel": "Podwójny podatek energetyczny przy magazynie energii",
+  "regelFeitBatterij": "Masz domowy magazyn energii? Od 2027 roku twój sprzedawca może sprawić, że nie zapłacisz dwa razy podatku energetycznego od prądu, który magazynujesz i potem oddajesz do sieci. Nie musi tego robić. Zapytaj swojego sprzedawcę.",
   "regelFeitTijdTitel": "Taryfa z cenami zależnymi od godziny",
   "regelFeitTijd": "Duzi sprzedawcy muszą zaproponować taryfę, w której cena zmienia się z porą dnia, jeśli masz inteligentny licznik. Zapytaj o nią swojego sprzedawcę.",
   "regelFeitOverschotTitel": "Nadwyżka rozliczana co miesiąc",

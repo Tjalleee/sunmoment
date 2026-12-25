@@ -55,12 +55,8 @@ const _numberWithoutDate = {
 const _docOnly = {
   // Rule book, 29 November 2026 (nacontrole.md, deel B): the other 27 have
   // a link now.
-  'legacy/old-us-ga',
   'plug_in/plug-nl',
-  // Besluit D5 (15 november 2026): Brussel als onderzoeksrapport.
-  'plug_in/plug-be-bru',
   'questions/q-nets-dear-hours',
-  'savings/gap-pe',
 };
 
 final _day = RegExp(r'^\d{4}-\d{2}-\d{2}$');

@@ -12,4 +12,4 @@
 "NSPhotoLibraryAddUsageDescription" = "Hogy a SunMomentből megosztott képet a fotóid közé mentsd. A SunMoment nem olvassa a fotóidat.";
 
 /* KOPPEL-1, added by tool/ios_koppelen.py --apply. */
-"NSLocalNetworkUsageDescription" = "A SunMoment a saját wifideden olvassa a mérődet, inverteredet, otthoni akkumulátorodat vagy töltődet, csak ha csatlakoztatod.";
+"NSLocalNetworkUsageDescription" = "A SunMoment a saját wifiden olvassa a mérődet, inverteredet, otthoni akkumulátorodat vagy töltődet, csak ha csatlakoztatod.";

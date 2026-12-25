@@ -25,6 +25,7 @@ import 'package:sunmoment/core/flex_load.dart';
 import 'package:sunmoment/core/off_grid.dart';
 import 'package:sunmoment/core/place_clock.dart';
 import 'package:sunmoment/core/pv_system.dart';
+import 'package:sunmoment/core/tariff.dart';
 import 'package:sunmoment/core/weather_source.dart';
 import 'package:sunmoment/data/brightsky.dart';
 import 'package:sunmoment/data/settings.dart';
@@ -304,29 +305,56 @@ void main() {
       expect(s.evPhases, 0);
     });
 
-    testWidgets('without panels: the car only', (t) async {
+    testWidgets('without panels, on hourly prices: the car and the boiler',
+        (t) async {
       final s = _timersAnswered(_fresh())
         ..hasPanels = false
         ..dynamicContract = true;
       await pump(t, s);
-      expect(find.text(S.grootVraag(boiler: false)), findsOneWidget);
-      expect(find.byKey(const ValueKey('vraag_groot_auto')), findsOneWidget);
-      expect(find.byKey(const ValueKey('vraag_groot_wpboiler')), findsNothing);
-      expect(find.byKey(const ValueKey('vraag_groot_eboiler')), findsNothing);
+      // No promise about the sun, and no "set the time once": the cheap
+      // hours move every day.
+      final question = S.grootVraag(boiler: true, panels: false);
+      expect(question, isNot(contains('zon')));
+      expect(find.text(question), findsOneWidget);
       expect(find.text(S.grootTijdschakelaar), findsNothing);
-      // Since the improvement round of 24 December 2026 (group A) Settings
-      // asks the boiler too in a home without panels whose price changes
-      // in the day, so the group's title names it; the question here
-      // still asks the car only.
       expect(
           find.text(S.kanAltijdBij(settingsPath(S.grpApparaten, S.autoBoilerTitel(car: true, boiler: true)))),
           findsOneWidget);
-      await t.tap(find.byKey(const ValueKey('vraag_groot_auto')));
+      await t.tap(find.byKey(const ValueKey('vraag_groot_eboiler')));
       await t.pumpAndSettle();
       await t.tap(find.byKey(const ValueKey('vraag_groot_opslaan')));
       await t.pumpAndSettle();
-      expect(s.evPhases, 1);
-      expect(s.boiler, BoilerKind.none);
+      expect(s.evPhases, 0);
+      expect(s.boiler, BoilerKind.electric);
+    });
+
+    testWidgets('the appliances card asks the boiler without panels too',
+        (t) async {
+      Future<Settings> card({required bool hourly}) async {
+        final s = _timersAnswered(_fresh())
+          ..hasPanels = false
+          ..dynamicContract = hourly;
+        if (!hourly) {
+            s.contract = const Contract(kind: ContractKind.single);
+          }
+        await t.pumpWidget(MaterialApp(
+            key: UniqueKey(),
+            home: Scaffold(
+                body: SingleChildScrollView(
+                    child: askCard(TodayAsk.appliances, s, () {})))));
+        expect(find.byKey(const ValueKey('vraag_boiler')),
+            hourly ? findsOneWidget : findsNothing);
+        expect(find.byKey(const ValueKey('vraag_warmtepomp')), findsNothing);
+        await t.tap(find.text(S.zoLaten));
+        await t.pumpAndSettle();
+        return s;
+      }
+
+      // The later card is answered here too (asks-4): one question once.
+      for (final hourly in [true, false]) {
+        expect((await card(hourly: hourly)).openAsks,
+            isNot(contains(Settings.askBigUsers)));
+      }
     });
   });
 

@@ -1115,7 +1115,9 @@ final class StringsNb extends Strings {
   // end c5pkg3
   // c5pkg2 (concurrentie p2)
   @override
-  String grootVraag({required bool boiler}) => boiler
+  String grootVraag({required bool boiler, bool panels = true}) => boiler && !panels
+      ? 'Lader du en elbil hjemme, eller har du en varmtvannsbereder? De bruker mye strøm. Da viser appen også de billigste timene for dem.'
+      : boiler
       ? 'Lader du en elbil hjemme, eller har du en varmtvannsbereder? De bruker mye strøm. Da planlegger appen dem også etter sola di.'
       : 'Lader du en elbil hjemme? Da sier appen også når lading er billigst.';
   @override
@@ -1161,7 +1163,7 @@ final class StringsNb extends Strings {
       'Fyll inn prisen din for de billige og de dyre timene over. Da regner appen ut besparelsen din.';
   @override
   String get tariefUurUitleg =>
-      'Hva du i snitt betaler per kWh, med avgifter og moms. Altså ikke bare det som kommer i tillegg til spotprisen.';
+      'Hva du i snitt betaler per kWh, med avgifter og mva. Altså ikke bare det som kommer i tillegg til spotprisen.';
   // u4money (update 4, a50 #23 #24)
   @override
   String gesaldeerdTelt(int jaar, {required bool kosten}) => kosten
@@ -1755,7 +1757,7 @@ final class StringsNb extends Strings {
       "Skriv inn IP-adressen til EcoTracker-en din her; du finner den i ruteren din. Ingen forbindelse? Sjekk i everHome-appen om Lokaler HTTP-Server er slått på.";
   @override
   String get koppelStapEvcc =>
-      "Skriv inn IP-adressen til enheten som evcc kjører på; du finner den i ruteren. Appen leser hjemmebatteriet ditt, panelene dine og hva laderen din lader nå fra evcc, port 7070. Den styrer ingenting. Har evcc en nettmåler, leser appen også det den måler.";
+      "Skriv inn IP-adressen til enheten som evcc kjører på; du finner den i ruteren. Appen leser hjemmebatteriet ditt, panelene dine og hva ladeboksen din lader nå fra evcc, port 7070. Den styrer ingenting. Har evcc en nettmåler, leser appen også det den måler.";
   @override
   String get koppelStapIammeter =>
       "Koble IAMMETER-en din til wifi-en din. Skriv inn IP-adressen her; du finner den i ruteren. Appen leser bare effekten, uten skyen til IAMMETER.";
@@ -1768,6 +1770,12 @@ final class StringsNb extends Strings {
   @override
   String get koppelStapAmsReader =>
       "Gi AMS-leseren din en fast adresse i ruteren, og skriv inn den IP-adressen her. Appen leser effekten direkte fra leseren, uten sky. Et passord på leseren kan stå på.";
+  @override
+  String get koppelShellyKanalen =>
+      "Legg sammen alle kanaler";
+  @override
+  String get koppelShellyKanalenHulp =>
+      "Shellyen din har flere kanaler. Måler de hele huset til sammen? Slå dette på. Måler en kanal bare solcellepanelene eller ett apparat? La det være av.";
   @override
   String get koppelTekenOm =>
       "Bytt pluss og minus";
@@ -1912,7 +1920,7 @@ final class StringsNb extends Strings {
       "Bilens forbruk (kWh per 100\u00A0km, står på skjermen i bilen)";
   @override
   String get autoTweeAutos =>
-      "To biler på én lader? Legg sammen det de lader.";
+      "To biler på én ladeboks? Legg sammen det de lader.";
   // Afgewezen 1485 (18 Dec 2026): the example day, no amounts.
   @override
   String get voorbeeldKnop =>
@@ -2064,25 +2072,25 @@ final class StringsNb extends Strings {
       "Slå på Modbus TCP i Anker-appen under innstillingene for tredjeparter (Three-Party Control). Skriv inn IP-adressen til Solarbank eller Smart Meter her. Virker med Solarbank Max, XE og 4 E5000 Pro, ikke med Solarbank 1, 2 eller 3.";
   @override
   String get koppelStapPeblar =>
-      "Lag et token for det lokale API-et under de avanserte innstillingene på nettsiden til Peblar-en, og lim det inn nedenfor. Skriv inn IP-adressen til laderen her. Fastvare 1.6 eller nyere.";
+      "Lag et token for det lokale API-et under de avanserte innstillingene på nettsiden til Peblar-en, og lim det inn nedenfor. Skriv inn IP-adressen til ladeboksen her. Fastvare 1.6 eller nyere.";
   @override
   String get koppelStapGoE =>
-      "Slå på det lokale HTTP API v2 i go-e-appen. Skriv inn IP-adressen til laderen din her. Appen leser bare om bilen lader og hvor fort.";
+      "Slå på det lokale HTTP API v2 i go-e-appen. Skriv inn IP-adressen til ladeboksen din her. Appen leser bare om bilen lader og hvor fort.";
   @override
   String get koppelStapNrgkick =>
       "Slå på det lokale API-et i NRGkick-appen. Skriv inn IP-adressen her. Har du satt et brukernavn og passord for API-et, fyll dem inn.";
   @override
   String get koppelStapKebaP30 =>
-      "Be installatøren din slå på UDP-grensesnittet med DIP-bryter DSW1.3 inne i laderen. Skriv inn IP-adressen her. Ikke bruk Modbus samtidig.";
+      "Be installatøren din slå på UDP-grensesnittet med DIP-bryter DSW1.3 inne i ladeboksen. Skriv inn IP-adressen her. Ikke bruk Modbus samtidig.";
   @override
   String get koppelStapKebaP40 =>
-      "Slå på Modbus TCP i KEBA eMobility-appen. Skriv inn IP-adressen til laderen din her. Ikke bruk UDP-grensesnittet samtidig.";
+      "Slå på Modbus TCP i KEBA eMobility-appen. Skriv inn IP-adressen til ladeboksen din her. Ikke bruk UDP-grensesnittet samtidig.";
   @override
   String get koppelStapCfos =>
       "Skriv inn IP-adressen til cFos Power Brain. Har nettsiden passord, fyll inn bruker og passord.";
   @override
   String get koppelStapWarp =>
-      "Skriv inn IP-adressen til WARP-laderen din. Appen leser den innebygde måleren; en WARP uten måler gir ingen effekt.";
+      "Skriv inn IP-adressen til WARP-ladeboksen din. Appen leser den innebygde måleren; en WARP uten måler gir ingen effekt.";
   @override
   String get koppelStapSessy =>
       "Skriv inn IP-adressen til Sessy-en din og brukernavnet og passordet som står på donglen. Appen leser ladenivået og effekten til batteriet.";
@@ -2133,7 +2141,7 @@ final class StringsNb extends Strings {
       "Modbus TCP slås på i SEMS+-appen. GoodWe sier ikke om det går med en vanlig eierkonto. Får du det ikke til, kan installatøren din gjøre det. Appen leser bare.";
   @override
   String get koppelWaaromKebaP30 =>
-      "DIP-bryteren sitter inne i laderen. For å komme til den må dekselet av, og bak det er det nettspenning. Det er en jobb for en elektriker: ikke åpne laderen selv.";
+      "DIP-bryteren sitter inne i ladeboksen. For å komme til den må dekselet av, og bak det er det nettspenning. Det er en jobb for en elektriker: ikke åpne ladeboksen selv.";
   @override
   String get koppelWaaromHomevolt =>
       "Det lokale grensesnittet på Homevolt er slått av fra fabrikken. Bare Tibber-support kan slå det på; de sjekker først om det går for batteriet ditt. Etterpå velger du selv et passord for nettsiden til Homevolt-en din.";
@@ -2232,10 +2240,10 @@ final class StringsNb extends Strings {
       "Greit å vite: så lenge lokal modus er på, kan du ikke lenger styre batteriet med SunEnergyXT-appen. Slår du av lokal modus igjen, kan du det igjen, men da kan ikke denne appen lese batteriet lenger.";
   @override
   String get koppelStapMennekes =>
-      "Be installatøren din slå på Modbus TCP-serveren for energistyringssystemer i laderen din. Skriv inn IP-adressen til laderen her. Fungerer med AMTRON 4You 500 og 4Business 700. Appen leser bare.";
+      "Be installatøren din slå på Modbus TCP-serveren for energistyringssystemer i ladeboksen din. Skriv inn IP-adressen til ladeboksen her. Fungerer med AMTRON 4You 500 og 4Business 700. Appen leser bare.";
   @override
   String get koppelWaaromMennekes =>
-      "Ifølge hurtigveiledningen fra MENNEKES er det bare en kvalifisert elektriker som får slå på Modbus TCP-serveren i laderen. Derfor ber du installatøren din om det.";
+      "Ifølge hurtigveiledningen fra MENNEKES er det bare en kvalifisert elektriker som får slå på Modbus TCP-serveren i ladeboksen. Derfor ber du installatøren din om det.";
   @override
   String get koppelStapSolarAssistant =>
       "Det lokale API-et til SolarAssistant trenger et lokalt passord: velg det under «Configuration → Configure local access». Skriv inn IP-adressen til SolarAssistant-en din her, og lim inn et token fra SolarAssistant-en nedenfor. Appen leser bare.";
@@ -2367,7 +2375,7 @@ final class StringsNb extends Strings {
       "Dette merket virker ikke på iPhone ennå. Appen leser det ikke av her.";
   @override
   String get koppelIntroCloud =>
-      "Koble til måleren, vekselretteren, batteriet, laderen eller varmepumpen din. Da viser appen hva du faktisk produserer og bruker akkurat nå. Appen leser bare: de fleste merker på ditt eget wifi, noen få via internett med din egen nøkkel.";
+      "Koble til måleren, vekselretteren, batteriet, ladeboksen eller varmepumpen din. Da viser appen hva du faktisk produserer og bruker akkurat nå. Appen leser bare: de fleste merker på ditt eget wifi, noen få via internett med din egen nøkkel.";
   @override
   String get koppelProefUitlegCloud =>
       "Nytt: appen leser bare av, på ditt eget wifi eller via internett med din egen nøkkel. En testrapport hjelper oss.";
@@ -2493,10 +2501,10 @@ final class StringsNb extends Strings {
       "En enhet du koblet til via internett, med din egen nøkkel, står i denne listen.";
   @override
   String get koppelGroepLaadpaal =>
-      "Elbillader";
+      "Ladeboks";
   @override
   String koppelGeluktLaden(String kw) =>
-      "Det virker: laderen din lader nå med $kw\u00A0kW.";
+      "Det virker: ladeboksen din lader nå med $kw\u00A0kW.";
   @override
   String get koppelSleutel =>
       "Token";
@@ -3357,7 +3365,7 @@ final class StringsNb extends Strings {
       "En del kommer fra nettet.";
   @override
   String get autoZelf =>
-      "Ja, laderen min ordner det selv";
+      "Ja, ladeboksen min ordner det selv";
   @override
   String warmtepompProgramma(String from, String to) =>
       "Varmtvann: sett varmtvannsprogrammet til varmepumpen på $from⁠–⁠$to.";
@@ -4016,7 +4024,7 @@ final class StringsNb extends Strings {
           : 'På 3 faser blir det for lite sol til overs i morgen: det krever minst $kw.');
   @override
   String autoOp1Fase(String van, String tot) =>
-      'På 1 fase går det fra $van til $tot, hvis laderen eller bilen din kan det.';
+      'På 1 fase går det fra $van til $tot, hvis ladeboksen eller bilen din kan det.';
   @override
   String widgetKlaar(String tijd) =>
       'ferdig $tijd';
@@ -4358,6 +4366,9 @@ final class StringsNb extends Strings {
   String get wegWidget =>
       "Du er borte";
   // r4-m2 (review 4, owner 9 Nov, #35, #43)
+  @override
+  String get wegWidgetMorgen =>
+      "Du er borte i morgen";
   @override
   String get dakPlatLiggend =>
       'Flatt liggende (${approx('0–5°')})';
@@ -4762,6 +4773,9 @@ final class StringsNb extends Strings {
       kwh == null
           ? 'Bil: lad fra $from til $to. Da er strømmen billigst.'
           : 'Bil: lad fra $from til $to ($kwh\u00A0kWh). Da er strømmen billigst.';
+  @override
+  String autoGoedkoopTeKort(String from, String to, String kwh) =>
+      'Bil: lad fra $from til $to ($kwh\u00A0kWh). De billige timene alene er ikke nok til det.';
   @override
   String autoTeKort(String from, String to, String kwh) =>
       'Bil: det er ikke nok tid til $kwh\u00A0kWh før $to. Lad fra $from til $to.';
@@ -5539,7 +5553,7 @@ final class StringsNb extends Strings {
   String get voorwaarden => 'Vilkår';
   @override
   String get koopGeldTerug =>
-      "Ikke fornøyd? Be om pengene tilbake innen 14 dager.";
+      "Ikke fornøyd? Innen 14 dager får du pengene tilbake.";
   @override
   String get ogVraag =>
       "Ikke koblet til strømnettet (hus, hytte, båt, bobil)";
@@ -6218,7 +6232,7 @@ final class StringsNb extends Strings {
       ),
       (
         'En fastprisavtale beholder som regel ikke nettomålingen',
-        'Fra 2027 betaler du energiavgift og moms på all strøm fra nettet, også med en fastprisavtale. Bare hvis avtalen din ordrett lover nettomåling, kan det være annerledes. Sjekk avtalen din.',
+        'Fra 2027 betaler du energiavgift og mva. på all strøm fra nettet, også med en fastprisavtale. Bare hvis avtalen din ordrett lover nettomåling, kan det være annerledes. Sjekk avtalen din.',
       ),
       (
         'Fra 2027: egen bruk er verdt ca. 0,22⁠–⁠0,30 € per kWh',
@@ -6252,12 +6266,12 @@ final class StringsNb extends Strings {
         'Er batteriet ditt koblet til nettet og har en effekt på 0,8\u00A0kW eller mer? Registrer det da selv via energieleveren.nl.',
       ),
       (
-        'Solcellepaneler på huset: 0\u00A0% moms',
-        'Også monteringen er momsfri. Paneler med flere funksjoner, som PVT-paneler, solfangere eller paneler i vinduer, har derimot 21\u00A0% moms.',
+        'Solcellepaneler på huset: 0\u00A0% mva.',
+        'Også monteringen er fritatt for mva. Paneler med flere funksjoner, som PVT-paneler, solfangere eller paneler i vinduer, har derimot 21\u00A0% mva.',
       ),
       (
-        'Moms på strøm du selger: som regel ingenting å gjøre',
-        'Den som selger strøm til nettet, regnes offisielt som momspliktig. Uten momsnummer og med høyst 15\u00A0000 wattpeak paneler trenger du ikke gjøre noe.',
+        'Mva. på strøm du selger: som regel ingenting å gjøre',
+        'Den som selger strøm til nettet, regnes offisielt som mva-pliktig. Uten mva-nummer og med høyst 15\u00A0000 wattpeak paneler trenger du ikke gjøre noe.',
       ),
       (
         'Mai er den soligste måneden',
@@ -6395,13 +6409,13 @@ final class StringsNb extends Strings {
         'Stiftung Warentest råder til ikke å kjøre tørketrommelen uten tilsyn, for eksempel når du er ute. Sett opp en røykvarsler i rommet der den står.',
       ),
       (
-        'Lader eller varmepumpe: nettet kan skru ned',
-        'Nettselskapet kan skru ned nye elbilladere, varmepumper og hjemmebatterier, men aldri slå dem helt av. En billigere nettleie etter tid på døgnet får du bare med et av disse apparatene. Den gjelder da for all strøm gjennom samme måler.',
+        'Ladeboks eller varmepumpe: nettet kan skru ned',
+        'Nettselskapet kan skru ned nye ladebokser, varmepumper og hjemmebatterier, men aldri slå dem helt av. En billigere nettleie etter tid på døgnet får du bare med et av disse apparatene. Den gjelder da for all strøm gjennom samme måler.',
       ),
       // Weetjes editor for Germany, research of 27 November 2026.
       (
-        'Ingen moms på solcellepaneler og hjemmebatteri',
-        'Du betaler ingen moms på solcellepaneler på eller ved boligen din. Det gjelder også vekselretteren, monteringen og et hjemmebatteri.',
+        'Ingen mva. på solcellepaneler og hjemmebatteri',
+        'Du betaler ingen mva. på solcellepaneler på eller ved boligen din. Det gjelder også vekselretteren, monteringen og et hjemmebatteri.',
       ),
       (
         'Leier eller leilighet: du kan be om balkongsolceller',
@@ -6412,8 +6426,8 @@ final class StringsNb extends Strings {
         'Det solcellepaneler opptil 30\u00A0kWp på en enebolig tjener, er fritt for inntektsskatt. Det gjelder også betalingen for strøm du sender ut på nettet.',
       ),
       (
-        'Alle strømselskaper må tilby en dynamisk pris',
-        'Siden 2025 må alle strømselskaper tilby en dynamisk pris. Du trenger en smart måler for det. Du kan be om en selv; et engangsbeløp på opptil 100\u00A0euro regnes som rimelig.',
+        'Alle strømleverandører må tilby en dynamisk pris',
+        'Siden 2025 må alle strømleverandører tilby en dynamisk pris. Du trenger en smart måler for det. Du kan be om en selv; et engangsbeløp på opptil 100\u00A0euro regnes som rimelig.',
       ),
       (
         'Spotprisen endres hvert kvarter',
@@ -6526,7 +6540,7 @@ final class StringsNb extends Strings {
     Country.ch => const [
       (
         'Egen bruk gir ca. 15⁠–⁠20 Rp mer per kWh enn å sende strømmen ut',
-        'I 2026 koster strøm fra nettet ca. 27,7 Rp per kWh (median). Solstrøm du sender ut, gir 6⁠–⁠13 Rp, avhengig av strømselskapet ditt.',
+        'I 2026 koster strøm fra nettet ca. 27,7 Rp per kWh (median). Solstrøm du sender ut, gir 6⁠–⁠13 Rp, avhengig av strømleverandøren din.',
       ),
       (
         'Det lønner seg mest å bruke din egen strøm',
@@ -6538,11 +6552,11 @@ final class StringsNb extends Strings {
       ),
       (
         'Fra 2027 kan betalingen følge markedsprisen',
-        'Fra 1. januar 2027 kan strømselskapet ditt betale prisen i det øyeblikket du sender strømmen ut. Midt på solrike dager er den prisen ofte lav. Små anlegg beholder et minstebeløp som står i loven.',
+        'Fra 1. januar 2027 kan strømleverandøren din betale prisen i det øyeblikket du sender strømmen ut. Midt på solrike dager er den prisen ofte lav. Små anlegg beholder et minstebeløp som står i loven.',
       ),
       (
         'Sjekk tariffen din om natten og midt på dagen',
-        'Mange strømselskaper fjerner den billige nattariffen. Noen gjør i stedet strømmen billigere midt på dagen. Se på tariffbladet ditt før du kjører maskiner om natten.',
+        'Mange strømleverandører fjerner den billige nattariffen. Noen gjør i stedet strømmen billigere midt på dagen. Se på tariffbladet ditt før du kjører maskiner om natten.',
       ),
       (
         'Plug-in-solceller: opptil 600 W',
@@ -6567,7 +6581,7 @@ final class StringsNb extends Strings {
       ),
       (
         "Engangsstøtte fra 2 kW",
-        "Engangsstøtten fra Pronovo gjelder bare anlegg på minst 2 kW på et fast sted. Et lite stikkontaktpanel får ikke støtte.",
+        "Engangsstøtten fra Pronovo gjelder bare anlegg på minst 2 kW på et fast sted. Et lite plug-in-panel får ikke støtte.",
       ),
       (
         "2027: energi og nett koster nesten like mye",
@@ -6738,15 +6752,15 @@ final class StringsNb extends Strings {
         'I England, Skottland og Wales kan du bruke ett godkjent plug-in-sett på opptil 800\u00A0W per bolig. Kjøp et komplett sett. Det er ennå ikke tillatt i Nord-Irland.',
       ),
       (
-        'Ingen moms på strøm til 31. mars 2027',
-        'Det er ingen moms på strøm i hjemmet fra 1. oktober 2026 til 31. mars 2027. Solcellepaneler og batterier som en installatør setter opp, har også 0 % moms fram til da.',
+        'Ingen mva. på strøm til 31. mars 2027',
+        'Det er ingen mva. på strøm i hjemmet fra 1. oktober 2026 til 31. mars 2027. Solcellepaneler og batterier som en installatør setter opp, har også 0 % mva. fram til da.',
       ),
       (
         'Nord-Irland: det lønner seg mest å bruke strømmen selv',
-        'Power NI tar ca. 34p per enhet inkl. moms siden juli 2026. For eksport betaler selskapet 11,88p per enhet fra 1. oktober 2026 til 30. september 2027, utbetalt én gang i året.',
+        'Power NI tar ca. 34p per enhet inkl. mva. siden juli 2026. For eksport betaler selskapet 11,88p per enhet fra 1. oktober 2026 til 30. september 2027, utbetalt én gang i året.',
       ),
       (
-        'Elbil: laderen kan starte senere',
+        'Elbil: ladeboksen kan starte senere',
         'Nye hjemmeladere unngår som standard de travle timene på hverdager. Det kan du endre. De kan også starte opptil en halvtime senere enn innstilt. Ladingen kan altså begynne etter tiden som vises.',
       ),
       (
@@ -6780,8 +6794,8 @@ final class StringsNb extends Strings {
         'Etter loven kan utsatt start på en ny vaskemaskin, kombinert vask-tørk eller oppvaskmaskin ikke settes mer enn én dag frem. Sett den altså tidligst opp dagen før de solrike timene.',
       ),
       (
-        'Pluggsolceller i England: ikke på tre',
-        'Uten byggetillatelse kan et pluggsolcellesett i England ikke festes på en trevegg, trebalkong, et tregjerde eller en treport, eller på trekledning. Velg et sted som ikke er av tre.',
+        'Plug-in-solceller i England: ikke på tre',
+        'Uten byggetillatelse kan et plug-in-sett med solceller i England ikke festes på en trevegg, trebalkong, et tregjerde eller en treport, eller på trekledning. Velg et sted som ikke er av tre.',
       ),
       (
         'Ingen inntektsskatt på solstrøm du selger',
@@ -6878,7 +6892,7 @@ final class StringsNb extends Strings {
     Country.dk => const [
       (
         'Det er fortsatt bedre å bruke solstrømmen din enn å selge den',
-        'Overskudd betales med timeprisen på strømmarkedet, om våren midt på dagen ofte bare ca. 20 øre per kWh. Å kjøpe strøm koster mye mer, fordi nettleie og moms kommer i tillegg.',
+        'Overskudd betales med timeprisen på strømmarkedet, om våren midt på dagen ofte bare ca. 20 øre per kWh. Å kjøpe strøm koster mye mer, fordi nettleie og mva. kommer i tillegg.',
       ),
       (
         'Unngå kl. 17⁠–⁠21 om vinteren',
@@ -6911,7 +6925,7 @@ final class StringsNb extends Strings {
       ),
       (
         'Utsatt start koster nesten ingenting',
-        'Ifølge Sparenergi bruker en vaskemaskin som venter på starttiden bare noen få watt. Å starte senere lønner seg selv med fast kWh-pris: transport av strøm er billigere om natta.',
+        'Ifølge Sparenergi bruker en vaskemaskin som venter på starttiden bare noen få watt. Å starte senere lønner seg selv med fast kWh-pris: transport av strøm er billigere om natten.',
       ),
       (
         'Mest sol rundt Kattegat og på Bornholm',
@@ -7015,10 +7029,10 @@ final class StringsNb extends Strings {
       ),
       (
         'Spania: hele helgen er lavpris',
-        'Med den spanske tariffen 2.0TD er lørdag, søndag og nasjonale helligdager lavpristid hele dagen. På hverdager er strøm dyrest fra 10:00 til 14:00 og fra 18:00 til 22:00 (Ceuta og Melilla: en time senere).',
+        'Med den spanske tariffen 2.0TD er lørdag, søndag og nasjonale helligdager med fast dato lavpristid hele dagen. På hverdager er strøm dyrest fra 10:00 til 14:00 og fra 18:00 til 22:00 (Ceuta og Melilla: en time senere).',
       ),
       (
-        'Ontario: svært billig strøm om natta',
+        'Ontario: svært billig strøm om natten',
         'Med tariffen Ultra-Low Overnight i Ontario (Canada) koster strøm 3,7 cent per kWh hver natt fra 23:00 til 07:00. På hverdager fra 16:00 til 21:00 koster den 37,7 cent. Priser i kanadiske cent, fastsatt av OEB fra 1. november 2026.',
       ),
       (
@@ -7255,19 +7269,25 @@ final class StringsNb extends Strings {
       "Ikke lenger nettomåling";
   @override
   String get regelFeitSalderen =>
-      "Nettomåling finnes ikke lenger. Du betaler energiavgift og moms på all strøm du henter fra nettet. Strøm du sender ut, trekkes ikke lenger fra.";
+      "Nettomåling finnes ikke lenger. Du betaler energiavgift og mva. på all strøm du henter fra nettet. Strøm du sender ut, trekkes ikke lenger fra.";
   @override
   String get regelFeitMinimumTitel =>
       "Minste betaling for strøm du sender ut";
   @override
   String get regelFeitMinimum =>
-      "Har du én leverandør for både kjøp og salg av strøm, og en vanlig boligtilknytning? Da får du minst halvparten av strømprisen du har avtalt, for strømmen du sender ut. Regelen gjelder fram til 2030.";
+      "Har du én leverandør for både kjøp og salg av strøm, og en vanlig boligtilknytning? Da får du minst halvparten av strømprisen du har avtalt (uten energiavgift og mva.), for strømmen du sender ut. Regelen gjelder i 2027, 2028 og 2029.";
   @override
   String get regelFeitKostenTitel =>
       "Gebyr for salg av strøm";
   @override
   String get regelFeitKosten =>
       "Tar leverandøren din betalt for strøm du sender ut på nettet? Fra 2027 står dette gebyret per kWh på regningen din. I kontrakten står det hvordan leverandøren regner det ut.";
+  @override
+  String get regelFeitBatterijTitel =>
+      "Dobbel energiavgift med hjemmebatteri";
+  @override
+  String get regelFeitBatterij =>
+      "Har du et hjemmebatteri? Fra 2027 kan leverandøren din sørge for at du ikke betaler energiavgift to ganger på strøm du lagrer og sender ut på nettet igjen. Leverandøren har ikke plikt til å gjøre det. Spør leverandøren din.";
   @override
   String get regelFeitTijdTitel =>
       "Avtale med pris per time";
@@ -7809,7 +7829,7 @@ final class StringsNb extends Strings {
       "Det står i appen eller på typeskiltet på ladeboksen din. Lader bilen selv med mindre strøm, velg det bilen tåler.";
   @override
   String autoGemeten(String kw) =>
-      "Målt av elbilladeren din: $kw\u00A0kW.";
+      "Målt av ladeboksen din: $kw\u00A0kW.";
   @override
   String get autoGemetenOvernemen =>
       "Bruk den";

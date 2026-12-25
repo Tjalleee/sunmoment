@@ -172,7 +172,10 @@ DeviceReader? readerFor(DeviceConfig d) => switch (d.protocol) {
       DeviceProtocol.sungrowModbus => SungrowModbusReader(d.host,
           port: d.port, unit: d.unitId, order: _wordOrder(d.wordOrder)),
       DeviceProtocol.shellyEm =>
-        ShellyEmReader(d.host, port: d.port, flip: d.flipSign),
+        ShellyEmReader(d.host,
+            port: d.port,
+            flip: d.flipSign,
+            allChannels: d.field == kShellyAllChannels),
       DeviceProtocol.openDtu => OpenDtuReader(d.host, port: d.port),
       DeviceProtocol.apsystemsEz1 => ApsystemsEz1Reader(d.host, port: d.port),
       DeviceProtocol.marstekUdp =>

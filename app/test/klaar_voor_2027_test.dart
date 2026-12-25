@@ -33,18 +33,13 @@ void main() {
     });
   });
 
-  group('Moldova: the amount follows the supplier\'s own months', () {
-    // Premier Energy: the regular price is 4,58 lei per kWh since 27
-    // November 2026; for power fed in it paid 2,30 (April) to 4,55
-    // (November) lei per kWh in 2026. 4,58 - 4,55 = 0,03 and
-    // 4,58 - 2,30 = 2,28.
-    test('0.03 to 2.3 lei per kWh on both sides of the year', () {
+  group('Moldova: no amount', () {
+    // Within one month the difference between the price paid and the price
+    // for power fed in ran from 1,26 lei per kWh (April 2026) to below zero
+    // (October and November), so no range is right for the coming months.
+    test('the rule book has no amount, on both sides of the year', () {
       for (final day in ['2026-12-24', '2027-01-01', '2027-03-01']) {
-        final r = savingsRuleAt('MD', day);
-        expect(r, isNotNull, reason: day);
-        expect(r!.low, 0.03, reason: day);
-        expect(r.high, 2.3, reason: day);
-        expect(r.currency, 'MDL');
+        expect(savingsRuleAt('MD', day), isNull, reason: day);
       }
     });
   });

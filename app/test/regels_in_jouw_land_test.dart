@@ -27,7 +27,7 @@ import 'package:sunmoment/ui/rules_screen.dart';
 // (internal notes).
 // Rule book, 29 November 2026 (nacontrole.md): plug-fr (the government's
 // answer to question 10336) and plug-be-wal (CWaPE) have their page now.
-const _noOfficialPage = {'plug-nl', 'plug-be-bru'};
+const _noOfficialPage = {'plug-nl'};
 
 final _nov = DateTime(2026, 11, 23, 12);
 
@@ -60,7 +60,8 @@ const _places = <(Country, Region?)>[
 const _expected = <String, Set<String>>{
   'nl': {
     'gap-nl', 'national-netting-nl', 'nl-netting-ends', //
-    'nl-feed-in-minimum', 'nl-feed-in-costs', 'grid-peak-nl', 'plug-nl',
+    'nl-feed-in-minimum', 'nl-feed-in-costs', 'nl-battery-tax', //
+    'grid-peak-nl', 'plug-nl',
   },
   // Review of 4 December 2026: plug-be is Flanders only.
   'be': {'gap-be'},
@@ -298,6 +299,9 @@ void main() {
       expect(ruleLines(costs), [S.regelFeitKosten]);
       expect(costs.meta.sourceUrl,
           'https://zoek.officielebekendmakingen.nl/stcrt-2026-28208.html');
+      final battery = rule('nl-battery-tax', _nov);
+      expect(ruleLines(battery), [S.regelFeitBatterij]);
+      expect(battery.future, isTrue);
       // Every fact of the rule book names its official page.
       for (final f in factRules) {
         expect(f.meta.sourceUrl, startsWith('https://'), reason: f.meta.id);
@@ -411,7 +415,7 @@ void main() {
         S.regelSalderenUitleg, S.regelIedereenSaldeert, S.regelPiekKwartier,
         S.regelPiekVermogen, S.regelFeitSalderenTitel, S.regelFeitSalderen,
         S.regelFeitMinimumTitel, S.regelFeitMinimum, S.regelFeitKostenTitel,
-        S.regelFeitKosten,
+        S.regelFeitKosten, S.regelFeitBatterijTitel, S.regelFeitBatterij,
       ]) {
         expect(text.trim(), isNotEmpty, reason: l.name);
       }

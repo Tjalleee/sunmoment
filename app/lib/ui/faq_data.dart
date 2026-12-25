@@ -111,6 +111,7 @@ const faqNl = <FaqItem>[
       'SunMoment werkt ernaast, zonder inloggen. Je omvormer-app laat zien wat er was; SunMoment zegt wat je nu doet: wanneer je wasmachine, vaatwasser en droger aan moeten, en op welke timerstand.',
       'Zie je in je omvormer-app andere kWh dan in SunMoment? Dat klopt. Je omvormer meet wat je panelen leverden. SunMoment schat vooraf, met het weerbericht en je panelen.',
       'Wil je dat de schatting beter klopt? Kijk bij "Klopt de verwachting niet?".',
+      'Wil je in SunMoment zien wat je panelen nu geven? Koppel dan je omvormer of meter: zie "Hoe koppel ik mijn meter, omvormer of batterij?".',
     ],
   ),
   (
@@ -150,6 +151,7 @@ const faqNl = <FaqItem>[
       'Drie dingen gaan niet mee, die doe je opnieuw: meldingen toestaan, je aankoop terughalen, en je huisgenoten koppelen. De app zet ze na het inlezen voor je op een rij.',
       'Koos je "Gratis gebruiken"? Dat gaat niet mee; op de nieuwe telefoon is het weer één tik.',
       'Op Android kan de app ook vanzelf een kopie maken in een map die je kiest: Instellingen → App → Nieuwe telefoon → "Automatische back-up". Op iPhone en iPad zitten je gegevens in de back-up van het toestel zelf (iCloud of je computer), als je die aan hebt.',
+      'Heb je een meter of omvormer gekoppeld? Zet op je oude telefoon eerst "Koppelsleutels ook meenemen (versleuteld)" aan. Anders koppel je hem op de nieuwe telefoon misschien opnieuw.',
     ],
   ),
   (
@@ -185,6 +187,16 @@ const faqNl = <FaqItem>[
     ],
   ),
   (
+    'Mijn panelen leveren te weinig',
+    [
+      'Kijk naar een paar zonnige dagen samen, niet naar één dag. Wolken, een lage winterzon en sneeuw geven altijd minder stroom.',
+      'Vergelijk de grafiek in je omvormer-app met een eerdere zonnige dag in hetzelfde seizoen. Zakt de lijn elke dag op hetzelfde uur? Dan valt er vaak schaduw op de panelen, bijvoorbeeld van een boom die gegroeid is. Snoeien kan helpen.',
+      'Staat de lijn op een zonnige dag op nul, of meldt de omvormer een storing? Zoek in de papieren van je installateur wat de melding betekent en bel de installateur. Panelen gaan 25 jaar of langer mee; een omvormer is vaak na ongeveer 12 jaar aan vervanging toe (Energy Saving Trust, december 2026).',
+      'Vuil? Regen spoelt schuine panelen meestal schoon (Energy Saving Trust, december 2026). Op een plat dak, of waar het droog en stoffig is, kan schoonmaken helpen. Ga niet zelf het dak op: vraag een vakman.',
+      'Kloppen je panelen in de app? Kijk bij Instellingen → Plaats en panelen → Panelen en batterij of vermogen, richting en schaduw goed staan. Met een verkeerde richting lijkt het alsof je panelen te weinig leveren.',
+    ],
+  ),
+  (
     'Ik weet niet hoeveel panelen ik heb',
     [
       'Kies bij het instellen "Weet ik niet". De app rekent dan met 10 panelen (2 bij een balkonset) en zegt dat het plan een schatting is.',
@@ -202,7 +214,33 @@ const faqNl = <FaqItem>[
       'Rekent de app met je batterij, dan staat op Vandaag welk apparaat \'s avonds uit je batterij kan draaien, en hoeveel kWh je batterij na de zon nog voor de avond geeft. Dat is een schatting.',
       'Heb je vaste goedkope uren in de nacht? Dan zegt de app op Vandaag onder "Meer details" of je de batterij vannacht uit het net laadt, en ongeveer hoeveel kWh. Bij prijzen die elk uur veranderen geeft de app dat advies niet.',
       'Weet je het rendement van je batterij (het staat op het datablad)? Vul het in bij Instellingen → Plaats en panelen. Anders rekent de app met een standaardwaarde.',
-      'De app leest je batterij niet uit en stuurt hem niet aan.',
+      'De app stuurt je batterij nooit aan. Uitlezen doet hij alleen als je hem koppelt: zie "Hoe koppel ik mijn meter, omvormer of batterij?".',
+    ],
+  ),
+  (
+    'Hoe koppel ik mijn meter, omvormer of batterij?',
+    [
+      'Instellingen → Plaats en panelen → "Koppel je meter of omvormer". Koppel je meter, omvormer, batterij, laadpaal of warmtepomp. Dan laat de app zien wat je nu echt opwekt en gebruikt. De app leest alleen: de meeste merken in je eigen wifi, een paar via internet met je eigen sleutel.',
+      'Geen verbinding? Wees thuis op je eigen wifi, met de app open. Kijk ook of het IP-adres klopt. Je vindt het in je router of in de app van het apparaat.',
+      'iPhone: Mag de app je thuisnetwerk gebruiken? Zet Lokaal netwerk aan bij Instellingen → SunMoment.',
+      'Sommige omvormers slapen \'s nachts en geven dan geen antwoord. Probeer het overdag.',
+      'Staat je merk er niet bij? Gebruik je evcc of Home Assistant, koppel die dan: ze lezen veel andere merken.',
+      'Koppelen blijft gratis, ook na de proef. Het is nieuw: nog niet elk merk is met een echt apparaat geprobeerd. Werkt het niet? Laat het ons weten via Instellingen → Hulp en info → Vragen en hulp.',
+    ],
+  ),
+  (
+    'Hoe koppel ik de telefoons in huis?',
+    [
+      'Instellingen → App → Huisgenoten → "Toon mijn code". Stuur deze code naar de nieuwe telefoon of laat die de QR-code scannen. Die telefoon toont dan een getal; tik hier hetzelfde getal aan. Pas dan is hij gekoppeld.',
+      'De code werkt één keer, 10 minuten lang. Naast elkaar? Scan deze code met de andere telefoon: Ik heb een code → Scan de code.',
+    ],
+  ),
+  (
+    'Hoe zet ik de widget op mijn startscherm?',
+    [
+      'Instellingen → App → "Zet SunMoment op je startscherm". Lukt het niet? Houd je startscherm ingedrukt en kies Widgets → SunMoment.',
+      'iPhone: Houd een leeg plekje op je beginscherm ingedrukt. Voeg dan de widget van SunMoment toe.',
+      'Staat er "Open SunMoment voor een nieuw plan"? Open de app één keer, dan is de widget weer bij. De widget hoort bij de volledige versie.',
     ],
   ),
   (
@@ -300,7 +338,7 @@ const faqDe = <FaqItem>[
       'Hält dein Handy Apps zurück? Ein pausiertes Arbeitsprofil (Android), der Fokusmodus (Android, iPhone) und die Bildschirmzeit (iPhone) können Benachrichtigungen zurückhalten. Prüfe dort, ob SunMoment weiterarbeiten darf. Auf dem iPhone kann auch die Mitteilungszusammenfassung eine Benachrichtigung später zeigen.',
       'Dein Handy spart Strom und kann eine Benachrichtigung etwas später zeigen. Schau in die App: Dort stehen immer der aktuelle Zeitpunkt und die Timer-Einstellung. Kommen Benachrichtigungen oft zu spät? Dann schau oben beim Akku.',
       'Sind fünf Hinweise ohne Tippen vergangen, und du hast die App nicht geöffnet? Dann wird die App von selbst still, damit sie nicht weiter stört. Der letzte Hinweis sagt das. Öffne die App einmal, dann kommen sie wieder.',
-      'Die App zeigt für jeden Tag, warum ein Hinweis kam oder nicht: Einstellungen → Hilfe und Infos → Feedback & Hilfe → Hinweis kommt nicht. Unter Einstellungen → Benachrichtigungen und Zuhause → „Hinweis kommt nicht?“ findest du auch die Schritte für dein Handy und die Schaltfläche „Testhinweis senden“.',
+      'Die App zeigt für jeden Tag, warum ein Hinweis kam oder nicht: Einstellungen → Hilfe und Infos → Feedback und Hilfe → Hinweis kommt nicht. Unter Einstellungen → Benachrichtigungen und Zuhause → „Hinweis kommt nicht?“ findest du auch die Schritte für dein Handy und die Schaltfläche „Testhinweis senden“.',
       'Dein Testzeitraum ist vorbei und du hast nicht gekauft? Dann hören die Hinweise und das Widget auf. Kannst du es nicht bezahlen? Tippe unter dem Kaufknopf auf „Kannst du es dir gerade nicht leisten? Nutze SunMoment kostenlos.“ Dann bekommst du alles, auf diesem Handy.',
     ],
   ),
@@ -317,7 +355,7 @@ const faqDe = <FaqItem>[
     [
       'Die Installation und der Testzeitraum sind kostenlos. Danach kannst du die Vollversion einmal kaufen. Es gibt kein Abo, und du zahlst nie automatisch.',
       'Der Preis steht in der App unter Einstellungen → SunMoment Vollversion, und im Store. Du siehst ihn immer, bevor du kaufst.',
-      'Auf Android: Nicht zufrieden? Innerhalb von 14 Tagen bekommst du dein Geld zurück. Schick uns eine Nachricht über Einstellungen → Hilfe und Infos → Feedback & Hilfe. Auf iPhone und iPad: Bitte Apple um dein Geld (reportaproblem.apple.com). Apple entscheidet selbst.',
+      'Auf Android: Nicht zufrieden? Innerhalb von 14 Tagen bekommst du dein Geld zurück. Schick uns eine Nachricht über Einstellungen → Hilfe und Infos → Feedback und Hilfe. Auf iPhone und iPad: Bitte Apple um dein Geld (reportaproblem.apple.com). Apple entscheidet selbst.',
       'Deine gesetzlichen Rechte gelten weiter, wenn die App einen Mangel hat oder nicht wie versprochen funktioniert.',
       'Auf Android kannst du in den ersten 48 Stunden nach dem Kauf auch selbst bei Google Play fragen (play.google.com, im Bestellverlauf: „Problem melden“). Google entscheidet dann selbst. Nach 48 Stunden verweist Google an uns: Schick uns dann eine Nachricht, innerhalb der 14 Tage zahlen wir zurück.',
     ],
@@ -391,6 +429,7 @@ const faqDe = <FaqItem>[
       'SunMoment läuft daneben, ohne Anmeldung. Deine Wechselrichter-App zeigt, was war; SunMoment sagt, was du jetzt tust: wann Waschmaschine, Geschirrspüler und Trockner laufen sollen und wie du den Timer stellst.',
       'Zeigt deine Wechselrichter-App andere kWh als SunMoment? Das stimmt so. Dein Wechselrichter misst, was deine Module geliefert haben. SunMoment schätzt vorher, aus der Wettervorhersage und deinen Modulen.',
       'Soll die Schätzung besser passen? Siehe „Die Vorhersage hat nicht gestimmt“.',
+      'Willst du in SunMoment sehen, was deine Module gerade liefern? Verbinde deinen Wechselrichter oder Zähler: siehe „Wie verbinde ich meinen Zähler, Wechselrichter oder Speicher?“.',
     ],
   ),
   (
@@ -405,7 +444,7 @@ const faqDe = <FaqItem>[
   (
     'Meine Energie-App nennt andere Stunden oder Preise',
     [
-      'Ein dynamischer Vertrag in den Niederlanden? Niederländische Stundenpreise sind noch nicht in der App. An sonnigen Tagen zeigen deine Sonne und die günstigen Stunden meist auf denselben Nachmittag. Schau für die günstigen Stunden in die App deines Anbieters. Willst du sie in SunMoment? Sag es uns in der App (Einstellungen → Hilfe und Infos → Feedback & Hilfe).',
+      'Ein dynamischer Vertrag in den Niederlanden? Niederländische Stundenpreise sind noch nicht in der App. An sonnigen Tagen zeigen deine Sonne und die günstigen Stunden meist auf denselben Nachmittag. Schau für die günstigen Stunden in die App deines Anbieters. Willst du sie in SunMoment? Sag es uns in der App (Einstellungen → Hilfe und Infos → Feedback und Hilfe).',
       'Hattest du Stundenpreise in Deutschland, Luxemburg, Dänemark, Schweden oder Norwegen? Die zeigt die App vorerst nicht mehr: Wir dürfen diese Preise nicht mehr verwenden. Die App plant dann mit deinen eigenen günstigen Stunden oder mit einem Preis. Deine eigenen günstigen Stunden stellst du unter Einstellungen → Strom und Preis ein. Die Stundenpreise findest du in der App deines Anbieters.',
       'Hast du eine Solaranlage? Dann plant SunMoment zuerst nach deiner eigenen Sonne: In sonnigen Stunden ist dein eigener Strom am günstigsten. Die App deines Anbieters schaut nur auf den Preis. Deshalb kann SunMoment eine andere Stunde nennen.',
       'Bei Stundenpreisen rechnet SunMoment mit dem Börsenpreis. Dein Anbieter rechnet Steuern und Abgaben und seinen eigenen Aufschlag dazu. Die Beträge in der App deines Anbieters sind deshalb höher. Die günstigste Stunde ist oft dieselbe Stunde, aber nicht immer.',
@@ -430,6 +469,7 @@ const faqDe = <FaqItem>[
       'Drei Dinge kommen nicht mit, die machst du neu: Benachrichtigungen erlauben, den Kauf wiederherstellen und deinen Haushalt verbinden. Nach dem Einlesen listet die App sie für dich auf.',
       'Hast du „Kostenlos nutzen“ gewählt? Das kommt nicht mit; auf dem neuen Handy ist es wieder ein Tippen.',
       'Unter Android kann die App auch selbst eine Kopie in einem Ordner deiner Wahl anlegen: Einstellungen → App → Neues Handy → „Automatische Sicherung“. Auf iPhone und iPad stecken deine Daten in der Sicherung des Geräts selbst (iCloud oder dein Computer), wenn du sie eingeschaltet hast.',
+      'Hast du einen Zähler oder Wechselrichter verbunden? Schalte auf dem alten Handy zuerst „Schlüssel der Geräte auch mitnehmen (verschlüsselt)“ ein. Sonst musst du ihn auf dem neuen Handy vielleicht neu verbinden.',
     ],
   ),
   (
@@ -453,7 +493,7 @@ const faqDe = <FaqItem>[
       'Die App rechnet den Wetterbericht in Strom von deinen Modulen um. Ein Wetterbericht ist nie genau: eine Wolke, die anders zieht, Nebel oder Staub machen einen Unterschied. Schnee auf deinen Modulen sieht die Wettervorhersage nicht. Mit Schnee darauf liefern die Module fast nichts, auch bei Sonnenschein (CBS, niederländisches Statistikamt, Dezember 2026). Beantworte „Hat es gestern gestimmt?“ für so einen Tag nicht, dann lernt die App nichts Falsches daraus.',
       'Sag es der App, dann lernt sie daraus. Auf „Heute“ fragt die App manchmal: „Hat es gestern gestimmt?“ Wähl „Zu sonnig vorhergesagt“, „Hat gestimmt“ oder „Zu trüb vorhergesagt“. Diese Frage findest du auch unter Einstellungen → Ort und Solaranlage → Module und Speicher → Mehr Details.',
       'Weißt du es genau? Wähl Mehr → Deine Ersparnis → „Stimmt die Schätzung? Trag den Ertrag von gestern ein“ und trag die kWh ein (sie stehen in der App deines Wechselrichters). Die App passt ihre Schätzung damit an; die letzten Tage zählen am meisten.',
-      'Welchen Wetterdienst die App nutzt, steht unter Einstellungen → Hilfe und Infos → Datenschutz & Quellen.',
+      'Welchen Wetterdienst die App nutzt, steht unter Einstellungen → Hilfe und Infos → Datenschutz und Quellen.',
     ],
   ),
   (
@@ -462,6 +502,16 @@ const faqDe = <FaqItem>[
       'Die Wettervorhersage wird im Lauf des Tages aktualisiert. Ein kleiner Unterschied verschiebt die Uhrzeit nicht: Die App behält den Zeitpunkt, den sie vorher genannt hat, solange er fast genauso gut mit deiner Sonne läuft. So kannst du den Timer rechtzeitig stellen, und er bleibt richtig.',
       'Ändert sich die Vorhersage wirklich, zum Beispiel sonniger am Nachmittag statt am Morgen? Dann nennt die App einen neuen Zeitpunkt. Hattest du eine Erinnerung gestellt? Dann sagt die App auf „Heute“, dass sie entfallen ist.',
       'Stand deine Maschine schon auf dem Timer? Dann kannst du ihn lassen oder neu stellen. Auf „Heute“ steht immer der Zeitpunkt von jetzt.',
+    ],
+  ),
+  (
+    'Meine Module liefern zu wenig',
+    [
+      'Schau dir ein paar sonnige Tage zusammen an, nicht nur einen. Wolken, eine tiefe Wintersonne und Schnee bedeuten immer weniger Strom.',
+      'Vergleiche die Kurve in deiner Wechselrichter-App mit einem früheren sonnigen Tag in derselben Jahreszeit. Fällt die Linie jeden Tag zur gleichen Stunde ab? Dann liegt oft Schatten auf den Modulen, zum Beispiel von einem Baum, der gewachsen ist. Ein Rückschnitt kann helfen.',
+      'Steht die Linie an einem sonnigen Tag auf null oder meldet der Wechselrichter eine Störung? Sieh in den Unterlagen deines Installateurs nach, was die Meldung bedeutet, und ruf den Installateur an. Module halten 25 Jahre oder länger; ein Wechselrichter muss oft nach etwa 12 Jahren ersetzt werden (Energy Saving Trust, Dezember 2026).',
+      'Schmutz? Regen wäscht schräge Module meist sauber (Energy Saving Trust, Dezember 2026). Auf einem Flachdach oder wo es trocken und staubig ist, kann eine Reinigung helfen. Steig nicht selbst aufs Dach: Frag eine Fachkraft.',
+      'Stimmen deine Module in der App? Prüfe Leistung, Richtung und Schatten unter Einstellungen → Ort und Solaranlage → Module und Speicher. Mit einer falschen Richtung sieht es so aus, als würden deine Module zu wenig liefern.',
     ],
   ),
   (
@@ -482,7 +532,33 @@ const faqDe = <FaqItem>[
       'Rechnet die App mit deinem Speicher, zeigt „Heute“, welches Gerät am Abend aus dem Speicher laufen kann und wie viele kWh dein Speicher nach der Sonne noch für den Abend hergibt. Das ist eine Schätzung.',
       'Hast du feste günstige Stunden in der Nacht? Dann sagt die App auf „Heute“ unter „Mehr Details“, ob du den Speicher heute Nacht aus dem Netz lädst, und ungefähr wie viele kWh. Bei Preisen, die sich jede Stunde ändern, gibt die App diesen Rat nicht.',
       'Kennst du den Wirkungsgrad deines Speichers (er steht im Datenblatt)? Gib ihn unter Einstellungen → Ort und Solaranlage ein. Sonst rechnet die App mit einem Standardwert.',
-      'Die App liest deinen Speicher nicht aus und steuert ihn nicht.',
+      'Die App steuert deinen Speicher nie. Auslesen kann sie ihn nur, wenn du ihn verbindest: siehe „Wie verbinde ich meinen Zähler, Wechselrichter oder Speicher?“.',
+    ],
+  ),
+  (
+    'Wie verbinde ich meinen Zähler, Wechselrichter oder Speicher?',
+    [
+      'Einstellungen → Ort und Solaranlage → „Zähler oder Wechselrichter verbinden“. Verbinde deinen Zähler, Wechselrichter, Speicher, deine Wallbox oder Wärmepumpe. Dann zeigt die App, was du gerade wirklich erzeugst und verbrauchst. Die App liest nur: die meisten Marken in deinem eigenen WLAN, einige über das Internet mit deinem eigenen Schlüssel.',
+      'Keine Verbindung? Sei zu Hause im eigenen WLAN und lass die App offen. Prüfe auch, ob die IP-Adresse stimmt. Du findest sie in deinem Router oder in der App des Geräts.',
+      'iPhone: Darf die App dein Heimnetz nutzen? Schalte Lokales Netzwerk ein unter Einstellungen → SunMoment.',
+      'Manche Wechselrichter schlafen nachts und antworten dann nicht. Versuch es tagsüber noch einmal.',
+      'Deine Marke fehlt? Nutzt du evcc oder Home Assistant, verbinde lieber das: Sie lesen viele andere Marken.',
+      'Verbinden bleibt kostenlos, auch nach dem Testzeitraum. Es ist neu: Noch nicht jede Marke wurde mit einem echten Gerät ausprobiert. Klappt es nicht? Sag uns Bescheid über Einstellungen → Hilfe und Infos → Feedback und Hilfe.',
+    ],
+  ),
+  (
+    'Wie verbinde ich die Handys in meinem Haushalt?',
+    [
+      'Einstellungen → App → Haushalt → „Meinen Code zeigen“. Schick diesen Code an das neue Handy oder lass es den QR-Code scannen. Das Handy zeigt dann eine Zahl; tippe hier dieselbe Zahl an. Erst dann ist es verbunden.',
+      'Der Code funktioniert einmal, 10 Minuten lang. Nebeneinander? Scanne diesen Code mit dem anderen Handy: Ich habe einen Code, dann Code scannen.',
+    ],
+  ),
+  (
+    'Wie bekomme ich das Widget auf den Startbildschirm?',
+    [
+      'Einstellungen → App → „SunMoment auf den Startbildschirm“. Klappt es nicht? Halte den Startbildschirm gedrückt und wähle Widgets → SunMoment.',
+      'iPhone: Halte eine freie Stelle auf deinem Home-Bildschirm gedrückt. Füge dann das Widget von SunMoment hinzu.',
+      'Steht dort „Öffne SunMoment für einen neuen Plan“? Öffne die App einmal, dann ist das Widget wieder aktuell. Das Widget gehört zur Vollversion.',
     ],
   ),
   (
@@ -669,6 +745,7 @@ const faqEn = <FaqItem>[
       'SunMoment works alongside it, with no login. Your inverter app shows what happened; SunMoment tells you what to do now: when to start your washing machine, dishwasher and dryer, and what to set the timer to.',
       'Does your inverter app show other kWh than SunMoment? That is right. Your inverter measures what your panels gave. SunMoment estimates ahead, from the weather forecast and your panels.',
       'Want the estimate to fit better? See "The forecast was wrong".',
+      'Want to see in SunMoment what your panels give right now? Link your inverter or meter: see "How do I link my meter, inverter or battery?".',
     ],
   ),
   (
@@ -708,6 +785,7 @@ const faqEn = <FaqItem>[
       'Three things do not come along, so you do them again: allow notifications, restore your purchase, and link your household. After reading the file in, the app lists them for you.',
       'Did you choose "Use for free"? That does not come along; on the new phone it is one tap again.',
       'On Android the app can also make a copy by itself in a folder you choose: Settings → App → New phone → "Automatic backup". On iPhone and iPad your data is in the device\'s own backup (iCloud or your computer), if you have it on.',
+      'Did you link a meter or inverter? On your old phone, first switch on "Also take the device keys (encrypted)". Otherwise you may have to link it again on the new phone.',
     ],
   ),
   (
@@ -743,6 +821,16 @@ const faqEn = <FaqItem>[
     ],
   ),
   (
+    'My panels yield too little',
+    [
+      'Look at a few sunny days together, not at one day. Clouds, a low winter sun and snow always mean less power.',
+      'Compare the graph in your inverter app with an earlier sunny day in the same season. Does the line drop at the same hour every day? Then something often casts a shadow on the panels, such as a tree that has grown. Pruning can help.',
+      'Is the line at zero on a sunny day, or does the inverter show a fault? Look in your installer\'s papers for what the message means, and call the installer. Panels last 25 years or more; an inverter often needs replacing after around 12 years (Energy Saving Trust, December 2026).',
+      'Dirt? Rain usually washes sloping panels clean (Energy Saving Trust, December 2026). On a flat roof, or where it is dry and dusty, cleaning can help. Don\'t go up on the roof yourself: ask a professional.',
+      'Are your panels right in the app? Check the power, direction and shade under Settings → Place and panels → Panels and battery. With a wrong direction it looks as if your panels yield too little.',
+    ],
+  ),
+  (
     'I don\'t know how many panels I have',
     [
       'Choose "Don\'t know" during setup. The app then uses 10 panels (2 for a balcony kit) and says the plan is an estimate.',
@@ -760,7 +848,33 @@ const faqEn = <FaqItem>[
       'When the app counts with your battery, Today shows which appliance can run from your battery in the evening, and how many kWh your battery still gives for the evening after the sun. That is an estimate.',
       'Do you have fixed cheap hours at night? Then Today says under "More details" whether to charge the battery from the grid tonight, and roughly how many kWh. With prices that change every hour, the app does not give that advice.',
       'Do you know your battery\'s efficiency (it is on the data sheet)? Enter it under Settings → Place and panels. Otherwise the app uses a standard value.',
-      'The app does not read your battery and does not control it.',
+      'The app never controls your battery. It only reads it if you link it: see "How do I link my meter, inverter or battery?".',
+    ],
+  ),
+  (
+    'How do I link my meter, inverter or battery?',
+    [
+      'Settings → Place and panels → "Link your meter or inverter". Link your meter, inverter, battery, EV charger or heat pump. Then the app shows what you really generate and use right now. The app only reads: most brands on your own wifi, a few via the internet with your own key.',
+      'No connection? Be at home on your own wifi, with the app open. Also check that the IP address is right. You\'ll find it in your router or in the device\'s app.',
+      'iPhone: Can the app use your home network? Turn on Local Network in Settings → SunMoment.',
+      'Some inverters sleep at night and do not answer then. Try again during the day.',
+      'Brand not listed? If you use evcc or Home Assistant, link that instead: they read many other brands.',
+      'Linking stays free, also after the trial. It is new: not every brand has been tried with a real device yet. Not working? Let us know through Settings → Help and info → Feedback & help.',
+    ],
+  ),
+  (
+    'How do I link the phones in my home?',
+    [
+      'Settings → App → Household → "Show my code". Send this code to the new phone, or let it scan the QR code. That phone then shows a number; tap the same number here. Only then is it linked.',
+      'The code works once, for 10 minutes. Side by side? Scan this code with the other phone: I have a code, then Scan the code.',
+    ],
+  ),
+  (
+    'How do I put the widget on my home screen?',
+    [
+      'Settings → App → "Put SunMoment on your home screen". Not working? Press and hold your home screen and choose Widgets → SunMoment.',
+      'iPhone: Press and hold an empty spot on your Home Screen. Then add the SunMoment widget.',
+      'Does it say "Open SunMoment for a new plan"? Open the app once and the widget is up to date again. The widget is part of the full version.',
     ],
   ),
   (
@@ -949,6 +1063,7 @@ const faqFr = <FaqItem>[
       'SunMoment fonctionne à côté, sans connexion à un compte. L’application de votre onduleur montre ce qui s’est passé\u00A0; SunMoment vous dit quoi faire maintenant\u00A0: quand lancer votre lave-linge, votre lave-vaisselle et votre sèche-linge, et sur quoi régler le départ différé.',
       'L’application de votre onduleur montre d’autres kWh que SunMoment\u00A0? C’est normal. Votre onduleur mesure ce que vos panneaux ont produit. SunMoment fait une estimation à l’avance, à partir des prévisions météo et de vos panneaux.',
       'Vous voulez une estimation plus juste\u00A0? Voir «\u00A0La prévision était fausse\u00A0».',
+      'Vous voulez voir dans SunMoment ce que vos panneaux donnent en ce moment\u00A0? Connectez votre onduleur ou votre compteur\u00A0: voir «\u00A0Comment connecter mon compteur, mon onduleur ou ma batterie\u00A0?\u00A0».',
     ],
   ),
   (
@@ -988,6 +1103,7 @@ const faqFr = <FaqItem>[
       'Trois choses ne suivent pas, vous les refaites\u00A0: autoriser les notifications, restaurer votre achat et relier votre foyer. Après la lecture du fichier, l’application vous les rappelle.',
       'Vous aviez choisi «\u00A0Utiliser gratuitement\u00A0»\u00A0? Cela ne suit pas\u00A0; sur le nouveau téléphone, c’est de nouveau une seule touche.',
       'Sur Android, l’application peut aussi faire elle-même une copie dans un dossier que vous choisissez\u00A0: Paramètres → Application → Nouveau téléphone → «\u00A0Sauvegarde automatique\u00A0». Sur iPhone et iPad, vos données sont dans la sauvegarde de l’appareil lui-même (iCloud ou votre ordinateur), si vous l’avez activée.',
+      'Vous avez connecté un compteur ou un onduleur\u00A0? Sur l’ancien téléphone, activez d’abord «\u00A0Emporter aussi les clés des appareils (chiffrées)\u00A0». Sinon, vous devrez peut-être le connecter de nouveau sur le nouveau téléphone.',
     ],
   ),
   (
@@ -1023,6 +1139,16 @@ const faqFr = <FaqItem>[
     ],
   ),
   (
+    'Mes panneaux produisent trop peu',
+    [
+      'Regardez plusieurs journées ensoleillées ensemble, pas une seule. Les nuages, le soleil bas de l’hiver et la neige donnent toujours moins d’électricité.',
+      'Comparez la courbe de l’application de votre onduleur avec une journée ensoleillée plus ancienne, à la même saison. La courbe baisse chaque jour à la même heure\u00A0? Il y a alors souvent de l’ombre sur les panneaux, par exemple celle d’un arbre qui a poussé. Le tailler peut aider.',
+      'La courbe est à zéro un jour de soleil, ou l’onduleur signale une panne\u00A0? Cherchez dans les documents de votre installateur ce que le message veut dire, et appelez l’installateur. Les panneaux durent 25 ans ou plus\u00A0; un onduleur est souvent à remplacer après 12 ans environ (Energy Saving Trust, décembre 2026).',
+      'De la saleté\u00A0? La pluie nettoie en général les panneaux inclinés (Energy Saving Trust, décembre 2026). Sur un toit plat, ou là où l’air est sec et poussiéreux, un nettoyage peut aider. Ne montez pas vous-même sur le toit\u00A0: demandez à un professionnel.',
+      'Vos panneaux sont-ils bien réglés dans l’application\u00A0? Vérifiez la puissance, l’orientation et l’ombre sous Paramètres → Lieu et panneaux → Panneaux et batterie. Avec une mauvaise orientation, vos panneaux semblent produire trop peu.',
+    ],
+  ),
+  (
     'Je ne sais pas combien de panneaux j’ai',
     [
       'Choisissez «\u00A0Je ne sais pas\u00A0» pendant la configuration. L’application part alors de 10 panneaux (2 pour un kit de balcon) et dit que le plan est une estimation.',
@@ -1040,7 +1166,33 @@ const faqFr = <FaqItem>[
       'Quand l’application compte avec votre batterie, l’écran Aujourd’hui montre quel appareil peut tourner le soir sur votre batterie, et combien de kWh votre batterie donne encore pour la soirée après le soleil. C’est une estimation.',
       'Vous avez des heures creuses fixes la nuit\u00A0? L’écran Aujourd’hui dit alors sous «\u00A0Plus de détails\u00A0» s’il faut charger la batterie sur le réseau cette nuit, et environ combien de kWh. Avec des prix qui changent chaque heure, l’application ne donne pas ce conseil.',
       'Vous connaissez le rendement de votre batterie (il figure sur la fiche technique)\u00A0? Indiquez-le sous Paramètres → Lieu et panneaux. Sinon, l’application compte avec une valeur standard.',
-      'L’application ne lit pas votre batterie et ne la pilote pas.',
+      'L’application ne commande jamais votre batterie. Elle ne la lit que si vous la connectez\u00A0: voir «\u00A0Comment connecter mon compteur, mon onduleur ou ma batterie\u00A0?\u00A0».',
+    ],
+  ),
+  (
+    'Comment connecter mon compteur, mon onduleur ou ma batterie\u00A0?',
+    [
+      'Paramètres → Lieu et panneaux → «\u00A0Connecter votre compteur ou onduleur\u00A0». Connectez votre compteur, onduleur, batterie, borne de recharge ou pompe à chaleur. L’app montre alors ce que vous produisez et consommez vraiment en ce moment. L’app ne fait que lire\u00A0: la plupart des marques sur votre propre wifi, quelques-unes par Internet avec votre propre clé.',
+      'Pas de connexion\u00A0? Soyez chez vous, sur votre propre wifi, avec l’application ouverte. Vérifiez aussi que l’adresse IP est juste. Vous la trouvez dans votre box ou dans l’app de l’appareil.',
+      'iPhone\u00A0: L’app peut-elle utiliser votre réseau local\u00A0? Activez Réseau local dans Réglages → SunMoment.',
+      'Certains onduleurs dorment la nuit et ne répondent pas. Réessayez dans la journée.',
+      'Votre marque n’y est pas\u00A0? Si vous utilisez evcc ou Home Assistant, connectez plutôt celui-ci\u00A0: ils lisent beaucoup d’autres marques.',
+      'La connexion reste gratuite, même après l’essai. C’est nouveau\u00A0: toutes les marques n’ont pas encore été essayées avec un vrai appareil. Cela ne marche pas\u00A0? Dites-le-nous via Paramètres → Aide et infos → Avis et aide.',
+    ],
+  ),
+  (
+    'Comment relier les téléphones de mon foyer\u00A0?',
+    [
+      'Paramètres → Application → Foyer → «\u00A0Afficher mon code\u00A0». Envoyez ce code au nouveau téléphone ou faites-lui scanner le code QR. Ce téléphone affiche alors un nombre\u00A0; touchez ici le même nombre. C’est seulement alors qu’il est relié.',
+      'Le code fonctionne une fois, pendant 10 minutes. Côte à côte\u00A0? Scannez ce code avec l’autre téléphone\u00A0: «\u00A0J’ai un code\u00A0», puis «\u00A0Scanner le code\u00A0».',
+    ],
+  ),
+  (
+    'Comment mettre le widget sur mon écran d’accueil\u00A0?',
+    [
+      'Paramètres → Application → «\u00A0Ajoutez SunMoment à votre écran d’accueil\u00A0». Ça ne marche pas\u00A0? Appuyez longuement sur l’écran d’accueil et choisissez Widgets → SunMoment.',
+      'iPhone\u00A0: Touchez longuement un espace libre de l’écran d’accueil. Ajoutez ensuite le widget SunMoment.',
+      'Il affiche «\u00A0Ouvrez SunMoment pour un nouveau plan\u00A0»\u00A0? Ouvrez l’application une fois, et le widget est de nouveau à jour. Le widget fait partie de la version complète.',
     ],
   ),
   (
@@ -1229,6 +1381,7 @@ const faqDa = <FaqItem>[
       'SunMoment fungerer ved siden af, uden login. Din inverter-app viser, hvad der skete; SunMoment fortæller dig, hvad du skal gøre nu: hvornår du skal starte vaskemaskinen, opvaskemaskinen og tørretumbleren, og hvad du skal sætte timeren på.',
       'Viser din inverter-app andre kWh end SunMoment? Det er helt normalt. Din inverter måler, hvad dine paneler gav. SunMoment skønner på forhånd ud fra vejrudsigten og dine paneler.',
       'Vil du have, at skønnet passer bedre? Se »Prognosen var forkert«.',
+      'Vil du se i SunMoment, hvad dine solceller giver lige nu? Forbind din inverter eller måler: se »Hvordan forbinder jeg min måler, inverter eller mit batteri?«.',
     ],
   ),
   (
@@ -1268,6 +1421,7 @@ const faqDa = <FaqItem>[
       'Tre ting kommer ikke med, dem gør du igen: tillad beskeder, gendan dit køb, og forbind din husstand igen. Når filen er læst ind, viser appen dem for dig.',
       'Valgte du »Brug gratis«? Det kommer ikke med; på den nye telefon er det igen ét tryk.',
       'På Android kan appen også selv lave en kopi i en mappe, du vælger: Indstillinger → App → Ny telefon → »Automatisk backup«. På iPhone og iPad ligger dine data i enhedens egen backup (iCloud eller din computer), hvis du har den slået til.',
+      'Har du forbundet en måler eller inverter? Slå først »Tag også enhedsnøglerne med (krypteret)« til på den gamle telefon. Ellers skal du måske forbinde den igen på den nye telefon.',
     ],
   ),
   (
@@ -1303,6 +1457,16 @@ const faqDa = <FaqItem>[
     ],
   ),
   (
+    'Mine solceller giver for lidt',
+    [
+      'Se på nogle solrige dage sammen, ikke på én dag. Skyer, lav vintersol og sne giver altid mindre strøm.',
+      'Sammenlign grafen i din inverter-app med en tidligere solrig dag på samme årstid. Falder linjen hver dag på samme tid? Så falder der ofte skygge på panelerne, for eksempel fra et træ, der er vokset. Det kan hjælpe at beskære det.',
+      'Står linjen på nul på en solrig dag, eller melder inverteren fejl? Se i installatørens papirer, hvad meldingen betyder, og ring til installatøren. Solceller holder i 25 år eller mere; en inverter skal ofte skiftes efter cirka 12 år (Energy Saving Trust, december 2026).',
+      'Snavs? Regn skyller som regel skrå paneler rene (Energy Saving Trust, december 2026). På et fladt tag, eller hvor der er tørt og støvet, kan rengøring hjælpe. Gå ikke selv op på taget: spørg en fagperson.',
+      'Passer dine paneler i appen? Tjek effekt, retning og skygge under Indstillinger → Sted og solceller → Paneler og batteri. Med en forkert retning ser det ud, som om panelerne giver for lidt.',
+    ],
+  ),
+  (
     'Jeg ved ikke, hvor mange paneler jeg har',
     [
       'Vælg »Ved ikke«, når du sætter appen op. Appen regner så med 10 paneler (2 for et altananlæg) og siger, at planen er et skøn.',
@@ -1320,7 +1484,33 @@ const faqDa = <FaqItem>[
       'Når appen regner med dit batteri, viser I dag, hvilket apparat der kan køre på batteriet om aftenen, og hvor mange kWh dit batteri stadig giver til aftenen efter solen. Det er et skøn.',
       'Har du faste billige timer om natten? Så siger appen på I dag under »Flere detaljer«, om du skal lade batteriet fra nettet i nat, og cirka hvor mange kWh. Med priser, der skifter hver time, giver appen ikke det råd.',
       'Kender du dit batteris virkningsgrad (den står på databladet)? Indtast den under Indstillinger → Sted og solceller. Ellers regner appen med en standardværdi.',
-      'Appen læser ikke dit batteri og styrer det ikke.',
+      'Appen styrer aldrig dit batteri. Den læser det kun, hvis du forbinder det: se »Hvordan forbinder jeg min måler, inverter eller mit batteri?«.',
+    ],
+  ),
+  (
+    'Hvordan forbinder jeg min måler, inverter eller mit batteri?',
+    [
+      'Indstillinger → Sted og solceller → »Forbind din måler eller inverter«. Forbind din måler, inverter, dit batteri, din ladeboks eller varmepumpe. Så viser appen, hvad du faktisk producerer og bruger lige nu. Appen læser kun: de fleste mærker på dit eget wifi, nogle få via internettet med din egen nøgle.',
+      'Ingen forbindelse? Vær hjemme på dit eget wifi med appen åben. Tjek også, at IP-adressen er rigtig. Du finder den i din router eller i enhedens app.',
+      'iPhone: Må appen bruge dit hjemmenetværk? Slå Lokalt netværk til under Indstillinger → SunMoment.',
+      'Nogle invertere sover om natten og svarer ikke. Prøv igen i løbet af dagen.',
+      'Er dit mærke der ikke? Bruger du evcc eller Home Assistant, så forbind hellere det: de læser mange andre mærker.',
+      'Det er stadig gratis at forbinde, også efter prøveperioden. Det er nyt: ikke alle mærker er prøvet med en rigtig enhed endnu. Virker det ikke? Sig det til os via Indstillinger → Hjælp og info → Feedback og hjælp.',
+    ],
+  ),
+  (
+    'Hvordan forbinder jeg telefonerne i mit hjem?',
+    [
+      'Indstillinger → App → Husstand → »Vis min kode«. Send denne kode til den nye telefon, eller lad den scanne QR-koden. Den telefon viser så et tal; tryk på det samme tal her. Først da er den forbundet.',
+      'Koden virker én gang, i 10 minutter. Ved siden af hinanden? Scan koden med den anden telefon: »Jeg har en kode«, derefter »Scan koden«.',
+    ],
+  ),
+  (
+    'Hvordan får jeg widgetten på min startskærm?',
+    [
+      'Indstillinger → App → »Sæt SunMoment på din startskærm«. Virker det ikke? Hold fingeren på startskærmen, og vælg Widgets → SunMoment.',
+      'iPhone: Hold fingeren på et tomt sted på din hjemmeskærm. Tilføj så SunMoment-widgetten.',
+      'Står der »Åbn SunMoment for en ny plan«? Åbn appen én gang, så er widgetten opdateret igen. Widgetten hører til den fulde version.',
     ],
   ),
   (
@@ -1409,17 +1599,17 @@ const faqSv = <FaqItem>[
   (
     'Notisen kommer inte',
     [
-      'Appen skickar bara en avisering de dagar då det lönar sig: en solig dag eller billiga timmar. En grå dag är den tyst. Hur ofta du får en väljer du under Inställningar → Aviseringar och hemma. Även en solig dag kan vara tyst: när solen är densamma som dagarna innan, som redan fick en avisering, eller när det ännu inte finns någon väderprognos för dagen. Valde du ”När det är dags”? Då kommer aviseringen när apparaten ska sättas på, inte på morgonen.',
+      'Appen skickar bara en avisering de dagar då det lönar sig: en solig dag eller billiga timmar. En grå dag är den tyst. Hur ofta du får en väljer du under Inställningar → Notiser och hemma. Även en solig dag kan vara tyst: när solen är densamma som dagarna innan, som redan fick en notis, eller när det ännu inte finns någon väderprognos för dagen. Valde du ”När det är dags”? Då kommer notisen när apparaten ska sättas på, inte på morgonen.',
       'Kontrollera att aviseringar är på: telefonens Inställningar → Appar → SunMoment → Aviseringar. På iPhone: Inställningar → Notiser → SunMoment → Tillåt notiser.',
-      'Är din telefon i en annan tidszon, till exempel på semester? Då pausas aviseringarna, så att de inte kommer vid en konstig tid. Vill du ha dem ändå? Tryck på ”Avisera ändå, enligt klockan hemma” på I dag. Har du flyttat till en annan tidszon? Välj din nya ort under Inställningar → Ort och solpaneler.',
+      'Är din telefon i en annan tidszon, till exempel på semester? Då pausas notiserna, så att de inte kommer vid en konstig tid. Vill du ha dem ändå? Tryck på ”Avisera ändå, enligt klockan hemma” på I dag. Har du flyttat till en annan tidszon? Välj din nya ort under Inställningar → Ort och solpaneler.',
       'Android begränsar appar som du inte har öppnat på ett tag. Öppna SunMoment då och då. Välj ”Obegränsad” under telefonens Inställningar → Appar → SunMoment → Batteri.',
       'Samsung: ta bort SunMoment från ”Appar i viloläge”. Xiaomi: slå på ”Autostart”.',
       'iPhone: slå på SunMoment under Inställningar → Allmänt → Uppdatera appar i bakgrunden. Är Strömsparläge på? Då uppdaterar iPhone appar mer sällan. Svep inte bort SunMoment från listan med öppna appar. Då uppdaterar iPhonen den inte förrän du öppnar appen igen.',
-      'Håller din telefon tillbaka appar? En pausad jobbprofil (Android), fokusläge (Android, iPhone) och Skärmtid (iPhone) kan hålla tillbaka aviseringar. Kontrollera där att SunMoment får fortsätta arbeta. På iPhone kan även notissammanfattningen ge en avisering senare.',
-      'Din telefon sparar ström och kan ge en avisering lite senare. Titta i appen: där står alltid det aktuella tillfället och timerinställningen. Kommer aviseringar ofta för sent? Titta då under batteri, ovan.',
-      'Har fem aviseringar gått förbi utan att du tryckt på dem, och utan att du öppnat appen? Då blir appen tyst av sig själv, så att den inte fortsätter störa dig. Den sista aviseringen säger det. Öppna appen en gång, så kommer de tillbaka.',
-      'Appen visar för varje dag varför en avisering kom eller inte kom: Inställningar → Hjälp och info → Feedback och hjälp → Kommer inte notisen? Under Inställningar → Aviseringar och hemma → ”Kommer inte notisen?” finns också stegen för din telefon och knappen ”Skicka en testnotis”.',
-      'Är din provperiod slut och har du inte köpt? Då slutar aviseringarna och widgeten. Har du inte råd? Tryck under köpknappen på ”Kan du inte betala just nu? Använd SunMoment gratis.” Då får du allt, på den här telefonen.',
+      'Håller din telefon tillbaka appar? En pausad jobbprofil (Android), fokusläge (Android, iPhone) och Skärmtid (iPhone) kan hålla tillbaka notiser. Kontrollera där att SunMoment får fortsätta arbeta. På iPhone kan även notissammanfattningen ge en notis senare.',
+      'Din telefon sparar ström och kan ge en notis lite senare. Titta i appen: där står alltid det aktuella tillfället och timerinställningen. Kommer notiser ofta för sent? Titta då under batteri, ovan.',
+      'Har fem aviseringar gått förbi utan att du tryckt på dem, och utan att du öppnat appen? Då blir appen tyst av sig själv, så att den inte fortsätter störa dig. Den sista notisen säger det. Öppna appen en gång, så kommer de tillbaka.',
+      'Appen visar för varje dag varför en notis kom eller inte kom: Inställningar → Hjälp och info → Feedback och hjälp → Kommer inte notisen? Under Inställningar → Notiser och hemma → ”Kommer inte notisen?” finns också stegen för din telefon och knappen ”Skicka en testnotis”.',
+      'Är din provperiod slut och har du inte köpt? Då slutar notiserna och widgeten. Har du inte råd? Tryck under köpknappen på ”Kan du inte betala just nu? Använd SunMoment gratis.” Då får du allt, på den här telefonen.',
     ],
   ),
   (
@@ -1499,7 +1689,7 @@ const faqSv = <FaqItem>[
       'Med solpaneler: dagens soligaste stund förblir gratis, och det gör även din översikt över vad du har sparat hittills.',
       'Utan paneler, med billiga timmar eller timpriser: raden ”Billigt i dag” förblir gratis. Med timpriser också ”Billigt i morgon”, så snart morgondagens priser är kända (oftast under eftermiddagen eller kvällen).',
       'Utan paneler och med ett pris hela dagen: allt förblir gratis.',
-      'Köpet ger dig: din plan med timerinställningar, aviseringar, i morgon och de kommande dagarna, widgeten, bil och varmvatten.',
+      'Köpet ger dig: din plan med timerinställningar, notiser, i morgon och de kommande dagarna, widgeten, bil och varmvatten.',
       'Kan du inte betala efter provperioden? Med ett tryck använder du SunMoment gratis, med allt, på den här telefonen. Blir det bättre längre fram? Då kan du köpa den eller ge dricks (Inställningar → SunMoment fullversion).',
     ],
   ),
@@ -1509,6 +1699,7 @@ const faqSv = <FaqItem>[
       'SunMoment fungerar vid sidan av, utan inloggning. Din växelriktarapp visar vad som hände; SunMoment säger vad du ska göra nu: när du ska starta tvättmaskinen, diskmaskinen och torktumlaren, och vad du ska ställa timern på.',
       'Visar din växelriktarapp andra kWh än SunMoment? Det stämmer. Din växelriktare mäter vad dina paneler gav. SunMoment uppskattar i förväg, utifrån väderprognosen och dina paneler.',
       'Vill du att uppskattningen ska stämma bättre? Se ”Prognosen var fel”.',
+      'Vill du se i SunMoment vad dina paneler ger just nu? Koppla din växelriktare eller mätare: se ”Hur kopplar jag min mätare, växelriktare eller mitt batteri?”.',
     ],
   ),
   (
@@ -1523,13 +1714,13 @@ const faqSv = <FaqItem>[
   (
     'Min energiapp visar andra timmar eller priser',
     [
-      'Ett dynamiskt avtal i Nederländerna? Nederländska timpriser finns inte i appen än. Soliga dagar pekar din sol och de billiga timmarna oftast på samma eftermiddag. Titta på de billiga timmarna i din elleverantörs app. Vill du ha dem i SunMoment? Säg till oss i appen (Inställningar → Hjälp och info → Feedback och hjälp).',
+      'Ett dynamiskt avtal i Nederländerna? Nederländska timpriser finns inte i appen än. Soliga dagar pekar din sol och de billiga timmarna oftast på samma eftermiddag. Titta på de billiga timmarna i ditt elbolags app. Vill du ha dem i SunMoment? Säg till oss i appen (Inställningar → Hjälp och info → Feedback och hjälp).',
       'Hade du timpriser i Tyskland, Luxemburg, Danmark, Sverige eller Norge? Dem visar appen inte längre tills vidare: vi får inte längre använda de priserna. Appen planerar då med dina egna billiga timmar eller med ett pris. Dina egna billiga timmar ställer du in under Inställningar → El och pris. Titta efter timpriserna i ditt elbolags app.',
-      'Har du paneler? Då planerar SunMoment först efter din egen sol: under soliga timmar är din egen el billigast. Din elleverantörs app tittar bara på priset. Därför kan SunMoment nämna en annan timme.',
-      'Med timpriser räknar SunMoment med spotpriset. Din elleverantör lägger till skatter och ett eget påslag. Beloppen i din elleverantörs app är därför högre. Den billigaste timmen är ofta samma timme, men inte alltid.',
+      'Har du paneler? Då planerar SunMoment först efter din egen sol: under soliga timmar är din egen el billigast. Ditt elbolags app tittar bara på priset. Därför kan SunMoment nämna en annan timme.',
+      'Med timpriser räknar SunMoment med spotpriset. Ditt elbolag lägger till skatter och ett eget påslag. Beloppen i ditt elbolags app är därför högre. Den billigaste timmen är ofta samma timme, men inte alltid.',
       'Vill du se i SunMoment vad ett program kostar dig? Med de timpriser som appen har nu (alla utanför Europa) går det inte ännu. Då rangordnar appen timmarna efter börspriset, och den billigaste timmen är ofta densamma, men inte alltid.',
-      'Morgondagens priser kommer oftast in i SunMoment under eftermiddagen eller kvällen. Din elleverantör har dem ibland tidigare.',
-      'Har appen inga timpriser för din plats än? Då säger appen det. Titta på de billiga timmarna i din elleverantörs app.',
+      'Morgondagens priser kommer oftast in i SunMoment under eftermiddagen eller kvällen. Ditt elbolag har dem ibland tidigare.',
+      'Har appen inga timpriser för din plats än? Då säger appen det. Titta på de billiga timmarna i ditt elbolags app.',
     ],
   ),
   (
@@ -1545,16 +1736,17 @@ const faqSv = <FaqItem>[
     [
       'På din gamla telefon: Inställningar → App → Ny telefon. Du skapar en fil med dina inställningar och din logg. Skicka den till dig själv.',
       'På din nya telefon: öppna filen på samma ställe i appen.',
-      'Tre saker följer inte med, dem gör du igen: tillåta aviseringar, återställa ditt köp och koppla ditt hushåll. När filen är inläst listar appen dem åt dig.',
+      'Tre saker följer inte med, dem gör du igen: tillåta notiser, återställa ditt köp och koppla ditt hushåll. När filen är inläst listar appen dem åt dig.',
       'Valde du ”Använd gratis”? Det följer inte med; på den nya telefonen är det ett tryck igen.',
       'På Android kan appen också själv göra en kopia i en mapp som du väljer: Inställningar → App → Ny telefon → ”Automatisk säkerhetskopia”. På iPhone och iPad finns dina data i enhetens egen säkerhetskopia (iCloud eller din dator), om du har den påslagen.',
+      'Har du kopplat en mätare eller växelriktare? Slå först på ”Ta också med enhetsnycklarna (krypterade)” på den gamla telefonen. Annars kan du behöva koppla den igen på den nya telefonen.',
     ],
   ),
   (
     'Varför planerar appen aldrig torktumlaren på natten?',
     [
-      'Appen planerar bara torktumlaren medan du är vaken: mellan 07:00 och 22:00. Är du vaken andra tider? Välj dina egna timmar under Inställningar → Aviseringar och hemma → ”När är du vaken?”. Låt inte en torktumlare gå medan du sover eller är borta.',
-      'Sover du på dagen, till exempel efter ett nattpass? Ställ in timmarna då du sover under Inställningar → Aviseringar och hemma → ”Planera inte medan du sover”. Då planerar appen ingenting under de timmarna. De här timmarna gäller för varje dag. Växlar ditt schema? Ändra dem då.',
+      'Appen planerar bara torktumlaren medan du är vaken: mellan 07:00 och 22:00. Är du vaken andra tider? Välj dina egna timmar under Inställningar → Notiser och hemma → ”När är du vaken?”. Låt inte en torktumlare gå medan du sover eller är borta.',
+      'Sover du på dagen, till exempel efter ett nattpass? Ställ in timmarna då du sover under Inställningar → Notiser och hemma → ”Planera inte medan du sover”. Då planerar appen ingenting under de timmarna. De här timmarna gäller för varje dag. Växlar ditt schema? Ändra dem då.',
       'Vill du också ha lugnt på dagen, till exempel en middagsvila? Slå på ”Även en vilotid på dagen” på samma ställe och välj timmarna.',
       'Enligt den nederländska brandkåren är torktumlaren den elektriska apparat som oftast orsakar brand. Rengör alltid filtren ordentligt (brandweer.nl, på nederländska).',
     ],
@@ -1583,6 +1775,16 @@ const faqSv = <FaqItem>[
     ],
   ),
   (
+    'Mina solpaneler ger för lite',
+    [
+      'Titta på några soliga dagar tillsammans, inte på en enda. Moln, låg vintersol och snö ger alltid mindre el.',
+      'Jämför kurvan i växelriktarens app med en tidigare solig dag under samma årstid. Sjunker linjen vid samma tid varje dag? Då faller det ofta skugga på panelerna, till exempel från ett träd som har vuxit. Att beskära det kan hjälpa.',
+      'Ligger linjen på noll en solig dag, eller visar växelriktaren ett fel? Se i installatörens papper vad meddelandet betyder och ring installatören. Solpaneler håller i 25 år eller mer; en växelriktare behöver ofta bytas efter ungefär 12 år (Energy Saving Trust, december 2026).',
+      'Smuts? Regn sköljer oftast lutande paneler rena (Energy Saving Trust, december 2026). På ett platt tak, eller där det är torrt och dammigt, kan rengöring hjälpa. Gå inte upp på taket själv: be en fackman.',
+      'Stämmer dina paneler i appen? Kontrollera effekt, riktning och skugga under Inställningar → Ort och solpaneler → Paneler och batteri. Med fel riktning ser det ut som om panelerna ger för lite.',
+    ],
+  ),
+  (
     'Jag vet inte hur många paneler jag har',
     [
       'Välj ”Vet inte” när du ställer in appen. Appen räknar då med 10 paneler (2 för ett balkongpaket) och säger att planen är en uppskattning.',
@@ -1600,7 +1802,33 @@ const faqSv = <FaqItem>[
       'När appen räknar med ditt batteri visar I dag vilken apparat som kan gå på batteriet på kvällen, och hur många kWh ditt batteri fortfarande ger till kvällen efter solen. Det är en uppskattning.',
       'Har du fasta billiga timmar på natten? Då säger appen på I dag under ”Fler detaljer” om du ska ladda batteriet från elnätet i natt, och ungefär hur många kWh. Med priser som ändras varje timme ger appen inte det rådet.',
       'Vet du ditt batteris verkningsgrad (den står i databladet)? Fyll i den under Inställningar → Ort och solpaneler. Annars räknar appen med ett standardvärde.',
-      'Appen läser inte av ditt batteri och styr det inte.',
+      'Appen styr aldrig ditt batteri. Den läser det bara om du kopplar det: se ”Hur kopplar jag min mätare, växelriktare eller mitt batteri?”.',
+    ],
+  ),
+  (
+    'Hur kopplar jag min mätare, växelriktare eller mitt batteri?',
+    [
+      'Inställningar → Ort och solpaneler → ”Koppla din mätare eller växelriktare”. Koppla din mätare, växelriktare, ditt batteri, din laddbox eller värmepump. Då visar appen vad du verkligen producerar och använder just nu. Appen läser bara: de flesta märken i ditt eget wifi, några via internet med din egen nyckel.',
+      'Ingen anslutning? Var hemma på ditt eget wifi med appen öppen. Kontrollera också att IP-adressen stämmer. Du hittar den i din router eller i enhetens app.',
+      'iPhone: Får appen använda ditt hemnätverk? Slå på Lokalt nätverk under Inställningar → SunMoment.',
+      'Vissa växelriktare sover på natten och svarar inte då. Försök igen på dagen.',
+      'Finns inte ditt märke? Använder du evcc eller Home Assistant, koppla hellre det: de läser många andra märken.',
+      'Att koppla är fortfarande gratis, också efter provperioden. Det är nytt: alla märken har inte provats med en riktig enhet än. Fungerar det inte? Hör av dig via Inställningar → Hjälp och info → Feedback och hjälp.',
+    ],
+  ),
+  (
+    'Hur kopplar jag ihop telefonerna hemma?',
+    [
+      'Inställningar → App → Hushåll → ”Visa min kod”. Skicka den här koden till den nya telefonen eller låt den skanna QR-koden. Den telefonen visar då ett tal; tryck på samma tal här. Först då är den kopplad.',
+      'Koden fungerar en gång, i 10 minuter. Bredvid varandra? Skanna koden med den andra telefonen: Jag har en kod → Skanna koden.',
+    ],
+  ),
+  (
+    'Hur lägger jag widgeten på hemskärmen?',
+    [
+      'Inställningar → App → ”Lägg SunMoment på hemskärmen”. Fungerar det inte? Håll fingret på hemskärmen och välj Widgetar → SunMoment.',
+      'iPhone: Håll ned på en tom plats på hemskärmen. Lägg sedan till widgeten för SunMoment.',
+      'Står det ”Öppna SunMoment för en ny plan”? Öppna appen en gång, så är widgeten uppdaterad igen. Widgeten ingår i fullversionen.',
     ],
   ),
   (
@@ -1742,7 +1970,7 @@ const faqNb = <FaqItem>[
     [
       'SunMoment er laget for husholdninger. Du kan bruke appen for deg selv og husstanden din.',
       'Jobber du hjemmefra, for eksempel som frilanser eller selvstendig næringsdrivende? Da er det rett og slett husstanden din: vaskemaskinen og oppvaskmaskinen hjemme hører med.',
-      'Har du en bedrift hjemme, for eksempel en frisørsalong, en praksis eller et verksted på din egen adresse, med samme måler og samme strømavtale som husstanden? Da virker appen på samme måte for de apparatene. Den sier ingenting om moms eller bedriftsavtaler.',
+      'Har du en bedrift hjemme, for eksempel en frisørsalong, en praksis eller et verksted på din egen adresse, med samme måler og samme strømavtale som husstanden? Da virker appen på samme måte for de apparatene. Den sier ingenting om mva. eller bedriftsavtaler.',
       'Appen er ikke laget for næringslokaler, en butikk eller rådgivning til kunder. Den regner med en husholdnings apparater og priser, og beløpene er anslag, ikke regnskap.',
       'Prisen inkluderer mva. der det gjelder. Kjøpsbeviset ditt er e-posten fra Google Play eller Apple.',
     ],
@@ -1789,6 +2017,7 @@ const faqNb = <FaqItem>[
       'SunMoment fungerer ved siden av, uten innlogging. Vekselretterappen din viser hva som skjedde; SunMoment sier hva du skal gjøre nå: når du skal starte vaskemaskinen, oppvaskmaskinen og tørketrommelen, og hva du skal stille timeren på.',
       'Viser vekselretterappen din andre kWh enn SunMoment? Det stemmer. Vekselretteren måler hva panelene dine ga. SunMoment anslår på forhånd, ut fra værmeldingen og panelene dine.',
       'Vil du at anslaget skal passe bedre? Se «Prognosen var feil».',
+      'Vil du se i SunMoment hva panelene dine gir akkurat nå? Koble til vekselretteren eller måleren: se «Hvordan kobler jeg til måleren, vekselretteren eller batteriet?».',
     ],
   ),
   (
@@ -1828,6 +2057,7 @@ const faqNb = <FaqItem>[
       'Tre ting blir ikke med, dem gjør du på nytt: tillate varsler, gjenopprette kjøpet og koble husstanden din. Etter at filen er lest inn, lister appen dem opp for deg.',
       'Valgte du «Bruk gratis»? Det blir ikke med; på den nye telefonen er det ett trykk igjen.',
       'På Android kan appen også selv lage en kopi i en mappe du velger: Innstillinger → App → Ny telefon → «Automatisk sikkerhetskopi». På iPhone og iPad ligger dataene dine i sikkerhetskopien av selve enheten (iCloud eller datamaskinen din), hvis du har den slått på.',
+      'Har du koblet til en måler eller vekselretter? Slå først på «Ta også med enhetsnøklene (kryptert)» på den gamle telefonen. Ellers må du kanskje koble den til på nytt på den nye telefonen.',
     ],
   ),
   (
@@ -1863,6 +2093,16 @@ const faqNb = <FaqItem>[
     ],
   ),
   (
+    'Solcellene mine gir for lite',
+    [
+      'Se på noen solrike dager samlet, ikke på én dag. Skyer, lav vintersol og snø gir alltid mindre strøm.',
+      'Sammenlign grafen i vekselretter-appen med en tidligere solrik dag på samme årstid. Faller linjen hver dag på samme tid? Da faller det ofte skygge på panelene, for eksempel fra et tre som har vokst. Å beskjære det kan hjelpe.',
+      'Står linjen på null på en solrik dag, eller melder vekselretteren om feil? Se i papirene fra installatøren hva meldingen betyr, og ring installatøren. Solceller varer i 25 år eller mer; en vekselretter må ofte byttes etter rundt 12 år (Energy Saving Trust, desember 2026).',
+      'Skitt? Regn skyller som regel skrå paneler rene (Energy Saving Trust, desember 2026). På et flatt tak, eller der det er tørt og støvete, kan rengjøring hjelpe. Ikke gå opp på taket selv: spør en fagperson.',
+      'Stemmer panelene dine i appen? Sjekk effekt, retning og skygge under Innstillinger → Sted og solceller → Paneler og batteri. Med feil retning ser det ut som om panelene gir for lite.',
+    ],
+  ),
+  (
     'Jeg vet ikke hvor mange paneler jeg har',
     [
       'Velg «Vet ikke» når du setter opp appen. Appen regner da med 10 paneler (2 for et balkonganlegg) og sier at planen er et anslag.',
@@ -1880,13 +2120,39 @@ const faqNb = <FaqItem>[
       'Når appen regner med batteriet ditt, viser I dag hvilket apparat som kan gå på batteriet om kvelden, og hvor mange kWh batteriet ditt fortsatt gir til kvelden etter sola. Det er et anslag.',
       'Har du faste billige timer om natten? Da sier appen på I dag under «Flere detaljer» om du bør lade batteriet fra nettet i natt, og omtrent hvor mange kWh. Med priser som endrer seg hver time, gir appen ikke det rådet.',
       'Vet du virkningsgraden til batteriet ditt (den står i databladet)? Skriv den inn under Innstillinger → Sted og solceller. Ellers regner appen med en standardverdi.',
-      'Appen leser ikke av batteriet ditt og styrer det ikke.',
+      'Appen styrer aldri batteriet ditt. Den leser det bare hvis du kobler det til: se «Hvordan kobler jeg til måleren, vekselretteren eller batteriet?».',
+    ],
+  ),
+  (
+    'Hvordan kobler jeg til måleren, vekselretteren eller batteriet?',
+    [
+      'Innstillinger → Sted og solceller → «Koble til måleren eller vekselretteren». Koble til måleren, vekselretteren, batteriet, ladeboksen eller varmepumpen din. Da viser appen hva du faktisk produserer og bruker akkurat nå. Appen leser bare: de fleste merker på ditt eget wifi, noen få via internett med din egen nøkkel.',
+      'Ingen forbindelse? Vær hjemme på ditt eget wifi med appen åpen. Sjekk også at IP-adressen stemmer. Du finner den i ruteren eller i appen til enheten.',
+      'iPhone: Får appen bruke hjemmenettet ditt? Slå på Lokalt nettverk under Innstillinger → SunMoment.',
+      'Noen vekselrettere sover om natten og svarer ikke da. Prøv igjen på dagtid.',
+      'Står ikke merket ditt der? Bruker du evcc eller Home Assistant, koble heller til det: de leser mange andre merker.',
+      'Det er fortsatt gratis å koble til, også etter prøveperioden. Det er nytt: ikke alle merker er prøvd med en ekte enhet ennå. Virker det ikke? Si fra til oss via Innstillinger → Hjelp og info → Tilbakemelding og hjelp.',
+    ],
+  ),
+  (
+    'Hvordan kobler jeg sammen telefonene hjemme?',
+    [
+      'Innstillinger → App → Husstand → «Vis koden min». Send denne koden til den nye telefonen, eller la den skanne QR-koden. Den telefonen viser da et tall; trykk på det samme tallet her. Først da er den koblet til.',
+      'Koden virker én gang, i 10 minutter. Ved siden av hverandre? Skann koden med den andre telefonen: «Jeg har en kode», deretter «Skann koden».',
+    ],
+  ),
+  (
+    'Hvordan får jeg widgeten på startskjermen?',
+    [
+      'Innstillinger → App → «Sett SunMoment på startskjermen». Virker det ikke? Hold fingeren på startskjermen og velg Moduler → SunMoment.',
+      'iPhone: Hold fingeren på et tomt sted på Hjem-skjermen. Legg så til SunMoment-widgeten.',
+      'Står det «Åpne SunMoment for en ny plan»? Åpne appen én gang, så er widgeten oppdatert igjen. Widgeten hører til fullversjonen.',
     ],
   ),
   (
     'Elbil, varmtvannsbereder eller varmepumpe',
     [
-      'Lader du en elbil hjemme? Legg det inn under Innstillinger → Apparater. Appen sier da hvor mange ampere du setter laderen eller bilappen på, og fra når til når: på din egen sol, eller uten paneler i de billige timene. Appen styrer ikke laderen selv.',
+      'Lader du en elbil hjemme? Legg det inn under Innstillinger → Apparater. Appen sier da hvor mange ampere du setter ladeboksen eller bilappen på, og fra når til når: på din egen sol, eller uten paneler i de billige timene. Appen styrer ikke ladeboksen selv.',
       'Har du paneler? Da planlegger appen også en elektrisk varmtvannsbereder med tidsbryter, eller en varmepumpe med varmtvannstank. Den sier hvilke timer du setter programmet på. Bil og varmtvannsbereder hører til fullversjonen.',
     ],
   ),
@@ -2069,6 +2335,7 @@ const faqFi = <FaqItem>[
       'SunMoment toimii sen rinnalla ilman kirjautumista. Invertterisovelluksesi näyttää, mitä tapahtui; SunMoment kertoo, mitä tehdä nyt: milloin käynnistää pyykinpesukone, astianpesukone ja kuivausrumpu, ja mihin ajastin asetetaan.',
       'Näyttääkö invertterisovelluksesi eri kWh-määriä kuin SunMoment? Se on oikein. Invertterisi mittaa, mitä paneelisi tuottivat. SunMoment arvioi etukäteen sääennusteen ja paneeliesi perusteella.',
       'Haluatko arvion osuvan paremmin? Katso ”Ennuste meni pieleen”.',
+      'Haluatko nähdä SunMomentissa, mitä paneelisi tuottavat juuri nyt? Yhdistä invertteri tai mittari: katso ”Miten yhdistän mittarin, invertterin tai akun?”.',
     ],
   ),
   (
@@ -2108,6 +2375,7 @@ const faqFi = <FaqItem>[
       'Kolme asiaa ei siirry mukana, ne teet uudelleen: salli ilmoitukset, palauta ostoksesi ja yhdistä kotiväkesi. Tiedoston lukemisen jälkeen sovellus luettelee ne sinulle.',
       'Valitsitko ”Käytä ilmaiseksi”? Se ei siirry mukana; uudessa puhelimessa se on taas yksi napautus.',
       'Androidissa sovellus voi myös itse tehdä kopion valitsemaasi kansioon: Asetukset → Sovellus → Uusi puhelin → ”Automaattinen varmuuskopio”. iPhonessa ja iPadissa tietosi ovat laitteen omassa varmuuskopiossa (iCloud tai tietokoneesi), jos se on käytössä.',
+      'Oletko yhdistänyt mittarin tai invertterin? Ota ensin vanhassa puhelimessa käyttöön ”Ota myös laiteavaimet mukaan (salattuina)”. Muuten sinun on ehkä yhdistettävä laite uudelleen uudessa puhelimessa.',
     ],
   ),
   (
@@ -2143,6 +2411,16 @@ const faqFi = <FaqItem>[
     ],
   ),
   (
+    'Paneelini tuottavat liian vähän',
+    [
+      'Katso muutamaa aurinkoista päivää yhdessä, älä yhtä päivää. Pilvet, matala talviaurinko ja lumi vähentävät aina sähköä.',
+      'Vertaa invertterin sovelluksen käyrää aiempaan aurinkoiseen päivään samalta vuodenajalta. Laskeeko viiva joka päivä samaan aikaan? Silloin paneeleille osuu usein varjo, esimerkiksi kasvaneesta puusta. Puun leikkaaminen voi auttaa.',
+      'Onko viiva nollassa aurinkoisena päivänä, tai ilmoittaako invertteri viasta? Katso asentajan papereista, mitä ilmoitus tarkoittaa, ja soita asentajalle. Paneelit kestävät 25 vuotta tai pidempään; invertteri on usein vaihdettava noin 12 vuoden jälkeen (Energy Saving Trust, joulukuu 2026).',
+      'Likaa? Sade huuhtoo kaltevat paneelit yleensä puhtaiksi (Energy Saving Trust, joulukuu 2026). Tasakatolla tai siellä, missä on kuivaa ja pölyistä, puhdistus voi auttaa. Älä mene itse katolle: pyydä ammattilaista.',
+      'Ovatko paneelisi oikein sovelluksessa? Tarkista teho, suunta ja varjo kohdasta Asetukset → Paikka ja paneelit → Paneelit ja akku. Väärä suunta saa näyttämään siltä, että paneelit tuottavat liian vähän.',
+    ],
+  ),
+  (
     'En tiedä, montako paneelia minulla on',
     [
       'Valitse käyttöönotossa ”En tiedä”. Sovellus laskee silloin 10 paneelilla (parvekepaneelille 2) ja kertoo, että suunnitelma on arvio.',
@@ -2160,7 +2438,33 @@ const faqFi = <FaqItem>[
       'Kun sovellus laskee akkusi mukaan, Tänään-näkymä näyttää, mikä laite voi käydä illalla akulla ja montako kWh akkusi vielä antaa illaksi auringon jälkeen. Se on arvio.',
       'Onko sinulla kiinteät halvat tunnit yöllä? Silloin sovellus kertoo Tänään-näkymässä kohdassa ”Lisää tietoja”, kannattaako akku ladata verkosta tänä yönä ja suunnilleen montako kWh. Kun hinta vaihtuu joka tunti, sovellus ei anna tätä neuvoa.',
       'Tiedätkö akkusi hyötysuhteen (se on tuotetiedoissa)? Syötä se kohdassa Asetukset → Paikka ja paneelit. Muuten sovellus laskee vakioarvolla.',
-      'Sovellus ei lue akkuasi eikä ohjaa sitä.',
+      'Sovellus ei koskaan ohjaa akkuasi. Se lukee akkua vain, jos yhdistät sen: katso ”Miten yhdistän mittarin, invertterin tai akun?”.',
+    ],
+  ),
+  (
+    'Miten yhdistän mittarin, invertterin tai akun?',
+    [
+      'Asetukset → Paikka ja paneelit → ”Yhdistä mittari tai invertteri”. Yhdistä mittari, invertteri, akku, latausasema tai lämpöpumppu. Silloin sovellus näyttää, mitä tuotat ja käytät juuri nyt. Sovellus vain lukee: useimmat merkit omassa wifissäsi, muutama internetin kautta omalla avaimellasi.',
+      'Eikö yhteyttä synny? Ole kotona omassa wifissäsi ja pidä sovellus auki. Tarkista myös, että IP-osoite on oikein. Löydät sen reitittimestä tai laitteen sovelluksesta.',
+      'iPhone: Saako sovellus käyttää kotiverkkoasi? Ota Paikallisverkko käyttöön kohdassa Asetukset → SunMoment.',
+      'Jotkin invertterit nukkuvat yöllä eivätkä silloin vastaa. Yritä uudelleen päivällä.',
+      'Eikö merkkiäsi ole listalla? Jos käytät evcc:tä tai Home Assistantia, yhdistä mieluummin se: ne lukevat monia muita merkkejä.',
+      'Yhdistäminen on edelleen ilmaista, myös kokeilun jälkeen. Se on uutta: kaikkia merkkejä ei ole vielä kokeiltu oikealla laitteella. Eikö se toimi? Kerro meille kohdassa Asetukset → Ohjeet ja tiedot → Palaute ja ohjeet.',
+    ],
+  ),
+  (
+    'Miten yhdistän kodin puhelimet?',
+    [
+      'Asetukset → Sovellus → Kotiväki → ”Näytä koodini”. Lähetä tämä koodi uuteen puhelimeen tai anna sen skannata QR-koodi. Puhelin näyttää sitten luvun; napauta tässä samaa lukua. Vasta silloin se on yhdistetty.',
+      'Koodi toimii kerran, 10 minuutin ajan. Vierekkäin? Skannaa koodi toisella puhelimella: Minulla on koodi, sitten Skannaa koodi.',
+    ],
+  ),
+  (
+    'Miten saan widgetin aloitusnäytölle?',
+    [
+      'Asetukset → Sovellus → ”Lisää SunMoment aloitusnäytölle”. Eikö toimi? Paina aloitusnäyttöä pitkään ja valitse Widgetit → SunMoment.',
+      'iPhone: Pidä sormea Koti-valikon tyhjässä kohdassa. Lisää sitten SunMomentin widget.',
+      'Lukeeko siinä ”Avaa SunMoment, niin saat uuden suunnitelman”? Avaa sovellus kerran, niin widget on taas ajan tasalla. Widget kuuluu täysversioon.',
     ],
   ),
   (
@@ -2212,7 +2516,7 @@ const faqFi = <FaqItem>[
       'kWp (kilowattipiikki) on kaikkien paneeliesi yhteisteho, kuten tarjouksessasi lukee. 1 kWp on 1000 Wp (alankomaalainen kuluttajaneuvonta, Milieu Centraal, hollanniksi, marraskuu 2026).',
       'Omakäyttö: paneeliesi sähkö, jonka käytät heti. Loput menee verkkoon.',
       'SoC: kuinka täynnä akkusi on, prosentteina.',
-      'Varaus: osa akusta, joka pidetään sivussa, esimerkiksi sähkökatkon varalta. Sitä osaa et käytä arjessa (solaranlage-ratgeber.de, saksaksi, marraskuu 2026).',
+      'Reservi: osa akusta, joka pidetään sivussa, esimerkiksi sähkökatkon varalta. Sitä osaa et käytä arjessa (solaranlage-ratgeber.de, saksaksi, marraskuu 2026).',
     ],
   ),
   (
@@ -2249,7 +2553,7 @@ const faqEt = <FaqItem>[
   (
     'Teade ei saabu',
     [
-      'Äpp saadab teate ainult päevadel, mil see end ära tasub: päikesepaistelisel päeval või odavate tundide ajal. Hallil päeval on see vait. Kui tihti sa teate saad, valid ise menüüs Seaded → Teated ja kodu. Ka päikeseline päev võib jääda vaikseks: kui päike on sama mis eelmistel päevadel, mis juba said teate, või kui selle päeva kohta pole veel ilmaprognoosi. Valisid „Kui on aeg“? Siis tuleb teade siis, kui seade peab käima minema, mitte hommikul.',
+      'Rakendus saadab teate ainult päevadel, mil see end ära tasub: päikesepaistelisel päeval või odavate tundide ajal. Hallil päeval on see vait. Kui tihti sa teate saad, valid ise menüüs Seaded → Teated ja kodu. Ka päikeseline päev võib jääda vaikseks: kui päike on sama mis eelmistel päevadel, mis juba said teate, või kui selle päeva kohta pole veel ilmaprognoosi. Valisid „Kui on aeg“? Siis tuleb teade siis, kui seade peab käima minema, mitte hommikul.',
       'Kontrolli, et teated oleksid sees: telefoni Seaded → Rakendused → SunMoment → Märguanded. iPhone\'is: Seaded → Märguanded → SunMoment → Luba märguanded.',
       'Kas su telefon on teises ajavööndis, näiteks puhkusel? Siis on teated pausil, et need ei tuleks imelikul ajal. Tahad neid siiski? Puuduta vaates Täna „Teavita ikkagi, kodu kellaaja järgi“. Kolisid teise ajavööndisse? Vali uus asukoht menüüs Seaded → Asukoht ja paneelid.',
       'Android piirab rakendusi, mida sa pole tükk aega avanud. Ava SunMoment aeg-ajalt. Vali telefoni menüüs Seaded → Rakendused → SunMoment → Aku „Piiramatu“.',
@@ -2257,8 +2561,8 @@ const faqEt = <FaqItem>[
       'iPhone: lülita SunMoment sisse jaotises Seaded → Üldine → Rakenduste taustavärskendus. Kas vähese voolu režiim on sees? Siis värskendab iPhone rakendusi harvem. Ära pühi SunMomenti avatud rakenduste loendist ära. Siis ei värskenda iPhone seda enam enne, kui rakenduse uuesti avad.',
       'Kas su telefon hoiab rakendusi tagasi? Peatatud tööprofiil (Android), fookusrežiim (Android, iPhone) ja Ekraaniaeg (iPhone) võivad teateid tagasi hoida. Kontrolli seal, et SunMoment tohib edasi töötada. iPhone\'is võib ka märguannete kokkuvõte teate hiljem anda.',
       'Su telefon säästab voolu ja võib teate veidi hiljem anda. Vaata rakendusest: seal on alati praegune hetk ja taimeri seadistus. Kas teated tulevad sageli liiga hilja? Siis vaata ülal aku kohta.',
-      'Kas viis teadet läks mööda ilma puudutuseta ja sa ei avanud äppi? Siis jääb äpp ise vaikseks, et sind mitte pidevalt segada. Viimane teade ütleb seda. Ava äpp üks kord ja teated tulevad tagasi.',
-      'Äpp näitab iga päeva kohta, miks teade tuli või ei tulnud: Seaded → Abi ja info → Tagasiside ja abi → Teade ei saabu. Menüüs Seaded → Teated ja kodu → „Teade ei saabu?“ on ka sinu telefoni sammud ja nupp „Saada proovteade“.',
+      'Kas viis teadet läks mööda ilma puudutuseta ja sa ei avanud rakendust? Siis jääb rakendus ise vaikseks, et sind mitte pidevalt segada. Viimane teade ütleb seda. Ava rakendus üks kord ja teated tulevad tagasi.',
+      'Rakendus näitab iga päeva kohta, miks teade tuli või ei tulnud: Seaded → Abi ja info → Tagasiside ja abi → Teade ei saabu. Menüüs Seaded → Teated ja kodu → „Teade ei saabu?“ on ka sinu telefoni sammud ja nupp „Saada proovteade“.',
       'Kas su prooviperiood on läbi ja sa ei ostnud? Siis lõpevad teated ja vidin. Ei saa maksta? Puuduta ostunupu all „Sa ei saa praegu maksta? Kasuta SunMomenti tasuta.“ Siis saad kõik, selles telefonis.',
     ],
   ),
@@ -2266,7 +2570,7 @@ const faqEt = <FaqItem>[
     'Kuidas prooviperiood toimib?',
     [
       'Proovid kõike tasuta 21 päeva, hallid päevad kaasa arvatud. Seejärel maksad ühe korra või jätkad tasuta.',
-      'Androidis algab prooviperiood, kui oled äpi seadistanud. iPhone\'is ja iPadis alustad selle ise.',
+      'Androidis algab prooviperiood, kui oled rakenduse seadistanud. iPhone\'is ja iPadis alustad selle ise.',
       'Sa ei maksa kunagi automaatselt. Pärast prooviperioodi valid, kas ostad. Maksad ühe korra; tellimust pole.',
     ],
   ),
@@ -2274,7 +2578,7 @@ const faqEt = <FaqItem>[
     'Mis see maksab?',
     [
       'Paigaldamine ja prooviperiood on tasuta. Seejärel saad täisversiooni ühe korra osta. Tellimust pole ja sa ei maksa kunagi automaatselt.',
-      'Hind on äpis menüüs Seaded → SunMomenti täisversioon ja poes. Näed seda alati enne ostmist.',
+      'Hind on rakenduses menüüs Seaded → SunMomenti täisversioon ja poes. Näed seda alati enne ostmist.',
       'Androidis: pole rahul? 14 päeva jooksul saad raha tagasi. Saada meile sõnum menüü Seaded → Abi ja info → Tagasiside ja abi kaudu. iPhone\'is ja iPadis: küsi raha tagasi Apple\'ilt (reportaproblem.apple.com). Apple otsustab ise.',
       'Sinu seadusest tulenevad õigused kehtivad edasi, kui rakendusel on puudus või see ei tööta lubatud viisil.',
       'Androidis saad ka ise Google Playlt küsida esimese 48 tunni jooksul pärast ostu (play.google.com, tellimuste ajaloos: „Teata probleemist“). Siis otsustab Google. Pärast 48 tundi suunab Google sind meie juurde: saada meile sõnum ja me maksame 14 päeva jooksul raha tagasi.',
@@ -2284,7 +2588,7 @@ const faqEt = <FaqItem>[
     'Kas teine inimene minu peres peab ka maksma?',
     [
       'Jah. Ost kuulub sinu Google\'i või Apple\'i kontole. Pereliige, kellel on oma konto, ostab ise.',
-      'Ühendamine (Seaded → Äpp → Pere) jagab seda, mida te mõlemad käivitasite, ja teie kodu seadeid. Ostu see ei jaga.',
+      'Ühendamine (Seaded → Rakendus → Pere) jagab seda, mida te mõlemad käivitasite, ja teie kodu seadeid. Ostu see ei jaga.',
       'Apple\'i Pere jagamine on välja lülitatud. Google Play perekogu ei jaga samuti rakendusesiseseid oste.',
       'Seega ei saa seda kellelegi teisele kingituseks osta. Teine inimene ostab selle oma telefoni.',
     ],
@@ -2300,10 +2604,10 @@ const faqEt = <FaqItem>[
   (
     'Kas ma võin SunMomenti oma ettevõttes kasutada?',
     [
-      'SunMoment on tehtud kodumajapidamistele. Võid äppi kasutada enda ja oma pere jaoks.',
+      'SunMoment on tehtud kodumajapidamistele. Võid rakendust kasutada enda ja oma pere jaoks.',
       'Töötad kodus, näiteks vabakutselise või FIE-na? Siis on see lihtsalt sinu kodu: kodune pesumasin ja nõudepesumasin käivad selle juurde.',
       'Kas sul on kodus ettevõte, näiteks juuksurisalong, vastuvõtt või töökoda sinu enda aadressil, sama arvesti ja sama elektrilepinguga kui kodul? Siis töötab rakendus nende seadmete jaoks samamoodi. Käibemaksu ega ärilepingute kohta ei ütle see midagi.',
-      'Äpp pole tehtud äriruumide, poe ega klientide nõustamise jaoks. See arvutab kodumajapidamise seadmete ja hindadega ning summad on hinnangud, mitte raamatupidamine.',
+      'Rakendus pole tehtud äriruumide, poe ega klientide nõustamise jaoks. See arvutab kodumajapidamise seadmete ja hindadega ning summad on hinnangud, mitte raamatupidamine.',
       'Hind sisaldab käibemaksu, kus see kehtib. Sinu ostutõend on Google Play või Apple\'i e-kiri.',
     ],
   ),
@@ -2313,23 +2617,23 @@ const faqEt = <FaqItem>[
       'Sinu seade töötab sinu enda päikesepaneelide või rõdupaneeli elektriga sel hetkel, kui need seda toodavad. Asi pole niisiis ilmas sinu juures, vaid sinu enda paneelide elektris.',
       'Seda elektrit kasutad siis ise. Muidu läheb see võrku ja hiljem ostad uuesti elektrit.',
       'Kui suur osa programmist tuleb sinu paneelidest, sõltub päikesest sel hetkel. Iga programmi puhul on see kirjas jaotises „Miks?“.',
-      'Paneele pole? Siis räägib äpp ainult odavatest tundidest.',
+      'Paneele pole? Siis räägib rakendus ainult odavatest tundidest.',
     ],
   ),
   (
-    'Kuidas äpp säästu arvutab?',
+    'Kuidas rakendus säästu arvutab?',
     [
       'Igal programmil on kolm numbrit. „Kasutatud“: mida seade selle programmiga kasutab. „Sinu katuselt“: osa, mis tuli sel hetkel sinu paneelidest. „Aja tõttu lisaks“: mida kasutasid oma katuselt rohkem kui tavalisel kellaajal.',
       'Säästuna loeb ainult see lisa. Rahas: lisa-kWh × vahe sinu elektrihinna ja võrku antud elektri eest saadava tasu vahel (pluss võrku andmise tasu, kui oled selle sisestanud).',
-      'Arvutus on äpis: puuduta väikest i-d summa kõrval („Nii me arvutame“).',
+      'Arvutus on rakenduses: puuduta väikest i-d summa kõrval („Nii me arvutame“).',
     ],
   ),
   (
     'Jäin hiljaks või on hall päev',
     [
-      'Planeeritud ajaks liiga hilja? Kui äpp ütleb „Kui paned selle kohe käima, töötab see … päikesest“, tasub see end ikka ära. Kui see ütleb „Terve programmi jaoks päikese käes on juba liiga hilja“, on hetk möödas.',
+      'Planeeritud ajaks liiga hilja? Kui rakendus ütleb „Kui paned selle kohe käima, töötab see … päikesest“, tasub see end ikka ära. Kui see ütleb „Terve programmi jaoks päikese käes on juba liiga hilja“, on hetk möödas.',
       'Unustasid puudutada? Puuduta seadme kõrval „Muu aeg“ ja vali „Käivitatud muul ajal“. See töötab ka siis, kui seal on kirjas „Möödas“. Juba märgitud, aga teisel ajal? Paranda see valikuga „Muuda aega“.',
-      'Hall päev ja nõud ei saa oodata? Kui tuleb päikselisem päev, nimetab äpp selle päeva; mis saab oodata, jäta selleks päevaks. Kui paremat päeva pole näha, nimetab äpp sageli tänase päikselisemad tunnid. Kui täna on päikest liiga vähe, ütleb äpp seda.',
+      'Hall päev ja nõud ei saa oodata? Kui tuleb päikselisem päev, nimetab rakendus selle päeva; mis saab oodata, jäta selleks päevaks. Kui paremat päeva pole näha, nimetab rakendus sageli tänase päikselisemad tunnid. Kui täna on päikest liiga vähe, ütleb rakendus seda.',
       'Talvel saab su katus mõnikord kuude kaupa vähe päikest. Rakendus ütleb siis, umbes millise kuuni. Päikesepaistelisel päeval näed ikka parimat hetke. Kas su lepingus on odavad tunnid? Siis nimetab rakendus need.',
     ],
   ),
@@ -2344,36 +2648,37 @@ const faqEt = <FaqItem>[
     ],
   ),
   (
-    'Mul on juba äpp oma inverteri jaoks',
+    'Mul on juba rakendus oma inverteri jaoks',
     [
-      'SunMoment töötab selle kõrval, ilma sisselogimiseta. Inverteri äpp näitab, mis juhtus; SunMoment ütleb, mida nüüd teha: millal käivitada pesumasin, nõudepesumasin ja kuivati ning mis ajale taimer seada.',
-      'Kas sinu inverteri äpp näitab teisi kWh-sid kui SunMoment? See on õige. Inverter mõõdab, mida su paneelid andsid. SunMoment hindab ette, ilmaennustuse ja sinu paneelide põhjal.',
+      'SunMoment töötab selle kõrval, ilma sisselogimiseta. Inverteri rakendus näitab, mis juhtus; SunMoment ütleb, mida nüüd teha: millal käivitada pesumasin, nõudepesumasin ja kuivati ning mis ajale taimer seada.',
+      'Kas sinu inverteri rakendus näitab teisi kWh-sid kui SunMoment? See on õige. Inverter mõõdab, mida su paneelid andsid. SunMoment hindab ette, ilmaennustuse ja sinu paneelide põhjal.',
       'Tahad, et hinnang paremini klapiks? Vaata „Ennustus oli vale“.',
+      'Tahad SunMomentis näha, mida su paneelid praegu annavad? Ühenda inverter või arvesti: vaata „Kuidas ühendada arvesti, inverter või aku?“.',
     ],
   ),
   (
-    'Kas äpp lülitab mu seadmed ise sisse?',
+    'Kas rakendus lülitab mu seadmed ise sisse?',
     [
       'Ei. SunMoment ütleb, millal. Sina lülitad seadme sisse või sead masinal taimeri.',
-      'Äpp ei juhi seadmeid, nutipistikuid ega akusid. Nii töötab see ilma kontota ja iga masinaga, ka vanaga.',
+      'Rakendus ei juhi seadmeid, nutipistikuid ega akusid. Nii töötab see ilma kontota ja iga masinaga, ka vanaga.',
       'Kas sul on kodus nutipistik või oma süsteem? Siis saad SunMomenti aja sinna ise seada. See töötab ainult seadmega, mis käivitub ise, kui saab voolu.',
       'Pigem kalendrisse? Puuduta programmi kõrval „Muu aeg“ ja vali „Lisa kalendrisse“ (iPhone\'is ja iPadis: „Jaga kalendrifailina“). Kontot pole vaja.',
     ],
   ),
   (
-    'Minu energiaäpp näitab teisi tunde või hindu',
+    'Minu energiarakendus näitab teisi tunde või hindu',
     [
-      'Dünaamiline leping Hollandis? Hollandi tunnihindu äpis veel pole. Päikesepaistelistel päevadel langevad sinu päike ja odavad tunnid tavaliselt samale pärastlõunale. Vaata odavaid tunde oma elektrimüüja äpist. Tahad neid SunMomenti? Anna meile äpis teada (Seaded → Abi ja info → Tagasiside ja abi).',
-      'Kas sul olid tunnihinnad Saksamaal, Luksemburgis, Taanis, Rootsis või Norras? Neid äpp praegu enam ei näita: me ei tohi neid hindu enam kasutada. Äpp planeerib siis sinu enda odavate tundide või ühe hinna järgi. Oma odavad tunnid määrad menüüs Seaded → Elekter ja hind. Tunnihindu vaata oma elektrimüüja äpist.',
-      'Kas sul on paneelid? Siis planeerib SunMoment kõigepealt sinu oma päikese järgi: päikesepaistelistel tundidel on sinu oma elekter kõige odavam. Elektrimüüja äpp vaatab ainult hinda. Seepärast võib SunMoment nimetada teise tunni.',
-      'Tunnihindadega arvutab SunMoment börsihinnaga. Sinu elektrimüüja lisab sellele maksud ja oma marginaali. Seepärast on summad müüja äpis suuremad. Kõige odavam tund on sageli sama tund, kuid mitte alati.',
-      'Tahad SunMomentis näha, mis programm sulle maksab? Nende tunnihindadega, mis äpis praegu on (kõik väljaspool Euroopat), see veel ei käi. Siis järjestab rakendus tunnid börsihinna järgi ja odavaim tund on sageli sama, kuid mitte alati.',
+      'Dünaamiline leping Hollandis? Hollandi tunnihindu rakenduses veel pole. Päikesepaistelistel päevadel langevad sinu päike ja odavad tunnid tavaliselt samale pärastlõunale. Vaata odavaid tunde oma elektrimüüja rakendusest. Tahad neid SunMomenti? Anna meile rakenduses teada (Seaded → Abi ja info → Tagasiside ja abi).',
+      'Kas sul olid tunnihinnad Saksamaal, Luksemburgis, Taanis, Rootsis või Norras? Neid rakendus praegu enam ei näita: me ei tohi neid hindu enam kasutada. Rakendus planeerib siis sinu enda odavate tundide või ühe hinna järgi. Oma odavad tunnid määrad menüüs Seaded → Elekter ja hind. Tunnihindu vaata oma elektrimüüja rakendusest.',
+      'Kas sul on paneelid? Siis planeerib SunMoment kõigepealt sinu oma päikese järgi: päikesepaistelistel tundidel on sinu oma elekter kõige odavam. Elektrimüüja rakendus vaatab ainult hinda. Seepärast võib SunMoment nimetada teise tunni.',
+      'Tunnihindadega arvutab SunMoment börsihinnaga. Sinu elektrimüüja lisab sellele maksud ja oma marginaali. Seepärast on summad müüja rakenduses suuremad. Kõige odavam tund on sageli sama tund, kuid mitte alati.',
+      'Tahad SunMomentis näha, mis programm sulle maksab? Nende tunnihindadega, mis rakenduses praegu on (kõik väljaspool Euroopat), see veel ei käi. Siis järjestab rakendus tunnid börsihinna järgi ja odavaim tund on sageli sama, kuid mitte alati.',
       'Homsed hinnad jõuavad SunMomenti tavaliselt pärastlõunal või õhtul. Sinu elektrimüüjal on need mõnikord varem.',
-      'Kas äpil pole sinu asukoha jaoks veel tunnihindu? Siis ütleb äpp seda. Vaata odavaid tunde oma elektrimüüja äpist.',
+      'Kas rakendusel pole sinu asukoha jaoks veel tunnihindu? Siis ütleb rakendus seda. Vaata odavaid tunde oma elektrimüüja rakendusest.',
     ],
   ),
   (
-    'Ostsin juba, aga äpp küsib uuesti',
+    'Ostsin juba, aga rakendus küsib uuesti',
     [
       'Mine menüüsse Seaded → SunMomenti täisversioon ja puuduta „Juba ostetud? Taasta ost.“',
       'Telefon peab olema sisse logitud sama Google\'i või Apple\'i kontoga, millega ostsid.',
@@ -2383,51 +2688,62 @@ const faqEt = <FaqItem>[
   (
     'Mul on uus telefon',
     [
-      'Vanas telefonis: Seaded → Äpp → Uus telefon. Teed faili oma seadete ja logiga. Saada see endale.',
-      'Uues telefonis: ava fail äpis samas kohas.',
-      'Kolm asja ei tule kaasa, need teed uuesti: luba teated, taasta ost ja ühenda oma pere. Pärast faili sisselugemist loetleb äpp need sulle.',
+      'Vanas telefonis: Seaded → Rakendus → Uus telefon. Teed faili oma seadete ja logiga. Saada see endale.',
+      'Uues telefonis: ava fail rakenduses samas kohas.',
+      'Kolm asja ei tule kaasa, need teed uuesti: luba teated, taasta ost ja ühenda oma pere. Pärast faili sisselugemist loetleb rakendus need sulle.',
       'Valisid „Kasuta tasuta“? See ei tule kaasa; uues telefonis on see jälle üks puudutus.',
-      'Androidis võib äpp ka ise teha koopia sinu valitud kausta: Seaded → Äpp → Uus telefon → „Automaatne varukoopia“. iPhone\'is ja iPadis on sinu andmed seadme enda varukoopias (iCloud või sinu arvuti), kui see on sisse lülitatud.',
+      'Androidis võib rakendus ka ise teha koopia sinu valitud kausta: Seaded → Rakendus → Uus telefon → „Automaatne varukoopia“. iPhone\'is ja iPadis on sinu andmed seadme enda varukoopias (iCloud või sinu arvuti), kui see on sisse lülitatud.',
+      'Kas oled ühendanud arvesti või inverteri? Lülita vanas telefonis kõigepealt sisse „Võta kaasa ka seadmete võtmed (krüpteeritult)“. Muidu pead selle uues telefonis võib-olla uuesti ühendama.',
     ],
   ),
   (
-    'Miks äpp ei planeeri kuivatit kunagi öösse?',
+    'Miks rakendus ei planeeri kuivatit kunagi öösse?',
     [
-      'Äpp planeerib kuivati ainult ajale, mil oled ärkvel: kella 07:00 ja 22:00 vahel. Oled ärkvel muul ajal? Vali oma tunnid menüüs Seaded → Teated ja kodu → „Millal oled ärkvel?“. Ära lase kuivatil töötada, kui magad või oled kodust ära.',
-      'Magad päeval, näiteks pärast öövahetust? Sea menüüs Seaded → Teated ja kodu → „Ära planeeri, kui magad“ tunnid, mil sa magad. Äpp ei planeeri siis neil tundidel midagi. Need tunnid kehtivad iga päeva kohta. Sinu graafik muutub? Siis muuda neid.',
+      'Rakendus planeerib kuivati ainult ajale, mil oled ärkvel: kella 07:00 ja 22:00 vahel. Oled ärkvel muul ajal? Vali oma tunnid menüüs Seaded → Teated ja kodu → „Millal oled ärkvel?“. Ära lase kuivatil töötada, kui magad või oled kodust ära.',
+      'Magad päeval, näiteks pärast öövahetust? Sea menüüs Seaded → Teated ja kodu → „Ära planeeri, kui magad“ tunnid, mil sa magad. Rakendus ei planeeri siis neil tundidel midagi. Need tunnid kehtivad iga päeva kohta. Sinu graafik muutub? Siis muuda neid.',
       'Tahad rahu ka päeval, näiteks lõunapuhkust? Lülita samas kohas sisse ka „Ka puhkeaeg päeval“ ja vali tunnid.',
       'Hollandi tuletõrje andmetel põhjustab kuivati kõigist elektriseadmetest kõige sagedamini tulekahju. Puhasta alati selle filtrid korralikult (brandweer.nl, hollandi keeles).',
     ],
   ),
   (
-    'Kas äpp vaatab tunni või veerandtunni kaupa?',
+    'Kas rakendus vaatab tunni või veerandtunni kaupa?',
     [
-      'Tunnihindadega vaatab äpp tunni kaupa. Kus hinnad on veerandtunni kaupa, loeb selle tunni keskmine. Paar tundi töötava pesumasina või nõudepesumasina jaoks on vahe väike. Austraalias, Uus-Meremaal ja Jaapanis on hinnad poole tunni kaupa; ka seal loeb tunni keskmine.',
+      'Tunnihindadega vaatab rakendus tunni kaupa. Kus hinnad on veerandtunni kaupa, loeb selle tunni keskmine. Paar tundi töötava pesumasina või nõudepesumasina jaoks on vahe väike. Austraalias, Uus-Meremaal ja Jaapanis on hinnad poole tunni kaupa; ka seal loeb tunni keskmine.',
     ],
   ),
   (
     'Ennustus oli vale',
     [
-      'Äpp muudab ilmaennustuse sinu paneelide elektriks. Ennustus pole kunagi täpne: teisiti liikuv pilv, udu või tolm teevad vahet. Ilmaprognoos ei näe lund su paneelidel. Lumega kaetud paneelid ei too peaaegu midagi, isegi päikese käes (CBS, Hollandi statistikaamet, detsember 2026). Ära vasta sellise päeva kohta küsimusele „Kas eile pidas paika?“, siis ei õpi äpp sellest midagi valesti.',
-      'Ütle seda äpile ja see õpib sellest. Vaates Täna küsib äpp mõnikord: „Kas eile pidas paika?“ Vali „Liiga optimistlik“, „Enam-vähem õige“ või „Liiga pessimistlik“. Selle küsimuse leiad ka menüüst Seaded → Asukoht ja paneelid → Paneelid ja aku → Rohkem üksikasju.',
-      'Tead täpset numbrit? Vali Veel → Sinu sääst → „Kas hinnang on õige? Sisesta eilne toodang“ ja sisesta kWh (inverteri äpp näitab neid). Äpp täpsustab selle abil oma hinnangut; viimased päevad loevad kõige rohkem.',
-      'Millist ilmateenust äpp kasutab, on kirjas menüüs Seaded → Abi ja info → Privaatsus ja allikad.',
+      'Rakendus muudab ilmaennustuse sinu paneelide elektriks. Ennustus pole kunagi täpne: teisiti liikuv pilv, udu või tolm teevad vahet. Ilmaprognoos ei näe lund su paneelidel. Lumega kaetud paneelid ei too peaaegu midagi, isegi päikese käes (CBS, Hollandi statistikaamet, detsember 2026). Ära vasta sellise päeva kohta küsimusele „Kas eile pidas paika?“, siis ei õpi rakendus sellest midagi valesti.',
+      'Ütle seda rakendusele ja see õpib sellest. Vaates Täna küsib rakendus mõnikord: „Kas eile pidas paika?“ Vali „Liiga optimistlik“, „Enam-vähem õige“ või „Liiga pessimistlik“. Selle küsimuse leiad ka menüüst Seaded → Asukoht ja paneelid → Paneelid ja aku → Rohkem üksikasju.',
+      'Tead täpset numbrit? Vali Veel → Sinu sääst → „Kas hinnang on õige? Sisesta eilne toodang“ ja sisesta kWh (inverteri rakendus näitab neid). Rakendus täpsustab selle abil oma hinnangut; viimased päevad loevad kõige rohkem.',
+      'Millist ilmateenust rakendus kasutab, on kirjas menüüs Seaded → Abi ja info → Privaatsus ja allikad.',
     ],
   ),
   (
     'Miks aeg nihkub, või miks mitte?',
     [
-      'Ilmateadet uuendatakse päeva jooksul. Väike erinevus aega ei nihuta: äpp jätab alles aja, mille ta enne nimetas, kuni see töötab sinu päikesega peaaegu sama hästi. Nii saad taimeri aegsasti seada ja see peab paika.',
-      'Kas ilmateade muutub tõesti, näiteks päikesepaistelisemaks pärastlõunal hommiku asemel? Siis nimetab äpp uue aja. Olid seadnud meeldetuletuse? Siis ütleb äpp vaates Täna, et see jääb ära.',
+      'Ilmateadet uuendatakse päeva jooksul. Väike erinevus aega ei nihuta: rakendus jätab alles aja, mille ta enne nimetas, kuni see töötab sinu päikesega peaaegu sama hästi. Nii saad taimeri aegsasti seada ja see peab paika.',
+      'Kas ilmateade muutub tõesti, näiteks päikesepaistelisemaks pärastlõunal hommiku asemel? Siis nimetab rakendus uue aja. Olid seadnud meeldetuletuse? Siis ütleb rakendus vaates Täna, et see jääb ära.',
       'Kas su masin oli juba taimeril? Siis võid selle nii jätta või uuesti seada. Vaates Täna on alati praegune aeg.',
+    ],
+  ),
+  (
+    'Minu paneelid toodavad liiga vähe',
+    [
+      'Vaata mitut päikselist päeva koos, mitte ühte. Pilved, madal talvepäike ja lumi annavad alati vähem elektrit.',
+      'Võrdle inverteri äpi graafikut varasema päikselise päevaga samal aastaajal. Kas joon langeb iga päev samal tunnil? Siis langeb paneelidele sageli vari, näiteks kasvanud puult. Puu kärpimine võib aidata.',
+      'Kas joon on päikselisel päeval nullis või näitab inverter viga? Vaata paigaldaja paberitest, mida teade tähendab, ja helista paigaldajale. Paneelid kestavad 25 aastat või kauem; inverter vajab sageli väljavahetamist umbes 12 aasta pärast (Energy Saving Trust, detsember 2026).',
+      'Mustus? Vihm peseb kaldus paneelid tavaliselt puhtaks (Energy Saving Trust, detsember 2026). Lamekatusel või kuivas ja tolmuses kohas võib puhastamine aidata. Ära mine ise katusele: palu spetsialisti.',
+      'Kas su paneelid on äpis õigesti? Kontrolli võimsust, suunda ja varju menüüs Seaded → Asukoht ja paneelid → Paneelid ja aku. Vale suunaga tundub, et paneelid toodavad liiga vähe.',
     ],
   ),
   (
     'Ma ei tea, mitu paneeli mul on',
     [
-      'Vali seadistamisel „Ei tea“. Äpp arvestab siis 10 paneeliga (rõdupaneeli puhul 2) ja ütleb, et plaan on hinnang.',
+      'Vali seadistamisel „Ei tea“. Rakendus arvestab siis 10 paneeliga (rõdupaneeli puhul 2) ja ütleb, et plaan on hinnang.',
       'Said hiljem teada? Muuda seda menüüs Seaded → Asukoht ja paneelid. Paneeli vatid on kirjas sinu hinnapakkumises (näiteks 430 vatti).',
-      'Kas paneelid kuuluvad üürileandjale? Kui nende elekter tuleb läbi sinu enda arvesti, töötab äpp samamoodi. Küsi üürileandjalt, mitu paneeli on ja mis suunas need on. Sisesta see menüüs Seaded → Asukoht ja paneelid. Kas nende elekter läheb hoone arvestisse, näiteks trepikoja või lifti jaoks? Siis sa seda ise ei kasuta. Vasta küsimusele „Kas sul on päikesepaneelid?“ „Ei“.',
+      'Kas paneelid kuuluvad üürileandjale? Kui nende elekter tuleb läbi sinu enda arvesti, töötab rakendus samamoodi. Küsi üürileandjalt, mitu paneeli on ja mis suunas need on. Sisesta see menüüs Seaded → Asukoht ja paneelid. Kas nende elekter läheb hoone arvestisse, näiteks trepikoja või lifti jaoks? Siis sa seda ise ei kasuta. Vasta küsimusele „Kas sul on päikesepaneelid?“ „Ei“.',
     ],
   ),
   (
@@ -2436,25 +2752,51 @@ const faqEt = <FaqItem>[
       'Koduakuga tasub aja valimine end vähem ära: aku võtab ülejäägi juba vastu.',
       'Kas aku on täis, näiteks pikal päikesepaistelisel päeval? Siis läheb ülejääk jälle võrku ja taimer aitab nagu ikka.',
       'Pistikuga akuga tasub aja valimine end ikka ära: soojendamise ajal võtavad pesumasin ja nõudepesumasin palju rohkem, kui aku annab.',
-      'Sisesta oma aku ja selle suurus menüüs Seaded → Asukoht ja paneelid. Ilma suuruseta ei näita äpp sinu akuga summat.',
-      'Kui äpp arvestab sinu akuga, näitab vaade Täna, milline seade saab õhtul akuga töötada ja mitu kWh annab sinu aku pärast päikest veel õhtuks. See on hinnang.',
-      'Kas sul on öösel kindlad odavad tunnid? Siis ütleb äpp vaates Täna jaotises „Rohkem üksikasju“, kas laadida aku täna öösel võrgust, ja umbes mitu kWh. Kui hind muutub iga tund, äpp seda nõu ei anna.',
-      'Kas tead oma aku kasutegurit (see on andmelehel)? Sisesta see menüüs Seaded → Asukoht ja paneelid. Muidu arvestab äpp standardväärtusega.',
-      'Äpp ei loe sinu akut ega juhi seda.',
+      'Sisesta oma aku ja selle suurus menüüs Seaded → Asukoht ja paneelid. Ilma suuruseta ei näita rakendus sinu akuga summat.',
+      'Kui rakendus arvestab sinu akuga, näitab vaade Täna, milline seade saab õhtul akuga töötada ja mitu kWh annab sinu aku pärast päikest veel õhtuks. See on hinnang.',
+      'Kas sul on öösel kindlad odavad tunnid? Siis ütleb rakendus vaates Täna jaotises „Rohkem üksikasju“, kas laadida aku täna öösel võrgust, ja umbes mitu kWh. Kui hind muutub iga tund, rakendus seda nõu ei anna.',
+      'Kas tead oma aku kasutegurit (see on andmelehel)? Sisesta see menüüs Seaded → Asukoht ja paneelid. Muidu arvestab rakendus standardväärtusega.',
+      'Rakendus ei juhi kunagi sinu akut. See loeb seda ainult siis, kui sa selle ühendad: vaata „Kuidas ühendada arvesti, inverter või aku?“.',
+    ],
+  ),
+  (
+    'Kuidas ühendada arvesti, inverter või aku?',
+    [
+      'Seaded → Asukoht ja paneelid → „Ühenda arvesti või inverter“. Ühenda oma arvesti, inverter, aku, laadija või soojuspump. Siis näitab rakendus, mida sa praegu tegelikult toodad ja kasutad. Rakendus ainult loeb: enamik kaubamärke sinu enda wifis, mõni interneti kaudu sinu enda võtmega.',
+      'Ühendust pole? Ole kodus oma wifis ja hoia rakendus avatuna. Kontrolli ka, kas IP-aadress on õige. Leiad selle ruuterist või seadme rakendusest.',
+      'iPhone: Kas rakendus tohib su koduvõrku kasutada? Lülita sisse Kohalik võrk: Seaded → SunMoment.',
+      'Mõned inverterid magavad öösel ega vasta siis. Proovi päeval uuesti.',
+      'Sinu marki pole loendis? Kui kasutad evcc-d või Home Assistanti, ühenda parem see: need loevad palju teisi marke.',
+      'Ühendamine jääb tasuta, ka pärast prooviaega. See on uus: kõiki marke pole veel päris seadmega proovitud. Ei tööta? Anna meile teada: Seaded → Abi ja info → Tagasiside ja abi.',
+    ],
+  ),
+  (
+    'Kuidas ühendada kodu telefonid?',
+    [
+      'Seaded → Rakendus → Pere → „Näita minu koodi“. Saada see kood uude telefoni või lase sel QR-kood skannida. See telefon näitab siis arvu; puuduta siin sama arvu. Alles siis on see ühendatud.',
+      'Kood töötab ühe korra, 10 minutit. Kõrvuti? Skanni see kood teise telefoniga: „Mul on kood“, siis „Skanni kood“.',
+    ],
+  ),
+  (
+    'Kuidas panna vidin avakuvale?',
+    [
+      'Seaded → Rakendus → „Pane SunMoment avakuvale“. Ei toimi? Vajuta pikalt avakuva tühjale kohale ja vali Vidinad → SunMoment.',
+      'iPhone: Hoia sõrme avakuva tühjal kohal. Siis lisa SunMomenti vidin.',
+      'Kas seal on kirjas „Ava SunMoment, et näha uut plaani“? Ava rakendus üks kord, siis on vidin jälle ajakohane. Vidin kuulub täisversiooni.',
     ],
   ),
   (
     'Elektriauto, boiler või soojuspump',
     [
-      'Laadid kodus elektriautot? Märgi see menüüs Seaded → Seadmed. Äpp ütleb siis, mitu amprit paned laadijale või auto äpile ja mis kellast mis kellani: oma päikesega või paneelideta odavatel tundidel. Äpp ise laadijat ei juhi.',
-      'Kas sul on paneelid? Siis planeerib äpp ka taimeriga elektriboileri või veepaagiga soojuspumba. See ütleb, millistele tundidele programm seada. Auto ja boiler kuuluvad täisversiooni.',
+      'Laadid kodus elektriautot? Märgi see menüüs Seaded → Seadmed. Rakendus ütleb siis, mitu amprit paned laadijale või auto rakendusele ja mis kellast mis kellani: oma päikesega või paneelideta odavatel tundidel. Rakendus ise laadijat ei juhi.',
+      'Kas sul on paneelid? Siis planeerib rakendus ka taimeriga elektriboileri või veepaagiga soojuspumba. See ütleb, millistele tundidele programm seada. Auto ja boiler kuuluvad täisversiooni.',
     ],
   ),
   (
     'Ma kolin või mu paneelid või seadmed muutuvad',
     [
-      'Kolid teise kohta? Vali uus asukoht menüüs Seaded → Asukoht ja paneelid. Äpp küsib siis „Kas ka teine katus?“. Vali „Jah, teine katus“ ja äpp alustab sinu paneelide jaoks otsast. Vali „Ei, samad paneelid“ ja sinu paneelid jäävad. Vari ja see, mida äpp sinu vana asukoha kohta õppis, kustutatakse.',
-      'Kolisid sama koha piires? Puuduta menüüs Seaded → Asukoht ja paneelid „Kolisid sama koha piires?“. Äpp küsib siis samuti „Kas ka teine katus?“. Vali „Jah, teine katus“ ja äpp tühjendab ka välja „Eelmise aasta toodang“. Kontrolli seejärel paneelide suunda ja kallet.',
+      'Kolid teise kohta? Vali uus asukoht menüüs Seaded → Asukoht ja paneelid. Rakendus küsib siis „Kas ka teine katus?“. Vali „Jah, teine katus“ ja rakendus alustab sinu paneelide jaoks otsast. Vali „Ei, samad paneelid“ ja sinu paneelid jäävad. Vari ja see, mida rakendus sinu vana asukoha kohta õppis, kustutatakse.',
+      'Kolisid sama koha piires? Puuduta menüüs Seaded → Asukoht ja paneelid „Kolisid sama koha piires?“. Rakendus küsib siis samuti „Kas ka teine katus?“. Vali „Jah, teine katus“ ja rakendus tühjendab ka välja „Eelmise aasta toodang“. Kontrolli seejärel paneelide suunda ja kallet.',
       'Rohkem paneele? Muuda arvu. Eelmise aasta toodang kuulub siis sinu vanadele paneelidele ega loe enam, kuni sisestad toodangu praeguste paneelide kohta.',
       'Uus pesumasin, nõudepesumasin või kuivati? Muuda menüüs Seaded → Seadmed, kui palju elektrit üks programm kasutab, kui sa seda tead. Varasemad programmid loevad edasi nii, nagu need tollal loeti.',
       'Sinu logi ja see, mida oled säästnud, jäävad alles.',
@@ -2463,16 +2805,16 @@ const faqEt = <FaqItem>[
   (
     'Mul on kaks kodu',
     [
-      'Lisa oma teine kodu menüüs Seaded → Äpp → Uus telefon → „Lisa teine maja“. Igal majal on oma asukoht, paneelid, seadmed ja logi.',
-      'Seejärel vahetad maja menüüs Seaded → Äpp → Majad. Siis ei alga see, mida äpp iga katuse kohta õppis, iga kord otsast.',
+      'Lisa oma teine kodu menüüs Seaded → Rakendus → Uus telefon → „Lisa teine maja“. Igal majal on oma asukoht, paneelid, seadmed ja logi.',
+      'Seejärel vahetad maja menüüs Seaded → Rakendus → Majad. Siis ei alga see, mida rakendus iga katuse kohta õppis, iga kord otsast.',
     ],
   ),
   (
     'Kuidas ma masina taimeri sean?',
     [
-      'Iga masin teeb seda omamoodi. Mõnel sead aja valmimiseni, teisel aja käivitumiseni või kellaaja, millal see lõpetab. Äpp küsib, milline sul on, ja ütleb siis, millise seadistuse valida.',
+      'Iga masin teeb seda omamoodi. Mõnel sead aja valmimiseni, teisel aja käivitumiseni või kellaaja, millal see lõpetab. Rakendus küsib, milline sul on, ja ütleb siis, millise seadistuse valida.',
       'Saad seda uuesti lugeda menüüs Seaded → Abi ja info → Kuidas taimerit seada?',
-      'Taimerit pole? Siis ütleb äpp, mis kell see ise sisse lülitada.',
+      'Taimerit pole? Siis ütleb rakendus, mis kell see ise sisse lülitada.',
       'Mitme margi juures on kirjas, mida nende kasutusjuhend ütleb: puuduta jaotises „Kuidas sinu mark seda nimetab?“ oma marki.',
     ],
   ),
@@ -2486,7 +2828,7 @@ const faqEt = <FaqItem>[
     ],
   ),
   (
-    'Nii loed oma inverteri või aku äppi',
+    'Nii loed oma inverteri või aku rakendust',
     [
       'kW näitab, kui palju elektrit just praegu voolab. kWh on kogus: kui palju elektrit mingi aja jooksul toodeti või kasutati. 1 kW ühe tunni jooksul on 1 kWh.',
       'kWp (kilovatt-tipp) on kõigi sinu paneelide koguvõimsus, nagu hinnapakkumises kirjas. 1 kWp on 1000 Wp (Hollandi tarbijanõustamine, Milieu Centraal, hollandi keeles, november 2026).',
@@ -2503,7 +2845,7 @@ const faqEt = <FaqItem>[
       'Saksamaal: 1.8.0 on elekter, mida võtad võrgust, 2.8.0 elekter, mida annad võrku (Saksa võrguettevõte e-netz Südhessen, saksa keeles, november 2026).',
       'Belgias on vastupidi: 1.8.1 on päevatariif ja 1.8.2 öötariif. 2.8.1 ja 2.8.2 on elekter, mida annad võrku (Belgia võrguettevõte Fluvius, november 2026).',
       'Teised arvestid võivad näidata teisi koode. Sinu võrguettevõtte veebileht selgitab sinu omi.',
-      'See, mida su paneelid tootsid, on inverteri äpis, mitte arvestil. Arvesti näeb ainult elektrit, mida sa ise ei kasuta.',
+      'See, mida su paneelid tootsid, on inverteri rakenduses, mitte arvestil. Arvesti näeb ainult elektrit, mida sa ise ei kasuta.',
     ],
   ),
   (
@@ -2513,14 +2855,14 @@ const faqEt = <FaqItem>[
       'Paneelid ja kaablid inverterini on ikka pinge all, kuni neile langeb valgust. Ära puuduta neid (NIPV, hollandi keeles).',
       'Varutoitega koduaku puhul võib see olla teisiti. Vaata oma aku kasutusjuhendit.',
       'Kas mõni masin ootas oma taimerit? Pärast elektrikatkestust võib seadistus kadunud olla. Kontrolli seda.',
-      'SunMoment ei märka elektrikatkestust. Plaan äpis jääb selliseks, nagu see oli.',
+      'SunMoment ei märka elektrikatkestust. Plaan rakenduses jääb selliseks, nagu see oli.',
     ],
   ),
   (
     'Privaatsus',
     [
-      'Kontot pole, reklaame pole. Mida äpp saadab ja mida mitte, on kirjas privaatsuspoliitikas.',
-      'Sinu andmed on sinu telefonis. Kustutad äpi ja need on kadunud. Kuidas see täpselt toimib, ka sinu pere ja varukoopiate puhul: Kustuta oma andmed (inglise keeles).',
+      'Kontot pole, reklaame pole. Mida rakendus saadab ja mida mitte, on kirjas privaatsuspoliitikas.',
+      'Sinu andmed on sinu telefonis. Kustutad rakenduse ja need on kadunud. Kuidas see täpselt toimib, ka sinu pere ja varukoopiate puhul: Kustuta oma andmed (inglise keeles).',
     ],
   ),
 ];
@@ -2629,6 +2971,7 @@ const faqLt = <FaqItem>[
       'SunMoment veikia šalia jos, be prisijungimo. Inverterio programėlė rodo, kas įvyko; SunMoment pasako, ką daryti dabar: kada įjungti skalbimo mašiną, indaplovę ir džiovyklę ir kokį laiką nustatyti laikmatyje.',
       'Inverterio programėlė rodo kitas kWh nei SunMoment? Taip ir turi būti. Jūsų inverteris matuoja, ką davė jūsų moduliai. SunMoment įvertina iš anksto, pagal orų prognozę ir jūsų modulius.',
       'Norite, kad įvertis būtų tikslesnis? Žr. „Prognozė buvo netiksli“.',
+      'Norite SunMoment matyti, kiek jūsų moduliai duoda dabar? Prijunkite inverterį ar skaitiklį: žr. „Kaip prijungti skaitiklį, inverterį ar bateriją?“.',
     ],
   ),
   (
@@ -2668,6 +3011,7 @@ const faqLt = <FaqItem>[
       'Trys dalykai nepersikelia, juos atliekate iš naujo: leidžiate pranešimus, atkuriate pirkinį ir susiejate namiškius. Nuskaičius failą, programėlė juos jums išvardija.',
       'Buvote pasirinkę „Naudoti nemokamai“? Tai nepersikelia; naujajame telefone tai vėl vienas prisilietimas.',
       'Android telefone programėlė taip pat gali pati padaryti kopiją jūsų pasirinktame aplanke: Nustatymai → Programėlė → Naujas telefonas → „Automatinė atsarginė kopija“. iPhone ir iPad jūsų duomenys yra paties įrenginio atsarginėje kopijoje (iCloud arba jūsų kompiuteryje), jei ją įjungėte.',
+      'Prijungėte skaitiklį ar inverterį? Sename telefone pirmiausia įjunkite „Pasiimti ir įrenginių raktus (užšifruotus)“. Kitaip naujame telefone jį gali tekti prijungti iš naujo.',
     ],
   ),
   (
@@ -2703,6 +3047,16 @@ const faqLt = <FaqItem>[
     ],
   ),
   (
+    'Mano moduliai gamina per mažai',
+    [
+      'Žiūrėkite į kelias saulėtas dienas kartu, ne į vieną. Debesys, žema žiemos saulė ir sniegas visada reiškia mažiau elektros.',
+      'Palyginkite inverterio programėlės grafiką su ankstesne saulėta to paties sezono diena. Ar linija kasdien krinta tą pačią valandą? Tada ant modulių dažnai krinta šešėlis, pavyzdžiui, nuo paaugusio medžio. Gali padėti jį apgenėti.',
+      'Saulėtą dieną linija ties nuliu arba inverteris rodo gedimą? Montuotojo dokumentuose pažiūrėkite, ką reiškia pranešimas, ir paskambinkite montuotojui. Moduliai tarnauja 25 metus ar ilgiau; inverterį dažnai reikia keisti maždaug po 12 metų (Energy Saving Trust, 2026 m. gruodis).',
+      'Purvas? Pasvirusius modulius dažniausiai nuplauna lietus (Energy Saving Trust, 2026 m. gruodis). Ant plokščio stogo arba ten, kur sausa ir dulkėta, valymas gali padėti. Nelipkite ant stogo patys: kreipkitės į specialistą.',
+      'Ar jūsų moduliai programėlėje nurodyti teisingai? Patikrinkite galią, kryptį ir šešėlį skiltyje Nustatymai → Vieta ir saulės moduliai → Moduliai ir baterija. Jei kryptis neteisinga, atrodo, kad moduliai gamina per mažai.',
+    ],
+  ),
+  (
     'Nežinau, kiek turiu modulių',
     [
       'Nustatydami pasirinkite „Nežinau“. Tada programėlė skaičiuoja su 10 modulių (balkono elektrinei 2) ir nurodo, kad planas yra įvertis.',
@@ -2720,13 +3074,39 @@ const faqLt = <FaqItem>[
       'Kai programėlė skaičiuoja su jūsų baterija, skiltyje Šiandien matyti, kuris prietaisas vakare gali veikti iš baterijos ir kiek kWh jūsų baterija po saulės dar atiduos vakarui. Tai įvertis.',
       'Turite pastovias pigias valandas naktį? Tada skiltyje Šiandien, dalyje „Daugiau informacijos“, programėlė pasako, ar šiąnakt krauti bateriją iš tinklo ir maždaug kiek kWh. Kai kainos keičiasi kas valandą, programėlė tokio patarimo neduoda.',
       'Žinote savo baterijos naudingumo koeficientą (jis nurodytas duomenų lape)? Įveskite jį skiltyje Nustatymai → Vieta ir saulės moduliai. Kitaip programėlė skaičiuoja su standartine verte.',
-      'Programėlė nenuskaito jūsų baterijos ir jos nevaldo.',
+      'Programėlė niekada nevaldo jūsų baterijos. Ji ją skaito tik tada, jei ją prijungiate: žr. „Kaip prijungti skaitiklį, inverterį ar bateriją?“.',
+    ],
+  ),
+  (
+    'Kaip prijungti skaitiklį, inverterį ar bateriją?',
+    [
+      'Nustatymai → Vieta ir saulės moduliai → „Prijunkite skaitiklį ar inverterį“. Prijunkite skaitiklį, inverterį, bateriją, įkroviklį ar šilumos siurblį. Tada programėlė parodys, kiek iš tikrųjų gaminate ir naudojate dabar. Programėlė tik skaito: daugumą gamintojų jūsų pačių wifi tinkle, kelis per internetą su jūsų pačių raktu.',
+      'Nėra ryšio? Būkite namie, savo wifi tinkle, ir laikykite programėlę atidarytą. Taip pat patikrinkite, ar IP adresas teisingas. Jį rasite maršrutizatoriuje arba įrenginio programėlėje.',
+      'iPhone: Ar programėlė gali naudoti jūsų namų tinklą? Įjunkite „Vietinis tinklas“: Nustatymai → SunMoment.',
+      'Kai kurie inverteriai naktį miega ir tada neatsako. Pabandykite dieną.',
+      'Jūsų prekės ženklo nėra? Jei naudojate evcc ar Home Assistant, geriau prijunkite juos: jie skaito daug kitų prekės ženklų.',
+      'Prijungti galima nemokamai ir po bandomojo laikotarpio. Tai nauja: dar ne visi gamintojai išbandyti su tikru įrenginiu. Neveikia? Parašykite mums: Nustatymai → Pagalba ir informacija → Atsiliepimai ir pagalba.',
+    ],
+  ),
+  (
+    'Kaip susieti namų telefonus?',
+    [
+      'Nustatymai → Programėlė → Namiškiai → „Rodyti mano kodą“. Nusiųskite šį kodą į naują telefoną arba leiskite jam nuskaityti QR kodą. Tas telefonas tada parodys skaičių; čia palieskite tą patį skaičių. Tik tada jis susietas.',
+      'Kodas veikia vieną kartą, 10 minučių. Esate šalia? Nuskaitykite šį kodą kitu telefonu: Turiu kodą, tada Nuskaityti kodą.',
+    ],
+  ),
+  (
+    'Kaip įdėti valdiklį į pradžios ekraną?',
+    [
+      'Nustatymai → Programėlė → „Pridėkite SunMoment prie pradžios ekrano“. Neveikia? Palaikykite pirštą pradžios ekrane ir pasirinkite Valdikliai → SunMoment.',
+      'iPhone: Palaikykite pirštą ant tuščios pradžios ekrano vietos. Tada pridėkite SunMoment valdiklį.',
+      'Rašoma „Atidarykite SunMoment ir gaukite naują planą“? Vieną kartą atidarykite programėlę, ir valdiklis vėl bus atnaujintas. Valdiklis priklauso pilnajai versijai.',
     ],
   ),
   (
     'Elektromobilis, vandens šildytuvas ar šilumos siurblys',
     [
-      'Ar kraunate elektromobilį namuose? Nurodykite tai skiltyje Nustatymai → Prietaisai. Tada programėlė pasakys, kiek amperų nustatyti įkrovimo stotelėje ar automobilio programėlėje ir nuo kada iki kada: savo saulės energija arba, be modulių, pigiomis valandomis. Pati programėlė stotelės nevaldo.',
+      'Ar kraunate elektromobilį namuose? Nurodykite tai skiltyje Nustatymai → Prietaisai. Tada programėlė pasakys, kiek amperų nustatyti įkroviklyje ar automobilio programėlėje ir nuo kada iki kada: savo saulės energija arba, be modulių, pigiomis valandomis. Pati programėlė stotelės nevaldo.',
       'Turite modulių? Tada programėlė planuoja ir elektrinį vandens šildytuvą su laikmačiu ar šilumos siurblį su vandens talpa. Ji pasako, kurias valandas nustatyti programoje. Automobilis ir šildytuvas priklauso pilnajai versijai.',
     ],
   ),
@@ -2909,6 +3289,7 @@ const faqPl = <FaqItem>[
       'SunMoment działa obok niej, bez logowania. Aplikacja falownika pokazuje, co się stało; SunMoment mówi, co zrobić teraz: kiedy włączyć pralkę, zmywarkę i suszarkę i na co ustawić timer.',
       'Aplikacja falownika pokazuje inne kWh niż SunMoment? Tak ma być. Falownik mierzy, co dały twoje panele. SunMoment szacuje z wyprzedzeniem, na podstawie prognozy pogody i twoich paneli.',
       'Chcesz, żeby szacunek lepiej pasował? Zobacz „Prognoza się nie sprawdziła”.',
+      'Chcesz widzieć w SunMoment, ile teraz dają twoje panele? Połącz falownik lub licznik: zobacz „Jak połączyć licznik, falownik lub baterię?”.',
     ],
   ),
   (
@@ -2923,7 +3304,7 @@ const faqPl = <FaqItem>[
   (
     'Moja aplikacja energetyczna pokazuje inne godziny albo ceny',
     [
-      'Masz taryfę G12 lub G12w? Tańsze godziny różnią się u każdego operatora sieci. Wpisz je w Ustawienia → Prąd i cena przez „Wybierz tanie godziny samodzielnie”, tak jak na rachunku. Umowa dynamiczna w Holandii? Holenderskich cen godzinowych jeszcze nie ma w aplikacji. W słoneczne dni twoje słońce i tanie godziny zwykle wskazują to samo popołudnie. Sprawdź tanie godziny w aplikacji swojego sprzedawcy. Chcesz je w SunMoment? Daj nam znać w aplikacji (Ustawienia → Pomoc i informacje → Opinie i pomoc).',
+      'Masz taryfę G12 lub G12w? Tańsze godziny różnią się u każdego operatora sieci. W Ustawienia → Prąd i cena wybierz swoją taryfę z nazwą operatora z rachunku (PGE, Tauron, Energa, Enea lub Stoen). Nie ma jej na liście albo godziny na rachunku są inne? Wpisz je tam przez „Wybierz tanie godziny samodzielnie”. Starszy licznik może przez cały rok trzymać czas zimowy: wtedy latem tanie godziny wypadają o godzinę później. Umowa dynamiczna w Holandii? Holenderskich cen godzinowych jeszcze nie ma w aplikacji. W słoneczne dni twoje słońce i tanie godziny zwykle wskazują to samo popołudnie. Sprawdź tanie godziny w aplikacji swojego sprzedawcy. Chcesz je w SunMoment? Daj nam znać w aplikacji (Ustawienia → Pomoc i informacje → Opinie i pomoc).',
       'Ceny godzinowe w Niemczech, Luksemburgu, Danii, Szwecji lub Norwegii? Na razie aplikacja ich już nie pokazuje: nie możemy już używać tych cen. Aplikacja planuje wtedy według twoich własnych tanich godzin albo jednej ceny. Własne tanie godziny ustawisz w Ustawienia → Prąd i cena. Ceny godzinowe sprawdzisz w aplikacji swojego sprzedawcy.',
       'Masz panele? Wtedy SunMoment planuje najpierw według twojego własnego słońca: w słoneczne godziny twój własny prąd jest najtańszy. Aplikacja sprzedawcy patrzy tylko na cenę. Dlatego SunMoment może podać inną godzinę.',
       'Przy cenach godzinowych SunMoment liczy z ceną giełdową. Sprzedawca dolicza do niej podatki i własną marżę. Dlatego kwoty w aplikacji sprzedawcy są wyższe. Najtańsza godzina często jest tą samą godziną, ale nie zawsze.',
@@ -2948,6 +3329,7 @@ const faqPl = <FaqItem>[
       'Trzy rzeczy się nie przenoszą, robisz je od nowa: zezwalasz na powiadomienia, przywracasz zakup i łączysz domowników. Po wczytaniu pliku aplikacja je dla ciebie wypisze.',
       'Wybrałeś „Używaj za darmo”? To się nie przenosi; na nowym telefonie to znowu jedno dotknięcie.',
       'Na Androidzie aplikacja może też sama robić kopię w wybranym przez ciebie folderze: Ustawienia → Aplikacja → Nowy telefon → „Automatyczna kopia zapasowa”. Na iPhonie i iPadzie twoje dane są w kopii zapasowej samego urządzenia (iCloud lub komputer), jeśli ją włączyłeś.',
+      'Masz połączony licznik lub falownik? Na starym telefonie włącz najpierw „Zabierz też klucze urządzeń (zaszyfrowane)”. Inaczej może trzeba będzie połączyć go ponownie na nowym telefonie.',
     ],
   ),
   (
@@ -2983,6 +3365,16 @@ const faqPl = <FaqItem>[
     ],
   ),
   (
+    'Moje panele dają za mało prądu',
+    [
+      'Patrz na kilka słonecznych dni razem, nie na jeden. Chmury, niskie zimowe słońce i śnieg zawsze oznaczają mniej prądu.',
+      'Porównaj wykres w aplikacji falownika z wcześniejszym słonecznym dniem o tej samej porze roku. Czy linia spada codziennie o tej samej godzinie? Wtedy na panele często pada cień, na przykład z drzewa, które urosło. Przycięcie może pomóc.',
+      'Linia jest na zerze w słoneczny dzień albo falownik zgłasza usterkę? Sprawdź w dokumentach od instalatora, co oznacza komunikat, i zadzwoń do instalatora. Panele działają 25 lat lub dłużej; falownik często trzeba wymienić po około 12 latach (Energy Saving Trust, grudzień 2026).',
+      'Brud? Deszcz zwykle zmywa pochylone panele do czysta (Energy Saving Trust, grudzień 2026). Na płaskim dachu albo tam, gdzie jest sucho i dużo pyłu, mycie może pomóc. Nie wchodź sam na dach: poproś fachowca.',
+      'Czy twoje panele są dobrze ustawione w aplikacji? Sprawdź moc, kierunek i cień w Ustawienia → Miejsce i panele → Panele i magazyn energii. Przy złym kierunku wygląda to tak, jakby panele dawały za mało.',
+    ],
+  ),
+  (
     'Nie wiem, ile mam paneli',
     [
       'Podczas konfiguracji wybierz „Nie wiem”. Aplikacja liczy wtedy z 10 panelami (2 dla zestawu balkonowego) i mówi, że plan jest szacunkiem.',
@@ -3000,7 +3392,33 @@ const faqPl = <FaqItem>[
       'Gdy aplikacja liczy z twoim magazynem, ekran Dziś pokazuje, które urządzenie może wieczorem pracować z magazynu i ile kWh twój magazyn da jeszcze na wieczór po słońcu. To szacunek.',
       'Masz stałe tanie godziny w nocy? Wtedy na ekranie Dziś, w „Więcej szczegółów”, aplikacja mówi, czy ładować magazyn tej nocy z sieci i mniej więcej ile kWh. Przy cenach zmieniających się co godzinę aplikacja nie daje tej rady.',
       'Znasz sprawność swojego magazynu (jest w karcie katalogowej)? Wpisz ją w Ustawienia → Miejsce i panele. W przeciwnym razie aplikacja liczy z wartością standardową.',
-      'Aplikacja nie odczytuje twojego magazynu i nim nie steruje.',
+      'Aplikacja nigdy nie steruje twoim magazynem. Odczytuje go tylko wtedy, gdy go połączysz: zobacz „Jak połączyć licznik, falownik lub baterię?”.',
+    ],
+  ),
+  (
+    'Jak połączyć licznik, falownik lub baterię?',
+    [
+      'Ustawienia → Miejsce i panele → „Połącz licznik lub falownik”. Połącz licznik, falownik, magazyn energii, ładowarkę auta albo pompę ciepła. Wtedy aplikacja pokaże, ile naprawdę teraz wytwarzasz i zużywasz. Aplikacja tylko odczytuje: większość marek w twoim własnym wifi, kilka przez internet z twoim własnym kluczem.',
+      'Brak połączenia? Bądź w domu, we własnym wifi, i miej otwartą aplikację. Sprawdź też, czy adres IP jest dobry. Znajdziesz go w routerze lub w aplikacji urządzenia.',
+      'iPhone: Czy aplikacja może używać sieci domowej? Włącz „Sieć lokalna”: Ustawienia → SunMoment.',
+      'Niektóre falowniki śpią w nocy i wtedy nie odpowiadają. Spróbuj ponownie w ciągu dnia.',
+      'Nie ma twojej marki? Jeśli używasz evcc albo Home Assistant, połącz raczej to: odczytują wiele innych marek.',
+      'Łączenie pozostaje bezpłatne, także po okresie próbnym. To nowość: nie każda marka została już sprawdzona z prawdziwym urządzeniem. Nie działa? Daj nam znać: Ustawienia → Pomoc i informacje → Opinie i pomoc.',
+    ],
+  ),
+  (
+    'Jak połączyć telefony w domu?',
+    [
+      'Ustawienia → Aplikacja → Domownicy → „Pokaż mój kod”. Wyślij ten kod na nowy telefon albo pozwól mu zeskanować kod QR. Ten telefon pokaże wtedy liczbę; dotknij tutaj tej samej liczby. Dopiero wtedy jest połączony.',
+      'Kod działa raz, przez 10 minut. Obok siebie? Zeskanuj ten kod drugim telefonem: Mam kod, potem Zeskanuj kod.',
+    ],
+  ),
+  (
+    'Jak dodać widżet do ekranu głównego?',
+    [
+      'Ustawienia → Aplikacja → „Dodaj SunMoment do ekranu głównego”. Nie działa? Przytrzymaj palec na ekranie głównym i wybierz Widżety → SunMoment.',
+      'iPhone: Przytrzymaj puste miejsce na ekranie początkowym. Potem dodaj widżet SunMoment.',
+      'Widzisz „Otwórz SunMoment, aby zobaczyć nowy plan”? Otwórz aplikację raz, a widżet znów będzie aktualny. Widżet należy do pełnej wersji.',
     ],
   ),
   (
@@ -3189,6 +3607,7 @@ const faqCs = <FaqItem>[
       'SunMoment funguje vedle ní, bez přihlašování. Aplikace střídače ukazuje, co se stalo; SunMoment vám řekne, co dělat teď: kdy pustit pračku, myčku a sušičku a na co nastavit časovač.',
       'Ukazuje aplikace střídače jiné kWh než SunMoment? To je v pořádku. Střídač měří, co vaše panely daly. SunMoment odhaduje dopředu, podle předpovědi počasí a vašich panelů.',
       'Chcete, aby odhad lépe seděl? Viz „Předpověď nevyšla“.',
+      'Chcete v SunMoment vidět, kolik teď vaše panely dávají? Propojte střídač nebo elektroměr: viz „Jak propojím elektroměr, střídač nebo baterii?“.',
     ],
   ),
   (
@@ -3228,6 +3647,7 @@ const faqCs = <FaqItem>[
       'Tři věci se nepřenesou, ty uděláte znovu: povolit oznámení, obnovit nákup a propojit domácnost. Po načtení souboru vám je aplikace vypíše.',
       'Zvolili jste „Používat zdarma“? To se nepřenese; na novém telefonu je to zase jedno klepnutí.',
       'Na Androidu může aplikace také sama dělat kopii do složky, kterou si vyberete: Nastavení → Aplikace → Nový telefon → „Automatická záloha“. Na iPhonu a iPadu jsou vaše data v záloze samotného zařízení (iCloud nebo váš počítač), pokud ji máte zapnutou.',
+      'Máte propojený elektroměr nebo střídač? Na starém telefonu nejdřív zapněte „Vzít s sebou i klíče zařízení (zašifrované)“. Jinak ho možná budete muset na novém telefonu propojit znovu.',
     ],
   ),
   (
@@ -3263,6 +3683,16 @@ const faqCs = <FaqItem>[
     ],
   ),
   (
+    'Moje panely vyrábějí málo',
+    [
+      'Podívejte se na několik slunečných dnů najednou, ne na jeden. Mraky, nízké zimní slunce a sníh vždy znamenají méně elektřiny.',
+      'Porovnejte graf v aplikaci střídače s dřívějším slunečným dnem ve stejném ročním období. Klesá křivka každý den ve stejnou hodinu? Pak na panely často padá stín, třeba ze stromu, který vyrostl. Prořezání může pomoci.',
+      'Je křivka za slunečného dne na nule nebo střídač hlásí poruchu? Najděte v dokumentech od montážní firmy, co hlášení znamená, a zavolejte jí. Panely vydrží 25 let i déle; střídač je často potřeba vyměnit asi po 12 letech (Energy Saving Trust, prosinec 2026).',
+      'Špína? Šikmé panely většinou umyje déšť (Energy Saving Trust, prosinec 2026). Na ploché střeše nebo tam, kde je sucho a prašno, může čištění pomoci. Nelezte na střechu sami: požádejte odborníka.',
+      'Máte panely v aplikaci zadané správně? Zkontrolujte výkon, směr a stín v Nastavení → Místo a panely → Panely a baterie. Se špatným směrem to vypadá, že panely vyrábějí málo.',
+    ],
+  ),
+  (
     'Nevím, kolik mám panelů',
     [
       'Při nastavení zvolte „Nevím“. Aplikace pak počítá s 10 panely (u balkonové elektrárny se 2) a řekne, že plán je odhad.',
@@ -3280,7 +3710,33 @@ const faqCs = <FaqItem>[
       'Když aplikace počítá s vaší baterií, obrazovka Dnes ukazuje, který spotřebič může večer běžet z baterie a kolik kWh vaše baterie po slunci ještě dá na večer. Je to odhad.',
       'Máte pevné levné hodiny v noci? Pak aplikace na obrazovce Dnes v části „Další podrobnosti“ řekne, jestli dnes v noci nabít baterii ze sítě, a zhruba kolik kWh. Při cenách, které se mění každou hodinu, aplikace tuto radu nedává.',
       'Znáte účinnost své baterie (je v technickém listu)? Zadejte ji v Nastavení → Místo a panely. Jinak aplikace počítá se standardní hodnotou.',
-      'Aplikace baterii nečte a neovládá.',
+      'Aplikace vaši baterii nikdy neovládá. Čte ji jen tehdy, když ji propojíte: viz „Jak propojím elektroměr, střídač nebo baterii?“.',
+    ],
+  ),
+  (
+    'Jak propojím elektroměr, střídač nebo baterii?',
+    [
+      'Nastavení → Místo a panely → „Propojit elektroměr nebo střídač“. Propojte elektroměr, střídač, baterii, nabíječku auta nebo tepelné čerpadlo. Pak aplikace ukáže, kolik teď opravdu vyrábíte a spotřebováváte. Aplikace jen čte: většinu značek ve vaší vlastní wifi, několik přes internet s vaším vlastním klíčem.',
+      'Žádné spojení? Buďte doma na vlastní wifi a mějte aplikaci otevřenou. Zkontrolujte také, zda je IP adresa správná. Najdete ji v routeru nebo v aplikaci zařízení.',
+      'iPhone: Smí aplikace používat vaši domácí síť? Zapněte Místní síť v Nastavení → SunMoment.',
+      'Některé střídače v noci spí a neodpovídají. Zkuste to znovu přes den.',
+      'Vaše značka tu není? Pokud používáte evcc nebo Home Assistant, propojte raději to: čtou mnoho dalších značek.',
+      'Propojení zůstává zdarma, i po zkušební době. Je to novinka: ne každá značka už byla vyzkoušena se skutečným zařízením. Nefunguje to? Dejte nám vědět: Nastavení → Pomoc a informace → Zpětná vazba a pomoc.',
+    ],
+  ),
+  (
+    'Jak propojím telefony v domácnosti?',
+    [
+      'Nastavení → Aplikace → Domácnost → „Zobrazit můj kód“. Pošlete tento kód do nového telefonu nebo ho nechte naskenovat QR kód. Ten telefon pak ukáže číslo; klepněte zde na stejné číslo. Teprve potom je propojen.',
+      'Kód funguje jednou, 10 minut. Jste vedle sebe? Naskenujte tento kód druhým telefonem: Mám kód, pak Naskenovat kód.',
+    ],
+  ),
+  (
+    'Jak dostanu widget na plochu?',
+    [
+      'Nastavení → Aplikace → „Dejte si SunMoment na plochu“. Nefunguje to? Podržte prst na ploše a zvolte Widgety → SunMoment.',
+      'iPhone: Podržte prst na prázdném místě plochy. Pak přidejte widget SunMoment.',
+      'Stojí tam „Pro nový plán otevřete SunMoment“? Otevřete jednou aplikaci a widget bude zase aktuální. Widget patří k plné verzi.',
     ],
   ),
   (
@@ -3410,9 +3866,9 @@ const faqHu = <FaqItem>[
     ],
   ),
   (
-    'Hollandia: Mennyit spórol, amíg még szaldóelszámolásom van?',
+    'Hollandia: Mennyit spórol, amíg még szaldós elszámolásom van?',
     [
-      'Hollandiában a szaldóelszámolás (salderen) 2027. január 1-jén megszűnik. Amíg tart, a hálózatba visszatáplált áramot levonják abból, amit a hálózatból vételezel. Ilyenkor az, hogy mikor mennek a gépeid, alig változtat a számládon.',
+      'Hollandiában a szaldós elszámolás (salderen) 2027. január 1-jén megszűnik. Amíg tart, a hálózatba visszatáplált áramot levonják abból, amit a hálózatból vételezel. Ilyenkor az, hogy mikor mennek a gépeid, alig változtat a számládon.',
       'Fizetsz visszatáplálási díjat? Akkor minden saját magad által elhasznált kWh-val megspórolod ezt a költséget. Add meg itt: Beállítások → Áram és ár.',
       '2027. január 1-jétől a saját magad által elhasznált áram többet ér, mint a visszatáplált. Akkor számít, hogy a nap melyik szakában mennek a gépeid.',
     ],
@@ -3469,6 +3925,7 @@ const faqHu = <FaqItem>[
       'A SunMoment mellette működik, bejelentkezés nélkül. Az inverter appja azt mutatja, mi történt; a SunMoment azt mondja meg, mit tegyél most: mikor indítsd a mosógépet, a mosogatógépet és a szárítót, és mire állítsd az időzítőt.',
       'Az inverter appja más kWh-t mutat, mint a SunMoment? Ez így rendben van. Az invertered azt méri, mit adtak a paneleid. A SunMoment előre becsül, az időjárás-előrejelzés és a paneleid alapján.',
       'Szeretnéd, ha a becslés jobban stimmelne? Lásd: „Az előrejelzés nem stimmelt”.',
+      'Szeretnéd a SunMomentben látni, mennyit adnak most a paneljeid? Csatlakoztasd az inverteredet vagy a mérődet: lásd „Hogyan csatlakoztatom a mérőmet, az inverteremet vagy az akkumulátoromat?”.',
     ],
   ),
   (
@@ -3508,6 +3965,7 @@ const faqHu = <FaqItem>[
       'Három dolog nem jön át, ezeket újra elvégzed: az értesítések engedélyezése, a vásárlás visszaállítása és a háztartás összekapcsolása. A fájl beolvasása után az app felsorolja neked őket.',
       'Az „Ingyenes használat” lehetőséget választottad? Az nem jön át; az új telefonon ez megint egy koppintás.',
       'Androidon az app magától is készíthet másolatot egy általad választott mappába: Beállítások → App → Új telefon → „Automatikus biztonsági mentés”. iPhone-on és iPaden az adataid a készülék saját biztonsági mentésében vannak (iCloud vagy a számítógéped), ha be van kapcsolva.',
+      'Csatlakoztattál mérőt vagy invertert? A régi telefonon előbb kapcsold be ezt: „Az eszközkulcsok is jöjjenek (titkosítva)”. Különben lehet, hogy az új telefonon újra csatlakoztatnod kell.',
     ],
   ),
   (
@@ -3543,6 +4001,16 @@ const faqHu = <FaqItem>[
     ],
   ),
   (
+    'Túl keveset termelnek a paneleim',
+    [
+      'Nézz meg több napos napot együtt, ne csak egyet. A felhők, az alacsony téli nap és a hó mindig kevesebb áramot jelent.',
+      'Hasonlítsd össze az inverter appjának görbéjét egy korábbi napos nappal ugyanabból az évszakból. Minden nap ugyanabban az órában esik a vonal? Akkor gyakran árnyék vetül a panelekre, például egy megnőtt fáról. A visszavágás segíthet.',
+      'Napos napon nullán áll a vonal, vagy hibát jelez az inverter? Nézd meg a kivitelező papírjaiban, mit jelent az üzenet, és hívd fel a kivitelezőt. A panelek 25 évig vagy tovább is működnek; az invertert gyakran körülbelül 12 év után cserélni kell (Energy Saving Trust, 2026. december).',
+      'Kosz? A ferde paneleket az eső általában tisztára mossa (Energy Saving Trust, 2026. december). Lapostetőn, vagy ahol száraz és poros a levegő, a tisztítás segíthet. Ne menj fel magad a tetőre: kérj meg egy szakembert.',
+      'Jól vannak megadva a paneleid az appban? Ellenőrizd a teljesítményt, az irányt és az árnyékot itt: Beállítások → Hely és panelek → Panelek és akku. Rossz iránnyal úgy tűnik, mintha a panelek túl keveset termelnének.',
+    ],
+  ),
+  (
     'Nem tudom, hány panelem van',
     [
       'A beállításnál válaszd a „Nem tudom” lehetőséget. Az app ekkor 10 panellel számol (erkélyes napelemnél 2-vel), és jelzi, hogy a terv becslés.',
@@ -3560,7 +4028,33 @@ const faqHu = <FaqItem>[
       'Ha az app számol az akkumulátoroddal, a Ma képernyő mutatja, melyik gép mehet este az akkumulátorról, és hány kWh-t ad még az akkumulátorod estére a nap után. Ez becslés.',
       'Vannak fix olcsó óráid éjjel? Akkor az app a Ma képernyőn, a „További részletek” alatt megmondja, töltsd-e ma éjjel a hálózatról az akkumulátort, és nagyjából hány kWh-t. Óránként változó áraknál az app nem ad ilyen tanácsot.',
       'Tudod az akkumulátorod hatásfokát (az adatlapon szerepel)? Add meg itt: Beállítások → Hely és panelek. Különben az app egy alapértékkel számol.',
-      'Az app nem olvassa le és nem vezérli az akkumulátorodat.',
+      'Az app soha nem vezérli az akkumulátorodat. Csak akkor olvassa le, ha csatlakoztatod: lásd „Hogyan csatlakoztatom a mérőmet, az inverteremet vagy az akkumulátoromat?”.',
+    ],
+  ),
+  (
+    'Hogyan csatlakoztatom a mérőmet, az inverteremet vagy az akkumulátoromat?',
+    [
+      'Beállítások → Hely és panelek → „Mérő vagy inverter csatlakoztatása”. Csatlakoztasd a mérődet, inverteredet, akkumulátorodat, autótöltődet vagy hőszivattyúdat. Akkor az app megmutatja, mennyit termelsz és fogyasztasz most valójában. Az app csak olvas: a legtöbb márkát a saját wifidben, néhányat interneten át a saját kulcsoddal.',
+      'Nincs kapcsolat? Legyél otthon a saját wifiden, és tartsd nyitva az appot. Nézd meg azt is, hogy jó-e az IP-cím. A routerben vagy az eszköz appjában találod.',
+      'iPhone: Használhatja az app az otthoni hálózatot? Kapcsold be a Helyi hálózat lehetőséget: Beállítások → SunMoment.',
+      'Egyes inverterek éjjel alszanak, és akkor nem válaszolnak. Próbáld újra napközben.',
+      'Nincs itt a márkád? Ha evcc-t vagy Home Assistantot használsz, inkább azt kapcsold össze: sok más márkát olvasnak.',
+      'A csatlakoztatás a próbaidő után is ingyenes marad. Új funkció: még nem minden márkát próbáltunk ki valódi eszközzel. Nem működik? Jelezd nekünk itt: Beállítások → Súgó és információ → Visszajelzés és súgó.',
+    ],
+  ),
+  (
+    'Hogyan kapcsolom össze az otthoni telefonokat?',
+    [
+      'Beállítások → App → Háztartás → „Kódom megjelenítése”. Küldd el ezt a kódot az új telefonra, vagy olvastasd be vele a QR-kódot. Az a telefon ezután egy számot mutat; koppints itt ugyanarra a számra. Csak ekkor lesz összekapcsolva.',
+      'A kód egyszer működik, 10 percig. Egymás mellett vagytok? Olvasd be ezt a kódot a másik telefonnal: Van kódom, majd Kód beolvasása.',
+    ],
+  ),
+  (
+    'Hogyan teszem a widgetet a kezdőképernyőre?',
+    [
+      'Beállítások → App → „Tedd a SunMomentet a kezdőképernyőre”. Nem működik? Tartsd lenyomva a kezdőképernyőt, és válaszd: Widgetek → SunMoment.',
+      'iPhone: Tartsd megérintve a Főképernyő egy üres részét. Utána add hozzá a SunMoment-widgetet.',
+      'Ezt látod: „Nyisd meg a SunMomentet az új tervért”? Nyisd meg egyszer az appot, és a widget újra friss lesz. A widget a teljes verzió része.',
     ],
   ),
   (
@@ -3749,6 +4243,7 @@ const faqIt = <FaqItem>[
       'SunMoment funziona accanto, senza login. L’app dell’inverter mostra che cosa è successo; SunMoment ti dice che cosa fare adesso: quando avviare la lavatrice, la lavastoviglie e l’asciugatrice, e su che cosa impostare il timer.',
       'L’app dell’inverter mostra altri kWh rispetto a SunMoment? È giusto così. L’inverter misura quello che i tuoi pannelli hanno dato. SunMoment stima in anticipo, in base alle previsioni del tempo e ai tuoi pannelli.',
       'Vuoi che la stima sia più precisa? Vedi «La previsione era sbagliata».',
+      'Vuoi vedere in SunMoment quanto danno adesso i tuoi pannelli? Collega l’inverter o il contatore: vedi «Come collego il contatore, l’inverter o la batteria?».',
     ],
   ),
   (
@@ -3788,6 +4283,7 @@ const faqIt = <FaqItem>[
       'Tre cose non vengono trasferite, le rifai: consentire le notifiche, ripristinare l’acquisto e collegare la tua famiglia. Dopo la lettura del file, l’app te le elenca.',
       'Avevi scelto «Usa gratis»? Non viene trasferito; sul nuovo telefono è di nuovo un tocco.',
       'Su Android l’app può anche fare da sola una copia in una cartella che scegli tu: Impostazioni → App → Nuovo telefono → «Backup automatico». Su iPhone e iPad i tuoi dati sono nel backup del dispositivo stesso (iCloud o il tuo computer), se lo hai attivato.',
+      'Hai collegato un contatore o un inverter? Sul vecchio telefono attiva prima «Porta anche le chiavi dei dispositivi (cifrate)». Altrimenti potresti doverlo collegare di nuovo sul nuovo telefono.',
     ],
   ),
   (
@@ -3823,6 +4319,16 @@ const faqIt = <FaqItem>[
     ],
   ),
   (
+    'I miei pannelli producono poco',
+    [
+      'Guarda alcune giornate di sole insieme, non una sola. Le nuvole, il sole basso dell’inverno e la neve danno sempre meno elettricità.',
+      'Confronta il grafico nell’app del tuo inverter con una giornata di sole precedente della stessa stagione. La linea scende ogni giorno alla stessa ora? Allora spesso c’è ombra sui pannelli, per esempio di un albero che è cresciuto. Potarlo può aiutare.',
+      'La linea è a zero in una giornata di sole, o l’inverter segnala un guasto? Cerca nei documenti del tuo installatore cosa significa il messaggio e chiama l’installatore. I pannelli durano 25 anni o più; un inverter va spesso sostituito dopo circa 12 anni (Energy Saving Trust, dicembre 2026).',
+      'Sporco? Di solito la pioggia pulisce i pannelli inclinati (Energy Saving Trust, dicembre 2026). Su un tetto piano, o dove è secco e polveroso, una pulizia può aiutare. Non salire sul tetto da solo: chiedi a un professionista.',
+      'I tuoi pannelli sono giusti nell’app? Controlla potenza, orientamento e ombra in Impostazioni → Luogo e pannelli → Pannelli e batteria. Con un orientamento sbagliato sembra che i pannelli producano poco.',
+    ],
+  ),
+  (
     'Non so quanti pannelli ho',
     [
       'Durante la configurazione scegli «Non lo so». L’app conta allora con 10 pannelli (2 per un kit da balcone) e dice che il piano è una stima.',
@@ -3840,7 +4346,33 @@ const faqIt = <FaqItem>[
       'Quando l’app conta con la tua batteria, Oggi mostra quale elettrodomestico può funzionare la sera con la batteria, e quanti kWh la tua batteria dà ancora per la sera dopo il sole. È una stima.',
       'Hai ore economiche fisse di notte? Allora l’app dice in Oggi, sotto «Più dettagli», se caricare la batteria dalla rete stanotte, e circa quanti kWh. Con prezzi che cambiano ogni ora, l’app non dà questo consiglio.',
       'Conosci il rendimento della tua batteria (è sulla scheda tecnica)? Inseriscilo in Impostazioni → Luogo e pannelli. Altrimenti l’app usa un valore standard.',
-      'L’app non legge la tua batteria e non la comanda.',
+      'L’app non comanda mai la tua batteria. La legge solo se la colleghi: vedi «Come collego il contatore, l’inverter o la batteria?».',
+    ],
+  ),
+  (
+    'Come collego il contatore, l’inverter o la batteria?',
+    [
+      'Impostazioni → Luogo e pannelli → «Collega il contatore o l’inverter». Collega contatore, inverter, batteria, wallbox o pompa di calore. Allora l’app mostra quanto produci e consumi davvero adesso. L’app legge soltanto: la maggior parte delle marche nella tua rete Wi-Fi, alcune via internet con la tua chiave.',
+      'Nessuna connessione? Devi essere a casa, sulla tua rete Wi-Fi, con l’app aperta. Controlla anche che l’indirizzo IP sia giusto. Lo trovi nel router o nell’app del dispositivo.',
+      'iPhone: L’app può usare la tua rete di casa? Attiva Rete locale in Impostazioni → SunMoment.',
+      'Alcuni inverter di notte dormono e non rispondono. Riprova di giorno.',
+      'La tua marca non c’è? Se usi evcc o Home Assistant, collega piuttosto quello: leggono molte altre marche.',
+      'Il collegamento resta gratis, anche dopo la prova. È una novità: non tutte le marche sono già state provate con un dispositivo vero. Non funziona? Faccelo sapere da Impostazioni → Aiuto e info → Feedback e aiuto.',
+    ],
+  ),
+  (
+    'Come collego i telefoni di casa?',
+    [
+      'Impostazioni → App → Famiglia → «Mostra il mio codice». Invia questo codice al nuovo telefono o fagli scansionare il codice QR. Quel telefono mostrerà un numero; tocca qui lo stesso numero. Solo allora è collegato.',
+      'Il codice funziona una volta, per 10 minuti. Siete insieme? Scansiona questo codice con l’altro telefono: Ho un codice, poi Scansiona il codice.',
+    ],
+  ),
+  (
+    'Come metto il widget nella schermata Home?',
+    [
+      'Impostazioni → App → «Aggiungi SunMoment alla schermata Home». Non funziona? Tieni premuto sulla schermata Home e scegli Widget → SunMoment.',
+      'iPhone: Tieni premuto un punto vuoto della schermata Home. Poi aggiungi il widget di SunMoment.',
+      'C’è scritto «Apri SunMoment per un nuovo piano»? Apri l’app una volta e il widget è di nuovo aggiornato. Il widget fa parte della versione completa.',
     ],
   ),
   (
@@ -4029,6 +4561,7 @@ const faqEs = <FaqItem>[
       'SunMoment funciona a su lado, sin iniciar sesión. La app de tu inversor muestra lo que pasó; SunMoment te dice qué hacer ahora: cuándo poner la lavadora, el lavavajillas y la secadora, y cómo programarlos.',
       '¿La app de tu inversor muestra otros kWh que SunMoment? Es correcto. Tu inversor mide lo que dieron tus placas. SunMoment estima de antemano, a partir de la previsión del tiempo y de tus placas.',
       '¿Quieres que la estimación se ajuste mejor? Mira «La previsión falló».',
+      '¿Quieres ver en SunMoment lo que dan tus placas ahora mismo? Conecta tu inversor o tu contador: mira «¿Cómo conecto mi contador, inversor o batería?».',
     ],
   ),
   (
@@ -4065,9 +4598,10 @@ const faqEs = <FaqItem>[
     [
       'En tu teléfono antiguo: Ajustes → App → Teléfono nuevo. Creas un archivo con tus ajustes y tu registro. Envíatelo a ti mismo.',
       'En tu teléfono nuevo: abre el archivo en el mismo sitio de la app.',
-      'Tres cosas no se pasan, las vuelves a hacer: permitir las notificaciones, restaurar tu compra y vincular tu hogar. Después de leer el archivo, la app te las enumera.',
+      'Tres cosas no se pasan, las vuelves a hacer: permitir las notificaciones, restaurar tu compra y conectar tu hogar. Después de leer el archivo, la app te las enumera.',
       '¿Elegiste «Usar gratis»? Eso no se pasa; en el teléfono nuevo vuelve a ser un toque.',
       'En Android, la app también puede hacer sola una copia en una carpeta que tú elijas: Ajustes → App → Teléfono nuevo → «Copia de seguridad automática». En iPhone y iPad, tus datos están en la copia de seguridad del propio dispositivo (iCloud o tu ordenador), si la tienes activada.',
+      '¿Has conectado un contador o un inversor? En el teléfono antiguo activa primero «Llevar también las claves de los aparatos (cifradas)». Si no, quizá tengas que conectarlo otra vez en el teléfono nuevo.',
     ],
   ),
   (
@@ -4103,6 +4637,16 @@ const faqEs = <FaqItem>[
     ],
   ),
   (
+    'Mis placas producen poco',
+    [
+      'Mira varios días de sol juntos, no uno solo. Las nubes, el sol bajo del invierno y la nieve siempre dan menos luz.',
+      'Compara la gráfica de la app de tu inversor con un día de sol anterior de la misma estación. ¿La línea baja cada día a la misma hora? Entonces suele haber sombra en las placas, por ejemplo de un árbol que ha crecido. Podarlo puede ayudar.',
+      '¿La línea está a cero en un día de sol, o el inversor avisa de un fallo? Busca en los papeles de tu instalador qué significa el aviso y llama al instalador. Las placas duran 25 años o más; un inversor suele necesitar cambio a los 12 años, más o menos (Energy Saving Trust, diciembre de 2026).',
+      '¿Suciedad? La lluvia suele limpiar las placas inclinadas (Energy Saving Trust, diciembre de 2026). En un tejado plano, o donde hay sequedad y polvo, limpiarlas puede ayudar. No subas tú al tejado: pídeselo a un profesional.',
+      '¿Están bien tus placas en la app? Comprueba la potencia, la orientación y la sombra en Ajustes → Lugar y placas → Placas y batería. Con una orientación equivocada parece que tus placas producen poco.',
+    ],
+  ),
+  (
     'No sé cuántas placas tengo',
     [
       'Elige «No lo sé» durante la configuración. La app calcula entonces con 10 placas (2 para un kit de balcón) y dice que el plan es una estimación.',
@@ -4120,7 +4664,33 @@ const faqEs = <FaqItem>[
       'Cuando la app cuenta con tu batería, Hoy muestra qué aparato puede funcionar por la noche con la batería, y cuántos kWh da todavía tu batería para la noche después del sol. Es una estimación.',
       '¿Tienes horas baratas fijas por la noche? Entonces la app dice en Hoy, en «Más detalles», si conviene cargar la batería de la red esta noche, y unos cuántos kWh. Con precios que cambian cada hora, la app no da ese consejo.',
       '¿Sabes el rendimiento de tu batería (está en la ficha técnica)? Introdúcelo en Ajustes → Lugar y placas. Si no, la app usa un valor estándar.',
-      'La app no lee tu batería ni la controla.',
+      'La app nunca controla tu batería. Solo la lee si la conectas: mira «¿Cómo conecto mi contador, inversor o batería?».',
+    ],
+  ),
+  (
+    '¿Cómo conecto mi contador, inversor o batería?',
+    [
+      'Ajustes → Lugar y placas → «Conecta tu contador o inversor». Conecta tu contador, inversor, batería, cargador del coche o bomba de calor. Entonces la app muestra lo que de verdad generas y usas ahora. La app solo lee: la mayoría de las marcas en tu propio wifi, unas pocas por internet con tu propia clave.',
+      '¿No hay conexión? Tienes que estar en casa, en tu propio wifi y con la app abierta. Comprueba también que la dirección IP es correcta. La encuentras en tu router o en la app del aparato.',
+      'iPhone: ¿Puede la app usar tu red de casa? Activa Red local en Ajustes → SunMoment.',
+      'Algunos inversores duermen por la noche y no responden. Vuelve a probar durante el día.',
+      '¿No está tu marca? Si usas evcc o Home Assistant, conecta mejor eso: leen muchas otras marcas.',
+      'Conectar sigue siendo gratis, también después de la prueba. Es nuevo: todavía no se han probado todas las marcas con un aparato real. ¿No funciona? Avísanos en Ajustes → Ayuda e información → Comentarios y ayuda.',
+    ],
+  ),
+  (
+    '¿Cómo conecto los teléfonos de mi casa?',
+    [
+      'Ajustes → App → Hogar → «Mostrar mi código». Envía este código al teléfono nuevo o deja que escanee el código QR. Ese teléfono mostrará un número; toca aquí el mismo número. Solo entonces queda conectado.',
+      'El código funciona una vez, durante 10 minutos. ¿Tienes al lado el otro teléfono? Escanea este código con él: toca «Tengo un código» y luego «Escanear el código».',
+    ],
+  ),
+  (
+    '¿Cómo pongo el widget en la pantalla de inicio?',
+    [
+      'Ajustes → App → «Añade SunMoment a tu pantalla de inicio». ¿No funciona? Mantén pulsada la pantalla de inicio y elige Widgets → SunMoment.',
+      'iPhone: Mantén pulsado un espacio vacío de la pantalla de inicio. Después añade el widget de SunMoment.',
+      '¿Pone «Abre SunMoment para un plan nuevo»? Abre la app una vez y el widget vuelve a estar al día. El widget forma parte de la versión completa.',
     ],
   ),
   (
@@ -4309,6 +4879,7 @@ const faqPt = <FaqItem>[
       'O SunMoment funciona ao lado dela, sem início de sessão. A app do inversor mostra o que aconteceu; o SunMoment diz-lhe o que fazer agora: quando ligar a máquina de lavar roupa, a máquina de lavar loiça e a máquina de secar, e para quando definir o temporizador.',
       'A app do inversor mostra outros kWh do que o SunMoment? Está certo. O inversor mede o que os seus painéis deram. O SunMoment estima antecipadamente, com base na previsão do tempo e nos seus painéis.',
       'Quer que a estimativa acerte melhor? Veja «A previsão estava errada».',
+      'Quer ver no SunMoment o que os seus painéis dão neste momento? Ligue o inversor ou o contador: veja «Como ligo o contador, o inversor ou a bateria?».',
     ],
   ),
   (
@@ -4348,6 +4919,7 @@ const faqPt = <FaqItem>[
       'Três coisas não passam, volta a fazê-las: permitir notificações, recuperar a compra e ligar a sua família. Depois de ler o ficheiro, a app enumera-as.',
       'Escolheu «Usar gratuitamente»? Isso não passa; no telemóvel novo é outra vez um toque.',
       'No Android, a app também pode fazer sozinha uma cópia numa pasta à sua escolha: Definições → App → Telemóvel novo → «Cópia de segurança automática». No iPhone e no iPad, os seus dados estão na cópia de segurança do próprio aparelho (iCloud ou o seu computador), se a tiver ativada.',
+      'Ligou um contador ou um inversor? No telemóvel antigo, ative primeiro «Levar também as chaves dos aparelhos (encriptadas)». Senão, pode ter de o ligar de novo no telemóvel novo.',
     ],
   ),
   (
@@ -4383,6 +4955,16 @@ const faqPt = <FaqItem>[
     ],
   ),
   (
+    'Os meus painéis produzem pouco',
+    [
+      'Veja alguns dias de sol em conjunto, não apenas um. Nuvens, o sol baixo do inverno e neve dão sempre menos eletricidade.',
+      'Compare o gráfico na app do seu inversor com um dia de sol anterior da mesma estação. A linha desce todos os dias à mesma hora? Então há muitas vezes sombra nos painéis, por exemplo de uma árvore que cresceu. Podá-la pode ajudar.',
+      'A linha está a zero num dia de sol, ou o inversor indica uma avaria? Procure nos documentos do seu instalador o que significa a mensagem e telefone ao instalador. Os painéis duram 25 anos ou mais; um inversor precisa muitas vezes de ser substituído ao fim de cerca de 12 anos (Energy Saving Trust, dezembro de 2026).',
+      'Sujidade? A chuva costuma limpar os painéis inclinados (Energy Saving Trust, dezembro de 2026). Num telhado plano, ou onde é seco e poeirento, uma limpeza pode ajudar. Não suba ao telhado: peça a um profissional.',
+      'Os seus painéis estão certos na app? Verifique a potência, a orientação e a sombra em Definições → Local e painéis → Painéis e bateria. Com uma orientação errada, parece que os painéis produzem pouco.',
+    ],
+  ),
+  (
     'Não sei quantos painéis tenho',
     [
       'Escolha «Não sei» durante a configuração. A app conta então com 10 painéis (2 para um kit de varanda) e diz que o plano é uma estimativa.',
@@ -4400,7 +4982,33 @@ const faqPt = <FaqItem>[
       'Quando a app conta com a sua bateria, Hoje mostra que aparelho pode funcionar à noite com a bateria, e quantos kWh a sua bateria ainda dá para a noite depois do sol. É uma estimativa.',
       'Tem horas baratas fixas durante a noite? Então a app diz em Hoje, em «Mais detalhes», se deve carregar a bateria da rede esta noite, e mais ou menos quantos kWh. Com preços que mudam de hora a hora, a app não dá esse conselho.',
       'Sabe o rendimento da sua bateria (está na ficha técnica)? Introduza-o em Definições → Local e painéis. Caso contrário, a app usa um valor padrão.',
-      'A app não lê a sua bateria nem a controla.',
+      'A app nunca controla a sua bateria. Só a lê se a ligar: veja «Como ligo o contador, o inversor ou a bateria?».',
+    ],
+  ),
+  (
+    'Como ligo o contador, o inversor ou a bateria?',
+    [
+      'Definições → Local e painéis → «Ligar o contador ou o inversor». Ligue o seu contador, inversor, bateria, carregador do carro ou bomba de calor. Então a app mostra o que está mesmo a produzir e a gastar agora. A app só lê: a maioria das marcas na sua rede Wi-Fi, algumas pela internet com a sua própria chave.',
+      'Sem ligação? Tem de estar em casa, na sua rede Wi-Fi, com a app aberta. Verifique também se o endereço IP está certo. Encontra-o no router ou na app do aparelho.',
+      'iPhone: A app pode usar a sua rede de casa? Ative Rede local em Definições → SunMoment.',
+      'Alguns inversores dormem de noite e não respondem. Tente outra vez durante o dia.',
+      'A sua marca não está na lista? Se usa o evcc ou o Home Assistant, ligue antes esse: leem muitas outras marcas.',
+      'Ligar continua a ser gratuito, também depois do período experimental. É novo: ainda nem todas as marcas foram testadas com um aparelho real. Não funciona? Diga-nos em Definições → Ajuda e informação → Feedback e ajuda.',
+    ],
+  ),
+  (
+    'Como ligo os telemóveis da minha casa?',
+    [
+      'Definições → App → Família → «Mostrar o meu código». Envie este código para o telemóvel novo ou deixe-o ler o código QR. Esse telemóvel mostra então um número; toque aqui no mesmo número. Só então fica ligado.',
+      'O código funciona uma vez, durante 10 minutos. Estão lado a lado? Leia este código com o outro telemóvel: Tenho um código, depois Ler o código.',
+    ],
+  ),
+  (
+    'Como ponho o widget no ecrã principal?',
+    [
+      'Definições → App → «Ponha o SunMoment no ecrã principal». Não funciona? Toque sem soltar no ecrã principal e escolha Widgets → SunMoment.',
+      'iPhone: Mantenha premido um espaço vazio no ecrã principal. Depois adicione o widget do SunMoment.',
+      'Aparece «Abra o SunMoment para um novo plano»? Abra a app uma vez e o widget fica de novo atualizado. O widget faz parte da versão completa.',
     ],
   ),
   (
@@ -4589,6 +5197,7 @@ const faqEl = <FaqItem>[
       'Το SunMoment δουλεύει δίπλα της, χωρίς σύνδεση σε λογαριασμό. Η εφαρμογή του μετατροπέα δείχνει τι έγινε· το SunMoment σού λέει τι να κάνεις τώρα: πότε να βάλεις το πλυντήριο ρούχων, το πλυντήριο πιάτων και το στεγνωτήριο, και σε τι να ρυθμίσεις τον χρονοδιακόπτη.',
       'Η εφαρμογή του μετατροπέα δείχνει άλλες kWh από το SunMoment; Σωστά. Ο μετατροπέας μετράει τι έδωσαν τα πάνελ σου. Το SunMoment εκτιμά από πριν, με βάση την πρόγνωση του καιρού και τα πάνελ σου.',
       'Θέλεις η εκτίμηση να ταιριάζει καλύτερα; Δες «Η πρόγνωση έπεσε έξω».',
+      'Θέλεις να βλέπεις στο SunMoment τι δίνουν τώρα τα πάνελ σου; Σύνδεσε τον μετατροπέα ή τον μετρητή: δες «Πώς συνδέω τον μετρητή, τον μετατροπέα ή την μπαταρία μου;».',
     ],
   ),
   (
@@ -4604,7 +5213,7 @@ const faqEl = <FaqItem>[
     'Η εφαρμογή ενέργειάς μου δείχνει άλλες ώρες ή τιμές',
     [
       'Δυναμικό συμβόλαιο στην Ολλανδία; Οι ολλανδικές ωριαίες τιμές δεν είναι ακόμα στην εφαρμογή. Τις ηλιόλουστες μέρες, ο ήλιος σου και οι φθηνές ώρες συνήθως πέφτουν στο ίδιο απόγευμα. Δες τις φθηνές ώρες στην εφαρμογή του προμηθευτή σου. Τις θέλεις στο SunMoment; Πες μας το στην εφαρμογή (Ρυθμίσεις → Βοήθεια και πληροφορίες → Σχόλια και βοήθεια).',
-      'Είχες ωριαίες τιμές στη Γερμανία, το Λουξεμβούργο, τη Δανία, τη Σουηδία ή τη Νορβηγία; Προς το παρόν η εφαρμογή δεν τις δείχνει πια: δεν επιτρέπεται πια να χρησιμοποιούμε αυτές τις τιμές. Τότε η εφαρμογή προγραμματίζει με τις δικές σου φθηνές ώρες ή με μία τιμή. Τις δικές σου φθηνές ώρες τις ορίζεις στο Ρυθμίσεις → Ρεύμα και τιμή. Για τις ωριαίες τιμές, κοίτα στην εφαρμογή του παρόχου σου.',
+      'Είχες ωριαίες τιμές στη Γερμανία, το Λουξεμβούργο, τη Δανία, τη Σουηδία ή τη Νορβηγία; Προς το παρόν η εφαρμογή δεν τις δείχνει πια: δεν επιτρέπεται πια να χρησιμοποιούμε αυτές τις τιμές. Τότε η εφαρμογή προγραμματίζει με τις δικές σου φθηνές ώρες ή με μία τιμή. Τις δικές σου φθηνές ώρες τις ορίζεις στο Ρυθμίσεις → Ρεύμα και τιμή. Για τις ωριαίες τιμές, κοίτα στην εφαρμογή του προμηθευτή σου.',
       'Έχεις πάνελ; Τότε το SunMoment προγραμματίζει πρώτα με τον δικό σου ήλιο: τις ηλιόλουστες ώρες το δικό σου ρεύμα είναι το φθηνότερο. Η εφαρμογή του προμηθευτή κοιτάζει μόνο την τιμή. Γι\' αυτό το SunMoment μπορεί να αναφέρει άλλη ώρα.',
       'Με ωριαίες τιμές το SunMoment υπολογίζει με την τιμή χονδρικής. Ο προμηθευτής σου προσθέτει φόρους και δικό του περιθώριο. Γι\' αυτό τα ποσά στην εφαρμογή του προμηθευτή είναι υψηλότερα. Η φθηνότερη ώρα είναι συχνά η ίδια, αλλά όχι πάντα.',
       'Θέλεις να βλέπεις στο SunMoment πόσο σου κοστίζει ένας κύκλος; Με τις ωριαίες τιμές που έχει τώρα η εφαρμογή (όλες εκτός Ευρώπης) δεν γίνεται ακόμη. Τότε η εφαρμογή κατατάσσει τις ώρες με βάση την τιμή του χρηματιστηρίου, και η φθηνότερη ώρα είναι συχνά η ίδια, αλλά όχι πάντα.',
@@ -4628,6 +5237,7 @@ const faqEl = <FaqItem>[
       'Τρία πράγματα δεν μεταφέρονται, τα κάνεις ξανά: επιτρέπεις τις ειδοποιήσεις, επαναφέρεις την αγορά σου και συνδέεις το νοικοκυριό σου. Μετά την ανάγνωση του αρχείου, η εφαρμογή σού τα απαριθμεί.',
       'Είχες επιλέξει «Δωρεάν χρήση»; Αυτό δεν μεταφέρεται· στο νέο τηλέφωνο είναι πάλι ένα πάτημα.',
       'Στο Android η εφαρμογή μπορεί επίσης να φτιάχνει μόνη της αντίγραφο σε έναν φάκελο που διαλέγεις: Ρυθμίσεις → Εφαρμογή → Νέο τηλέφωνο → «Αυτόματο αντίγραφο ασφαλείας». Σε iPhone και iPad τα δεδομένα σου βρίσκονται στο αντίγραφο ασφαλείας της ίδιας της συσκευής (iCloud ή ο υπολογιστής σου), αν το έχεις ενεργό.',
+      'Έχεις συνδέσει μετρητή ή μετατροπέα; Στο παλιό τηλέφωνο ενεργοποίησε πρώτα το «Πάρε μαζί και τα κλειδιά των συσκευών (κρυπτογραφημένα)». Αλλιώς ίσως χρειαστεί να τον συνδέσεις ξανά στο νέο τηλέφωνο.',
     ],
   ),
   (
@@ -4663,6 +5273,16 @@ const faqEl = <FaqItem>[
     ],
   ),
   (
+    'Τα πάνελ μου παράγουν λίγο',
+    [
+      'Δες μερικές ηλιόλουστες μέρες μαζί, όχι μία. Τα σύννεφα, ο χαμηλός χειμωνιάτικος ήλιος και το χιόνι σημαίνουν πάντα λιγότερο ρεύμα.',
+      'Σύγκρινε το γράφημα στην εφαρμογή του μετατροπέα με μια παλιότερη ηλιόλουστη μέρα της ίδιας εποχής. Πέφτει η γραμμή κάθε μέρα την ίδια ώρα; Τότε συχνά πέφτει σκιά στα πάνελ, για παράδειγμα από ένα δέντρο που μεγάλωσε. Το κλάδεμα μπορεί να βοηθήσει.',
+      'Είναι η γραμμή στο μηδέν μια ηλιόλουστη μέρα ή δείχνει βλάβη ο μετατροπέας; Δες στα χαρτιά του εγκαταστάτη τι σημαίνει το μήνυμα και πάρε τον τηλέφωνο. Τα πάνελ κρατούν 25 χρόνια ή περισσότερο· ο μετατροπέας συχνά θέλει αλλαγή μετά από περίπου 12 χρόνια (Energy Saving Trust, Δεκέμβριος 2026).',
+      'Βρωμιά; Η βροχή συνήθως καθαρίζει τα κεκλιμένα πάνελ (Energy Saving Trust, Δεκέμβριος 2026). Σε επίπεδη στέγη, ή όπου είναι ξηρά και έχει σκόνη, ο καθαρισμός μπορεί να βοηθήσει. Μην ανέβεις στη στέγη: ζήτα έναν επαγγελματία.',
+      'Είναι σωστά τα πάνελ σου στην εφαρμογή; Έλεγξε την ισχύ, την κατεύθυνση και τη σκιά στο Ρυθμίσεις → Τοποθεσία και πάνελ → Πάνελ και μπαταρία. Με λάθος κατεύθυνση μοιάζει σαν τα πάνελ να παράγουν λίγο.',
+    ],
+  ),
+  (
     'Δεν ξέρω πόσα πάνελ έχω',
     [
       'Κατά τη ρύθμιση επίλεξε «Δεν ξέρω». Η εφαρμογή τότε υπολογίζει με 10 πάνελ (2 για πάνελ μπαλκονιού) και λέει ότι το πλάνο είναι εκτίμηση.',
@@ -4680,7 +5300,33 @@ const faqEl = <FaqItem>[
       'Όταν η εφαρμογή υπολογίζει με την μπαταρία σου, το Σήμερα δείχνει ποια συσκευή μπορεί να δουλέψει το βράδυ από την μπαταρία και πόσες kWh δίνει ακόμα η μπαταρία σου για το βράδυ μετά τον ήλιο. Είναι εκτίμηση.',
       'Έχεις σταθερές φθηνές ώρες τη νύχτα; Τότε η εφαρμογή λέει στο Σήμερα, στο «Περισσότερες λεπτομέρειες», αν θα φορτίσεις την μπαταρία από το δίκτυο απόψε και περίπου πόσες kWh. Με τιμές που αλλάζουν κάθε ώρα, η εφαρμογή δεν δίνει αυτή τη συμβουλή.',
       'Ξέρεις την απόδοση της μπαταρίας σου (γράφεται στο φύλλο προδιαγραφών); Γράψε την στο Ρυθμίσεις → Τοποθεσία και πάνελ. Αλλιώς η εφαρμογή υπολογίζει με μια τυπική τιμή.',
-      'Η εφαρμογή δεν διαβάζει την μπαταρία σου και δεν την ελέγχει.',
+      'Η εφαρμογή δεν ελέγχει ποτέ την μπαταρία σου. Τη διαβάζει μόνο αν τη συνδέσεις: δες «Πώς συνδέω τον μετρητή, τον μετατροπέα ή την μπαταρία μου;».',
+    ],
+  ),
+  (
+    'Πώς συνδέω τον μετρητή, τον μετατροπέα ή την μπαταρία μου;',
+    [
+      'Ρυθμίσεις → Τοποθεσία και πάνελ → «Σύνδεσε τον μετρητή ή τον μετατροπέα». Σύνδεσε τον μετρητή, τον μετατροπέα, την μπαταρία, τον φορτιστή αυτοκινήτου ή την αντλία θερμότητας. Τότε η εφαρμογή δείχνει τι παράγεις και τι καταναλώνεις πραγματικά τώρα. Η εφαρμογή μόνο διαβάζει: τις περισσότερες μάρκες στο δικό σου wifi, λίγες μέσω διαδικτύου με το δικό σου κλειδί.',
+      'Δεν υπάρχει σύνδεση; Πρέπει να είσαι στο σπίτι, στο δικό σου wifi, με την εφαρμογή ανοιχτή. Έλεγξε επίσης ότι η διεύθυνση IP είναι σωστή. Θα τη βρεις στο router ή στην εφαρμογή της συσκευής.',
+      'iPhone: Μπορεί η εφαρμογή να χρησιμοποιεί το οικιακό σου δίκτυο; Ενεργοποίησε το Τοπικό δίκτυο στις Ρυθμίσεις → SunMoment.',
+      'Κάποιοι μετατροπείς κοιμούνται τη νύχτα και δεν απαντούν. Δοκίμασε ξανά μέσα στη μέρα.',
+      'Δεν είναι η μάρκα σου στη λίστα; Αν χρησιμοποιείς evcc ή Home Assistant, σύνδεσε καλύτερα αυτό: διαβάζουν πολλές άλλες μάρκες.',
+      'Η σύνδεση μένει δωρεάν, και μετά τη δοκιμή. Είναι κάτι καινούργιο: δεν έχουν δοκιμαστεί ακόμη όλες οι μάρκες με πραγματική συσκευή. Δεν λειτουργεί; Πες το μας από Ρυθμίσεις → Βοήθεια και πληροφορίες → Σχόλια και βοήθεια.',
+    ],
+  ),
+  (
+    'Πώς συνδέω τα τηλέφωνα του σπιτιού μου;',
+    [
+      'Ρυθμίσεις → Εφαρμογή → Νοικοκυριό → «Δείξε τον κωδικό μου». Στείλε αυτόν τον κωδικό στο νέο τηλέφωνο ή άφησέ το να σαρώσει τον κωδικό QR. Το τηλέφωνο θα δείξει τότε έναν αριθμό· πάτησε εδώ τον ίδιο αριθμό. Μόνο τότε συνδέεται.',
+      'Ο κωδικός λειτουργεί μία φορά, για 10 λεπτά. Είστε δίπλα δίπλα; Σάρωσε αυτόν τον κωδικό με το άλλο τηλέφωνο: Έχω κωδικό, μετά Σάρωση κωδικού.',
+    ],
+  ),
+  (
+    'Πώς βάζω το widget στην αρχική οθόνη;',
+    [
+      'Ρυθμίσεις → Εφαρμογή → «Βάλε το SunMoment στην αρχική οθόνη». Δεν λειτουργεί; Πάτα παρατεταμένα την αρχική οθόνη και διάλεξε Widget → SunMoment.',
+      'iPhone: Άγγιξε παρατεταμένα ένα κενό σημείο στην οθόνη Αφετηρίας. Μετά πρόσθεσε το widget του SunMoment.',
+      'Γράφει «Άνοιξε το SunMoment για νέο πλάνο»; Άνοιξε την εφαρμογή μία φορά και το widget ενημερώνεται ξανά. Το widget ανήκει στην πλήρη έκδοση.',
     ],
   ),
   (
@@ -4840,7 +5486,7 @@ const faqRo = <FaqItem>[
     'Cum calculează aplicația economia?',
     [
       'Fiecare program are trei cifre. „Consumat”: cât consumă aparatul în acel program. „De pe acoperișul tău”: partea care a venit în acel moment de la panourile tale. „În plus datorită orei”: cât ai luat în plus de pe acoperiș față de un moment obișnuit al zilei.',
-      'Doar acest plus contează ca economisit. În bani: kWh în plus × diferența dintre prețul tău la curent și ce primești pentru curentul trimis în rețea (plus costurile tale de injectare, dacă le introduci).',
+      'Doar acest plus contează ca economisit. În bani: kWh în plus × diferența dintre prețul tău la curent și ce primești pentru curentul livrat în rețea (plus costurile tale de injectare, dacă le introduci).',
       'Calculul e în aplicație: atinge micul i de lângă o sumă („Cum calculăm”).',
     ],
   ),
@@ -4869,6 +5515,7 @@ const faqRo = <FaqItem>[
       'SunMoment merge alături de ea, fără autentificare. Aplicația invertorului arată ce s-a întâmplat; SunMoment îți spune ce să faci acum: când să pornești mașina de spălat rufe, mașina de spălat vase și uscătorul și la ce să setezi temporizatorul.',
       'Aplicația invertorului arată alți kWh decât SunMoment? E corect. Invertorul măsoară ce au dat panourile. SunMoment estimează dinainte, pe baza prognozei meteo și a panourilor tale.',
       'Vrei ca estimarea să se potrivească mai bine? Vezi „Prognoza a fost greșită”.',
+      'Vrei să vezi în SunMoment ce dau panourile tale acum? Conectează invertorul sau contorul: vezi „Cum conectez contorul, invertorul sau bateria?”.',
     ],
   ),
   (
@@ -4908,6 +5555,7 @@ const faqRo = <FaqItem>[
       'Trei lucruri nu se mută, le faci din nou: permiți notificările, restaurezi achiziția și conectezi familia. După citirea fișierului, aplicația ți le enumeră.',
       'Ai ales „Folosește gratuit”? Asta nu se mută; pe telefonul nou e din nou o atingere.',
       'Pe Android, aplicația poate face și singură o copie într-un dosar ales de tine: Setări → Aplicația → Telefon nou → „Copie de rezervă automată”. Pe iPhone și iPad, datele tale sunt în copia de rezervă a dispozitivului însuși (iCloud sau calculatorul tău), dacă o ai activată.',
+      'Ai conectat un contor sau un invertor? Pe telefonul vechi pornește mai întâi „Ia și cheile dispozitivelor (criptate)”. Altfel s-ar putea să trebuiască să îl conectezi din nou pe telefonul nou.',
     ],
   ),
   (
@@ -4943,6 +5591,16 @@ const faqRo = <FaqItem>[
     ],
   ),
   (
+    'Panourile mele produc prea puțin',
+    [
+      'Uită-te la câteva zile însorite împreună, nu la una singură. Norii, soarele jos de iarnă și zăpada înseamnă mereu mai puțin curent.',
+      'Compară graficul din aplicația invertorului cu o zi însorită mai veche, din același anotimp. Linia scade în fiecare zi la aceeași oră? Atunci cade adesea umbră pe panouri, de exemplu de la un copac care a crescut. Tăierea crengilor poate ajuta.',
+      'Linia e la zero într-o zi însorită sau invertorul arată o defecțiune? Caută în actele de la instalator ce înseamnă mesajul și sună instalatorul. Panourile țin 25 de ani sau mai mult; un invertor trebuie adesea înlocuit după circa 12 ani (Energy Saving Trust, decembrie 2026).',
+      'Murdărie? De obicei ploaia spală panourile înclinate (Energy Saving Trust, decembrie 2026). Pe un acoperiș plat sau unde e uscat și praf, curățarea poate ajuta. Nu urca tu pe acoperiș: cheamă un specialist.',
+      'Panourile sunt trecute corect în aplicație? Verifică puterea, direcția și umbra la Setări → Loc și panouri → Panouri și baterie. Cu o direcție greșită pare că panourile produc prea puțin.',
+    ],
+  ),
+  (
     'Nu știu câte panouri am',
     [
       'Alege „Nu știu” la configurare. Aplicația calculează atunci cu 10 panouri (2 pentru un kit de balcon) și spune că planul e o estimare.',
@@ -4960,14 +5618,40 @@ const faqRo = <FaqItem>[
       'Când aplicația ține cont de bateria ta, Azi arată ce aparat poate merge seara din baterie și câți kWh mai dă bateria ta pentru seară după soare. Este o estimare.',
       'Ai ore ieftine fixe noaptea? Atunci aplicația spune pe Azi, la „Mai multe detalii”, dacă să încarci bateria din rețea la noapte și cam câți kWh. La prețuri care se schimbă în fiecare oră, aplicația nu dă acest sfat.',
       'Știi randamentul bateriei tale (e în fișa tehnică)? Introdu-l la Setări → Loc și panouri. Altfel aplicația calculează cu o valoare standard.',
-      'Aplicația nu citește bateria și nu o controlează.',
+      'Aplicația nu îți comandă niciodată bateria. O citește doar dacă o conectezi: vezi „Cum conectez contorul, invertorul sau bateria?”.',
+    ],
+  ),
+  (
+    'Cum conectez contorul, invertorul sau bateria?',
+    [
+      'Setări → Loc și panouri → „Conectează contorul sau invertorul”. Conectează contorul, invertorul, bateria, stația de încărcare sau pompa de căldură. Atunci aplicația arată ce produci și consumi cu adevărat acum. Aplicația doar citește: majoritatea mărcilor în wifi-ul tău, câteva prin internet cu propria ta cheie.',
+      'Nu merge conexiunea? Trebuie să fii acasă, pe wifi-ul tău, cu aplicația deschisă. Verifică și dacă adresa IP e corectă. O găsești în router sau în aplicația dispozitivului.',
+      'iPhone: Are voie aplicația să folosească rețeaua de acasă? Pornește Rețea locală la Configurări → SunMoment.',
+      'Unele invertoare dorm noaptea și nu răspund. Încearcă din nou în timpul zilei.',
+      'Marca ta nu e pe listă? Dacă folosești evcc sau Home Assistant, conectează mai bine acela: citesc multe alte mărci.',
+      'Conectarea rămâne gratuită, și după probă. E ceva nou: nu toate mărcile au fost încercate cu un aparat real. Nu merge? Spune-ne la Setări → Ajutor și informații → Feedback și ajutor.',
+    ],
+  ),
+  (
+    'Cum conectez telefoanele din casă?',
+    [
+      'Setări → Aplicația → Familie → „Arată codul meu”. Trimite acest cod pe telefonul nou sau lasă-l să scaneze codul QR. Telefonul acela arată apoi un număr; atinge aici același număr. Abia atunci este conectat.',
+      'Codul funcționează o singură dată, 10 minute. Telefoanele sunt unul lângă altul? Scanează acest cod cu celălalt telefon: Am un cod, apoi Scanează codul.',
+    ],
+  ),
+  (
+    'Cum pun widgetul pe ecranul de pornire?',
+    [
+      'Setări → Aplicația → „Pune SunMoment pe ecranul de pornire”. Nu merge? Ține apăsat pe ecranul de pornire și alege Widgeturi → SunMoment.',
+      'iPhone: Ține apăsat pe un loc gol de pe ecranul principal. Apoi adaugă widgetul SunMoment.',
+      'Scrie „Deschide SunMoment pentru un plan nou”? Deschide aplicația o dată și widgetul e din nou la zi. Widgetul face parte din versiunea completă.',
     ],
   ),
   (
     'Mașină electrică, boiler sau pompă de căldură',
     [
       'Încarci acasă o mașină electrică? Spune asta la Setări → Aparate. Aplicația îți spune atunci câți amperi să setezi la stația de încărcare sau în aplicația mașinii și de la ce oră până la ce oră: pe soarele tău sau, fără panouri, în orele ieftine. Aplicația nu comandă singură stația.',
-      'Ai panouri? Atunci aplicația planifică și un boiler electric cu temporizator sau o pompă de căldură cu rezervor de apă caldă. Îți spune pe ce ore să pui programul. Mașina și boilerul fac parte din versiunea completă.',
+      'Ai panouri? Atunci aplicația planifică și un boiler electric cu programator sau o pompă de căldură cu rezervor de apă caldă. Îți spune pe ce ore să pui programul. Mașina și boilerul fac parte din versiunea completă.',
     ],
   ),
   (
@@ -5019,7 +5703,7 @@ const faqRo = <FaqItem>[
     'Cum citești contorul',
     [
       'Un contor digital arată o altă valoare la câteva secunde. Codul din față spune ce valoare e.',
-      'În Țările de Jos: 1.8.1 și 1.8.2 sunt curentul pe care îl iei din rețea (tarif redus și normal). 2.8.1 și 2.8.2 sunt curentul pe care îl trimiți în rețea. Unele contoare arată alte coduri, de exemplu 1 și 2 sau +T1 și -T1: semnul minus înseamnă atunci trimis în rețea (operator de rețea olandez Liander, în neerlandeză, noiembrie 2026).',
+      'În Țările de Jos: 1.8.1 și 1.8.2 sunt curentul pe care îl iei din rețea (tarif redus și normal). 2.8.1 și 2.8.2 sunt curentul pe care îl livrezi în rețea. Unele contoare arată alte coduri, de exemplu 1 și 2 sau +T1 și -T1: semnul minus înseamnă atunci livrat în rețea (operator de rețea olandez Liander, în neerlandeză, noiembrie 2026).',
       'În Germania: 1.8.0 este curentul pe care îl iei din rețea, 2.8.0 cel pe care îl injectezi (operator de rețea german e-netz Südhessen, în germană, noiembrie 2026).',
       'În Belgia e invers: 1.8.1 este tariful de zi și 1.8.2 cel de noapte. 2.8.1 și 2.8.2 este curentul pe care îl injectezi (operator de rețea belgian Fluvius, noiembrie 2026).',
       'Alte contoare pot arăta alte coduri. Site-ul operatorului tău de rețea le explică pe ale tale.',
@@ -5101,7 +5785,7 @@ const faqJa = <FaqItem>[
     'SunMomentを仕事に使えますか？',
     [
       'SunMomentは家庭向けに作られています。ご自身とご家族のためにお使いいただけます。',
-      '在宅で働いている場合、たとえばフリーランスや個人事業主の方は、それはそのままご家庭の一部です。家の洗濯機や食洗機も含まれます。',
+      '在宅で働いている場合、たとえばフリーランスや個人事業主の方は、それはそのままご家庭の一部です。家の洗濯機や食器洗い機も含まれます。',
       '自宅で美容室・診療室・工房などを営んでいて、家と同じメーター・同じ電力契約を使っている場合は、それらの機器にも同じようにアプリが使えます。消費税や事業用の契約については何も示しません。',
       '事業所や店舗、お客様へのアドバイスのためには作られていません。家庭の家電と料金で計算しており、金額は見込みで、会計の数字ではありません。',
       '価格には、該当する地域では消費税（付加価値税）が含まれます。購入の証明は、Google PlayまたはAppleからのメールです。',
@@ -5146,9 +5830,10 @@ const faqJa = <FaqItem>[
   (
     'パワーコンディショナーのアプリをもう使っています',
     [
-      'SunMomentはそれと並べて、ログインなしで使えます。パワーコンディショナーのアプリは起きたことを表示し、SunMomentは今すべきことを伝えます。洗濯機、食洗機、乾燥機をいつスタートするか、タイマーを何時間にするかです。',
+      'SunMomentはそれと並べて、ログインなしで使えます。パワーコンディショナーのアプリは起きたことを表示し、SunMomentは今すべきことを伝えます。洗濯機、食器洗い機、乾燥機をいつスタートするか、タイマーを何時間にするかです。',
       'パワーコンディショナーのアプリとSunMomentでkWhが違いますか？それで正しいのです。パワーコンディショナーはパネルが実際に発電した量を測ります。SunMomentは天気予報とパネルの情報から、前もって見込みを出します。',
       '見込みをもっと合わせたい場合は、「予報が外れた」をご覧ください。',
+      'パネルがいま発電している量をSunMomentで見たいですか？パワコンかメーターをつなぎましょう。「メーター、パワコン、蓄電池をつなぐには？」をご覧ください。',
     ],
   ),
   (
@@ -5188,6 +5873,7 @@ const faqJa = <FaqItem>[
       '次の3つは引き継がれないので、もう一度行ってください：通知の許可、購入の復元、家族との連携。ファイルを読み込むと、アプリがこれらを一覧にしてお知らせします。',
       '「無料で使う」を選んでいた場合、それは引き継がれません。新しいスマートフォンでも、またタップ1回で使えます。',
       'Androidでは、選んだフォルダにアプリが自動でコピーを作ることもできます：「設定 → アプリ → 新しいスマートフォン → 自動バックアップ」。iPhoneとiPadでは、データは端末自体のバックアップ（iCloudまたはパソコン）に含まれます（オンにしている場合）。',
+      'メーターやパワコンをつないでいますか？古いスマートフォンで、先に「機器のキーも一緒に移す（暗号化）」をオンにしてください。オフのままだと、新しいスマートフォンでつなぎ直しが必要になることがあります。',
     ],
   ),
   (
@@ -5202,7 +5888,7 @@ const faqJa = <FaqItem>[
   (
     'アプリは1時間ごとに見ていますか、15分ごとですか？',
     [
-      '時間別料金の場合、アプリは1時間ごとに見ます。料金が15分ごとの地域では、その1時間の平均を使います。数時間かけて動く洗濯機や食洗機では、ほとんど差はありません。オーストラリア、ニュージーランド、日本では30分ごとの価格ですが、この場合も1時間の平均で見ます。',
+      '時間別料金の場合、アプリは1時間ごとに見ます。料金が15分ごとの地域では、その1時間の平均を使います。数時間かけて動く洗濯機や食器洗い機では、ほとんど差はありません。オーストラリア、ニュージーランド、日本では30分ごとの価格ですが、この場合も1時間の平均で見ます。',
     ],
   ),
   (
@@ -5223,6 +5909,16 @@ const faqJa = <FaqItem>[
     ],
   ),
   (
+    'パネルの発電量が少ない',
+    [
+      '1日だけでなく、晴れた日を何日かまとめて見てください。雲、冬の低い太陽、雪のときは、いつも発電量が減ります。',
+      'パワーコンディショナーのアプリのグラフを、同じ季節の以前の晴れた日と比べてください。毎日同じ時刻に線が下がりますか？その場合、伸びた木などの影がパネルにかかっていることがよくあります。枝を切ると良くなることがあります。',
+      '晴れた日に線がゼロのまま、またはパワーコンディショナーに異常が出ていますか？設置業者の書類で表示の意味を調べ、設置業者に電話してください。パネルは25年以上もちますが、パワーコンディショナーは約12年で交換が必要になることが多いです（Energy Saving Trust、2026年12月）。',
+      '汚れですか？傾いたパネルは、たいてい雨で洗い流されます（Energy Saving Trust、2026年12月）。平らな屋根や、乾燥してほこりの多い場所では、掃除で良くなることがあります。ご自身で屋根に上らず、専門の業者に頼んでください。',
+      'アプリのパネルの設定は合っていますか？「設定 → 場所とパネル → パネルと蓄電池」で、出力、向き、影を確認してください。向きが違うと、発電量が少ないように見えます。',
+    ],
+  ),
+  (
     'パネルの枚数が分からない',
     [
       '初期設定で「わからない」を選んでください。アプリは10枚（ベランダ用ソーラーは2枚）として計算し、プランが見込みであることをお伝えします。',
@@ -5235,12 +5931,38 @@ const faqJa = <FaqItem>[
     [
       '家庭用蓄電池がある場合、時間を合わせる効果は小さくなります。余った電気はすでに蓄電池にためられるからです。',
       '長い晴れの日などで蓄電池が満タンになったら、余った電気はまた電力網に流れます。そのときはいつもどおり時間を合わせる効果があります。',
-      'コンセント式蓄電池の場合は、時間を合わせる効果がまだあります。お湯を温めている間、洗濯機と食洗機は蓄電池が出せるよりずっと多くの電気を使うからです。',
+      'コンセント式蓄電池の場合は、時間を合わせる効果がまだあります。お湯を温めている間、洗濯機と食器洗い機は蓄電池が出せるよりずっと多くの電気を使うからです。',
       '蓄電池とその容量は、「設定 → 場所とパネル」で入力してください。容量がないと、蓄電池を含めた金額は表示されません。',
       'アプリが蓄電池を含めて計算すると、「今日」の画面に、夜に蓄電池で動かせる家電と、日が沈んだ後に蓄電池が夜のためにまだ出せるkWhが表示されます。これは見込みです。',
       '夜に決まった安い時間帯がありますか？その場合、「今日」の画面の「詳しく」で、今夜電力網から蓄電池を充電するかどうかと、おおよそのkWhをお知らせします。1時間ごとに価格が変わる場合は、このアドバイスはしません。',
       '蓄電池の充放電効率（仕様書に書かれています）が分かりますか？「設定 → 場所とパネル」で入力してください。入力しない場合、アプリは標準の値で計算します。',
-      'アプリは蓄電池のデータを読み取らず、操作もしません。',
+      'アプリが蓄電池を操作することはありません。読み取るのは、接続した場合だけです。「メーター、パワコン、蓄電池をつなぐには？」をご覧ください。',
+    ],
+  ),
+  (
+    'メーター、パワコン、蓄電池をつなぐには？',
+    [
+      '設定 → 場所とパネル → 「メーターやパワコンをつなぐ」。メーター、パワコン、蓄電池、EV充電器、ヒートポンプを接続しましょう。いま実際に発電・使用している量をアプリが表示します。アプリは読み取るだけです。ほとんどのメーカーは自宅のWi-Fi内で、いくつかは自分のキーでインターネット経由です。',
+      'つながらない場合は、自宅のWi-Fiに接続し、アプリを開いたままにしてください。IPアドレスが正しいかも確認してください。ルーターか機器のアプリで確認できます。',
+      'iPhone：アプリにローカルネットワークへのアクセスを許可していますか？設定 → SunMomentで「ローカルネットワーク」をオンにしてください。',
+      '夜は止まって応答しないパワコンもあります。昼間にもう一度試してください。',
+      'お使いのメーカーがありませんか？evccやHome Assistantを使っているなら、そちらをつないでください。多くのメーカーを読み取れます。',
+      '接続はお試し期間のあとも無料です。新しい機能のため、まだ実際の機器で試していないメーカーもあります。うまくいかないときは、「設定 → ヘルプと情報 → フィードバックとヘルプ」からお知らせください。',
+    ],
+  ),
+  (
+    '家のスマートフォンをつなぐには？',
+    [
+      '設定 → アプリ → 家族 → 「自分のコードを表示」。このコードを新しいスマートフォンに送るか、QRコードを読み取ってもらいます。そのスマートフォンに数字が表示されたら、ここで同じ数字をタップします。それで初めて接続されます。',
+      'コードは1回だけ、10分間有効です。近くにいますか？もう1台のスマートフォンでこのコードを読み取ってください：「コードを持っている」→「コードを読み取る」。',
+    ],
+  ),
+  (
+    'ホーム画面にウィジェットを置くには？',
+    [
+      '設定 → アプリ → 「SunMomentをホーム画面に」。うまくいかない場合は、ホーム画面を長押しして「ウィジェット」→「SunMoment」を選んでください。',
+      'iPhone：ホーム画面の空いている場所を長押しして、SunMomentのウィジェットを追加してください。',
+      '「SunMomentを開いて新しいプランを表示」と表示されていますか？アプリを一度開くと、ウィジェットが最新になります。ウィジェットは完全版の機能です。',
     ],
   ),
   (
@@ -5256,7 +5978,7 @@ const faqJa = <FaqItem>[
       '別の場所に引っ越す場合は、「設定 → 場所とパネル」で新しい場所を選んでください。アプリが「屋根も変わりましたか？」と尋ねます。「はい、別の屋根です」を選ぶと、パネルの情報を最初からやり直します。「いいえ、同じパネルです」を選ぶと、パネルはそのままです。影の情報と、前の場所についてアプリが学んだことは消去されます。',
       '同じ地域内で引っ越した場合は、「設定 → 場所とパネル」で「同じ地域内で引っ越しましたか？」をタップしてください。アプリはやはり「屋根も変わりましたか？」と尋ねます。「はい、別の屋根です」を選ぶと、「昨年の発電量」も空になります。そのあと、パネルの向きと傾きを確認してください。',
       'パネルを増やした場合は、枚数を変更してください。昨年の発電量は古いパネルのものになり、今のパネルの発電量を入力するまで使われません。',
-      '洗濯機、食洗機、乾燥機を買い替えた場合は、分かれば「設定 → 家電」で1回の運転に使う電気の量を変更してください。それ以前の運転は、当時の計算のまま残ります。',
+      '洗濯機、食器洗い機、乾燥機を買い替えた場合は、分かれば「設定 → 家電」で1回の運転に使う電気の量を変更してください。それ以前の運転は、当時の計算のまま残ります。',
       '記録とこれまでの節約は残ります。',
     ],
   ),
@@ -5299,10 +6021,10 @@ const faqJa = <FaqItem>[
     'メーターの見かた',
     [
       'デジタルメーターは、数秒ごとに別の値を表示します。前に付いているコードが、どの値かを示します。',
-      'オランダでは：1.8.1と1.8.2は電力網から買った電気（夜間と通常の料金）です。2.8.1と2.8.2は送り出した電気です。1と2、+T1と-T1など、別のコードを表示するメーターもあります。その場合、マイナスは送り出した電気を表します（オランダの送配電事業者Liander、オランダ語、2026年11月）。',
-      'ドイツでは：1.8.0は電力網から買った電気、2.8.0は送り出した電気です（ドイツの送配電事業者e-netz Südhessen、ドイツ語、2026年11月）。',
-      'ベルギーでは逆です：1.8.1は昼間料金、1.8.2は夜間料金です。2.8.1と2.8.2は送り出した電気です（ベルギーの送配電事業者Fluvius、2026年11月）。',
-      'ほかのメーターでは、別のコードが表示されることがあります。お使いのメーターについては、送配電事業者のウェブサイトに説明があります。',
+      'オランダでは：1.8.1と1.8.2は電力網から買った電気（夜間と通常の料金）です。2.8.1と2.8.2は送り出した電気です。1と2、+T1と-T1など、別のコードを表示するメーターもあります。その場合、マイナスは送り出した電気を表します（オランダの送配電会社Liander、オランダ語、2026年11月）。',
+      'ドイツでは：1.8.0は電力網から買った電気、2.8.0は送り出した電気です（ドイツの送配電会社e-netz Südhessen、ドイツ語、2026年11月）。',
+      'ベルギーでは逆です：1.8.1は昼間料金、1.8.2は夜間料金です。2.8.1と2.8.2は送り出した電気です（ベルギーの送配電会社Fluvius、2026年11月）。',
+      'ほかのメーターでは、別のコードが表示されることがあります。お使いのメーターについては、送配電会社のウェブサイトに説明があります。',
       'パネルの発電量は、メーターではなくパワーコンディショナーのアプリに表示されます。メーターに映るのは、ご自身で使わなかった電気だけです。',
     ],
   ),
@@ -5429,6 +6151,7 @@ const faqPtBr = <FaqItem>[
       'O SunMoment funciona ao lado dele, sem login. O app do inversor mostra o que aconteceu; o SunMoment diz o que fazer agora: quando ligar a máquina de lavar, a lava-louças e a secadora, e em quanto programar o timer.',
       'O app do inversor mostra outros kWh que o SunMoment? Está certo. O inversor mede o que seus painéis geraram. O SunMoment estima com antecedência, a partir da previsão do tempo e dos seus painéis.',
       'Quer que a estimativa acerte mais? Veja “A previsão errou”.',
+      'Quer ver no SunMoment o que os seus painéis dão agora? Conecte o inversor ou o medidor: veja “Como conecto o medidor, o inversor ou a bateria?”.',
     ],
   ),
   (
@@ -5443,13 +6166,13 @@ const faqPtBr = <FaqItem>[
   (
     'Meu app de energia mostra outros horários ou preços',
     [
-      'Um contrato dinâmico na Holanda? Os preços por hora holandeses ainda não estão no app. Em dias de sol, seu sol e as horas baratas costumam cair na mesma tarde. Veja as horas baratas no app da sua fornecedora. Quer tê-las no SunMoment? Avise a gente no app (Configurações → Ajuda e informações → Feedback e ajuda).',
-      'Preços por hora na Alemanha, em Luxemburgo, na Dinamarca, na Suécia ou na Noruega? Por enquanto o app não mostra mais esses preços: não podemos mais usá-los. O app então planeja com os seus próprios horários baratos ou com um só preço. Você define seus próprios horários baratos em Configurações → Energia e preço. Veja os preços por hora no app da sua fornecedora.',
-      'Você tem painéis? Então o SunMoment planeja primeiro pelo seu próprio sol: nas horas de sol, sua própria energia é a mais barata. O app da fornecedora só olha o preço. Por isso o SunMoment pode indicar outro horário.',
-      'Com preços por hora, o SunMoment calcula com o preço da bolsa. Sua fornecedora soma impostos e a própria margem. Por isso os valores no app da fornecedora são maiores. A hora mais barata muitas vezes é a mesma, mas nem sempre.',
+      'Um contrato dinâmico na Holanda? Os preços por hora holandeses ainda não estão no app. Em dias de sol, seu sol e as horas baratas costumam cair na mesma tarde. Veja as horas baratas no app do seu fornecedor. Quer tê-las no SunMoment? Avise a gente no app (Configurações → Ajuda e informações → Feedback e ajuda).',
+      'Preços por hora na Alemanha, em Luxemburgo, na Dinamarca, na Suécia ou na Noruega? Por enquanto o app não mostra mais esses preços: não podemos mais usá-los. O app então planeja com os seus próprios horários baratos ou com um só preço. Você define seus próprios horários baratos em Configurações → Energia e preço. Veja os preços por hora no app do seu fornecedor.',
+      'Você tem painéis? Então o SunMoment planeja primeiro pelo seu próprio sol: nas horas de sol, sua própria energia é a mais barata. O app do fornecedor só olha o preço. Por isso o SunMoment pode indicar outro horário.',
+      'Com preços por hora, o SunMoment calcula com o preço da bolsa. Seu fornecedor soma impostos e a própria margem. Por isso os valores no app do fornecedor são maiores. A hora mais barata muitas vezes é a mesma, mas nem sempre.',
       'Quer ver no SunMoment quanto um ciclo custa para você? Com os preços por hora que o app tem agora (todos fora da Europa), ainda não dá. O app então ordena as horas pelo preço da bolsa, e a hora mais barata muitas vezes é a mesma, mas nem sempre.',
-      'Os preços de amanhã costumam chegar ao SunMoment à tarde ou à noite. Sua fornecedora às vezes os tem antes.',
-      'O app ainda não tem preços por hora para o seu local? Então ele avisa. Veja as horas baratas no app da sua fornecedora.',
+      'Os preços de amanhã costumam chegar ao SunMoment à tarde ou à noite. Seu fornecedor às vezes os tem antes.',
+      'O app ainda não tem preços por hora para o seu local? Então ele avisa. Veja as horas baratas no app do seu fornecedor.',
     ],
   ),
   (
@@ -5468,6 +6191,7 @@ const faqPtBr = <FaqItem>[
       'Três coisas não vão junto, você faz de novo: permitir notificações, restaurar a compra e conectar sua família. Depois de ler o arquivo, o app lista essas coisas para você.',
       'Escolheu “Usar de graça”? Isso não vai junto; no celular novo é um toque de novo.',
       'No Android, o app também pode fazer sozinho uma cópia numa pasta que você escolher: Configurações → App → Celular novo → “Backup automático”. No iPhone e no iPad, seus dados ficam no backup do próprio aparelho (iCloud ou seu computador), se você tiver ativado.',
+      'Você conectou um medidor ou um inversor? No celular antigo, ative primeiro “Levar também as chaves dos aparelhos (criptografadas)”. Senão, talvez você precise conectar de novo no celular novo.',
     ],
   ),
   (
@@ -5503,6 +6227,16 @@ const faqPtBr = <FaqItem>[
     ],
   ),
   (
+    'Meus painéis geram pouco',
+    [
+      'Olhe alguns dias de sol juntos, não um só. Nuvens, o sol baixo do inverno e neve sempre dão menos energia.',
+      'Compare o gráfico no app do seu inversor com um dia de sol anterior da mesma estação. A linha cai todo dia no mesmo horário? Então muitas vezes há sombra nos painéis, por exemplo de uma árvore que cresceu. Podar pode ajudar.',
+      'A linha está em zero em um dia de sol, ou o inversor mostra uma falha? Procure nos documentos do seu instalador o que a mensagem significa e ligue para o instalador. Os painéis duram 25 anos ou mais; um inversor muitas vezes precisa ser trocado depois de uns 12 anos (Energy Saving Trust, dezembro de 2026).',
+      'Sujeira? A chuva costuma limpar os painéis inclinados (Energy Saving Trust, dezembro de 2026). Em um telhado plano, ou onde é seco e tem poeira, uma limpeza pode ajudar. Não suba no telhado: chame um profissional.',
+      'Seus painéis estão certos no app? Confira a potência, a orientação e a sombra em Configurações → Local e painéis → Painéis e bateria. Com uma orientação errada, parece que os painéis geram pouco.',
+    ],
+  ),
+  (
     'Não sei quantos painéis eu tenho',
     [
       'Escolha “Não sei” na configuração. O app então calcula com 10 painéis (2 para um kit de sacada) e avisa que o plano é uma estimativa.',
@@ -5520,7 +6254,33 @@ const faqPtBr = <FaqItem>[
       'Quando o app conta com a sua bateria, Hoje mostra qual aparelho pode funcionar à noite com a bateria, e quantos kWh a sua bateria ainda dá para a noite depois do sol. É uma estimativa.',
       'Você tem horários baratos fixos à noite? Então o app diz em Hoje, em “Mais detalhes”, se vale carregar a bateria da rede esta noite, e mais ou menos quantos kWh. Com preços que mudam a cada hora, o app não dá esse conselho.',
       'Você sabe o rendimento da sua bateria (está na ficha técnica)? Informe em Configurações → Local e painéis. Senão, o app usa um valor padrão.',
-      'O app não lê sua bateria e não a controla.',
+      'O app nunca controla a sua bateria. Ele só lê a bateria se você a conectar: veja “Como conecto o medidor, o inversor ou a bateria?”.',
+    ],
+  ),
+  (
+    'Como conecto o medidor, o inversor ou a bateria?',
+    [
+      'Configurações → Local e painéis → “Conectar o medidor ou o inversor”. Conecte seu medidor, inversor, bateria, carregador do carro ou bomba de calor. Então o app mostra o que você está gerando e usando de verdade agora. O app só lê: a maioria das marcas no seu Wi-Fi, algumas pela internet com sua própria chave.',
+      'Sem conexão? Você precisa estar em casa, no seu Wi-Fi, com o app aberto. Confira também se o endereço IP está certo. Você encontra no roteador ou no app do aparelho.',
+      'iPhone: O app pode usar sua rede de casa? Ative Rede local em Ajustes → SunMoment.',
+      'Alguns inversores dormem à noite e não respondem. Tente de novo durante o dia.',
+      'Sua marca não está na lista? Se você usa o evcc ou o Home Assistant, conecte esse: eles leem muitas outras marcas.',
+      'Conectar continua grátis, mesmo depois do teste. É novo: nem todas as marcas já foram testadas com um aparelho real. Não funciona? Avise a gente em Configurações → Ajuda e informações → Feedback e ajuda.',
+    ],
+  ),
+  (
+    'Como conecto os celulares da minha casa?',
+    [
+      'Configurações → App → Família → “Mostrar meu código”. Envie este código para o celular novo ou deixe que ele leia o QR code. Esse celular mostra então um número; toque aqui no mesmo número. Só então ele fica conectado.',
+      'O código funciona uma vez, por 10 minutos. Estão lado a lado? Leia este código com o outro celular: Tenho um código, depois Ler o código.',
+    ],
+  ),
+  (
+    'Como coloco o widget na tela inicial?',
+    [
+      'Configurações → App → “Coloque o SunMoment na tela inicial”. Não funcionou? Toque e segure na tela inicial e escolha Widgets → SunMoment.',
+      'iPhone: Toque e segure um espaço vazio na Tela de Início. Depois adicione o widget do SunMoment.',
+      'Aparece “Abra o SunMoment para um novo plano”? Abra o app uma vez e o widget fica atualizado de novo. O widget faz parte da versão completa.',
     ],
   ),
   (
@@ -5709,6 +6469,7 @@ const faqTr = <FaqItem>[
       'SunMoment onun yanında, oturum açmadan çalışır. İnvertör uygulamanız ne olduğunu gösterir; SunMoment şimdi ne yapmanız gerektiğini söyler: çamaşır makinesini, bulaşık makinesini ve kurutma makinesini ne zaman başlatacağınızı ve zamanlayıcıyı neye kuracağınızı.',
       'İnvertör uygulamanız SunMoment\'ten farklı kWh mi gösteriyor? Bu doğrudur. İnvertörünüz panellerinizin ne verdiğini ölçer. SunMoment hava tahmini ve panellerinize göre önceden tahmin eder.',
       'Tahminin daha iyi tutmasını mı istiyorsunuz? “Tahmin yanlış çıktı” bölümüne bakın.',
+      'Panellerinizin şu an ne verdiğini SunMoment\'te görmek ister misiniz? İnvertörünüzü veya sayacınızı bağlayın: bkz. “Sayacımı, invertörümü veya bataryamı nasıl bağlarım?”.',
     ],
   ),
   (
@@ -5748,6 +6509,7 @@ const faqTr = <FaqItem>[
       'Üç şey aktarılmaz, bunları yeniden yaparsınız: bildirimlere izin vermek, satın alımınızı geri yüklemek ve ev halkınızı bağlamak. Dosyayı okuduktan sonra uygulama bunları sizin için listeler.',
       '“Ücretsiz kullan”ı mı seçmiştiniz? Bu aktarılmaz; yeni telefonda yine tek dokunuştur.',
       'Android\'de uygulama, seçtiğiniz bir klasöre kendiliğinden kopya da alabilir: Ayarlar → Uygulama → Yeni telefon → “Otomatik yedek”. iPhone ve iPad\'de verileriniz cihazın kendi yedeğindedir (iCloud veya bilgisayarınız), açıksa.',
+      'Bir sayaç veya invertör bağladınız mı? Eski telefonda önce “Cihaz anahtarlarını da al (şifreli)” seçeneğini açın. Yoksa yeni telefonda yeniden bağlamanız gerekebilir.',
     ],
   ),
   (
@@ -5783,6 +6545,16 @@ const faqTr = <FaqItem>[
     ],
   ),
   (
+    'Panellerim az üretiyor',
+    [
+      'Tek bir güne değil, birkaç güneşli güne birlikte bakın. Bulut, alçak kış güneşi ve kar her zaman daha az elektrik demektir.',
+      'İnvertör uygulamanızdaki grafiği aynı mevsimdeki daha önceki güneşli bir günle karşılaştırın. Çizgi her gün aynı saatte mi düşüyor? O zaman panellere çoğu kez gölge düşüyordur, örneğin büyüyen bir ağaçtan. Budamak yardımcı olabilir.',
+      'Güneşli bir günde çizgi sıfırda mı, yoksa invertör arıza mı gösteriyor? Mesajın ne anlama geldiğine kurulumcunuzun belgelerinden bakın ve kurulumcuyu arayın. Paneller 25 yıl veya daha uzun dayanır; invertörün çoğu kez yaklaşık 12 yıl sonra değişmesi gerekir (Energy Saving Trust, Aralık 2026).',
+      'Kir mi? Yağmur eğimli panelleri genellikle temizler (Energy Saving Trust, Aralık 2026). Düz bir çatıda veya kuru ve tozlu yerlerde temizlik yardımcı olabilir. Çatıya kendiniz çıkmayın: bir uzmandan isteyin.',
+      'Panelleriniz uygulamada doğru mu? Gücü, yönü ve gölgeyi Ayarlar → Yer ve paneller → Paneller ve batarya bölümünde kontrol edin. Yanlış bir yönle panelleriniz az üretiyormuş gibi görünür.',
+    ],
+  ),
+  (
     'Kaç panelim olduğunu bilmiyorum',
     [
       'Kurulum sırasında “Bilmiyorum”u seçin. Uygulama o zaman 10 panelle (balkon seti için 2) hesaplar ve planın bir tahmin olduğunu söyler.',
@@ -5800,13 +6572,39 @@ const faqTr = <FaqItem>[
       'Uygulama bataryanızı hesaba kattığında, Bugün ekranı akşam hangi cihazın bataryadan çalışabileceğini ve bataryanızın güneşten sonra akşam için hâlâ kaç kWh vereceğini gösterir. Bu bir tahmindir.',
       'Gece sabit ucuz saatleriniz var mı? O zaman uygulama Bugün ekranında, “Daha fazla ayrıntı” altında, bataryayı bu gece şebekeden şarj edip etmeyeceğinizi ve yaklaşık kaç kWh gerektiğini söyler. Fiyatı her saat değişen tarifelerde uygulama bu tavsiyeyi vermez.',
       'Bataryanızın verimini biliyor musunuz (teknik veri sayfasında yazar)? Ayarlar → Yer ve paneller bölümüne girin. Yoksa uygulama standart bir değerle hesaplar.',
-      'Uygulama bataryanızı okumaz ve kontrol etmez.',
+      'Uygulama bataryanızı asla kontrol etmez. Onu yalnızca siz bağlarsanız okur: bkz. “Sayacımı, invertörümü veya bataryamı nasıl bağlarım?”.',
+    ],
+  ),
+  (
+    'Sayacımı, invertörümü veya bataryamı nasıl bağlarım?',
+    [
+      'Ayarlar → Yer ve paneller → “Sayacınızı veya invertörünüzü bağlayın”. Sayacınızı, invertörünüzü, bataryanızı, şarj istasyonunuzu veya ısı pompanızı bağlayın. O zaman uygulama şu an gerçekten ne ürettiğinizi ve kullandığınızı gösterir. Uygulama yalnızca okur: çoğu markayı kendi wifi\'nizde, birkaçını kendi anahtarınızla internet üzerinden.',
+      'Bağlantı yok mu? Evde, kendi wifi ağınızda olun ve uygulamayı açık tutun. IP adresinin doğru olup olmadığına da bakın. Modeminizde veya cihazın uygulamasında bulabilirsiniz.',
+      'iPhone: Uygulama ev ağını kullanabilir mi? Ayarlar → SunMoment\'te Yerel Ağ\'ı açın.',
+      'Bazı invertörler gece uyur ve yanıt vermez. Gündüz yeniden deneyin.',
+      'Markanız listede yok mu? evcc veya Home Assistant kullanıyorsanız, onu bağlayın: birçok başka markayı okurlar.',
+      'Bağlamak deneme süresinden sonra da ücretsizdir. Bu yeni bir özellik: her marka henüz gerçek bir cihazla denenmedi. Çalışmıyor mu? Bize şuradan bildirin: Ayarlar → Yardım ve bilgi → Geri bildirim ve yardım.',
+    ],
+  ),
+  (
+    'Evdeki telefonları nasıl bağlarım?',
+    [
+      'Ayarlar → Uygulama → Ev halkı → “Kodumu göster”. Bu kodu yeni telefona gönderin veya QR kodunu taratın. O telefon bir sayı gösterir; burada aynı sayıya dokunun. Ancak o zaman bağlanır.',
+      'Kod bir kez, 10 dakika boyunca çalışır. Yan yana mısınız? Bu kodu diğer telefonla tarayın: Kodum var, sonra Kodu tara.',
+    ],
+  ),
+  (
+    'Widget\'ı ana ekranıma nasıl koyarım?',
+    [
+      'Ayarlar → Uygulama → “SunMoment\'i ana ekranınıza ekleyin”. Olmuyor mu? Ana ekranınıza basılı tutun ve Widget\'lar → SunMoment\'i seçin.',
+      'iPhone: Ana ekranda boş bir yere basılı tutun. Sonra SunMoment widget\'ını ekleyin.',
+      '“Yeni plan için SunMoment\'i açın” mı yazıyor? Uygulamayı bir kez açın, widget yeniden güncel olur. Widget tam sürümün parçasıdır.',
     ],
   ),
   (
     'Elektrikli araç, termosifon veya ısı pompası',
     [
-      'Evde elektrikli araç mı şarj ediyorsunuz? Bunu Ayarlar → Cihazlar bölümüne girin. Uygulama, şarj cihazını veya araç uygulamasını kaç ampere ayarlayacağınızı ve saat kaçtan kaça şarj edeceğinizi söyler: kendi güneşinizle ya da panelsizseniz ucuz saatlerde. Uygulama şarj cihazını kendisi yönetmez.',
+      'Evde elektrikli araç mı şarj ediyorsunuz? Bunu Ayarlar → Cihazlar bölümüne girin. Uygulama, şarj istasyonunu veya araç uygulamasını kaç ampere ayarlayacağınızı ve saat kaçtan kaça şarj edeceğinizi söyler: kendi güneşinizle ya da panelsizseniz ucuz saatlerde. Uygulama şarj istasyonunu kendisi yönetmez.',
       'Paneliniz var mı? O zaman uygulama zamanlayıcılı bir elektrikli termosifonu ya da sıcak su tanklı bir ısı pompasını da planlar. Programı hangi saatlere ayarlayacağınızı söyler. Araç ve termosifon tam sürümün parçasıdır.',
     ],
   ),
@@ -5989,6 +6787,7 @@ const faqAr = <FaqItem>[
       'يعمل SunMoment بجانبه، دون تسجيل دخول. تطبيق العاكس يُظهر ما حدث؛ وSunMoment يخبرك بما تفعله الآن: متى تشغّل الغسالة وغسالة الصحون والمجفف، وعلى أي وقت تضبط المؤقت.',
       'يُظهر تطبيق العاكس kWh مختلفة عن SunMoment؟ هذا صحيح. العاكس يقيس ما أعطته ألواحك. أما SunMoment فيقدّر مسبقًا، بناءً على توقعات الطقس وألواحك.',
       'تريد أن يكون التقدير أدق؟ انظر «التوقع كان خاطئًا».',
+      'هل تريد أن ترى في SunMoment ما تعطيه ألواحك الآن؟ اربط العاكس أو العدّاد: انظر «كيف أربط عدّادي أو العاكس أو البطارية؟».',
     ],
   ),
   (
@@ -6006,8 +6805,8 @@ const faqAr = <FaqItem>[
       'عقد ديناميكي في هولندا؟ أسعار الساعة الهولندية ليست في التطبيق بعد. في الأيام المشمسة تقع شمسك والساعات الرخيصة عادةً في بعد الظهر نفسه. ابحث عن الساعات الرخيصة في تطبيق مورّدك. تريدها في SunMoment؟ أخبرنا في التطبيق (الإعدادات ← المساعدة والمعلومات ← الملاحظات والمساعدة).',
       'هل كانت لديك أسعار بالساعة في ألمانيا أو لوكسمبورغ أو الدنمارك أو السويد أو النرويج؟ لا يعرضها التطبيق حاليًا: لم يعد مسموحًا لنا باستخدام هذه الأسعار. يخطط التطبيق عندئذٍ حسب ساعاتك الرخيصة أو حسب سعر واحد. تضبط ساعاتك الرخيصة في الإعدادات ← الكهرباء والسعر. للأسعار بالساعة، انظر في تطبيق مزوّدك.',
       'لديك ألواح؟ عندها يخطط SunMoment أولًا حسب شمسك أنت: في الساعات المشمسة تكون كهرباؤك أنت الأرخص. أما تطبيق المورّد فينظر إلى السعر فقط. لذلك قد يذكر SunMoment ساعة أخرى.',
-      'مع الأسعار بالساعة يحسب SunMoment بسعر البورصة. يضيف مورّدك الضرائب وهامشه الخاص. لذلك تكون المبالغ في تطبيق المورّد أعلى. وأرخص ساعة تكون غالبًا الساعة نفسها، لكن ليس دائمًا.',
-      'تريد أن ترى في SunMoment كم تكلّفك الدورة؟ مع الأسعار بالساعة الموجودة في التطبيق الآن (كلها خارج أوروبا) لا يمكن ذلك بعد. يرتّب التطبيق الساعات حسب سعر البورصة، والساعة الأرخص هي نفسها غالبًا، لكن ليس دائمًا.',
+      'مع الأسعار بالساعة يحسب SunMoment بسعر سوق الكهرباء. يضيف مورّدك الضرائب وهامشه الخاص. لذلك تكون المبالغ في تطبيق المورّد أعلى. وأرخص ساعة تكون غالبًا الساعة نفسها، لكن ليس دائمًا.',
+      'هل تريد أن ترى في SunMoment كم تكلّفك الدورة؟ مع الأسعار بالساعة الموجودة في التطبيق الآن (كلها خارج أوروبا) لا يمكن ذلك بعد. يرتّب التطبيق الساعات حسب سعر سوق الكهرباء، والساعة الأرخص هي نفسها غالبًا، لكن ليس دائمًا.',
       'تصل أسعار الغد إلى SunMoment عادةً بعد الظهر أو في المساء. وأحيانًا تكون لدى مورّدك أبكر.',
       'ليس لدى التطبيق بعدُ أسعار بالساعة لمكانك؟ عندها يقول التطبيق ذلك. ابحث عن الساعات الرخيصة في تطبيق مورّدك.',
     ],
@@ -6028,6 +6827,7 @@ const faqAr = <FaqItem>[
       'ثلاثة أشياء لا تنتقل، فتعيدها: السماح بالإشعارات، واستعادة مشترياتك، وربط أهل بيتك. بعد قراءة الملف يعرضها التطبيق لك في قائمة.',
       'اخترت «استخدام مجاني»؟ هذا لا ينتقل؛ على الهاتف الجديد هو لمسة واحدة من جديد.',
       'على أندرويد يمكن للتطبيق أيضًا أن يحفظ نسخة بنفسه في مجلد تختاره: الإعدادات ← التطبيق ← هاتف جديد ← «نسخة احتياطية تلقائية». على iPhone وiPad تكون بياناتك في النسخة الاحتياطية للجهاز نفسه (iCloud أو حاسوبك)، إن كانت مفعّلة.',
+      'هل ربطت عدّادًا أو عاكسًا؟ شغّل أولًا على هاتفك القديم «خذ مفاتيح الأجهزة أيضًا (مشفّرة)». وإلا فقد تحتاج إلى ربطه من جديد على الهاتف الجديد.',
     ],
   ),
   (
@@ -6063,6 +6863,16 @@ const faqAr = <FaqItem>[
     ],
   ),
   (
+    'ألواحي تنتج أقل من اللازم',
+    [
+      'انظر إلى عدة أيام مشمسة معًا، لا إلى يوم واحد. الغيوم وشمس الشتاء المنخفضة والثلج تعني دائمًا كهرباء أقل.',
+      'قارن الرسم البياني في تطبيق العاكس بيوم مشمس سابق من الفصل نفسه. هل ينخفض الخط كل يوم في الساعة نفسها؟ عندها يقع غالبًا ظل على الألواح، مثلًا من شجرة كبرت. قد يفيد تقليمها.',
+      'هل الخط عند الصفر في يوم مشمس، أو يعرض العاكس عطلًا؟ ابحث في أوراق شركة التركيب عن معنى الرسالة واتصل بها. تدوم الألواح 25 عامًا أو أكثر، أما العاكس فيحتاج غالبًا إلى الاستبدال بعد نحو 12 عامًا (Energy Saving Trust، ديسمبر 2026).',
+      'أوساخ؟ المطر يغسل الألواح المائلة عادةً (Energy Saving Trust، ديسمبر 2026). على سطح مستوٍ، أو حيث الجو جاف ومغبر، قد يفيد التنظيف. لا تصعد إلى السطح بنفسك: اطلب ذلك من مختص.',
+      'هل ألواحك مضبوطة في التطبيق؟ تحقق من القدرة والاتجاه والظل في الإعدادات ← المكان والألواح ← الألواح والبطارية. مع اتجاه خاطئ يبدو كأن ألواحك تنتج أقل من اللازم.',
+    ],
+  ),
+  (
     'لا أعرف كم لوحًا لدي',
     [
       'اختر «لا أعرف» أثناء الإعداد. عندها يحسب التطبيق بـ10 ألواح (لوحان لطقم الشرفة) ويقول إن الخطة تقدير.',
@@ -6080,7 +6890,33 @@ const faqAr = <FaqItem>[
       'عندما يحسب التطبيق مع بطاريتك، تعرض شاشة اليوم أي جهاز يمكنه العمل مساءً من البطارية، وكم kWh ما زالت بطاريتك تعطي للمساء بعد الشمس. هذا تقدير.',
       'هل لديك ساعات رخيصة ثابتة في الليل؟ عندها يقول التطبيق في شاشة اليوم تحت «تفاصيل أكثر» هل تشحن البطارية من الشبكة الليلة، وكم kWh تقريبًا. مع أسعار تتغير كل ساعة لا يعطي التطبيق هذه النصيحة.',
       'تعرف كفاءة بطاريتك (مذكورة في ورقة البيانات)؟ أدخلها في الإعدادات ← المكان والألواح. وإلا يحسب التطبيق بقيمة قياسية.',
-      'لا يقرأ التطبيق بطاريتك ولا يتحكم فيها.',
+      'لا يتحكم التطبيق في بطاريتك أبدًا. ولا يقرؤها إلا إذا ربطتها: انظر «كيف أربط عدّادي أو العاكس أو البطارية؟».',
+    ],
+  ),
+  (
+    'كيف أربط عدّادي أو العاكس أو البطارية؟',
+    [
+      'الإعدادات ← المكان والألواح ← «اربط عدّادك أو العاكس». اربط عدّادك أو عاكسك أو بطاريتك أو شاحن سيارتك أو مضخة الحرارة. عندها يعرض التطبيق ما تنتجه وتستهلكه فعلًا الآن. التطبيق يقرأ فقط: معظم العلامات داخل الواي فاي عندك، وبعضها عبر الإنترنت بمفتاحك الخاص.',
+      'لا يوجد اتصال؟ كن في البيت على الواي فاي الخاص بك، والتطبيق مفتوح. تحقّق أيضًا من صحة عنوان IP. تجده في جهاز الراوتر أو في تطبيق الجهاز.',
+      'iPhone: هل يُسمح للتطبيق باستخدام شبكة بيتك؟ شغّل الشبكة المحلية في الإعدادات ← SunMoment.',
+      'بعض العاكسات تنام ليلًا ولا تجيب. حاول مرة أخرى في النهار.',
+      'علامتك التجارية غير موجودة؟ إن كنت تستخدم evcc أو Home Assistant فاربطه بدلًا من ذلك: فهما يقرآن علامات تجارية كثيرة أخرى.',
+      'يبقى الربط مجانيًا، حتى بعد الفترة التجريبية. هذه ميزة جديدة: لم تُجرَّب كل العلامات التجارية بعد على جهاز حقيقي. لا يعمل؟ أخبرنا عبر الإعدادات ← المساعدة والمعلومات ← الملاحظات والمساعدة.',
+    ],
+  ),
+  (
+    'كيف أربط هواتف البيت؟',
+    [
+      'الإعدادات ← التطبيق ← أهل البيت ← «اعرض رمزي». أرسل هذا الرمز إلى الهاتف الجديد أو دعه يمسح رمز QR. سيعرض ذلك الهاتف رقمًا؛ اضغط هنا على الرقم نفسه. عندها فقط يصبح مرتبطًا.',
+      'يعمل الرمز مرة واحدة، لمدة 10 دقائق. هل أنتما بجانب بعضكما؟ امسح هذا الرمز بالهاتف الآخر: لديّ رمز، ثم امسح الرمز.',
+    ],
+  ),
+  (
+    'كيف أضع الأداة على الشاشة الرئيسية؟',
+    [
+      'الإعدادات ← التطبيق ← «ضع SunMoment على شاشتك الرئيسية». لا يعمل؟ اضغط مطولًا على شاشتك الرئيسية واختر الأدوات ← SunMoment.',
+      'iPhone: المس مكانًا فارغًا في الشاشة الرئيسية مطولًا. ثم أضف أداة SunMoment.',
+      'هل تظهر عبارة «افتح SunMoment لخطة جديدة»؟ افتح التطبيق مرة واحدة فتتحدّث الأداة من جديد. الأداة جزء من النسخة الكاملة.',
     ],
   ),
   (
@@ -6269,6 +7105,7 @@ const faqHe = <FaqItem>[
       'SunMoment עובד לצידה, בלי התחברות. אפליקציית הממיר מראה מה קרה; SunMoment אומר מה לעשות עכשיו: מתי להפעיל את מכונת הכביסה, מדיח הכלים והמייבש, ועל מה לכוון את הטיימר.',
       'אפליקציית הממיר מראה קוט״ש אחרים מ-SunMoment? זה נכון. הממיר מודד מה הפאנלים נתנו. SunMoment מעריך מראש, לפי תחזית מזג האוויר והפאנלים שלך.',
       'רוצים שההערכה תתאים יותר? ראו „התחזית לא הייתה נכונה”.',
+      'רוצים לראות ב-SunMoment כמה הפאנלים נותנים עכשיו? לחבר את הממיר או המונה: ראו „איך מחברים את המונה, הממיר או הסוללה?”.',
     ],
   ),
   (
@@ -6308,6 +7145,7 @@ const faqHe = <FaqItem>[
       'שלושה דברים לא עוברים, ועושים אותם מחדש: לאשר התראות, לשחזר את הרכישה ולקשר את בני הבית. אחרי קריאת הקובץ האפליקציה מפרטת אותם.',
       'נבחר „שימוש בחינם”? זה לא עובר; בטלפון החדש זו שוב לחיצה אחת.',
       'באנדרואיד האפליקציה יכולה גם לשמור עותק בעצמה בתיקייה שבוחרים: הגדרות ← האפליקציה ← טלפון חדש ← „גיבוי אוטומטי”. ב-iPhone וב-iPad הנתונים נמצאים בגיבוי של המכשיר עצמו (iCloud או המחשב), אם הוא מופעל.',
+      'חיברת מונה או ממיר? בטלפון הישן להפעיל קודם את „לקחת גם את מפתחות המכשירים (מוצפנים)”. אחרת ייתכן שיהיה צריך לחבר אותו שוב בטלפון החדש.',
     ],
   ),
   (
@@ -6343,6 +7181,16 @@ const faqHe = <FaqItem>[
     ],
   ),
   (
+    'הפאנלים שלי מייצרים מעט מדי',
+    [
+      'כדאי להסתכל על כמה ימי שמש יחד, לא על יום אחד. עננים, שמש חורף נמוכה ושלג תמיד נותנים פחות חשמל.',
+      'כדאי להשוות את הגרף באפליקציה של הממיר ליום שמש קודם באותה עונה. הקו יורד כל יום באותה שעה? אז לעיתים קרובות נופל צל על הפאנלים, למשל מעץ שגדל. גיזום יכול לעזור.',
+      'הקו על אפס ביום שמש, או שהממיר מציג תקלה? כדאי לחפש במסמכים של המתקין מה ההודעה אומרת, ולהתקשר למתקין. פאנלים מחזיקים 25 שנה או יותר; ממיר צריך לעיתים קרובות החלפה אחרי בערך 12 שנה (Energy Saving Trust, דצמבר 2026).',
+      'לכלוך? בדרך כלל הגשם שוטף פאנלים משופעים (Energy Saving Trust, דצמבר 2026). על גג שטוח, או במקום יבש ומאובק, ניקוי יכול לעזור. לא לעלות לבד על הגג: לבקש מאיש מקצוע.',
+      'הפאנלים מוגדרים נכון באפליקציה? לבדוק את ההספק, הכיוון והצל בהגדרות ← מקום ופאנלים ← פאנלים וסוללה. עם כיוון שגוי נראה כאילו הפאנלים מייצרים מעט מדי.',
+    ],
+  ),
+  (
     'אני לא יודע כמה פאנלים יש לי',
     [
       'לבחור „לא ידוע לי” בזמן ההגדרה. האפליקציה מחשבת אז עם 10 פאנלים (2 למערכת מרפסת) ואומרת שהתוכנית היא הערכה.',
@@ -6360,13 +7208,39 @@ const faqHe = <FaqItem>[
       'כשהאפליקציה מחשבת עם הסוללה, מסך היום מראה איזה מכשיר יכול לפעול בערב מהסוללה, וכמה קוט״ש הסוללה עוד נותנת לערב אחרי השמש. זו הערכה.',
       'יש שעות זולות קבועות בלילה? אז האפליקציה אומרת במסך היום, תחת „פרטים נוספים”, אם לטעון את הסוללה מהרשת הלילה, ובערך כמה קוט״ש. במחירים שמשתנים כל שעה האפליקציה לא נותנת את העצה הזו.',
       'יודעים מה הנצילות של הסוללה (היא מופיעה בדף הנתונים)? אפשר להזין אותה בהגדרות ← מקום ופאנלים. אחרת האפליקציה מחשבת עם ערך רגיל.',
-      'האפליקציה לא קוראת את הסוללה ולא שולטת בה.',
+      'האפליקציה אף פעם לא שולטת בסוללה. היא קוראת אותה רק אם מחברים אותה: ראו „איך מחברים את המונה, הממיר או הסוללה?”.',
+    ],
+  ),
+  (
+    'איך מחברים את המונה, הממיר או הסוללה?',
+    [
+      'הגדרות ← מקום ופאנלים ← „חיבור המונה או הממיר”. אפשר לחבר מונה, ממיר, סוללה, עמדת טעינה או משאבת חום. אז האפליקציה מראה כמה באמת מיוצר ונצרך עכשיו. האפליקציה רק קוראת: רוב המותגים ברשת ה-wifi שלך, כמה דרך האינטרנט עם מפתח משלך.',
+      'אין חיבור? צריך להיות בבית, ברשת ה-wifi שלך, כשהאפליקציה פתוחה. כדאי לבדוק גם שכתובת ה-IP נכונה. אפשר למצוא אותה בנתב או באפליקציה של המכשיר.',
+      'iPhone: האם האפליקציה יכולה להשתמש ברשת הביתית? יש להפעיל רשת מקומית בהגדרות ← SunMoment.',
+      'חלק מהממירים ישנים בלילה ולא עונים. אפשר לנסות שוב במהלך היום.',
+      'המותג שלך לא ברשימה? אם יש לך evcc או Home Assistant, עדיף לחבר אותם: הם קוראים מותגים רבים אחרים.',
+      'החיבור נשאר בחינם, גם אחרי תקופת הניסיון. זה חדש: עוד לא כל המותגים נוסו עם מכשיר אמיתי. לא עובד? אפשר לספר לנו דרך הגדרות ← עזרה ומידע ← משוב ועזרה.',
+    ],
+  ),
+  (
+    'איך מקשרים את הטלפונים בבית?',
+    [
+      'הגדרות ← האפליקציה ← בני הבית ← „להציג את הקוד שלי”. אפשר לשלוח את הקוד הזה לטלפון החדש או לסרוק בו את קוד ה-QR. הטלפון ההוא יציג מספר; יש להקיש כאן על אותו מספר. רק אז הוא מקושר.',
+      'הקוד עובד פעם אחת, למשך 10 דקות. יושבים זה ליד זה? אפשר לסרוק את הקוד הזה בטלפון השני: „יש לי קוד”, ואז „סריקת הקוד”.',
+    ],
+  ),
+  (
+    'איך שמים את הווידג׳ט על מסך הבית?',
+    [
+      'הגדרות ← האפליקציה ← „להוסיף את SunMoment למסך הבית”. לא עובד? ללחוץ לחיצה ארוכה על מסך הבית ולבחור ווידג׳טים ← SunMoment.',
+      'iPhone: לגעת נגיעה ארוכה במקום ריק במסך הבית. אחר כך להוסיף את הווידג׳ט של SunMoment.',
+      'כתוב שם „לפתוח את SunMoment לתוכנית חדשה”? לפתוח את האפליקציה פעם אחת, והווידג׳ט שוב מעודכן. הווידג׳ט הוא חלק מהגרסה המלאה.',
     ],
   ),
   (
     'רכב חשמלי, דוד או משאבת חום',
     [
-      'טוענים רכב חשמלי בבית? אפשר להזין זאת בהגדרות ← מכשירים. האפליקציה תגיד אז על כמה אמפר לכוון את המטען או את אפליקציית הרכב, ומאיזו שעה עד איזו שעה: על השמש שלכם, או בלי פאנלים בשעות הזולות. האפליקציה לא שולטת במטען בעצמה.',
+      'טוענים רכב חשמלי בבית? אפשר להזין זאת בהגדרות ← מכשירים. האפליקציה תגיד אז על כמה אמפר לכוון את עמדת הטעינה או את אפליקציית הרכב, ומאיזו שעה עד איזו שעה: על השמש שלכם, או בלי פאנלים בשעות הזולות. האפליקציה לא שולטת בעמדת הטעינה בעצמה.',
       'יש פאנלים? אז האפליקציה מתכננת גם דוד חשמלי עם טיימר או משאבת חום עם מיכל מים חמים. היא אומרת לאילו שעות לכוון את התוכנית. רכב ודוד הם חלק מהגרסה המלאה.',
     ],
   ),
@@ -6481,6 +7355,12 @@ const faqLinks = <String, List<(String, String)>>{
   'De app rekent het weerbericht om naar stroom van jouw panelen. Een weerbericht is nooit precies: een wolk die anders trekt, mist of stof maakt verschil. Sneeuw op je panelen ziet het weerbericht niet. Met sneeuw op de panelen leveren ze bijna niets, ook als de zon schijnt (CBS, december 2026). Vul zo\'n dag niet in bij "Klopte gisteren?", dan leert de app er niets verkeerds van.': [
     ('CBS', 'https://www.cbs.nl/nl-nl/longread/diversen/2023/onderzoek-naar-productiefactoren-zonnestroom-in-2022/2-het-schatten-van-zonnestroomproductie'),
   ],
+  'Staat de lijn op een zonnige dag op nul, of meldt de omvormer een storing? Zoek in de papieren van je installateur wat de melding betekent en bel de installateur. Panelen gaan 25 jaar of langer mee; een omvormer is vaak na ongeveer 12 jaar aan vervanging toe (Energy Saving Trust, december 2026).': [
+    ('Energy Saving Trust', 'https://energysavingtrust.org.uk/advice/solar-panels/'),
+  ],
+  'Vuil? Regen spoelt schuine panelen meestal schoon (Energy Saving Trust, december 2026). Op een plat dak, of waar het droog en stoffig is, kan schoonmaken helpen. Ga niet zelf het dak op: vraag een vakman.': [
+    ('Energy Saving Trust', 'https://energysavingtrust.org.uk/advice/solar-panels/'),
+  ],
   'kWp (kilowattpiek) is het vermogen van al je panelen samen, zoals het op je offerte staat. 1 kWp is 1000 Wp (Milieu Centraal, november 2026).': [
     ('Milieu Centraal', 'https://www.milieucentraal.nl/energie-besparen/zonnepanelen/kosten-en-opbrengst-zonnepanelen/'),
   ],
@@ -6511,6 +7391,12 @@ const faqLinks = <String, List<(String, String)>>{
   'Die App rechnet den Wetterbericht in Strom von deinen Modulen um. Ein Wetterbericht ist nie genau: eine Wolke, die anders zieht, Nebel oder Staub machen einen Unterschied. Schnee auf deinen Modulen sieht die Wettervorhersage nicht. Mit Schnee darauf liefern die Module fast nichts, auch bei Sonnenschein (CBS, niederländisches Statistikamt, Dezember 2026). Beantworte „Hat es gestern gestimmt?“ für so einen Tag nicht, dann lernt die App nichts Falsches daraus.': [
     ('CBS, niederländisches Statistikamt', 'https://www.cbs.nl/nl-nl/longread/diversen/2023/onderzoek-naar-productiefactoren-zonnestroom-in-2022/2-het-schatten-van-zonnestroomproductie'),
   ],
+  'Steht die Linie an einem sonnigen Tag auf null oder meldet der Wechselrichter eine Störung? Sieh in den Unterlagen deines Installateurs nach, was die Meldung bedeutet, und ruf den Installateur an. Module halten 25 Jahre oder länger; ein Wechselrichter muss oft nach etwa 12 Jahren ersetzt werden (Energy Saving Trust, Dezember 2026).': [
+    ('Energy Saving Trust', 'https://energysavingtrust.org.uk/advice/solar-panels/'),
+  ],
+  'Schmutz? Regen wäscht schräge Module meist sauber (Energy Saving Trust, Dezember 2026). Auf einem Flachdach oder wo es trocken und staubig ist, kann eine Reinigung helfen. Steig nicht selbst aufs Dach: Frag eine Fachkraft.': [
+    ('Energy Saving Trust', 'https://energysavingtrust.org.uk/advice/solar-panels/'),
+  ],
   'kWp (Kilowatt-Peak) ist die Leistung aller deiner Module zusammen, so wie sie im Angebot steht. 1 kWp sind 1000 Wp (niederländische Verbraucherberatung Milieu Centraal, November 2026).': [
     ('Milieu Centraal', 'https://www.milieucentraal.nl/energie-besparen/zonnepanelen/kosten-en-opbrengst-zonnepanelen/'),
   ],
@@ -6537,6 +7423,12 @@ const faqLinks = <String, List<(String, String)>>{
   ],
   'The app turns the weather forecast into power from your panels. A forecast is never exact: a cloud that moves differently, fog or dust makes a difference. The forecast does not see snow on your panels. With snow on them, panels deliver almost nothing, even in sunshine (CBS, Statistics Netherlands, December 2026). Don\'t answer "Was yesterday right?" for such a day, so the app learns nothing wrong from it.': [
     ('CBS, Statistics Netherlands', 'https://www.cbs.nl/nl-nl/longread/diversen/2023/onderzoek-naar-productiefactoren-zonnestroom-in-2022/2-het-schatten-van-zonnestroomproductie'),
+  ],
+  'Is the line at zero on a sunny day, or does the inverter show a fault? Look in your installer\'s papers for what the message means, and call the installer. Panels last 25 years or more; an inverter often needs replacing after around 12 years (Energy Saving Trust, December 2026).': [
+    ('Energy Saving Trust', 'https://energysavingtrust.org.uk/advice/solar-panels/'),
+  ],
+  'Dirt? Rain usually washes sloping panels clean (Energy Saving Trust, December 2026). On a flat roof, or where it is dry and dusty, cleaning can help. Don\'t go up on the roof yourself: ask a professional.': [
+    ('Energy Saving Trust', 'https://energysavingtrust.org.uk/advice/solar-panels/'),
   ],
   'kWp (kilowatt peak) is the power of all your panels together, as your quote states it. 1 kWp is 1000 Wp (Dutch consumer advice, Milieu Centraal, November 2026).': [
     ('Milieu Centraal', 'https://www.milieucentraal.nl/energie-besparen/zonnepanelen/kosten-en-opbrengst-zonnepanelen/'),
@@ -6571,6 +7463,12 @@ const faqLinks = <String, List<(String, String)>>{
   'L’application transforme les prévisions météo en électricité de vos panneaux. Une prévision n’est jamais exacte\u00A0: un nuage qui se déplace autrement, du brouillard ou de la poussière font une différence. La météo ne voit pas la neige sur vos panneaux. Couverts de neige, les panneaux ne produisent presque rien, même au soleil (CBS, institut statistique néerlandais, décembre 2026). Ne répondez pas à «\u00A0Hier, c’était juste\u00A0?\u00A0» pour un tel jour\u00A0: l’application n’en tire alors rien de faux.': [
     ('CBS, institut statistique néerlandais', 'https://www.cbs.nl/nl-nl/longread/diversen/2023/onderzoek-naar-productiefactoren-zonnestroom-in-2022/2-het-schatten-van-zonnestroomproductie'),
   ],
+  'La courbe est à zéro un jour de soleil, ou l’onduleur signale une panne\u00A0? Cherchez dans les documents de votre installateur ce que le message veut dire, et appelez l’installateur. Les panneaux durent 25 ans ou plus\u00A0; un onduleur est souvent à remplacer après 12 ans environ (Energy Saving Trust, décembre 2026).': [
+    ('Energy Saving Trust', 'https://energysavingtrust.org.uk/advice/solar-panels/'),
+  ],
+  'De la saleté\u00A0? La pluie nettoie en général les panneaux inclinés (Energy Saving Trust, décembre 2026). Sur un toit plat, ou là où l’air est sec et poussiéreux, un nettoyage peut aider. Ne montez pas vous-même sur le toit\u00A0: demandez à un professionnel.': [
+    ('Energy Saving Trust', 'https://energysavingtrust.org.uk/advice/solar-panels/'),
+  ],
   'Le kWc (kilowatt-crête) est la puissance de tous vos panneaux ensemble, telle que votre devis l’indique. 1 kWc, c’est 1\u00A0000 Wc (conseil aux consommateurs néerlandais, Milieu Centraal, en néerlandais, novembre 2026).': [
     ('Milieu Centraal', 'https://www.milieucentraal.nl/energie-besparen/zonnepanelen/kosten-en-opbrengst-zonnepanelen/'),
   ],
@@ -6603,6 +7501,12 @@ const faqLinks = <String, List<(String, String)>>{
   ],
   'Appen omsætter vejrudsigten til strøm fra dine paneler. En prognose er aldrig præcis: en sky, der bevæger sig anderledes, tåge eller støv gør en forskel. Vejrudsigten ser ikke sne på dine solceller. Med sne på leverer de næsten intet, selv i solskin (CBS, det nederlandske statistikbureau, december 2026). Svar ikke på »Passede det i går?« for sådan en dag, så lærer appen ikke noget forkert af den.': [
     ('CBS, det nederlandske statistikbureau', 'https://www.cbs.nl/nl-nl/longread/diversen/2023/onderzoek-naar-productiefactoren-zonnestroom-in-2022/2-het-schatten-van-zonnestroomproductie'),
+  ],
+  'Står linjen på nul på en solrig dag, eller melder inverteren fejl? Se i installatørens papirer, hvad meldingen betyder, og ring til installatøren. Solceller holder i 25 år eller mere; en inverter skal ofte skiftes efter cirka 12 år (Energy Saving Trust, december 2026).': [
+    ('Energy Saving Trust', 'https://energysavingtrust.org.uk/advice/solar-panels/'),
+  ],
+  'Snavs? Regn skyller som regel skrå paneler rene (Energy Saving Trust, december 2026). På et fladt tag, eller hvor der er tørt og støvet, kan rengøring hjælpe. Gå ikke selv op på taget: spørg en fagperson.': [
+    ('Energy Saving Trust', 'https://energysavingtrust.org.uk/advice/solar-panels/'),
   ],
   'kWp (kilowatt peak) er effekten af alle dine paneler tilsammen, som dit tilbud angiver den. 1 kWp er 1000 Wp (nederlandsk forbrugerrådgivning, Milieu Centraal, på nederlandsk, november 2026).': [
     ('Milieu Centraal', 'https://www.milieucentraal.nl/energie-besparen/zonnepanelen/kosten-en-opbrengst-zonnepanelen/'),
@@ -6637,6 +7541,12 @@ const faqLinks = <String, List<(String, String)>>{
   'Appen gör om väderprognosen till el från dina paneler. En prognos är aldrig exakt: ett moln som rör sig annorlunda, dimma eller damm gör skillnad. Väderprognosen ser inte snö på dina paneler. Med snö på levererar panelerna nästan ingenting, även i solsken (CBS, Nederländernas statistikbyrå, december 2026). Svara inte på ”Stämde det i går?” för en sådan dag, så lär sig appen inget fel av den.': [
     ('CBS, Nederländernas statistikbyrå', 'https://www.cbs.nl/nl-nl/longread/diversen/2023/onderzoek-naar-productiefactoren-zonnestroom-in-2022/2-het-schatten-van-zonnestroomproductie'),
   ],
+  'Ligger linjen på noll en solig dag, eller visar växelriktaren ett fel? Se i installatörens papper vad meddelandet betyder och ring installatören. Solpaneler håller i 25 år eller mer; en växelriktare behöver ofta bytas efter ungefär 12 år (Energy Saving Trust, december 2026).': [
+    ('Energy Saving Trust', 'https://energysavingtrust.org.uk/advice/solar-panels/'),
+  ],
+  'Smuts? Regn sköljer oftast lutande paneler rena (Energy Saving Trust, december 2026). På ett platt tak, eller där det är torrt och dammigt, kan rengöring hjälpa. Gå inte upp på taket själv: be en fackman.': [
+    ('Energy Saving Trust', 'https://energysavingtrust.org.uk/advice/solar-panels/'),
+  ],
   'kWp (kilowatt peak) är effekten av alla dina paneler tillsammans, som din offert anger den. 1 kWp är 1000 Wp (nederländsk konsumentrådgivning, Milieu Centraal, på nederländska, november 2026).': [
     ('Milieu Centraal', 'https://www.milieucentraal.nl/energie-besparen/zonnepanelen/kosten-en-opbrengst-zonnepanelen/'),
   ],
@@ -6669,6 +7579,12 @@ const faqLinks = <String, List<(String, String)>>{
   ],
   'Appen gjør om værmeldingen til strøm fra panelene dine. En prognose er aldri nøyaktig: en sky som beveger seg annerledes, tåke eller støv gjør en forskjell. Værmeldingen ser ikke snø på panelene dine. Med snø på leverer panelene nesten ingenting, selv i solskinn (CBS, Nederlands statistikkbyrå, desember 2026). Ikke svar på «Stemte det i går?» for en slik dag, så lærer appen ikke noe feil av den.': [
     ('CBS, Nederlands statistikkbyrå', 'https://www.cbs.nl/nl-nl/longread/diversen/2023/onderzoek-naar-productiefactoren-zonnestroom-in-2022/2-het-schatten-van-zonnestroomproductie'),
+  ],
+  'Står linjen på null på en solrik dag, eller melder vekselretteren om feil? Se i papirene fra installatøren hva meldingen betyr, og ring installatøren. Solceller varer i 25 år eller mer; en vekselretter må ofte byttes etter rundt 12 år (Energy Saving Trust, desember 2026).': [
+    ('Energy Saving Trust', 'https://energysavingtrust.org.uk/advice/solar-panels/'),
+  ],
+  'Skitt? Regn skyller som regel skrå paneler rene (Energy Saving Trust, desember 2026). På et flatt tak, eller der det er tørt og støvete, kan rengjøring hjelpe. Ikke gå opp på taket selv: spør en fagperson.': [
+    ('Energy Saving Trust', 'https://energysavingtrust.org.uk/advice/solar-panels/'),
   ],
   'kWp (kilowatt peak) er effekten av alle panelene dine til sammen, slik tilbudet ditt oppgir den. 1 kWp er 1000 Wp (nederlandsk forbrukerveiledning, Milieu Centraal, på nederlandsk, november 2026).': [
     ('Milieu Centraal', 'https://www.milieucentraal.nl/energie-besparen/zonnepanelen/kosten-en-opbrengst-zonnepanelen/'),
@@ -6703,10 +7619,16 @@ const faqLinks = <String, List<(String, String)>>{
   'Sovellus muuttaa sääennusteen paneeliesi sähköksi. Ennuste ei ole koskaan tarkka: eri tavalla liikkuva pilvi, sumu tai pöly vaikuttavat. Sääennuste ei näe lunta paneeleillasi. Lumen peitossa paneelit tuottavat tuskin mitään, vaikka aurinko paistaisi (CBS, Alankomaiden tilastovirasto, joulukuu 2026). Älä vastaa kysymykseen ”Osuiko eilinen?” sellaisesta päivästä, niin sovellus ei opi siitä väärää.': [
     ('CBS, Alankomaiden tilastovirasto', 'https://www.cbs.nl/nl-nl/longread/diversen/2023/onderzoek-naar-productiefactoren-zonnestroom-in-2022/2-het-schatten-van-zonnestroomproductie'),
   ],
+  'Onko viiva nollassa aurinkoisena päivänä, tai ilmoittaako invertteri viasta? Katso asentajan papereista, mitä ilmoitus tarkoittaa, ja soita asentajalle. Paneelit kestävät 25 vuotta tai pidempään; invertteri on usein vaihdettava noin 12 vuoden jälkeen (Energy Saving Trust, joulukuu 2026).': [
+    ('Energy Saving Trust', 'https://energysavingtrust.org.uk/advice/solar-panels/'),
+  ],
+  'Likaa? Sade huuhtoo kaltevat paneelit yleensä puhtaiksi (Energy Saving Trust, joulukuu 2026). Tasakatolla tai siellä, missä on kuivaa ja pölyistä, puhdistus voi auttaa. Älä mene itse katolle: pyydä ammattilaista.': [
+    ('Energy Saving Trust', 'https://energysavingtrust.org.uk/advice/solar-panels/'),
+  ],
   'kWp (kilowattipiikki) on kaikkien paneeliesi yhteisteho, kuten tarjouksessasi lukee. 1 kWp on 1000 Wp (alankomaalainen kuluttajaneuvonta, Milieu Centraal, hollanniksi, marraskuu 2026).': [
     ('Milieu Centraal', 'https://www.milieucentraal.nl/energie-besparen/zonnepanelen/kosten-en-opbrengst-zonnepanelen/'),
   ],
-  'Varaus: osa akusta, joka pidetään sivussa, esimerkiksi sähkökatkon varalta. Sitä osaa et käytä arjessa (solaranlage-ratgeber.de, saksaksi, marraskuu 2026).': [
+  'Reservi: osa akusta, joka pidetään sivussa, esimerkiksi sähkökatkon varalta. Sitä osaa et käytä arjessa (solaranlage-ratgeber.de, saksaksi, marraskuu 2026).': [
     ('solaranlage-ratgeber.de', 'https://www.solaranlage-ratgeber.de/photovoltaik/photovoltaik-technik/photovoltaik-auch-bei-stromausfall-nutzen'),
   ],
   'Alankomaissa: 1.8.1 ja 1.8.2 ovat verkosta ottamasi sähkö (halpa ja normaali tariffi). 2.8.1 ja 2.8.2 ovat verkkoon syöttämäsi sähkö. Jotkin mittarit näyttävät muita koodeja, kuten 1 ja 2 tai +T1 ja -T1: miinusmerkki tarkoittaa silloin verkkoon syötettyä (alankomaalainen verkkoyhtiö Liander, hollanniksi, marraskuu 2026).': [
@@ -6733,8 +7655,14 @@ const faqLinks = <String, List<(String, String)>>{
   'Hollandi tuletõrje andmetel põhjustab kuivati kõigist elektriseadmetest kõige sagedamini tulekahju. Puhasta alati selle filtrid korralikult (brandweer.nl, hollandi keeles).': [
     ('brandweer.nl, hollandi keeles', 'https://www.brandweer.nl/onderwerpen/elektrische-apparaten/'),
   ],
-  'Äpp muudab ilmaennustuse sinu paneelide elektriks. Ennustus pole kunagi täpne: teisiti liikuv pilv, udu või tolm teevad vahet. Ilmaprognoos ei näe lund su paneelidel. Lumega kaetud paneelid ei too peaaegu midagi, isegi päikese käes (CBS, Hollandi statistikaamet, detsember 2026). Ära vasta sellise päeva kohta küsimusele „Kas eile pidas paika?“, siis ei õpi äpp sellest midagi valesti.': [
+  'Rakendus muudab ilmaennustuse sinu paneelide elektriks. Ennustus pole kunagi täpne: teisiti liikuv pilv, udu või tolm teevad vahet. Ilmaprognoos ei näe lund su paneelidel. Lumega kaetud paneelid ei too peaaegu midagi, isegi päikese käes (CBS, Hollandi statistikaamet, detsember 2026). Ära vasta sellise päeva kohta küsimusele „Kas eile pidas paika?“, siis ei õpi rakendus sellest midagi valesti.': [
     ('CBS, Hollandi statistikaamet', 'https://www.cbs.nl/nl-nl/longread/diversen/2023/onderzoek-naar-productiefactoren-zonnestroom-in-2022/2-het-schatten-van-zonnestroomproductie'),
+  ],
+  'Kas joon on päikselisel päeval nullis või näitab inverter viga? Vaata paigaldaja paberitest, mida teade tähendab, ja helista paigaldajale. Paneelid kestavad 25 aastat või kauem; inverter vajab sageli väljavahetamist umbes 12 aasta pärast (Energy Saving Trust, detsember 2026).': [
+    ('Energy Saving Trust', 'https://energysavingtrust.org.uk/advice/solar-panels/'),
+  ],
+  'Mustus? Vihm peseb kaldus paneelid tavaliselt puhtaks (Energy Saving Trust, detsember 2026). Lamekatusel või kuivas ja tolmuses kohas võib puhastamine aidata. Ära mine ise katusele: palu spetsialisti.': [
+    ('Energy Saving Trust', 'https://energysavingtrust.org.uk/advice/solar-panels/'),
   ],
   'kWp (kilovatt-tipp) on kõigi sinu paneelide koguvõimsus, nagu hinnapakkumises kirjas. 1 kWp on 1000 Wp (Hollandi tarbijanõustamine, Milieu Centraal, hollandi keeles, november 2026).': [
     ('Milieu Centraal', 'https://www.milieucentraal.nl/energie-besparen/zonnepanelen/kosten-en-opbrengst-zonnepanelen/'),
@@ -6757,10 +7685,10 @@ const faqLinks = <String, List<(String, String)>>{
   'Paneelid ja kaablid inverterini on ikka pinge all, kuni neile langeb valgust. Ära puuduta neid (NIPV, hollandi keeles).': [
     ('NIPV', 'https://nipv.nl/wp-content/uploads/2025/06/20250501-VRU-NIPV-Kennisdocument-zonnepanelen.pdf'),
   ],
-  'Kontot pole, reklaame pole. Mida äpp saadab ja mida mitte, on kirjas privaatsuspoliitikas.': [
+  'Kontot pole, reklaame pole. Mida rakendus saadab ja mida mitte, on kirjas privaatsuspoliitikas.': [
     ('privaatsuspoliitikas', 'et.html'),
   ],
-  'Sinu andmed on sinu telefonis. Kustutad äpi ja need on kadunud. Kuidas see täpselt toimib, ka sinu pere ja varukoopiate puhul: Kustuta oma andmed (inglise keeles).': [
+  'Sinu andmed on sinu telefonis. Kustutad rakenduse ja need on kadunud. Kuidas see täpselt toimib, ka sinu pere ja varukoopiate puhul: Kustuta oma andmed (inglise keeles).': [
     ('Kustuta oma andmed (inglise keeles)', 'delete.html'),
   ],
   'Nyderlandų ugniagesių duomenimis, iš visų elektros prietaisų džiovyklė dažniausiai sukelia gaisrą. Visada gerai išvalykite jos filtrus (brandweer.nl, olandų kalba).': [
@@ -6768,6 +7696,12 @@ const faqLinks = <String, List<(String, String)>>{
   ],
   'Programėlė orų prognozę paverčia jūsų modulių elektra. Prognozė niekada nebūna tiksli: kitaip judantis debesis, rūkas ar dulkės turi įtakos. Orų prognozė nemato sniego ant jūsų modulių. Apsnigti moduliai beveik nieko nepagamina, net kai šviečia saulė (CBS, Nyderlandų statistikos tarnyba, 2026 m. gruodis). Neatsakykite į „Ar vakar buvo tikslu?“ už tokią dieną, tada programėlė iš jos neišmoks nieko klaidingo.': [
     ('CBS, Nyderlandų statistikos tarnyba', 'https://www.cbs.nl/nl-nl/longread/diversen/2023/onderzoek-naar-productiefactoren-zonnestroom-in-2022/2-het-schatten-van-zonnestroomproductie'),
+  ],
+  'Saulėtą dieną linija ties nuliu arba inverteris rodo gedimą? Montuotojo dokumentuose pažiūrėkite, ką reiškia pranešimas, ir paskambinkite montuotojui. Moduliai tarnauja 25 metus ar ilgiau; inverterį dažnai reikia keisti maždaug po 12 metų (Energy Saving Trust, 2026 m. gruodis).': [
+    ('Energy Saving Trust', 'https://energysavingtrust.org.uk/advice/solar-panels/'),
+  ],
+  'Purvas? Pasvirusius modulius dažniausiai nuplauna lietus (Energy Saving Trust, 2026 m. gruodis). Ant plokščio stogo arba ten, kur sausa ir dulkėta, valymas gali padėti. Nelipkite ant stogo patys: kreipkitės į specialistą.': [
+    ('Energy Saving Trust', 'https://energysavingtrust.org.uk/advice/solar-panels/'),
   ],
   'kWp (kilovatas piko galios) yra visų jūsų modulių bendra galia, kaip nurodyta pasiūlyme. 1 kWp yra 1000 Wp (Nyderlandų vartotojų konsultavimo organizacija Milieu Centraal, olandų kalba, 2026 m. lapkritis).': [
     ('Milieu Centraal', 'https://www.milieucentraal.nl/energie-besparen/zonnepanelen/kosten-en-opbrengst-zonnepanelen/'),
@@ -6802,6 +7736,12 @@ const faqLinks = <String, List<(String, String)>>{
   'Aplikacja przelicza prognozę pogody na prąd z twoich paneli. Prognoza nigdy nie jest dokładna: chmura, która przesuwa się inaczej, mgła albo pył robią różnicę. Prognoza pogody nie widzi śniegu na twoich panelach. Pokryte śniegiem panele nie dają prawie nic, nawet w słońcu (CBS, holenderski urząd statystyczny, grudzień 2026). Nie odpowiadaj na „Czy wczoraj się zgadzało?” za taki dzień, wtedy aplikacja nie nauczy się z niego niczego błędnego.': [
     ('CBS, holenderski urząd statystyczny', 'https://www.cbs.nl/nl-nl/longread/diversen/2023/onderzoek-naar-productiefactoren-zonnestroom-in-2022/2-het-schatten-van-zonnestroomproductie'),
   ],
+  'Linia jest na zerze w słoneczny dzień albo falownik zgłasza usterkę? Sprawdź w dokumentach od instalatora, co oznacza komunikat, i zadzwoń do instalatora. Panele działają 25 lat lub dłużej; falownik często trzeba wymienić po około 12 latach (Energy Saving Trust, grudzień 2026).': [
+    ('Energy Saving Trust', 'https://energysavingtrust.org.uk/advice/solar-panels/'),
+  ],
+  'Brud? Deszcz zwykle zmywa pochylone panele do czysta (Energy Saving Trust, grudzień 2026). Na płaskim dachu albo tam, gdzie jest sucho i dużo pyłu, mycie może pomóc. Nie wchodź sam na dach: poproś fachowca.': [
+    ('Energy Saving Trust', 'https://energysavingtrust.org.uk/advice/solar-panels/'),
+  ],
   'kWp (kilowat szczytowy) to moc wszystkich twoich paneli razem, jak podaje oferta. 1 kWp to 1000 Wp (holenderskie poradnictwo konsumenckie, Milieu Centraal, po niderlandzku, listopad 2026).': [
     ('Milieu Centraal', 'https://www.milieucentraal.nl/energie-besparen/zonnepanelen/kosten-en-opbrengst-zonnepanelen/'),
   ],
@@ -6834,6 +7774,12 @@ const faqLinks = <String, List<(String, String)>>{
   ],
   'Aplikace převádí předpověď počasí na elektřinu z vašich panelů. Předpověď nikdy není přesná: mrak, který se pohne jinak, mlha nebo prach dělají rozdíl. Předpověď počasí nevidí sníh na vašich panelech. Zasněžené panely nevyrobí skoro nic, ani když svítí slunce (CBS, nizozemský statistický úřad, prosinec 2026). Na „Seděl včerejší odhad?“ za takový den neodpovídejte, aplikace se z něj pak nenaučí nic špatného.': [
     ('CBS, nizozemský statistický úřad', 'https://www.cbs.nl/nl-nl/longread/diversen/2023/onderzoek-naar-productiefactoren-zonnestroom-in-2022/2-het-schatten-van-zonnestroomproductie'),
+  ],
+  'Je křivka za slunečného dne na nule nebo střídač hlásí poruchu? Najděte v dokumentech od montážní firmy, co hlášení znamená, a zavolejte jí. Panely vydrží 25 let i déle; střídač je často potřeba vyměnit asi po 12 letech (Energy Saving Trust, prosinec 2026).': [
+    ('Energy Saving Trust', 'https://energysavingtrust.org.uk/advice/solar-panels/'),
+  ],
+  'Špína? Šikmé panely většinou umyje déšť (Energy Saving Trust, prosinec 2026). Na ploché střeše nebo tam, kde je sucho a prašno, může čištění pomoci. Nelezte na střechu sami: požádejte odborníka.': [
+    ('Energy Saving Trust', 'https://energysavingtrust.org.uk/advice/solar-panels/'),
   ],
   'kWp (kilowatt-peak) je výkon všech vašich panelů dohromady, jak ho uvádí nabídka. 1 kWp je 1000 Wp (nizozemské spotřebitelské poradenství, Milieu Centraal, v nizozemštině, listopad 2026).': [
     ('Milieu Centraal', 'https://www.milieucentraal.nl/energie-besparen/zonnepanelen/kosten-en-opbrengst-zonnepanelen/'),
@@ -6868,6 +7814,12 @@ const faqLinks = <String, List<(String, String)>>{
   'Az app az időjárás-előrejelzést a paneleid áramává alakítja. Egy előrejelzés soha nem pontos: egy másként mozgó felhő, köd vagy por is számít. Az előrejelzés nem látja a havat a paneleiden. Hóval borítva a panelek szinte semmit sem termelnek, napsütésben sem (CBS, holland statisztikai hivatal, 2026. december). Ilyen napra ne válaszolj a „Bevált a tegnapi becslés?” kérdésre, így az app nem tanul belőle rosszat.': [
     ('CBS, holland statisztikai hivatal', 'https://www.cbs.nl/nl-nl/longread/diversen/2023/onderzoek-naar-productiefactoren-zonnestroom-in-2022/2-het-schatten-van-zonnestroomproductie'),
   ],
+  'Napos napon nullán áll a vonal, vagy hibát jelez az inverter? Nézd meg a kivitelező papírjaiban, mit jelent az üzenet, és hívd fel a kivitelezőt. A panelek 25 évig vagy tovább is működnek; az invertert gyakran körülbelül 12 év után cserélni kell (Energy Saving Trust, 2026. december).': [
+    ('Energy Saving Trust', 'https://energysavingtrust.org.uk/advice/solar-panels/'),
+  ],
+  'Kosz? A ferde paneleket az eső általában tisztára mossa (Energy Saving Trust, 2026. december). Lapostetőn, vagy ahol száraz és poros a levegő, a tisztítás segíthet. Ne menj fel magad a tetőre: kérj meg egy szakembert.': [
+    ('Energy Saving Trust', 'https://energysavingtrust.org.uk/advice/solar-panels/'),
+  ],
   'A kWp (kilowatt-csúcs) az összes paneled együttes teljesítménye, ahogy az árajánlatod megadja. 1 kWp 1000 Wp (holland fogyasztói tanácsadás, Milieu Centraal, hollandul, 2026. november).': [
     ('Milieu Centraal', 'https://www.milieucentraal.nl/energie-besparen/zonnepanelen/kosten-en-opbrengst-zonnepanelen/'),
   ],
@@ -6900,6 +7852,12 @@ const faqLinks = <String, List<(String, String)>>{
   ],
   'L’app trasforma le previsioni del tempo in elettricità dai tuoi pannelli. Una previsione non è mai esatta: una nuvola che si sposta diversamente, la nebbia o la polvere fanno la differenza. Le previsioni non vedono la neve sui tuoi pannelli. Coperti di neve, i pannelli non producono quasi nulla, anche col sole (CBS, istituto statistico olandese, dicembre 2026). Non rispondere a «Ieri era giusto?» per un giorno così: l’app non ne impara nulla di sbagliato.': [
     ('CBS, istituto statistico olandese', 'https://www.cbs.nl/nl-nl/longread/diversen/2023/onderzoek-naar-productiefactoren-zonnestroom-in-2022/2-het-schatten-van-zonnestroomproductie'),
+  ],
+  'La linea è a zero in una giornata di sole, o l’inverter segnala un guasto? Cerca nei documenti del tuo installatore cosa significa il messaggio e chiama l’installatore. I pannelli durano 25 anni o più; un inverter va spesso sostituito dopo circa 12 anni (Energy Saving Trust, dicembre 2026).': [
+    ('Energy Saving Trust', 'https://energysavingtrust.org.uk/advice/solar-panels/'),
+  ],
+  'Sporco? Di solito la pioggia pulisce i pannelli inclinati (Energy Saving Trust, dicembre 2026). Su un tetto piano, o dove è secco e polveroso, una pulizia può aiutare. Non salire sul tetto da solo: chiedi a un professionista.': [
+    ('Energy Saving Trust', 'https://energysavingtrust.org.uk/advice/solar-panels/'),
   ],
   'Il kWp (kilowatt di picco) è la potenza di tutti i tuoi pannelli insieme, come indicata nel preventivo. 1 kWp è 1000 Wp (ente olandese di consulenza ai consumatori Milieu Centraal, in olandese, novembre 2026).': [
     ('Milieu Centraal', 'https://www.milieucentraal.nl/energie-besparen/zonnepanelen/kosten-en-opbrengst-zonnepanelen/'),
@@ -6934,6 +7892,12 @@ const faqLinks = <String, List<(String, String)>>{
   'La app convierte la previsión del tiempo en luz de tus placas. Una previsión nunca es exacta: una nube que se mueve de otra manera, la niebla o el polvo marcan la diferencia. La previsión no ve la nieve sobre tus placas. Con nieve encima, las placas no producen casi nada, aunque haga sol (CBS, instituto de estadística neerlandés, diciembre de 2026). No respondas a «¿Acertó ayer?» para un día así; así la app no aprende nada erróneo.': [
     ('CBS, instituto de estadística neerlandés', 'https://www.cbs.nl/nl-nl/longread/diversen/2023/onderzoek-naar-productiefactoren-zonnestroom-in-2022/2-het-schatten-van-zonnestroomproductie'),
   ],
+  '¿La línea está a cero en un día de sol, o el inversor avisa de un fallo? Busca en los papeles de tu instalador qué significa el aviso y llama al instalador. Las placas duran 25 años o más; un inversor suele necesitar cambio a los 12 años, más o menos (Energy Saving Trust, diciembre de 2026).': [
+    ('Energy Saving Trust', 'https://energysavingtrust.org.uk/advice/solar-panels/'),
+  ],
+  '¿Suciedad? La lluvia suele limpiar las placas inclinadas (Energy Saving Trust, diciembre de 2026). En un tejado plano, o donde hay sequedad y polvo, limpiarlas puede ayudar. No subas tú al tejado: pídeselo a un profesional.': [
+    ('Energy Saving Trust', 'https://energysavingtrust.org.uk/advice/solar-panels/'),
+  ],
   'El kWp (kilovatio pico) es la potencia de todas tus placas juntas, tal como figura en tu presupuesto. 1 kWp son 1000 Wp (organismo neerlandés de información al consumidor Milieu Centraal, en neerlandés, noviembre de 2026).': [
     ('Milieu Centraal', 'https://www.milieucentraal.nl/energie-besparen/zonnepanelen/kosten-en-opbrengst-zonnepanelen/'),
   ],
@@ -6966,6 +7930,12 @@ const faqLinks = <String, List<(String, String)>>{
   ],
   'A app transforma a previsão do tempo em eletricidade dos seus painéis. Uma previsão nunca é exata: uma nuvem que se move de outra forma, nevoeiro ou pó fazem diferença. A previsão não vê a neve nos seus painéis. Cobertos de neve, os painéis quase não produzem nada, mesmo com sol (CBS, instituto de estatística neerlandês, dezembro de 2026). Não responda a «Ontem estava certo?» para um dia assim; assim a app não aprende nada errado.': [
     ('CBS, instituto de estatística neerlandês', 'https://www.cbs.nl/nl-nl/longread/diversen/2023/onderzoek-naar-productiefactoren-zonnestroom-in-2022/2-het-schatten-van-zonnestroomproductie'),
+  ],
+  'A linha está a zero num dia de sol, ou o inversor indica uma avaria? Procure nos documentos do seu instalador o que significa a mensagem e telefone ao instalador. Os painéis duram 25 anos ou mais; um inversor precisa muitas vezes de ser substituído ao fim de cerca de 12 anos (Energy Saving Trust, dezembro de 2026).': [
+    ('Energy Saving Trust', 'https://energysavingtrust.org.uk/advice/solar-panels/'),
+  ],
+  'Sujidade? A chuva costuma limpar os painéis inclinados (Energy Saving Trust, dezembro de 2026). Num telhado plano, ou onde é seco e poeirento, uma limpeza pode ajudar. Não suba ao telhado: peça a um profissional.': [
+    ('Energy Saving Trust', 'https://energysavingtrust.org.uk/advice/solar-panels/'),
   ],
   'O kWp (quilowatt-pico) é a potência de todos os seus painéis juntos, tal como indicado no orçamento. 1 kWp é 1000 Wp (organismo neerlandês de informação ao consumidor Milieu Centraal, em neerlandês, novembro de 2026).': [
     ('Milieu Centraal', 'https://www.milieucentraal.nl/energie-besparen/zonnepanelen/kosten-en-opbrengst-zonnepanelen/'),
@@ -7000,6 +7970,12 @@ const faqLinks = <String, List<(String, String)>>{
   'Η εφαρμογή μετατρέπει την πρόγνωση του καιρού σε ρεύμα από τα πάνελ σου. Μια πρόγνωση δεν είναι ποτέ ακριβής: ένα σύννεφο που κινείται αλλιώς, ομίχλη ή σκόνη κάνουν διαφορά. Η πρόγνωση δεν βλέπει το χιόνι στα πάνελ σου. Με χιόνι πάνω τους, τα πάνελ δεν παράγουν σχεδόν τίποτα, ακόμη και με ήλιο (CBS, ολλανδική στατιστική υπηρεσία, Δεκέμβριος 2026). Μην απαντάς στο «Ήταν σωστή η χθεσινή πρόγνωση;» για μια τέτοια μέρα, ώστε η εφαρμογή να μη μάθει κάτι λάθος.': [
     ('CBS, ολλανδική στατιστική υπηρεσία', 'https://www.cbs.nl/nl-nl/longread/diversen/2023/onderzoek-naar-productiefactoren-zonnestroom-in-2022/2-het-schatten-van-zonnestroomproductie'),
   ],
+  'Είναι η γραμμή στο μηδέν μια ηλιόλουστη μέρα ή δείχνει βλάβη ο μετατροπέας; Δες στα χαρτιά του εγκαταστάτη τι σημαίνει το μήνυμα και πάρε τον τηλέφωνο. Τα πάνελ κρατούν 25 χρόνια ή περισσότερο· ο μετατροπέας συχνά θέλει αλλαγή μετά από περίπου 12 χρόνια (Energy Saving Trust, Δεκέμβριος 2026).': [
+    ('Energy Saving Trust', 'https://energysavingtrust.org.uk/advice/solar-panels/'),
+  ],
+  'Βρωμιά; Η βροχή συνήθως καθαρίζει τα κεκλιμένα πάνελ (Energy Saving Trust, Δεκέμβριος 2026). Σε επίπεδη στέγη, ή όπου είναι ξηρά και έχει σκόνη, ο καθαρισμός μπορεί να βοηθήσει. Μην ανέβεις στη στέγη: ζήτα έναν επαγγελματία.': [
+    ('Energy Saving Trust', 'https://energysavingtrust.org.uk/advice/solar-panels/'),
+  ],
   'Το kWp (κιλοβάτ αιχμής) είναι η ισχύς όλων των πάνελ σου μαζί, όπως τη γράφει η προσφορά σου. 1 kWp είναι 1000 Wp (ολλανδικός οργανισμός ενημέρωσης καταναλωτών Milieu Centraal, στα ολλανδικά, Νοέμβριος 2026).': [
     ('Milieu Centraal', 'https://www.milieucentraal.nl/energie-besparen/zonnepanelen/kosten-en-opbrengst-zonnepanelen/'),
   ],
@@ -7033,13 +8009,19 @@ const faqLinks = <String, List<(String, String)>>{
   'Aplicația transformă prognoza meteo în curent de la panourile tale. O prognoză nu e niciodată exactă: un nor care se mișcă altfel, ceața sau praful fac diferența. Prognoza nu vede zăpada de pe panourile tale. Acoperite de zăpadă, panourile nu produc aproape nimic, nici pe soare (CBS, institutul de statistică olandez, decembrie 2026). Nu răspunde la „A fost corect ieri?” pentru o astfel de zi, ca aplicația să nu învețe nimic greșit din ea.': [
     ('CBS, institutul de statistică olandez', 'https://www.cbs.nl/nl-nl/longread/diversen/2023/onderzoek-naar-productiefactoren-zonnestroom-in-2022/2-het-schatten-van-zonnestroomproductie'),
   ],
+  'Linia e la zero într-o zi însorită sau invertorul arată o defecțiune? Caută în actele de la instalator ce înseamnă mesajul și sună instalatorul. Panourile țin 25 de ani sau mai mult; un invertor trebuie adesea înlocuit după circa 12 ani (Energy Saving Trust, decembrie 2026).': [
+    ('Energy Saving Trust', 'https://energysavingtrust.org.uk/advice/solar-panels/'),
+  ],
+  'Murdărie? De obicei ploaia spală panourile înclinate (Energy Saving Trust, decembrie 2026). Pe un acoperiș plat sau unde e uscat și praf, curățarea poate ajuta. Nu urca tu pe acoperiș: cheamă un specialist.': [
+    ('Energy Saving Trust', 'https://energysavingtrust.org.uk/advice/solar-panels/'),
+  ],
   'kWp (kilowatt-vârf) este puterea tuturor panourilor tale la un loc, așa cum o scrie oferta. 1 kWp înseamnă 1000 Wp (organizație olandeză de informare a consumatorilor Milieu Centraal, în neerlandeză, noiembrie 2026).': [
     ('Milieu Centraal', 'https://www.milieucentraal.nl/energie-besparen/zonnepanelen/kosten-en-opbrengst-zonnepanelen/'),
   ],
   'Rezervă: o parte a bateriei păstrată deoparte, de exemplu pentru o pană de curent. Partea aceasta nu o folosești zilnic (solaranlage-ratgeber.de, în germană, noiembrie 2026).': [
     ('solaranlage-ratgeber.de', 'https://www.solaranlage-ratgeber.de/photovoltaik/photovoltaik-technik/photovoltaik-auch-bei-stromausfall-nutzen'),
   ],
-  'În Țările de Jos: 1.8.1 și 1.8.2 sunt curentul pe care îl iei din rețea (tarif redus și normal). 2.8.1 și 2.8.2 sunt curentul pe care îl trimiți în rețea. Unele contoare arată alte coduri, de exemplu 1 și 2 sau +T1 și -T1: semnul minus înseamnă atunci trimis în rețea (operator de rețea olandez Liander, în neerlandeză, noiembrie 2026).': [
+  'În Țările de Jos: 1.8.1 și 1.8.2 sunt curentul pe care îl iei din rețea (tarif redus și normal). 2.8.1 și 2.8.2 sunt curentul pe care îl livrezi în rețea. Unele contoare arată alte coduri, de exemplu 1 și 2 sau +T1 și -T1: semnul minus înseamnă atunci livrat în rețea (operator de rețea olandez Liander, în neerlandeză, noiembrie 2026).': [
     ('Liander', 'https://www.liander.nl/meters-en-meterstanden/meterstanden-aflezen-en-doorgeven'),
   ],
   'În Germania: 1.8.0 este curentul pe care îl iei din rețea, 2.8.0 cel pe care îl injectezi (operator de rețea german e-netz Südhessen, în germană, noiembrie 2026).': [
@@ -7066,19 +8048,25 @@ const faqLinks = <String, List<(String, String)>>{
   'アプリは天気予報を、ご自身のパネルの発電量に換算しています。予報は決して完全ではありません。雲の動きの違い、霧、ほこりなどで変わります。パネルの上の雪は天気予報には分かりません。雪が積もったパネルは、晴れていてもほとんど発電しません（CBS、オランダ統計局、2026年12月）。そのような日は「昨日は合っていましたか？」に答えないでください。そうすればアプリが誤って学ぶことはありません。': [
     ('CBS、オランダ統計局', 'https://www.cbs.nl/nl-nl/longread/diversen/2023/onderzoek-naar-productiefactoren-zonnestroom-in-2022/2-het-schatten-van-zonnestroomproductie'),
   ],
+  '晴れた日に線がゼロのまま、またはパワーコンディショナーに異常が出ていますか？設置業者の書類で表示の意味を調べ、設置業者に電話してください。パネルは25年以上もちますが、パワーコンディショナーは約12年で交換が必要になることが多いです（Energy Saving Trust、2026年12月）。': [
+    ('Energy Saving Trust', 'https://energysavingtrust.org.uk/advice/solar-panels/'),
+  ],
+  '汚れですか？傾いたパネルは、たいてい雨で洗い流されます（Energy Saving Trust、2026年12月）。平らな屋根や、乾燥してほこりの多い場所では、掃除で良くなることがあります。ご自身で屋根に上らず、専門の業者に頼んでください。': [
+    ('Energy Saving Trust', 'https://energysavingtrust.org.uk/advice/solar-panels/'),
+  ],
   'kWp（キロワットピーク）は、見積書に書かれた、パネル全体の出力です。1kWpは1000Wpです（オランダの消費者向け情報機関Milieu Centraal、オランダ語、2026年11月）。': [
     ('Milieu Centraal', 'https://www.milieucentraal.nl/energie-besparen/zonnepanelen/kosten-en-opbrengst-zonnepanelen/'),
   ],
   '予備（リザーブ）：停電などに備えて残しておく蓄電池の一部です。その分はふだんは使いません（solaranlage-ratgeber.de、ドイツ語、2026年11月）。': [
     ('solaranlage-ratgeber.de', 'https://www.solaranlage-ratgeber.de/photovoltaik/photovoltaik-technik/photovoltaik-auch-bei-stromausfall-nutzen'),
   ],
-  'オランダでは：1.8.1と1.8.2は電力網から買った電気（夜間と通常の料金）です。2.8.1と2.8.2は送り出した電気です。1と2、+T1と-T1など、別のコードを表示するメーターもあります。その場合、マイナスは送り出した電気を表します（オランダの送配電事業者Liander、オランダ語、2026年11月）。': [
+  'オランダでは：1.8.1と1.8.2は電力網から買った電気（夜間と通常の料金）です。2.8.1と2.8.2は送り出した電気です。1と2、+T1と-T1など、別のコードを表示するメーターもあります。その場合、マイナスは送り出した電気を表します（オランダの送配電会社Liander、オランダ語、2026年11月）。': [
     ('Liander', 'https://www.liander.nl/meters-en-meterstanden/meterstanden-aflezen-en-doorgeven'),
   ],
-  'ドイツでは：1.8.0は電力網から買った電気、2.8.0は送り出した電気です（ドイツの送配電事業者e-netz Südhessen、ドイツ語、2026年11月）。': [
+  'ドイツでは：1.8.0は電力網から買った電気、2.8.0は送り出した電気です（ドイツの送配電会社e-netz Südhessen、ドイツ語、2026年11月）。': [
     ('e-netz Südhessen', 'https://www.e-netz-suedhessen.de/ablesen-messen/zaehlerwissen/stromzaehler'),
   ],
-  'ベルギーでは逆です：1.8.1は昼間料金、1.8.2は夜間料金です。2.8.1と2.8.2は送り出した電気です（ベルギーの送配電事業者Fluvius、2026年11月）。': [
+  'ベルギーでは逆です：1.8.1は昼間料金、1.8.2は夜間料金です。2.8.1と2.8.2は送り出した電気です（ベルギーの送配電会社Fluvius、2026年11月）。': [
     ('Fluvius', 'https://www.fluvius.be/sites/fluvius/files/2023-10/handleiding-dm-elek-sagemcom-xs212-xt211.pdf'),
   ],
   '電力網につながったパネルは、晴れていても止まります。作業員が電力網で作業している間に電気が流れないよう、パワーコンディショナーが規則により自動で止まるからです（オランダの自動車・消費者団体ANWB、オランダ語、2026年11月）。': [
@@ -7101,6 +8089,12 @@ const faqLinks = <String, List<(String, String)>>{
   ],
   'O app transforma a previsão do tempo em energia dos seus painéis. Uma previsão nunca é exata: uma nuvem que se move de outro jeito, neblina ou poeira fazem diferença. A previsão não vê neve nos seus painéis. Cobertos de neve, os painéis quase não produzem nada, mesmo com sol (CBS, instituto de estatística holandês, dezembro de 2026). Não responda “Ontem deu certo?” para um dia assim; assim o app não aprende nada errado.': [
     ('CBS, instituto de estatística holandês', 'https://www.cbs.nl/nl-nl/longread/diversen/2023/onderzoek-naar-productiefactoren-zonnestroom-in-2022/2-het-schatten-van-zonnestroomproductie'),
+  ],
+  'A linha está em zero em um dia de sol, ou o inversor mostra uma falha? Procure nos documentos do seu instalador o que a mensagem significa e ligue para o instalador. Os painéis duram 25 anos ou mais; um inversor muitas vezes precisa ser trocado depois de uns 12 anos (Energy Saving Trust, dezembro de 2026).': [
+    ('Energy Saving Trust', 'https://energysavingtrust.org.uk/advice/solar-panels/'),
+  ],
+  'Sujeira? A chuva costuma limpar os painéis inclinados (Energy Saving Trust, dezembro de 2026). Em um telhado plano, ou onde é seco e tem poeira, uma limpeza pode ajudar. Não suba no telhado: chame um profissional.': [
+    ('Energy Saving Trust', 'https://energysavingtrust.org.uk/advice/solar-panels/'),
   ],
   'O kWp (quilowatt-pico) é a potência de todos os seus painéis juntos, como consta no orçamento. 1 kWp é 1000 Wp (órgão holandês de orientação ao consumidor Milieu Centraal, em holandês, novembro de 2026).': [
     ('Milieu Centraal', 'https://www.milieucentraal.nl/energie-besparen/zonnepanelen/kosten-en-opbrengst-zonnepanelen/'),
@@ -7135,6 +8129,12 @@ const faqLinks = <String, List<(String, String)>>{
   'Uygulama hava tahminini panellerinizin elektriğine çevirir. Bir tahmin hiçbir zaman kesin değildir: farklı hareket eden bir bulut, sis veya toz fark yaratır. Hava tahmini panellerinizdeki karı görmez. Kar kaplı paneller güneşte bile neredeyse hiç üretmez (CBS, Hollanda İstatistik Kurumu, Aralık 2026). Böyle bir gün için “Dün doğru muydu?” sorusunu yanıtlamayın; böylece uygulama yanlış bir şey öğrenmez.': [
     ('CBS, Hollanda İstatistik Kurumu', 'https://www.cbs.nl/nl-nl/longread/diversen/2023/onderzoek-naar-productiefactoren-zonnestroom-in-2022/2-het-schatten-van-zonnestroomproductie'),
   ],
+  'Güneşli bir günde çizgi sıfırda mı, yoksa invertör arıza mı gösteriyor? Mesajın ne anlama geldiğine kurulumcunuzun belgelerinden bakın ve kurulumcuyu arayın. Paneller 25 yıl veya daha uzun dayanır; invertörün çoğu kez yaklaşık 12 yıl sonra değişmesi gerekir (Energy Saving Trust, Aralık 2026).': [
+    ('Energy Saving Trust', 'https://energysavingtrust.org.uk/advice/solar-panels/'),
+  ],
+  'Kir mi? Yağmur eğimli panelleri genellikle temizler (Energy Saving Trust, Aralık 2026). Düz bir çatıda veya kuru ve tozlu yerlerde temizlik yardımcı olabilir. Çatıya kendiniz çıkmayın: bir uzmandan isteyin.': [
+    ('Energy Saving Trust', 'https://energysavingtrust.org.uk/advice/solar-panels/'),
+  ],
   'kWp (kilovat-tepe), teklifinizde yazdığı gibi tüm panellerinizin toplam gücüdür. 1 kWp, 1000 Wp\'dir (Hollanda tüketici bilgilendirme kuruluşu Milieu Centraal, Felemenkçe, Kasım 2026).': [
     ('Milieu Centraal', 'https://www.milieucentraal.nl/energie-besparen/zonnepanelen/kosten-en-opbrengst-zonnepanelen/'),
   ],
@@ -7168,6 +8168,12 @@ const faqLinks = <String, List<(String, String)>>{
   'يحوّل التطبيق توقعات الطقس إلى كهرباء من ألواحك. التوقع لا يكون دقيقًا أبدًا: سحابة تتحرك بشكل مختلف، أو ضباب، أو غبار يُحدث فرقًا. توقعات الطقس لا ترى الثلج على ألواحك. عندما يغطيها الثلج لا تنتج الألواح شيئًا تقريبًا، حتى في الشمس (CBS، مكتب الإحصاء الهولندي، ديسمبر 2026). لا تُجب عن «هل كان تقدير الأمس صحيحًا؟» ليوم كهذا، حتى لا يتعلم التطبيق منه شيئًا خاطئًا.': [
     ('CBS، مكتب الإحصاء الهولندي', 'https://www.cbs.nl/nl-nl/longread/diversen/2023/onderzoek-naar-productiefactoren-zonnestroom-in-2022/2-het-schatten-van-zonnestroomproductie'),
   ],
+  'هل الخط عند الصفر في يوم مشمس، أو يعرض العاكس عطلًا؟ ابحث في أوراق شركة التركيب عن معنى الرسالة واتصل بها. تدوم الألواح 25 عامًا أو أكثر، أما العاكس فيحتاج غالبًا إلى الاستبدال بعد نحو 12 عامًا (Energy Saving Trust، ديسمبر 2026).': [
+    ('Energy Saving Trust', 'https://energysavingtrust.org.uk/advice/solar-panels/'),
+  ],
+  'أوساخ؟ المطر يغسل الألواح المائلة عادةً (Energy Saving Trust، ديسمبر 2026). على سطح مستوٍ، أو حيث الجو جاف ومغبر، قد يفيد التنظيف. لا تصعد إلى السطح بنفسك: اطلب ذلك من مختص.': [
+    ('Energy Saving Trust', 'https://energysavingtrust.org.uk/advice/solar-panels/'),
+  ],
   'kWp (كيلوواط الذروة) هو قدرة جميع ألواحك معًا، كما يذكرها عرض السعر. 1 kWp يساوي 1000 Wp (جهة إرشاد المستهلكين الهولندية Milieu Centraal، بالهولندية، نوفمبر 2026).': [
     ('Milieu Centraal', 'https://www.milieucentraal.nl/energie-besparen/zonnepanelen/kosten-en-opbrengst-zonnepanelen/'),
   ],
@@ -7200,6 +8206,12 @@ const faqLinks = <String, List<(String, String)>>{
   ],
   'האפליקציה הופכת את תחזית מזג האוויר לחשמל מהפאנלים שלך. תחזית אף פעם לא מדויקת: ענן שזז אחרת, ערפל או אבק משנים. התחזית לא רואה שלג על הפאנלים. כשהם מכוסים בשלג, הפאנלים כמעט לא מייצרים, גם בשמש (CBS, הלשכה ההולנדית לסטטיסטיקה, דצמבר 2026). לא לענות על „אתמול היה נכון?” על יום כזה, כך האפליקציה לא תלמד ממנו משהו שגוי.': [
     ('CBS, הלשכה ההולנדית לסטטיסטיקה', 'https://www.cbs.nl/nl-nl/longread/diversen/2023/onderzoek-naar-productiefactoren-zonnestroom-in-2022/2-het-schatten-van-zonnestroomproductie'),
+  ],
+  'הקו על אפס ביום שמש, או שהממיר מציג תקלה? כדאי לחפש במסמכים של המתקין מה ההודעה אומרת, ולהתקשר למתקין. פאנלים מחזיקים 25 שנה או יותר; ממיר צריך לעיתים קרובות החלפה אחרי בערך 12 שנה (Energy Saving Trust, דצמבר 2026).': [
+    ('Energy Saving Trust', 'https://energysavingtrust.org.uk/advice/solar-panels/'),
+  ],
+  'לכלוך? בדרך כלל הגשם שוטף פאנלים משופעים (Energy Saving Trust, דצמבר 2026). על גג שטוח, או במקום יבש ומאובק, ניקוי יכול לעזור. לא לעלות לבד על הגג: לבקש מאיש מקצוע.': [
+    ('Energy Saving Trust', 'https://energysavingtrust.org.uk/advice/solar-panels/'),
   ],
   'kWp (קילוואט שיא) הוא ההספק של כל הפאנלים יחד, כפי שמופיע בהצעת המחיר. 1 kWp הוא 1000 Wp (גוף ההסברה ההולנדי לצרכנים Milieu Centraal, בהולנדית, נובמבר 2026).': [
     ('Milieu Centraal', 'https://www.milieucentraal.nl/energie-besparen/zonnepanelen/kosten-en-opbrengst-zonnepanelen/'),

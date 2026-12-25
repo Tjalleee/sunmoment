@@ -118,5 +118,24 @@ void main() {
         expect(seen.add(text), isTrue, reason: l.name);
       }
     });
+
+    test('a promise, not "you may ask for it" (25 Dec 2026)', () {
+      // The help pages say it as a promise too (internal notes).
+      for (final l in AppLanguage.values) {
+        expect(
+            Strings.of(l).koopGeldTerug,
+            isNot(contains(RegExp('Be om|Begär|Pode pedir|możesz|'
+                'Puedes pedir|Puoi chiedere|Pyydä|alabilirsiniz'))),
+            reason: l.name);
+      }
+    });
+
+    test('German menu names join with "und", as the other menus do', () {
+      final de = Strings.of(AppLanguage.de);
+      for (final name in [de.privacyBronnen, de.feedbackTitel, de.grpHulp]) {
+        expect(name, contains(' und '));
+        expect(name, isNot(contains('&')));
+      }
+    });
   });
 }

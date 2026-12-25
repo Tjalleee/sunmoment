@@ -1,0 +1,36 @@
+name: Something does not work
+description: The app crashes, shows something odd or gives strange advice.
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Issues are public. Leave out your address, codes, keys and serial
+        numbers, also in pictures.
+  - type: textarea
+    id: what
+    attributes:
+      label: What did you do, and what did you see?
+      description: One step per line helps most. A picture is welcome.
+    validations:
+      required: true
+  - type: textarea
+    id: expected
+    attributes:
+      label: What did you expect?
+  - type: input
+    id: phone
+    attributes:
+      label: Phone and system
+      placeholder: Pixel 8, Android 16
+    validations:
+      required: true
+  - type: input
+    id: version
+    attributes:
+      label: Version of the app
+      description: Your phone shows it in its settings, under Apps. Not sure? Leave it empty.
+  - type: input
+    id: place
+    attributes:
+      label: Country and language of the app
+      description: Rules, prices and texts differ per country and language. No address, please.

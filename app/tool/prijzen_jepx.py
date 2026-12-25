@@ -224,7 +224,23 @@ def _download(fy: int, timeout: int = 120, tries: int = 3, wait: float = 10.0) -
 
 
 def fetch(days: list[dt.date]) -> list[str]:
-    return [decode(_download(fy)) for fy in sorted({fiscal_year(d) for d in days})]
+    """The files of the fiscal years of [days]. On 31 March that is two:
+    until the first auction for 1 April the new year's file may be missing
+    or empty. One that cannot be fetched or read is a warning, so the
+    other year's days still come out; all of them failing is an error."""
+    texts, last = [], None
+    for fy in sorted({fiscal_year(d) for d in days}):
+        try:
+            text = decode(_download(fy))
+            parse(text)
+            texts.append(text)
+        except Exception as e:  # noqa: BLE001 - logged, the other year goes on
+            last = e
+            print(f"::warning::JEPX: spot_summary_{fy}.csv niet te lezen: "
+                  f"{type(e).__name__}: {e}", file=sys.stderr)
+    if not texts and last is not None:
+        raise last
+    return texts
 
 
 def write(files: dict[str, dict], out_dir: str) -> list[str]:

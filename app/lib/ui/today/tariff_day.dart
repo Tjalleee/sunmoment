@@ -1621,12 +1621,18 @@ class _TariffDayState extends State<TariffDayCard> {
                 at.millisecondsSinceEpoch % step.inMilliseconds,
             isUtc: true);
         if (!cheapAt(from)) return null;
+        // A day cheap at two prices: the stretch of the run's own price,
+        // as the message and the widget ([pricePlan]).
+        final band = hourly ? null : schedule!.bandAt(placeFields(from));
+        bool same(DateTime t) =>
+            cheapAt(t) &&
+            (band == null || schedule!.bandAt(placeFields(t)) == band);
         var to = from;
-        for (var n = 0; n < 96 && cheapAt(from.subtract(step)); n++) {
+        for (var n = 0; n < 96 && same(from.subtract(step)); n++) {
           from = from.subtract(step);
         }
         var n = 0;
-        for (; n < 96 && cheapAt(to); n++) {
+        for (; n < 96 && same(to); n++) {
           to = to.add(step);
         }
         // R3-I: cheap for a whole day or more (the night before a cheap

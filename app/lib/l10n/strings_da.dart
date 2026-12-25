@@ -314,7 +314,7 @@ final class StringsDa extends Strings {
   @override
   String get codeGekopieerd => 'Kode kopieret.';
   @override
-  String get meldingenVolledig => 'Notifikationer hører til den fulde version.';
+  String get meldingenVolledig => 'Beskeder hører til den fulde version.';
   @override
   String panelenNaar(bool north) => north
       ? 'Panelerne vender nu mod nord, som det er normalt her.'
@@ -921,7 +921,7 @@ final class StringsDa extends Strings {
   String get privacyBronnen => 'Privatliv og kilder';
   @override
   String get privacyTekst =>
-      'Du behøver ingen konto. Appen sender os ingen oplysninger om dig, som vi kan læse. Vi kan kun læse en feedbackbesked, som du selv sender.\n\nTil vejret spørger din telefon selv om en vejrudsigt (data fra vejrtjenester som den tyske DWD). Vejrudsigten gælder dit eget sted, og appen kobler den sammen med dine egne solpaneler, dit tag og dine apparater. I alle lande spørger appen først vores egne vejrfiler hos Bunny.net (et europæisk firma). For at holde dit sted privat henter din telefon der vejret for et stort område. Ud fra det vælger telefonen selv vejrudsigten for dit eget sted, et felt på ca.\u00A010\u00A0km. Sådan får ingen dit præcise sted, og vejrudsigten er stadig lokal. Lykkes det ikke med vores vejrfiler, spørger en Android-telefon Bright Sky. Appen sender så dit sted, afrundet til et område på ca.\u00A010\u00A0km. Som ved enhver forespørgsel på internettet ser den vejrtjeneste, appen spørger, din IP-adresse.\n\nPå en iPhone eller iPad spørger appen kun vores egne vejrfiler hos Bunny.net om vejret, i alle lande.\n\nUden forbindelse bliver alle dine indstillinger på din telefon. Forbinder du din husstand, går dine egne kørsler krypteret via vores lille script hos Bunny.net; vi kan ikke læse dem. Forbinder du din husstand, går dit hjems indstillinger også krypteret med (fx dit sted, tag, apparater og aftale), så nogen i husstanden kan overtage dem med én knap. Vi kan ikke læse dem. Desuden kommer det med, hvilket apparat du i dag har markeret som »Allerede gjort«. Det tæller aldrig som en besparelse.\n\nMed en dynamisk elaftale henter din telefon også prisfilen for din priszone hos Bunny.net. I Australien (undtagen Western Australia og Northern Territory) er det filen for din NEM-region. Vælger du dit netselskab, henter den også dets tarif-fil. Din by sendes ikke med. Ved hver forespørgsel, også på Android, ser tjenesten din IP-adresse, som ved enhver hjemmeside.';
+      'Du behøver ingen konto. Appen sender os ingen oplysninger om dig, som vi kan læse. Vi kan kun læse en feedbackbesked, som du selv sender.\n\nTil vejret spørger din telefon selv om en vejrudsigt (data fra vejrtjenester som den tyske DWD). Vejrudsigten gælder dit eget sted, og appen kobler den sammen med dine egne solceller, dit tag og dine apparater. I alle lande spørger appen først vores egne vejrfiler hos Bunny.net (et europæisk firma). For at holde dit sted privat henter din telefon der vejret for et stort område. Ud fra det vælger telefonen selv vejrudsigten for dit eget sted, et felt på ca.\u00A010\u00A0km. Sådan får ingen dit præcise sted, og vejrudsigten er stadig lokal. Lykkes det ikke med vores vejrfiler, spørger en Android-telefon Bright Sky. Appen sender så dit sted, afrundet til et område på ca.\u00A010\u00A0km. Som ved enhver forespørgsel på internettet ser den vejrtjeneste, appen spørger, din IP-adresse.\n\nPå en iPhone eller iPad spørger appen kun vores egne vejrfiler hos Bunny.net om vejret, i alle lande.\n\nUden forbindelse bliver alle dine indstillinger på din telefon. Forbinder du din husstand, går dine egne kørsler krypteret via vores lille script hos Bunny.net; vi kan ikke læse dem. Forbinder du din husstand, går dit hjems indstillinger også krypteret med (fx dit sted, tag, apparater og aftale), så nogen i husstanden kan overtage dem med én knap. Vi kan ikke læse dem. Desuden kommer det med, hvilket apparat du i dag har markeret som »Allerede gjort«. Det tæller aldrig som en besparelse.\n\nMed en dynamisk elaftale henter din telefon også prisfilen for din priszone hos Bunny.net. I Australien (undtagen Western Australia og Northern Territory) er det filen for din NEM-region. Vælger du dit netselskab, henter den også dets tarif-fil. Din by sendes ikke med. Ved hver forespørgsel, også på Android, ser tjenesten din IP-adresse, som ved enhver hjemmeside.';
   @override
   String get privacyTekstKoppelen =>
       "Forbinder du en måler, inverter eller et batteri, aflæser din telefon den kun, mens appen er åben: som regel direkte på dit eget wifi, for nogle få mærker via producentens tjeneste med en nøgle, du selv laver der. Den nøgle går kun til den producent, ikke til os. Kobler du også din husstand, sendes enhedens adresse (uden nøgle) og dens målinger krypteret med.";
@@ -933,7 +933,7 @@ final class StringsDa extends Strings {
   String get weerdataLicentie => 'Licens for vejrdata (CC BY 4.0)';
   @override
   String get meldingenGeweigerd =>
-      'Notifikationer er slået fra for SunMoment. Slå dem til i appindstillingerne.';
+      'Beskeder er slået fra for SunMoment. Slå dem til i appindstillingerne.';
 
   @override
   String klaarRond(String tijd) => 'færdig omkring kl. $tijd, når du kommer hjem';
@@ -1138,7 +1138,9 @@ final class StringsDa extends Strings {
   // end c5pkg3
   // c5pkg2 (concurrentie p2)
   @override
-  String grootVraag({required bool boiler}) => boiler
+  String grootVraag({required bool boiler, bool panels = true}) => boiler && !panels
+      ? 'Oplader du en elbil derhjemme, eller har du en varmtvandsbeholder? De bruger meget strøm. Så viser appen også de billigste timer til dem.'
+      : boiler
       ? 'Oplader du en elbil derhjemme, eller har du en varmtvandsbeholder? De bruger meget strøm. Så planlægger appen dem også efter din sol.'
       : 'Oplader du en elbil derhjemme? Så fortæller appen også, hvornår opladning er billigst.';
   @override
@@ -1332,7 +1334,7 @@ final class StringsDa extends Strings {
       'Din aftenbesked er udeblevet ${_plural(n, one: 'én gang', other: '$n gange')} i de seneste dage. Ofte stopper telefonen appen for at spare på batteriet.';
   @override
   String get ogWaarschuwAlsMeldingenAan =>
-      'Virker, når notifikationer er slået til.';
+      'Virker, når beskeder er slået til.';
   @override
   String tijdNaKlokwissel(String tijd, String oud) =>
       '$tijd (maskinens ur ikke stillet om endnu? Så $oud)';
@@ -1533,7 +1535,7 @@ final class StringsDa extends Strings {
   // internal notes).
   @override
   String get laatsteVoorStil =>
-      "Vil du blive ved med at få notifikationer? Tryk her, eller åbn appen. Ellers stopper notifikationerne af sig selv.";
+      "Vil du blive ved med at få beskeder? Tryk her, eller åbn appen. Ellers stopper beskederne af sig selv.";
   // BACKLOG-DEVICES agent (16 November 2026): behind switches that are off in 1.0.
   @override
   String liveTweeBatterijen(int a, int b) =>
@@ -1766,10 +1768,10 @@ final class StringsDa extends Strings {
       "Slå Open API til i Marstek-appen. Virker det ikke, så spørg Marstek-support. Skriv batteriets IP-adresse her.";
   @override
   String get koppelStapHomey =>
-      "Slå den lokale API til i indstillingerne for din Energy Dongle i Homey-appen. Der står IP-adressen også. Appen læser kun en måler uden kryptering, som i Holland og Belgien.";
+      "Slå den lokale API til i indstillingerne for din Energy Dongle i Homey-appen. Der står IP-adressen også. Appen læser kun en måler uden kryptering, som i Nederlandene og Belgien.";
   @override
   String get koppelStapSparky =>
-      "Den lokale API er slået til fra firmware 95 (Flint: 105). Du kan tjekke det i Chargee-appen: Profile → My House → Local API. Appen læser kun en måler uden kryptering, som i Holland og Belgien.";
+      "Den lokale API er slået til fra firmware 95 (Flint: 105). Du kan tjekke det i Chargee-appen: Profile → My House → Local API. Appen læser kun en måler uden kryptering, som i Nederlandene og Belgien.";
   @override
   String get koppelStapSmartGateways =>
       "Forbind gatewayen til dit wifi, som vejledningen fra Smart Gateways siger. Skriv gatewayens IP-adresse her; du finder den i din router. Appen læser port 82.";
@@ -1791,6 +1793,12 @@ final class StringsDa extends Strings {
   @override
   String get koppelStapAmsReader =>
       "Giv din AMS reader en fast adresse i din router, og skriv den IP-adresse her. Appen læser effekten direkte fra læseren, uden cloud. En adgangskode på læseren må gerne blive på.";
+  @override
+  String get koppelShellyKanalen =>
+      "Læg alle kanaler sammen";
+  @override
+  String get koppelShellyKanalenHulp =>
+      "Din Shelly har flere kanaler. Måler de tilsammen hele huset? Slå det til. Måler en kanal kun solpanelerne eller ét apparat? Lad det være slået fra.";
   @override
   String get koppelTekenOm =>
       "Byt om på plus og minus";
@@ -1935,7 +1943,7 @@ final class StringsDa extends Strings {
       "Din bils forbrug (kWh pr. 100\u00A0km, står på bilens skærm)";
   @override
   String get autoTweeAutos =>
-      "To biler på én lader? Læg det sammen, de lader.";
+      "To biler på én ladeboks? Læg det sammen, de lader.";
   // Afgewezen 1485 (18 Dec 2026): the example day, no amounts.
   @override
   String get voorbeeldKnop =>
@@ -2919,7 +2927,7 @@ final class StringsDa extends Strings {
   @override
   String opDag(int weekday) => const ['på mandag', 'på tirsdag', 'på onsdag', 'på torsdag', 'på fredag', 'på lørdag', 'på søndag'][weekday - 1];
   @override
-  String get telefoonBlokkeertMeldingen => "Din telefon blokerer notifikationer fra SunMoment.";
+  String get telefoonBlokkeertMeldingen => "Din telefon blokerer beskeder fra SunMoment.";
   @override
   String get betalingNogVerwerkt => "Din betaling bliver stadig behandlet. Det kan tage lidt tid.";
   @override
@@ -3574,7 +3582,7 @@ final class StringsDa extends Strings {
       'Slet';
   @override
   String get nlVoorlichting =>
-      'hollandsk forbrugeroplysning';
+      'nederlandsk forbrugeroplysning';
   @override
   String get woordenlijstTitel =>
       'Ordliste';
@@ -3600,7 +3608,7 @@ final class StringsDa extends Strings {
   @override
   String get zonTerugTitel => 'Solen er tilbage';
   @override
-  String get meldingenUit => 'Notifikationer er slået fra';
+  String get meldingenUit => 'Beskeder er slået fra';
   @override
   String get hulpTandwiel =>
       'Med »Indstillinger« mener vi her telefonens indstillinger (tandhjulet), ikke indstillingerne i SunMoment.';
@@ -3689,7 +3697,7 @@ final class StringsDa extends Strings {
       "Indstil timeren fra kl. $tijd.";
   @override
   String nuNietsMelding(String tijd) =>
-      "Du skal ikke gøre noget nu. Kl. $tijd får du en notifikation.";
+      "Du skal ikke gøre noget nu. Kl. $tijd får du en besked.";
   @override
   String get landGewijzigdPrijzen =>
       "Land ændret. Dine priser er slettet.";
@@ -4100,7 +4108,7 @@ final class StringsDa extends Strings {
       "Pause";
   @override
   String get pauzeSamenUitleg =>
-      "Ingen notifikationer et stykke tid. Er du væk? Så heller ingen plan og widget. Den sidste aften får du dog notifikationen om dagen efter.";
+      "Ingen beskeder et stykke tid. Er du væk? Så heller ingen plan og widget. Den sidste aften får du dog beskeden om dagen efter.";
   @override
   String get pauzeOokPlan =>
       "Heller ingen plan og widget (jeg er væk)";
@@ -4170,7 +4178,7 @@ final class StringsDa extends Strings {
       "Valgmuligheder for $naam";
   @override
   String get huisAppBreed =>
-      "Sprog, notifikationer og dit køb gælder for alle huse. Husstanden hører til ét hus. En fil til en ny telefon indeholder alle huse.";
+      "Sprog, beskeder og dit køb gælder for alle huse. Husstanden hører til ét hus. En fil til en ny telefon indeholder alle huse.";
   @override
   String batterijAvond(String kwh) =>
       "Skøn: efter solen giver dit batteri cirka $kwh\u00A0kWh til aftenen.";
@@ -4351,7 +4359,7 @@ final class StringsDa extends Strings {
       "Overtage indstillingerne fra din husstand?";
   @override
   String get huisInstellingenUitleg =>
-      "Dit sted, tag, apparater, timere, aftale og priser, netselskab og bil bliver som på den anden telefon. Dine notifikationer, dit sprog, »$grpThuisWeg«, dit køb og forbindelsen forbliver dine.";
+      "Dit sted, tag, apparater, timere, aftale og priser, netselskab og bil bliver som på den anden telefon. Dine beskeder, dit sprog, »$grpThuisWeg«, dit køb og forbindelsen forbliver dine.";
   @override
   String get huisInstellingenKnop =>
       "Overtag";
@@ -4373,7 +4381,7 @@ final class StringsDa extends Strings {
       "Væk fra $van til og med $tot";
   @override
   String wegVandaag(String tot, {required bool offGrid}) =>
-      "Du er væk til og med $tot. Ingen plan og ingen notifikationer indtil da.${offGrid ? " Appen holder kun øje med batteriet." : ""}";
+      "Du er væk til og med $tot. Ingen plan og ingen beskeder indtil da.${offGrid ? " Appen holder kun øje med batteriet." : ""}";
   @override
   String get wegTerug =>
       "Jeg er tilbage";
@@ -4381,6 +4389,9 @@ final class StringsDa extends Strings {
   String get wegWidget =>
       "Du er væk";
   // r4-m2 (review 4, owner 9 Nov, #35, #43)
+  @override
+  String get wegWidgetMorgen =>
+      "Du er væk i morgen";
   @override
   String get dakPlatLiggend =>
       'Fladt liggende (${approx('0–5°')})';
@@ -4786,6 +4797,9 @@ final class StringsDa extends Strings {
           ? 'Bil: lad fra kl. $from til $to. Så er strømmen billigst.'
           : 'Bil: lad fra kl. $from til $to ($kwh\u00A0kWh). Så er strømmen billigst.';
   @override
+  String autoGoedkoopTeKort(String from, String to, String kwh) =>
+      'Bil: lad fra kl. $from til $to ($kwh\u00A0kWh). De billige timer alene er ikke nok til det.';
+  @override
   String autoTeKort(String from, String to, String kwh) =>
       'Bil: der er ikke tid nok til $kwh\u00A0kWh inden $to. Lad fra $from til $to.';
   @override
@@ -4839,7 +4853,7 @@ final class StringsDa extends Strings {
       "Godt for elnettet: brug så lidt strøm som muligt mellem $van og $tot. Lys, tv og bærbar er ikke noget problem.";
   @override
   String get netTipBron =>
-      'Kilde: den hollandske regering (Rijksoverheid)';
+      'Kilde: den nederlandske regering (Rijksoverheid)';
   @override
   String get opentInBrowser =>
       'Åbner i din browser';
@@ -5265,11 +5279,11 @@ final class StringsDa extends Strings {
       'Beskeden fra kl. $tijd er ikke kommet endnu.';
   @override
   String get hulpIntroIos =>
-      'Sådan bliver dine notifikationer ved med at komme:';
+      'Sådan bliver dine beskeder ved med at komme:';
   @override
   List<String> get hulpStappenIos => const [
         'Åbn SunMoment en gang imellem. Så gør appen beskederne klar til de næste dage.',
-        'Tjek, at notifikationer er slået til: Indstillinger → Notifikationer → SunMoment.',
+        'Tjek, at beskeder er slået til: Indstillinger → Notifikationer → SunMoment.',
         // u2msg (low of D10): Low Power Mode stops the background refresh.
         'Slå Opdater apps i baggrunden til: Indstillinger → Generelt → Opdater apps i baggrunden → SunMoment. Strømsparetilstand sætter den på pause.',
       ];
@@ -5314,7 +5328,7 @@ final class StringsDa extends Strings {
       isToday ? 'Batteri i aften ${approxPercent(pct)}' : 'Batteri i morgen aften ${approxPercent(pct)}';
   @override
   String get meldingenGeenTijd =>
-      'Med din elpris er tidspunktet ligegyldigt. Derfor sender appen ingen notifikationer.';
+      'Med din elpris er tidspunktet ligegyldigt. Derfor sender appen ingen beskeder.';
   @override
   String get ritmeElkeDag => 'Hver dag';
   @override
@@ -5514,7 +5528,7 @@ final class StringsDa extends Strings {
         DayNote.sent => 'Besked sendt kl. $tijd.',
         DayNote.heldBack => 'Beskeden fra kl. $tijd er ikke kommet endnu: Android holder den tilbage.',
         DayNote.off => 'Ingen besked: morgenbeskeden er slået fra.',
-        DayNote.quiet => 'Ingen besked: notifikationer er på pause.',
+        DayNote.quiet => 'Ingen besked: beskeder er på pause.',
         DayNote.noForecast => 'Ingen besked: der var ingen vejrudsigt endnu.',
         DayNote.trialOver => 'Ingen besked: prøveperioden er slut.',
         DayNote.trialNotStarted => 'Ingen besked: prøveperioden er ikke startet endnu.',
@@ -5530,7 +5544,7 @@ final class StringsDa extends Strings {
   @override
   String get checkAllesGoed => 'På denne telefon er alt klar til beskeden.';
   @override
-  String get fixMeldingen => 'Slå notifikationer til';
+  String get fixMeldingen => 'Slå beskeder til';
   @override
   String get fixBatterij => 'Åbn batteriindstillinger';
   @override
@@ -5920,10 +5934,10 @@ final class StringsDa extends Strings {
   String pauzeKort(String datum) => 'pause til og med $datum';
   @override
   String pauzeVandaag(String datum) =>
-      'Notifikationer på pause til og med $datum';
+      'Beskeder på pause til og med $datum';
   @override
   String pauzeCheck(String datum) =>
-      'Dine notifikationer er på pause til og med ${datumEind(datum)}';
+      'Dine beskeder er på pause til og med ${datumEind(datum)}';
   @override
   String get pauzeWeerAan => 'Slå til igen';
   @override
@@ -6023,7 +6037,7 @@ final class StringsDa extends Strings {
   @override
   List<String> get koopPunten => const [
         'Din plan med timertider',
-        'Notifikationer',
+        'Beskeder',
         'I morgen og de næste dage',
         'Widgetten',
         'Bil og varmt vand',
@@ -6206,15 +6220,15 @@ final class StringsDa extends Strings {
   String get checkTitel => 'Tjek af beskeder';
   @override
   String checkToestemming(bool ok) => ok
-      ? 'Notifikationer er slået til for SunMoment'
-      : 'Notifikationer er slået fra for SunMoment';
+      ? 'Beskeder er slået til for SunMoment'
+      : 'Beskeder er slået fra for SunMoment';
   @override
   String checkKanaal(bool ok, String naam) => ok
       ? 'Kategorien »$naam« er slået til'
       : 'Kategorien »$naam« er slået fra i Android';
   @override
   String get checkBatterijOfStop =>
-      "Batterisparing kan blokere notifikationen. Eller har du tvunget SunMoment til at stoppe i telefonens indstillinger? Så er de planlagte notifikationer væk, indtil du åbner appen igen.";
+      "Batterisparing kan blokere beskeden. Eller har du tvunget SunMoment til at stoppe i telefonens indstillinger? Så er de planlagte beskeder væk, indtil du åbner appen igen.";
   @override
   String checkBatterij(bool ok) => ok
       ? 'Batteri: ubegrænset'
@@ -6290,7 +6304,7 @@ final class StringsDa extends Strings {
       ),
       (
         'Maj er den solrigeste måned',
-        'I maj skinner solen i Holland i gennemsnit 223 timer, mere end i nogen anden måned.',
+        'I maj skinner solen i Nederlandene i gennemsnit 223 timer, mere end i nogen anden måned.',
       ),
       (
         'I december ti gange mindre sol end i juni',
@@ -6302,7 +6316,7 @@ final class StringsDa extends Strings {
       ),
       (
         'Om sommeren er solen stærkest omkring halv to',
-        'Ikke klokken tolv: i Holland står solen højest omkring halv to om sommeren. Så er den stærkest.',
+        'Ikke klokken tolv: i Nederlandene står solen højest omkring halv to om sommeren. Så er den stærkest.',
       ),
       (
         'I 2025 havde strømmen negativ pris i 581 timer',
@@ -6382,7 +6396,7 @@ final class StringsDa extends Strings {
       ),
       (
         'Tarif Impact: tre priser om dagen',
-        'Med en digital måler kan du bede din leverandør om tarif Impact. Nettet koster så mindst fra 01:00 til 07:00 og fra 11:00 til 17:00, og mest fra 17:00 til 22:00.',
+        'Med en digital måler kan du bede dit elselskab om tarif Impact. Nettet koster så mindst fra 01:00 til 07:00 og fra 11:00 til 17:00, og mest fra 17:00 til 22:00.',
       ),
       (
         'Også dyre timer i weekenden',
@@ -6474,13 +6488,13 @@ final class StringsDa extends Strings {
       ),
       (
         'Del din solstrøm med andre',
-        'Siden 1.\u00A0juni 2026 skal dit netselskab gøre det muligt at dele strøm fra dit anlæg med andre i sit netområde (energy sharing). Resten af deres strøm køber de stadig hos en leverandør.',
+        'Siden 1.\u00A0juni 2026 skal dit netselskab gøre det muligt at dele strøm fra dit anlæg med andre i sit netområde (energy sharing). Resten af deres strøm køber de stadig hos et elselskab.',
       ),
     ],
     Country.at => const [
       (
         'Selv at bruge strømmen er som regel mere værd',
-        'Mange leverandører betaler kun ca. 2⁠–⁠6 cent for hver kWh, du sender ud (2026). OeMAG betaler markedsprisen, som fastsættes på ny hver måned. Strøm fra nettet koster meget mere.',
+        'Mange elselskaber betaler kun ca. 2⁠–⁠6 cent for hver kWh, du sender ud (2026). OeMAG betaler markedsprisen, som fastsættes på ny hver måned. Strøm fra nettet koster meget mere.',
       ),
       (
         'Nye anlæg: netselskabet må begrænse til 70\u00A0%',
@@ -6616,7 +6630,7 @@ final class StringsDa extends Strings {
       ),
       (
         "Solstrøm dækker næsten 14\u00A0% af forbruget",
-        "I 2025 lavede solpaneler i Schweiz 7948 GWh strøm. Det er 13,7\u00A0% af al den strøm, landet brugte det år.",
+        "I 2025 lavede solceller i Schweiz 7948 GWh strøm. Det er 13,7\u00A0% af al den strøm, landet brugte det år.",
       ),
       (
         "I april var solstrøm kun 2,3 Rp værd",
@@ -6756,7 +6770,7 @@ final class StringsDa extends Strings {
       ),
       (
         'Tjek, hvad din eksporttarif betaler',
-        'Store leverandører skal betale dig mere end 0p for hver enhed, du sender ud. Nogle betaler kun ca. 3p; tariffer for deres egne kunder betaler ofte 12p til 15p. Den, der køber din strøm, behøver ikke at være dit elselskab.',
+        'Store elselskaber skal betale dig mere end 0p for hver enhed, du sender ud. Nogle betaler kun ca. 3p; tariffer for deres egne kunder betaler ofte 12p til 15p. Den, der køber din strøm, behøver ikke at være dit elselskab.',
       ),
       (
         'Gammel Feed-in Tariff? Hver enhed, du bruger, tæller',
@@ -6919,7 +6933,7 @@ final class StringsDa extends Strings {
       ),
       (
         'Plug-in-solceller: ikke i en almindelig stikkontakt',
-        'I Danmark må solpaneler ikke tilsluttes med et almindeligt stik i en stikkontakt. Altanpaneler er kun tilladt, når en autoriseret elinstallatør tilslutter dem som et normalt anlæg.',
+        'I Danmark må solceller ikke tilsluttes med et almindeligt stik i en stikkontakt. Altanpaneler er kun tilladt, når en autoriseret elinstallatør tilslutter dem som et normalt anlæg.',
       ),
       (
         'Tørretumbler: røgalarm og rent filter',
@@ -7044,7 +7058,7 @@ final class StringsDa extends Strings {
       ),
       (
         'Spanien: hele weekenden er lavlast',
-        'Med den spanske tarif 2.0TD er lørdag, søndag og nationale helligdage lavlast hele dagen. På hverdage er strøm dyrest fra 10:00 til 14:00 og fra 18:00 til 22:00 (Ceuta og Melilla: en time senere).',
+        'Med den spanske tarif 2.0TD er lørdag, søndag og nationale helligdage med fast dato lavlast hele dagen. På hverdage er strøm dyrest fra 10:00 til 14:00 og fra 18:00 til 22:00 (Ceuta og Melilla: en time senere).',
       ),
       (
         'Ontario: meget billig strøm om natten',
@@ -7066,14 +7080,14 @@ final class StringsDa extends Strings {
   @override
   String get hulpIntro =>
       'Android begrænser apps, som du ikke har åbnet i et stykke tid. '
-      'Sådan bliver dine notifikationer ved med at komme:';
+      'Sådan bliver dine beskeder ved med at komme:';
   @override
   String get hulpAlleTelefoons => 'Alle telefoner';
   @override
   List<String> get hulpAlleStappen => const [
     'Åbn SunMoment en gang imellem – så forbliver appen »aktiv« for Android.',
     'Indstillinger → Apps → SunMoment → Batteri → vælg »Ubegrænset«, eller slå »Sæt appaktivitet på pause, hvis appen ikke bruges« fra.',
-    'Tjek, at notifikationer er slået til: Indstillinger → Apps → SunMoment → Notifikationer.',
+    'Tjek, at beskeder er slået til: Indstillinger → Apps → SunMoment → Notifikationer.',
   ];
   @override
   List<String> get hulpSamsung => const [
@@ -7286,19 +7300,25 @@ final class StringsDa extends Strings {
       "Mindste betaling for strøm, du sender ud";
   @override
   String get regelFeitMinimum =>
-      "Har du én leverandør til både køb og salg af strøm og en almindelig husstandstilslutning? Så får du for den strøm, du sender ud, mindst halvdelen af den pris, du har aftalt for strøm. Reglen gælder frem til 2030.";
+      "Har du ét elselskab til både køb og salg af strøm og en almindelig husstandstilslutning? Så får du for den strøm, du sender ud, mindst halvdelen af den pris, du har aftalt for strøm (uden energiafgift og moms). Reglen gælder i 2027, 2028 og 2029.";
   @override
   String get regelFeitKostenTitel =>
       "Gebyr for salg af strøm";
   @override
   String get regelFeitKosten =>
-      "Tager din leverandør betaling for strøm, du sender ud på nettet? Fra 2027 står det gebyr pr. kWh på din regning. I din kontrakt står, hvordan leverandøren regner det ud.";
+      "Tager dit elselskab betaling for strøm, du sender ud på nettet? Fra 2027 står det gebyr pr. kWh på din regning. I din kontrakt står, hvordan elselskabet regner det ud.";
+  @override
+  String get regelFeitBatterijTitel =>
+      "Dobbelt energiafgift med et hjemmebatteri";
+  @override
+  String get regelFeitBatterij =>
+      "Har du et hjemmebatteri? Fra 2027 kan dit elselskab sørge for, at du ikke betaler energiafgift to gange af strøm, du gemmer og sender ud på nettet igen. Det har ikke pligt til det. Spørg dit elselskab.";
   @override
   String get regelFeitTijdTitel =>
       "Aftale med priser efter tidspunkt";
   @override
   String get regelFeitTijd =>
-      "Store elselskaber skal tilbyde en aftale, hvor prisen skifter med tidspunktet på dagen, hvis du har en smart måler. Spørg din leverandør om den.";
+      "Store elselskaber skal tilbyde en aftale, hvor prisen skifter med tidspunktet på dagen, hvis du har en smart måler. Spørg dit elselskab om den.";
   @override
   String get regelFeitOverschotTitel =>
       "Overskud afregnet hver måned";
@@ -7316,7 +7336,7 @@ final class StringsDa extends Strings {
       "Højst 60\u00A0% ud på nettet";
   @override
   String get regelFeitExportgrens =>
-      "Indtil der er sat en smart måler op, kan solpaneler med afregning for overskudsstrøm være begrænset til at sende 60\u00A0% af deres effekt ud på nettet. Resten går tabt: brug den selv på solrige middage, for eksempel til bilen, varmtvandsbeholderen eller hjemmebatteriet.";
+      "Indtil der er sat en smart måler op, kan solceller med afregning for overskudsstrøm være begrænset til at sende 60\u00A0% af deres effekt ud på nettet. Resten går tabt: brug den selv på solrige middage, for eksempel til bilen, varmtvandsbeholderen eller hjemmebatteriet.";
   @override
   String get regelFeitNettariefTijdTitel =>
       "Nettarif efter tidspunkt";
@@ -7328,7 +7348,7 @@ final class StringsDa extends Strings {
       "Lidt mere for overskudsstrøm i ni år";
   @override
   String get regelFeitExportVast =>
-      "Kunder hos PG&E og SCE, der før udgangen af 2027 søger om at tilslutte nye solpaneler, får i ni år lidt mere kredit for den strøm, de sender ud på nettet.";
+      "Kunder hos PG&E og SCE, der før udgangen af 2027 søger om at tilslutte nye solceller, får i ni år lidt mere kredit for den strøm, de sender ud på nettet.";
 
   // V7 simple1: "Eenvoudige weergave" (ui/today/simple_view.dart).
   @override
@@ -7977,7 +7997,7 @@ final class StringsDa extends Strings {
       "I morgen fylder solen dit batteri. Opladning fra nettet i nat er så ikke nødvendig. Et skøn ud fra dit forbundne batteris niveau nu. Appen styrer intet.";
   @override
   String get accuZonderPanelen =>
-      "Uden solpaneler lader dit batteri kun fra nettet.";
+      "Uden solceller lader dit batteri kun fra nettet.";
   @override
   String accuNetPct(String lo, String hi) =>
       "Det er cirka $lo til $hi\u00A0% af dit batteri.";

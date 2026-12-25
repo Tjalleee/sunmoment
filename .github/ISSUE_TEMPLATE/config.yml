@@ -1,0 +1,8 @@
+blank_issues_enabled: true
+contact_links:
+  - name: A question about using the app
+    url: https://sunmoment.earth/en/questions/
+    about: Most answers are here, in five languages.
+  - name: A security problem
+    url: https://sunmoment.earth/#contact
+    about: Please do not open an issue. Write to us and say it is about security.

@@ -1017,9 +1017,10 @@ abstract class Strings {
   // end c5pkg3
   // c5pkg2 (concurrentie p2, 21 November 2026): the car and the boilers
   // up front (today/ask_cards.dart, background/scheduler/common.dart).
-  /// Today's question about the big users; [boiler]: with panels, where
-  /// the boilers are asked too (else the car only, on the price).
-  String grootVraag({required bool boiler});
+  /// Today's question about the big users; [boiler]: where the boilers are
+  /// asked too (else the car only, on the price). Without [panels] the
+  /// boiler goes on the cheap hours, so no promise about the sun.
+  String grootVraag({required bool boiler, bool panels = true});
   /// Under the boiler boxes: the time switch is set once.
   String get grootTijdschakelaar;
   /// Under a question: where Settings has it ([group]: the group's title).
@@ -1609,6 +1610,11 @@ abstract class Strings {
   String get hNogSteedsOnleesbaar;
   String uitnodigingBericht(String code) =>
       '$uitnodigingGeldig ${huisBericht(code)}';
+  /// A Shelly meter with more than one channel: add them all up.
+  String get koppelShellyKanalen;
+  /// When to add the channels up: only the owner knows what each clamp
+  /// measures.
+  String get koppelShellyKanalenHulp;
   String get koppelTekenOm;
   // INTEG (review 15, 14 November 2026): A5 a
   // purchase belongs to the account of this platform, A9 the refund on
@@ -3016,6 +3022,8 @@ abstract class Strings {
   String wegVandaag(String tot, {required bool offGrid});
   String get wegTerug;
   String get wegWidget;
+  /// The widget the evening before the first day away.
+  String get wegWidgetMorgen;
   // r4-m2 (review 4, owner 9 Nov, #35, #43): roof parts with their own
   // tilt, the heat pump for heating as an estimate, the evening message
   // without panels about a cheap night.
@@ -3266,6 +3274,9 @@ abstract class Strings {
   String get autoKwhAnders;
   /// The window to charge in; [kwh] when the user said how much.
   String autoGoedkoop(String from, String to, {String? kwh});
+  /// [autoGoedkoop] with fixed cheap hours too short for [kwh]: part of
+  /// the window lies in the dear hours.
+  String autoGoedkoopTeKort(String from, String to, String kwh);
   /// Less time until the car must be full than [kwh] needs.
   String autoTeKort(String from, String to, String kwh);
   /// After [autoTeKort]: about [fits] kWh does fit in the time left, and
@@ -4438,6 +4449,9 @@ abstract class Strings {
   /// facts.json feed_in_costs (Stcrt. 2026, 28208).
   String get regelFeitKostenTitel;
   String get regelFeitKosten;
+  /// facts.json battery_tax (Rijksoverheid, 7 December 2026).
+  String get regelFeitBatterijTitel;
+  String get regelFeitBatterij;
   /// facts.json time_varying_offer (Electricity Authority, NZ): title
   /// and sentence.
   String get regelFeitTijdTitel;
@@ -5477,6 +5491,17 @@ TariefSoort? tariefSoort(String id) => switch (id) {
       'gb_octopus_go' || 'gb_octopus_intelligent_go' =>
         TariefSoort.tweeTijden,
       'gb_octopus_cosy' || 'nz_contact_good_nights' => TariefSoort.tijdvakken,
+      // 25 December 2026: Poland, Greece, Pakistan, Japan, more US plans
+      // and more suppliers in Great Britain and New Zealand.
+      'us_dte_tod_3_7' || 'us_consumers_summer' || 'gb_eon_next_drive' ||
+      'gb_edf_ev' || 'nz_genesis_evhome' || 'nz_mercury_flex' =>
+        TariefSoort.tweeTijden,
+      final p when p.startsWith('pl_') => TariefSoort.tweeTijden,
+      'gr_g1n' => TariefSoort.tweeTijden,
+      'pk_tou' || 'us_smud_tod' || 'us_sdge_tou_dr1' || 'us_pge_or_tod' ||
+      'jp_chubu_smart' || 'jp_kyuden_ohisama' ||
+      'nz_electrickiwi_movemaster' =>
+        TariefSoort.tijdvakken,
       // R3 (round 4): Tasmania's Tariff 93 is peak and off-peak (cheap at
       // midday and at night, au_tou_tas), not cheap midday hours only.
       'au_tou_tas' => TariefSoort.tijdvakken,

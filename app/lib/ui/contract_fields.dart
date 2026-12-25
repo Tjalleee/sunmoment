@@ -292,15 +292,16 @@ String? billTermFor(TariffPlace p) => switch (p.iso) {
       // hours at every Irish supplier (CRU231201; rule ie_smart).
       'IE' => 'Standard Smart (Day, Night, Peak)',
       // Fixer 74: the Polish and Czech bill codes (research
-      // internal notes §6). No
-      // preset hours: they differ per grid operator. Fixer 86: the
+      // internal notes §6). The
+      // Polish hours differ per grid operator (rules pl_*); the Czech ones
+      // are switched remotely, no preset hours. Fixer 86: the
       // 20-hour heating tariffs too (ČEZ, cez.cz "Přehled distribučních
       // sazeb elektřiny": D57d open, D45d/D56d closed since 1-4-2017 but
       // still on existing bills).
       // The Greek bill codes: Γ1 (one price) and Γ1Ν, the night tariff
       // with a cheaper "Night" rate (ΔΕΗ, "Οικιακό Νυχτερινό Τιμολόγιο
       // Γ1Ν", dei.gr/media/222hlxir/timok-xt-aug2021-g1n_nd.pdf, opened
-      // 5 Dec 2026). No preset hours: ΔΕΔΔΗΕ sets them per season.
+      // 5 Dec 2026). Its hours, one set for the country: rule gr_g1n.
       'GR' => 'Γ1, Γ1Ν',
       'PL' => 'G11, G12, G12w',
       'CZ' => 'D01d/D02d, D25d/D26d (HDO), D45d/D56d/D57d',

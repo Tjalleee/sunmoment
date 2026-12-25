@@ -288,7 +288,7 @@
     "x-dart": "String decimal(double v, {int digits = 1}) =>\n      fixedDigits(v, digits).replaceAll('.', ',');"
   },
   "welkomTitel": "O melhor momento para os seus aparelhos",
-  "welkomUitleg": "De manhã, o app te diz para quantas horas programar o timer. Se você tem painéis solares, em um dia de sol seu aparelho funciona com seu próprio sol: a energia dos seus próprios painéis. Se você tem horas baratas, o app mostra quais são.",
+  "welkomUitleg": "De manhã, o app diz para quantas horas programar o timer. Se você tem painéis solares, em um dia de sol seu aparelho funciona com seu próprio sol: a energia dos seus próprios painéis. Se você tem horas baratas, o app mostra quais são.",
   "welkomAutoBoiler": "Também funciona para o seu carro elétrico e o boiler.",
   "besparingFeit": "",
   "@besparingFeit": {
@@ -381,7 +381,7 @@
     "x-dart": "String countryName(Country c) => switch (c) {\n        Country.nl => 'Países Baixos',\n        Country.be => 'Bélgica',\n        Country.de => 'Alemanha',\n        Country.at => 'Áustria',\n        Country.ch => 'Suíça',\n        Country.li => 'Liechtenstein',\n        Country.lu => 'Luxemburgo',\n        Country.gb => 'Reino Unido',\n        Country.fr => 'França',\n        Country.dk => 'Dinamarca',\n        Country.world => 'Outro país',\n      };"
   },
   "stap1Titel": "Onde estão seus painéis?",
-  "stap1Uitleg": "Para o clima e os preços da energia da sua região. Sem endereço, sem GPS: basta uma cidade próxima.",
+  "stap1Uitleg": "Para a previsão do tempo e os preços da energia da sua região. Sem endereço, sem GPS: basta uma cidade próxima.",
   "weerdataKort": "Tempo: DWD (CC BY 4.0), convertido em energia solar pelo SunMoment.",
   "opbrengstLink": "A estimativa está certa? Informe a geração de ontem",
   "ritmeVraag": "Com que frequência você quer uma notificação?",
@@ -827,8 +827,8 @@
   "grootVraag": "",
   "@grootVraag": {
     "x-dart-only": true,
-    "x-dart-reason": "parameter boiler (bool)",
-    "x-dart": "String grootVraag({required bool boiler}) => boiler\n      ? 'Você carrega um carro elétrico em casa ou tem um boiler? Eles gastam muita energia. Então o app também os planeja com o seu sol.'\n      : 'Você carrega um carro elétrico em casa? Então o app também diz quando carregar sai mais barato.';"
+    "x-dart-reason": "parameter boiler (bool), panels (bool)",
+    "x-dart": "String grootVraag({required bool boiler, bool panels = true}) => boiler && !panels\n      ? 'Você carrega um carro elétrico em casa ou tem um boiler? Eles gastam muita energia. Então o app também diz os horários mais baratos para eles.'\n      : boiler\n      ? 'Você carrega um carro elétrico em casa ou tem um boiler? Eles gastam muita energia. Então o app também os planeja com o seu sol.'\n      : 'Você carrega um carro elétrico em casa? Então o app também diz quando carregar sai mais barato.';"
   },
   "grootTijdschakelaar": "Você ajusta o horário uma vez só. Ele vale para as próximas semanas.",
   "kanAltijdBij": "",
@@ -1020,7 +1020,7 @@
   "uurprijzenVandaagNiet": "Faltam os preços por hora de hoje. Verifique sua internet e tente de novo.",
   "abUurprijzenGeenVerbinding": "Não há conexão, por isso os preços por hora deste dia não chegaram.",
   "kiesEerstLand": "Escolha primeiro seu país.",
-  "adPlaatsUitlegOffGrid": "Para o clima da sua região. Sem endereço, sem GPS: basta uma cidade próxima.",
+  "adPlaatsUitlegOffGrid": "Para a previsão do tempo da sua região. Sem endereço, sem GPS: basta uma cidade próxima.",
   "adStekkerTelt": "Os painéis plug-in também contam.",
   "zonweekLeegUitleg": "Vai ligar um aparelho? Toque em “{timer}” ou “{aan}”. Assim ele conta aqui.",
   "dagenWeerLanger": "Os dias já estão ficando mais longos de novo.",
@@ -1178,10 +1178,10 @@
   "koppelStapMarstek": "Ative a Open API no app Marstek. Se não funcionar, pergunte ao suporte da Marstek. Digite aqui o endereço IP da sua bateria.",
   "koppelStapHomey": "Ative a API local nas configurações do seu Energy Dongle no app Homey. Lá também aparece o endereço IP. O app só lê um medidor sem criptografia, como na Holanda e na Bélgica.",
   "koppelStapSparky": "A API local fica ativa a partir do firmware 95 (Flint: 105). Você pode conferir no app Chargee: Profile → My House → Local API. O app só lê um medidor sem criptografia, como na Holanda e na Bélgica.",
-  "koppelStapSmartGateways": "Conecte o gateway ao seu wifi como indica o manual da Smart Gateways. Digite aqui o endereço IP do gateway; você o encontra no seu roteador. O app lê a porta 82.",
+  "koppelStapSmartGateways": "Conecte o gateway ao seu Wi-Fi como indica o manual da Smart Gateways. Digite aqui o endereço IP do gateway; você o encontra no seu roteador. O app lê a porta 82.",
   "koppelStapEcoTracker": "Digite aqui o endereço IP do seu EcoTracker; você o encontra no seu roteador. Sem conexão? Verifique no app everHome se Lokaler HTTP-Server está ligado.",
   "koppelStapEvcc": "Digite aqui o endereço IP do dispositivo em que o evcc roda; você encontra no seu roteador. O app lê do evcc sua bateria residencial, seus painéis e o que seu carregador está carregando agora, porta 7070. Ele não controla nada. Se o evcc tiver um medidor de rede, o app também lê o que ele mede.",
-  "koppelStapIammeter": "Conecte seu IAMMETER ao seu wifi. Digite aqui o endereço IP; você encontra no seu roteador. O app lê apenas a potência, sem a nuvem da IAMMETER.",
+  "koppelStapIammeter": "Conecte seu IAMMETER ao seu Wi-Fi. Digite aqui o endereço IP; você encontra no seu roteador. O app lê apenas a potência, sem a nuvem da IAMMETER.",
   "koppelStapIotawatt": "No IoTaWatt, chame de Grid a série da sua conexão com a rede e de Solar a dos seus painéis. Ative “Allow negative values” em Grid, para que o app veja quando você injeta na rede. Seu IoTaWatt tem senha? Então o app ainda não consegue lê-lo. Mantenha a senha.",
   "koppelStapEchonet": "Digite aqui o endereço IP do seu controlador HEMS, da sua bateria residencial ou do seu inversor; você encontra no seu roteador. O app pergunta via ECHONET Lite o que seus painéis, sua bateria residencial e seu medidor estão fazendo agora. Ele não controla nada.",
   "koppelStapAmsReader": "Dê ao seu AMS reader um endereço fixo no seu roteador e digite aqui esse endereço IP. O app lê a potência direto do leitor, sem nuvem. Uma senha no leitor pode continuar ativa.",
@@ -1218,6 +1218,8 @@
     "x-dart": "String uitnodigingBericht(String code) =>\n      '$uitnodigingGeldig ${huisBericht(code)}';",
     "x-inherited": true
   },
+  "koppelShellyKanalen": "Somar todos os canais",
+  "koppelShellyKanalenHulp": "Seu Shelly tem mais de um canal. Juntos eles medem a casa toda? Ative esta opção. Algum canal mede só os painéis ou um aparelho? Deixe desativada.",
   "koppelTekenOm": "Inverter mais e menos",
   "koopAccountApple": "Uma compra pertence à sua conta Apple. Quem mora com você e usa outra conta precisa comprar o app separadamente.",
   "koopAccountGoogle": "Uma compra pertence à sua conta Google. Quem mora com você e usa outra conta precisa comprar o app separadamente.",
@@ -1280,7 +1282,7 @@
   },
   "voorbeeldUitleg": "Assim é a tela Hoje. Depois de configurar, o app calcula com o seu local, painéis e aparelhos. Os valores só aparecem com os seus próprios dados.",
   "stekkerTitel": "Tomada inteligente (Shelly)",
-  "stekkerUitleg": "Ligue um aparelho com uma tomada Shelly no seu próprio wifi. Só quando você aperta o botão, nunca sozinha. Não para a secadora. Deixe um aparelho funcionar só quando for seguro. Só funciona com um aparelho que, depois de uma queda de energia, continua sozinho o programa já escolhido. Teste antes.",
+  "stekkerUitleg": "Ligue um aparelho com uma tomada Shelly no seu próprio Wi-Fi. Só quando você aperta o botão, nunca sozinha. Não para a secadora. Deixe um aparelho funcionar só quando for seguro. Só funciona com um aparelho que, depois de uma queda de energia, continua sozinho o programa já escolhido. Teste antes.",
   "stekkerAdres": "Endereço da tomada para {name}",
   "stekkerKnop": "Ligar pela tomada",
   "stekkerFout": "A tomada não respondeu. Ligue o aparelho você mesmo.",
@@ -1309,10 +1311,10 @@
     "x-dart": "String liveBatterijVolOm(String tijd) =>\n      \"A bateria fica cheia por volta ${_das(tijd)}; ligue os aparelhos depois disso.\";"
   },
   "koppelTitel": "Conectar o medidor ou o inversor",
-  "koppelIntro": "Tem um medidor inteligente ou um inversor no wi-fi? Então o app mostra o que você está gerando de verdade agora. Só leitura, só em casa.",
-  "koppelZoeken": "Procurando medidores que se anunciam no wi-fi…",
+  "koppelIntro": "Tem um medidor inteligente ou um inversor no Wi-Fi? Então o app mostra o que você está gerando de verdade agora. Só leitura, só em casa.",
+  "koppelZoeken": "Procurando medidores que se anunciam no Wi-Fi…",
   "koppelZoekOpnieuw": "Procurar de novo",
-  "koppelNietsGevonden": "Nenhum medidor se anuncia no wi-fi. A maioria das marcas não faz isso: escolha sua marca abaixo.",
+  "koppelNietsGevonden": "Nenhum medidor se anuncia no Wi-Fi. A maioria das marcas não faz isso: escolha sua marca abaixo.",
   "koppelKiesMerk": "Ou escolha sua marca",
   "koppelIpAdres": "Endereço IP",
   "koppelIpHulp": "Fica no app do roteador ou na telinha do aparelho. Parece com 192.168.1.23.",
@@ -1415,11 +1417,11 @@
   "koppelGeluktWarmtepomp": "Pronto: sua bomba de calor está consumindo {kw} kW agora.",
   "koppelGeluktBoiler": "Pronto: a água do seu boiler está a {graden} °C agora.",
   "koppelGroepCloud": "Pela internet, com sua própria chave",
-  "koppelGroepCloudUitleg": "Para marcas que o app não consegue ler no seu wifi, ou quando isso não funciona. Você mesmo cria uma chave na sua conta da marca.",
-  "koppelWerktViaInternet": "Funciona pela internet: o app lê o servidor da marca, não o aparelho no seu wifi.",
+  "koppelGroepCloudUitleg": "Para marcas que o app não consegue ler no seu Wi-Fi, ou quando isso não funciona. Você mesmo cria uma chave na sua conta da marca.",
+  "koppelWerktViaInternet": "Funciona pela internet: o app lê o servidor da marca, não o aparelho no seu Wi-Fi.",
   "koppelStapFoxEss": "Entre no Fox ESS Cloud. No seu centro pessoal, em gerenciamento de API, gere uma chave de API. Escolha abaixo o servidor em que você entra e cole a chave. O app só lê, no máximo uma vez por minuto.",
   "koppelStapSenec": "Entre em developer.senec.com com sua conta SENEC. Assine um produto lá; assim você recebe uma chave de assinatura. Cole-a abaixo. O app só lê, no máximo uma vez por minuto.",
-  "koppelStapVictronVrm": "A conexão com seu GX no wifi não funciona, ou você não está em casa? Então crie um access token no VRM e cole abaixo. O app só lê, no máximo uma vez por minuto.",
+  "koppelStapVictronVrm": "A conexão com seu GX no Wi-Fi não funciona, ou você não está em casa? Então crie um access token no VRM e cole abaixo. O app só lê, no máximo uma vez por minuto.",
   "koppelWaaromCloud": "Os dados vão do servidor da {merk} direto para este celular, com sua própria chave. Não há nenhum servidor nosso no meio. A chave fica só neste celular, no armazenamento seguro. Quer parar? Desconecte aqui, ou apague a chave na sua conta da {merk}.",
   "koppelKlaarCloud": "Tenha em mãos: uma chave que você mesmo cria na sua conta da {merk}.",
   "koppelCloudSleutel": "Sua própria chave",
@@ -1440,7 +1442,7 @@
   "koppelGekoppeld": "Conectado: {label}. O app agora mostra suas medições reais.",
   "koppelTestBezig": "Testando…",
   "koppelNietOpIphone": "Esta marca ainda não funciona no iPhone. O app não a lê aqui.",
-  "koppelIntroCloud": "Conecte seu medidor, inversor, bateria, carregador do carro ou bomba de calor. Então o app mostra o que você está gerando e usando de verdade agora. O app só lê: a maioria das marcas no seu wi-fi, algumas pela internet com sua própria chave.",
+  "koppelIntroCloud": "Conecte seu medidor, inversor, bateria, carregador do carro ou bomba de calor. Então o app mostra o que você está gerando e usando de verdade agora. O app só lê: a maioria das marcas no seu Wi-Fi, algumas pela internet com sua própria chave.",
   "koppelProefUitlegCloud": "Novo: o app só lê, na sua própria rede Wi-Fi ou pela internet com sua própria chave. Um relatório de teste nos ajuda.",
   "koppelSerienummerKort": "Digite o número de série completo do seu PVS, como na etiqueta.",
   "koppelGekoppeldKort": "conectado",
@@ -1507,7 +1509,7 @@
   "koppelStapHomeWizard": "Ative a API local do medidor P1 no app HomeWizard.",
   "koppelStapFronius": "Tem um Fronius GEN24? Abra a página web do inversor, vá em Comunicação → Solar API e ative. Se não der, pergunte ao instalador.",
   "koppelApiUit": "A API local ainda está desligada.",
-  "koppelNietBereikbaar": "Sem conexão. Você está em casa no seu wi-fi?",
+  "koppelNietBereikbaar": "Sem conexão. Você está em casa no seu Wi-Fi?",
   "koppelToestemming": "O app pode usar sua rede de casa? Ative Rede local em Ajustes → SunMoment.",
   "koppelOnbekend": "Este aparelho dá uma resposta que o app não conhece. A marca que você escolheu está certa? Então envie para nós o relatório de teste abaixo.",
   "amKoppelWachtwoordGevraagd": "Este dispositivo pede uma senha. O app não faz login, então não consegue lê-lo por enquanto.",
@@ -1520,7 +1522,7 @@
   "amKoppelGeenMeterData": "O dispositivo responde, mas agora não está recebendo dados do seu medidor. Ele está bem conectado à porta do medidor? Tente de novo em um minuto.",
   "amKoppelHaGeenSensoren": "O Home Assistant responde, mas o seu painel de Energia ainda não conhece a rede, os painéis ou a bateria. Configure-os lá e toque em Testar de novo.",
   "amKoppelTasmotaPad": "O app não encontra esse valor no seu dispositivo Tasmota. Ele fornece: {paden}. Digite um deles em Valor.",
-  "koppelGeenThuisAdres": "Este não é um endereço do seu wi-fi. O app não envia nada para lá.",
+  "koppelGeenThuisAdres": "Este não é um endereço do seu Wi-Fi. O app não envia nada para lá.",
   "hcTitel": "Eletrodomésticos com Home Connect (beta)",
   "hcUitleg": "Para Bosch, Siemens, Neff, Gaggenau e Constructa. O app vê quando sua lavadora, secadora ou lava-louças termina.",
   "hcWaarom": "Você entra na página da Home Connect, no seu navegador. O app nunca vê sua senha. A chave fica neste celular. Só se você ativar o backup criptografado das chaves de conexão ela vai no backup, criptografada com sua frase secreta. O app só liga algo quando você toca.",
@@ -1837,7 +1839,7 @@
   "@laatRondStarten": {
     "x-dart-only": true,
     "x-dart-reason": "call to _das",
-    "x-dart": "String laatRondStarten(String tijd) => 'Faça ela começar por volta ${_das(tijd)}';"
+    "x-dart": "String laatRondStarten(String tijd) => 'Programe para começar por volta ${_das(tijd)}';"
   },
   "timerWeetNietUitleg": "Você não sabe qual timer sua máquina tem. O app informa a hora em que ela deve começar.",
   "regelTimerAanname": "O app considera um timer que vai no máximo até {uren}.",
@@ -1849,7 +1851,7 @@
   "maandBlokken": "Aqui o seu preço depende de quanta energia você usa por mês, não da hora.",
   "terugleverenLevertNiets": "Aqui você não recebe nada pela energia que injeta na rede. Cada kWh que você usa em casa economiza o preço inteiro.",
   "terugleverenMinder": "Aqui você recebe pela energia que injeta menos do que custa a da rede. Por isso, usar em casa compensa.",
-  "terugkoopEigen": "Aqui o valor pago pela energia injetada está no seu próprio contrato com a fornecedora. Informe esse valor nos seus preços e o app mostra quanto vale usar a sua própria energia.",
+  "terugkoopEigen": "Aqui o valor pago pela energia injetada está no seu próprio contrato com o fornecedor. Informe esse valor nos seus preços e o app mostra quanto vale usar a sua própria energia.",
   "regelPiekNetbedrijf": "Uma parte da tarifa de rede depende de quanta energia você usa ao mesmo tempo. A distribuidora decide como isso é medido. Muitos aparelhos grandes ao mesmo tempo costumam deixá-la mais cara.",
   "regelPiekBlokken": "Uma parte da tarifa de rede depende da sua potência acordada por bloco de horário. É a média dos seus cinco quartos de hora mais altos por bloco, medidos de outubro a setembro. Acima dela, você paga um extra pelo excesso. Muitos aparelhos grandes ao mesmo tempo a deixam mais cara. Você pode pedir à distribuidora para alterar a sua potência acordada.",
   "piekNotitieAlgemeen": "Um depois do outro, não ao mesmo tempo: assim o seu consumo mais alto fica baixo, e com ele uma parte da tarifa de rede.",
@@ -2383,9 +2385,9 @@
     "x-dart": "String get thuisWisseltMeer =>\n      \"Um horário para cada dia você escolhe em $instellingen → $grpMeldingenThuis.\";"
   },
   "hintNacht": "Melhor não à noite?",
-  "nieuwKoppelenZon": "Novo: conecte o medidor, o inversor ou a bateria em casa, normalmente no seu próprio wi-fi. Assim o app mostra o que os painéis estão gerando de verdade agora e o que sobra.",
-  "nieuwKoppelenAccu": "Novo: conecte o inversor ou a bateria, normalmente no seu próprio wi-fi. Assim o app mostra quão cheia a bateria está de verdade agora e o que os painéis geram.",
-  "nieuwKoppelenMeter": "Novo: conecte o medidor inteligente no seu próprio wi-fi. Assim o app mostra o que a sua casa está puxando da rede agora. Só leitura, só em casa.",
+  "nieuwKoppelenZon": "Novo: conecte o medidor, o inversor ou a bateria em casa, normalmente no seu próprio Wi-Fi. Assim o app mostra o que os painéis estão gerando de verdade agora e o que sobra.",
+  "nieuwKoppelenAccu": "Novo: conecte o inversor ou a bateria, normalmente no seu próprio Wi-Fi. Assim o app mostra quão cheia a bateria está de verdade agora e o que os painéis geram.",
+  "nieuwKoppelenMeter": "Novo: conecte o medidor inteligente no seu próprio Wi-Fi. Assim o app mostra o que a sua casa está puxando da rede agora. Só leitura, só em casa.",
   "nieuwGrafieken": "",
   "@nieuwGrafieken": {
     "x-dart-only": true,
@@ -2655,6 +2657,7 @@
   },
   "wegTerug": "Voltei",
   "wegWidget": "Você está fora",
+  "wegWidgetMorgen": "Amanhã você está fora",
   "dakPlatLiggend": "",
   "@dakPlatLiggend": {
     "x-dart-only": true,
@@ -2915,7 +2918,7 @@
   "@schaduwVraag": {
     "x-dart-only": true,
     "x-dart-reason": "parameter balkon (bool)",
-    "x-dart": "String schaduwVraag({bool balkon = false}) => balkon\n      ? 'Sombra no painel da sacada?'\n      : 'Sombra no telhado?';"
+    "x-dart": "String schaduwVraag({bool balkon = false}) => balkon\n      ? 'Sombra no painel da varanda?'\n      : 'Sombra no telhado?';"
   },
   "schaduwUitleg": "Tem uma árvore ou uma casa na frente do sol? Escolha até que horas ou a partir de que horas seus painéis ficam na sombra. Nessas horas o app só conta a luz do céu, não o sol direto. A sombra muda com as estações, então isto é uma estimativa.",
   "schaduwTot": "Sombra até cerca de",
@@ -2933,6 +2936,12 @@
     "x-dart-only": true,
     "x-dart-reason": "parameter kwh (String?)",
     "x-dart": "String autoGoedkoop(String from, String to, {String? kwh}) =>\n      kwh == null\n          ? 'Carro: carregue ${_das(from)} ${_as(to)}. É quando a energia é mais barata.'\n          : 'Carro: carregue ${_das(from)} ${_as(to)} ($kwh\\u00A0kWh). É quando a energia é mais barata.';"
+  },
+  "autoGoedkoopTeKort": "",
+  "@autoGoedkoopTeKort": {
+    "x-dart-only": true,
+    "x-dart-reason": "call to _das",
+    "x-dart": "String autoGoedkoopTeKort(String from, String to, String kwh) =>\n      'Carro: carregue ${_das(from)} ${_as(to)} ($kwh\\u00A0kWh). As horas baratas sozinhas não bastam para isso.';"
   },
   "autoTeKort": "",
   "@autoTeKort": {
@@ -2980,7 +2989,7 @@
   "@nieuwTekst": {
     "x-dart-only": true,
     "x-dart-reason": "$meerKnop is not a simple parameter",
-    "x-dart": "String get nieuwTekst =>\n      \"Agora você pode conectar o medidor, o inversor ou a bateria em casa, normalmente no seu próprio wi-fi. Assim você vê o que está acontecendo de verdade agora, também em gráficos em “$meerKnop”.\";"
+    "x-dart": "String get nieuwTekst =>\n      \"Agora você pode conectar o medidor, o inversor ou a bateria em casa, normalmente no seu próprio Wi-Fi. Assim você vê o que está acontecendo de verdade agora, também em gráficos em “$meerKnop”.\";"
   },
   "onlineTitel": "O que o app fez na internet?",
   "onlineUitleg": "As últimas 50 vezes que o app baixou ou enviou algo pela internet. Esta lista fica no seu celular. Aparece “Falhou”? É normal se você ficou um tempo sem internet. O app tenta de novo mais tarde. Bunny.net e Bright Sky são os servidores de onde o app baixa o tempo e os preços. Não estão nesta lista: compras, gorjetas e avaliações. O celular cuida disso sozinho com o Google Play ou a App Store.",
@@ -3317,7 +3326,7 @@
   "@terugverdiendTekst": {
     "x-dart-only": true,
     "x-dart-reason": "call to approx",
-    "x-dart": "String terugverdiendTekst(String bespaard, String prijs) =>\n      'Desde que você começou, ele te fez economizar ${approx(bespaard)}. O SunMoment custou $prijs.';"
+    "x-dart": "String terugverdiendTekst(String bespaard, String prijs) =>\n      'Desde que você começou, ele fez você economizar ${approx(bespaard)}. O SunMoment custou $prijs.';"
   },
   "eersteWeek": "",
   "@eersteWeek": {
@@ -3479,7 +3488,7 @@
   },
   "overzichtSamen": "A semana e o mês contam toda a família. Desde o início: só os seus ciclos.",
   "voorwaarden": "Termos",
-  "koopGeldTerug": "Não ficou satisfeito? Pode pedir reembolso até 14 dias após a compra.",
+  "koopGeldTerug": "Não ficou satisfeito? Em até 14 dias após a compra, devolvemos seu dinheiro.",
   "ogVraag": "Sem ligação com a rede elétrica (casa, cabana, barco, motorhome)",
   "ogVraagUitleg": "Para uma cabana, barco, motorhome ou casa só com painéis e bateria. O app conta então em kWh e bateria, não em dinheiro.",
   "ogTitel": "Off-grid e bateria",
@@ -3863,7 +3872,7 @@
     "x-dart-reason": "returns List<String>",
     "x-dart": "List<String> get koopPunten => const [\n        'Seu plano com os ajustes do timer',\n        'Notificações',\n        'Amanhã e os próximos dias',\n        'O widget',\n        'Carro e boiler',\n      ];"
   },
-  "actieAangezet": "{apparaat}: ligado",
+  "actieAangezet": "{apparaat}: funcionando",
   "meldingGenoteerd": "",
   "@meldingGenoteerd": {
     "x-dart-only": true,
@@ -3882,7 +3891,7 @@
     "x-dart-reason": "$gedaan is not a simple parameter",
     "x-dart": "String markeerAangezet(String apparaat) =>\n      '$gedaan, $apparaat';"
   },
-  "isAangezet": "Ligado: {apparaat}",
+  "isAangezet": "Funcionando: {apparaat}",
   "opbrengstFout": "Digite um número, por exemplo 12,5.",
   "gisterenVerwachtte": "Ontem o app previa {verwacht}.",
   "opbrengstTeHoog": "Isso é mais do que seus painéis podem gerar em um dia. Está escrito Wh? Então divida por 1000.",
@@ -4199,11 +4208,13 @@
   "regelFeitSalderenTitel": "Fim da compensação de energia",
   "regelFeitSalderen": "Não existe mais compensação de energia. Você paga imposto sobre energia e IVA sobre toda a energia que consome da rede. A energia que você injeta não é mais descontada.",
   "regelFeitMinimumTitel": "Pagamento mínimo pela energia injetada",
-  "regelFeitMinimum": "Você tem um só fornecedor para consumo e injeção, e uma ligação residencial normal? Então recebe pela energia injetada pelo menos metade do preço que combinou pela energia. Essa regra vale até 2030.",
+  "regelFeitMinimum": "Você tem um só fornecedor para consumo e injeção, e uma ligação residencial normal? Então recebe pela energia injetada pelo menos metade do preço que combinou pela energia (sem imposto sobre energia nem IVA). Essa regra vale em 2027, 2028 e 2029.",
   "regelFeitKostenTitel": "Custos de injeção",
   "regelFeitKosten": "Seu fornecedor cobra pela energia que você injeta na rede? A partir de 2027, esses custos aparecem por kWh na sua conta. Seu contrato diz como o fornecedor os calcula.",
+  "regelFeitBatterijTitel": "Imposto sobre energia em dobro com bateria",
+  "regelFeitBatterij": "Você tem uma bateria residencial? A partir de 2027, seu fornecedor pode evitar que você pague duas vezes o imposto sobre energia pela energia que armazena e depois injeta na rede. Ele não é obrigado a fazer isso. Pergunte ao seu fornecedor.",
   "regelFeitTijdTitel": "Plano com preços por horário",
-  "regelFeitTijd": "As grandes comercializadoras precisam oferecer um plano cujo preço muda com o horário do dia, se você tiver um medidor inteligente. Peça à sua comercializadora.",
+  "regelFeitTijd": "Os grandes fornecedores precisam oferecer um plano cujo preço muda com o horário do dia, se você tiver um medidor inteligente. Peça ao seu fornecedor.",
   "regelFeitOverschotTitel": "Excedente compensado todo mês",
   "regelFeitOverschot": "Com a compensação simplificada, a energia que você injeta é compensada todo mês e nunca vale mais do que a energia que você tira da rede nesse mês. O que sobra é perdido.",
   "regelFeitNegatiefTitel": "Sem pagamento com preços negativos",
@@ -4257,7 +4268,7 @@
   "helpGetallenFout": "O app não consegue ler os números agora. Tente de novo. Não deu certo? Mande uma mensagem normal para nós.",
   "checkGetallenFout": "O app não consegue ler os números agora. Tente de novo.",
   "widgetTijdThuis": "Horários no horário de {plaats}.",
-  "plaatsUitlegZonder": "Para os preços da energia e as horas baratas da sua região, e para o clima. Sem endereço, sem GPS: basta uma cidade próxima.",
+  "plaatsUitlegZonder": "Para os preços da energia e as horas baratas da sua região, e para a previsão do tempo. Sem endereço, sem GPS: basta uma cidade próxima.",
   "vasteZonOpener": "Dias de sol: todo dia entre {van} e {tot}. Avisamos se isso mudar.",
   "nieuweTelefoonBackup": "O backup automático está desligado neste celular.",
   "proefEenRegelZon": "{dagen} dias com tudo liberado. Depois, o horário com mais sol de hoje continua grátis; pelo resto você paga uma única vez, se quiser.",
@@ -4443,7 +4454,7 @@
   "@avondLaatRond": {
     "x-dart-only": true,
     "x-dart-reason": "call to _das",
-    "x-dart": "String avondLaatRond(String name, String tijd) =>\n      '$name: faça ela começar amanhã por volta ${_das(tijd)}.';"
+    "x-dart": "String avondLaatRond(String name, String tijd) =>\n      '$name: programe para começar amanhã por volta ${_das(tijd)}.';"
   },
   "prijsVanafKosten": "Os custos de injeção também mudam? Altere-os nesse dia.",
   "widgetTijdWeinigUit": "O horário muda pouco na sua conta",

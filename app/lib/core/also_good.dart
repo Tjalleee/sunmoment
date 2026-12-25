@@ -134,11 +134,15 @@ bool _keepsLaundryOrder(Appliance a, DateTime t, List<PlannedRun> others) {
 /// start, keeps the laundry order, gets at least [kAlsoGoodMinSunShare] of
 /// the run from the sun and at most [kAlsoGoodSunMargin] less than the
 /// planned start. The plan's other runs keep their place and their part
-/// of the sun. Null on a day without a sunny window or gain.
+/// of the sun. [aroundUtc]: the start the advice gives now (a late run:
+/// "zet hem nu aan"); a second moment lies apart from that one too, or it
+/// would name the same time again. Null on a day without a sunny window
+/// or gain.
 AlsoGood? alsoGoodOnSun(
   DayPlan plan,
   PlannedRun main, {
   required DateTime notBeforeUtc,
+  DateTime? aroundUtc,
 }) {
   final gain = plan.gain;
   if (gain == null || plan.windowStartUtc == null) return null;
@@ -155,6 +159,7 @@ AlsoGood? alsoGoodOnSun(
     for (final t in _halfHours(notBeforeUtc, main.startUtc, a.programDuration,
         endByEvening: a.needsSomeoneHome))
       if (_apart(t, main.startUtc) &&
+          _apart(t, aroundUtc ?? main.startUtc) &&
           !runTouchesQuiet(plan.quiet, a, t) &&
           _keepsLaundryOrder(a, t, others))
         if (share(t) case final s

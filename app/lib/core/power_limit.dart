@@ -76,11 +76,12 @@ StackedPeak? stackedPeak(
   // States), not the country's 240 V for every current.
   final carKw = ev == null || evPhases <= 0
       ? 0.0
-      : evChargeKw(evPhases, ev.amps ?? evMaxAmps, cc: cc);
+      : evChargeKw(evPhases, ev.amps ?? evMaxAmps,
+          cc: cc, maxAmps: ev.maxAmps);
   // kSecondCar: the second car's window always carries its current.
   final car2Kw = ev2 == null || ev2.amps == null || ev2Phases <= 0
       ? 0.0
-      : evChargeKw(ev2Phases, ev2.amps!, cc: cc);
+      : evChargeKw(ev2Phases, ev2.amps!, cc: cc, maxAmps: ev2.maxAmps);
   bool inside(DateTime t, DateTime a, DateTime b) =>
       !t.isBefore(a) && t.isBefore(b);
   final sunAt = ownSunKwAt(plan, steps, acKw);

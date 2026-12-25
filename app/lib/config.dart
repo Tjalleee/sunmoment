@@ -74,9 +74,9 @@ String _sitePage(String page) {
 /// The licence of the weather data (DWD via Bright Sky).
 const ccByUrl = 'https://creativecommons.org/licenses/by/4.0/deed.';
 
-/// The public repository with the app's maths (review 4, #57; MIT, Gala
-/// Apps; made from the app with app/tool/export_rekenregels.sh).
-const rekenregelsUrl = 'https://github.com/Tjalleee/sunmoment-rekenregels';
+/// The app's maths in the public repository of the app itself. Until
+/// 25 December 2026 this was a separate copy (sunmoment-rekenregels).
+const rekenregelsUrl = 'https://github.com/Tjalleee/sunmoment/tree/main/app/lib/core';
 
 /// The world weather files (weer/icon_tiles.py): the Bunny.net pull zone,
 /// e.g. `https://<name>.b-cdn.net`. Empty: only Bright Sky.

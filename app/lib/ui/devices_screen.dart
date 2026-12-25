@@ -46,6 +46,8 @@ import '../devices/readers/fritz_smart_energy.dart'
     show FritzMeterStateException, FritzSmartEnergyReader;
 import '../devices/readers/sunstrong_pvs.dart'
     show SunStrongPvsReader, sunStrongPassword;
+import '../devices/readers/shelly_em.dart'
+    show ShellyEmReader, kShellyAllChannels;
 import '../devices/readers/solakon_one.dart' show kSolakonNoMeter;
 import '../devices/readers/tasmota.dart'
     show TasmotaPathException, kTasmotaPlugOther, kTasmotaPlugPv;
@@ -968,6 +970,11 @@ class _DevicesScreenState extends State<DevicesScreen> {
   /// decision: on by default).
   bool _solakonMeter = true;
 
+  /// A Shelly with more channels ([ShellyEmReader.moreChannels]): the
+  /// question shows, and whether they are added up.
+  bool _shellyMore = false;
+  bool _shellyAll = false;
+
   /// KOPPEL-CLOUD: the Fox ESS server the user logs in to, and the VRM
   /// installation chosen when the token has several.
   String _foxHost = kFoxEssHostEu;
@@ -1132,6 +1139,7 @@ class _DevicesScreenState extends State<DevicesScreen> {
       _field.clear();
       _plugRole = null;
       _solakonMeter = true;
+      _shellyMore = _shellyAll = false;
       _revealed.clear();
       _message = null;
       _ok = false;
@@ -1243,7 +1251,28 @@ class _DevicesScreenState extends State<DevicesScreen> {
     setState(() {
       _flip = b.canFlip && d.flipSign;
       if (b == DeviceBrand.foxEssCloud) _foxHost = d.host;
-      if (b == DeviceBrand.tasmota) _field.text = d.field ?? '';
+      // A port other than the brand's own ("192.168.1.20:8124") was
+      // typed with the address: without it the test asks the wrong port.
+      // The usual SunSpec ports the test finds by itself.
+      if (d.port case final port?
+          when !b.cloud &&
+              !(d.protocol == DeviceProtocol.sunspecTcp &&
+                  const {502, 1502}.contains(port))) {
+        final v6 = d.host.contains(':') && !d.host.startsWith('[');
+        _ip.text = v6 ? '[${d.host}]:$port' : '${d.host}:$port';
+      }
+      if (b == DeviceBrand.tasmota) {
+        // What is behind a plug is a choice, never text to type.
+        if (d.field == kTasmotaPlugPv || d.field == kTasmotaPlugOther) {
+          _plugRole = d.field;
+        } else {
+          _field.text = d.field ?? '';
+        }
+      }
+      if (b == DeviceBrand.solakon) _solakonMeter = d.field != kSolakonNoMeter;
+      if (b == DeviceBrand.shelly) {
+        _shellyMore = _shellyAll = d.field == kShellyAllChannels;
+      }
       if (b == DeviceBrand.victronVrm) _site = int.tryParse(d.field ?? '');
     });
   }
@@ -1289,7 +1318,9 @@ class _DevicesScreenState extends State<DevicesScreen> {
               ? (_field.text.trim().isNotEmpty ? _field.text.trim() : _plugRole)
               : b == DeviceBrand.solakon && !_solakonMeter
                   ? kSolakonNoMeter
-                  : null,
+                  : b == DeviceBrand.shelly && _shellyAll
+                      ? kShellyAllChannels
+                      : null,
       label: b == DeviceBrand.sunspec
           ? (ss?.last?.manufacturer ?? b.label)
           : b.label,
@@ -1695,6 +1726,7 @@ class _DevicesScreenState extends State<DevicesScreen> {
         return;
       }
       _tested = r;
+      if (r is ShellyEmReader) _shellyMore = _shellyMore || r.moreChannels;
       // Group T (round 4): when it answered by the phone's clock, as the
       // live rounds keep it; the reading's own time may be the device's
       // clock (YouLess, Neurio), minutes behind.
@@ -2163,6 +2195,7 @@ class _DevicesScreenState extends State<DevicesScreen> {
       _field.clear();
       _plugRole = null;
       _solakonMeter = true;
+      _shellyMore = _shellyAll = false;
       _revealed.clear();
     });
     // Verbeteringen A27: what happened, and the new card in sight.
@@ -2943,6 +2976,19 @@ class _DevicesScreenState extends State<DevicesScreen> {
                       _ok = false;
                       _tested = null;
                       _message = null;
+                    }),
+                  ),
+                // Only the owner knows what a Shelly's other clamps sit on.
+                if (p == DeviceBrand.shelly && _shellyMore)
+                  SwitchListTile.adaptive(
+                    key: const ValueKey('koppel_shelly_kanalen'),
+                    contentPadding: EdgeInsets.zero,
+                    title: Text(S.koppelShellyKanalen),
+                    subtitle: Text(S.koppelShellyKanalenHulp),
+                    value: _shellyAll,
+                    onChanged: (v) => setState(() {
+                      _changed();
+                      _shellyAll = v;
                     }),
                   ),
                 if (p.canFlip)

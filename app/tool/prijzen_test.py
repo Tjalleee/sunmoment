@@ -961,6 +961,98 @@ class WorkflowStopTest(unittest.TestCase):
             self.assertEqual(got["zones"][z]["waarom_niet"], "Tijdelijk gestopt.", z)
         self.assertNotIn("NZNI", got["zones"])
 
+    def run_check(self, local, cdn, key="true", purge_helps=False):
+        """The step "Controle" with a fake curl that serves [cdn] and a
+        sleep that does not wait. [purge_helps]: the second purge makes
+        the CDN fetch the new files."""
+        block = self.jobs["bestanden"]
+        block = block[block.index("- name: Controle (openbaar te lezen?)"):]
+        block = block[block.index("        run: |\n") + len("        run: |\n"):]
+        script = textwrap.dedent(block[:block.index("\n\n")])
+        with tempfile.TemporaryDirectory() as d:
+            for top, files in (("tmp/prijs", local), ("cdn", cdn)):
+                os.makedirs(os.path.join(d, top), exist_ok=True)
+                for rel, body in files.items():
+                    path = os.path.join(d, top, rel)
+                    os.makedirs(os.path.dirname(path), exist_ok=True)
+                    with open(path, "w", encoding="utf-8") as fh:
+                        fh.write(body)
+            tools = os.path.join(d, "bin")
+            os.makedirs(tools)
+            for name, text in (("sleep", "exit 0"), ("curl", (
+                    'while [ $# -gt 1 ]; do [ "$1" = -o ] && out="$2"; shift; done\n'
+                    f'f="{d}/cdn/${{1#https://cdn/}}"\n'
+                    'if [ -f "$f" ]; then cp "$f" "$out"; printf 200; else printf 404; fi'))):
+                path = os.path.join(tools, name)
+                with open(path, "w", encoding="utf-8") as fh:
+                    fh.write("#!/bin/bash\n" + text + "\n")
+                os.chmod(path, 0o755)
+            os.makedirs(os.path.join(d, "tmp/prijs/prijs/v1"), exist_ok=True)
+            os.makedirs(os.path.join(d, "weer"))
+            with open(os.path.join(d, "weer/cdn_purge.py"), "w", encoding="utf-8") as fh:
+                fh.write("import shutil\n" + (
+                    f"shutil.copytree({d + '/tmp/prijs'!r}, {d + '/cdn'!r}, dirs_exist_ok=True)\n"
+                    if purge_helps else ""))
+            r = subprocess.run(["bash", "-e", "-c", script], cwd=d, text=True, capture_output=True,
+                               env={**os.environ, "PATH": tools + os.pathsep + os.environ["PATH"],
+                                    "RUNNER_TEMP": os.path.join(d, "tmp"),
+                                    "PUBLIC_URL": "https://cdn/", "HAS_PURGE_KEY": key})
+        return r.returncode, r.stdout
+
+    def test_the_check_reads_the_files_of_this_run(self):
+        files = {"prijs/v1/JP3/2026-12-25.json": "new", "prijs/v1/net/index.json": "n"}
+        self.assertEqual(self.run_check(files, files)[0], 0)
+        old = {**files, "prijs/v1/net/index.json": "old"}
+        code, out = self.run_check(files, old)
+        self.assertEqual(code, 1)
+        self.assertIn("oude kopie van: prijs/v1/net/index.json", out)
+        # The edge kept a copy from a lagging replica: purged once more.
+        self.assertEqual(self.run_check(files, old, purge_helps=True)[0], 0)
+        # Without the purge key an old copy is only a warning.
+        code, out = self.run_check(files, old, key="false")
+        self.assertEqual(code, 0)
+        self.assertIn("::warning::", out)
+        code, out = self.run_check(files, {"prijs/v1/net/index.json": "n"}, key="false")
+        self.assertEqual(code, 1)
+        self.assertIn("JP3/2026-12-25.json(404)", out)
+        self.assertEqual(self.run_check({}, {})[0], 1)
+
+    def test_the_cdn_is_purged_between_upload_and_check(self):
+        job = self.jobs["bestanden"]
+        self.assertLess(job.index("- name: Naar Bunny.net"), job.index("--versions prijs/v1"))
+        self.assertLess(job.index("--versions prijs/v1"), job.index("- name: Controle ("))
+
+    def test_the_estimate_runs_twice_a_week_while_it_is_not_published(self):
+        if not __import__('os').path.exists(__import__('os').path.join(__import__('os').path.dirname(__import__('os').path.abspath(__file__)), '..', 'tool/data_versheid.py')):
+            raise __import__('unittest').SkipTest('needs tool/data_versheid.py, which is not in the open export')
+        job = self.jobs["schatting"]
+        self.assertIn("- cron: \"10 19 * * *\"", self.text)
+        self.assertIn("github.event.schedule == '10 19 * * *'", job)
+        step = job[job.index("        id: klaar"):]
+        step = step[step.index("        run: |\n") + 15:]
+        script = textwrap.dedent(step[:step.index("\n\n")])
+        for event, publish, day, done in (
+                ("schedule", "", "2", True), ("schedule", "", "4", False),
+                ("schedule", "1", "2", False), ("workflow_dispatch", "", "2", False)):
+            with tempfile.TemporaryDirectory() as d:
+                os.makedirs(os.path.join(d, "app/tool/prijsschatting"))
+                open(os.path.join(d, "app/tool/prijsschatting/__main__.py"), "w").close()
+                with open(os.path.join(d, "app/tool/data_versheid.py"), "w") as fh:
+                    fh.write("# schatting-klaar\n")
+                with open(os.path.join(d, "date"), "w") as fh:
+                    fh.write(f"#!/bin/bash\necho {day}\n")
+                os.chmod(os.path.join(d, "date"), 0o755)
+                out = os.path.join(d, "out")
+                open(out, "w").close()
+                r = subprocess.run(["bash", "-e", "-c", script], cwd=d, capture_output=True,
+                                   text=True, env={**os.environ, "GITHUB_EVENT_NAME": event,
+                                                   "PUBLICEREN": publish, "GITHUB_OUTPUT": out,
+                                                   "PUBLIC_URL": "",
+                                                   "PATH": d + os.pathsep + os.environ["PATH"]})
+                self.assertEqual(r.returncode, 0, r.stderr)
+                with open(out) as fh:
+                    self.assertEqual("klaar=1" in fh.read(), done, (event, publish, day))
+
     def test_run_scripts_are_valid_bash(self):
         try:
             import yaml

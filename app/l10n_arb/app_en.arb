@@ -740,8 +740,8 @@
   "grootVraag": "",
   "@grootVraag": {
     "x-dart-only": true,
-    "x-dart-reason": "parameter boiler (bool)",
-    "x-dart": "String grootVraag({required bool boiler}) => boiler\n      ? 'Do you charge an electric car at home, or do you have a water heater? They use a lot of power. The app then plans them on your sun too.'\n      : 'Do you charge an electric car at home? The app then also tells you when charging is cheapest.';"
+    "x-dart-reason": "parameter boiler (bool), panels (bool)",
+    "x-dart": "String grootVraag({required bool boiler, bool panels = true}) => boiler && !panels\n      ? 'Do you charge an electric car at home, or do you have a water heater? They use a lot of power. The app then also tells you the cheapest hours for them.'\n      : boiler\n      ? 'Do you charge an electric car at home, or do you have a water heater? They use a lot of power. The app then plans them on your sun too.'\n      : 'Do you charge an electric car at home? The app then also tells you when charging is cheapest.';"
   },
   "grootTijdschakelaar": "You set the time once. That time works for the coming weeks.",
   "kanAltijdBij": "",
@@ -1091,6 +1091,8 @@
     "x-dart": "String uitnodigingBericht(String code) =>\n      '$uitnodigingGeldig ${huisBericht(code)}';",
     "x-inherited": true
   },
+  "koppelShellyKanalen": "Add up all channels",
+  "koppelShellyKanalenHulp": "Your Shelly has more than one channel. Do they measure the whole house together? Turn this on. Does a channel measure only your panels or one appliance? Leave it off.",
   "koppelTekenOm": "Swap plus and minus",
   "koopAccountApple": "A purchase is tied to your Apple Account. Housemates with their own account need to buy the app themselves.",
   "koopAccountGoogle": "A purchase is tied to your Google account. Housemates with their own account need to buy the app themselves.",
@@ -2373,6 +2375,7 @@
   },
   "wegTerug": "I'm back",
   "wegWidget": "You're away",
+  "wegWidgetMorgen": "You're away tomorrow",
   "dakPlatLiggend": "",
   "@dakPlatLiggend": {
     "x-dart-only": true,
@@ -2647,6 +2650,7 @@
     "x-dart-reason": "parameter kwh (String?)",
     "x-dart": "String autoGoedkoop(String from, String to, {String? kwh}) =>\n      kwh == null\n          ? 'Car: charge from $from to $to. Electricity is cheapest then.'\n          : 'Car: charge from $from to $to ($kwh\\u00A0kWh). Electricity is cheapest then.';"
   },
+  "autoGoedkoopTeKort": "Car: charge from {from} to {to} ({kwh} kWh). The cheap hours alone are too short for that.",
   "autoTeKort": "Car: there is not enough time until {to} for {kwh} kWh. Charge from {from} to {to}.",
   "autoTeKortPast": "About {fits} kWh fits in that time. Want more? Under {waar}, set the time the car needs to be full to later.",
   "autoZelfZetten": "The app does not start charging itself. Set this time in your car's app or on your charger.",
@@ -3792,9 +3796,11 @@
   "regelFeitSalderenTitel": "No more net metering",
   "regelFeitSalderen": "You can no longer use net metering. You pay energy tax and VAT on all power you take from the grid. Power you feed into the grid no longer reduces that.",
   "regelFeitMinimumTitel": "Minimum payment for power you feed in",
-  "regelFeitMinimum": "Do you have one supplier for both buying and feeding in power, and a normal home connection? Then you get at least half of the price you agreed for power, for the power you feed in. This rule applies until 2030.",
+  "regelFeitMinimum": "Do you have one supplier for both buying and feeding in power, and a normal home connection? Then you get at least half of the price you agreed for power (without energy tax and VAT), for the power you feed in. This rule applies in 2027, 2028 and 2029.",
   "regelFeitKostenTitel": "Feed-in costs",
   "regelFeitKosten": "Does your supplier charge feed-in costs? From 2027 they are on your bill per kWh. Your contract says how your supplier works them out.",
+  "regelFeitBatterijTitel": "Energy tax twice with a home battery",
+  "regelFeitBatterij": "Do you have a home battery? From 2027 your supplier can prevent you from paying energy tax twice on power you store and feed back into the grid. Your supplier does not have to do this. Ask your supplier.",
   "regelFeitTijdTitel": "Plan with prices by the hour",
   "regelFeitTijd": "Large retailers must offer a plan whose price changes with the time of day if you have a smart meter. Ask your retailer for it.",
   "regelFeitOverschotTitel": "Feed-in settled each month",

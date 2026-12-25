@@ -2,8 +2,6 @@
 
   python3 -I -B -m unittest discover -s app/tool -p 'regelboek_test.py'
 """
-if not __import__('os').path.exists(__import__('os').path.join(__import__('os').path.dirname(__import__('os').path.abspath(__file__)), '..', '../docs')):
-    raise __import__('unittest').SkipTest('every rule of the rule book names its research report in the internal notes, and the check reads it')
 import contextlib
 import copy
 import datetime
@@ -31,6 +29,27 @@ def latest_checked():
                 days += re.findall(r'"checked":\s*"(\d{4}-\d{2}-\d{2})"',
                                    f.read())
     return max(days)
+
+
+class DayTest(unittest.TestCase):
+    def test_the_day_is_the_dutch_day(self):
+        # 23:30 UTC on 31 December is 1 January here: a source checked
+        # today is no date in the future, and the website build then says
+        # that salderen has stopped (website_build.today).
+        import website_build
+
+        class Clock(datetime.datetime):
+            @classmethod
+            def now(cls, tz=None):
+                t = datetime.datetime(2026, 12, 31, 23, 30, tzinfo=datetime.timezone.utc)
+                return t.astimezone(tz)
+        real = rb.datetime.datetime
+        rb.datetime.datetime = Clock
+        try:
+            self.assertEqual(rb.Book().today, datetime.date(2027, 1, 1))
+            self.assertEqual(website_build.today(), "2027-01-01")
+        finally:
+            rb.datetime.datetime = real
 
 
 class RegelboekTest(unittest.TestCase):
@@ -124,9 +143,22 @@ class RegelboekTest(unittest.TestCase):
         self.assertError(self.book(), "geen link")
 
     def test_a_report_that_does_not_exist_is_refused(self):
+        if not __import__('os').path.exists(__import__('os').path.join(__import__('os').path.dirname(__import__('os').path.abspath(__file__)), '..', '../docs')):
+            raise __import__('unittest').SkipTest('needs internal notes that are not in the open export')
         self.edit("savings.json", lambda r: self.rule(r, "gap-it")["source"]
                   .update(doc="internal notes"))
-        self.assertError(self.book(), "source.doc bestaat niet")
+        # A root of its own: with the folder of reports the link is looked
+        # up, without it (the public source) there is nothing to look up.
+        missing = "gap-it: source.doc bestaat niet"
+        with tempfile.TemporaryDirectory() as root:
+            day = datetime.date.fromisoformat(latest_checked())
+            b = rb.Book(rules_dir=self.tmp, root=root, today=day)
+            b.load()
+            self.assertFalse([e for e in b.errors if missing in e])
+            os.mkdir(os.path.join(root, "docs"))
+            b = rb.Book(rules_dir=self.tmp, root=root, today=day)
+            b.load()
+            self.assertError(b, missing)
 
     def test_a_rule_without_dates_is_refused(self):
         self.edit("savings.json", lambda r: self.rule(r, "gap-it").pop("review_by"))

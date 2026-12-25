@@ -128,7 +128,13 @@ def build(xmls: dict[dt.date, str], made: dt.datetime) -> dict[str, dict]:
     is about another day than asked is left out."""
     out = {}
     for asked, xml in sorted(xmls.items()):
-        day, prices = parse(xml)
+        try:
+            day, prices = parse(xml)
+        except (ET.ParseError, ValueError) as e:
+            # One unreadable report (cut off, or an error page) never
+            # takes the other day with it.
+            print(f"::warning::IESO: rapport van {asked} niet te lezen: {e}", file=sys.stderr)
+            continue
         if day != asked:
             continue
         f = day_file(day, prices, made)
@@ -165,10 +171,18 @@ def _get(url: str, timeout: int = 60, tries: int = 3, wait: float = 10.0) -> byt
 
 def fetch(days: list[dt.date]) -> dict[dt.date, str]:
     out = {}
+    last = None
     for d in days:
-        raw = _get(url_for(d))
-        if raw:
-            out[d] = raw.decode("utf-8")
+        try:
+            raw = _get(url_for(d))
+            if raw:
+                out[d] = raw.decode("utf-8")
+        except Exception as e:  # noqa: BLE001 - logged, the other day goes on
+            last = e
+            print(f"::warning::IESO: rapport van {d} niet opgehaald: "
+                  f"{type(e).__name__}: {e}", file=sys.stderr)
+    if not out and last is not None:
+        raise last
     return out
 
 

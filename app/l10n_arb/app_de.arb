@@ -607,7 +607,7 @@
     "x-dart": "String get tijdAvondmeldingUitleg => clockTexts('Wähle eine Uhrzeit ab 16:00. Er verschwindet um Mitternacht; den Plan findest du dann in der App.');"
   },
   "avondmelding": "Abendhinweis: Plan für morgen",
-  "privacyBronnen": "Datenschutz & Quellen",
+  "privacyBronnen": "Datenschutz und Quellen",
   "privacyTekst": "Du brauchst kein Konto. Die App schickt uns keine Daten über dich, die wir lesen können. Lesen können wir nur eine Feedback-Nachricht, die du selbst sendest.\n\nFür das Wetter fragt dein Handy selbst eine Vorhersage ab (Daten von Wetterdiensten wie dem Deutschen Wetterdienst DWD). Die Vorhersage gilt für deinen eigenen Ort, und die App verbindet sie mit deinen eigenen Solarmodulen, deinem Dach und deinen Geräten. In jedem Land fragt die App zuerst bei unseren eigenen Wetterdateien bei Bunny.net (ein europäisches Unternehmen). Damit dein Ort privat bleibt, lädt dein Handy dort das Wetter für ein großes Gebiet. Daraus wählt dein Handy selbst die Vorhersage für deinen eigenen Ort, ein Feld von etwa 10 km. So bekommt niemand deinen genauen Ort, und die Vorhersage ist trotzdem örtlich. Klappt es mit unseren Wetterdateien nicht, fragt ein Android-Handy bei Bright Sky an. Die App schickt dann deinen Ort, gerundet auf ein Gebiet von etwa 10 km. Wie bei jeder Internetanfrage sieht der gefragte Wetterdienst deine IP-Adresse.\n\nAuf einem iPhone oder iPad fragt die App das Wetter nur bei unseren eigenen Wetterdateien bei Bunny.net ab, in jedem Land.\n\nOhne Verbindung bleiben alle deine Einstellungen auf deinem Handy. Verbindest du deinen Haushalt, gehen deine eigenen Durchgänge verschlüsselt über unser kleines Skript bei Bunny.net. Dann gehen auch die Einstellungen deines Hauses verschlüsselt mit, etwa dein Ort, dein Dach, deine Geräte und dein Vertrag. So kann jemand aus dem Haushalt sie mit einem Knopf übernehmen. Wir können das alles nicht lesen. Außerdem geht mit, welches Gerät du heute als „Schon erledigt“ markiert hast. Das zählt nie als Ersparnis.\n\nMit einem dynamischen Tarif holt dein Handy auch die Preisdatei deiner Preiszone bei Bunny.net ab. In Australien (außer Western Australia und dem Northern Territory) ist es die Datei deiner NEM-Region. Wählst du in Dänemark deinen Netzbetreiber, holt es auch dessen Tarifdatei ab. Dein Ort wird nicht mitgeschickt. Bei jeder Anfrage, auch auf Android, sieht der Dienst deine IP-Adresse, wie bei jeder Website.",
   "privacyTekstKoppelen": "Verbindest du einen Zähler, Wechselrichter oder eine Batterie, liest dein Handy sie nur aus, solange die App offen ist: meist direkt in deinem eigenen WLAN, bei einigen Marken über den Dienst des Herstellers, mit einem Schlüssel, den du dort selbst erstellst. Dieser Schlüssel geht nur an diesen Hersteller, nicht an uns. Koppelst du auch deinen Haushalt, gehen die Adresse des Geräts (ohne Schlüssel) und seine Messwerte verschlüsselt mit.",
   "privacyVerklaring": "Vollständige Datenschutzerklärung",
@@ -731,8 +731,8 @@
   "grootVraag": "",
   "@grootVraag": {
     "x-dart-only": true,
-    "x-dart-reason": "parameter boiler (bool)",
-    "x-dart": "String grootVraag({required bool boiler}) => boiler\n      ? 'Lädst du zu Hause ein E-Auto, oder hast du einen Warmwasserspeicher? Die brauchen viel Strom. Dann plant die App sie auch nach deiner Sonne.'\n      : 'Lädst du zu Hause ein E-Auto? Dann sagt dir die App auch, wann Laden am günstigsten ist.';"
+    "x-dart-reason": "parameter boiler (bool), panels (bool)",
+    "x-dart": "String grootVraag({required bool boiler, bool panels = true}) => boiler && !panels\n      ? 'Lädst du zu Hause ein E-Auto, oder hast du einen Warmwasserspeicher? Die brauchen viel Strom. Dann nennt dir die App auch dafür die günstigsten Stunden.'\n      : boiler\n      ? 'Lädst du zu Hause ein E-Auto, oder hast du einen Warmwasserspeicher? Die brauchen viel Strom. Dann plant die App sie auch nach deiner Sonne.'\n      : 'Lädst du zu Hause ein E-Auto? Dann sagt dir die App auch, wann Laden am günstigsten ist.';"
   },
   "grootTijdschakelaar": "Du stellst die Zeit einmal ein. Sie passt für die nächsten Wochen.",
   "kanAltijdBij": "",
@@ -1082,6 +1082,8 @@
     "x-dart": "String uitnodigingBericht(String code) =>\n      '$uitnodigingGeldig ${huisBericht(code)}';",
     "x-inherited": true
   },
+  "koppelShellyKanalen": "Alle Kanäle zusammenzählen",
+  "koppelShellyKanalenHulp": "Dein Shelly hat mehrere Kanäle. Messen sie zusammen das ganze Haus? Dann schalte das ein. Misst ein Kanal nur die Module oder ein einzelnes Gerät? Dann lass es aus.",
   "koppelTekenOm": "Plus und Minus tauschen",
   "koopAccountApple": "Ein Kauf gehört zu deinem Apple Account. Wer mit dir zusammenwohnt und einen eigenen Account hat, braucht einen eigenen Kauf.",
   "koopAccountGoogle": "Ein Kauf gehört zu deinem Google-Konto. Wer mit dir zusammenwohnt und ein eigenes Konto hat, braucht einen eigenen Kauf.",
@@ -2363,6 +2365,7 @@
   },
   "wegTerug": "Ich bin zurück",
   "wegWidget": "Du bist weg",
+  "wegWidgetMorgen": "Morgen bist du weg",
   "dakPlatLiggend": "",
   "@dakPlatLiggend": {
     "x-dart-only": true,
@@ -2647,6 +2650,7 @@
     "x-dart-reason": "parameter kwh (String?)",
     "x-dart": "String autoGoedkoop(String from, String to, {String? kwh}) =>\n      kwh == null\n          ? 'Auto: Lade von $from bis $to. Dann ist Strom am günstigsten.'\n          : 'Auto: Lade von $from bis $to ($kwh\\u00A0kWh). Dann ist Strom am günstigsten.';"
   },
+  "autoGoedkoopTeKort": "Auto: Lade von {from} bis {to} ({kwh} kWh). Die günstigen Stunden allein reichen dafür nicht.",
   "autoTeKort": "Auto: Bis {to} reicht die Zeit nicht für {kwh} kWh. Lade von {from} bis {to}.",
   "autoTeKortPast": "Darin passen etwa {fits} kWh. Du willst mehr? Stell unter {waar} die Uhrzeit, zu der das Auto voll sein muss, später.",
   "autoZelfZetten": "Die App startet das Laden nicht selbst. Stell diese Zeit in der App deines Autos oder an deiner Wallbox ein.",
@@ -3599,7 +3603,7 @@
   "widgetPinUitleg": "Dann siehst du den Plan für heute, ohne die App zu öffnen.",
   "widgetPinKnop": "Widget hinzufügen",
   "nietNu": "Nicht jetzt",
-  "feedbackTitel": "Feedback & Hilfe",
+  "feedbackTitel": "Feedback und Hilfe",
   "feedbackUitleg": "Stimmt etwas nicht, oder hast du eine Idee? Deine Nachricht geht über deine eigene Mail- oder Messenger-App. Schreib ruhig auf Deutsch.",
   "feedbackNaar": "Unsere E-Mail-Adresse: {email}",
   "feedbackSoort": "",
@@ -3787,9 +3791,11 @@
   "regelFeitSalderenTitel": "Keine Saldierung mehr",
   "regelFeitSalderen": "Die Saldierung gibt es nicht mehr. Du zahlst Energiesteuer und Mehrwertsteuer auf allen Strom, den du aus dem Netz beziehst. Eingespeister Strom wird davon nicht mehr abgezogen.",
   "regelFeitMinimumTitel": "Mindestvergütung für Einspeisung",
-  "regelFeitMinimum": "Hast du einen Anbieter für Bezug und Einspeisung und einen normalen Hausanschluss? Dann bekommst du für eingespeisten Strom mindestens die Hälfte des Strompreises, den du vereinbart hast. Diese Regel gilt bis 2030.",
+  "regelFeitMinimum": "Hast du einen Anbieter für Bezug und Einspeisung und einen normalen Hausanschluss? Dann bekommst du für eingespeisten Strom mindestens die Hälfte des Strompreises, den du vereinbart hast (ohne Energiesteuer und Mehrwertsteuer). Diese Regel gilt 2027, 2028 und 2029.",
   "regelFeitKostenTitel": "Einspeisekosten",
   "regelFeitKosten": "Verlangt dein Anbieter Einspeisekosten? Ab 2027 stehen sie pro kWh auf deiner Rechnung. Wie dein Anbieter sie berechnet, steht in deinem Vertrag.",
+  "regelFeitBatterijTitel": "Doppelte Energiesteuer beim Heimspeicher",
+  "regelFeitBatterij": "Hast du einen Heimspeicher? Ab 2027 kann dein Anbieter verhindern, dass du für Strom, den du speicherst und wieder einspeist, zweimal Energiesteuer zahlst. Er muss das nicht tun. Frag deinen Anbieter.",
   "regelFeitTijdTitel": "Tarif mit Preisen nach Uhrzeit",
   "regelFeitTijd": "Große Anbieter müssen dir einen Tarif anbieten, dessen Preis sich je nach Tageszeit ändert, wenn du einen intelligenten Zähler hast. Frag deinen Anbieter danach.",
   "regelFeitOverschotTitel": "Einspeisung monatlich verrechnet",

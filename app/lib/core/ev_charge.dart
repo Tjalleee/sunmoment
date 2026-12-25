@@ -12,9 +12,10 @@ import 'flex_load.dart' show kEvKwPerAmpPhase, kEvMinAmps, evVoltsPerPhase;
 /// No amount: kWh only when the user said how much the car charges.
 
 /// Charging power of a charger with [phases] phases at [amps] per phase,
-/// in kW, at [evPhaseVolts] for the town's country code [cc].
-double evChargeKw(int phases, int amps, {String? cc}) =>
-    evPhaseVolts(cc, phases, amps) / 1000 * phases * amps;
+/// in kW, at [evPhaseVolts] for the town's country code [cc]. [maxAmps]:
+/// the charger's own setting when [amps] is a lower current advised on it.
+double evChargeKw(int phases, int amps, {String? cc, int? maxAmps}) =>
+    evPhaseVolts(cc, phases, amps, maxAmps: maxAmps) / 1000 * phases * amps;
 
 /// The voltage one phase of a home charger gets, in V. In the United
 /// States homes have 120/240 V split-phase service: Level 1 charges from
@@ -28,11 +29,14 @@ double evChargeKw(int phases, int amps, {String? cc}) =>
 /// off, 230 V everywhere, as before. Without [cc] the voltage of the
 /// settings' country ([useEvGridOf] in core/flex_load.dart) counts, so the
 /// two places that count a charger's power agree.
-double evPhaseVolts(String? cc, int phases, int amps) {
+///
+/// The charger decides, not the current set on it: a Level 2 charger
+/// ([maxAmps] above 16 A) turned down to 11 A still charges at 240 V.
+double evPhaseVolts(String? cc, int phases, int amps, {int? maxAmps}) {
   if (!gridVoltsByCountryEnabled) return 230;
   if (cc == null) return kEvKwPerAmpPhase * 1000;
   if (phases != 1) return 230;
-  if (cc == 'US' && amps <= 16) return 120;
+  if (cc == 'US' && (maxAmps ?? amps) <= 16) return 120;
   return evVoltsPerPhase(cc);
 }
 
@@ -155,6 +159,18 @@ class EvCheapAdvice {
       {required this.fromUtc, required this.toUtc, this.tooShort = false});
 }
 
+/// Whether the window [a] holds hours dearer than its cheapest one: with
+/// fixed cheap hours ([evTariffSlots]) the charge does not fit in them.
+bool evPartDear(List<PriceHour> slots, EvCheapAdvice a) {
+  final costs = [
+    for (final p in slots)
+      if (p.startUtc.isBefore(a.toUtc) && p.endUtc.isAfter(a.fromUtc)) p.cost
+  ];
+  return costs.isNotEmpty &&
+      costs.reduce((x, y) => x > y ? x : y) >
+          costs.reduce((x, y) => x < y ? x : y) + 1e-9;
+}
+
 /// Why there is no window ([evCheapAdvice] returned null).
 enum EvNoAdvice {
   /// Every hour costs the same: the time makes no difference.
@@ -175,7 +191,7 @@ enum EvNoAdvice {
 ///
 /// With [need] (from the kWh the user entered): the cheapest stretch of
 /// that length; of equal ones the earliest, so a later hour is a margin.
-/// Without: the whole cheap stretch around the cheapest moment ("van 23:00
+/// Without: the longest cheap stretch around a cheapest moment ("van 23:00
 /// tot 07:00"). Null when the time makes no difference or the prices do
 /// not reach [readyByUtc] ([evNoAdviceReason]).
 EvCheapAdvice? evCheapAdvice({
@@ -209,6 +225,7 @@ EvCheapAdvice? evCheapAdvice({
           toUtc: q.last.endUtc,
           tooShort: n > q.length);
     }
+    if (_sameUntilReady(q)) return null;
     int cheapest(List<double> c) {
       var sum = 0.0;
       for (var i = 0; i < n; i++) {
@@ -244,9 +261,25 @@ EvCheapAdvice? evCheapAdvice({
     return EvCheapAdvice(
         fromUtc: q[bestI].startUtc, toUtc: q[bestI + n - 1].endUtc);
   }
+  if (_sameUntilReady(q)) return null;
   // The cheapest moment, and the stretch around it that is cheap too: the
-  // same price (fixed hours), or ranked cheap (hourly prices).
-  var at = costs.indexOf(lo);
+  // same price (fixed hours), or ranked cheap (hourly prices). With more
+  // stretches at that same price the longest: how long charging takes is
+  // not known, and the last half hour of today's cheap hours is no
+  // advice when tonight's cost the same.
+  var at = 0, longest = 0;
+  for (var i = 0; i < q.length; i++) {
+    if (costs[i] > lo + 1e-9) continue;
+    var j = i;
+    while (j < q.length && costs[j] <= lo + 1e-9) {
+      j++;
+    }
+    if (j - i > longest) {
+      longest = j - i;
+      at = i;
+    }
+    i = j;
+  }
   // u2price (D24): apart from the grid tariff's dear hours the rest is
   // flat ([_flatApart]): the longest stretch outside them, not a time
   // picked from price noise.
@@ -285,6 +318,15 @@ EvCheapAdvice? evCheapAdvice({
   }
   return EvCheapAdvice(fromUtc: q[from].startUtc, toUtc: q[to].endUtc);
 }
+
+/// Until the car must be full every moment costs the same and none is
+/// cheap (the free hours of today are over, tomorrow's come too late): no
+/// moment is "the cheapest" then.
+bool _sameUntilReady(List<PriceHour> q) =>
+    q.every((p) =>
+        p.rank != PriceRank.cheap &&
+        !p.tariffPeak &&
+        (p.cost - q.first.cost).abs() < 1e-9);
 
 /// Every moment still to come costs the same: the time makes no
 /// difference. (Not only until the car must be full: a night that is cheap
@@ -386,8 +428,8 @@ EvNoAdvice evNoAdviceReason({
   // (relatively large at 6-8 A), a lower grid voltage, plugging in a little
   // late and the car slowing down near full; the fast advice keeps a later
   // hour as margin for the same reason. The voltage is that of the advised
-  // current ([evPhaseVolts]: 120 V up to 16 A in the United States), as
-  // everywhere else in the app; a lower voltage asks a higher current.
+  // current ([evPhaseVolts]: 120 V up to 16 A in the United States), the
+  // careful side here; a lower voltage asks a higher current.
   final volts = evPhaseVolts(cc, phases, maxAmps);
   var amps = (kwh / evChargeEfficiency * 1.1 / hours / (volts / 1000 * phases))
       .ceil()

@@ -1143,7 +1143,9 @@ class StringsRo extends Strings {
   // end c5pkg3
   // c5pkg2 (concurrentie p2)
   @override
-  String grootVraag({required bool boiler}) => boiler
+  String grootVraag({required bool boiler, bool panels = true}) => boiler && !panels
+      ? 'Încarci acasă o mașină electrică sau ai un boiler? Consumă mult curent. Atunci aplicația îți spune și orele cele mai ieftine pentru ele.'
+      : boiler
       ? 'Încarci acasă o mașină electrică sau ai un boiler? Consumă mult curent. Atunci aplicația le planifică și pe ele după soarele tău.'
       : 'Încarci acasă o mașină electrică? Atunci aplicația îți spune și când e cel mai ieftin să încarci.';
   @override
@@ -1321,7 +1323,7 @@ class StringsRo extends Strings {
   // u4onboard agent (update 4: the contract step, hourly prices).
   @override
   String get contractHintUur =>
-      "Scrie „dinamic” în contract sau aplicația furnizorului arată un preț pe oră sau pe sfert de oră? Atunci alege „$contractUur”.";
+      "Scrie „dinamic” în contract sau aplicația furnizorului arată un preț orar sau pe sfert de oră? Atunci alege „$contractUur”.";
   @override
   String get contractUurWel =>
       "Aplicația preia în fiecare zi prețurile pe oră pentru zona ta și îți spune când merg aparatele tale cel mai ieftin.";
@@ -1492,7 +1494,7 @@ class StringsRo extends Strings {
     required String venster,
     required bool onzeker,
   }) =>
-      'Păstrează aparatele pentru ${isTomorrow ? 'mâine' : weekdagLang(weekday)}: '
+      'Lasă aparatele pentru ${isTomorrow ? 'mâine' : weekdagLang(weekday)}: '
       'atunci e mai mult soare, pe la $venster '
       '(${onzeker ? 'încă nesigur' : 'estimare'}).';
   @override
@@ -1796,6 +1798,12 @@ class StringsRo extends Strings {
   @override
   String get koppelStapAmsReader =>
       "Dă-i cititorului AMS reader o adresă fixă în router și scrie aici acea adresă IP. Aplicația citește puterea direct din cititor, fără cloud. Parola de pe cititor poate rămâne activă.";
+  @override
+  String get koppelShellyKanalen =>
+      "Adună toate canalele";
+  @override
+  String get koppelShellyKanalenHulp =>
+      "Shelly-ul tău are mai multe canale. Măsoară împreună toată casa? Activează opțiunea. Un canal măsoară doar panourile sau un singur aparat? Las-o dezactivată.";
   @override
   String get koppelTekenOm =>
       "Inversează plus și minus";
@@ -2446,10 +2454,10 @@ class StringsRo extends Strings {
       "Adresa după conectare";
   @override
   String get eigenPrijsKoppel =>
-      "Leagă";
+      "Conectează";
   @override
   String get eigenPrijsGekoppeld =>
-      "Legat. Aplicația planifică cu propriul tău preț.";
+      "Conectat. Aplicația planifică cu propriul tău preț.";
   @override
   String get eigenPrijsBron =>
       "Sursa: Tibber (propriul tău contract)";
@@ -2497,7 +2505,7 @@ class StringsRo extends Strings {
       "Aceasta nu este adresa de după conectare. Copiază adresa paginii SunMoment și lipește-o aici.";
   @override
   String get eigenPrijsGeweigerd =>
-      "Nu i-ai dat permisiunea lui Tibber. Nu s-a legat nimic.";
+      "Nu i-ai dat permisiunea lui Tibber. Nu s-a conectat nimic.";
   @override
   String get eigenPrijsNietBereikbaar =>
       "Tibber nu poate fi contactat acum. Încearcă din nou puțin mai târziu cu aceeași adresă.";
@@ -3558,13 +3566,13 @@ class StringsRo extends Strings {
       'Nu, aceleași panouri';
   @override
   String get vorigeInstellingenTerug =>
-      'Pune înapoi setările anterioare';
+      'Restaurează setările anterioare';
   @override
   String get vorigeInstellingenUitleg =>
       'Primești înapoi setările de dinainte de preluare. Se poate timp de 24 de ore.';
   @override
   String get terugzetten =>
-      'Pune înapoi';
+      'Restaurează';
   @override
   String get allesWissen =>
       'Șterge tot și începe din nou';
@@ -4387,6 +4395,9 @@ class StringsRo extends Strings {
       "Nu ești acasă";
   // r4-m2 (review 4, owner 9 Nov, #35, #43)
   @override
+  String get wegWidgetMorgen =>
+      "Mâine nu ești acasă";
+  @override
   String get dakPlatLiggend =>
       'Așezat plat (${approx('0–5°')})';
   @override
@@ -4790,6 +4801,9 @@ class StringsRo extends Strings {
           ? 'Mașină: încarc-o de la $from la $to. Atunci curentul e cel mai ieftin.'
           : 'Mașină: încarc-o de la $from la $to ($kwh\u00A0kWh). Atunci curentul e cel mai ieftin.';
   @override
+  String autoGoedkoopTeKort(String from, String to, String kwh) =>
+      'Mașină: încarc-o de la $from la $to ($kwh\u00A0kWh). Doar orele ieftine nu ajung pentru asta.';
+  @override
   String autoTeKort(String from, String to, String kwh) =>
       'Mașină: până la $to nu e timp destul pentru $kwh\u00A0kWh. Încarc-o de la $from la $to.';
   @override
@@ -4914,32 +4928,32 @@ class StringsRo extends Strings {
   // terugleverkosten
   @override
   String get tariefKostenKort =>
-      'Costuri pe kWh trimis în rețea';
+      'Costuri pe kWh livrat în rețea';
   @override
   String get tariefKostenVraag =>
-      'Cât plătești pentru fiecare kWh trimis în rețea? Dacă nu plătești nimic, lasă gol.';
+      'Cât plătești pentru fiecare kWh livrat în rețea? Dacă nu plătești nimic, lasă gol.';
   @override
   String tariefKostenBedoelJe(String amount) =>
       'E mai mult decât prețul tău la curent. Te referi la $amount?';
   @override
   String tariefSaldeertKosten(String cost) =>
-      'Cât timp ai compensare, fiecare kWh folosit de tine economisește costurile pentru energia trimisă: cam $cost.';
+      'Cât timp ai compensare, fiecare kWh folosit de tine economisește costurile pentru energia livrată: cam $cost.';
   @override
   String get tariefSaldeertVraag =>
-      'Cât timp ai compensare, ora potrivită economisește puțin. Plătești costuri pentru energia trimisă în rețea? Completează-le la „Prețul tău la curent”.';
+      'Cât timp ai compensare, ora potrivită economisește puțin. Plătești costuri pentru energia livrată în rețea? Completează-le la „Prețul tău la curent”.';
   @override
   String besparingEigenKosten(String now, String later, int fromYear) =>
-      'Cu tariful tău, fiecare kWh folosit de tine economisește acum $now (costuri pentru energia trimisă), iar din $fromYear $later.';
+      'Cu tariful tău, fiecare kWh folosit de tine economisește acum $now (costuri pentru energia livrată), iar din $fromYear $later.';
   @override
   String somEigenTariefKosten(
           String prijs, String terug, String kosten, String verschil) =>
       'Cu tariful tău: curentul cumpărat costă $prijs pe kWh, cel dat în rețea aduce $terug și costă $kosten. Fiecare kWh folosit de tine economisește deci $verschil.';
   @override
   String somSalderenKosten(String kosten) =>
-      'Cât timp ai compensare, ce trimiți în rețea se scade din ce consumi. Dar costurile le plătești pentru tot ce trimiți. Fiecare kWh folosit de tine economisește deci $kosten.';
+      'Cât timp ai compensare, ce livrezi în rețea se scade din ce consumi. Dar costurile le plătești pentru tot ce livrezi. Fiecare kWh folosit de tine economisește deci $kosten.';
   @override
   String get bronTerugleverkosten =>
-      'Costuri pentru energia trimisă în rețea: suma completată de tine, de pe factura anuală sau din lista de prețuri.';
+      'Costuri pentru energia livrată în rețea: suma completată de tine, de pe factura anuală sau din lista de prețuri.';
   @override
   String get waarom =>
       'De ce?';
@@ -5737,7 +5751,7 @@ class StringsRo extends Strings {
       "În medie, estimarea a diferit de prețul real cu aproximativ $cent cenți pe kWh.";
   @override
   String schattingTop3(int n) =>
-      "Dacă te uiți la cele 3 cele mai ieftine ore dintr-o zi, estimarea le-a nimerit în medie în $n din 10 cazuri.";
+      "Dacă te uiți la cele mai ieftine 3 ore dintr-o zi, estimarea le-a nimerit în medie în $n din 10 cazuri.";
   @override
   String schattingBand(int n) =>
       "Uneori vezi un interval: „probabil între … și …”. În $n din 10 cazuri prețul real a fost în acest interval.";
@@ -5776,13 +5790,13 @@ class StringsRo extends Strings {
       "Mai multe explicații pe site-ul nostru";
   @override
   String get schattingNietBeschikbaar =>
-      "Pentru zona ta nu există acum o estimare a prețului pe oră. Aplicația nu folosește atunci prețuri pe oră.";
+      "Pentru zona ta nu există acum o estimare a prețului pe oră. Aplicația nu folosește atunci prețuri orare.";
   @override
   String schattingFoutVergelijkbaar(String cent) =>
       "În zone asemănătoare cu a ta, estimarea a diferit în medie cu aproximativ $cent cenți pe kWh de prețul real al bursei.";
   @override
   String schattingTop3Vooruit(int n) =>
-      "Ce ore vor fi exact cele mai ieftine e greu de spus cu câteva zile înainte. Din cele 3 cele mai ieftine ore dintr-o zi, estimarea le-a nimerit în medie doar în $n din 10 cazuri, cam la fel de des ca dacă te uiți pur și simplu la săptămâna trecută. Estimarea spune mai ales dacă o zi va fi ieftină sau scumpă.";
+      "Ce ore vor fi exact cele mai ieftine e greu de spus cu câteva zile înainte. Din cele mai ieftine 3 ore dintr-o zi, estimarea le-a nimerit în medie doar în $n din 10 cazuri, cam la fel de des ca dacă te uiți pur și simplu la săptămâna trecută. Estimarea spune mai ales dacă o zi va fi ieftină sau scumpă.";
   @override
   String get schattingAchtervoegsel =>
       " (estimare)";
@@ -5833,18 +5847,18 @@ class StringsRo extends Strings {
       'Cât plătești pe kWh? Cu taxe și TVA cu tot. Scrie pe factură.';
   @override
   String get tariefTerugKort =>
-      'Valoarea unui kWh trimis';
+      'Valoarea unui kWh livrat';
   @override
   String get tariefTerugVraag =>
-      'Cât valorează pe factură un kWh trimis în rețea, în bani sau compensare? La compensarea cantitativă: prețul energiei din contract, fără rețea, taxe și TVA. Dacă nu primești nimic, scrie 0.';
+      'Cât valorează pe factură un kWh livrat în rețea, în bani sau compensare? La compensarea cantitativă: prețul energiei din contract, fără rețea, taxe și TVA. Dacă nu primești nimic, scrie 0.';
   @override
   String get tariefSaldeerVraag =>
       // Update 2 (u2money, D47): not the word of the Romanian scheme
       // ("compensare cantitativă"), which only covers the energy part.
-      'Contorul meu se învârte înapoi: tot ce trimit se scade 1 la 1';
+      'Contorul meu se învârte înapoi: tot ce livrez se scade 1 la 1';
   @override
   String get tariefSaldeerUitleg =>
-      'Curentul trimis în rețea se scade din cel luat din rețea.';
+      'Curentul livrat în rețea se scade din cel luat din rețea.';
   @override
   String get tariefSaldeerTot =>
       'Până la sfârșitul cărui an?';
@@ -5877,7 +5891,7 @@ class StringsRo extends Strings {
       'Cât timp ai compensare, ora potrivită economisește puțin la factură.';
   @override
   String get tariefGeenVerschil =>
-      'Cu tariful tău, curentul folosit de tine nu valorează mai mult decât cel trimis. Ora potrivită aduce atunci puțin.';
+      'Cu tariful tău, curentul folosit de tine nu valorează mai mult decât cel livrat. Ora potrivită aduce atunci puțin.';
   @override
   String maandBespaard(String money) =>
       'Asta ți-a economisit ${approx(money)}';
@@ -6041,7 +6055,7 @@ class StringsRo extends Strings {
         'Mașină electrică și boiler',
       ];
   @override
-  String actieAangezet(String apparaat) => '$apparaat: pornit';
+  String actieAangezet(String apparaat) => '$apparaat: în funcțiune';
   @override
   String meldingGenoteerd(String apparaat, {bool timer = false}) =>
       timer
@@ -6053,7 +6067,7 @@ class StringsRo extends Strings {
   String markeerAangezet(String apparaat) =>
       '$gedaan, $apparaat';
   @override
-  String isAangezet(String apparaat) => 'Pornit: $apparaat';
+  String isAangezet(String apparaat) => 'În funcțiune: $apparaat';
   @override
   String get opbrengstFout => 'Introdu un număr, de exemplu 12,5.';
   @override
@@ -6264,7 +6278,7 @@ class StringsRo extends Strings {
         Country.nl => const [
             (
               'Compensarea se termină dintr-odată la 1 ianuarie 2027',
-              'Nu există o eliminare treptată. De atunci, curentul consumat de tine valorează mult mai mult decât cel trimis în rețea.',
+              'Nu există o eliminare treptată. De atunci, curentul consumat de tine valorează mult mai mult decât cel livrat în rețea.',
             ),
             (
               'Un contract fix de obicei nu păstrează compensarea',
@@ -6306,8 +6320,8 @@ class StringsRo extends Strings {
               'Nici montajul nu are TVA. Panourile cu mai multe funcții, cum sunt panourile PVT, colectoarele solare sau panourile din ferestre, au totuși TVA 21%.',
             ),
             (
-              'TVA pe curentul trimis în rețea: de obicei nimic de făcut',
-              'Cine trimite curent în rețea e oficial plătitor de TVA. Fără cod de TVA și cu cel mult 15.000 de wați de vârf de panouri, nu trebuie să faci nimic.',
+              'TVA pe curentul livrat în rețea: de obicei nimic de făcut',
+              'Cine livrează curent în rețea e oficial plătitor de TVA. Fără cod de TVA și cu cel mult 15.000 de wați de vârf de panouri, nu trebuie să faci nimic.',
             ),
             (
               'Mai este luna cea mai însorită',
@@ -6337,7 +6351,7 @@ class StringsRo extends Strings {
         Country.be => const [
             (
               'Livrarea în rețea aduce puțin',
-              'Primești doar câțiva cenți pe kWh trimis în rețea. Curentul din rețea costă ușor 25 de cenți sau mai mult. Consumul propriei energii solare economisește cel mai mult.',
+              'Primești doar câțiva cenți pe kWh livrat în rețea. Curentul din rețea costă ușor 25 de cenți sau mai mult. Consumul propriei energii solare economisește cel mai mult.',
             ),
             (
               'Tariful de capacitate: evită vârfurile mari',
@@ -6357,7 +6371,7 @@ class StringsRo extends Strings {
             ),
             (
               'Verifică-ți consumul în Mijn Fluvius',
-              'Cu un contor digital vezi acolo, pe sfert de oră, ce iei din rețea și ce trimiți în ea.',
+              'Cu un contor digital vezi acolo, pe sfert de oră, ce iei din rețea și ce livrezi în ea.',
             ),
             (
               'Bruxelles: tarife noi de rețea în 2028 și 2030',
@@ -6386,8 +6400,8 @@ class StringsRo extends Strings {
               'Un boiler cu pompă de căldură folosește mult mai puțin curent decât un boiler electric obișnuit. Lasă-l să încălzească apa când panourile produc, pe la prânz.',
             ),
             (
-              'Ce trimiți în rețea nu contează la vârful tău',
-              'La tariful de capacitate contează doar curentul pe care îl iei din rețea. Dacă panourile trimit mult curent în rețea, vârful tău nu crește.',
+              'Ce livrezi în rețea nu contează la vârful tău',
+              'La tariful de capacitate contează doar curentul pe care îl iei din rețea. Dacă panourile livrează mult curent în rețea, vârful tău nu crește.',
             ),
             (
               'Tarife de rețea 2027: circa 498\u00A0€ pe an',
@@ -6425,11 +6439,11 @@ class StringsRo extends Strings {
         Country.de => const [
             (
               'Consumul propriu aduce cel mai mult',
-              'Sistemele mici noi primesc cam 7,7 cenți pentru fiecare kWh trimis în rețea (2026). Curentul din rețea costă în medie cam 37 de cenți. Deci fiecare kWh consumat de tine valorează mult mai mult.',
+              'Sistemele mici noi primesc cam 7,7 cenți pentru fiecare kWh livrat în rețea (2026). Curentul din rețea costă în medie cam 37 de cenți. Deci fiecare kWh consumat de tine valorează mult mai mult.',
             ),
             (
               'Legea vârfurilor solare: folosește curentul la prânz',
-              'Din 25 februarie 2025, sistemele noi fără contor inteligent pot trimite în rețea cel mult 60% din puterea lor de vârf. Cu contor inteligent nu se plătește nimic când prețurile la bursă sunt negative.',
+              'Din 25 februarie 2025, sistemele noi fără contor inteligent pot livra în rețea cel mult 60% din puterea lor de vârf. Cu contor inteligent nu se plătește nimic când prețurile la bursă sunt negative.',
             ),
             (
               'Panouri de balcon: curentul livrat în rețea nu aduce aproape nimic',
@@ -6445,7 +6459,7 @@ class StringsRo extends Strings {
               'Stiftung Warentest recomandă să nu lași uscătorul să meargă nesupravegheat, de exemplu când ești plecat. Pune un detector de fum în camera în care se află.',
             ),
             (
-              'Wallbox sau pompă de căldură: rețeaua o poate reduce',
+              'Stație de încărcare, pompă de căldură: rețeaua poate limita',
               'Operatorul de rețea poate reduce puterea stațiilor de încărcare, pompelor de căldură și bateriilor noi, dar nu le oprește niciodată. Un tarif de rețea pe ore există doar cu un astfel de aparat și se aplică întregului contor.',
             ),
             // Weetjes editor for Germany, research of 27 November 2026.
@@ -6459,7 +6473,7 @@ class StringsRo extends Strings {
             ),
             (
               'Fără impozit pe venit pentru curentul solar',
-              'Ce aduc panourile de până la 30 kWp pe o casă unifamilială este scutit de impozit pe venit. La fel și plata pentru curentul trimis în rețea.',
+              'Ce aduc panourile de până la 30 kWp pe o casă unifamilială este scutit de impozit pe venit. La fel și plata pentru curentul livrat în rețea.',
             ),
             (
               'Orice furnizor trebuie să ofere un tarif dinamic',
@@ -6501,7 +6515,7 @@ class StringsRo extends Strings {
         Country.at => const [
             (
               'Consumul propriu valorează de obicei mai mult',
-              'Mulți furnizori plătesc doar cam 2⁠–⁠6 cenți pentru fiecare kWh trimis în rețea (2026). OeMAG plătește prețul pieței, stabilit din nou în fiecare lună. Curentul din rețea costă mult mai mult.',
+              'Mulți furnizori plătesc doar cam 2⁠–⁠6 cenți pentru fiecare kWh livrat în rețea (2026). OeMAG plătește prețul pieței, stabilit din nou în fiecare lună. Curentul din rețea costă mult mai mult.',
             ),
             (
               'Instalații noi: injecția poate fi limitată la 70%',
@@ -6575,12 +6589,12 @@ class StringsRo extends Strings {
           ],
         Country.ch => const [
             (
-              'Consumul propriu aduce cam cu 15⁠–⁠20 Rp pe kWh mai mult decât trimiterea în rețea',
-              'În 2026, curentul din rețea costă cam 27,7 Rp pe kWh (mediana). Curentul solar trimis în rețea aduce 6⁠–⁠13 Rp, în funcție de furnizorul tău.',
+              'Consumul propriu aduce cam cu 15⁠–⁠20 Rp pe kWh mai mult decât livrarea în rețea',
+              'În 2026, curentul din rețea costă cam 27,7 Rp pe kWh (mediana). Curentul solar livrat în rețea aduce 6⁠–⁠13 Rp, în funcție de furnizorul tău.',
             ),
             (
               'Consumul propriu aduce cel mai mult',
-              'Din 1 ianuarie 2027, curentul din rețea costă cam 26,5 Rp pe kWh (mediana). Curentul trimis în rețea aduce mult mai puțin, deci consumul propriu economisește cel mai mult.',
+              'Din 1 ianuarie 2027, curentul din rețea costă cam 26,5 Rp pe kWh (mediana). Curentul livrat în rețea aduce mult mai puțin, deci consumul propriu economisește cel mai mult.',
             ),
             (
               "Mulți operatori de rețea: cel mult 70% injectat",
@@ -6588,7 +6602,7 @@ class StringsRo extends Strings {
             ),
             (
               'Din 2027, plata pentru injectare poate urma prețul pieței',
-              'De la 1 ianuarie 2027, furnizorul tău poate plăti prețul din momentul în care trimiți curentul în rețea. La prânz, când e soare, prețul e adesea mic. Sistemele mici păstrează un minim legal.',
+              'De la 1 ianuarie 2027, furnizorul tău poate plăti prețul din momentul în care livrezi curentul în rețea. La prânz, când e soare, prețul e adesea mic. Sistemele mici păstrează un minim legal.',
             ),
             (
               'Verifică tariful de noapte și de prânz',
@@ -6609,7 +6623,7 @@ class StringsRo extends Strings {
             ),
             (
               "Sisteme mici: cel puțin 6 Rp pe kWh",
-              "Sistemele sub 30 kW primesc prin lege cel puțin 6 Rp pe kWh pentru curentul solar trimis în rețea. Dacă prețul pieței e mai mic, operatorul de rețea plătește diferența în fiecare trimestru.",
+              "Sistemele sub 30 kW primesc prin lege cel puțin 6 Rp pe kWh pentru curentul solar livrat în rețea. Dacă prețul pieței e mai mic, operatorul de rețea plătește diferența în fiecare trimestru.",
             ),
             (
               "Panourile foarte înclinate primesc un bonus",
@@ -6617,7 +6631,7 @@ class StringsRo extends Strings {
             ),
             (
               "Subvenție unică de la 2 kW",
-              "Subvenția unică de la Pronovo se dă doar sistemelor de cel puțin 2 kW într-un loc fix. Un panou mic cu ștecăr nu se încadrează.",
+              "Subvenția unică de la Pronovo se dă doar sistemelor de cel puțin 2 kW într-un loc fix. Un panou mic plug-in nu se încadrează.",
             ),
             (
               "2027: energia și rețeaua costă aproape la fel",
@@ -6654,8 +6668,8 @@ class StringsRo extends Strings {
           ],
         Country.li => const [
             (
-              'Întreabă cât primești pe curentul trimis în rețea',
-              'Compară cât primești pe curentul trimis în rețea cu prețul curentului tău. Dacă cel din rețea costă mai mult, consumul propriu economisește cel mai mult.',
+              'Întreabă cât primești pe curentul livrat în rețea',
+              'Compară cât primești pe curentul livrat în rețea cu prețul curentului tău. Dacă cel din rețea costă mai mult, consumul propriu economisește cel mai mult.',
             ),
             _unulDupaAltul,
             _bateriaCalcule,
@@ -6714,7 +6728,7 @@ class StringsRo extends Strings {
         Country.lu => const [
             (
               'Trimiți în rețea sau consumi?',
-              'Verifică cât primești pe curentul trimis în rețea și compară cu prețul curentului tău. Dacă cel din rețea costă mai mult, consumul propriu aduce cel mai mult.',
+              'Verifică cât primești pe curentul livrat în rețea și compară cu prețul curentului tău. Dacă cel din rețea costă mai mult, consumul propriu aduce cel mai mult.',
             ),
             _unulDupaAltul,
             _bateriaCalcule,
@@ -6755,7 +6769,7 @@ class StringsRo extends Strings {
             ),
             (
               'Instalație mai veche? Treci gratuit la autoconsum',
-              'Instalația ta mai veche dă tot curentul în rețea? Poți trece fără costuri în plus la a-l folosi singur. Pentru asta, contactează operatorul de rețea.',
+              'Instalația ta mai veche livrează tot curentul în rețea? Poți trece fără costuri în plus la a-l folosi singur. Pentru asta, contactează operatorul de rețea.',
             ),
             (
               'Uscător: alege „gata de călcat”',
@@ -6830,8 +6844,8 @@ class StringsRo extends Strings {
               'Prin lege, pornirea întârziată a unei mașini de spălat, mașini de spălat cu uscător sau mașini de spălat vase noi nu se poate seta cu mai mult de o zi înainte. Deci pregătește-o cel mai devreme cu o zi înainte de orele însorite.',
             ),
             (
-              'Panouri cu ștecăr în Anglia: nu pe lemn',
-              'Fără autorizație de construire, un kit solar cu ștecăr în Anglia nu poate fi prins de un perete, balcon, gard sau poartă din lemn, nici de o placare din lemn. Alege un loc care nu e din lemn.',
+              'Panouri plug-in în Anglia: nu pe lemn',
+              'Fără autorizație de construire, un kit solar plug-in în Anglia nu poate fi prins de un perete, balcon, gard sau poartă din lemn, nici de o placare din lemn. Alege un loc care nu e din lemn.',
             ),
             (
               'Fără impozit pe venit pentru curentul solar vândut',
@@ -6853,7 +6867,7 @@ class StringsRo extends Strings {
         Country.fr => const [
             (
               'Energia ta solară valorează cam 0,19 € pe kWh',
-              'Curentul din rețea costă cam 0,20 € pe kWh (tarif Bleu Base de la 1 august 2026). Sistemele noi (din 5 iunie 2026) primesc doar 0,011 € pentru fiecare kWh trimis în rețea.',
+              'Curentul din rețea costă cam 0,20 € pe kWh (tarif Bleu Base de la 1 august 2026). Sistemele noi (din 5 iunie 2026) primesc doar 0,011 € pentru fiecare kWh livrat în rețea.',
             ),
             (
               'Nu mai există bonus solar pentru sistemele noi',
@@ -6865,7 +6879,7 @@ class StringsRo extends Strings {
             ),
             (
               'Kit solar plug-in: anunță mai întâi Enedis',
-              'Un kit solar plug-and-play trebuie declarat la Enedis prin acordul gratuit CACSI. Curentul trimis în rețea nu se plătește. Așa că pornește aparatele cât timp kitul produce.',
+              'Un kit solar plug-and-play trebuie declarat la Enedis prin acordul gratuit CACSI. Curentul livrat în rețea nu se plătește. Așa că pornește aparatele cât timp kitul produce.',
             ),
             (
               'Tempo: păstrează soarele pentru zilele roșii',
@@ -6901,8 +6915,8 @@ class StringsRo extends Strings {
               'Chiar și cu ore ieftine după-amiaza, noaptea păstrezi cel puțin 5 ore ieftine la rând, între 23:00 și 7:00.',
             ),
             (
-              'Boiler cu temporizator? Reglează-l tu',
-              'Un boiler legat la contor urmează singur noile ore ieftine. Dacă folosești un temporizator manual, nu uita să-l schimbi când se schimbă orele tale.',
+              'Boiler cu programator? Reglează-l tu',
+              'Un boiler legat la contor urmează singur noile ore ieftine. Dacă folosești un programator manual, nu uita să-l schimbi când se schimbă orele tale.',
             ),
             (
               'Tariful reglementat se schimbă în februarie și august',
@@ -7003,7 +7017,7 @@ class StringsRo extends Strings {
         Country.world => const [
             (
               'Consumul propriei energii solare aduce adesea cel mai mult',
-              'Verifică cât primești pe curentul trimis în rețea și cât plătești pe curentul din rețea. Cumpărarea costă mai mult? Atunci folosește-ți propriul curent când e soare.',
+              'Verifică cât primești pe curentul livrat în rețea și cât plătești pe curentul din rețea. Cumpărarea costă mai mult? Atunci folosește-ți propriul curent când e soare.',
             ),
             (
               'Regulile diferă de la o țară la alta',
@@ -7065,7 +7079,7 @@ class StringsRo extends Strings {
             ),
             (
               'Spania: tot weekendul e oră ieftină',
-              'Cu tariful spaniol 2.0TD, sâmbăta, duminica și sărbătorile naționale sunt ore ieftine toată ziua. În zilele lucrătoare curentul e cel mai scump de la 10:00 la 14:00 și de la 18:00 la 22:00 (Ceuta și Melilla: cu o oră mai târziu).',
+              'Cu tariful spaniol 2.0TD, sâmbăta, duminica și sărbătorile naționale cu dată fixă sunt ore ieftine toată ziua. În zilele lucrătoare curentul e cel mai scump de la 10:00 la 14:00 și de la 18:00 la 22:00 (Ceuta și Melilla: cu o oră mai târziu).',
             ),
             (
               'Ontario: curent foarte ieftin noaptea',
@@ -7316,13 +7330,19 @@ class StringsRo extends Strings {
       "Plata minimă pentru curentul dat în rețea";
   @override
   String get regelFeitMinimum =>
-      "Ai un singur furnizor pentru consum și pentru curentul dat în rețea, și un branșament obișnuit de locuință? Atunci primești pentru curentul dat în rețea cel puțin jumătate din prețul convenit pentru curent. Această regulă se aplică până în 2030.";
+      "Ai un singur furnizor pentru consum și pentru curentul dat în rețea, și un branșament obișnuit de locuință? Atunci primești pentru curentul dat în rețea cel puțin jumătate din prețul convenit pentru curent (fără taxa pe energie și TVA). Această regulă se aplică în 2027, 2028 și 2029.";
   @override
   String get regelFeitKostenTitel =>
       "Costuri pentru curentul dat în rețea";
   @override
   String get regelFeitKosten =>
       "Furnizorul tău cere bani pentru curentul pe care îl dai în rețea? Din 2027, aceste costuri apar pe factură pe kWh. În contract scrie cum le calculează furnizorul.";
+  @override
+  String get regelFeitBatterijTitel =>
+      "Taxă dublă pe energie cu o baterie de casă";
+  @override
+  String get regelFeitBatterij =>
+      "Ai o baterie de casă? Din 2027, furnizorul tău poate evita să plătești de două ori taxa pe energie pentru curentul pe care îl stochezi și apoi îl dai înapoi în rețea. Nu este obligat să facă asta. Întreabă-ți furnizorul.";
   @override
   String get regelFeitTijdTitel =>
       "Ofertă cu prețuri în funcție de oră";
@@ -7493,7 +7513,7 @@ class StringsRo extends Strings {
   @override
   String get onleesbaarBackupTekst => 'Ai o copie de rezervă? Atunci pune-o înapoi.';
   @override
-  String get onleesbaarBackupKnop => 'Pune înapoi copia de rezervă';
+  String get onleesbaarBackupKnop => 'Restaurează copia de rezervă';
   @override
   String allesWissenBackupMap(String map) =>
       'Copiile tale de rezervă din dosarul „$map” rămân acolo. Le poți șterge tu.';
@@ -7750,7 +7770,7 @@ class StringsRo extends Strings {
       '$name: pornire mâine pe la $tijd.';
   @override
   String get prijsVanafKosten =>
-      'Se schimbă și costurile pentru energia trimisă în rețea? Modifică-le chiar tu în acea zi.';
+      'Se schimbă și costurile pentru energia livrată în rețea? Modifică-le chiar tu în acea zi.';
   // Fixer 32 (finding 76): the widget after "Klopt" on netting, as
   // Today's netting sentence says it (salderenZin): little, not "not".
   @override
@@ -7777,7 +7797,7 @@ class StringsRo extends Strings {
   @override
   String waaromWacht(String dag, String kwhDag, String kwhNu, String grens,
           {required bool isToday}) =>
-      "$dag un ciclu al unui aparat poate primi ${approxKwh(kwhDag)} de soare propriu, ${isToday ? 'azi' : 'mâine'} ${approxKwh(kwhNu)}. Aplicația spune „păstrează” doar dacă o zi următoare dă cu cel puțin $grens\u00A0kWh mai mult.";
+      "$dag un ciclu al unui aparat poate primi ${approxKwh(kwhDag)} de soare propriu, ${isToday ? 'azi' : 'mâine'} ${approxKwh(kwhNu)}. Aplicația spune „lasă aparatele” doar dacă o zi următoare dă cu cel puțin $grens\u00A0kWh mai mult.";
   @override
   String waaromWachtZonniger(String dag, String kwhDag, String kwhNu,
           {required bool isToday}) =>
@@ -8048,50 +8068,50 @@ class StringsRo extends Strings {
       "cât te costă sau cât îți aduce curentul livrat în rețea";
   @override
   String get contractKijkSoort =>
-      "un preț fix sau un preț pe oră";
+      "un preț fix sau un preț orar";
   // Round C2 (B1, 7 Dec 2026): the export part of the contract check.
   @override
   String get contractKijkTerugOpen =>
-      "Compară curentul trimis în rețea";
+      "Compară curentul livrat în rețea";
   @override
   String get terugVergelijkUitleg =>
-      "Cât ți-ar aduce curentul trimis în rețea cu altă ofertă? Introdu sumele unei oferte găsite de tine.";
+      "Cât ți-ar aduce curentul livrat în rețea cu altă ofertă? Introdu sumele unei oferte găsite de tine.";
   @override
   String terugVergelijkJouw(String vergoeding) =>
-      "Valoarea ta acum: $vergoeding pe kWh trimis.";
+      "Valoarea ta acum: $vergoeding pe kWh livrat.";
   @override
   String terugVergelijkJouwKosten(String kosten) =>
-      "Costurile tale acum: $kosten pe kWh trimis.";
+      "Costurile tale acum: $kosten pe kWh livrat.";
   @override
   String get terugVergelijkJouwVast =>
       "Costurile tale pe an (sumă fixă sau pe tranșă)";
   @override
   String get terugVergelijkVergoeding =>
-      "Valoarea ofertei pe kWh trimis";
+      "Valoarea ofertei pe kWh livrat";
   @override
   String get terugVergelijkKosten =>
-      "Costurile ofertei pe kWh trimis (niciunul: lasă gol)";
+      "Costurile ofertei pe kWh livrat (niciunul: lasă gol)";
   @override
   String get terugVergelijkVast =>
       "Costurile ofertei pe an, sumă fixă sau pe tranșă (niciunul: lasă gol)";
   @override
   String terugVergelijkAnder(String kwh, String bedrag) =>
-      "Dacă trimiți în rețea cât anul trecut (${withKwh(kwh)}), această ofertă îți aduce cu ${approx(bedrag)} mai mult pe an. Este o estimare.";
+      "Dacă livrezi în rețea cât anul trecut (${withKwh(kwh)}), această ofertă îți aduce cu ${approx(bedrag)} mai mult pe an. Este o estimare.";
   @override
   String terugVergelijkEigen(String kwh, String bedrag) =>
-      "Dacă trimiți în rețea cât anul trecut (${withKwh(kwh)}), contractul tău actual îți aduce cu ${approx(bedrag)} mai mult pe an. Este o estimare.";
+      "Dacă livrezi în rețea cât anul trecut (${withKwh(kwh)}), contractul tău actual îți aduce cu ${approx(bedrag)} mai mult pe an. Este o estimare.";
   @override
   String get terugVergelijkNodig =>
-      "Introdu valoarea ofertei și kWh trimiși în rețea anul trecut. Apoi aplicația compară.";
+      "Introdu valoarea ofertei și kWh livrați în rețea anul trecut. Apoi aplicația compară.";
   @override
   String get terugVergelijkEigenNodig =>
-      "Introdu mai întâi propria valoare pe kWh trimis. Apoi aplicația poate compara.";
+      "Introdu mai întâi propria valoare pe kWh livrat. Apoi aplicația poate compara.";
   @override
   String get terugVergelijkGrens =>
       "Așa calculăm: kWh de anul trecut înmulțiți cu valoarea minus costurile pe kWh, minus costurile pe an. Alte costuri și reduceri nu sunt incluse.";
   @override
   String get terugVergelijkUurprijs =>
-      "Pentru curentul trimis în rețea primești prețul orar. De aceea aplicația nu îl poate compara cu o valoare fixă.";
+      "Pentru curentul livrat în rețea primești prețul orar. De aceea aplicația nu îl poate compara cu o valoare fixă.";
   @override
   String get slimStekkerKopieer =>
       "Copiază orele pentru o priză inteligentă";
@@ -8283,7 +8303,7 @@ class StringsRo extends Strings {
       'Acest cod QR nu este un cod de conectare. Îndreaptă camera spre codul QR de pe celălalt telefon.';
   @override
   String get hNogSteedsOnleesbaar =>
-      'Tot nu se pot citi. Pune înapoi copia de rezervă sau configurează aplicația din nou.';
+      'Tot nu se pot citi. Restaurează copia de rezervă sau configurează aplicația din nou.';
   // Back-up koppelsleutels (kBackupSecrets).
   @override
   String get backupSleutelsTitel =>
@@ -8389,7 +8409,7 @@ class StringsRo extends Strings {
       "În acest fișier sunt cheile dispozitivelor tale, criptate. Ține fraza de acces la îndemână.";
   @override
   String get nieuweTelefoonSleutels =>
-      "Pune înapoi cheile dispozitivelor";
+      "Restaurează cheile dispozitivelor";
   @override
   String get huisMetingenDelenAan =>
       "Partajează măsurătorile mele cu cei din casă";

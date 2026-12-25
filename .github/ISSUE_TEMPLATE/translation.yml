@@ -1,0 +1,20 @@
+name: A text or translation reads badly
+description: Wrong, unclear or stiff wording, in any of the 23 languages.
+body:
+  - type: input
+    id: language
+    attributes:
+      label: Language
+    validations:
+      required: true
+  - type: textarea
+    id: now
+    attributes:
+      label: What does it say now, and where?
+    validations:
+      required: true
+  - type: textarea
+    id: better
+    attributes:
+      label: What would you say?
+      description: Short and plain, the way you would tell a neighbour.

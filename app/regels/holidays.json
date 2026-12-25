@@ -1015,6 +1015,587 @@
       },
       "review_by": "2027-11-01",
       "note": "§ 2: \"Følgende dager er helligdag: a. vanlige søndager b. nyttårsdag (1. januar) c. skjærtorsdag (siste torsdag før første påskedag) d. langfredag … e. første påskedag … f. annen påskedag … g. Kristi Himmelfartsdag (sjette torsdag etter første påskedag) h. første pinsedag … i. annen pinsedag … j. første juledag (25. desember) k. annen juledag (26. desember)\". 1 and 17 May are høytidsdager under another act, not helligdager: left out (a missing holiday counts as a working day, the safe side)."
+    },
+    {
+      "id": "pl",
+      "days": [
+        {
+          "fixed": [
+            1,
+            1
+          ]
+        },
+        {
+          "fixed": [
+            1,
+            6
+          ]
+        },
+        {
+          "easter": 0
+        },
+        {
+          "easter": 1
+        },
+        {
+          "fixed": [
+            5,
+            1
+          ]
+        },
+        {
+          "fixed": [
+            5,
+            3
+          ]
+        },
+        {
+          "easter": 49
+        },
+        {
+          "easter": 60
+        },
+        {
+          "fixed": [
+            8,
+            15
+          ]
+        },
+        {
+          "fixed": [
+            11,
+            1
+          ]
+        },
+        {
+          "fixed": [
+            11,
+            11
+          ]
+        },
+        {
+          "fixed": [
+            12,
+            24
+          ]
+        },
+        {
+          "fixed": [
+            12,
+            25
+          ]
+        },
+        {
+          "fixed": [
+            12,
+            26
+          ]
+        }
+      ],
+      "source": {
+        "official": true,
+        "name": "Ustawa z dnia 18 stycznia 1951 r. o dniach wolnych od pracy (tekst jednolity, Dz.U. 2025 poz. 296), art. 1",
+        "url": "https://api.sejm.gov.pl/eli/acts/DU/2025/296/text.pdf",
+        "checked": "2026-12-25"
+      },
+      "review_by": "2027-11-01",
+      "note": "Art. 1: 1 stycznia, 6 stycznia, both days of Easter, 1 maja, 3 maja, pierwszy dzień Zielonych Świątek (Whit Sunday, Easter + 49), Boże Ciało (Corpus Christi, Easter + 60), 15 sierpnia, 1 listopada, 11 listopada, 24 grudnia (added by the act of 6 December 2024), 25 and 26 grudnia; and Sundays. Not moved off the weekend."
+    },
+    {
+      "id": "us_pge_or",
+      "days": [
+        {
+          "fixed": [
+            1,
+            1
+          ]
+        },
+        {
+          "nth_weekday": [
+            5,
+            1,
+            -1
+          ]
+        },
+        {
+          "fixed": [
+            7,
+            4
+          ]
+        },
+        {
+          "nth_weekday": [
+            9,
+            1,
+            1
+          ]
+        },
+        {
+          "nth_weekday": [
+            11,
+            4,
+            4
+          ]
+        },
+        {
+          "fixed": [
+            12,
+            25
+          ]
+        },
+        {
+          "date": "2027-07-05"
+        },
+        {
+          "date": "2027-12-24"
+        },
+        {
+          "date": "2027-12-31"
+        }
+      ],
+      "source": {
+        "name": "Portland General Electric, Time of Day",
+        "url": "https://portlandgeneral.com/about/info/pricing-plans/time-of-day",
+        "checked": "2026-12-25"
+      },
+      "review_by": "2027-11-01",
+      "note": "New Year's Day, Memorial Day, Independence Day, Labor Day, Thanksgiving Day, Christmas Day. \"If a holiday falls on a Saturday, the preceding Friday will be designated the holiday. If a holiday falls on a Sunday, the following Monday will be designated the holiday.\" The moved days are single dates, for 2027 (31 December 2027 is New Year's Day 2028, a Saturday); add those of 2028 at the review."
+    },
+    {
+      "id": "us_aps",
+      "days": [
+        {
+          "fixed": [
+            1,
+            1
+          ]
+        },
+        {
+          "nth_weekday": [
+            1,
+            1,
+            3
+          ]
+        },
+        {
+          "nth_weekday": [
+            2,
+            1,
+            3
+          ]
+        },
+        {
+          "nth_weekday": [
+            5,
+            1,
+            -1
+          ]
+        },
+        {
+          "fixed": [
+            6,
+            19
+          ]
+        },
+        {
+          "fixed": [
+            7,
+            4
+          ]
+        },
+        {
+          "nth_weekday": [
+            9,
+            1,
+            1
+          ]
+        },
+        {
+          "nth_weekday": [
+            10,
+            1,
+            2
+          ]
+        },
+        {
+          "fixed": [
+            11,
+            11
+          ]
+        },
+        {
+          "nth_weekday": [
+            11,
+            4,
+            4
+          ]
+        },
+        {
+          "fixed": [
+            12,
+            24
+          ]
+        },
+        {
+          "fixed": [
+            12,
+            25
+          ]
+        },
+        {
+          "fixed": [
+            12,
+            31
+          ]
+        },
+        {
+          "date": "2027-06-18"
+        },
+        {
+          "date": "2027-07-05"
+        }
+      ],
+      "source": {
+        "name": "APS, Time-of-Use 4pm-7pm Weekdays",
+        "url": "https://www.aps.com/en/Residential/Service-Plans/Compare-Service-Plans/Time-of-Use-4pm-7pm-Weekdays",
+        "checked": "2026-12-25"
+      },
+      "review_by": "2027-11-01",
+      "note": "New Year's Day, Martin Luther King Jr. Day, Presidents Day, Farmworkers Day, Memorial Day, Juneteenth, Independence Day, Labor Day, Indigenous Peoples Day/Columbus Day, Veterans Day, Thanksgiving Day and Christmas Day. \"If a holiday falls on a Saturday, the Friday before will be off-peak. If it falls on a Sunday, the Monday after will be off-peak. In years when Christmas Eve and New Year's Eve fall on a weekday, they will also be off-peak holidays.\" The moved days are single dates, for 2027; add those of 2028 at the review. Farmworkers Day is left out: the page gives no date (a missing holiday counts as a working day, the safe side)."
+    },
+    {
+      "id": "us_smud",
+      "days": [
+        {
+          "fixed": [
+            1,
+            1
+          ]
+        },
+        {
+          "nth_weekday": [
+            1,
+            1,
+            3
+          ]
+        },
+        {
+          "nth_weekday": [
+            2,
+            1,
+            3
+          ]
+        },
+        {
+          "nth_weekday": [
+            5,
+            1,
+            -1
+          ]
+        },
+        {
+          "fixed": [
+            6,
+            19
+          ]
+        },
+        {
+          "fixed": [
+            7,
+            4
+          ]
+        },
+        {
+          "nth_weekday": [
+            9,
+            1,
+            1
+          ]
+        },
+        {
+          "nth_weekday": [
+            10,
+            1,
+            2
+          ]
+        },
+        {
+          "fixed": [
+            11,
+            11
+          ]
+        },
+        {
+          "nth_weekday": [
+            11,
+            4,
+            4
+          ]
+        },
+        {
+          "fixed": [
+            12,
+            25
+          ]
+        }
+      ],
+      "source": {
+        "name": "SMUD, Time-of-Day rate details and holidays",
+        "url": "https://www.smud.org/account/rates/residential-rates/time-of-day-5-8-p.m.-rate/time-of-day-rate-details-and-holidays",
+        "checked": "2026-12-25"
+      },
+      "review_by": "2027-11-01",
+      "note": "The page lists each day with its date or weekday. A dated holiday on a weekend is not moved: \"the 'observed' weekday will not receive the off-peak rate\"."
+    },
+    {
+      "id": "us_sdge",
+      "days": [
+        {
+          "fixed": [
+            1,
+            1
+          ]
+        },
+        {
+          "nth_weekday": [
+            2,
+            1,
+            3
+          ]
+        },
+        {
+          "nth_weekday": [
+            5,
+            1,
+            -1
+          ]
+        },
+        {
+          "fixed": [
+            7,
+            4
+          ]
+        },
+        {
+          "nth_weekday": [
+            9,
+            1,
+            1
+          ]
+        },
+        {
+          "fixed": [
+            11,
+            11
+          ]
+        },
+        {
+          "nth_weekday": [
+            11,
+            4,
+            4
+          ]
+        },
+        {
+          "fixed": [
+            12,
+            25
+          ]
+        }
+      ],
+      "source": {
+        "name": "SDG&E, Residential Pricing Plans",
+        "url": "https://www.sdge.com/residential/pricing-plans",
+        "checked": "2026-12-25"
+      },
+      "review_by": "2027-11-01",
+      "note": "\"Holidays: New Year's Day, President's Day, Memorial Day, Independence Day, Labor Day, Veterans Day, Thanksgiving Day and Christmas Day.\" The page does not say whether a holiday on a weekend moves, so none does (the safe side)."
+    },
+    {
+      "id": "us_xcel_co",
+      "days": [
+        {
+          "fixed": [
+            1,
+            1
+          ]
+        },
+        {
+          "nth_weekday": [
+            1,
+            1,
+            3
+          ]
+        },
+        {
+          "nth_weekday": [
+            2,
+            1,
+            3
+          ]
+        },
+        {
+          "nth_weekday": [
+            5,
+            1,
+            -1
+          ]
+        },
+        {
+          "fixed": [
+            6,
+            19
+          ]
+        },
+        {
+          "fixed": [
+            7,
+            4
+          ]
+        },
+        {
+          "nth_weekday": [
+            9,
+            1,
+            1
+          ]
+        },
+        {
+          "fixed": [
+            11,
+            11
+          ]
+        },
+        {
+          "nth_weekday": [
+            11,
+            4,
+            4
+          ]
+        },
+        {
+          "fixed": [
+            12,
+            25
+          ]
+        }
+      ],
+      "source": {
+        "name": "Public Service Company of Colorado, Electric Tariff (PUC No. 8), definition of Holiday",
+        "url": "https://www.xcelenergy.com/staticfiles/xe-responsive/Company/Rates%20&%20Regulations/Regulatory%20Filings/PSCo_Electric_Entire_Tariff.pdf",
+        "checked": "2026-12-25"
+      },
+      "review_by": "2027-11-01",
+      "note": "\"New Year's Day, Martin Luther King, Jr. Day, Presidents' Day, Memorial Day, Juneteenth, Independence Day, Labor Day, Frances Xavier Cabrini Day, Veterans Day, Thanksgiving Day, and Christmas Day.\" No rule for a holiday on a weekend, so none moves; Frances Xavier Cabrini Day is left out, the tariff gives no date for it (the safe side)."
+    },
+    {
+      "id": "jp_chubu",
+      "days": [
+        {
+          "fixed": [
+            1,
+            1
+          ]
+        },
+        {
+          "fixed": [
+            1,
+            2
+          ]
+        },
+        {
+          "fixed": [
+            1,
+            3
+          ]
+        },
+        {
+          "fixed": [
+            4,
+            30
+          ]
+        },
+        {
+          "fixed": [
+            5,
+            1
+          ]
+        },
+        {
+          "fixed": [
+            5,
+            2
+          ]
+        },
+        {
+          "fixed": [
+            12,
+            30
+          ]
+        },
+        {
+          "fixed": [
+            12,
+            31
+          ]
+        },
+        {
+          "date": "2027-01-11"
+        },
+        {
+          "date": "2027-02-11"
+        },
+        {
+          "date": "2027-02-23"
+        },
+        {
+          "date": "2027-03-21"
+        },
+        {
+          "date": "2027-03-22"
+        },
+        {
+          "date": "2027-04-29"
+        },
+        {
+          "date": "2027-05-03"
+        },
+        {
+          "date": "2027-05-04"
+        },
+        {
+          "date": "2027-05-05"
+        },
+        {
+          "date": "2027-07-19"
+        },
+        {
+          "date": "2027-08-11"
+        },
+        {
+          "date": "2027-09-20"
+        },
+        {
+          "date": "2027-09-23"
+        },
+        {
+          "date": "2027-10-11"
+        },
+        {
+          "date": "2027-11-03"
+        },
+        {
+          "date": "2027-11-23"
+        }
+      ],
+      "source": {
+        "official": true,
+        "name": "内閣府, 国民の祝日について (令和9年); 中部電力ミライズ, 休日等",
+        "url": "https://www8.cao.go.jp/chosei/shukujitsu/gaiyou.html",
+        "checked": "2026-12-25"
+      },
+      "review_by": "2027-11-01",
+      "note": "The national holidays of 2027 from the Cabinet Office; those of 2028 are published in February 2027. Chubu Electric Power Miraiz adds 2 and 3 January, 30 April, 1 and 2 May, 30 and 31 December (https://miraiz.chuden.co.jp/files/01/revision/2027/price_01.pdf, opened 25 December 2026)."
     }
   ]
 }

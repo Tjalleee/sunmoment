@@ -69,7 +69,7 @@ class StringsLt extends Strings {
       "Čia užmokestis už į tinklą atiduotą elektrą nurodytas jūsų pačių sutartyje su tiekėju. Įveskite jį prie savo kainų, ir programėlė parodys, kiek verta naudoti savo elektrą.";
   @override
   String get regelPiekNetbedrijf =>
-      "Dalis jūsų tinklo mokesčio priklauso nuo to, kiek elektros naudojate vienu metu. Kaip tai matuojama, sprendžia jūsų tinklo bendrovė. Daug didelių prietaisų vienu metu paprastai jį padidina.";
+      "Dalis jūsų tinklo mokesčio priklauso nuo to, kiek elektros naudojate vienu metu. Kaip tai matuojama, sprendžia jūsų tinklo operatorius. Daug didelių prietaisų vienu metu paprastai jį padidina.";
   @override
   String get regelPiekBlokken =>
       "Dalis jūsų tinklo mokesčio priklauso nuo sutartos galios kiekviename laiko bloke. Tai jūsų penkių didžiausių 15 minučių intervalų vidurkis kiekviename bloke, matuojant nuo spalio iki rugsėjo. Viršijus ją, už perviršį mokate papildomai. Daug didelių prietaisų vienu metu jį padidina. Galite paprašyti tinklo operatoriaus pakeisti sutartą galią.";
@@ -436,7 +436,7 @@ class StringsLt extends Strings {
   String get oudeRegelingUitleg => "Naujoms elektrinėms ji nebetaikoma. Įjunkite, jei jūsų elektrinei ji vis dar taikoma: tada programėlė į ją atsižvelgs.";
   @override
   String get oudeRegelingAlleenGeld =>
-      'Įjungta: programa nebeduoda patarimų apie pinigus, nes pagal šią tvarką paros metas sąskaitą keičia mažai. Saulės valandos lieka.';
+      'Įjungta: programėlė nebeduoda patarimų apie pinigus, nes pagal šią tvarką paros metas sąskaitą keičia mažai. Saulės valandos lieka.';
   @override
   String get land => 'Šalis';
   @override
@@ -547,7 +547,7 @@ class StringsLt extends Strings {
       'Susieti nepavyko. Patikrinkite interneto ryšį ir bandykite dar kartą.';
   @override
   String get huisGeenCodeOpKlembord =>
-      'Iškarpinėje nėra namų ūkio kodo. Nukopijuokite visą kodą ir įklijuokite dar kartą.';
+      'Iškarpinėje nėra namiškio kodo. Nukopijuokite visą kodą ir įklijuokite dar kartą.';
   @override
   String get huisBezigBijwerken =>
       'Atnaujinama…';
@@ -900,10 +900,10 @@ class StringsLt extends Strings {
   String get privacyBronnen => 'Privatumas ir šaltiniai';
   @override
   String get privacyTekst =>
-      'Paskyros nereikia, o programėlė mums nesiunčia nieko, ką galėtume perskaityti. Mus pasiekia tik atsiliepimo žinutė, kurią išsiunčiate patys.\n\nOrų prognozės jūsų telefonas prašo pats (orų tarnybų, pavyzdžiui, Vokietijos DWD, duomenys). Prognozė skirta jūsų vietai, o programėlė ją sujungia su jūsų saulės moduliais, stogu ir prietaisais. Visose šalyse programėlė pirmiausia klausia mūsų pačių orų failų Bunny.net (Europos įmonė). Kad jūsų vieta liktų privati, iš ten telefonas atsisiunčia didelio regiono orus. Iš jų telefonas pats išsirenka prognozę jūsų vietai, maždaug 10\u00A0km kvadratui. Taip niekas nesužino, kur gyvenate, o prognozė vis tiek vietinė. Jei iš mūsų orų failų nepavyksta, Android telefonas klausia Bright Sky. Tada programėlė siunčia jūsų vietą, suapvalintą iki maždaug 10\u00A0km ploto. Kaip ir per bet kurią interneto užklausą, orų tarnyba, kurios klausiama, mato jūsų IP adresą.\n\niPhone ar iPad įrenginyje programėlė orų prašo tik iš mūsų pačių orų failų Bunny.net, bet kurioje šalyje.\n\nBe susiejimo visi jūsų nustatymai lieka telefone. Jei susiejate namiškius, jūsų ciklai užšifruoti keliauja per mūsų nedidelį scenarijų Bunny.net; mes jų perskaityti negalime. Jei susiejate namiškius, užšifruoti keliauja ir jūsų namų nustatymai (pvz., vieta, stogas, prietaisai ir sutartis), kad namiškis galėtų juos perimti vienu mygtuku. Mes jų perskaityti negalime. Taip pat perduodama, kurį prietaisą šiandien pažymėjote kaip Jau padaryta. Tai niekada neskaičiuojama kaip sutaupymas.\n\nSu dinamine sutartimi telefonas iš Bunny.net taip pat atsisiunčia jūsų kainų zonos kainų failą. Australijoje (išskyrus Vakarų Australiją ir Šiaurės teritoriją) tai jūsų NEM regiono failas. Danijoje pasirinkus tinklo bendrovę, jis atsisiunčia ir jos tarifų failą. Jūsų vietovė nesiunčiama. Per kiekvieną užklausą, taip pat ir Android telefone, paslauga mato jūsų IP adresą, kaip ir bet kurioje svetainėje.';
+      'Paskyros nereikia, o programėlė mums nesiunčia nieko, ką galėtume perskaityti. Mus pasiekia tik atsiliepimo žinutė, kurią išsiunčiate patys.\n\nOrų prognozės jūsų telefonas prašo pats (orų tarnybų, pavyzdžiui, Vokietijos DWD, duomenys). Prognozė skirta jūsų vietai, o programėlė ją sujungia su jūsų saulės moduliais, stogu ir prietaisais. Visose šalyse programėlė pirmiausia klausia mūsų pačių orų failų Bunny.net (Europos įmonė). Kad jūsų vieta liktų privati, iš ten telefonas atsisiunčia didelio regiono orus. Iš jų telefonas pats išsirenka prognozę jūsų vietai, maždaug 10\u00A0km kvadratui. Taip niekas nesužino, kur gyvenate, o prognozė vis tiek vietinė. Jei iš mūsų orų failų nepavyksta, Android telefonas klausia Bright Sky. Tada programėlė siunčia jūsų vietą, suapvalintą iki maždaug 10\u00A0km ploto. Kaip ir per bet kurią interneto užklausą, orų tarnyba, kurios klausiama, mato jūsų IP adresą.\n\niPhone ar iPad įrenginyje programėlė orų prašo tik iš mūsų pačių orų failų Bunny.net, bet kurioje šalyje.\n\nBe susiejimo visi jūsų nustatymai lieka telefone. Jei susiejate namiškius, jūsų ciklai užšifruoti keliauja per mūsų nedidelį scenarijų Bunny.net; mes jų perskaityti negalime. Jei susiejate namiškius, užšifruoti keliauja ir jūsų namų nustatymai (pvz., vieta, stogas, prietaisai ir sutartis), kad namiškis galėtų juos perimti vienu mygtuku. Mes jų perskaityti negalime. Taip pat perduodama, kurį prietaisą šiandien pažymėjote kaip Jau padaryta. Tai niekada neskaičiuojama kaip sutaupymas.\n\nSu dinamine sutartimi telefonas iš Bunny.net taip pat atsisiunčia jūsų kainų zonos kainų failą. Australijoje (išskyrus Vakarų Australiją ir Šiaurės teritoriją) tai jūsų NEM regiono failas. Danijoje pasirinkus tinklo operatorių, jis atsisiunčia ir jo tarifų failą. Jūsų vietovė nesiunčiama. Per kiekvieną užklausą, taip pat ir Android telefone, paslauga mato jūsų IP adresą, kaip ir bet kurioje svetainėje.';
   @override
   String get privacyTekstKoppelen =>
-      "Jei prijungiate skaitiklį, keitiklį ar bateriją, jūsų telefonas juos nuskaito tik kol programėlė atidaryta: dažniausiai tiesiai jūsų „Wi-Fi“ tinkle, kelių prekių ženklų atveju per gamintojo paslaugą, su raktu, kurį ten susikuriate patys. Tas raktas siunčiamas tik tam gamintojui, ne mums. Jei susiejate ir namų ūkį, įrenginio adresas (be rakto) ir jo matavimai siunčiami užšifruoti.";
+      "Jei prijungiate skaitiklį, inverterį ar bateriją, jūsų telefonas juos nuskaito tik kol programėlė atidaryta: dažniausiai tiesiai jūsų „Wi-Fi“ tinkle, kelių prekių ženklų atveju per gamintojo paslaugą, su raktu, kurį ten susikuriate patys. Tas raktas siunčiamas tik tam gamintojui, ne mums. Jei susiejate ir namų ūkį, įrenginio adresas (be rakto) ir jo matavimai siunčiami užšifruoti.";
   @override
   String get privacyVerklaring => 'Visa privatumo politika';
   @override
@@ -1003,7 +1003,7 @@ class StringsLt extends Strings {
       "Šie susiejimai yra iš naujesnės programėlės versijos. Atnaujinkite programėlę, kad galėtumėte juos pakeisti.";
   @override
   String get koppelModbusWaarschuwing =>
-      "Perskaitykite tai prieš įjungdami Modbus. Modbus neturi slaptažodžio. Kai jis įjungtas, bet kuris jūsų namų tinklo įrenginys, taip pat svečio ar užkrėstas įrenginys, gali nuskaityti jūsų inverterį, o daugelio modelių atveju ir pakeisti nustatymus. Pasirinkite „tik skaitymas“, jei jūsų įrenginys tai turi. Neatidarykite maršrutizatoriuje jokio prievado į šį įrenginį. Jei įkrovimo stotelė ar energijos valdiklis jau naudoja Modbus, pirmiausia paklauskite savo montuotojo. Kai nebenaudosite ryšio, vėl išjunkite Modbus: atjungimas SunMoment programėlėje to nepadaro. Abejojate? Palikite jį išjungtą; programėlė veikia ir be ryšio.";
+      "Perskaitykite tai prieš įjungdami Modbus. Modbus neturi slaptažodžio. Kai jis įjungtas, bet kuris jūsų namų tinklo įrenginys, taip pat svečio ar užkrėstas įrenginys, gali nuskaityti jūsų inverterį, o daugelio modelių atveju ir pakeisti nustatymus. Pasirinkite „tik skaitymas“, jei jūsų įrenginys tai turi. Neatidarykite maršrutizatoriuje jokio prievado į šį įrenginį. Jei įkroviklis ar energijos valdiklis jau naudoja Modbus, pirmiausia paklauskite savo montuotojo. Kai nebenaudosite ryšio, vėl išjunkite Modbus: atjungimas SunMoment programėlėje to nepadaro. Abejojate? Palikite jį išjungtą; programėlė veikia ir be ryšio.";
   @override
   String get koppelModbusZelfAan =>
       "Įjungsiu savarankiškai";
@@ -1120,7 +1120,9 @@ class StringsLt extends Strings {
   // end c5pkg3
   // c5pkg2 (concurrentie p2)
   @override
-  String grootVraag({required bool boiler}) => boiler
+  String grootVraag({required bool boiler, bool panels = true}) => boiler && !panels
+      ? 'Ar namie kraunate elektromobilį, ar turite vandens šildytuvą? Jie naudoja daug elektros. Tada programėlė pasakys ir jiems pigiausias valandas.'
+      : boiler
       ? 'Ar namie kraunate elektromobilį, ar turite vandens šildytuvą? Jie naudoja daug elektros. Tada programėlė juos irgi suplanuoja pagal jūsų saulę.'
       : 'Ar namie kraunate elektromobilį? Tada programėlė pasakys ir tai, kada įkrauti pigiausia.';
   @override
@@ -1769,10 +1771,16 @@ class StringsLt extends Strings {
       "IoTaWatt programoje pavadinkite tinklo jungties seriją Grid, o modulių seriją Solar. Prie Grid įjunkite „Allow negative values“, kad programėlė matytų, kada atiduodate energiją į tinklą. Ar jūsų IoTaWatt turi slaptažodį? Tada programėlė kol kas negali jo nuskaityti. Slaptažodį palikite.";
   @override
   String get koppelStapEchonet =>
-      "Įveskite čia savo HEMS valdiklio, namų baterijos arba keitiklio IP adresą; jį rasite savo maršruto parinktuve. Programėlė per ECHONET Lite klausia, ką dabar daro jūsų moduliai, namų baterija ir skaitiklis. Ji nieko nevaldo.";
+      "Įveskite čia savo HEMS valdiklio, namų baterijos arba inverterio IP adresą; jį rasite savo maršruto parinktuve. Programėlė per ECHONET Lite klausia, ką dabar daro jūsų moduliai, namų baterija ir skaitiklis. Ji nieko nevaldo.";
   @override
   String get koppelStapAmsReader =>
       "Suteikite savo AMS reader pastovų adresą savo maršruto parinktuve ir įveskite čia tą IP adresą. Programėlė galią skaito tiesiai iš skaitytuvo, be debesies. Skaitytuvo slaptažodis gali likti įjungtas.";
+  @override
+  String get koppelShellyKanalen =>
+      "Sudėti visus kanalus";
+  @override
+  String get koppelShellyKanalenHulp =>
+      "Jūsų „Shelly“ turi kelis kanalus. Ar jie kartu matuoja visą namą? Įjunkite. Ar kuris nors kanalas matuoja tik modulius arba vieną prietaisą? Palikite išjungtą.";
   @override
   String get koppelTekenOm =>
       "Sukeisti pliusą ir minusą";
@@ -2210,7 +2218,7 @@ class StringsLt extends Strings {
       "SunEnergyXT programėlėje įjunkite savo baterijos vietinį režimą. Čia įveskite savo baterijos IP adresą; jį rasite SunEnergyXT programėlėje. Programėlė tik klausosi ir baterijai nieko nesiunčia. Patikra gali trukti iki 11 sekundžių. Kol vietinis režimas įjungtas, SunEnergyXT programėlė negali valdyti baterijos, o strategijos keitimai per debesį užblokuoti. Norėdami tai atšaukti, vėl išjunkite vietinį režimą.";
   @override
   String get koppelLoginFout =>
-      "Įrenginys nepriima slaptažodžio ar prieigos rakto. Patikrinkite jį, įveskite iš naujo ir bakstelėkite Tikrinti.";
+      "Įrenginys nepriima slaptažodžio ar žetono. Patikrinkite jį, įveskite iš naujo ir bakstelėkite Tikrinti.";
   @override
   String get koppelFritzGeblokkeerd =>
       "Po neteisingo slaptažodžio jūsų FRITZ!Box kurį laiką blokuoja prisijungimą. Palaukite kelias minutes, patikrinkite slaptažodį ir bakstelėkite Tikrinti.";
@@ -2372,7 +2380,7 @@ class StringsLt extends Strings {
       "Šis gamintojas dar neveikia „iPhone“. Čia programėlė jo neskaito.";
   @override
   String get koppelIntroCloud =>
-      "Prijunkite skaitiklį, inverterį, bateriją, įkrovimo stotelę ar šilumos siurblį. Tada programėlė parodys, kiek iš tikrųjų gaminate ir naudojate dabar. Programėlė tik skaito: daugumą gamintojų jūsų pačių wifi tinkle, kelis per internetą su jūsų pačių raktu.";
+      "Prijunkite skaitiklį, inverterį, bateriją, įkroviklį ar šilumos siurblį. Tada programėlė parodys, kiek iš tikrųjų gaminate ir naudojate dabar. Programėlė tik skaito: daugumą gamintojų jūsų pačių wifi tinkle, kelis per internetą su jūsų pačių raktu.";
   @override
   String get koppelProefUitlegCloud =>
       "Nauja: programėlė tik skaito, jūsų pačių wifi tinkle arba per internetą su jūsų pačių raktu. Bandymo ataskaita mums padeda.";
@@ -2561,7 +2569,7 @@ class StringsLt extends Strings {
       'Šis įrenginys prašo slaptažodžio. Programėlė neprisijungia, todėl kol kas negali jo nuskaityti.';
   @override
   String get amKoppelWachtwoordInvullen =>
-      'Šis įrenginys prašo slaptažodžio ar prieigos rakto. Įveskite jį žemiau ir dar kartą bakstelėkite Tikrinti.';
+      'Šis įrenginys prašo slaptažodžio ar žetono. Įveskite jį žemiau ir dar kartą bakstelėkite Tikrinti.';
   @override
   String get amKoppelBezet =>
       'Įrenginys atsako, bet dabar jį jau skaito kitos programėlės. Pabandykite po minutės.';
@@ -4364,6 +4372,9 @@ class StringsLt extends Strings {
       "Jūsų nėra namie";
   // r4-m2 (review 4, owner 9 Nov, #35, #43)
   @override
+  String get wegWidgetMorgen =>
+      "Rytoj jūsų nebus namie";
+  @override
   String get dakPlatLiggend =>
       'Gulintys plokščiai (${approx('0–5°')})';
   @override
@@ -4766,6 +4777,9 @@ class StringsLt extends Strings {
       kwh == null
           ? 'Automobilis: kraukite nuo $from iki $to. Tada elektra pigiausia.'
           : 'Automobilis: kraukite nuo $from iki $to ($kwh\u00A0kWh). Tada elektra pigiausia.';
+  @override
+  String autoGoedkoopTeKort(String from, String to, String kwh) =>
+      'Automobilis: kraukite nuo $from iki $to ($kwh\u00A0kWh). Vien pigių valandų tam nepakanka.';
   @override
   String autoTeKort(String from, String to, String kwh) =>
       'Automobilis: iki $to nespėsite įkrauti $kwh\u00A0kWh. Kraukite nuo $from iki $to.';
@@ -6422,8 +6436,8 @@ class StringsLt extends Strings {
             ),
             // Weetjes editor for Germany, research of 27 November 2026.
             (
-              'Jokio PVM saulės moduliams ir akumuliatoriui',
-              'Už saulės modulius ant namo ar šalia jo PVM nemokate. Tas pats galioja keitikliui, montavimui ir namų akumuliatoriui.',
+              'Jokio PVM saulės moduliams ir baterijai',
+              'Už saulės modulius ant namo ar šalia jo PVM nemokate. Tas pats galioja inverteriui, montavimui ir namų baterijai.',
             ),
             (
               'Nuoma ar butas: galite prašyti balkono modulių',
@@ -6542,7 +6556,7 @@ class StringsLt extends Strings {
             ),
             (
               'Nuo 2027 m.: bus skaičiuojama didžiausia jūsų 15 minučių galia',
-              'Nuo 2027 m. tinklo operatorius skaičiuos ir pagal didžiausią jūsų mėnesio 15 minučių galią. Kada tai prasidės, priklauso nuo tinklo teritorijos. Vėliausiai nuo 2028 m. liepos 1 d. tai galios visiems. Didelius prietaisus junkite vieną po kito: taip pikas liks mažas.',
+              'Nuo 2027 m. tinklo operatorius skaičiuos ir pagal didžiausią jūsų mėnesio 15 minučių galią. Kada tai prasidės, priklauso nuo tinklo teritorijos. Ne vėliau kaip nuo 2028 m. liepos 1 d. tai galios visiems. Didelius prietaisus junkite vieną po kito: taip pikas liks mažas.',
             ),
           ],
         Country.ch => const [
@@ -6589,7 +6603,7 @@ class StringsLt extends Strings {
             ),
             (
               "Vienkartinė išmoka nuo 2 kW",
-              "Pronovo vienkartinė išmoka skiriama tik ne mažesnėms kaip 2 kW elektrinėms nuolatinėje vietoje. Mažas į kištukinį lizdą jungiamas modulis jos negauna.",
+              "Pronovo vienkartinė išmoka skiriama tik ne mažesnėms kaip 2 kW elektrinėms nuolatinėje vietoje. Mažas balkoninis modulis jos negauna.",
             ),
             (
               "2027 m.: energija ir tinklas kainuoja beveik vienodai",
@@ -6613,7 +6627,7 @@ class StringsLt extends Strings {
             ),
             (
               "Balandį saulės elektra buvo verta tik 2,3 Rp",
-              "2026 m. balandį saulės elektra rinkoje vidutiniškai buvo verta tik 2,3 Rp už kWh (be PVM). Elektra iš tinklo kainuoja daugiau nei dešimt kartų brangiau. Tad pavasarį naudoti pačiam ypač apsimoka.",
+              "2026 m. balandį saulės elektra rinkoje vidutiniškai buvo verta tik 2,3 Rp už kWh (be PVM). Elektra iš tinklo yra daugiau nei dešimt kartų brangesnė. Tad pavasarį naudoti pačiam ypač apsimoka.",
             ),
             (
               "Pažiūrėkite, kiek saulės gauna jūsų stogas",
@@ -6655,7 +6669,7 @@ class StringsLt extends Strings {
             ),
             (
               'Kitas tarifas? Tik nuo sausio 1 d. arba liepos 1 d.',
-              'LKW tarifą galite keisti tik nuo sausio 1 d. arba liepos 1 d. Praneškite prieš du mėnesius: liepos 1 d. – vėliausiai iki balandžio pabaigos.',
+              'LKW tarifą galite keisti tik nuo sausio 1 d. arba liepos 1 d. Praneškite prieš du mėnesius: liepos 1 d. – ne vėliau kaip iki balandžio pabaigos.',
             ),
             (
               'Saulės moduliai: valstybė duoda 650 CHF už kWp',
@@ -6703,11 +6717,11 @@ class StringsLt extends Strings {
             ),
             (
               'Klimabonus iškart iš sąskaitos',
-              'Nuo 2027 m. sausio 1 d. Klimabonus paramą naujiems saulės moduliams, su akumuliatoriumi ar be jo, galima atimti iškart iš sąskaitos. Įmonė turi visą sumą jums perduoti kaip nuolaidą.',
+              'Nuo 2027 m. sausio 1 d. Klimabonus paramą naujiems saulės moduliams, su baterija ar be jos, galima atimti iškart iš sąskaitos. Įmonė turi visą sumą jums perduoti kaip nuolaidą.',
             ),
             (
-              'Namų akumuliatorius: iki 2\u00A0250 eurų Klimabonus',
-              'Už namų akumuliatorių prie saulės modulių gaunate Klimabonus paramą. Akumuliatorius turi būti bent 2 kWh; nuo 9 kWh gaunate didžiausią sumą – 2\u00A0250 eurų.',
+              'Namų baterija: iki 2\u00A0250 eurų Klimabonus',
+              'Už namų bateriją prie saulės modulių gaunate Klimabonus paramą. Baterija turi būti bent 2 kWh; nuo 9 kWh gaunate didžiausią sumą – 2\u00A0250 eurų.',
             ),
             (
               'Šilumos siurblys: didesnė parama iki 2027 m. birželio 30 d.',
@@ -6777,7 +6791,7 @@ class StringsLt extends Strings {
             ),
             (
               'Džiovyklė su šilumos siurbliu? Patikrinkite atšaukimą',
-              'Londono ugniagesiai prašo nebenaudoti tam tikrų džiovyklių su šilumos siurbliu. Markės: Haier, Hoover, Candy, Caple, Baumatic, Iberna, Lamona ir Montpellier. Patikrinkite savo džiovyklę ir leiskite ją pataisyti.',
+              'Londono ugniagesiai prašo nebenaudoti tam tikrų džiovyklių su šilumos siurbliu. Markės: Haier, Hoover, Candy, Caple, Baumatic, Iberna, Lamona ir Montpellier. Patikrinkite savo džiovyklę ir atiduokite ją pataisyti.',
             ),
             // GB weetjes editor (27 November 2026): ten sourced facts,
             // see weetjes_bronnen.dart.
@@ -6802,7 +6816,7 @@ class StringsLt extends Strings {
               'Pagal įstatymą naujos skalbyklės, skalbyklės-džiovyklės ar indaplovės atidėto paleidimo negalima nustatyti daugiau nei dienai į priekį. Taigi nustatykite jį ne anksčiau kaip dieną prieš saulėtas valandas.',
             ),
             (
-              'Kištukiniai saulės moduliai Anglijoje: ne ant medžio',
+              'Balkoniniai saulės moduliai Anglijoje: ne ant medžio',
               'Be statybos leidimo kištukinio saulės rinkinio Anglijoje negalima tvirtinti prie medinės sienos, balkono, tvoros ar vartų arba prie medinės apdailos. Rinkitės vietą, kuri nėra medinė.',
             ),
             (
@@ -6829,7 +6843,7 @@ class StringsLt extends Strings {
             ),
             (
               'Naujoms elektrinėms saulės premijos nebėra',
-              'Nuo 2026 m. birželio 5 d. naujos elektrinės nebegauna „prime à l\'autoconsommation“, o atlygis už atiduotą elektrą sumažėjo iki 0,011 € už kWh. Senesnės sutartys savo tarifą išlaiko 20 metų.',
+              'Nuo 2026 m. birželio 5 d. naujos elektrinės nebegauna „prime à l’autoconsommation“, o atlygis už atiduotą elektrą sumažėjo iki 0,011 € už kWh. Senesnės sutartys savo tarifą išlaiko 20 metų.',
             ),
             (
               'Pigios valandos keliasi į popietę',
@@ -6845,7 +6859,7 @@ class StringsLt extends Strings {
             ),
             (
               'Džiovyklę įjunkite tik tada, kai esate namie',
-              'Ugniagesiai pataria neįjungti džiovyklės, kai išeinate ar miegate. Po kiekvieno naudojimo išvalykite pūkų filtrą. Kiekvienuose namuose turi būti dūmų detektorius.',
+              'Vienas ugniagesys pataria neįjungti džiovyklės, kai išeinate ar miegate. Po kiekvieno naudojimo išvalykite pūkų filtrą. Kiekvienuose namuose turi būti dūmų detektorius.',
             ),
             // French weetjes editor (research of 27 November 2026).
             (
@@ -6944,7 +6958,7 @@ class StringsLt extends Strings {
               'Paprastai saulė birželį šviečia apie 227 valandas, o gruodį tik apie 43 valandas (DMI, 1991–2020). Žiemą moduliai pagamina daug mažiau elektros.',
             ),
             (
-              'Plokštės veikia ir be matomos saulės',
+              'Moduliai veikia ir be matomos saulės',
               'Danija nėra šalis su daugiausia saulėtų valandų. Vis dėlto saulės energija ten veikia gerai, sako Energistyrelsen: saulė neturi būti matoma, kad moduliai gamintų elektrą.',
             ),
             (
@@ -6964,8 +6978,8 @@ class StringsLt extends Strings {
               'Įprastas Danijos lizdas ilgai atlaiko tik 6\u00A0A, sako Sikkerhedsstyrelsen. Geriau: įkrovimo grandinė su savo nuotėkio srovės jungikliu, kurią įrengia atestuotas elektrikas (Bolius).',
             ),
             (
-              'Lengvata už plokščių ar šilumos siurblio montavimą',
-              'Darbo užmokestis už saulės plokščių (ir su baterija) ar šilumos siurblio montavimą įskaičiuojamas į håndværkerfradrag: iki 9200\u00A0kr. asmeniui 2027 m. (9000\u00A0kr. 2026 m.). Medžiagos neįskaičiuojamos; nemokėkite grynaisiais.',
+              'Lengvata už modulių ar šilumos siurblio montavimą',
+              'Darbo užmokestis už saulės modulių (ir su baterija) ar šilumos siurblio montavimą įskaičiuojamas į håndværkerfradrag: iki 9200\u00A0kr. asmeniui 2027 m. (9000\u00A0kr. 2026 m.). Medžiagos neįskaičiuojamos; nemokėkite grynaisiais.',
             ),
             (
               'Saulės elektros pardavimas: be mokesčių iki 7000\u00A0kr.',
@@ -7008,8 +7022,8 @@ class StringsLt extends Strings {
               'Akimirka, kai saulė aukščiausiai, vadinama saulės vidurdieniu. Per metus ji slenka, todėl ne kasdien būna tuo pačiu laikrodžio laiku.',
             ),
             (
-              'Saulės baterijos mėgsta šaltį',
-              'Saulės elementai paprastai geriausiai veikia esant žemai temperatūrai. Saulėta ir vėsi diena jūsų baterijoms tinka.',
+              'Saulės moduliai mėgsta šaltį',
+              'Saulės elementai paprastai geriausiai veikia esant žemai temperatūrai. Saulėta ir vėsi diena jūsų moduliams tinka.',
             ),
             (
               'Skalbimas: didžioji energijos dalis šildo vandenį',
@@ -7025,7 +7039,7 @@ class StringsLt extends Strings {
             ),
             (
               'Pirmasis praktiškas saulės elementas – 1954 m.',
-              'Bell Telephone mokslininkai JAV 1954 m. sukūrė pirmąjį tikrai naudingą saulės elementą. Jūsų baterijos remiasi juo.',
+              'Bell Telephone mokslininkai JAV 1954 m. sukūrė pirmąjį tikrai naudingą saulės elementą. Jūsų moduliai remiasi juo.',
             ),
             (
               '2025 m. saulė aplenkė vėją',
@@ -7037,7 +7051,7 @@ class StringsLt extends Strings {
             ),
             (
               'Ispanija: visas savaitgalis – pigus laikas',
-              'Pagal Ispanijos tarifą 2.0TD šeštadienis, sekmadienis ir nacionalinės šventės visą dieną yra pigus laikas. Darbo dienomis elektra brangiausia nuo 10:00 iki 14:00 ir nuo 18:00 iki 22:00 (Seutoje ir Melilijoje valanda vėliau).',
+              'Pagal Ispanijos tarifą 2.0TD šeštadienis, sekmadienis ir nacionalinės šventės, kurių data nekinta, visą dieną yra pigus laikas. Darbo dienomis elektra brangiausia nuo 10:00 iki 14:00 ir nuo 18:00 iki 22:00 (Seutoje ir Melilijoje valanda vėliau).',
             ),
             (
               'Ontarijas: labai pigi elektra naktį',
@@ -7045,11 +7059,11 @@ class StringsLt extends Strings {
             ),
             (
               'JAV: mokesčių lengvatos saulės moduliams nebėra',
-              'JAV federalinė 30\u00A0% mokesčių lengvata netaikoma saulės moduliams ar namų akumuliatoriams, pradėtiems naudoti po 2025 m. gruodžio 31 d.',
+              'JAV federalinė 30\u00A0% mokesčių lengvata netaikoma saulės moduliams ar namų baterijoms, pradėtiems naudoti po 2025 m. gruodžio 31 d.',
             ),
             (
               'Visiškas Saulės užtemimas 2027 m. rugpjūčio 2 d.',
-              '2027 m. rugpjūčio 2 d. saulė iki 6 minučių ir 23 sekundžių bus visai uždengta, be kita ko, Maroke, Ispanijoje, Egipte ir Saudo Arabijoje. Jūsų baterijos tuomet kurį laiką gamins daug mažiau.',
+              '2027 m. rugpjūčio 2 d. saulė iki 6 minučių ir 23 sekundžių bus visai uždengta, be kita ko, Maroke, Ispanijoje, Egipte ir Saudo Arabijoje. Jūsų moduliai tuomet kurį laiką gamins daug mažiau.',
             ),
           ],
       };
@@ -7292,13 +7306,19 @@ class StringsLt extends Strings {
       "Mažiausias atlygis už atiduotą elektrą";
   @override
   String get regelFeitMinimum =>
-      "Ar turite vieną tiekėją ir pirkimui, ir atidavimui į tinklą, bei įprastą namų prijungimą? Tada už atiduotą elektrą gaunate bent pusę sutartos elektros kainos. Ši taisyklė galioja iki 2030 m.";
+      "Ar turite vieną tiekėją ir pirkimui, ir atidavimui į tinklą, bei įprastą namų prijungimą? Tada už atiduotą elektrą gaunate bent pusę sutartos elektros kainos (be energijos mokesčio ir PVM). Ši taisyklė galioja 2027, 2028 ir 2029 m.";
   @override
   String get regelFeitKostenTitel =>
       "Atidavimo į tinklą mokesčiai";
   @override
   String get regelFeitKosten =>
       "Ar tiekėjas ima mokestį už elektrą, kurią atiduodate į tinklą? Nuo 2027 m. šie mokesčiai sąskaitoje nurodomi už kWh. Kaip tiekėjas juos apskaičiuoja, parašyta jūsų sutartyje.";
+  @override
+  String get regelFeitBatterijTitel =>
+      "Dvigubas energijos mokestis su namų baterija";
+  @override
+  String get regelFeitBatterij =>
+      "Ar turite namų bateriją? Nuo 2027 m. tiekėjas gali padaryti taip, kad energijos mokesčio nemokėtumėte du kartus už elektrą, kurią sukaupiate ir vėl atiduodate į tinklą. Jis neprivalo to daryti. Paklauskite savo tiekėjo.";
   @override
   String get regelFeitTijdTitel =>
       "Planas su kainomis pagal valandą";
@@ -7328,7 +7348,7 @@ class StringsLt extends Strings {
       "Tinklo mokestis pagal valandą";
   @override
   String get regelFeitNettariefTijd =>
-      "Su šilumos siurbliu, įkrovimo stotele ar namų baterija, kuriuos tinklo operatorius gali valdyti (§ 14a), ir išmaniuoju skaitikliu galite pasirinkti tinklo mokestį, kuris keičiasi pagal paros laiką. Tinklo operatorius valandas nustato kasmet.";
+      "Su šilumos siurbliu, įkrovikliu ar namų baterija, kuriuos tinklo operatorius gali valdyti (§ 14a), ir išmaniuoju skaitikliu galite pasirinkti tinklo mokestį, kuris keičiasi pagal paros laiką. Tinklo operatorius valandas nustato kasmet.";
   @override
   String get regelFeitExportVastTitel =>
       "Devynerius metus šiek tiek daugiau už patiektą elektrą";
@@ -7611,7 +7631,7 @@ class StringsLt extends Strings {
       'Ypatingos valandos, tik šiandien';
   @override
   String get specialUitleg =>
-      'Ar elektros tiekėjas ar skirstomųjų tinklų operatorius atsiuntė žinutę apie šiandien? Įrašykite valandas čia. Programėlė šiandien planuos aplink jas. Rytoj jų nebeliks.';
+      'Ar elektros tiekėjas ar tinklo operatorius atsiuntė žinutę apie šiandien? Įrašykite valandas čia. Programėlė šiandien planuos aplink jas. Rytoj jų nebeliks.';
   @override
   String get specialLieverNiet =>
       'Tada geriau nenaudoti elektros';
@@ -7983,7 +8003,7 @@ class StringsLt extends Strings {
       "Tai maždaug $lo–$hi\u00A0% jūsų baterijos.";
   @override
   String get accuNetPiek =>
-      "Kraukite lėtai, paskirstę per tas valandas, ne visa galia: tada įkrovimas nesukurs naujos mėnesio smailės.";
+      "Kraukite lėtai, paskirstę per tas valandas, ne visa galia: tada įkrovimas nesukurs naujo mėnesio piko.";
   @override
   String get accuNetGrens =>
       "Įkraukite lėtai, paskirstę per tas valandas, ne visa galia: tada jūsų namai kartu su automobiliu ir kitais prietaisais lengviau neviršys jūsų pačių ribos.";
@@ -8132,10 +8152,10 @@ class StringsLt extends Strings {
       "Modulių skaičius yra apytikslis: nustatymo metu jo dar nežinojote.";
   @override
   String get accuStandHuisUitleg =>
-      "Pažiūrėkite savo baterijos ar keitiklio programėlėje. Įveskite ten rodomą procentą.";
+      "Pažiūrėkite savo baterijos ar inverterio programėlėje. Įveskite ten rodomą procentą.";
   @override
   String get allInZonderNettarief =>
-      "Prie to dar prisideda jūsų tinklo bendrovės tarifas. Programėlė jį įskaičiuoja.";
+      "Prie to dar prisideda jūsų tinklo operatoriaus tarifas. Programėlė jį įskaičiuoja.";
   @override
   String frAchtUren(String duur) =>
       "Prancūzijoje skaitiklis su pigiomis valandomis turi 8 pigias valandas per parą. Jūs įvedėte $duur. Gal trūksta bloko, pavyzdžiui, po pietų?";
@@ -8407,7 +8427,7 @@ class StringsLt extends Strings {
       "Bendra galia";
   @override
   String get iKwpUitleg =>
-      "Nurodyta pasiūlyme arba keitiklio programėlėje. Programėlė apskaičiuos modulių skaičių.";
+      "Nurodyta pasiūlyme arba inverterio programėlėje. Programėlė apskaičiuos modulių skaičių.";
   @override
   String get iKwpEenheid => 'kWp';
   @override

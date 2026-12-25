@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="widget_description">Nejslunečnější nebo nejlevnější hodiny dneška a zítřka a co tehdy zapnout.</string>
+    <string name="widget_description">Nejslunečnější nebo nejlevnější hodiny dneška a zítřka a co v nich zapnout.</string>
     <string name="widget_open_app">Otevřít SunMoment</string>
     <!-- V3: the Quick Settings tile (QuickTileService.kt). -->
     <string name="quick_tile_label">Kdy zapnout?</string>

@@ -18,15 +18,16 @@ void main() {
       expect(r.high, 0.12);
       expect(r.currency, 'EUR');
       expect(r.meta.sourceUrl, startsWith('https://meco.gouvernement.lu/'));
-      expect(r.meta.checked, '2026-12-24');
+      expect(r.meta.checked, '2026-12-25');
       expect(savingsRuleAt('LU', '2027-06-30'), isNotNull);
       expect(r.meta.validUntil, '2027-12-31');
     });
 
-    test('Hawaii: still no 2027 export rates, no amount from 2027', () {
+    test('Hawaii: the tariff sheet rates run to April 2027', () {
       final r = savingsRules.firstWhere((r) => r.meta.id == 'gap-us-hi');
-      expect(r.meta.checked, '2026-12-24');
-      expect(savingsRuleAt('US-HI', '2027-01-01'), isNull);
+      expect(r.meta.sourceUrl, endsWith('/hawaiian_electric_rules/32.pdf'));
+      expect(savingsRuleAt('US-HI', '2027-01-01'), isNotNull);
+      expect(savingsRuleAt('US-HI', '2027-04-01'), isNull);
     });
 
     test('tariffs without 2027 prices: checked, prices end, hours stay', () {

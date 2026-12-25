@@ -41,7 +41,7 @@ void main() {
     final uri = Uri.parse(rekenregelsUrl);
     expect(uri.scheme, 'https');
     expect(uri.host, 'github.com');
-    expect(uri.path, endsWith('/sunmoment-rekenregels'));
+    expect(uri.path, endsWith('/sunmoment/tree/main/app/lib/core'));
   });
 
   test('every language names it, in its own words', () {

@@ -436,7 +436,8 @@ void main() {
             reason: '$file: the same sign twice');
         // Not a text of signs: fewer than one per three paragraphs
         // would be nicer, but never more than one per paragraph.
-        expect(used.length, lessThanOrEqualTo(14), reason: file);
+        // Fifteen since 25 Dec 2026: the paragraph on a linked meter.
+        expect(used.length, lessThanOrEqualTo(15), reason: file);
       }
     });
 

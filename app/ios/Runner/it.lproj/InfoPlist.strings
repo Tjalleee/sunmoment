@@ -9,7 +9,7 @@
 /* App Store launch audit (23 November 2026): "Save Image" in the share
    sheet of a picture (AppDelegate.swift, shareImage). Add-only.
    Fixer 95 (2026-11): added; native check before release. */
-"NSPhotoLibraryAddUsageDescription" = "Per salvare nelle tue foto un'immagine che condividi da SunMoment. SunMoment non legge le tue foto.";
+"NSPhotoLibraryAddUsageDescription" = "Per salvare nelle tue foto un’immagine che condividi da SunMoment. SunMoment non legge le tue foto.";
 
 /* KOPPEL-1, added by tool/ios_koppelen.py --apply. */
-"NSLocalNetworkUsageDescription" = "SunMoment legge il contatore, l’inverter, la batteria o la wallbox nel tuo wifi, solo se colleghi il dispositivo.";
+"NSLocalNetworkUsageDescription" = "SunMoment legge il contatore, l’inverter, la batteria o la wallbox nella tua rete Wi-Fi, solo se colleghi il dispositivo.";

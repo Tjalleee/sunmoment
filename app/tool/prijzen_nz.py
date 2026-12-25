@@ -235,13 +235,27 @@ def fetch(now: dt.datetime) -> list[str]:
     year's in the first days of January)."""
     year = now.astimezone(NZ).year
     zips: list[str] = []
+    last: Exception | None = None
     for y in (year, year - 1):
-        zips = listing(_get(f"{BASE}{PRSL_DIR}{y}").decode("utf-8", errors="replace"))
+        try:
+            zips = listing(_get(f"{BASE}{PRSL_DIR}{y}").decode("utf-8", errors="replace"))
+        except Exception as e:  # noqa: BLE001 - a new year's page may not be there yet
+            last = e
         if zips:
             break
     if not zips:
-        raise RuntimeError("geen PRSL-bestanden gevonden")
-    return csvs_of(_get(BASE + zips[-1]))
+        raise last or RuntimeError("geen PRSL-bestanden gevonden")
+    # The newest zip, or the one before when it cannot be read (still being
+    # written); build() refuses runs that are too old.
+    for path in reversed(zips[-2:]):
+        try:
+            return csvs_of(_get(BASE + path))
+        except Exception as e:  # noqa: BLE001 - logged, the day before is tried
+            last = e
+            print(f"::warning::{path.rsplit('/', 1)[-1]} niet te lezen: "
+                  f"{type(e).__name__}: {e}", file=sys.stderr)
+    assert last is not None
+    raise last
 
 
 def write(files: dict[str, dict], out_dir: str) -> list[str]:

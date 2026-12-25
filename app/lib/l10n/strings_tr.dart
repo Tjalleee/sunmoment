@@ -82,7 +82,7 @@ class StringsTr extends Strings {
       "Şebeke ücretinizin bir kısmı, aynı anda ne kadar elektrik kullandığınıza bağlıdır. Bunun nasıl ölçüleceğine dağıtım şirketiniz karar verir. Aynı anda çalışan çok sayıda büyük cihaz genellikle bunu artırır.";
   @override
   String get regelPiekBlokken =>
-      "Şebeke ücretinizin bir kısmı, her zaman dilimi için anlaşılan gücünüze bağlıdır. Bu, her dilimdeki en yüksek beş çeyrek saatinizin ekimden eylüle kadar ölçülen ortalamasıdır. Bunu aşarsanız fazlası için ek ücret ödersiniz. Aynı anda çalışan çok sayıda büyük cihaz bunu artırır. Anlaşılan gücün değiştirilmesini şebeke işletmecinizden isteyebilirsiniz.";
+      "Şebeke ücretinizin bir kısmı, her zaman dilimi için anlaşılan gücünüze bağlıdır. Bu, her dilimdeki en yüksek beş çeyrek saatinizin ekimden eylüle kadar ölçülen ortalamasıdır. Bunu aşarsanız fazlası için ek ücret ödersiniz. Aynı anda çalışan çok sayıda büyük cihaz bunu artırır. Anlaşılan gücün değiştirilmesini dağıtım şirketinizden isteyebilirsiniz.";
   @override
   String get piekNotitieAlgemeen =>
       "Aynı anda değil, art arda: böylece en yüksek tüketiminiz ve onunla şebeke ücretinizin bir kısmı düşük kalır.";
@@ -533,7 +533,7 @@ class StringsTr extends Strings {
       'Bağlantı kurulamadı. İnternet bağlantınızı kontrol edip yeniden deneyin.';
   @override
   String get huisGeenCodeOpKlembord =>
-      'Panoda hane kodu yok. Kodun tamamını kopyalayıp yeniden yapıştırın.';
+      'Panoda ev halkı kodu yok. Kodun tamamını kopyalayıp yeniden yapıştırın.';
   @override
   String get huisBezigBijwerken =>
       'Güncelleniyor…';
@@ -804,7 +804,7 @@ class StringsTr extends Strings {
       : "İkinci araç: yarın birinci araçtan sonra çok az güneş kalacak.";
   @override
   String autoAdvies(String from, String to, int amps, String kwh) =>
-      'Araç: şarj cihazınızı veya araç uygulamanızı $amps A (şarj akımı) olarak ayarlayın, $from ile $to arası. Çatınızdan yaklaşık $kwh kWh.';
+      'Araç: şarj istasyonunuzu veya araç uygulamanızı $amps A (şarj akımı) olarak ayarlayın, $from ile $to arası. Çatınızdan yaklaşık $kwh kWh.';
   @override
   String autoBoilerTitel({required bool car, required bool boiler}) =>
       car && boiler
@@ -829,7 +829,7 @@ class StringsTr extends Strings {
   String get auto3Fasen => 'Evet, üç fazlı bağlantı (3\u00A0faz)';
   @override
   String get ampVraag =>
-      "Aracınız faz başına kaç amperle şarj oluyor? Araç ve şarj cihazından düşük olanı seçin.";
+      "Aracınız faz başına kaç amperle şarj oluyor? Araç ve şarj istasyonundan düşük olanı seçin.";
   @override
   String get boilerVraag =>
       'Zaman saatli bir termosifonunuz ya da sıcak su tanklı bir ısı pompanız var mı?';
@@ -879,10 +879,10 @@ class StringsTr extends Strings {
   String get privacyBronnen => 'Gizlilik ve kaynaklar';
   @override
   String get privacyTekst =>
-      'Hesap gerekmez ve uygulama bize okuyabileceğimiz hiçbir şey göndermez. Bize yalnızca kendiniz gönderdiğiniz bir geri bildirim mesajı ulaşır.\n\nHava durumu için telefonunuz tahmini kendisi ister (Alman DWD gibi hava durumu servislerinin verileri). Tahmin kendi yeriniz içindir ve uygulama onu kendi güneş panelleriniz, çatınız ve cihazlarınızla birleştirir. Her ülkede uygulama önce Bunny.net\'teki (bir Avrupa şirketi) kendi hava durumu dosyalarımıza sorar. Konumunuz gizli kalsın diye telefonunuz oradan büyük bir bölgenin hava durumunu indirir. Telefonunuz bunun içinden kendi yerinizin tahminini, yaklaşık 10\u00A0km\'lik bir kareyi, kendisi seçer. Böylece kimse nerede yaşadığınızı öğrenmez ve tahmin yine de yereldir. Hava durumu dosyalarımızdan sonuç alınamazsa Android telefon Bright Sky\'a sorar. Bunun için konumunuzu yaklaşık 10\u00A0km\'lik bir alana yuvarlayarak gönderir. Her internet isteğinde olduğu gibi, sorulan hava durumu hizmeti IP adresinizi görür.\n\niPhone veya iPad\'de uygulama, her ülkede hava durumunu yalnızca Bunny.net\'teki kendi hava durumu dosyalarımızdan ister.\n\nEv halkınızı bağlamadığınız sürece tüm ayarlarınız telefonunuzda kalır. Ev halkınızı bağlarsanız, hangi cihazı ne zaman çalıştırdığınızın listesi şifrelenmiş olarak Bunny.net\'teki küçük betiğimizden geçer. Evinizin ayarları da (örneğin yeriniz, çatınız, cihazlarınız ve sözleşmeniz) şifrelenmiş olarak gider; böylece ev halkından biri bunları tek bir düğmeyle devralabilir. Bunların hiçbirini biz okuyamayız. Bugün “Zaten yapıldı” olarak işaretlediğiniz cihaz da gönderilir. Bu hiçbir zaman tasarruf sayılmaz.\n\nDinamik tarifede telefonunuz Bunny.net\'ten fiyat bölgenizin fiyat dosyasını da alır. Avustralya\'da (Batı Avustralya ve Kuzey Bölgesi hariç) bu, NEM bölgenizin dosyasıdır. Danimarka\'da şebeke şirketinizi seçerseniz onun tarife dosyasını da alır. Yeriniz gönderilmez. Android dahil her istekte hizmet, her web sitesinde olduğu gibi IP adresinizi görür.';
+      'Hesap gerekmez ve uygulama bize okuyabileceğimiz hiçbir şey göndermez. Bize yalnızca kendiniz gönderdiğiniz bir geri bildirim mesajı ulaşır.\n\nHava durumu için telefonunuz tahmini kendisi ister (Alman DWD gibi hava durumu servislerinin verileri). Tahmin kendi yeriniz içindir ve uygulama onu kendi güneş panelleriniz, çatınız ve cihazlarınızla birleştirir. Her ülkede uygulama önce Bunny.net\'teki (bir Avrupa şirketi) kendi hava durumu dosyalarımıza sorar. Konumunuz gizli kalsın diye telefonunuz oradan büyük bir bölgenin hava durumunu indirir. Telefonunuz bunun içinden kendi yerinizin tahminini, yaklaşık 10\u00A0km\'lik bir kareyi, kendisi seçer. Böylece kimse nerede yaşadığınızı öğrenmez ve tahmin yine de yereldir. Hava durumu dosyalarımızdan sonuç alınamazsa Android telefon Bright Sky\'a sorar. Bunun için konumunuzu yaklaşık 10\u00A0km\'lik bir alana yuvarlayarak gönderir. Her internet isteğinde olduğu gibi, sorulan hava durumu hizmeti IP adresinizi görür.\n\niPhone veya iPad\'de uygulama, her ülkede hava durumunu yalnızca Bunny.net\'teki kendi hava durumu dosyalarımızdan ister.\n\nEv halkınızı bağlamadığınız sürece tüm ayarlarınız telefonunuzda kalır. Ev halkınızı bağlarsanız, hangi cihazı ne zaman çalıştırdığınızın listesi şifrelenmiş olarak Bunny.net\'teki küçük betiğimizden geçer. Evinizin ayarları da (örneğin yeriniz, çatınız, cihazlarınız ve sözleşmeniz) şifrelenmiş olarak gider; böylece ev halkından biri bunları tek bir düğmeyle devralabilir. Bunların hiçbirini biz okuyamayız. Bugün “Zaten yapıldı” olarak işaretlediğiniz cihaz da gönderilir. Bu hiçbir zaman tasarruf sayılmaz.\n\nDinamik tarifede telefonunuz Bunny.net\'ten fiyat bölgenizin fiyat dosyasını da alır. Avustralya\'da (Batı Avustralya ve Kuzey Bölgesi hariç) bu, NEM bölgenizin dosyasıdır. Danimarka\'da dağıtım şirketinizi seçerseniz onun tarife dosyasını da alır. Yeriniz gönderilmez. Android dahil her istekte hizmet, her web sitesinde olduğu gibi IP adresinizi görür.';
   @override
   String get privacyTekstKoppelen =>
-      "Bir sayaç, invertör veya batarya bağlarsanız telefonunuz onu yalnızca uygulama açıkken okur: çoğunlukla doğrudan kendi Wi-Fi ağınızda, birkaç markada ise orada kendiniz oluşturduğunuz bir anahtarla üreticinin hizmeti üzerinden. Bu anahtar yalnızca o üreticiye gider, bize gitmez. Ev halkınızı da bağlarsanız cihazın adresi (anahtarsız) ve ölçtükleri şifreli olarak gider.";
+      "Bir sayaç, invertör veya batarya bağlarsanız telefonunuz onu yalnızca uygulama açıkken okur: çoğunlukla doğrudan kendi wifi ağınızda, birkaç markada ise orada kendiniz oluşturduğunuz bir anahtarla üreticinin hizmeti üzerinden. Bu anahtar yalnızca o üreticiye gider, bize gitmez. Ev halkınızı da bağlarsanız cihazın adresi (anahtarsız) ve ölçtükleri şifreli olarak gider.";
   @override
   String get privacyVerklaring => 'Gizlilik politikasının tamamı';
   @override
@@ -1099,7 +1099,9 @@ class StringsTr extends Strings {
   // end c5pkg3
   // c5pkg2 (concurrentie p2)
   @override
-  String grootVraag({required bool boiler}) => boiler
+  String grootVraag({required bool boiler, bool panels = true}) => boiler && !panels
+      ? 'Evde elektrikli araç şarj ediyor musunuz, ya da termosifonunuz var mı? Bunlar çok elektrik kullanır. Uygulama size bunlar için en ucuz saatleri de söyler.'
+      : boiler
       ? 'Evde elektrikli araç şarj ediyor musunuz, ya da termosifonunuz var mı? Bunlar çok elektrik kullanır. Uygulama bunları da güneşinize göre planlar.'
       : 'Evde elektrikli araç şarj ediyor musunuz? Uygulama size şarjın ne zaman en ucuz olduğunu da söyler.';
   @override
@@ -1219,7 +1221,7 @@ class StringsTr extends Strings {
       "Ucuz şebeke saatleri (§ 14a, modül 3)";
   @override
   String get netUrenUitleg =>
-      "Şebeke işletmecinizden ısı pompanız, şarj cihazınız veya ev bataryanız için zamana göre değişen bir şebeke ücretiniz var mı? Şebeke işletmecinizin fiyat listesindeki ucuz saatleri girin. Bu saatler işletmeciye göre değişir; uygulama bunları kendisi bilmez.";
+      "Dağıtım şirketinizden ısı pompanız, şarj istasyonunuz veya ev bataryanız için zamana göre değişen bir şebeke ücretiniz var mı? Dağıtım şirketinizin fiyat listesindeki ucuz saatleri girin. Bu saatler şirkete göre değişir; uygulama bunları kendisi bilmez.";
   @override
   String get netUrenToevoegen =>
       "Saat ekleyin";
@@ -1753,6 +1755,12 @@ class StringsTr extends Strings {
   String get koppelStapAmsReader =>
       "AMS reader cihazınıza modeminizde sabit bir adres verin ve bu IP adresini buraya yazın. Uygulama gücü doğrudan okuyucudan okur, bulut olmadan. Okuyucudaki parola açık kalabilir.";
   @override
+  String get koppelShellyKanalen =>
+      "Tüm kanalları topla";
+  @override
+  String get koppelShellyKanalenHulp =>
+      "Shelly cihazınızda birden fazla kanal var. Birlikte tüm evi mi ölçüyorlar? Bunu açın. Bir kanal yalnızca panelleri veya tek bir cihazı mı ölçüyor? Kapalı bırakın.";
+  @override
   String get koppelTekenOm =>
       "Artı ve eksiyi değiştir";
   // INTEG (review 15, 14 November 2026).
@@ -1896,7 +1904,7 @@ class StringsTr extends Strings {
       "Aracınızın tüketimi (100\u00A0km'de kWh, aracın ekranında yazar)";
   @override
   String get autoTweeAutos =>
-      "Tek şarj cihazında iki araç mı var? İkisinin şarj ettiğini toplayın.";
+      "Tek şarj istasyonunda iki araç mı var? İkisinin şarj ettiğini toplayın.";
   // Afgewezen 1485 (18 Dec 2026): the example day, no amounts.
   @override
   String get voorbeeldKnop =>
@@ -2390,7 +2398,7 @@ class StringsTr extends Strings {
       "Neden?";
   @override
   String get eigenPrijsWaaromTekst =>
-      "Fiyatlar Tibber'dan doğrudan bu telefona gelir. Arada bize ait bir sunucu yoktur. Girişiniz bu telefonda şifreli kalır. Bırakmak mı istiyorsunuz? Buradan Bağlantıyı kes'e dokunun: uygulama girişinizi ve fiyatlarınızı siler. Bağlantı anahtarlarının şifreli yedeğini açarsanız, girişiniz parolanızla şifrelenmiş olarak yedeğe girer. İzninizi tamamen Tibber hesabınızdan geri çekersiniz.";
+      "Fiyatlar Tibber'dan doğrudan bu telefona gelir. Arada bize ait bir sunucu yoktur. Girişiniz bu telefonda şifreli kalır. Bırakmak mı istiyorsunuz? Buradan Bağlantıyı kes'e dokunun: uygulama girişinizi ve fiyatlarınızı siler. Bağlantı anahtarlarının şifreli yedeğini açarsanız, girişiniz parola ifadenizle şifrelenmiş olarak yedeğe girer. İzninizi tamamen Tibber hesabınızdan geri çekersiniz.";
   @override
   String get eigenPrijsInloggen =>
       "Tibber'a giriş yapın";
@@ -2574,10 +2582,10 @@ class StringsTr extends Strings {
       "Home Connect ile beyaz eşya (beta)";
   @override
   String get hcUitleg =>
-      "Bosch, Siemens, Neff, Gaggenau ve Constructa için. Uygulama çamaşır makinenizin, kurutucunuzun veya bulaşık makinenizin ne zaman bittiğini görür.";
+      "Bosch, Siemens, Neff, Gaggenau ve Constructa için. Uygulama çamaşır makinenizin, kurutma makinenizin veya bulaşık makinenizin ne zaman bittiğini görür.";
   @override
   String get hcWaarom =>
-      "Home Connect sayfasında, tarayıcınızda oturum açarsınız. Uygulama şifrenizi asla görmez. Anahtar bu telefonda kalır. Yalnızca bağlantı anahtarlarının şifreli yedeğini açarsanız, parolanızla şifrelenmiş olarak yedeğe girer. Uygulama yalnızca siz dokunduğunuzda bir şey başlatır.";
+      "Home Connect sayfasında, tarayıcınızda oturum açarsınız. Uygulama şifrenizi asla görmez. Anahtar bu telefonda kalır. Yalnızca bağlantı anahtarlarının şifreli yedeğini açarsanız, parola ifadenizle şifrelenmiş olarak yedeğe girer. Uygulama yalnızca siz dokunduğunuzda bir şey başlatır.";
   @override
   String get hcKoppel =>
       "Home Connect bağla";
@@ -2604,7 +2612,7 @@ class StringsTr extends Strings {
       "Home Connect ile bağlandı.";
   @override
   String get hcGeenMachines =>
-      "Home Connect hiçbir çamaşır makinesi, kurutucu veya bulaşık makinesi göstermiyor.";
+      "Home Connect hiçbir çamaşır makinesi, kurutma makinesi veya bulaşık makinesi göstermiyor.";
   @override
   String get hcKiesMachine =>
       "Bu hangi makine?";
@@ -2706,7 +2714,7 @@ class StringsTr extends Strings {
       "Bağlantı kesilsin mi?";
   @override
   String get onlineHomeConnect =>
-      "Home Connect: çamaşır makineniz, kurutucunuz veya bulaşık makineniz (yalnızca test sürümü)";
+      "Home Connect: çamaşır makineniz, kurutma makineniz veya bulaşık makineniz (yalnızca test sürümü)";
   @override
   String get onlineStuurtHomeConnect =>
       "Gönderilen: Home Connect anahtarınız ve ayarladığınızda saat.";
@@ -3305,7 +3313,7 @@ class StringsTr extends Strings {
       "Araç hesaba katılmadı. Sizde en büyük farkı büyük olasılıkla o yaratır.";
   @override
   String get contractCheckGroot =>
-      "Ev bataryası ve ısı pompası hesaba katılmaz. Sonuç yalnızca çamaşır makinesi, bulaşık makinesi ve kurutucu içindir.";
+      "Ev bataryası ve ısı pompası hesaba katılmaz. Sonuç yalnızca çamaşır makinesi, bulaşık makinesi ve kurutma makinesi içindir.";
   @override
   String get tariefStaatOp =>
       "Yıllık faturanızda yazar.";
@@ -3344,7 +3352,7 @@ class StringsTr extends Strings {
       "Bir kısmı şebekeden gelir.";
   @override
   String get autoZelf =>
-      "Evet, şarj cihazım bunu kendisi ayarlıyor";
+      "Evet, şarj istasyonum bunu kendisi ayarlıyor";
   @override
   String warmtepompProgramma(String from, String to) =>
       "Sıcak su: ısı pompanızın sıcak su programını $from⁠–⁠$to olarak ayarlayın.";
@@ -3834,10 +3842,10 @@ class StringsTr extends Strings {
   // r5-e (review 5)
   @override
   String get allInNettarief =>
-      "Danimarka'da uygulama, şebeke şirketinizin şebeke tarifesini her saat için kendisi ekler. Buraya girmeyin.";
+      "Danimarka'da uygulama, dağıtım şirketinizin şebeke tarifesini her saat için kendisi ekler. Buraya girmeyin.";
   @override
   String get allInNettariefKies =>
-      "Danimarka'da uygulama, şebeke şirketinizin şebeke tarifesini her saat için ekler. Önce $stroomEnPrijs bölümünde şebeke şirketinizi seçin. O zamana kadar tutar görmezsiniz.";
+      "Danimarka'da uygulama, dağıtım şirketinizin şebeke tarifesini her saat için ekler. Önce $stroomEnPrijs bölümünde dağıtım şirketinizi seçin. O zamana kadar tutar görmezsiniz.";
   @override
   String get meldingOplossen =>
       "Düzelt";
@@ -4003,7 +4011,7 @@ class StringsTr extends Strings {
           : '3 fazda yarın yeterince güneş kalmayacak: en az $kw gerekir.');
   @override
   String autoOp1Fase(String van, String tot) =>
-      '1 fazda $van ile $tot arası olur, şarj cihazınız veya aracınız destekliyorsa.';
+      '1 fazda $van ile $tot arası olur, şarj istasyonunuz veya aracınız destekliyorsa.';
   @override
   String widgetKlaar(String tijd) =>
       'bitiş $tijd';
@@ -4315,7 +4323,7 @@ class StringsTr extends Strings {
       "Ev halkınızın ayarları alınsın mı?";
   @override
   String get huisInstellingenUitleg =>
-      "Yeriniz, çatınız, cihazlarınız, zamanlayıcılar, sözleşme ve fiyatlar, şebeke şirketi ve araç diğer telefondaki gibi olur. Bildirimleriniz, diliniz, “$grpThuisWeg”, satın alımınız ve bağlantı sizde kalır.";
+      "Yeriniz, çatınız, cihazlarınız, zamanlayıcılar, sözleşme ve fiyatlar, dağıtım şirketi ve araç diğer telefondaki gibi olur. Bildirimleriniz, diliniz, “$grpThuisWeg”, satın alımınız ve bağlantı sizde kalır.";
   @override
   String get huisInstellingenKnop =>
       "Al";
@@ -4345,6 +4353,9 @@ class StringsTr extends Strings {
   String get wegWidget =>
       "Evde değilsiniz";
   // r4-m2 (review 4, owner 9 Nov, #35, #43)
+  @override
+  String get wegWidgetMorgen =>
+      "Yarın evde değilsiniz";
   @override
   String get dakPlatLiggend =>
       'Düz yatık (${approx('0–5°')})';
@@ -4710,7 +4721,7 @@ class StringsTr extends Strings {
       'Genelde ne kadar şarj ediyorsunuz?';
   @override
   String get autoKwhUitleg =>
-      'Olağan bir şarjın aküye yaklaşık kaç kWh eklediği. Birçok araç ve şarj cihazı bunu şarjdan sonra gösterir. Bilmiyorsanız uygulama ucuz dönemin tamamını söyler.';
+      'Olağan bir şarjın aküye yaklaşık kaç kWh eklediği. Birçok araç ve şarj istasyonu bunu şarjdan sonra gösterir. Bilmiyorsanız uygulama ucuz dönemin tamamını söyler.';
   @override
   String get autoKwhWeetNiet =>
       'Bilmiyorum';
@@ -4719,7 +4730,7 @@ class StringsTr extends Strings {
       "Başka miktar";
   @override
   String get autoZelfZetten =>
-      'Uygulama şarjı kendisi başlatmaz. Bu saati aracınızın uygulamasında veya şarj cihazında ayarlayın.';
+      'Uygulama şarjı kendisi başlatmaz. Bu saati aracınızın uygulamasında veya şarj istasyonunda ayarlayın.';
   @override
   String get autoTijdMaaktNietUit =>
       "Araç: fiyatlar saatten saate neredeyse değişmiyor. Saat, faturanızı (neredeyse) değiştirmez.";
@@ -4748,6 +4759,9 @@ class StringsTr extends Strings {
       kwh == null
           ? 'Araç: $from ile $to arasında şarj edin. Elektrik o zaman en ucuz.'
           : 'Araç: $from ile $to arasında şarj edin ($kwh\u00A0kWh). Elektrik o zaman en ucuz.';
+  @override
+  String autoGoedkoopTeKort(String from, String to, String kwh) =>
+      'Araç: $from ile $to arasında şarj edin ($kwh\u00A0kWh). Yalnızca ucuz saatler buna yetmez.';
   @override
   String autoTeKort(String from, String to, String kwh) =>
       'Araç: $to saatine kadar $kwh\u00A0kWh için yeterli zaman yok. $from ile $to arasında şarj edin.';
@@ -4853,7 +4867,7 @@ class StringsTr extends Strings {
       'Gönderilen: fiyat bölgeniz ve tarih';
   @override
   String get onlineStuurtNetbedrijf =>
-      'Gönderilen: şebeke şirketiniz';
+      'Gönderilen: dağıtım şirketiniz';
   @override
   String get onlineStuurtNiets =>
       'Gönderilen: sizinle ilgili hiçbir şey';
@@ -5009,7 +5023,7 @@ class StringsTr extends Strings {
       'Çalıştırma sırasında borsa fiyatı: ortalama kWh başına $prijs. O gün sıradan bir saatte ($van–$tot): ortalama $gewoon.';
   @override
   String beursZonder({required bool net}) => net
-      ? 'Şebeke şirketinizin şebeke tarifesiyle, vergiler ve tedarikçi payı hariç.'
+      ? 'Dağıtım şirketinizin şebeke tarifesiyle, vergiler ve tedarikçi payı hariç.'
       : 'Vergiler, şebeke bedelleri ve tedarikçi payı hariç.';
   @override
   String regelWakker(String van, String tot) =>
@@ -5074,8 +5088,8 @@ class StringsTr extends Strings {
   String startMorgenRond(String tijd) => 'Başlangıç yarın yaklaşık $tijd';
   @override
   String netbedrijfAndereZone({required bool oost}) => oost
-      ? 'Şebeke şirketiniz Doğu Danimarka\'da (DK2), yeriniz Batı Danimarka\'da (DK1). Uygulama şebeke şirketinizin fiyatlarını kullanır.'
-      : 'Şebeke şirketiniz Batı Danimarka\'da (DK1), yeriniz Doğu Danimarka\'da (DK2). Uygulama şebeke şirketinizin fiyatlarını kullanır.';
+      ? 'Dağıtım şirketiniz Doğu Danimarka\'da (DK2), yeriniz Batı Danimarka\'da (DK1). Uygulama dağıtım şirketinizin fiyatlarını kullanır.'
+      : 'Dağıtım şirketiniz Batı Danimarka\'da (DK1), yeriniz Doğu Danimarka\'da (DK2). Uygulama dağıtım şirketinizin fiyatlarını kullanır.';
   @override
   String get teWeinigZonKort =>
       'Panelleriniz cihazlarınız için çok az elektrik üretiyor.';
@@ -5135,7 +5149,7 @@ class StringsTr extends Strings {
       'Tek seferlik satın alımla şunlara sahip olursunuz:';
   @override
   String get netbedrijfGeen =>
-      'Bu adla bir şebeke şirketi bulunamadı.';
+      'Bu adla bir dağıtım şirketi bulunamadı.';
   @override
   String goedkoopUitlegGewoonte(String uren) =>
       'Alışkanlığınızla karşılaştırıldı: o günün $uren arası ortalama fiyatı.';
@@ -5144,7 +5158,7 @@ class StringsTr extends Strings {
       'Alışkanlığınıza göre bu plan size yaklaşık $money kazandırır';
   @override
   String get netbedrijfVraag =>
-      'Şebeke şirketiniz';
+      'Dağıtım şirketiniz';
   @override
   String get netbedrijfHint =>
       'Adı faturanızda yazar.';
@@ -5309,7 +5323,7 @@ class StringsTr extends Strings {
       'Faturanıza bakın. kWh başına iki ya da daha fazla farklı fiyat varsa: belli saatlerde daha ucuz. Tek fiyat ya da iki kez aynı fiyat varsa: gün boyu aynı fiyat.';
   @override
   String get contractDk =>
-      clockTexts('Neredeyse her şebeke şirketi 17:00–21:00 arası daha fazla alır. Uygulama bunu hesaba katar.');
+      clockTexts('Neredeyse her dağıtım şirketi 17:00–21:00 arası daha fazla alır. Uygulama bunu hesaba katar.');
   @override
   String get contractUurGeen =>
       "Uygulama bölgeniz için saatlik fiyatları gösteremiyor. Bunlar için tedarikçinizin uygulamasına bakın.";
@@ -5525,7 +5539,7 @@ class StringsTr extends Strings {
   String get voorwaarden => 'Koşullar';
   @override
   String get koopGeldTerug =>
-      "Memnun kalmadınız mı? 14 gün içinde paranızı geri alabilirsiniz.";
+      "Memnun kalmadınız mı? 14 gün içinde paranızı iade ederiz.";
   @override
   String get ogVraag =>
       "Elektrik şebekesine bağlantı yok (ev, kulübe, tekne, karavan)";
@@ -6218,7 +6232,7 @@ class StringsTr extends Strings {
       ),
       (
         'Güneş panellerinizi bildirin',
-        'Bu yasal bir zorunluluktur ve energieleveren.nl üzerinden yapılır. Şebeke işletmecisinin bu bilgiye ihtiyacı var.',
+        'Bu yasal bir zorunluluktur ve energieleveren.nl üzerinden yapılır. Dağıtım şirketinin bu bilgiye ihtiyacı var.',
       ),
       (
         'Ev bataryanızı da bildirin',
@@ -6264,7 +6278,7 @@ class StringsTr extends Strings {
       ),
       (
         'Kapasite tarifesi: büyük zirvelerden kaçının',
-        'Şebeke işletmecisi her ay şebekeden en çok elektrik çektiğiniz çeyrek saati ölçer. Bu aylık zirvelerin 12 aylık ortalamasına göre ödersiniz, en az 2,5 kW. Cihazları aynı anda değil, art arda açın.',
+        'Dağıtım şirketi her ay şebekeden en çok elektrik çektiğiniz çeyrek saati ölçer. Bu aylık zirvelerin 12 aylık ortalamasına göre ödersiniz, en az 2,5 kW. Cihazları aynı anda değil, art arda açın.',
       ),
       (
         'Ucuz şebeke saatleri 11:00 ile 17:00 arası',
@@ -6368,8 +6382,8 @@ class StringsTr extends Strings {
         'Stiftung Warentest, kurutma makinesini başında kimse yokken, örneğin dışarıdayken çalıştırmamayı önerir. Bulunduğu odaya bir duman dedektörü takın.',
       ),
       (
-        'Şarj cihazı veya ısı pompası: şebeke gücü kısabilir',
-        'Şebeke işletmecisi yeni şarj cihazlarının, ısı pompalarının ve ev bataryalarının gücünü kısabilir, ama onları asla tamamen kapatmaz. Saate göre şebeke ücreti sadece böyle bir cihazla olur ve aynı sayacın tüm elektriğine uygulanır.',
+        'Şarj istasyonu veya ısı pompası: şebeke gücü kısabilir',
+        'Dağıtım şirketi yeni şarj istasyonlarının, ısı pompalarının ve ev bataryalarının gücünü kısabilir, ama onları asla tamamen kapatmaz. Saate göre şebeke ücreti sadece böyle bir cihazla olur ve aynı sayacın tüm elektriğine uygulanır.',
       ),
       // Weetjes editor for Germany, research of 27 November 2026.
       (
@@ -6417,8 +6431,8 @@ class StringsTr extends Strings {
         '2025\'te Almanya\'da üretilen elektriğin %16\'sı güneş panellerinden geldi: 70,1 milyar kWh. Bu, sayım 2018\'de başladığından beri tam bir yıldaki en yüksek değerdir.',
       ),
       (
-        'Güneş elektriğini başkalarıyla paylaş',
-        '1 Haziran 2026\'dan beri şebeke işletmeciniz, sisteminizin elektriğini kendi şebeke bölgesindeki başkalarıyla paylaşmayı mümkün kılmak zorunda (energy sharing). Geri kalan elektriği hâlâ bir tedarikçiden alırlar.',
+        'Güneş elektriğini başkalarıyla paylaşın',
+        '1 Haziran 2026\'dan beri dağıtım şirketiniz, sisteminizin elektriğini kendi şebeke bölgesindeki başkalarıyla paylaşmayı mümkün kılmak zorunda (energy sharing). Geri kalan elektriği hâlâ bir tedarikçiden alırlar.',
       ),
     ],
     Country.at => const [
@@ -6428,7 +6442,7 @@ class StringsTr extends Strings {
       ),
       (
         'Yeni sistemler: şebekeye verilen güç %70 ile sınırlanabilir',
-        'Yeni veya büyütülmüş sistemlerde şebeke işletmecisi şebekeye verilen gücü panel gücünün %70\'i ile sınırlayabilir. Bir ev böylece yılda yalnızca yaklaşık %2 daha az verir. Güneşli öğlenlerde daha fazlasını kendiniz kullanın.',
+        'Yeni veya büyütülmüş sistemlerde dağıtım şirketi şebekeye verilen gücü panel gücünün %70\'i ile sınırlayabilir. Bir ev böylece yılda yalnızca yaklaşık %2 daha az verir. Güneşli öğlenlerde daha fazlasını kendiniz kullanın.',
       ),
       _weetje1,
       (
@@ -6456,7 +6470,7 @@ class StringsTr extends Strings {
       ),
       (
         'Ekim 2027\'den itibaren: kış gecelerinde daha ucuz şebeke',
-        '1 Ekim\'den 31 Mart\'a kadar şebeke ücreti her gece 23:00 ile 05:00 arasında daha düşük olacak, ilk kez Ekim 2027\'de. Şebeke işletmecinizin akıllı sayacınızı her çeyrek saatte okuyabilmesi gerekir.',
+        '1 Ekim\'den 31 Mart\'a kadar şebeke ücreti her gece 23:00 ile 05:00 arasında daha düşük olacak, ilk kez Ekim 2027\'de. Dağıtım şirketinizin akıllı sayacınızı her çeyrek saatte okuyabilmesi gerekir.',
       ),
       (
         'Çeyrek saatlik ölçüm: çoğu zaman kendiniz açarsınız',
@@ -6489,11 +6503,11 @@ class StringsTr extends Strings {
       // Fixer 62: the plug-in rule's reporting duty (weetjes_bronnen.dart).
       (
         'Prize takılan paneller: 800 W altı',
-        '800 watt\'ın altında şebeke erişim sözleşmesi gerekmez. Açmadan iki hafta önce şebeke işletmecinize bildirin.',
+        '800 watt\'ın altında şebeke erişim sözleşmesi gerekmez. Açmadan iki hafta önce dağıtım şirketinize bildirin.',
       ),
       (
         '2027\'den itibaren: en yüksek çeyrek saatiniz hesaba katılacak',
-        '2027\'den itibaren şebeke işletmeciniz aydaki en yüksek çeyrek saatinize göre de ücret alır. Ne zaman başlayacağı şebeke bölgesine göre değişir. En geç 1 Temmuz 2028\'de herkes için geçerli olur. Büyük cihazları art arda çalıştırın: böylece tepe değer düşük kalır.',
+        '2027\'den itibaren dağıtım şirketiniz aydaki en yüksek çeyrek saatinize göre de ücret alır. Ne zaman başlayacağı şebeke bölgesine göre değişir. En geç 1 Temmuz 2028\'de herkes için geçerli olur. Büyük cihazları art arda çalıştırın: böylece tepe değer düşük kalır.',
       ),
     ],
     Country.ch => const [
@@ -6506,8 +6520,8 @@ class StringsTr extends Strings {
         '1 Ocak 2027\'den itibaren şebeke elektriği kWh başına yaklaşık 26,5 Rp (medyan). Şebekeye verilen elektrik çok daha az kazandırır, bu yüzden kendiniz kullanmak en çok tasarruf sağlar.',
       ),
       (
-        "Birçok şebeke işletmecisi: en fazla %70 verilebilir",
-        "Birçok şebeke işletmecisi (örneğin CKW ve WWZ), yeni sistemlerin ve yeni invertörlü sistemlerin şebekeye panel gücünün en fazla %70'ini vermesine izin verir. 1 Ocak 2026'dan beri yasa, bu şekilde yıllık üretimin en fazla %3'ünün kesilmesine izin verir. Güneşli öğlenlerde daha fazlasını kendiniz kullanın.",
+        "Birçok dağıtım şirketi: en fazla %70 verilebilir",
+        "Birçok dağıtım şirketi (örneğin CKW ve WWZ), yeni sistemlerin ve yeni invertörlü sistemlerin şebekeye panel gücünün en fazla %70'ini vermesine izin verir. 1 Ocak 2026'dan beri yasa, bu şekilde yıllık üretimin en fazla %3'ünün kesilmesine izin verir. Güneşli öğlenlerde daha fazlasını kendiniz kullanın.",
       ),
       (
         '2027\'den itibaren şebekeye verme ücreti piyasa fiyatını izleyebilir',
@@ -6519,7 +6533,7 @@ class StringsTr extends Strings {
       ),
       (
         'Prize takılan paneller: en fazla 600 W',
-        'Küçük prize takılan güneş sistemlerine 600 watt\'a kadar izin verilir. Açmadan önce şebeke işletmecinize bildirin.',
+        'Küçük prize takılan güneş sistemlerine 600 watt\'a kadar izin verilir. Açmadan önce dağıtım şirketinize bildirin.',
       ),
       _weetje1,
       _weetje2,
@@ -6532,7 +6546,7 @@ class StringsTr extends Strings {
       ),
       (
         "Küçük sistemler: kWh başına en az 6 Rp",
-        "30 kW altındaki sistemler, şebekeye verilen güneş elektriği için yasa gereği kWh başına en az 6 Rp alır. Piyasa fiyatı daha düşükse farkı şebeke işletmecisi her çeyrekte öder.",
+        "30 kW altındaki sistemler, şebekeye verilen güneş elektriği için yasa gereği kWh başına en az 6 Rp alır. Piyasa fiyatı daha düşükse farkı dağıtım şirketi her çeyrekte öder.",
       ),
       (
         "Dik paneller bonus alır",
@@ -6540,7 +6554,7 @@ class StringsTr extends Strings {
       ),
       (
         "Tek seferlik destek 2 kW'tan itibaren",
-        "Pronovo'nun tek seferlik desteği yalnızca sabit bir yerdeki en az 2 kW'lık sistemler içindir. Küçük bir prizli panel bu desteği almaz.",
+        "Pronovo'nun tek seferlik desteği yalnızca sabit bir yerdeki en az 2 kW'lık sistemler içindir. Prize takılan küçük bir panel bu desteği almaz.",
       ),
       (
         "2027: enerji ve şebeke neredeyse aynı tutuyor",
@@ -6548,7 +6562,7 @@ class StringsTr extends Strings {
       ),
       (
         "Dinamik şebeke tarifeleri artık serbest",
-        "2026'dan beri şebeke işletmeciniz, şebeke sakinken tüketimi ödüllendiren dinamik bir şebeke tarifesi uygulayabilir. Bu onun standart tarifesiyse, dinamik kısmı olmayan bir tarife de sunmak zorundadır.",
+        "2026'dan beri dağıtım şirketiniz, şebeke sakinken tüketimi ödüllendiren dinamik bir şebeke tarifesi uygulayabilir. Bu onun standart tarifesiyse, dinamik kısmı olmayan bir tarife de sunmak zorundadır.",
       ),
       (
         "Çamaşır makinesi: elektriğinizin yaklaşık %10'u",
@@ -6617,8 +6631,8 @@ class StringsTr extends Strings {
         'Güneş panellerine veya ısı pompasına ancak destek onaylandıktan sonra başlayın. Daha önce başlarsanız destek hakkınızı kaybedersiniz.',
       ),
       (
-        'Isı pompalı su ısıtıcı: 750 CHF destek',
-        'Sıcak su için ısı pompalı bir su ısıtıcıya devlet 750 CHF verir. Konut başına bir su ısıtıcı desteklenir.',
+        'Isı pompalı termosifon: 750 CHF destek',
+        'Sıcak su için ısı pompalı bir termosifona devlet 750 CHF verir. Konut başına bir termosifon desteklenir.',
       ),
       (
         'Her üç binadan biri güneş elektriği üretiyor',
@@ -6678,7 +6692,7 @@ class StringsTr extends Strings {
       ),
       (
         'Eski sistem mi? Öz tüketime ücretsiz geçin',
-        'Eski sisteminiz tüm elektriği şebekeye mi veriyor? Ek ücret ödemeden elektriği kendiniz kullanmaya geçebilirsiniz. Bunun için şebeke işletmecinizle iletişime geçin.',
+        'Eski sisteminiz tüm elektriği şebekeye mi veriyor? Ek ücret ödemeden elektriği kendiniz kullanmaya geçebilirsiniz. Bunun için dağıtım şirketinizle iletişime geçin.',
       ),
       (
         'Kurutma makinesi: ütü kuruluğunu seçin',
@@ -6719,8 +6733,8 @@ class StringsTr extends Strings {
         'Power NI, Temmuz 2026\'dan beri KDV dahil birim başına yaklaşık 34p alıyor. Şebekeye verilen elektrik için 1 Ekim 2026 ile 30 Eylül 2027 arasında birim başına 11,88p öder, yılda bir kez.',
       ),
       (
-        'Elektrikli araç: şarj cihazı daha geç başlayabilir',
-        'Yeni ev şarj cihazları varsayılan olarak hafta içi yoğun saatlerden kaçınır. Bunu değiştirebilirsiniz. Ayarlanandan yarım saate kadar geç de başlayabilirler. Şarj, gösterilen saatten sonra başlayabilir.',
+        'Elektrikli araç: şarj istasyonu daha geç başlayabilir',
+        'Yeni ev şarj istasyonları varsayılan olarak hafta içi yoğun saatlerden kaçınır. Bunu değiştirebilirsiniz. Ayarlanandan yarım saate kadar geç de başlayabilirler. Şarj, gösterilen saatten sonra başlayabilir.',
       ),
       (
         'Kurutma makinesini yalnızca evde biri varken çalıştırın',
@@ -6753,8 +6767,8 @@ class StringsTr extends Strings {
         'Yasaya göre yeni bir çamaşır makinesi, kurutmalı çamaşır makinesi veya bulaşık makinesinin gecikmeli başlatması bir günden fazla ileriye ayarlanamaz. Yani en erken güneşli saatlerden önceki gün ayarlayın.',
       ),
       (
-        'İngiltere\'de prizli güneş paneli: ahşaba değil',
-        'İngiltere\'de imar izni olmadan prizli güneş kiti ahşap bir duvara, balkona, çite veya kapıya ya da ahşap kaplamaya takılamaz. Ahşap olmayan bir yer seçin.',
+        'İngiltere\'de prize takılan paneller: ahşaba değil',
+        'İngiltere\'de imar izni olmadan prize takılan güneş kiti ahşap bir duvara, balkona, çite veya kapıya ya da ahşap kaplamaya takılamaz. Ahşap olmayan bir yer seçin.',
       ),
       (
         'Sattığınız güneş elektriğine gelir vergisi yok',
@@ -6855,7 +6869,7 @@ class StringsTr extends Strings {
       ),
       (
         'Kışın 17:00⁠–⁠21:00 arasından kaçının',
-        '1 Ekim\'den 31 Mart\'a kadar çoğu şebeke şirketi en yüksek tarifesini 17:00 ile 21:00 arası uygular. Radius\'ta 2026\u2060–\u206027 kışında bu, kWh başına yaklaşık 100 øre; gece ise yaklaşık 11 øre.',
+        '1 Ekim\'den 31 Mart\'a kadar çoğu dağıtım şirketi en yüksek tarifesini 17:00 ile 21:00 arası uygular. Radius\'ta 2026\u2060–\u206027 kışında bu, kWh başına yaklaşık 100 øre; gece ise yaklaşık 11 øre.',
       ),
       (
         'Elektrik vergisi 2026 ve 2027\'de neredeyse sıfır',
@@ -6930,7 +6944,7 @@ class StringsTr extends Strings {
       ),
       (
         'Kurallar ülkeden ülkeye değişir',
-        'Mahsuplaşma, şebekeye verme ücreti, prize takılan paneller ve şebeke tarifeleri ülkeye, bazen de bölgeye göre değişir. Sizin için neyin geçerli olduğunu şebeke şirketinize veya enerji tedarikçinize sorun.',
+        'Mahsuplaşma, şebekeye verme ücreti, prize takılan paneller ve şebeke tarifeleri ülkeye, bazen de bölgeye göre değişir. Sizin için neyin geçerli olduğunu dağıtım şirketinize veya enerji tedarikçinize sorun.',
       ),
       (
         'Prize takılan paneller: önce kurallara bakın',
@@ -6971,8 +6985,8 @@ class StringsTr extends Strings {
         'Bulaşık makinesi yarı dolu da tam dolu da aşağı yukarı aynı elektrik ve suyu harcar. Önden durulamak ek su ve enerji harcar: sadece artıkları sıyırın.',
       ),
       (
-        'Isı pompalı kurutucu: çok daha az elektrik',
-        'Isı pompalı kurutucu, normal bir kurutucudan yaklaşık %70 daha az enerji harcar.',
+        'Isı pompalı kurutma makinesi: çok daha az elektrik',
+        'Isı pompalı kurutma makinesi, normal bir kurutma makinesinden yaklaşık %70 daha az enerji harcar.',
       ),
       (
         'İlk kullanışlı güneş hücresi 1954\'ten',
@@ -6988,7 +7002,7 @@ class StringsTr extends Strings {
       ),
       (
         'İspanya: hafta sonunun tamamı ucuz saat',
-        'İspanya\'nın 2.0TD tarifesinde cumartesi, pazar ve resmi tatiller gün boyu ucuz saattir. Hafta içi elektrik 10:00–14:00 ve 18:00–22:00 arasında en pahalıdır (Ceuta ve Melilla: bir saat sonra).',
+        'İspanya\'nın 2.0TD tarifesinde cumartesi, pazar ve tarihi sabit olan resmî tatiller gün boyu ucuz saattir. Hafta içi elektrik 10:00–14:00 ve 18:00–22:00 arasında en pahalıdır (Ceuta ve Melilla: bir saat sonra).',
       ),
       (
         'Ontario: gece çok ucuz elektrik',
@@ -7234,13 +7248,19 @@ class StringsTr extends Strings {
       "Şebekeye verilen elektrik için asgari ödeme";
   @override
   String get regelFeitMinimum =>
-      "Hem alım hem de şebekeye verme için tek bir tedarikçiniz ve normal bir konut bağlantınız mı var? O zaman şebekeye verdiğiniz elektrik için, anlaştığınız elektrik fiyatının en az yarısını alırsınız. Bu kural 2030 yılına kadar geçerlidir.";
+      "Hem alım hem de şebekeye verme için tek bir tedarikçiniz ve normal bir konut bağlantınız mı var? O zaman şebekeye verdiğiniz elektrik için, anlaştığınız elektrik fiyatının (enerji vergisi ve KDV hariç) en az yarısını alırsınız. Bu kural 2027, 2028 ve 2029 yıllarında geçerlidir.";
   @override
   String get regelFeitKostenTitel =>
       "Şebekeye verme masrafları";
   @override
   String get regelFeitKosten =>
       "Tedarikçiniz şebekeye verdiğiniz elektrik için masraf istiyor mu? 2027'den itibaren bu masraflar faturanızda kWh başına yazılır. Tedarikçinizin bunları nasıl hesapladığı sözleşmenizde yazar.";
+  @override
+  String get regelFeitBatterijTitel =>
+      "Ev bataryasında iki kez enerji vergisi";
+  @override
+  String get regelFeitBatterij =>
+      "Ev bataryanız var mı? 2027'den itibaren tedarikçiniz, depolayıp şebekeye geri verdiğiniz elektrik için iki kez enerji vergisi ödemenizi önleyebilir. Bunu yapmak zorunda değildir. Tedarikçinize sorun.";
   @override
   String get regelFeitTijdTitel =>
       "Saate göre fiyatlı tarife";
@@ -7270,7 +7290,7 @@ class StringsTr extends Strings {
       "Saate göre şebeke ücreti";
   @override
   String get regelFeitNettariefTijd =>
-      "Şebeke şirketinin kontrol edebildiği bir ısı pompası, şarj istasyonu veya ev bataryası (§ 14a) ve akıllı sayaçla, günün saatine göre değişen bir şebeke ücreti seçebilirsiniz. Saatleri şebeke şirketiniz her yıl belirler.";
+      "Dağıtım şirketinin kontrol edebildiği bir ısı pompası, şarj istasyonu veya ev bataryası (§ 14a) ve akıllı sayaçla, günün saatine göre değişen bir şebeke ücreti seçebilirsiniz. Saatleri dağıtım şirketiniz her yıl belirler.";
   @override
   String get regelFeitExportVastTitel =>
       "Dokuz yıl boyunca şebekeye verilen elektrik için biraz daha fazla";
@@ -7323,7 +7343,7 @@ class StringsTr extends Strings {
       'Arabanız hangi akımdan itibaren şarj oluyor?';
   @override
   String get autoTraagVerlies =>
-      'Yavaş şarj, aracın şarj cihazında biraz daha fazla elektrik kaybeder.';
+      'Yavaş şarj, aracın kendi şarj cihazında biraz daha fazla elektrik kaybeder.';
   @override
   String get frTempoNoot =>
       'Tempo: uygulama günün rengini henüz bilmiyor. Her günü mavi gün olarak sayar. Kırmızı günlerde pahalı saatler çok daha pahalıdır.';
@@ -7742,7 +7762,7 @@ class StringsTr extends Strings {
   // Fixer 58 (review 146): plug-be, from [watts] register, not a ban.
   @override
   String stekkerAanmeldenVanaf(int watts) =>
-      "Dijital sayacınız var ve setiniz $watts\u00A0watt'tan az mı veriyor? O zaman bildirmeniz gerekmez. Diğer tüm durumlarda şebeke işletmecinize bildirin.";
+      "Dijital sayacınız var ve setiniz $watts\u00A0watt'tan az mı veriyor? O zaman bildirmeniz gerekmez. Diğer tüm durumlarda dağıtım şirketinize bildirin.";
   // Fixer 59 (r147, r150, r152): plug-in rule lines without a firm
   // legal claim, the reporting duty in Belgium, and the Dutch off-peak
   // price check.
@@ -7751,10 +7771,10 @@ class StringsTr extends Strings {
       "Burada resmî bir sınır bulamadık. Uygulama en fazla $watts\u00A0watt'lık setlerle hesaplar.";
   @override
   String get regelStekkerMelden =>
-      "Setinizi şebeke işletmecinize bildirin.";
+      "Setinizi dağıtım şirketinize bildirin.";
   @override
   String regelStekkerVlaanderen(int watts) =>
-      "$watts\u00A0watt'ın altında ve dijital sayaçla setinizi bildirmeniz gerekmez. $watts\u00A0watt ve üzerinde ya da eski bir sayaçla şebeke işletmecinize bildirin.";
+      "$watts\u00A0watt'ın altında ve dijital sayaçla setinizi bildirmeniz gerekmez. $watts\u00A0watt ve üzerinde ya da eski bir sayaçla dağıtım şirketinize bildirin.";
   @override
   String get nlDalNietAltijdGoedkoper =>
       "Ucuz saatlerin gerçekten daha ucuz olup olmadığına da bakın. Birçok tedarikçide fiyat aynıdır.";
@@ -7772,14 +7792,14 @@ class StringsTr extends Strings {
   // after a move in Denmark.
   @override
   String get netbedrijfVerhuisd =>
-      "Taşındınız. Şebeke şirketiniz artık farklı olabilir.";
+      "Taşındınız. Dağıtım şirketiniz artık farklı olabilir.";
   // Fixer 39: help under the car questions in Settings.
   @override
   String get autoFaseUitleg =>
       "Önemli olan aracınızın nasıl şarj olduğu, evinizin bağlantısı değil. Bilmiyor musunuz? 1 faz seçin.";
   @override
   String get ampUitleg =>
-      "Bunu uygulamada veya şarj cihazınızın etiketinde bulabilirsiniz. Aracınız daha düşük akımla şarj oluyorsa, aracın kaldırabileceğini seçin.";
+      "Bunu uygulamada veya şarj istasyonunuzun etiketinde bulabilirsiniz. Aracınız daha düşük akımla şarj oluyorsa, aracın kaldırabileceğini seçin.";
   @override
   String autoGemeten(String kw) =>
       "Şarj istasyonunuzun ölçtüğü: $kw\u00A0kW.";
@@ -8098,7 +8118,7 @@ class StringsTr extends Strings {
       "Makineniz yalnızca bir başlama saati mi ayarlayabiliyor, örneğin 10:00'da başla? O zaman “$geen” seçin ve saati kendiniz ayarlayın. Uygulama bu durumda yalnızca evde birinin olduğu günlere plan yapar. Zamanlayıcınız uygulamanın söylediği kadar kısa ayarlanamıyor mu? O zaman makineyi tam o anda çalıştırın.";
   @override
   String accuStekkerNietVol(String kwh) =>
-      "Prizli bataryanız dolmuyor: güneşiniz ona ${approxKwh(kwh)} yüklüyor. Gündüz çalıştırdığınız cihazlar elektriğini doğrudan panellerinizden alır.";
+      "Prize takılan bataryanız dolmuyor: güneşiniz ona ${approxKwh(kwh)} yüklüyor. Gündüz çalıştırdığınız cihazlar elektriğini doğrudan panellerinizden alır.";
   @override
   String kaartSluitenVan(String titel) =>
       "Kapat: $titel";

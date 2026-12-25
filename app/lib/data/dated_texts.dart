@@ -69,10 +69,10 @@ const datedTexts = <DatedText>[
     id: 'store-nl-salderen',
     until: '2027-01-01',
     files: ['internal notes', 'internal notes'],
-    phrase: 'stopt het salderen op 1 januari 2027',
+    phrase: 'kun je vanaf 1 januari 2027 niet meer salderen',
     after: 'internal notes',
-    what: 'Store text (Google Play, App Store), Dutch: "In Nederland stopt '
-        'het salderen op 1 januari 2027." By hand in both stores.',
+    what: 'Store text (Google Play, App Store), Dutch: "In Nederland kun '
+        'je vanaf 1 januari 2027 niet meer salderen." By hand in both stores.',
   ),
   DatedText(
     id: 'website-nl-salderen',

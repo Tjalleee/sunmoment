@@ -40,7 +40,7 @@ import '../save_or_say.dart';
 import '../choice_mark.dart';
 import '../safe_start_card.dart' show settingsPath;
 import '../theme.dart' show kExpandDuration, kExpandCurve;
-import '../settings/car_boiler_group.dart' show carAssumption, carBoilerTitle;
+import '../settings/car_boiler_group.dart' show boilerAsked, carAssumption, carBoilerTitle;
 import '../bar_action.dart';
 export '../settings/car_boiler_group.dart' show carAssumption;
 
@@ -603,9 +603,9 @@ class _AppliancesAskCardState extends State<_AppliancesAskCard> {
     widget.onChanged();
   }
 
-  /// "Opslaan" or "Zo laten". a25fix5 (asks-4): with the car (and with
-  /// panels the boiler) on this card ([_flexBoxes], on the grid), the
-  /// later "Heb je een elektrische auto of een boiler?" is answered too.
+  /// "Opslaan" or "Zo laten". a25fix5 (asks-4): with the car and the
+  /// boiler on this card ([_flexBoxes], on the grid), the later "Heb je
+  /// een elektrische auto of een boiler?" is answered too.
   Future<void> _close() {
     if (s.offGrid == null) s.openAsks.remove(Settings.askBigUsers);
     return _closeAsk(s, Settings.askAppliances, widget.onChanged, context);
@@ -659,19 +659,20 @@ class _AppliancesAskCardState extends State<_AppliancesAskCard> {
         ]),
         const SizedBox(height: 4),
       ],
-      if (s.hasPanels) ...[
+      // Also without panels on a price that changes in the day.
+      if (boilerAsked(s))
         // update 4 (#17): the box sets an electric boiler, so it says so;
         // a heat-pump boiler (its own program) is chosen in Settings.
         box('vraag_boiler', S.boilerElektrisch,
             s.boiler == BoilerKind.electric,
             (v) => _edit(() =>
                 s.boiler = v ? BoilerKind.electric : BoilerKind.none)),
+      if (s.hasPanels)
         box('vraag_warmtepomp', S.warmtepompVraag, s.heatPumpKw != null,
             (v) => _edit(() {
                   s.heatPumpKw = v ? HeatPumpFields.startKw : null;
                   s.heatPumpNone = !v;
                 })),
-      ],
     ];
   }
 }
@@ -679,8 +680,8 @@ class _AppliancesAskCardState extends State<_AppliancesAskCard> {
 /// c5pkg2 (concurrentie p2-A): "Heb je een elektrische auto of een
 /// boiler?" The car first, then the heat pump's boiler (Milieu Centraal:
 /// its tank on a time switch gives the most), then the electric boiler;
-/// the two boilers exclude each other. Without panels the car only (it
-/// charges in the cheap hours). No "auto thuis" chips (decision of 12
+/// the two boilers exclude each other. Without panels both go on the
+/// cheap hours ([boilerAsked]). No "auto thuis" chips (decision of 12
 /// November 2026, §25.8: the week schedule first) and no heat pump for
 /// heating (Settings keeps both). The boxes are written on "Opslaan"
 /// only: the card does not change under the finger. "Zo laten" keeps
@@ -704,13 +705,13 @@ class _BigUsersAskCardState extends State<_BigUsersAskCard> {
       s.evSelf = false;
       s.evPhases = 1;
     }
-    if (s.hasPanels && _boiler != BoilerKind.none) s.boiler = _boiler;
+    if (boilerAsked(s) && _boiler != BoilerKind.none) s.boiler = _boiler;
     await _closeAsk(s, Settings.askBigUsers, widget.onChanged, context);
   }
 
   @override
   Widget build(BuildContext context) {
-    final boilers = s.hasPanels;
+    final boilers = boilerAsked(s);
     Widget box(String key, String label, bool value, ValueChanged<bool> on) =>
         CheckboxListTile(
           key: ValueKey(key),
@@ -732,7 +733,7 @@ class _BigUsersAskCardState extends State<_BigUsersAskCard> {
         child: Text(S.opslaan),
       ),
       children: [
-        QuestionText(S.grootVraag(boiler: boilers)),
+        QuestionText(S.grootVraag(boiler: boilers, panels: s.hasPanels)),
         box('vraag_groot_auto', S.autoBoilerTitel(car: true, boiler: false),
             _car, (v) => _car = v),
         // Fixer 40 (r101): what the app assumes until Settings says more.
@@ -747,7 +748,9 @@ class _BigUsersAskCardState extends State<_BigUsersAskCard> {
           box('vraag_groot_eboiler', S.boilerElektrisch,
               _boiler == BoilerKind.electric,
               (v) => _boiler = v ? BoilerKind.electric : BoilerKind.none),
-          Text(S.grootTijdschakelaar, style: small),
+          // Hourly prices without panels: another time every day.
+          if (s.hasPanels || !s.dynamicContract)
+            Text(S.grootTijdschakelaar, style: small),
         ],
         const SizedBox(height: 4),
         Text(
@@ -1068,7 +1071,7 @@ class _CountryAskCard extends StatelessWidget {
             ? tariff.id.startsWith('es_20td')
                 ? S.landVraagPerioden
                 : S.landVraagTarief(S.tariefNaam(tariff.id, tariff.name),
-                    clockTexts(tariff.cheapHours))
+                    clockTexts(tariff.cheapHoursOn()))
             : S.landVraagDureUren),
         const SizedBox(height: 8),
       ],

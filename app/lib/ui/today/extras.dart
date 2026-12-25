@@ -23,6 +23,7 @@ import '../../data/sun_log.dart';
 import '../../data/yield_log.dart';
 import 'tariff_day.dart' show kMoneyFloor, kMoneyFloorOwn, kMoneyFloorWhole;
 import '../../l10n/strings.dart';
+import '../faq_screen.dart';
 import '../icon_scale.dart';
 import '../savings_screen.dart';
 import '../setup_fields.dart';
@@ -1460,6 +1461,23 @@ class _YesterdayCardState extends State<YesterdayCard> {
                   key: const ValueKey('marge_eigen_dagen'),
                   style: Theme.of(context).textTheme.bodySmall),
             ],
+            // Panels that lag: what to look at, in the help pages.
+            if (status.state == WatchdogState.slightlyLow ||
+                status.state == WatchdogState.check)
+              Align(
+                alignment: AlignmentDirectional.centerStart,
+                child: TextButton.icon(
+                  key: const ValueKey('waakhond_hulp'),
+                  style: startEdgeLink(),
+                  icon: const AppIcon(Icons.help_outline),
+                  label: Text(faqLowYieldQuestion()),
+                  onPressed: () => Navigator.of(context).push<void>(
+                      MaterialPageRoute(
+                          builder: (_) => FaqScreen(
+                              country: widget.settings.country,
+                              query: faqLowYieldQuestion()))),
+                ),
+              ),
             const SizedBox(height: 8),
             Align(
               alignment: AlignmentDirectional.centerEnd,

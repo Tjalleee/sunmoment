@@ -1174,7 +1174,7 @@
         "name": "Energy Made Easy (AER), Solar Sharer Offer: what you need to know",
         "url": "https://www.energymadeeasy.gov.au/hot-topics/solar-sharer-offer-what-you-need-to-know",
         "doc": "internal notes",
-        "checked": "2026-11-15"
+        "checked": "2026-12-25"
       },
       "review_by": "2027-05-15",
       "note": "Three free hours every day, 12–15 (South Australia), from 1 July 2026.",
@@ -2774,6 +2774,7 @@
           "auto": false
         }
       ],
+      "holidays": "us_xcel_co",
       "bands": [
         "offPeak",
         "peak"
@@ -2785,6 +2786,7 @@
           "rows": [
             {
               "days": [
+                "holiday",
                 "weekend"
               ],
               "else": "offPeak"
@@ -2808,12 +2810,12 @@
       "source": {
         "official": true,
         "name": "Colorado PUC, Time of Use Rates",
-        "url": "https://puc.colorado.gov/time-of-use-rates",
+        "url": "https://puc.colorado.gov/puc-home/energy/time-of-use-rates",
         "doc": "internal notes",
-        "checked": "2026-11-29"
+        "checked": "2026-12-25"
       },
       "review_by": "2027-05-01",
-      "note": "\"For Xcel Energy, TOU is the default rate structure and customers must contact Xcel to opt-out.\" \"On-Peak: 5PM to 9PM on non-holiday weekdays, year-round\"; on-peak \"2.7 times higher than Off-Peak\"; since 1 November 2025. Holidays are off-peak, but the app has no US holiday set yet: a holiday weekday is shown as a normal weekday (the safe side). No prices. Black Hills is opt-in."
+      "note": "\"For Xcel Energy, TOU is the default rate structure and customers must contact Xcel to opt-out.\" \"On-Peak: 5PM to 9PM on non-holiday weekdays, year-round\"; on-peak \"2.7 times higher than Off-Peak\"; since 1 November 2025. Holidays are off-peak: the set us_xcel_co. No prices. Black Hills is opt-in."
     },
     {
       "id": "us_sce_tou_d_4_9pm",
@@ -2909,10 +2911,10 @@
         "name": "SCE, Time-Of-Use Residential Rate Plans",
         "url": "https://www.sce.com/save-money/rates-financing/residential-rate-plans/time-of-use-plans",
         "doc": "internal notes",
-        "checked": "2026-11-29"
+        "checked": "2026-12-25"
       },
       "review_by": "2027-05-01",
-      "note": "June–September weekdays: off-peak, on-peak 4 pm–9 pm; weekend: mid-peak 4 pm–9 pm; October–May, weekdays and weekend: super-off-peak 8 am–4 pm, mid-peak 4 pm–9 pm, off-peak the rest. Page prices are rounded and undated, so no prices here. Holidays: the tariff sheet was not opened; no US holiday set in the app."
+      "note": "June–September weekdays: off-peak, on-peak 4 pm–9 pm; weekend: mid-peak 4 pm–9 pm; October–May, weekdays and weekend: super-off-peak 8 am–4 pm, mid-peak 4 pm–9 pm, off-peak the rest. Page prices are rounded and undated, so no prices here. Holidays: the tariff sheet was not opened, so no holiday set here (the safe side)."
     },
     {
       "id": "us_aps_tou_4_7",
@@ -2925,7 +2927,9 @@
           "auto": false
         }
       ],
+      "holidays": "us_aps",
       "bands": [
+        "low",
         "offPeak",
         "peak"
       ],
@@ -2936,6 +2940,7 @@
           "rows": [
             {
               "days": [
+                "holiday",
                 "weekend"
               ],
               "else": "offPeak"
@@ -2943,6 +2948,40 @@
             {
               "days": [
                 "weekday"
+              ],
+              "months": [
+                11,
+                12,
+                1,
+                2,
+                3
+              ],
+              "hours": [
+                [
+                  "10:00",
+                  "15:00",
+                  "low"
+                ],
+                [
+                  "16:00",
+                  "19:00",
+                  "peak"
+                ]
+              ],
+              "else": "offPeak"
+            },
+            {
+              "days": [
+                "weekday"
+              ],
+              "months": [
+                4,
+                5,
+                6,
+                7,
+                8,
+                9,
+                10
               ],
               "hours": [
                 [
@@ -2957,13 +2996,12 @@
         }
       ],
       "source": {
-        "name": "APS, Solar Transition (rate plan options for solar customers)",
-        "url": "https://www.aps.com/en/Residential/Service-Plans/Understanding-Solar/Solar-Transition",
-        "doc": "internal notes",
-        "checked": "2026-12-24"
+        "name": "APS, Time-of-Use 4pm-7pm Weekdays",
+        "url": "https://www.aps.com/en/Residential/Service-Plans/Compare-Service-Plans/Time-of-Use-4pm-7pm-Weekdays",
+        "checked": "2026-12-25"
       },
       "review_by": "2027-05-01",
-      "note": "\"As a solar customer, you can choose one of these: Time-of-Use 4pm-7pm Weekdays; Time-of-Use 4pm-7pm Weekdays with Demand Charge; EV Overnight Charging 11pm-5am Weekdays\". Hours from the plan name only; the tariff sheet (holidays, seasons) not opened. No prices."
+      "note": "On-peak 4pm–7pm weekdays; weekends and holidays off-peak. \"Super off-peak hours provide the lowest off-peak energy rates during winter months (Nov–Apr bills), 10am–3pm weekdays (excluding off-peak holidays).\" Bills do not follow the calendar: only November–March count here, the days that fall on such a bill for everyone. The page also says that weekday nights, 11pm–5am, are cheaper still; its rate chart could not be read, so the app does not tell them apart. No prices."
     },
     {
       "id": "au_vdo_vic_tou",
@@ -3013,7 +3051,7 @@
         "name": "Essential Services Commission, Victorian Default Offer (2026-27)",
         "url": "https://www.esc.vic.gov.au/electricity-and-gas/prices-tariffs-and-benchmarks/victorian-default-offer",
         "doc": "internal notes",
-        "checked": "2026-11-29"
+        "checked": "2026-12-25"
       },
       "review_by": "2027-06-01",
       "note": "Three-period residential time of use: \"Peak usage charge 4 pm to 9 pm everyday\", \"Off peak usage charge 9 pm to 11 am everyday\", \"Solar soak usage charge 11 am to 4 pm everyday\" (incl. GST; per zone e.g. CitiPower 0.3831 / 0.2117 / 0.1659 $/kWh). The ESC's \"off peak\" costs more than solar soak, so it is \"mid\" here. Standing offer only; market offers may use other hours. Opt-in, never chosen at once."
@@ -3570,14 +3608,14 @@
         }
       ],
       "source": {
-        "name": "MERC, Order in Case No. 75 of 2025 (25 June 2025), ToD table in para 35",
-        "url": "https://www.mahadiscom.in/consumer/wp-content/uploads/2025/06/Order_Case-No.75-of-2025.pdf",
+        "official": true,
+        "name": "MERC, Order in Case No. 75 of 2025, post remand proceedings (25 March 2026), Table 8",
+        "url": "https://www.mahadiscom.in/wp-content/uploads/2026/07/Tariff-Order_Case-No.-75-of-2025-dated-25th-March-2026.pdf",
         "doc": "internal notes",
-        "checked": "2026-11-29",
-        "official": true
+        "checked": "2026-12-25"
       },
       "review_by": "2027-04-15",
-      "note": "Solar hours 09:00–17:00, rebate for LT-Residential and HT group housing: \"Rs. -0.80 (FY 26) Rs. -0.85 (FY 27) Rs. -0.90 (FY 28) Rs. -0.90 (FY 29) Rs. -1.00 (FY 30)\" per kWh; peak 17:00–24:00 has \"0\" for residential (no surcharge). Only MSEDCL homes with a smart ToD meter (Free Press Journal: \"From July 1, 2025, domestic low-tension consumers ... are eligible\"). Not Mumbai's Tata Power, Adani or BEST. Never chosen at once.",
+      "note": "Solar hours 09:00–17:00, rebate for LT-Residential and HT group housing: \"Rs. -0.80 (FY 26) Rs. -0.85 (FY 27) Rs. -0.90 (FY 28) Rs. -0.90 (FY 29) Rs. -1.00 (FY 30)\" per kWh; peak 17:00–24:00 has \"0\" for residential (no surcharge). Only MSEDCL homes with a smart ToD meter (Free Press Journal: \"From July 1, 2025, domestic low-tension consumers ... are eligible\"). Not Mumbai's Tata Power, Adani or BEST. Never chosen at once. 25 December 2026: the later order in the same case, after the court sent it back (25 March 2026), keeps the home table unchanged: 09:00-17:00 \"Rs. -0.85 (FY 27)\", 17:00-24:00 \"0\", and no night rebate.",
       "valid_from": "2025-07-01"
     },
     {
@@ -3619,7 +3657,7 @@
         "name": "MPERC, Highlights of Retail Supply Tariff Order for FY 2026-27 (No. MPERC/RE/2026/507, 26 March 2026), point 12, copy on Simpliance",
         "url": "https://simpliance.in/download/file/dXBsb2Fkcy9nb3Z0bm90aWZpY2F0aW9uL0FnZ3JlZ2F0ZSByZXZlbnVlIHJlcXVpcmVtZW50IGFuZCByZXRhaWwgU3VwcGx5IHRhcmlmZiBvcmRlciBmb3IgRlkgMjAyNi0yNy5wZGY=",
         "doc": "internal notes",
-        "checked": "2026-11-29"
+        "checked": "2026-12-25"
       },
       "review_by": "2027-04-15",
       "note": "\"Discounted tariff for smart meter consumers: 20% rebate on energy charge during solar hours to continue.\" Hours from two newspapers: Free Press Journal (West Discom: \"electricity used between 9 am and 5 pm ... earns a 20% discount\") and Dainik Jagran (\"consumption between 9 AM and 5 PM for smart meter users\"). Only homes with a smart meter. Tariff order for FY 2026-27 (until 31 March 2027)."
@@ -3663,7 +3701,7 @@
         "name": "DeshGujarat, GERC unveils FY 2026-27 power tariff (25 March 2026)",
         "url": "https://deshgujarat.com/2026/03/25/gerc-unveils-fy-2026-27-power-tariff-in-gujarat-no-base-rate-hike-more-rebates-for-smart-meters-solar-hours/",
         "doc": "internal notes",
-        "checked": "2026-11-29"
+        "checked": "2026-12-25"
       },
       "review_by": "2027-04-15",
       "note": "\"The benefit of the ToU Discount is now available to a wider range of consumers (RGP, GLP, NRGP, LTMD, and LT EV Charging Stations) using Smart Meters with Postpaid Billing\"; \"The 60-paise-per-unit discount period has been expanded from four hours (1100 to 1500 Hrs) to six hours daily (1100 to 1700 Hrs).\" Same in SolarQuarter (27 March 2026). From 1 April 2026, state-owned discoms; Torrent Power areas not confirmed. Trade press only (gercin.org could not be opened).",
@@ -3714,7 +3752,7 @@
         "name": "GKToday, Bihar's time-of-day electricity tariffs take effect for specified consumers (1 April 2026)",
         "url": "https://www.gktoday.in/bihars-time-of-day-electricity-tariffs-take-effect-for-specified-consumers/",
         "doc": "internal notes",
-        "checked": "2026-11-29"
+        "checked": "2026-12-25"
       },
       "review_by": "2027-04-15",
       "note": "BERC tariff order of 18 March 2026, from 1 April 2026, NBPDCL and SBPDCL: \"mandatory for non-agricultural consumers with smart meters\"; \"Off-peak hours are 9 a.m. to 5 p.m., evening peak hours are 5 p.m. to 11 p.m., and normal hours are 11 p.m. to 9 a.m. Off-peak energy charges are 80% of the normal rate. Evening peak charges are 110% for most categories\". Same hours in Free Press Journal and National Herald (peak \"may go up to 120%\": that is the commercial rate). Bihar also gives homes 125 free units a month.",
@@ -3765,7 +3803,7 @@
         "name": "KSEB, Circular on the tariff revision from 1 April 2025 to 31 March 2027 (22 March 2025), copy on GitHub Pages",
         "url": "https://anwarbio.github.io/kseb-bill-calculator/Tariff%20Revision%20Circular%202025-2027-17429697391004759589.pdf",
         "doc": "internal notes",
-        "checked": "2026-11-29"
+        "checked": "2026-12-25"
       },
       "review_by": "2027-04-15",
       "note": "Point 25: \"ToD tariff is made applicable for domestic consumers having monthly consumption above 250 units with 10% reduction in energy charge during day time (6.00 AM to 6.00 PM), 25% increase in peak hour charges\"; Table-5: \"Peak (6PM to 10 PM) 125%\"; night normal. Point 27: also prosumers whose net billable use exceeds 250 units. The South First (2025): same hours, 7.87 lakh homes. Only above 250 units a month: never chosen at once. The tariff runs until 31 March 2027."
@@ -4727,6 +4765,1394 @@
       },
       "review_by": "2027-06-01",
       "note": "\"Free power from 9pm-midnight, Monday to Friday\" (opened 6 December 2026). Weekends have no free hours. Hours only; no prices. Opt-in, never chosen by itself."
+    },
+    {
+      "id": "pl_g12",
+      "name": "G12 (Tauron, Energa, Stoen)",
+      "label": "Tauron, Energa, Stoen",
+      "where": [
+        {
+          "cc": "PL",
+          "auto": false
+        }
+      ],
+      "bands": [
+        "offPeak",
+        "peak"
+      ],
+      "cheap_hours": "13:00–15:00, 22:00–06:00",
+      "periods": [
+        {
+          "rows": [
+            {
+              "days": [
+                "all"
+              ],
+              "hours": [
+                [
+                  "06:00",
+                  "13:00",
+                  "peak"
+                ],
+                [
+                  "15:00",
+                  "22:00",
+                  "peak"
+                ]
+              ],
+              "else": "offPeak"
+            }
+          ]
+        }
+      ],
+      "valid_from": "2027-01-01",
+      "source": {
+        "official": true,
+        "name": "URE, Biuletyn Branżowy, 17 December 2026: Taryfa TAURON Dystrybucja 2027",
+        "url": "https://bip.ure.gov.pl/download/3/21397/TauronDystrybucja.pdf",
+        "checked": "2026-12-25"
+      },
+      "review_by": "2027-12-20",
+      "note": "G12: night zone 13–15 and 22–6, every day. The same hours at Energa-Operator (21394/ENERGAOperator.pdf) and Stoen Operator (21396/StoenOperator.pdf, 2.2.1.5). Enea's G12 has no fixed hours: left out. Tauron: meters not yet adapted keep their own settings. By the tariff the meter's clock keeps winter time all year, unless the meter follows summer time by itself: with an older meter the hours fall an hour later in summer. No prices."
+    },
+    {
+      "id": "pl_g12_pge",
+      "name": "G12 (PGE)",
+      "label": "PGE",
+      "where": [
+        {
+          "cc": "PL",
+          "auto": false
+        }
+      ],
+      "bands": [
+        "offPeak",
+        "peak"
+      ],
+      "cheap_hours": "22:00–06:00",
+      "periods": [
+        {
+          "rows": [
+            {
+              "days": [
+                "all"
+              ],
+              "months": [
+                4,
+                5,
+                6,
+                7,
+                8,
+                9
+              ],
+              "hours": [
+                [
+                  "06:00",
+                  "15:00",
+                  "peak"
+                ],
+                [
+                  "17:00",
+                  "22:00",
+                  "peak"
+                ]
+              ],
+              "else": "offPeak"
+            },
+            {
+              "days": [
+                "all"
+              ],
+              "months": [
+                1,
+                2,
+                3,
+                10,
+                11,
+                12
+              ],
+              "hours": [
+                [
+                  "06:00",
+                  "13:00",
+                  "peak"
+                ],
+                [
+                  "15:00",
+                  "22:00",
+                  "peak"
+                ]
+              ],
+              "else": "offPeak"
+            }
+          ]
+        }
+      ],
+      "valid_from": "2027-01-01",
+      "source": {
+        "official": true,
+        "name": "URE, Biuletyn Branżowy, 17 December 2026: Taryfa PGE Dystrybucja 2027",
+        "url": "https://bip.ure.gov.pl/download/3/21398/PGEDystrybucja.pdf",
+        "checked": "2026-12-25"
+      },
+      "review_by": "2027-12-20",
+      "note": "G12: 1 April–30 September 15–17 and 22–6; 1 October–31 March 13–15 and 22–6, every day. By the tariff the meter's clock keeps winter time all year, unless the meter follows summer time by itself: with an older meter the hours fall an hour later in summer. No prices."
+    },
+    {
+      "id": "pl_g12w",
+      "name": "G12w (Tauron, Energa)",
+      "label": "Tauron, Energa",
+      "where": [
+        {
+          "cc": "PL",
+          "auto": false
+        }
+      ],
+      "holidays": "pl",
+      "bands": [
+        "offPeak",
+        "peak"
+      ],
+      "cheap_hours": "13:00–15:00, 22:00–06:00",
+      "weekend_cheap": true,
+      "periods": [
+        {
+          "rows": [
+            {
+              "days": [
+                "holiday",
+                "weekend"
+              ],
+              "else": "offPeak"
+            },
+            {
+              "days": [
+                "weekday"
+              ],
+              "hours": [
+                [
+                  "06:00",
+                  "13:00",
+                  "peak"
+                ],
+                [
+                  "15:00",
+                  "22:00",
+                  "peak"
+                ]
+              ],
+              "else": "offPeak"
+            }
+          ]
+        }
+      ],
+      "valid_from": "2027-01-01",
+      "source": {
+        "official": true,
+        "name": "URE, Biuletyn Branżowy, 17 December 2026: Taryfa TAURON Dystrybucja 2027",
+        "url": "https://bip.ure.gov.pl/download/3/21397/TauronDystrybucja.pdf",
+        "checked": "2026-12-25"
+      },
+      "review_by": "2027-12-20",
+      "note": "G12w: Monday–Friday 13–15 and 22–6, and all hours of Saturdays, Sundays and other statutory days off. The same at Energa-Operator (21394/ENERGAOperator.pdf). By the tariff the meter's clock keeps winter time all year, unless the meter follows summer time by itself: with an older meter the hours fall an hour later in summer. No prices."
+    },
+    {
+      "id": "pl_g12w_pge",
+      "name": "G12w (PGE)",
+      "label": "PGE",
+      "where": [
+        {
+          "cc": "PL",
+          "auto": false
+        }
+      ],
+      "holidays": "pl",
+      "bands": [
+        "offPeak",
+        "peak"
+      ],
+      "cheap_hours": "22:00–06:00",
+      "weekend_cheap": true,
+      "periods": [
+        {
+          "rows": [
+            {
+              "days": [
+                "holiday",
+                "weekend"
+              ],
+              "else": "offPeak"
+            },
+            {
+              "days": [
+                "weekday"
+              ],
+              "months": [
+                4,
+                5,
+                6,
+                7,
+                8,
+                9
+              ],
+              "hours": [
+                [
+                  "06:00",
+                  "15:00",
+                  "peak"
+                ],
+                [
+                  "17:00",
+                  "22:00",
+                  "peak"
+                ]
+              ],
+              "else": "offPeak"
+            },
+            {
+              "days": [
+                "weekday"
+              ],
+              "months": [
+                1,
+                2,
+                3,
+                10,
+                11,
+                12
+              ],
+              "hours": [
+                [
+                  "06:00",
+                  "13:00",
+                  "peak"
+                ],
+                [
+                  "15:00",
+                  "22:00",
+                  "peak"
+                ]
+              ],
+              "else": "offPeak"
+            }
+          ]
+        }
+      ],
+      "valid_from": "2027-01-01",
+      "source": {
+        "official": true,
+        "name": "URE, Biuletyn Branżowy, 17 December 2026: Taryfa PGE Dystrybucja 2027",
+        "url": "https://bip.ure.gov.pl/download/3/21398/PGEDystrybucja.pdf",
+        "checked": "2026-12-25"
+      },
+      "review_by": "2027-12-20",
+      "note": "G12w: Monday–Friday as G12 (April–September 15–17, October–March 13–15, and 22–6), and all hours of Saturdays, Sundays and other statutory days off. By the tariff the meter's clock keeps winter time all year, unless the meter follows summer time by itself: with an older meter the hours fall an hour later in summer. No prices."
+    },
+    {
+      "id": "pl_g12w_stoen",
+      "name": "G12w (Stoen)",
+      "label": "Stoen",
+      "where": [
+        {
+          "cc": "PL",
+          "auto": false
+        }
+      ],
+      "holidays": "pl",
+      "bands": [
+        "offPeak",
+        "peak"
+      ],
+      "cheap_hours": "22:00–06:00",
+      "weekend_cheap": true,
+      "periods": [
+        {
+          "rows": [
+            {
+              "days": [
+                "holiday",
+                "weekend"
+              ],
+              "else": "offPeak"
+            },
+            {
+              "days": [
+                "weekday"
+              ],
+              "hours": [
+                [
+                  "06:00",
+                  "22:00",
+                  "peak"
+                ]
+              ],
+              "else": "offPeak"
+            }
+          ]
+        }
+      ],
+      "valid_from": "2027-01-01",
+      "source": {
+        "official": true,
+        "name": "URE, Biuletyn Branżowy, 17 December 2026: Taryfa Stoen Operator 2027",
+        "url": "https://bip.ure.gov.pl/download/3/21396/StoenOperator.pdf",
+        "checked": "2026-12-25"
+      },
+      "review_by": "2027-12-20",
+      "note": "2.2.1.6 G12w: \"Od poniedziałku do piątku w godzinach 22–6 oraz wszystkie godziny sobót, niedziel i innych dni ustawowo wolnych od pracy\". By the tariff the meter's clock keeps winter time all year, unless the meter follows summer time by itself: with an older meter the hours fall an hour later in summer. No prices."
+    },
+    {
+      "id": "pl_g12w_enea",
+      "name": "G12w (Enea)",
+      "label": "Enea",
+      "where": [
+        {
+          "cc": "PL",
+          "auto": false
+        }
+      ],
+      "holidays": "pl",
+      "bands": [
+        "offPeak",
+        "peak"
+      ],
+      "cheap_hours": "21:00–06:00",
+      "weekend_cheap": true,
+      "periods": [
+        {
+          "rows": [
+            {
+              "days": [
+                "holiday",
+                "weekend"
+              ],
+              "else": "offPeak"
+            },
+            {
+              "days": [
+                "weekday"
+              ],
+              "hours": [
+                [
+                  "06:00",
+                  "21:00",
+                  "peak"
+                ]
+              ],
+              "else": "offPeak"
+            }
+          ]
+        }
+      ],
+      "valid_from": "2027-01-01",
+      "source": {
+        "official": true,
+        "name": "URE, Biuletyn Branżowy, 17 December 2026: Taryfa ENEA Operator 2027",
+        "url": "https://bip.ure.gov.pl/download/3/21395/EneaOperator.pdf",
+        "checked": "2026-12-25"
+      },
+      "review_by": "2027-12-20",
+      "note": "G12w: Monday–Friday 21–6, and all hours of Saturdays, Sundays and other statutory days off. By the tariff the meter's clock keeps winter time all year, unless the meter follows summer time by itself: with an older meter the hours fall an hour later in summer. No prices."
+    },
+    {
+      "id": "pl_g12_sezon",
+      "name": "G12sezON, G12Aktywna",
+      "label": "Enea, Stoen",
+      "where": [
+        {
+          "cc": "PL",
+          "auto": false
+        }
+      ],
+      "bands": [
+        "offPeak",
+        "peak"
+      ],
+      "cheap_hours": "04:00–06:00, 11:00–13:00",
+      "periods": [
+        {
+          "rows": [
+            {
+              "days": [
+                "all"
+              ],
+              "months": [
+                4,
+                5,
+                6,
+                7,
+                8,
+                9
+              ],
+              "hours": [
+                [
+                  "00:00",
+                  "04:00",
+                  "peak"
+                ],
+                [
+                  "06:00",
+                  "09:00",
+                  "peak"
+                ],
+                [
+                  "17:00",
+                  "24:00",
+                  "peak"
+                ]
+              ],
+              "else": "offPeak"
+            },
+            {
+              "days": [
+                "all"
+              ],
+              "months": [
+                1,
+                2,
+                3,
+                10,
+                11,
+                12
+              ],
+              "hours": [
+                [
+                  "06:00",
+                  "11:00",
+                  "peak"
+                ],
+                [
+                  "13:00",
+                  "22:00",
+                  "peak"
+                ]
+              ],
+              "else": "offPeak"
+            }
+          ]
+        }
+      ],
+      "valid_from": "2027-01-01",
+      "source": {
+        "official": true,
+        "name": "URE, Biuletyn Branżowy, 17 December 2026: Taryfa ENEA Operator 2027",
+        "url": "https://bip.ure.gov.pl/download/3/21395/EneaOperator.pdf",
+        "checked": "2026-12-25"
+      },
+      "review_by": "2027-12-20",
+      "note": "2.2.1.10 G12sezON: April–September 4–6 and 9–17, October–March 22–6 and 11–13; G12Aktywna of Stoen Operator (21396/StoenOperator.pdf) has the same hours. Enea counts whole weekends and days off as cheap only where the meter allows it: the rows keep the same hours every day (the safe side). By the tariff the meter's clock keeps winter time all year, unless the meter follows summer time by itself: with an older meter the hours fall an hour later in summer. No prices."
+    },
+    {
+      "id": "gr_g1n",
+      "name": "Γ1Ν",
+      "label": "ΥΠΕΝ",
+      "where": [
+        {
+          "cc": "GR",
+          "auto": false
+        }
+      ],
+      "bands": [
+        "offPeak",
+        "peak"
+      ],
+      "cheap_hours": "02:00–04:00, 12:00–15:00",
+      "periods": [
+        {
+          "rows": [
+            {
+              "days": [
+                "all"
+              ],
+              "months": [
+                4,
+                5,
+                6,
+                7,
+                8,
+                9,
+                10
+              ],
+              "hours": [
+                [
+                  "02:00",
+                  "04:00",
+                  "offPeak"
+                ],
+                [
+                  "11:00",
+                  "15:00",
+                  "offPeak"
+                ]
+              ],
+              "else": "peak"
+            },
+            {
+              "days": [
+                "all"
+              ],
+              "months": [
+                11,
+                12,
+                1,
+                2,
+                3
+              ],
+              "hours": [
+                [
+                  "02:00",
+                  "05:00",
+                  "offPeak"
+                ],
+                [
+                  "12:00",
+                  "15:00",
+                  "offPeak"
+                ]
+              ],
+              "else": "peak"
+            }
+          ]
+        }
+      ],
+      "source": {
+        "official": true,
+        "name": "gov.gr Μίτος, Ζώνη μειωμένου τιμολογίου ηλεκτρικής ενέργειας (ΥΑ ΥΠΕΝ/ΓΔΕ/11742/460)",
+        "url": "https://mitos.gov.gr/index.php/%CE%94%CE%94:%CE%96%CF%8E%CE%BD%CE%B7_%CE%BC%CE%B5%CE%B9%CF%89%CE%BC%CE%AD%CE%BD%CE%BF%CF%85_%CF%84%CE%B9%CE%BC%CE%BF%CE%BB%CE%BF%CE%B3%CE%AF%CE%BF%CF%85_%CE%B7%CE%BB%CE%B5%CE%BA%CF%84%CF%81%CE%B9%CE%BA%CE%AE%CF%82_%CE%B5%CE%BD%CE%AD%CF%81%CE%B3%CE%B5%CE%B9%CE%B1%CF%82",
+        "checked": "2026-12-25"
+      },
+      "review_by": "2027-06-01",
+      "note": "National two-zone reduced tariff since 1 February 2025: November–March 12–15 and 2–5, April–October 11–15 and 2–4, every day. For homes on the reduced (night) tariff only: never chosen at once. No prices: they are the supplier's."
+    },
+    {
+      "id": "pk_tou",
+      "name": "ToU",
+      "label": "NEPRA",
+      "where": [
+        {
+          "cc": "PK",
+          "auto": false
+        }
+      ],
+      "bands": [
+        "offPeak",
+        "peak"
+      ],
+      "cheap_hours": "23:00–17:00",
+      "periods": [
+        {
+          "rows": [
+            {
+              "days": [
+                "all"
+              ],
+              "months": [
+                12,
+                1,
+                2
+              ],
+              "hours": [
+                [
+                  "17:00",
+                  "21:00",
+                  "peak"
+                ]
+              ],
+              "else": "offPeak"
+            },
+            {
+              "days": [
+                "all"
+              ],
+              "months": [
+                6,
+                7,
+                8
+              ],
+              "hours": [
+                [
+                  "19:00",
+                  "23:00",
+                  "peak"
+                ]
+              ],
+              "else": "offPeak"
+            },
+            {
+              "days": [
+                "all"
+              ],
+              "months": [
+                3,
+                4,
+                5,
+                9,
+                10,
+                11
+              ],
+              "hours": [
+                [
+                  "18:00",
+                  "22:00",
+                  "peak"
+                ]
+              ],
+              "else": "offPeak"
+            }
+          ]
+        }
+      ],
+      "source": {
+        "official": true,
+        "name": "NEPRA, determination TRF-627 (PESCO supply tariff, 7 January 2026), Annex, terms and conditions 10",
+        "url": "https://nepra.org.pk/tariff/Tariff/Ex-WAPDA%20DISCOS/2026/TRF-627%20DETERMINATION%20OF%20PESCO%20FOR%20SUPPLY%20TARIFF%2007-01-2026%20291-98.PDF",
+        "checked": "2026-12-25"
+      },
+      "review_by": "2027-06-01",
+      "note": "\"Peak and Off Peak hours for the application of Time Of Use (TOU) Tariff\": December–February 5 PM to 9 PM, March–May 6 PM to 10 PM, June–August 7 PM to 11 PM, September–November 6 PM to 10 PM; off-peak the \"Remaining 20 hours of the day\". Only for homes with a ToU meter: never chosen at once. Opened for one company (PESCO); others may differ, the bill decides. No prices."
+    },
+    {
+      "id": "us_smud_tod",
+      "name": "SMUD Time-of-Day 5–8 p.m.",
+      "label": "SMUD",
+      "where": [
+        {
+          "cc": "US",
+          "adm": "US-CA",
+          "auto": false
+        }
+      ],
+      "holidays": "us_smud",
+      "bands": [
+        "offPeak",
+        "mid",
+        "peak"
+      ],
+      "cheap_hours": "00:00–12:00",
+      "weekend_cheap": true,
+      "periods": [
+        {
+          "rows": [
+            {
+              "days": [
+                "holiday",
+                "weekend"
+              ],
+              "else": "offPeak"
+            },
+            {
+              "days": [
+                "weekday"
+              ],
+              "months": [
+                6,
+                7,
+                8,
+                9
+              ],
+              "hours": [
+                [
+                  "12:00",
+                  "17:00",
+                  "mid"
+                ],
+                [
+                  "17:00",
+                  "20:00",
+                  "peak"
+                ],
+                [
+                  "20:00",
+                  "24:00",
+                  "mid"
+                ]
+              ],
+              "else": "offPeak"
+            },
+            {
+              "days": [
+                "weekday"
+              ],
+              "months": [
+                10,
+                11,
+                12,
+                1,
+                2,
+                3,
+                4,
+                5
+              ],
+              "hours": [
+                [
+                  "17:00",
+                  "20:00",
+                  "peak"
+                ]
+              ],
+              "else": "offPeak"
+            }
+          ]
+        }
+      ],
+      "source": {
+        "name": "SMUD, Residential rates",
+        "url": "https://www.smud.org/account/rates/residential-rates",
+        "checked": "2026-12-25"
+      },
+      "review_by": "2027-06-01",
+      "note": "\"Peak = Weekdays between 5 p.m. and 8 p.m. Mid-peak = Weekdays between noon and midnight (except during peak hours). Off-peak = All other hours, including weekends and holidays.\" Mid-peak only in summer, 1 June–30 September. No prices."
+    },
+    {
+      "id": "us_sdge_tou_dr1",
+      "name": "SDG&E TOU-DR1, EV-TOU-5",
+      "label": "SDG&E",
+      "where": [
+        {
+          "cc": "US",
+          "adm": "US-CA",
+          "auto": false
+        }
+      ],
+      "holidays": "us_sdge",
+      "bands": [
+        "low",
+        "offPeak",
+        "peak"
+      ],
+      "cheap_hours": "21:00–16:00",
+      "periods": [
+        {
+          "rows": [
+            {
+              "days": [
+                "holiday",
+                "weekend"
+              ],
+              "hours": [
+                [
+                  "14:00",
+                  "16:00",
+                  "offPeak"
+                ],
+                [
+                  "16:00",
+                  "21:00",
+                  "peak"
+                ],
+                [
+                  "21:00",
+                  "24:00",
+                  "offPeak"
+                ]
+              ],
+              "else": "low"
+            },
+            {
+              "days": [
+                "weekday"
+              ],
+              "hours": [
+                [
+                  "06:00",
+                  "10:00",
+                  "offPeak"
+                ],
+                [
+                  "14:00",
+                  "16:00",
+                  "offPeak"
+                ],
+                [
+                  "16:00",
+                  "21:00",
+                  "peak"
+                ],
+                [
+                  "21:00",
+                  "24:00",
+                  "offPeak"
+                ]
+              ],
+              "else": "low"
+            }
+          ]
+        }
+      ],
+      "source": {
+        "name": "SDG&E, Residential Pricing Plans",
+        "url": "https://www.sdge.com/residential/pricing-plans",
+        "checked": "2026-12-25"
+      },
+      "review_by": "2027-06-01",
+      "note": "Weekdays: super off-peak 12–6 a.m. and 10 a.m.–2 p.m., on-peak 4–9 p.m., off-peak the rest. Weekends and holidays: super off-peak 12 a.m.–2 p.m., on-peak 4–9 p.m. EV-TOU-5 has the same hours; TOU-DR2 has only the on-peak hours. No prices."
+    },
+    {
+      "id": "us_pge_or_tod",
+      "name": "Portland General Electric Time of Day",
+      "label": "PGE Oregon",
+      "where": [
+        {
+          "cc": "US",
+          "adm": "US-OR",
+          "auto": false
+        }
+      ],
+      "holidays": "us_pge_or",
+      "bands": [
+        "offPeak",
+        "mid",
+        "peak"
+      ],
+      "cheap_hours": "21:00–07:00",
+      "weekend_cheap": true,
+      "periods": [
+        {
+          "rows": [
+            {
+              "days": [
+                "holiday",
+                "weekend"
+              ],
+              "else": "offPeak"
+            },
+            {
+              "days": [
+                "weekday"
+              ],
+              "hours": [
+                [
+                  "07:00",
+                  "17:00",
+                  "mid"
+                ],
+                [
+                  "17:00",
+                  "21:00",
+                  "peak"
+                ]
+              ],
+              "else": "offPeak"
+            }
+          ]
+        }
+      ],
+      "source": {
+        "name": "Portland General Electric, Time of Day",
+        "url": "https://portlandgeneral.com/about/info/pricing-plans/time-of-day",
+        "checked": "2026-12-25"
+      },
+      "review_by": "2027-06-01",
+      "note": "Off-peak 9 p.m.–7 a.m. and all weekend and holidays, mid-peak 7 a.m.–5 p.m., on-peak 5–9 p.m. Monday–Friday. Optional plan. No prices."
+    },
+    {
+      "id": "us_dte_tod_3_7",
+      "name": "DTE Time of Day 3–7 p.m.",
+      "label": "DTE",
+      "where": [
+        {
+          "cc": "US",
+          "adm": "US-MI",
+          "auto": false
+        }
+      ],
+      "bands": [
+        "offPeak",
+        "peak"
+      ],
+      "cheap_hours": "19:00–15:00",
+      "weekend_cheap": true,
+      "periods": [
+        {
+          "rows": [
+            {
+              "days": [
+                "weekend"
+              ],
+              "else": "offPeak"
+            },
+            {
+              "days": [
+                "weekday"
+              ],
+              "hours": [
+                [
+                  "15:00",
+                  "19:00",
+                  "peak"
+                ]
+              ],
+              "else": "offPeak"
+            }
+          ]
+        }
+      ],
+      "source": {
+        "name": "DTE Energy, Time of Day 3 p.m. - 7 p.m.",
+        "url": "https://solutions.dteenergy.com/dte/en/Products/Time-of-Day-3-p-m---7-p-m-/p/TOD-3-7",
+        "checked": "2026-12-25"
+      },
+      "review_by": "2027-06-01",
+      "note": "Rate book sheet D-14.05 (D1.11, on michigan.gov): \"On-Peak Hours: All kWh used between 3:00PM and 7:00PM Monday through Friday. Off-Peak Hours: All other kWh used.\" All year; no holidays named. No prices."
+    },
+    {
+      "id": "us_consumers_summer",
+      "name": "Consumers Energy Summer Rate",
+      "label": "Consumers Energy",
+      "where": [
+        {
+          "cc": "US",
+          "adm": "US-MI",
+          "auto": false
+        }
+      ],
+      "bands": [
+        "offPeak",
+        "peak"
+      ],
+      "cheap_hours": "19:00–14:00",
+      "weekend_cheap": true,
+      "periods": [
+        {
+          "rows": [
+            {
+              "days": [
+                "weekend"
+              ],
+              "else": "offPeak"
+            },
+            {
+              "days": [
+                "weekday"
+              ],
+              "months": [
+                6,
+                7,
+                8,
+                9
+              ],
+              "hours": [
+                [
+                  "14:00",
+                  "19:00",
+                  "peak"
+                ]
+              ],
+              "else": "offPeak"
+            },
+            {
+              "days": [
+                "weekday"
+              ],
+              "months": [
+                10,
+                11,
+                12,
+                1,
+                2,
+                3,
+                4,
+                5
+              ],
+              "else": "offPeak"
+            }
+          ]
+        }
+      ],
+      "source": {
+        "name": "Consumers Energy, Summer Rate",
+        "url": "https://www.consumersenergy.com/residential/account-and-billing/rates/summer-rate",
+        "checked": "2026-12-25"
+      },
+      "review_by": "2027-06-01",
+      "note": "\"High-demand pricing occurs from June 1 through September 30 on weekdays from 2 p.m. to 7 p.m.\"; the other months a flat rate. The standard rate for all homes. No holidays named. No prices."
+    },
+    {
+      "id": "jp_chubu_smart",
+      "name": "スマートライフプラン",
+      "label": "中部電力ミライズ",
+      "where": [
+        {
+          "cc": "JP",
+          "auto": false
+        }
+      ],
+      "holidays": "jp_chubu",
+      "bands": [
+        "offPeak",
+        "mid",
+        "peak"
+      ],
+      "cheap_hours": "22:00–08:00",
+      "periods": [
+        {
+          "rows": [
+            {
+              "days": [
+                "holiday",
+                "weekend"
+              ],
+              "hours": [
+                [
+                  "08:00",
+                  "22:00",
+                  "mid"
+                ]
+              ],
+              "else": "offPeak"
+            },
+            {
+              "days": [
+                "weekday"
+              ],
+              "hours": [
+                [
+                  "08:00",
+                  "10:00",
+                  "mid"
+                ],
+                [
+                  "10:00",
+                  "17:00",
+                  "peak"
+                ],
+                [
+                  "17:00",
+                  "22:00",
+                  "mid"
+                ]
+              ],
+              "else": "offPeak"
+            }
+          ]
+        }
+      ],
+      "source": {
+        "name": "中部電力ミライズ, 電気料金単価表 (2027年4月1日実施), スマートライフプランの時間帯区分",
+        "url": "https://miraiz.chuden.co.jp/files/01/revision/2027/price_01.pdf",
+        "checked": "2026-12-25"
+      },
+      "review_by": "2027-06-01",
+      "note": "昼間時間 10–17 except on holidays and weekends; 軽負荷時間 8–10 and 17–22 (holidays and weekends 8–22); 夜間時間 the rest. On request the light hours start and end an hour later (9–23) or earlier (7–21): such a home fills in its own hours. No prices."
+    },
+    {
+      "id": "jp_kyuden_ohisama",
+      "name": "おひさま昼トクプラン",
+      "label": "九州電力",
+      "where": [
+        {
+          "cc": "JP",
+          "auto": false
+        }
+      ],
+      "bands": [
+        "offPeak",
+        "mid",
+        "peak"
+      ],
+      "cheap_hours": "10:00–16:00",
+      "periods": [
+        {
+          "rows": [
+            {
+              "days": [
+                "all"
+              ],
+              "hours": [
+                [
+                  "08:00",
+                  "10:00",
+                  "peak"
+                ],
+                [
+                  "10:00",
+                  "16:00",
+                  "offPeak"
+                ],
+                [
+                  "16:00",
+                  "18:00",
+                  "peak"
+                ]
+              ],
+              "else": "mid"
+            }
+          ]
+        }
+      ],
+      "source": {
+        "name": "九州電力, おひさま昼トクプラン",
+        "url": "https://customer.kyuden.co.jp/ja/electricity/home-plan/ohisama.html",
+        "checked": "2026-12-25"
+      },
+      "review_by": "2027-06-01",
+      "note": "おひさまタイム 10–16, シフトタイム 8–10 and 16–18, だんらんタイム 18–8, every day (terms of 1 April 2026, section 5: https://customer.kyuden.co.jp/download/pdf/conditions/conditions_electricity_ohisama_20260401.pdf). For homes with a heat pump boiler, battery or electric car. No prices."
+    },
+    {
+      "id": "gb_eon_next_drive",
+      "name": "Next Drive",
+      "label": "E.ON Next",
+      "where": [
+        {
+          "cc": "GB",
+          "region": "greatBritain",
+          "auto": false
+        }
+      ],
+      "bands": [
+        "offPeak",
+        "peak"
+      ],
+      "cheap_hours": "00:00–06:00",
+      "periods": [
+        {
+          "rows": [
+            {
+              "days": [
+                "all"
+              ],
+              "hours": [
+                [
+                  "00:00",
+                  "06:00",
+                  "offPeak"
+                ]
+              ],
+              "else": "peak"
+            }
+          ]
+        }
+      ],
+      "source": {
+        "name": "E.ON Next, Next Drive",
+        "url": "https://www.eonnext.com/tariffs/next-drive",
+        "checked": "2026-12-25"
+      },
+      "review_by": "2027-06-01",
+      "note": "\"Next Drive and Next Drive Smart off-peak hours 12am - 6am. The off-peak period refers to the off peak rates used for the whole home, not just for car charging.\" Daily. No prices."
+    },
+    {
+      "id": "gb_edf_ev",
+      "name": "EV tariffs (GoElectric)",
+      "label": "EDF",
+      "where": [
+        {
+          "cc": "GB",
+          "region": "greatBritain",
+          "auto": false
+        }
+      ],
+      "bands": [
+        "offPeak",
+        "peak"
+      ],
+      "cheap_hours": "23:00–06:00",
+      "periods": [
+        {
+          "rows": [
+            {
+              "days": [
+                "all"
+              ],
+              "hours": [
+                [
+                  "00:00",
+                  "06:00",
+                  "offPeak"
+                ],
+                [
+                  "23:00",
+                  "24:00",
+                  "offPeak"
+                ]
+              ],
+              "else": "peak"
+            }
+          ]
+        }
+      ],
+      "source": {
+        "name": "EDF, EV tariffs",
+        "url": "https://www.edfenergy.com/electric-cars/ev-tariffs",
+        "checked": "2026-12-25"
+      },
+      "review_by": "2027-06-01",
+      "note": "\"7 hours of cheaper off-peak electricity every night from 11 pm–6 am\"; also for the electricity used around the home. No prices."
+    },
+    {
+      "id": "nz_genesis_evhome",
+      "name": "EVHome",
+      "label": "Genesis",
+      "where": [
+        {
+          "cc": "NZ",
+          "auto": false
+        }
+      ],
+      "bands": [
+        "offPeak",
+        "peak"
+      ],
+      "cheap_hours": "21:00–07:00",
+      "periods": [
+        {
+          "rows": [
+            {
+              "days": [
+                "all"
+              ],
+              "hours": [
+                [
+                  "00:00",
+                  "07:00",
+                  "offPeak"
+                ],
+                [
+                  "21:00",
+                  "24:00",
+                  "offPeak"
+                ]
+              ],
+              "else": "peak"
+            }
+          ]
+        }
+      ],
+      "source": {
+        "name": "Genesis, EVHome",
+        "url": "https://www.genesisenergy.co.nz/for-home/products/electric-vehicles/evhome",
+        "checked": "2026-12-25"
+      },
+      "review_by": "2027-06-01",
+      "note": "Night rate 9pm–7am, every day. No prices."
+    },
+    {
+      "id": "nz_electrickiwi_movemaster",
+      "name": "MoveMaster",
+      "label": "Electric Kiwi",
+      "where": [
+        {
+          "cc": "NZ",
+          "auto": false
+        }
+      ],
+      "bands": [
+        "offPeak",
+        "mid",
+        "peak"
+      ],
+      "cheap_hours": "23:00–07:00",
+      "periods": [
+        {
+          "rows": [
+            {
+              "days": [
+                "weekend"
+              ],
+              "hours": [
+                [
+                  "00:00",
+                  "07:00",
+                  "offPeak"
+                ],
+                [
+                  "23:00",
+                  "24:00",
+                  "offPeak"
+                ]
+              ],
+              "else": "mid"
+            },
+            {
+              "days": [
+                "weekday"
+              ],
+              "hours": [
+                [
+                  "00:00",
+                  "07:00",
+                  "offPeak"
+                ],
+                [
+                  "07:00",
+                  "09:00",
+                  "peak"
+                ],
+                [
+                  "17:00",
+                  "21:00",
+                  "peak"
+                ],
+                [
+                  "23:00",
+                  "24:00",
+                  "offPeak"
+                ]
+              ],
+              "else": "mid"
+            }
+          ]
+        }
+      ],
+      "source": {
+        "name": "Electric Kiwi, MoveMaster",
+        "url": "https://www.electrickiwi.co.nz/power/movemaster",
+        "checked": "2026-12-25"
+      },
+      "review_by": "2027-06-01",
+      "note": "\"Peak time slots are between 7am-9am and 5pm-9pm on weekdays. Off-peak shoulder is between 9am-5pm and 9pm-11pm on weekdays, and between 7am-11pm on weekends. The off-peak night time slot is between 11pm-7am daily.\" No holidays named. No prices."
+    },
+    {
+      "id": "nz_mercury_flex",
+      "name": "Flex Rates",
+      "label": "Mercury",
+      "where": [
+        {
+          "cc": "NZ",
+          "auto": false
+        }
+      ],
+      "bands": [
+        "offPeak",
+        "peak"
+      ],
+      "cheap_hours": "11:00–17:00, 21:30–07:00",
+      "periods": [
+        {
+          "rows": [
+            {
+              "days": [
+                "all"
+              ],
+              "hours": [
+                [
+                  "00:00",
+                  "07:00",
+                  "offPeak"
+                ],
+                [
+                  "11:00",
+                  "17:00",
+                  "offPeak"
+                ],
+                [
+                  "21:30",
+                  "24:00",
+                  "offPeak"
+                ]
+              ],
+              "else": "peak"
+            }
+          ]
+        }
+      ],
+      "source": {
+        "name": "Mercury, Flex Rates",
+        "url": "https://www.mercury.co.nz/electricity/flex-rates",
+        "checked": "2026-12-25"
+      },
+      "review_by": "2027-06-01",
+      "note": "\"Off-peak: 11am - 4.59pm and 9.30pm - 6.59am. Peak: 7am - 10.59am and 5pm - 9.29pm.\" Every day of the week. No prices."
     }
   ]
 }

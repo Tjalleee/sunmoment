@@ -191,7 +191,7 @@
   "besparingAlgemeenExtra": "Med en elvandvarmer eller elbil kan det være meget mere.",
   "wattPerPaneelKort": "Watt pr. panel (står i dit tilbud, fx 430)",
   "codeGekopieerd": "Kode kopieret.",
-  "meldingenVolledig": "Notifikationer hører til den fulde version.",
+  "meldingenVolledig": "Beskeder hører til den fulde version.",
   "panelenNaar": "",
   "@panelenNaar": {
     "x-dart-only": true,
@@ -613,12 +613,12 @@
   },
   "avondmelding": "Aftenbesked: plan for i morgen",
   "privacyBronnen": "Privatliv og kilder",
-  "privacyTekst": "Du behøver ingen konto. Appen sender os ingen oplysninger om dig, som vi kan læse. Vi kan kun læse en feedbackbesked, som du selv sender.\n\nTil vejret spørger din telefon selv om en vejrudsigt (data fra vejrtjenester som den tyske DWD). Vejrudsigten gælder dit eget sted, og appen kobler den sammen med dine egne solpaneler, dit tag og dine apparater. I alle lande spørger appen først vores egne vejrfiler hos Bunny.net (et europæisk firma). For at holde dit sted privat henter din telefon der vejret for et stort område. Ud fra det vælger telefonen selv vejrudsigten for dit eget sted, et felt på ca. 10 km. Sådan får ingen dit præcise sted, og vejrudsigten er stadig lokal. Lykkes det ikke med vores vejrfiler, spørger en Android-telefon Bright Sky. Appen sender så dit sted, afrundet til et område på ca. 10 km. Som ved enhver forespørgsel på internettet ser den vejrtjeneste, appen spørger, din IP-adresse.\n\nPå en iPhone eller iPad spørger appen kun vores egne vejrfiler hos Bunny.net om vejret, i alle lande.\n\nUden forbindelse bliver alle dine indstillinger på din telefon. Forbinder du din husstand, går dine egne kørsler krypteret via vores lille script hos Bunny.net; vi kan ikke læse dem. Forbinder du din husstand, går dit hjems indstillinger også krypteret med (fx dit sted, tag, apparater og aftale), så nogen i husstanden kan overtage dem med én knap. Vi kan ikke læse dem. Desuden kommer det med, hvilket apparat du i dag har markeret som »Allerede gjort«. Det tæller aldrig som en besparelse.\n\nMed en dynamisk elaftale henter din telefon også prisfilen for din priszone hos Bunny.net. I Australien (undtagen Western Australia og Northern Territory) er det filen for din NEM-region. Vælger du dit netselskab, henter den også dets tarif-fil. Din by sendes ikke med. Ved hver forespørgsel, også på Android, ser tjenesten din IP-adresse, som ved enhver hjemmeside.",
+  "privacyTekst": "Du behøver ingen konto. Appen sender os ingen oplysninger om dig, som vi kan læse. Vi kan kun læse en feedbackbesked, som du selv sender.\n\nTil vejret spørger din telefon selv om en vejrudsigt (data fra vejrtjenester som den tyske DWD). Vejrudsigten gælder dit eget sted, og appen kobler den sammen med dine egne solceller, dit tag og dine apparater. I alle lande spørger appen først vores egne vejrfiler hos Bunny.net (et europæisk firma). For at holde dit sted privat henter din telefon der vejret for et stort område. Ud fra det vælger telefonen selv vejrudsigten for dit eget sted, et felt på ca. 10 km. Sådan får ingen dit præcise sted, og vejrudsigten er stadig lokal. Lykkes det ikke med vores vejrfiler, spørger en Android-telefon Bright Sky. Appen sender så dit sted, afrundet til et område på ca. 10 km. Som ved enhver forespørgsel på internettet ser den vejrtjeneste, appen spørger, din IP-adresse.\n\nPå en iPhone eller iPad spørger appen kun vores egne vejrfiler hos Bunny.net om vejret, i alle lande.\n\nUden forbindelse bliver alle dine indstillinger på din telefon. Forbinder du din husstand, går dine egne kørsler krypteret via vores lille script hos Bunny.net; vi kan ikke læse dem. Forbinder du din husstand, går dit hjems indstillinger også krypteret med (fx dit sted, tag, apparater og aftale), så nogen i husstanden kan overtage dem med én knap. Vi kan ikke læse dem. Desuden kommer det med, hvilket apparat du i dag har markeret som »Allerede gjort«. Det tæller aldrig som en besparelse.\n\nMed en dynamisk elaftale henter din telefon også prisfilen for din priszone hos Bunny.net. I Australien (undtagen Western Australia og Northern Territory) er det filen for din NEM-region. Vælger du dit netselskab, henter den også dets tarif-fil. Din by sendes ikke med. Ved hver forespørgsel, også på Android, ser tjenesten din IP-adresse, som ved enhver hjemmeside.",
   "privacyTekstKoppelen": "Forbinder du en måler, inverter eller et batteri, aflæser din telefon den kun, mens appen er åben: som regel direkte på dit eget wifi, for nogle få mærker via producentens tjeneste med en nøgle, du selv laver der. Den nøgle går kun til den producent, ikke til os. Kobler du også din husstand, sendes enhedens adresse (uden nøgle) og dens målinger krypteret med.",
   "privacyVerklaring": "Hele privatlivspolitikken",
   "ossLicenties": "Open source-licenser",
   "weerdataLicentie": "Licens for vejrdata (CC BY 4.0)",
-  "meldingenGeweigerd": "Notifikationer er slået fra for SunMoment. Slå dem til i appindstillingerne.",
+  "meldingenGeweigerd": "Beskeder er slået fra for SunMoment. Slå dem til i appindstillingerne.",
   "klaarRond": "færdig omkring kl. {tijd}, når du kommer hjem",
   "gedaan": "Startet",
   "widgetMeerApparaten": "Flere apparater",
@@ -736,8 +736,8 @@
   "grootVraag": "",
   "@grootVraag": {
     "x-dart-only": true,
-    "x-dart-reason": "parameter boiler (bool)",
-    "x-dart": "String grootVraag({required bool boiler}) => boiler\n      ? 'Oplader du en elbil derhjemme, eller har du en varmtvandsbeholder? De bruger meget strøm. Så planlægger appen dem også efter din sol.'\n      : 'Oplader du en elbil derhjemme? Så fortæller appen også, hvornår opladning er billigst.';"
+    "x-dart-reason": "parameter boiler (bool), panels (bool)",
+    "x-dart": "String grootVraag({required bool boiler, bool panels = true}) => boiler && !panels\n      ? 'Oplader du en elbil derhjemme, eller har du en varmtvandsbeholder? De bruger meget strøm. Så viser appen også de billigste timer til dem.'\n      : boiler\n      ? 'Oplader du en elbil derhjemme, eller har du en varmtvandsbeholder? De bruger meget strøm. Så planlægger appen dem også efter din sol.'\n      : 'Oplader du en elbil derhjemme? Så fortæller appen også, hvornår opladning er billigst.';"
   },
   "grootTijdschakelaar": "Du indstiller tiden én gang. Den passer de næste uger.",
   "kanAltijdBij": "",
@@ -828,7 +828,7 @@
   "contractUurWel": "Appen henter hver dag timepriserne for dit område og siger, hvornår dine apparater kører billigst.",
   "telefoonKlokFout": "Uret på din telefon går forkert. Sæt tiden til automatisk, så passer tiderne i appen.",
   "meldingAvondGemist": "Din aftenbesked er udeblevet {n, plural, one{én gang} other{{n} gange}} i de seneste dage. Ofte stopper telefonen appen for at spare på batteriet.",
-  "ogWaarschuwAlsMeldingenAan": "Virker, når notifikationer er slået til.",
+  "ogWaarschuwAlsMeldingenAan": "Virker, når beskeder er slået til.",
   "tijdNaKlokwissel": "{tijd} (maskinens ur ikke stillet om endnu? Så {oud})",
   "infoOver": "Forklaring: {onderwerp}",
   "jaarOpbrengstAnderePlek": "Tallet hører til dit tidligere bosted og tæller ikke med her. Ved du senere, hvad dine paneler producerede her på et år? Så skriv det.",
@@ -944,7 +944,7 @@
   "allesWissenBewaar": "Det kan ikke fortrydes. Vil du gemme dine data? Så tryk først på »{knop}«.",
   "allesWissenHuizen": "Dine andre huse slettes også: {namen}.",
   "allesWissenHuishouden": "Telefonen forlader også din husstand. De andre i husstanden beholder deres egne data.",
-  "laatsteVoorStil": "Vil du blive ved med at få notifikationer? Tryk her, eller åbn appen. Ellers stopper notifikationerne af sig selv.",
+  "laatsteVoorStil": "Vil du blive ved med at få beskeder? Tryk her, eller åbn appen. Ellers stopper beskederne af sig selv.",
   "liveTweeBatterijen": "",
   "@liveTweeBatterijen": {
     "x-dart-only": true,
@@ -1045,8 +1045,8 @@
   "koppelStapOpenDtu": "Lad læsning uden adgangskode være slået til i OpenDTU's sikkerhedsindstillinger.",
   "koppelStapApsystems": "Slå lokal tilstand til i AP EasyPower-appen. Appen læser via port 8050.",
   "koppelStapMarstek": "Slå Open API til i Marstek-appen. Virker det ikke, så spørg Marstek-support. Skriv batteriets IP-adresse her.",
-  "koppelStapHomey": "Slå den lokale API til i indstillingerne for din Energy Dongle i Homey-appen. Der står IP-adressen også. Appen læser kun en måler uden kryptering, som i Holland og Belgien.",
-  "koppelStapSparky": "Den lokale API er slået til fra firmware 95 (Flint: 105). Du kan tjekke det i Chargee-appen: Profile → My House → Local API. Appen læser kun en måler uden kryptering, som i Holland og Belgien.",
+  "koppelStapHomey": "Slå den lokale API til i indstillingerne for din Energy Dongle i Homey-appen. Der står IP-adressen også. Appen læser kun en måler uden kryptering, som i Nederlandene og Belgien.",
+  "koppelStapSparky": "Den lokale API er slået til fra firmware 95 (Flint: 105). Du kan tjekke det i Chargee-appen: Profile → My House → Local API. Appen læser kun en måler uden kryptering, som i Nederlandene og Belgien.",
   "koppelStapSmartGateways": "Forbind gatewayen til dit wifi, som vejledningen fra Smart Gateways siger. Skriv gatewayens IP-adresse her; du finder den i din router. Appen læser port 82.",
   "koppelStapEcoTracker": "Skriv din EcoTrackers IP-adresse her; du finder den i din router. Ingen forbindelse? Tjek i everHome-appen, om Lokaler HTTP-Server er slået til.",
   "koppelStapEvcc": "Skriv IP-adressen på den enhed, som evcc kører på, her; du finder den i din router. Appen læser dit hjemmebatteri, dine paneler og hvad din ladeboks lader nu fra evcc, port 7070. Den styrer intet. Har evcc en netmåler, læser appen også, hvad den måler.",
@@ -1087,6 +1087,8 @@
     "x-dart": "String uitnodigingBericht(String code) =>\n      '$uitnodigingGeldig ${huisBericht(code)}';",
     "x-inherited": true
   },
+  "koppelShellyKanalen": "Læg alle kanaler sammen",
+  "koppelShellyKanalenHulp": "Din Shelly har flere kanaler. Måler de tilsammen hele huset? Slå det til. Måler en kanal kun solpanelerne eller ét apparat? Lad det være slået fra.",
   "koppelTekenOm": "Byt om på plus og minus",
   "koopAccountApple": "Et køb hører til din Apple-konto. Andre i husstanden med deres egen konto køber selv.",
   "koopAccountGoogle": "Et køb hører til din Google-konto. Andre i husstanden med deres egen konto køber selv.",
@@ -1132,7 +1134,7 @@
   "autoKmKnop": "Ud fra kilometer",
   "autoKmVeld": "Kilometer mellem to opladninger",
   "autoVerbruikVeld": "Din bils forbrug (kWh pr. 100 km, står på bilens skærm)",
-  "autoTweeAutos": "To biler på én lader? Læg det sammen, de lader.",
+  "autoTweeAutos": "To biler på én ladeboks? Læg det sammen, de lader.",
   "voorbeeldKnop": "Sådan ser en dag ud (eksempel)",
   "voorbeeldLabel": "Eksempel, ikke dit hjem",
   "voorbeeldDag": "En solrig dag. Det bedste tidspunkt for dine apparater er mellem {from} og {to}.",
@@ -1483,7 +1485,7 @@
     "x-dart-reason": "logic",
     "x-dart": "String opDag(int weekday) => const ['på mandag', 'på tirsdag', 'på onsdag', 'på torsdag', 'på fredag', 'på lørdag', 'på søndag'][weekday - 1];"
   },
-  "telefoonBlokkeertMeldingen": "Din telefon blokerer notifikationer fra SunMoment.",
+  "telefoonBlokkeertMeldingen": "Din telefon blokerer beskeder fra SunMoment.",
   "betalingNogVerwerkt": "Din betaling bliver stadig behandlet. Det kan tage lidt tid.",
   "betalingNogVerwerktVervolg": "",
   "@betalingNogVerwerktVervolg": {
@@ -1913,11 +1915,11 @@
   "nietAllesGewist": "Ikke alt kunne slettes. Prøv igen.",
   "allesWissenUitleg": "Dine indstillinger og din besparelse på denne telefon forsvinder. Dit køb bliver.",
   "wissenKnop": "Slet",
-  "nlVoorlichting": "hollandsk forbrugeroplysning",
+  "nlVoorlichting": "nederlandsk forbrugeroplysning",
   "woordenlijstTitel": "Ordliste",
   "paarDagenWeg": "Jeg er væk et par dage…",
   "zonTerugTitel": "Solen er tilbage",
-  "meldingenUit": "Notifikationer er slået fra",
+  "meldingenUit": "Beskeder er slået fra",
   "hulpTandwiel": "Med »Indstillinger« mener vi her telefonens indstillinger (tandhjulet), ikke indstillingerne i SunMoment.",
   "hulpLaatZien": "Virker det ikke? Vis denne skærm til en, der hjælper dig.",
   "hulpAndereTelefoons": "Andre telefoner",
@@ -2012,7 +2014,7 @@
   "geldBatterijOnbekend": "Du har et hjemmebatteri, men appen kender ikke størrelsen. Derfor står der intet beløb her. Skriv størrelsen i Indstillinger; så regner appen med dit batteri.",
   "nietNodig": "Ikke nødvendigt",
   "timerZetVanaf": "Indstil timeren fra kl. {tijd}.",
-  "nuNietsMelding": "Du skal ikke gøre noget nu. Kl. {tijd} får du en notifikation.",
+  "nuNietsMelding": "Du skal ikke gøre noget nu. Kl. {tijd} får du en besked.",
   "landGewijzigdPrijzen": "Land ændret. Dine priser er slettet.",
   "vertalingNietNagekeken": "Denne oversættelse er ikke gennemgået endnu. Har du set en fejl? Så sig gerne til.",
   "nogNietNagekeken": "ikke gennemgået endnu",
@@ -2242,7 +2244,7 @@
   "huisgenootEigenAnders": "Sat anderledes på denne telefon: {wat}. Overtager du, erstattes det også.",
   "huisgenootBekijken": "Se",
   "pauzeSamenTitel": "Pause",
-  "pauzeSamenUitleg": "Ingen notifikationer et stykke tid. Er du væk? Så heller ingen plan og widget. Den sidste aften får du dog notifikationen om dagen efter.",
+  "pauzeSamenUitleg": "Ingen beskeder et stykke tid. Er du væk? Så heller ingen plan og widget. Den sidste aften får du dog beskeden om dagen efter.",
   "pauzeOokPlan": "Heller ingen plan og widget (jeg er væk)",
   "huisToevoegenNog": "Tilføj endnu et hus",
   "jeGegevens": "Ny telefon",
@@ -2265,7 +2267,7 @@
   "huisVerwijderen": "Fjern hus",
   "huisVerwijderVraag": "Fjern {name}? Husets indstillinger og log bliver slettet. Det kan ikke fortrydes.",
   "huisOpties": "Valgmuligheder for {naam}",
-  "huisAppBreed": "Sprog, notifikationer og dit køb gælder for alle huse. Husstanden hører til ét hus. En fil til en ny telefon indeholder alle huse.",
+  "huisAppBreed": "Sprog, beskeder og dit køb gælder for alle huse. Husstanden hører til ét hus. En fil til en ny telefon indeholder alle huse.",
   "batterijAvond": "Skøn: efter solen giver dit batteri cirka {kwh} kWh til aftenen.",
   "batterijWhyTitel": "Sådan skønner vi dit batteri",
   "batterijWhyRendement": "Af den sol, der går ind, kommer cirka 89 % ud igen: en del tabes ved opladning, en del ved afladning. Tallet er fra én producent (Tesla Powerwall 3, datablad 2023). Dit batteri kan være anderledes.",
@@ -2353,7 +2355,7 @@
   "@huisInstellingenUitleg": {
     "x-dart-only": true,
     "x-dart-reason": "$grpThuisWeg is not a simple parameter",
-    "x-dart": "String get huisInstellingenUitleg =>\n      \"Dit sted, tag, apparater, timere, aftale og priser, netselskab og bil bliver som på den anden telefon. Dine notifikationer, dit sprog, »$grpThuisWeg«, dit køb og forbindelsen forbliver dine.\";"
+    "x-dart": "String get huisInstellingenUitleg =>\n      \"Dit sted, tag, apparater, timere, aftale og priser, netselskab og bil bliver som på den anden telefon. Dine beskeder, dit sprog, »$grpThuisWeg«, dit køb og forbindelsen forbliver dine.\";"
   },
   "huisInstellingenKnop": "Overtag",
   "huisInstellingenKlaar": "Indstillinger overtaget",
@@ -2365,10 +2367,11 @@
   "@wegVandaag": {
     "x-dart-only": true,
     "x-dart-reason": "parameter offGrid (bool)",
-    "x-dart": "String wegVandaag(String tot, {required bool offGrid}) =>\n      \"Du er væk til og med $tot. Ingen plan og ingen notifikationer indtil da.${offGrid ? \" Appen holder kun øje med batteriet.\" : \"\"}\";"
+    "x-dart": "String wegVandaag(String tot, {required bool offGrid}) =>\n      \"Du er væk til og med $tot. Ingen plan og ingen beskeder indtil da.${offGrid ? \" Appen holder kun øje med batteriet.\" : \"\"}\";"
   },
   "wegTerug": "Jeg er tilbage",
   "wegWidget": "Du er væk",
+  "wegWidgetMorgen": "Du er væk i morgen",
   "dakPlatLiggend": "",
   "@dakPlatLiggend": {
     "x-dart-only": true,
@@ -2653,6 +2656,7 @@
     "x-dart-reason": "parameter kwh (String?)",
     "x-dart": "String autoGoedkoop(String from, String to, {String? kwh}) =>\n      kwh == null\n          ? 'Bil: lad fra kl. $from til $to. Så er strømmen billigst.'\n          : 'Bil: lad fra kl. $from til $to ($kwh\\u00A0kWh). Så er strømmen billigst.';"
   },
+  "autoGoedkoopTeKort": "Bil: lad fra kl. {from} til {to} ({kwh} kWh). De billige timer alene er ikke nok til det.",
   "autoTeKort": "Bil: der er ikke tid nok til {kwh} kWh inden {to}. Lad fra {from} til {to}.",
   "autoTeKortPast": "Der kan komme omkring {fits} kWh på i den tid. Vil du have mere? Sæt under {waar} tidspunktet hvor bilen skal være fuld, senere.",
   "autoZelfZetten": "Appen starter ikke selv opladningen. Indstil tiden i bilens app eller på din ladeboks.",
@@ -2687,7 +2691,7 @@
     "x-dart": "String winterTekst(int maand, {bool balkon = false}) => balkon\n      ? 'Dit altansolcelleanlæg får lidt sol indtil omkring ${maandNaam(maand)}. På en solrig dag ser du stadig det bedste tidspunkt her.'\n      : 'Dit tag får lidt sol indtil omkring ${maandNaam(maand)}. På en solrig dag ser du stadig det bedste tidspunkt her.';"
   },
   "netTip": "Godt for elnettet: brug så lidt strøm som muligt mellem {van} og {tot}. Lys, tv og bærbar er ikke noget problem.",
-  "netTipBron": "Kilde: den hollandske regering (Rijksoverheid)",
+  "netTipBron": "Kilde: den nederlandske regering (Rijksoverheid)",
   "opentInBrowser": "Åbner i din browser",
   "nieuwTitel": "Hvad er nyt",
   "nieuwTekst": "",
@@ -2933,12 +2937,12 @@
   "geenAankoopIos": "Intet køb fundet på denne Apple-konto.",
   "checkAchtergrondOudIos": "Sidst opdateret automatisk: {tijd}. Åbn SunMoment en gang imellem, så passer dine beskeder.",
   "meldingNietGekomenIos": "Beskeden fra kl. {tijd} er ikke kommet endnu.",
-  "hulpIntroIos": "Sådan bliver dine notifikationer ved med at komme:",
+  "hulpIntroIos": "Sådan bliver dine beskeder ved med at komme:",
   "hulpStappenIos": "",
   "@hulpStappenIos": {
     "x-dart-only": true,
     "x-dart-reason": "returns List<String>",
-    "x-dart": "List<String> get hulpStappenIos => const [\n        'Åbn SunMoment en gang imellem. Så gør appen beskederne klar til de næste dage.',\n        'Tjek, at notifikationer er slået til: Indstillinger → Notifikationer → SunMoment.',\n        // u2msg (low of D10): Low Power Mode stops the background refresh.\n        'Slå Opdater apps i baggrunden til: Indstillinger → Generelt → Opdater apps i baggrunden → SunMoment. Strømsparetilstand sætter den på pause.',\n      ];"
+    "x-dart": "List<String> get hulpStappenIos => const [\n        'Åbn SunMoment en gang imellem. Så gør appen beskederne klar til de næste dage.',\n        'Tjek, at beskeder er slået til: Indstillinger → Notifikationer → SunMoment.',\n        // u2msg (low of D10): Low Power Mode stops the background refresh.\n        'Slå Opdater apps i baggrunden til: Indstillinger → Generelt → Opdater apps i baggrunden → SunMoment. Strømsparetilstand sætter den på pause.',\n      ];"
   },
   "widgetPinUitlegIos": "Hold fingeren på et tomt sted på din hjemmeskærm. Tilføj så SunMoment-widgetten.",
   "vooruitTitel": "Måske sol i dag",
@@ -3017,7 +3021,7 @@
     "x-dart-reason": "parameter isToday (bool)",
     "x-dart": "String widgetBatterij(int pct, {required bool isToday}) =>\n      isToday ? 'Batteri i aften ${approxPercent(pct)}' : 'Batteri i morgen aften ${approxPercent(pct)}';"
   },
-  "meldingenGeenTijd": "Med din elpris er tidspunktet ligegyldigt. Derfor sender appen ingen notifikationer.",
+  "meldingenGeenTijd": "Med din elpris er tidspunktet ligegyldigt. Derfor sender appen ingen beskeder.",
   "ritmeElkeDag": "Hver dag",
   "panelenOngeveer": "Cirka hvor mange paneler?",
   "panelenGeschat": "Så regner appen med {panelen}. Planen er så et skøn.",
@@ -3126,11 +3130,11 @@
   "@meldingDag": {
     "x-dart-only": true,
     "x-dart-reason": "parameter n (DayNote)",
-    "x-dart": "String meldingDag(DayNote n, String tijd) => switch (n) {\n        DayNote.planned => 'Besked planlagt kl. $tijd.',\n        DayNote.sent => 'Besked sendt kl. $tijd.',\n        DayNote.heldBack => 'Beskeden fra kl. $tijd er ikke kommet endnu: Android holder den tilbage.',\n        DayNote.off => 'Ingen besked: morgenbeskeden er slået fra.',\n        DayNote.quiet => 'Ingen besked: notifikationer er på pause.',\n        DayNote.noForecast => 'Ingen besked: der var ingen vejrudsigt endnu.',\n        DayNote.trialOver => 'Ingen besked: prøveperioden er slut.',\n        DayNote.trialNotStarted => 'Ingen besked: prøveperioden er ikke startet endnu.',\n        DayNote.otherZone => 'Ingen besked: din telefon var i en anden tidszone.',\n        DayNote.noGoodMoment => 'Ingen besked: intet godt tidspunkt med sol.',\n        DayNote.rhythm => 'Ingen besked: ikke en af dine mest solrige dage.',\n        // u2msg (D70): the steady sun, not the rhythm.\n        DayNote.steady => 'Ingen besked: samme sol som dagene før, der allerede fik en.',\n        DayNote.notRun => 'Ingen besked: appen fik ikke mulighed for at planlægge.',\n      };"
+    "x-dart": "String meldingDag(DayNote n, String tijd) => switch (n) {\n        DayNote.planned => 'Besked planlagt kl. $tijd.',\n        DayNote.sent => 'Besked sendt kl. $tijd.',\n        DayNote.heldBack => 'Beskeden fra kl. $tijd er ikke kommet endnu: Android holder den tilbage.',\n        DayNote.off => 'Ingen besked: morgenbeskeden er slået fra.',\n        DayNote.quiet => 'Ingen besked: beskeder er på pause.',\n        DayNote.noForecast => 'Ingen besked: der var ingen vejrudsigt endnu.',\n        DayNote.trialOver => 'Ingen besked: prøveperioden er slut.',\n        DayNote.trialNotStarted => 'Ingen besked: prøveperioden er ikke startet endnu.',\n        DayNote.otherZone => 'Ingen besked: din telefon var i en anden tidszone.',\n        DayNote.noGoodMoment => 'Ingen besked: intet godt tidspunkt med sol.',\n        DayNote.rhythm => 'Ingen besked: ikke en af dine mest solrige dage.',\n        // u2msg (D70): the steady sun, not the rhythm.\n        DayNote.steady => 'Ingen besked: samme sol som dagene før, der allerede fik en.',\n        DayNote.notRun => 'Ingen besked: appen fik ikke mulighed for at planlægge.',\n      };"
   },
   "meldingPerDag": "Pr. dag",
   "checkAllesGoed": "På denne telefon er alt klar til beskeden.",
-  "fixMeldingen": "Slå notifikationer til",
+  "fixMeldingen": "Slå beskeder til",
   "fixBatterij": "Åbn batteriindstillinger",
   "fixUitleg": "Hjælp til {merk}",
   "zonKwh": "",
@@ -3409,12 +3413,12 @@
   "pauzeDatum": "Vælg en dato…",
   "pauzeTot": "På pause til og med {datum}",
   "pauzeKort": "pause til og med {datum}",
-  "pauzeVandaag": "Notifikationer på pause til og med {datum}",
+  "pauzeVandaag": "Beskeder på pause til og med {datum}",
   "pauzeCheck": "",
   "@pauzeCheck": {
     "x-dart-only": true,
     "x-dart-reason": "call to datumEind",
-    "x-dart": "String pauzeCheck(String datum) =>\n      'Dine notifikationer er på pause til og med ${datumEind(datum)}';"
+    "x-dart": "String pauzeCheck(String datum) =>\n      'Dine beskeder er på pause til og med ${datumEind(datum)}';"
   },
   "pauzeWeerAan": "Slå til igen",
   "snelMorgenKort": "I morgen",
@@ -3505,7 +3509,7 @@
   "@koopPunten": {
     "x-dart-only": true,
     "x-dart-reason": "returns List<String>",
-    "x-dart": "List<String> get koopPunten => const [\n        'Din plan med timertider',\n        'Notifikationer',\n        'I morgen og de næste dage',\n        'Widgetten',\n        'Bil og varmt vand',\n      ];"
+    "x-dart": "List<String> get koopPunten => const [\n        'Din plan med timertider',\n        'Beskeder',\n        'I morgen og de næste dage',\n        'Widgetten',\n        'Bil og varmt vand',\n      ];"
   },
   "actieAangezet": "{apparaat} startet",
   "meldingGenoteerd": "",
@@ -3629,7 +3633,7 @@
   "@checkToestemming": {
     "x-dart-only": true,
     "x-dart-reason": "parameter ok (bool)",
-    "x-dart": "String checkToestemming(bool ok) => ok\n      ? 'Notifikationer er slået til for SunMoment'\n      : 'Notifikationer er slået fra for SunMoment';"
+    "x-dart": "String checkToestemming(bool ok) => ok\n      ? 'Beskeder er slået til for SunMoment'\n      : 'Beskeder er slået fra for SunMoment';"
   },
   "checkBatterij": "",
   "@checkBatterij": {
@@ -3637,7 +3641,7 @@
     "x-dart-reason": "parameter ok (bool)",
     "x-dart": "String checkBatterij(bool ok) => ok\n      ? 'Batteri: ubegrænset'\n      : 'Batterisparing kan blokere beskeden';"
   },
-  "checkBatterijOfStop": "Batterisparing kan blokere notifikationen. Eller har du tvunget SunMoment til at stoppe i telefonens indstillinger? Så er de planlagte notifikationer væk, indtil du åbner appen igen.",
+  "checkBatterijOfStop": "Batterisparing kan blokere beskeden. Eller har du tvunget SunMoment til at stoppe i telefonens indstillinger? Så er de planlagte beskeder væk, indtil du åbner appen igen.",
   "checkKanaal": "",
   "@checkKanaal": {
     "x-dart-only": true,
@@ -3664,13 +3668,13 @@
     "x-dart": "String weetjesTitel(Country c) => 'Godt at vide';"
   },
   "hulpMelding": "Kommer beskeden ikke?",
-  "hulpIntro": "Android begrænser apps, som du ikke har åbnet i et stykke tid. Sådan bliver dine notifikationer ved med at komme:",
+  "hulpIntro": "Android begrænser apps, som du ikke har åbnet i et stykke tid. Sådan bliver dine beskeder ved med at komme:",
   "hulpAlleTelefoons": "Alle telefoner",
   "hulpAlleStappen": "",
   "@hulpAlleStappen": {
     "x-dart-only": true,
     "x-dart-reason": "returns List<String>",
-    "x-dart": "List<String> get hulpAlleStappen => const [\n    'Åbn SunMoment en gang imellem – så forbliver appen »aktiv« for Android.',\n    'Indstillinger → Apps → SunMoment → Batteri → vælg »Ubegrænset«, eller slå »Sæt appaktivitet på pause, hvis appen ikke bruges« fra.',\n    'Tjek, at notifikationer er slået til: Indstillinger → Apps → SunMoment → Notifikationer.',\n  ];"
+    "x-dart": "List<String> get hulpAlleStappen => const [\n    'Åbn SunMoment en gang imellem – så forbliver appen »aktiv« for Android.',\n    'Indstillinger → Apps → SunMoment → Batteri → vælg »Ubegrænset«, eller slå »Sæt appaktivitet på pause, hvis appen ikke bruges« fra.',\n    'Tjek, at beskeder er slået til: Indstillinger → Apps → SunMoment → Notifikationer.',\n  ];"
   },
   "hulpSamsung": "",
   "@hulpSamsung": {
@@ -3793,21 +3797,23 @@
   "regelFeitSalderenTitel": "Ingen nettoafregning mere",
   "regelFeitSalderen": "Nettoafregning findes ikke længere. Du betaler energiafgift og moms af al strøm, du henter fra nettet. Strøm, du sender ud, trækkes ikke længere fra.",
   "regelFeitMinimumTitel": "Mindste betaling for strøm, du sender ud",
-  "regelFeitMinimum": "Har du én leverandør til både køb og salg af strøm og en almindelig husstandstilslutning? Så får du for den strøm, du sender ud, mindst halvdelen af den pris, du har aftalt for strøm. Reglen gælder frem til 2030.",
+  "regelFeitMinimum": "Har du ét elselskab til både køb og salg af strøm og en almindelig husstandstilslutning? Så får du for den strøm, du sender ud, mindst halvdelen af den pris, du har aftalt for strøm (uden energiafgift og moms). Reglen gælder i 2027, 2028 og 2029.",
   "regelFeitKostenTitel": "Gebyr for salg af strøm",
-  "regelFeitKosten": "Tager din leverandør betaling for strøm, du sender ud på nettet? Fra 2027 står det gebyr pr. kWh på din regning. I din kontrakt står, hvordan leverandøren regner det ud.",
+  "regelFeitKosten": "Tager dit elselskab betaling for strøm, du sender ud på nettet? Fra 2027 står det gebyr pr. kWh på din regning. I din kontrakt står, hvordan elselskabet regner det ud.",
+  "regelFeitBatterijTitel": "Dobbelt energiafgift med et hjemmebatteri",
+  "regelFeitBatterij": "Har du et hjemmebatteri? Fra 2027 kan dit elselskab sørge for, at du ikke betaler energiafgift to gange af strøm, du gemmer og sender ud på nettet igen. Det har ikke pligt til det. Spørg dit elselskab.",
   "regelFeitTijdTitel": "Aftale med priser efter tidspunkt",
-  "regelFeitTijd": "Store elselskaber skal tilbyde en aftale, hvor prisen skifter med tidspunktet på dagen, hvis du har en smart måler. Spørg din leverandør om den.",
+  "regelFeitTijd": "Store elselskaber skal tilbyde en aftale, hvor prisen skifter med tidspunktet på dagen, hvis du har en smart måler. Spørg dit elselskab om den.",
   "regelFeitOverschotTitel": "Overskud afregnet hver måned",
   "regelFeitOverschot": "Med forenklet kompensation afregnes strøm, du sender ud på nettet, hver måned, og den er aldrig mere værd end den strøm, du tager fra nettet den måned. Det, der er tilbage, går tabt.",
   "regelFeitNegatiefTitel": "Ingen betaling ved negative priser",
   "regelFeitNegatief": "Nyere solceller får måske ingen betaling for strøm sendt ud på nettet, så længe spotprisen er under nul. Brug din egen solstrøm på de tidspunkter, for eksempel til vaskemaskinen.",
   "regelFeitExportgrensTitel": "Højst 60 % ud på nettet",
-  "regelFeitExportgrens": "Indtil der er sat en smart måler op, kan solpaneler med afregning for overskudsstrøm være begrænset til at sende 60 % af deres effekt ud på nettet. Resten går tabt: brug den selv på solrige middage, for eksempel til bilen, varmtvandsbeholderen eller hjemmebatteriet.",
+  "regelFeitExportgrens": "Indtil der er sat en smart måler op, kan solceller med afregning for overskudsstrøm være begrænset til at sende 60 % af deres effekt ud på nettet. Resten går tabt: brug den selv på solrige middage, for eksempel til bilen, varmtvandsbeholderen eller hjemmebatteriet.",
   "regelFeitNettariefTijdTitel": "Nettarif efter tidspunkt",
   "regelFeitNettariefTijd": "Med en varmepumpe, ladeboks eller et hjemmebatteri, som netselskabet må styre (§ 14a), og en smart måler kan du vælge en nettarif, der skifter med tidspunktet. Dit netselskab fastsætter timerne hvert år.",
   "regelFeitExportVastTitel": "Lidt mere for overskudsstrøm i ni år",
-  "regelFeitExportVast": "Kunder hos PG&E og SCE, der før udgangen af 2027 søger om at tilslutte nye solpaneler, får i ni år lidt mere kredit for den strøm, de sender ud på nettet.",
+  "regelFeitExportVast": "Kunder hos PG&E og SCE, der før udgangen af 2027 søger om at tilslutte nye solceller, får i ni år lidt mere kredit for den strøm, de sender ud på nettet.",
   "eenvoudigeWeergave": "Enkel visning",
   "eenvoudigeWeergaveUitleg": "Viser kun, hvad du skal gøre nu, med stor tekst.",
   "meerContrast": "Mere kontrast",
@@ -4119,7 +4125,7 @@
   "accuNetNiet": "I morgen fylder solen dit batteri. Opladning fra nettet i nat er så ikke nødvendig. Kun et skøn: appen er ikke forbundet med dit batteri, kender ikke det rigtige niveau og styrer intet.",
   "accuNetLadenGemeten": "I morgen fylder solen ikke dit batteri. Vil du lade det i nat i de billige timer ({van}–{tot})? Så er cirka {lo} til {hi} kWh nok. Et skøn ud fra dit forbundne batteris niveau nu. Appen styrer intet.",
   "accuNetNietGemeten": "I morgen fylder solen dit batteri. Opladning fra nettet i nat er så ikke nødvendig. Et skøn ud fra dit forbundne batteris niveau nu. Appen styrer intet.",
-  "accuZonderPanelen": "Uden solpaneler lader dit batteri kun fra nettet.",
+  "accuZonderPanelen": "Uden solceller lader dit batteri kun fra nettet.",
   "accuNetDynamisch": "Med priser, der skifter hver time, giver appen ikke råd om at oplade dit batteri fra nettet i nat: den skal bruge faste billige timer.",
   "accuNetPct": "Det er cirka {lo} til {hi} % af dit batteri.",
   "accuNetPiek": "Oplad langsomt, fordelt over de timer, ikke med fuld effekt: så giver opladningen ikke en ny månedsspids.",

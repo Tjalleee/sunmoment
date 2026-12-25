@@ -253,6 +253,19 @@ def stamp_of(path: str) -> dt.datetime | None:
     return dt.datetime.strptime(m.group(1), "%Y%m%d%H%M").replace(tzinfo=NEM)
 
 
+def _trading_or_none(path: str) -> str | None:
+    """One TRADINGIS CSV; None (and a warning) when it cannot be fetched or
+    read: about 280 of them make a day, and one that fails only leaves its
+    own half hour to the pre-dispatch price (today's file may then stay
+    away), never tomorrow's file for all five regions."""
+    try:
+        return _csv_of(_get(BASE + path, timeout=30))
+    except Exception as e:  # noqa: BLE001 - logged, the others go on
+        print(f"::warning::{path.rsplit('/', 1)[-1]} niet te lezen: "
+              f"{type(e).__name__}: {e}", file=sys.stderr)
+        return None
+
+
 def fetch(now: dt.datetime) -> tuple[str, list[str]]:
     """The newest PREDISPATCHIS CSV and the TRADINGIS CSVs of today so far
     (NEM time)."""
@@ -271,7 +284,7 @@ def fetch(now: dt.datetime) -> tuple[str, list[str]]:
                if (s := stamp_of(p)) is not None
                and (s - dt.timedelta(minutes=5)).date() == today]
     with concurrent.futures.ThreadPoolExecutor(max_workers=8) as pool:
-        texts = list(pool.map(lambda p: _csv_of(_get(BASE + p, timeout=30)), trading))
+        texts = [t for t in pool.map(_trading_or_none, trading) if t is not None]
     return predispatch, texts
 
 

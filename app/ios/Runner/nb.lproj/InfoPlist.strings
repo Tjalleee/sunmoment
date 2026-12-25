@@ -12,4 +12,4 @@
 "NSPhotoLibraryAddUsageDescription" = "For å lagre et bilde du deler fra SunMoment, i bildene dine. SunMoment leser ikke bildene dine.";
 
 /* KOPPEL-1, added by tool/ios_koppelen.py --apply. */
-"NSLocalNetworkUsageDescription" = "SunMoment leser måleren, vekselretteren, hjemmebatteriet eller laderen din på ditt eget wifi, bare hvis du kobler den til.";
+"NSLocalNetworkUsageDescription" = "SunMoment leser måleren, vekselretteren, hjemmebatteriet eller ladeboksen din på ditt eget wifi, bare hvis du kobler den til.";

@@ -49,6 +49,21 @@
       "note": "Art. 2.34 lid 8 Energiewet allows feed-in costs (no cap in euros). New art. 2.6 lid 1 onder h Energieregeling: on the bill \"uitgedrukt in € per teruggeleverde kWh\"; new art. 2.2a: the supplier says how it computes them. The sentence is the form the research gives."
     },
     {
+      "id": "nl-battery-tax",
+      "where": "NL",
+      "fact": "battery_tax",
+      "valid_from": "2027-01-01",
+      "source": {
+        "official": true,
+        "name": "Rijksoverheid, Dubbele belasting thuisbatterijen te voorkomen vanaf 2027 (7 December 2026)",
+        "url": "https://www.rijksoverheid.nl/actueel/nieuws/2026/12/07/dubbele-belasting-thuisbatterijen-te-voorkomen-vanaf-2027",
+        "doc": "internal notes",
+        "checked": "2026-12-25"
+      },
+      "review_by": "2027-05-21",
+      "note": "\"Vanaf 1 januari 2027 kunnen energieleveranciers dubbele energiebelasting bij huishoudens met een thuisbatterij voorkomen.\" The supplier must show with a smart meter what was only stored and fed back; one that cannot start on 1 January \"kunnen de methode nog op elk ander moment invoeren\". So a supplier may, but need not: the sentence says ask."
+    },
+    {
       "id": "nz-time-varying-offer",
       "where": "NZ",
       "fact": "time_varying_offer",

@@ -170,6 +170,9 @@ class BatteryPlanLine extends StatelessWidget {
   /// 7.19.1: the "gewone dag" without a forecast. Then no timing line
   /// (no clock times, no charging tip): they would rest on a made-up day.
   final bool typical;
+
+  /// Now, for today's plan ([timingText]); null on another day.
+  final DateTime? nowUtc;
   const BatteryPlanLine(
       {super.key,
       required this.plan,
@@ -180,7 +183,8 @@ class BatteryPlanLine extends StatelessWidget {
       this.lowSun = false,
       this.headLater = false,
       this.onLevel,
-      this.saving});
+      this.saving,
+      this.nowUtc});
 
   /// "Je batterij: vanavond ± 6 kWh, genoeg tot ± 02:00"; null without an
   /// estimate or with too little for the evening.
@@ -207,12 +211,14 @@ class BatteryPlanLine extends StatelessWidget {
   ///
   /// c5pkg5 (p7): [plug]: "Je stekkerbatterij is rond 12:30 vol. Wat je
   /// daarna aanzet, draait op zon die anders naar het net gaat."
+  /// [nowUtc] (today): nothing about the sun's hours once they are over.
   static String? timingText(DayPlan plan,
       {bool lowSun = false,
       bool headLater = false,
       bool isToday = true,
       bool plug = false,
-      double? limitKw}) {
+      double? limitKw,
+      DateTime? nowUtc}) {
     final b = plan.battery;
     if (b == null) return null;
     // E14 (schaduw group): with a feed-in limit, charging later can keep
@@ -233,6 +239,10 @@ class BatteryPlanLine extends StatelessWidget {
         ].join(S.zinTussen);
       }
     }
+    // Today's sun is over: "full around 11:30, after that is the best
+    // moment" is no advice any more.
+    final end = plan.windowEndUtc;
+    if (nowUtc != null && end != null && !nowUtc.isBefore(end)) return null;
     // update 4 (#16): it charges slower than the roof gives: from then
     // part of the sun goes to the grid, so the moment does matter.
     if (b.exportsFromUtc case final at?) return S.accuTeTraag(clockAt(at));
@@ -275,7 +285,8 @@ class BatteryPlanLine extends StatelessWidget {
         headLater: headLater,
         isToday: isToday,
         plug: plug,
-        limitKw: limitKw);
+        limitKw: limitKw,
+        nowUtc: nowUtc);
     return Padding(
       // Spacing standard (21 Nov 2026): under the plan's card (which
       // carries 12): 12 below, as every block.

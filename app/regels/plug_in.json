@@ -24,7 +24,7 @@
         "name": "LKW, Plug-und-Play-Photovoltaikanlagen",
         "url": "https://www.lkw.li/angebot-und-leistungen/photovoltaik/plug-und-play-photovoltaikanlagen.html",
         "doc": "internal notes",
-        "checked": "2026-11-24"
+        "checked": "2026-12-25"
       },
       "review_by": "2027-11-01",
       "note": "Research of 24 November 2026 (01-correcties-app.json): LKW's own page. At most 600 W AC (inverter); register with LKW (address, contract partner, meter number, data sheet); LKW adapts the meter free of charge and pays for the power fed in. 600 W unchanged."
@@ -51,7 +51,7 @@
         "official": true,
         "name": "Vlaanderen.be, Stekkerzonnepanelen en stekkerbatterijen in Vlaanderen",
         "doc": "internal notes",
-        "checked": "2026-11-15",
+        "checked": "2026-12-25",
         "url": "https://www.vlaanderen.be/bouwen-wonen-en-energie/groene-energie/zonnepanelen/stekkerzonnepanelen-en-stekkerbatterijen-in-vlaanderen"
       },
       "review_by": "2027-05-15",
@@ -76,12 +76,13 @@
       "where": "BE-BRU",
       "watts": 800,
       "source": {
-        "name": "Research report only (no official page opened, 23 November 2026)",
+        "name": "Sibelga, Waar moet ik op letten bij het installeren van Plug & Play zonnepanelen?",
+        "url": "https://www.sibelga.be/nl/faq/duurzame-energie/waar-moet-ik-op-letten-bij-het-installeren-van-plug-play-zonnepanelen",
         "doc": "internal notes",
-        "checked": "2026-11-23"
+        "checked": "2026-12-25"
       },
-      "review_by": "2027-05-15",
-      "note": "Research report BE-3 and BR-8: federal framework since 17 April 2025, limit 800 W (inverter), report to Sibelga. Product decision D5 of 15 November 2026: the rule stays, as research report only, with a shorter re-check."
+      "review_by": "2027-11-01",
+      "note": "Research report BE-3 and BR-8: federal framework since 17 April 2025, limit 800 W (inverter), report to Sibelga. Product decision D5 of 15 November 2026: the rule stays, as research report only, with a shorter re-check. 25 December 2026, Sibelga's own page: \"In Brussel is er is geen wettelijke beperking op het aantal Plug & Play panelen of het vermogen dat mag worden geïnstalleerd\"; the set must not exceed what its circuit can carry; a smart meter is needed; \"ook Plug & Play zonnepanelen moeten binnen 30 dagen na plaatsing worden gemeld\"; only sets on the Synergrid C10/26 list. That is what the app says here: no official limit (it counts sets up to 800 W), report the set."
     },
     {
       "id": "plug-de",
@@ -236,7 +237,7 @@
         "name": "WA Government, Consultation on legalising plug-in solar and batteries",
         "url": "https://www.wa.gov.au/government/document-collections/plug-power-balcony-solar-consultation-legalising-plug-solar-and-batteries",
         "doc": "internal notes",
-        "checked": "2026-11-29"
+        "checked": "2026-12-25"
       },
       "review_by": "2027-03-01",
       "plug": false,
@@ -250,7 +251,7 @@
         "name": "Renewable Energy Institute, plug-in solar roadmap for Japan (June 2026), section 2.1",
         "url": "https://www.renewable-ei.org/pdfdownload/activities/REI_Japan_PlugInSolar_Roadmap_20260601.pdf",
         "doc": "internal notes",
-        "checked": "2026-11-27"
+        "checked": "2026-12-25"
       },
       "review_by": "2027-06-01",
       "plug": false,
@@ -381,7 +382,7 @@
         "name": "Laws of Maryland 2026, ch. 353 (HB 1532), Public Utilities § 7-321",
         "url": "https://mgaleg.maryland.gov/2026RS/Chapters_noln/CH_353_hb1532e.pdf",
         "doc": "internal notes",
-        "checked": "2026-11-29"
+        "checked": "2026-12-25"
       },
       "review_by": "2027-11-01",
       "note": "\"not more than 1,200 watts back to the electric system of the building\"; one system per meter, residential only. The customer \"shall notify the electric company ... before installation\" and give a certification of the safety features. Approved 12 May 2026; the chapter's effective-date sections are layered (emergency act, parts from 1 June or 1 July 2026): 1 July 2026 is the latest possible start."
@@ -456,7 +457,7 @@
         "name": "NJ Governor, \"Governor Sherrill signs the Garden State Balcony Solar Act\" (S2368/A4836), 1 September 2026",
         "url": "https://www.nj.gov/governor/news/2026/20260901a.shtml",
         "doc": "internal notes",
-        "checked": "2026-11-29"
+        "checked": "2026-12-25"
       },
       "review_by": "2027-11-01",
       "note": "\"exempts qualifying plug-in solar devices of up to 1,200 watts\" from interconnection and metering requirements. Bill (3rd reprint, pub.njleg.gov/bills/2026/S2500/2368_R3.HTM): \"This act shall take effect six months after the date of enactment\": signed 1 September 2026, so 1 March 2027."
