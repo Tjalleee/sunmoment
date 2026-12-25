@@ -28,6 +28,7 @@ import '../core/battery.dart' show liveHomeBatteryReading;
 import '../core/live_reading.dart';
 import '../core/measured_sun.dart';
 import '../core/place_clock.dart' show isoDay, placeTime;
+import '../core/solar_position.dart' show solarPosition;
 import '../data/measure_log.dart';
 import '../data/measured_log.dart';
 import '../feedback/error_log.dart';
@@ -326,6 +327,14 @@ class LiveService {
   /// order, not sun: the value is dropped ([plausible]).
   double? panelKwp;
 
+  /// Group V: where the panels are (latitude, longitude), for [noNightSun];
+  /// null: not known, nothing is checked.
+  (double, double)? place;
+
+  /// Group V: the most the home may feed in (W), when the user filled it
+  /// in: at that limit the inverter holds the panels back.
+  int? exportLimitW;
+
   /// Logic cycle 2, round 7: per device (by link key), its last grid value and
   /// since when it has not changed by a single watt ([unfreeze]).
   final Map<String, (double, DateTime)> _gridSince = {};
@@ -380,9 +389,12 @@ class LiveService {
   }
 
   /// Today is on screen: read [devices] now and every [kLiveEvery].
-  void start(DevicesConfig devices, {double? batteryKwh, double? panelKwp}) {
+  void start(DevicesConfig devices,
+      {double? batteryKwh, double? panelKwp, (double, double)? place, int? exportLimitW}) {
     this.batteryKwh = batteryKwh;
     this.panelKwp = panelKwp;
+    this.place = place;
+    this.exportLimitW = exportLimitW;
     // Linking is not in this build ([kDeviceLink]): a device linked in an
     // earlier test version is not read (koppelen-advies-2026-11-18, 1b).
     // c5pkg8 (advice step 2b): only the brands of this build.
@@ -552,7 +564,7 @@ class LiveService {
       }
       final got = [
         for (final (d, r, _) in answers)
-          if (r != null) (d, unfreeze(d.linkKey, plausible(restamp(d, r)))),
+          if (r != null) (d, unfreeze(d.linkKey, noNightSun(plausible(restamp(d, r))))),
       ];
       // BACKLOG-DEVICES (K3): a device that did not answer at its address
       // is looked for by its id; one that did, learns its id once.
@@ -698,7 +710,12 @@ class LiveService {
     _devices = next;
     _key = _keyOf(next);
     if (old.linkKey != moved.linkKey) {
-      for (final m in <Map<String, Object>>[lastSeen, lastFault, _penalty]) {
+      for (final m in <Map<String, Object>>[
+        lastSeen,
+        lastFault,
+        lastFaultDetail,
+        _penalty,
+      ]) {
         m.remove(old.linkKey);
       }
       _skipLeft.remove(old.linkKey);
@@ -759,21 +776,38 @@ class LiveService {
     final kwp = panelKwp;
     final pv = r.pvW;
     if (kwp == null || kwp <= 0 || pv == null || pv <= kwp * 1500 + 2000) return r;
-    return LiveReading(
-        at: r.at,
-        source: r.source,
-        gridW: r.gridW,
-        batteryW: r.batteryW,
-        batterySocPct: r.batterySocPct,
-        batteryWh: r.batteryWh,
-        inverterFault: r.inverterFault,
-        batterySocs: r.batterySocs,
-        evChargeW: r.evChargeW,
-        evChargers: r.evChargers,
-        sources: r.sources,
-        heatPumpW: r.heatPumpW,
-        dhwTempC: r.dhwTempC);
+    return _withPv(r, null);
   }
+
+  /// Group V: [r] without panels power while the sun is far down (6° or
+  /// more below the horizon at [place]: civil twilight is over). Hybrid
+  /// inverters report their AC output as the panels' power; in the evening
+  /// that is the battery, and it was shown and charted as sun. With the
+  /// battery's own power known the panels gave 0; without it, nothing is
+  /// known of them. Up to 50 W is the inverter's own noise and stays.
+  LiveReading noNightSun(LiveReading r) {
+    final at = place;
+    final pv = r.pvW;
+    if (at == null || pv == null || pv <= 50) return r;
+    if (solarPosition(r.at.toUtc(), at.$1, at.$2).zenithDeg <= 96) return r;
+    return _withPv(r, r.batteryW == null ? null : 0);
+  }
+
+  static LiveReading _withPv(LiveReading r, double? pvW) => LiveReading(
+      at: r.at,
+      source: r.source,
+      pvW: pvW,
+      gridW: r.gridW,
+      batteryW: r.batteryW,
+      batterySocPct: r.batterySocPct,
+      batteryWh: r.batteryWh,
+      inverterFault: r.inverterFault,
+      batterySocs: r.batterySocs,
+      evChargeW: r.evChargeW,
+      evChargers: r.evChargers,
+      sources: r.sources,
+      heatPumpW: r.heatPumpW,
+      dhwTempC: r.dhwTempC);
 
   /// Logic cycle 2, round 7: a grid value that has not changed by a single
   /// watt for [kLiveFrozenAfter] is not "now": a P1 meter whose cable came

@@ -184,7 +184,7 @@ void main() {
     // French, Italian, Finnish, Hungarian and Japanese "jusqu’au", "fino
     // al", "asti", "-ig", "まで" are read as including the day.
     final marker = <AppLanguage, RegExp>{
-      AppLanguage.nl: RegExp('t/m'),
+      AppLanguage.nl: RegExp('t/\u2060?m'),
       AppLanguage.en: RegExp('inclusive|including'),
       AppLanguage.de: RegExp('einschließlich'),
       AppLanguage.da: RegExp('til og med'),

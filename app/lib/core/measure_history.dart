@@ -87,6 +87,27 @@ Map<MeasureSeries, double> seriesOf(LiveReading r) => {
       if (r.heatPumpW != null) MeasureSeries.heatPump: r.heatPumpW!,
     };
 
+/// Group V: the share of the measured sun that stayed at home (0 … 1, a
+/// charged battery included), over the [bins] in which both the panels
+/// and the grid were measured; null with less than 0.1 kWh of such sun.
+/// The day's totals cannot give it: they may cover other hours (an
+/// inverter read all day, a P1 meter only in the evening, or from another
+/// phone). What a discharging battery fed in is not sun sent away
+/// ([ownSunW] in core/measured_sun.dart).
+double? selfUsedShare(Iterable<MeasureBin> bins) {
+  var sun = 0.0, out = 0.0;
+  for (final b in bins) {
+    final pv = b.mean(MeasureSeries.pv), grid = b.mean(MeasureSeries.grid);
+    if (pv == null || grid == null || pv <= 0) continue;
+    final battery = b.mean(MeasureSeries.battery) ?? 0;
+    final sent = math.max(0.0, -grid - math.max(0.0, battery));
+    sun += pv;
+    out += math.min(pv, sent);
+  }
+  final kwh = sun * kMeasureBin.inMinutes / 60 / 1000;
+  return kwh < 0.1 ? null : 1 - out / sun;
+}
+
 /// One 5-minute bin.
 class MeasureBin {
   /// The bin's number: minutes since 1970 (UTC) divided by 5.
@@ -337,7 +358,14 @@ class MeasureHistory {
         _addEnergy(last.at, last.xs, dt);
       }
     }
-    if (last == null || !at.isBefore(last.at)) _last = (at: at, xs: xs);
+    // A reading just before the last one (another device's round) does not
+    // replace it; one from well before it does: the clock was set back, and
+    // waiting for it to catch up would count nothing for hours.
+    if (last == null ||
+        !at.isBefore(last.at) ||
+        last.at.difference(at) > kMeasureMaxStep) {
+      _last = (at: at, xs: xs);
+    }
     prune(at);
   }
 

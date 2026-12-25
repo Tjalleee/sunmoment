@@ -396,7 +396,7 @@ void main() {
       expect(find.textContaining(S.aannameEigen), findsWidgets);
       expect(find.byType(SelfCheckLines), findsOneWidget);
       expect(find.text(S.controleTitel), findsOneWidget);
-      expect(find.text('• ${S.controleBesparing}'), findsOneWidget);
+      expect(find.text(S.controleBesparing), findsOneWidget);
       expect(t.takeException(), isNull);
     });
   });

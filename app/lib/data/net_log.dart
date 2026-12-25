@@ -317,6 +317,10 @@ final _store = JsonStore<List<NetLogEntry>>(
 Future<void> addNetLog(NetLogEntry e) async {
   try {
     await _store.update((list) {
+      // Lines from a clock that ran ahead and was set back would stay the
+      // newest for good and push every new line out.
+      final ahead = utcNow().add(const Duration(days: 1));
+      list.removeWhere((x) => x.timeUtc.isAfter(ahead));
       list.add(e);
       list.sort((a, b) => a.timeUtc.compareTo(b.timeUtc));
       // E10: the oldest lines of a frequent service beyond its share go

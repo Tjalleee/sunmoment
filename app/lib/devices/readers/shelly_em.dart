@@ -123,8 +123,33 @@ class ShellyEmReader implements DeviceReader {
     return first;
   }
 
+  /// Whether the Shelly says itself that its power is no measurement [P:
+  /// the status tables under gen2/ComponentsAndServices/EM and /EM1, read
+  /// 25 Dec 2026]: `errors` with "power_meter_failure" or
+  /// "ct_type_not_set" (which clamp is on it was never chosen), or a power
+  /// "out_of_range" in `errors` (EM1) or `a_errors` … `c_errors` (EM).
+  static bool _meterFault(Map json) {
+    for (final k in const ['errors', 'a_errors', 'b_errors', 'c_errors']) {
+      final errors = json[k];
+      if (errors is! List) continue;
+      if (errors.any(const {
+        'power_meter_failure',
+        'ct_type_not_set',
+        'out_of_range:active_power',
+        'out_of_range:act_power',
+        'out_of_range:current',
+      }.contains)) {
+        return true;
+      }
+    }
+    return false;
+  }
+
   static LiveReading parse(Map json, String key, DateTime atUtc,
       {bool flip = false}) {
+    if (_meterFault(json)) {
+      throw const DeviceException(DeviceFault.unknownAnswer, 'meter fault');
+    }
     final p = numOrNull(json[key]);
     if (p == null || p.abs() > 100000) {
       throw const DeviceException(DeviceFault.unknownAnswer, 'no power');

@@ -22,6 +22,7 @@ import 'package:sunmoment/data/settings.dart';
 import 'package:sunmoment/data/sun_log.dart';
 import 'package:sunmoment/data/yield_log.dart';
 import 'package:sunmoment/l10n/strings.dart';
+import 'package:sunmoment/ui/theme.dart';
 import 'package:sunmoment/ui/announce.dart';
 import 'package:sunmoment/ui/savings_screen.dart';
 import 'package:sunmoment/ui/setup_fields.dart';
@@ -64,6 +65,7 @@ Future<T> _at<T>(Future<T> Function() body) => withClock(
 
 Widget _app(Widget home, {Locale locale = const Locale('nl', 'NL')}) =>
     MaterialApp(
+      theme: buildTheme(Brightness.light),
       localizationsDelegates: GlobalMaterialLocalizations.delegates,
       supportedLocales: [locale],
       locale: locale,
@@ -305,8 +307,6 @@ void main() {
       await t.tap(find.text(S.opslaan));
       await _settle(t);
       expect(S.opbrengstTeHoog, contains('durch 1000'));
-      final error = t.widget<TextField>(find.byType(TextField));
-      expect(error.decoration!.errorMaxLines, 6);
       final shown = find.text(S.opbrengstTeHoog);
       expect(shown, findsOneWidget);
       final p = t.renderObject<RenderParagraph>(find.descendant(

@@ -1,6 +1,7 @@
 import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 import 'modal_motion.dart';
+import 'whole_words.dart';
 
 // Review 6, §17.2 (R3-E): on an iPhone a question in a window looks like
 // iOS (the window and its buttons); everywhere else it is Material's.
@@ -71,7 +72,7 @@ Future<bool> askConfirm(
     builder: (c) => AlertDialog.adaptive(
       // Long text at large sizes scrolls instead of being cut off.
       scrollable: true,
-      title: title == null ? null : Text(title),
+      title: title == null ? null : WholeWords(child: Text(title)),
       content: body == null ? null : Text(body),
       actions: [
         dialogAction(c,

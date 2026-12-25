@@ -354,9 +354,15 @@ class _HouseholdScreenState extends State<HouseholdScreen> {
   /// housemate. Quiet: no buttons off, no spinner, and no red line for a
   /// check the user did not ask for. A success still clears an old line.
   Future<void> _syncQuiet() async {
+    final alone = (_h?.others ?? 0) == 0;
     final r = await syncHousehold(force: true);
     if (!mounted || _busy) return;
     await _reload();
+    // Group V: the first housemate is there: the code and its QR go away
+    // at once; now it also says why.
+    if (mounted && alone && _h != null && _h!.others > 0) {
+      _say(S.huisWelGekoppeld);
+    }
     if (mounted && r != null && r.ok && _last != null) {
       setState(() => _last = r);
     }
@@ -663,11 +669,16 @@ class _HouseholdScreenState extends State<HouseholdScreen> {
     _say(S.codeGekopieerd);
   }
 
-  Future<void> _share(Household h) => SystemChannel.share(
-      subject: S.huisBerichtOnderwerp, text: S.huisBericht(
-          // Left to right in an Arabic or Hebrew message too (LRI … PDI);
-          // [Household.codeIn] still finds the code when it is pasted.
-          '\u2066${h.pairingCode}\u2069'));
+  Future<void> _share(Household h) async {
+    final shared = await SystemChannel.share(
+        subject: S.huisBerichtOnderwerp,
+        text: S.huisBericht(
+            // Left to right in an Arabic or Hebrew message too (LRI … PDI);
+            // [Household.codeIn] still finds the code when it is pasted.
+            '\u2066${h.pairingCode}\u2069'));
+    // Group V: no share sheet: the code on the clipboard, and said so.
+    if (!shared && mounted) await _copy(h);
+  }
 
   Future<void> _leave() async {
     // Review 5, §7 (r5-c): a loss, in the colour of a loss.
@@ -892,6 +903,8 @@ class _HouseholdScreenState extends State<HouseholdScreen> {
                       decoration: InputDecoration(
                         labelText: labelText,
                         errorText: _error?.call(),
+                        // Group V: the whole sentence; it was cut off
+                        // after one line, before what to do.
                       ),
                       onChanged: (_) => setState(() => _error = null),
                     )),
@@ -911,6 +924,24 @@ class _HouseholdScreenState extends State<HouseholdScreen> {
                         style: OutlinedButton.styleFrom(minimumSize: wide),
                         onPressed: _busy ? null : _join,
                         child: Text(S.huisKoppelen)),
+                    // Group V: back to the choice; "Ik heb een code" tapped
+                    // by mistake left only the way out of the screen. Not
+                    // when the household moved: then a code is what it needs.
+                    if (!moved)
+                      TextButton(
+                        key: const ValueKey('huis_code_annuleren'),
+                        style: TextButton.styleFrom(minimumSize: wide),
+                        onPressed: _busy
+                            ? null
+                            : () {
+                                FocusManager.instance.primaryFocus?.unfocus();
+                                setState(() {
+                                  _entering = false;
+                                  _error = null;
+                                });
+                              },
+                        child: Text(S.annuleren),
+                      ),
                     if (h != null) const SizedBox(height: 12),
                   ],
                   if (h != null) ...[
@@ -921,18 +952,24 @@ class _HouseholdScreenState extends State<HouseholdScreen> {
                         child: Column(
                           crossAxisAlignment: CrossAxisAlignment.start,
                           children: [
-                            Row(children: [
+                            Row(
+                                crossAxisAlignment: CrossAxisAlignment.start,
+                                children: [
                               // The title says the same in words: the dot
-                              // is decoration only.
+                              // is decoration only. On its first line.
                               ExcludeSemantics(
-                                  child: Container(
-                                width: 12,
-                                height: 12,
-                                decoration: BoxDecoration(
-                                  shape: BoxShape.circle,
-                                  color: h.others > 0 ? sun.good : sun.cloud,
-                                ),
-                              )),
+                                  child: LineIcon(
+                                      Container(
+                                        width: 12,
+                                        height: 12,
+                                        decoration: BoxDecoration(
+                                          shape: BoxShape.circle,
+                                          color: h.others > 0
+                                              ? sun.good
+                                              : sun.cloud,
+                                        ),
+                                      ),
+                                      theme.textTheme.titleMedium)),
                               const SizedBox(width: 12),
                               Expanded(
                                   // R3-F (review 6, §13.4): by name when
@@ -982,13 +1019,12 @@ class _HouseholdScreenState extends State<HouseholdScreen> {
                               Padding(
                                 padding: const EdgeInsetsDirectional.only(start: 24),
                                 // Not by colour alone: a warning icon too.
-                                child: Row(
-                                  crossAxisAlignment: CrossAxisAlignment.start,
-                                  children: [
-                                    AppIcon(Icons.warning_amber,
-                                        size: 16, color: sun.bad),
-                                    const SizedBox(width: 4),
-                                    Expanded(
+                                child: IconLine(
+                                  size: 16,
+                                  gap: 4,
+                                  icon: (size) => AppIcon(Icons.warning_amber,
+                                      size: size, color: sun.bad),
+                                  style: theme.textTheme.bodySmall,
                                       child: Text(
                                           _linkHouseGone
                                               ? S.huisKoppelingHuisWeg
@@ -996,8 +1032,6 @@ class _HouseholdScreenState extends State<HouseholdScreen> {
                                           key: const ValueKey('huis_probleem'),
                                           style: theme.textTheme.bodySmall
                                               ?.copyWith(color: sun.bad)),
-                                    ),
-                                  ],
                                 ),
                               ),
                             ],
@@ -1445,8 +1479,7 @@ class _HousemateChangedCardState extends State<HousemateChangedCard> {
                     key: const ValueKey('huisgenoot_veranderd_hier'),
                     style: theme.textTheme.bodyMedium),
               ],
-              Wrap(
-                alignment: WrapAlignment.end,
+              EndButtons(
                 children: [
                   TextButton(
                       key: const ValueKey('huisgenoot_veranderd_niet'),
@@ -1505,8 +1538,7 @@ class HouseholdMovedCard extends StatelessWidget {
               const SizedBox(height: 4),
               Text(S.huisNieuweCodeKaart(by.isEmpty ? by : PhoneNames.display(by)),
                   style: theme.textTheme.bodyMedium),
-              Wrap(
-                alignment: WrapAlignment.end,
+              EndButtons(
                 children: [
                   TextButton(
                       key: const ValueKey('huis_nieuwe_code_niet'),

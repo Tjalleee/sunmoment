@@ -6,13 +6,14 @@ library;
 import 'package:flutter/material.dart';
 
 import '../config.dart' show timerBrandsEnabled;
-import '../core/appliance_spec.dart' show ApplianceId;
 import '../core/day_plan.dart' show TimerKind;
 import '../data/timer_brands.dart';
 import '../l10n/strings.dart';
 import 'content_width.dart';
 import 'section_heading.dart';
 import 'info_screens.dart' show NumberBadge;
+import 'modal_motion.dart' show FoldInView;
+import 'whole_words.dart';
 
 /// The steps at the machine, then each kind of timer in the words of the
 /// timer question, with how to recognise it. Text only.
@@ -88,35 +89,40 @@ class TimerHelpScreen extends StatelessWidget {
                   ),
                 ),
               ),
-            // c5pkg7 (concurrentie p6): what the manuals we read call it.
-            if (timerBrandsEnabled) ...[
-              Padding(
-                // Spacing standard (21 Nov 2026): a section title, 24
-                // above (12 + the card's 12), its line 4 under it, then 8.
-                padding: const EdgeInsets.only(top: 12, bottom: 4),
-                child: Semantics(
-                  header: true,
-                  child: Text(S.timerMerkKop,
-                      style: theme.textTheme.titleMedium),
-                ),
-              ),
-              Padding(
-                padding: const EdgeInsets.only(bottom: 8),
-                child: Text(S.timerMerkIntro,
-                    style: theme.textTheme.bodyMedium),
-              ),
-              Card(
-                key: const ValueKey('timer_merken'),
-                margin: const EdgeInsets.only(bottom: 12),
-                clipBehavior: Clip.antiAlias,
+            // What to check when the machine does not wait as expected
+            // (internal notes).
+            Card(
+              key: const ValueKey('timer_let_op'),
+              margin: const EdgeInsets.only(bottom: 12),
+              child: Padding(
+                padding: const EdgeInsets.fromLTRB(16, 16, 16, 8),
                 child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
-                    for (final brand in timerBrands)
-                      TimerBrandTile(brand: brand),
+                    SectionHeading(
+                        child: Text(S.timerLetOpKop,
+                            style: theme.textTheme.titleMedium)),
+                    const SizedBox(height: 4),
+                    for (final line in [
+                      S.timerLetOpStart,
+                      S.timerLetOpMeteen,
+                      S.timerLetOpUit,
+                      S.timerLetOpSlot,
+                      S.timerLetOpWasmiddel,
+                      S.timerLetOpSchakelklok,
+                    ])
+                      Padding(
+                        padding: const EdgeInsets.only(bottom: 8),
+                        child: WholeWords(
+                            child: Text(line,
+                                style: theme.textTheme.bodyLarge)),
+                      ),
                   ],
                 ),
               ),
-            ],
+            ),
+            // c5pkg7 (concurrentie p6): what the manuals we read call it.
+            if (timerBrandsEnabled) const TimerBrandList(),
             Text(
                 timerBrandsEnabled ? S.timerHulpMerkNiet : S.timerHulpMerk,
                 style: theme.textTheme.bodyLarge),
@@ -128,24 +134,111 @@ class TimerHelpScreen extends StatelessWidget {
   }
 }
 
-/// c5pkg7 (concurrentie p6): one brand, folded; open, per appliance and
-/// model what its manual says and which choice of the timer question
-/// matches. Text only: nothing is chosen or stored here.
-class TimerBrandTile extends StatelessWidget {
-  const TimerBrandTile({super.key, required this.brand});
+/// The brands read, with chips to show one kind of machine only. The chips
+/// filter this list and choose nothing in the app.
+class TimerBrandList extends StatefulWidget {
+  const TimerBrandList({super.key});
 
-  final String brand;
+  @override
+  State<TimerBrandList> createState() => _TimerBrandListState();
+}
+
+class _TimerBrandListState extends State<TimerBrandList> {
+  TimerMachine? _only;
 
   @override
   Widget build(BuildContext context) {
     final theme = Theme.of(context);
-    return ExpansionTile(
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.stretch,
+      children: [
+        Padding(
+          // Spacing standard (21 Nov 2026): a section title, 24
+          // above (12 + the card's 12), its line 4 under it, then 8.
+          padding: const EdgeInsets.only(top: 12, bottom: 4),
+          child: Semantics(
+            header: true,
+            child: Text(S.timerMerkKop, style: theme.textTheme.titleMedium),
+          ),
+        ),
+        Padding(
+          padding: const EdgeInsets.only(bottom: 8),
+          child: Text(S.timerMerkIntro, style: theme.textTheme.bodyMedium),
+        ),
+        Padding(
+          padding: const EdgeInsets.only(bottom: 8),
+          child: Wrap(
+            spacing: 8,
+            runSpacing: 4,
+            children: [
+              for (final m in <TimerMachine?>[null, ...timerMachines])
+                ChoiceChip(
+                  key: ValueKey('timer_soort_${m?.name ?? 'alle'}'),
+                  label: Text(m == null ? S.timerMerkAlle : timerMachineName(m)),
+                  selected: _only == m,
+                  onSelected: (_) => setState(() => _only = m),
+                ),
+            ],
+          ),
+        ),
+        Card(
+          key: const ValueKey('timer_merken'),
+          margin: const EdgeInsets.only(bottom: 12),
+          clipBehavior: Clip.antiAlias,
+          child: Column(
+            children: [
+              for (final brand in timerBrands)
+                if (timerBrandModels(brand)
+                    .any((e) => _only == null || e.appliance == _only))
+                  TimerBrandTile(brand: brand, only: _only),
+            ],
+          ),
+        ),
+      ],
+    );
+  }
+}
+
+/// The name of a kind of machine in the active language.
+String timerMachineName(TimerMachine m) => switch (m) {
+      TimerMachine.washer => S.wasmachine,
+      TimerMachine.washerDryer => S.voorbeeldWasDroog,
+      TimerMachine.dishwasher => S.vaatwasser,
+      TimerMachine.dryer => S.wasdroger,
+      TimerMachine.waterHeater => S.autoBoilerTitel(car: false, boiler: true),
+      TimerMachine.airco => S.apparaatAirco,
+      TimerMachine.car => S.autoBoilerTitel(car: true, boiler: false),
+      TimerMachine.poolPump => S.voorbeeldZwembadpomp,
+      TimerMachine.dehumidifier => S.voorbeeldOntvochtiger,
+      TimerMachine.riceCooker => S.apparaatRijstkoker,
+      TimerMachine.slowCooker => S.voorbeeldSlowcooker,
+      TimerMachine.breadMaker => S.voorbeeldBroodbakmachine,
+    };
+
+/// c5pkg7 (concurrentie p6): one brand, folded; open, per appliance and
+/// model what its manual says and which choice of the timer question
+/// matches. Text only: nothing is chosen or stored here.
+class TimerBrandTile extends StatelessWidget {
+  const TimerBrandTile({super.key, required this.brand, this.only});
+
+  final String brand;
+
+  /// Show only this kind of machine; null shows all.
+  final TimerMachine? only;
+
+  @override
+  Widget build(BuildContext context) {
+    final theme = Theme.of(context);
+    return FoldInView(
+              builder: (opened) => ExpansionTile(
+                onExpansionChanged: opened,
       key: ValueKey('timer_merk_$brand'),
       title: Text(brand, style: theme.textTheme.titleMedium),
       expandedCrossAxisAlignment: CrossAxisAlignment.start,
       childrenPadding: const EdgeInsets.fromLTRB(16, 0, 16, 16),
       children: [
         for (final e in timerBrandModels(brand))
+          if (only == null || e.appliance == only)
           Padding(
             padding: const EdgeInsets.only(bottom: 8),
             child: Column(
@@ -153,9 +246,7 @@ class TimerBrandTile extends StatelessWidget {
               children: [
                 Text(
                     [
-                      e.appliance == ApplianceId.washer
-                          ? S.wasmachine
-                          : S.vaatwasser,
+                      timerMachineName(e.appliance),
                       if (e.model != null) e.model!,
                     ].join(' · '),
                     style: theme.textTheme.titleSmall),
@@ -167,7 +258,7 @@ class TimerBrandTile extends StatelessWidget {
           ),
         Text(S.timerMerkBron, style: theme.textTheme.bodyMedium),
       ],
-    );
+    ));
   }
 }
 
@@ -175,7 +266,11 @@ class TimerBrandTile extends StatelessWidget {
 /// for the button only in the manual's own language, then what the timer
 /// counts and the matching choice in the app, then the steps and limits
 /// the manual names.
+///
+/// Last come how to cancel, what a power cut does and what the manual
+/// forbids. A known fault stands alone: that page says nothing else.
 List<String> timerBrandLines(TimerBrandEntry e) {
+  if (e.faultModels case final models?) return [S.timerMerkFout(models)];
   final (choice, meaning) = switch (e.kind) {
     TimerKind.readyIn => (S.timerKlaarOver, S.timerKlaarOverUitleg),
     TimerKind.startIn => (S.timerStartOver, S.timerStartOverUitleg),
@@ -185,12 +280,41 @@ List<String> timerBrandLines(TimerBrandEntry e) {
   return [
     if (appLanguage.value.languageCode == e.manualLanguage)
       S.timerMerkNaam(e.buttonName),
-    meaning,
-    S.timerMerkKies(choice),
+    if (e.clockWindow)
+      S.timerMerkVenster
+    else ...[
+      meaning,
+      S.timerMerkKies(choice),
+    ],
+    if (e.stepMinutes == 10) S.timerMerkStap10,
     if (e.stepMinutes == 30) S.timerMerkStapHalf,
     if (e.stepMinutes == 60) S.timerMerkStapUur,
+    if (e.stepMinutes case final m? when m > 60)
+      S.timerMerkStapVan(S.halveUren(m)),
+    if (e.halfHoursUpTo case final m?)
+      S.timerMerkStapEerstHalf(S.halveUren(m), S.halveUren(60)),
     if (e.minHours != null) S.timerMerkMin(S.urenKort(e.minHours!)),
     if (e.maxHours != null) S.timerMerkMax(S.urenKort(e.maxHours!)),
+    if (e.maxVaries) S.timerMerkMaxVerschilt,
+    if (e.shortStartsNow) S.timerMerkTeKort,
+    if (e.cancel case final c?)
+      switch (c) {
+        TimerCancel.switchOff => S.timerMerkStopUit,
+        TimerCancel.pressToZero => S.timerMerkStopNul,
+        TimerCancel.pauseThenZero => S.timerMerkStopPauze,
+        TimerCancel.holdStart => S.timerMerkStopStart,
+        TimerCancel.holdTimer => S.timerMerkStopTimer,
+        TimerCancel.otherProgramme => S.timerMerkStopProgramma,
+      },
+    if (e.extraPressStarts) S.timerMerkStopMeteen,
+    if (e.powerCut case final p?)
+      switch (p) {
+        TimerPowerCut.timerLost => S.timerMerkStroomWeg,
+        TimerPowerCut.setClock => S.timerMerkStroomKlok,
+        TimerPowerCut.clockKeeps => S.timerMerkStroomBlijft,
+      },
+    if (e.oneScheduleOnly) S.timerMerkEenSchema,
+    if (e.noTimerPlug) S.timerMerkGeenSchakelaar,
   ];
 }
 

@@ -2,9 +2,9 @@
 // ne_10m_populated_places (ADM1NAME; public domain).
 
 /// The state, province or territory (ISO 3166-2) of the towns in
-/// placesWorld, for the countries where the savings per kWh differ
-/// per region (US, CA, AU, IN, AE, MY). Names exactly as in
-/// placesWorld.
+/// placesWorld, for the countries where the savings per kWh or the
+/// cheap hours differ per region (US, CA, AU, IN, AE, MY, BR). Names
+/// exactly as in placesWorld.
 const worldPlaceRegions = <String, List<String>>{
   'AE-AZ': [
     'Abu Dhabi', 'Al Ayn',
@@ -84,6 +84,150 @@ const worldPlaceRegions = <String, List<String>>{
     'Ravensthorpe', 'Exmouth', 'Norseman', 'Wyndham', 'Pannawonica',
     'Meekatharra', 'Onslow', 'Mount Magnet', 'Laverton', 'Morawa', 'Leonara',
     'Three Springs', 'Southern Cross',
+  ],
+  'BR-AC': [
+    'Rio Branco', 'Cruzeiro do Sul', 'Sena Madureira',
+  ],
+  'BR-AL': [
+    'Maceió', 'Arapiraca', 'Rio Largo', 'Penedo', 'Palmeira dos Índios',
+  ],
+  'BR-AM': [
+    'Manaus', 'Natal (Amazonas)', 'Crato (Amazonas)', 'Parintins',
+    'Manacapuru', 'Coari', 'Itacoatiara', 'Tefé', 'Maués', 'Eirunepé',
+    'Manicoré', 'Fonte Boa', 'São Gabriel da Cachoeira', 'Barcelos',
+    'Novo Airão', 'Tonantins',
+  ],
+  'BR-AP': [
+    'Vila Velha (Amapi)', 'Macapá', 'Porto Santana', 'Laranjal do Jari',
+    'Amapá',
+  ],
+  'BR-BA': [
+    'Salvador', 'Feira de Santana', 'Vitória da Conquista', 'Ilhéus',
+    'Itabuna', 'Barreiras', 'Jequié', 'Alagoinhas', 'Porto Seguro',
+    'Juazeiro', 'Paulo Afonso', 'Irecê', 'Valença', 'Itapetinga', 'Guanambi',
+    'Serrinha', 'Nova Viçosa', 'Senhor do Bonfim', 'Itamaraju', 'Itaberaba',
+    'Brumado', 'Jaguaquara', 'Bom Jesus da Lapa', 'Remanso', 'Xique-Xique',
+    'Tucano', 'Ubaitaba', 'Canavieiras', 'Itambé', 'Santa Maria da Vitória',
+    'Santa Cruz Cabrália',
+  ],
+  'BR-CE': [
+    'Fortaleza', 'Crato (Ceará)', 'Juazeiro do Norte', 'Sobral', 'Iguatu',
+    'Itapipoca', 'Crateús', 'Quixadá', 'Camocim', 'Aracati', 'Canindé',
+    'Russas', 'Tauá', 'Acaraú', 'Icó', 'Ipú', 'Granja', 'Baturité',
+    'Paracuru',
+  ],
+  'BR-DF': [
+    'Brasília',
+  ],
+  'BR-ES': [
+    'Vitória', 'Vila Velha (Espírito Santo)', 'Cachoeiro de Itapemirim',
+    'Linhares', 'São Mateus',
+  ],
+  'BR-GO': [
+    'Goiânia', 'Anápolis', 'Trindade', 'Formosa', 'Itumbiara', 'Jataí',
+    'Catalão', 'Rio Verde', 'Goianésia', 'Inhumas', 'Mineiros', 'Cristalina',
+    'Morrinhos', 'Iporá', 'Niquelândia', 'Pires do Rio', 'Itaberaí', 'Ceres',
+  ],
+  'BR-MA': [
+    'São Luís', 'Imperatriz', 'Timon', 'Caxias', 'Codó', 'Bacabal', 'Balsas',
+    'Santa Inês', 'São José de Ribamar', 'Barra do Corda', 'Chapadinha',
+    'Pinheiro', 'Itapecuru Mirim', 'Coroatá', 'Presidente Dutra', 'Grajau',
+    'Viana', 'Colinas', 'Pedreiras', 'Rosário',
+  ],
+  'BR-MG': [
+    'Belo Horizonte', 'Uberlândia', 'Juiz de Fora', 'Ipatinga',
+    'Montes Claros', 'Uberaba', 'Governador Valadares', 'Sete Lagoas',
+    'Divinópolis', 'Poços de Caldas', 'Barbacena', 'Pouso Alegre',
+    'Conselheiro Lafaiete', 'Teófilo Otoni', 'Passos', 'Ubá', 'Araguari',
+    'Muriaé', 'Nova Lima', 'Ituiutaba', 'Araxá', 'Lavras', 'São João del Rei',
+    'Itaúna', 'Paracatu', 'Curvelo', 'Pirapora', 'Caratinga', 'Janaúba',
+    'Formiga', 'Ponte Nova', 'Guaxupé', 'Campo Belo', 'Leopoldina', 'Frutal',
+    'Nanuque', 'Diamantina', 'Januária', 'Bocaiúva', 'Iturama', 'Almenara',
+    'Guanhães', 'Araçuaí',
+  ],
+  'BR-MS': [
+    'Campo Grande', 'Dourados', 'Corumbá', 'Ponta Porã', 'Três Lagoas',
+    'Aquidauana', 'Paranaíba', 'Jardim', 'Maracaju',
+  ],
+  'BR-MT': [
+    'Cuiabá', 'Várzea Grande', 'Rondonópolis', 'Cáceres', 'Barra do Garças',
+    'Alta Floresta', 'Barra do Bugres', 'Pontes e Lacerda', 'Colíder',
+    'Aripuanã', 'Santissima Trindade', 'Sinop', 'Juina',
+  ],
+  'BR-PA': [
+    'Belém', 'Santarém', 'Marabá', 'Castanhal', 'Itaituba', 'Abaetetuba',
+    'Tucuruí', 'Altamira', 'Paragominas', 'Bragança', 'Jacundá', 'Capanema',
+    'Breves', 'Cametá', 'Salinópolis', 'Oriximiná', 'Capitão Poço',
+    'Jacareacanga', 'Óbidos', 'Conceição do Araguaia', 'Alenquer', 'Portel',
+    'Itupiranga', 'Viseu', 'Xinguara', 'Uruará',
+  ],
+  'BR-PB': [
+    'João Pessoa', 'Campina Grande', 'Patos',
+  ],
+  'BR-PE': [
+    'Recife', 'Olinda', 'Jaboatao', 'Petrolina', 'Caruaru', 'Carpina',
+    'Cabo de Santo Agostinho', 'Garanhuns', 'Goiana', 'Timbaúba', 'Arcoverde',
+    'Salgueiro', 'Barreiros',
+  ],
+  'BR-PI': [
+    'Teresina', 'Parnaíba', 'Picos', 'Floriano', 'Piripiri', 'Campo Maior',
+    'Barras',
+  ],
+  'BR-PR': [
+    'Curitiba', 'São José dos Pinhais', 'Londrina', 'Foz do Iguaçu',
+    'Maringá', 'Ponta Grossa', 'Cascavel', 'Guarapuava', 'Paranaguá',
+    'Apucarana', 'Arapongas', 'Campo Murao', 'Rio Negro', 'Telêmaco Borba',
+    'Irati', 'Castro', 'Palmas (Paraná)', 'Guaira', 'Jacarezinho', 'Lapa',
+  ],
+  'BR-RJ': [
+    'Rio de Janeiro', 'Niterói', 'Nova Iguaçu', 'Duque de Caxias',
+    'Volta Redonda', 'Campos', 'Petrópolis', 'Cabo Frio', 'Nova Friburgo',
+    'Barra Mansa', 'Macaé', 'Miracema',
+  ],
+  'BR-RN': [
+    'Natal (Rio Grande do Norte)', 'Mossoró', 'Caicó', 'Açu', 'Santa Cruz',
+    'Nova Cruz', 'Apodi',
+  ],
+  'BR-RO': [
+    'Porto Velho', 'Guajara-Miram', 'Ji-Paraná', 'Vilhena', 'Ariquemes',
+    'Pimenta Bueno', 'Rolim de Moura', 'Abunã', 'Principe da Beira',
+  ],
+  'BR-RR': [
+    'Boa Vista', 'Caracaraí',
+  ],
+  'BR-RS': [
+    'Porto Alegre', 'Novo Hamburgo', 'Canoas', 'Caxias do Sul', 'Pelotas',
+    'Santa Maria', 'Rio Grande', 'Passo Fundo', 'Uruguaiana',
+    'Santa Cruz do Sul', 'Bagé', 'Erechim', 'Bento Gonçalves',
+    'Santana do Livramento', 'Cachoeira do Sul', 'Ijuí', 'Santo Ângelo',
+    'Canela', 'São Borja', 'Carazinho', 'Santa Rosa', 'Vacaria',
+    'São Gabriel', 'Camaquã', 'Rosário do Sul', 'Osório', 'São Luiz Gonzaga',
+    'Jaguarão', 'Santa Vitória do Palmar', 'São Lourenço do Sul', 'Quaraí',
+  ],
+  'BR-SC': [
+    'Florianópolis', 'Joinville', 'Itajaí', 'Blumenau', 'Criciúma', 'Lajes',
+    'Xapeco', 'Jaraguá do Sul', 'Tubarão', 'Brusque', 'Porto União',
+    'Caçador', 'Concórdia', 'Imbituba', 'Araranguá', 'Canoinhas', 'Laguna',
+    'Joaçaba', 'São Francisco do Sul',
+  ],
+  'BR-SE': [
+    'Aracaju', 'Estância',
+  ],
+  'BR-SP': [
+    'São Paulo', 'Campinas', 'Santos', 'São José dos Campos', 'Santo André',
+    'Sorocaba', 'Ribeirão Preto', 'Jundiaí', 'Americana', 'Taubaté',
+    'São José do Rio Preto', 'Piracicaba', 'Bauru', 'Itu', 'Franca',
+    'Limeira', 'Marília', 'Presidente Prudente', 'São Carlos',
+    'Guaratinguetá', 'Rio Claro', 'Araçatuba', 'Pindamonhangaba',
+    'Bragança Paulista', 'Itapetininga', 'Jaú', 'Botucatu', 'Catanduva',
+    'Barretos', 'Ourinhos', 'Tatuí', 'Itanhaem', 'Assis', 'Avaré',
+    'São João da Boa Vista', 'Jaboticabal', 'Itapeva', 'Tupã',
+    'Fernandópolis', 'Pirassununga', 'Penápolis', 'Registro', 'Andradina',
+    'Batatais', 'Garça', 'Novo Horizonte', 'Iguape',
+  ],
+  'BR-TO': [
+    'Palmas (Tocantins)', 'Gurupi', 'Araguaína', 'Alvorada', 'Porto Nacional',
+    'Tocantinópolis',
   ],
   'CA-AB': [
     'Calgary', 'Edmonton', 'Red Deer', 'Lethbridge', 'Medicine Hat',

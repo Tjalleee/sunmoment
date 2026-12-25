@@ -27,13 +27,16 @@ import '../../data/day_prices.dart';
 import '../../data/settings.dart';
 import '../../l10n/strings.dart';
 import '../setup_fields.dart';
+import '../onboarding.dart' show kMaxStartKwp, kMinStartKwp, panelsForKwp;
 import '../plug_in_rules_link.dart';
 import '../detail_number_field.dart';
+import '../night_meter_dialog.dart';
 import '../../core/day_plan.dart' show houseLoadKw;
 import '../../core/battery.dart' show kBatteryRoundTrip;
 import '../today/off_grid_card.dart' show askBatteryLevel;
 import '../today/battery_line.dart' show homeBatteryStartPct;
 import '../../devices/live_service.dart' show LiveService;
+import '../whole_words.dart';
 import '../why_text.dart' show batteryExplanation, ownRoundTripPct;
 import '../contract_fields.dart';
 import '../move_and_shade.dart';
@@ -44,6 +47,7 @@ import '../today/extras.dart' show YesterdayCard;
 import '../icon_scale.dart';
 import '../app_icon.dart';
 import '../choice_mark.dart';
+import '../modal_motion.dart' show FoldInView;
 
 class RoofGroup extends SettingsGroup {
   const RoofGroup(super.host);
@@ -192,7 +196,9 @@ class RoofGroup extends SettingsGroup {
         Theme(
           // No lines above and below the open part.
           data: Theme.of(context).copyWith(dividerColor: Colors.transparent),
-          child: ExpansionTile(
+          child: FoldInView(
+              builder: (opened) => ExpansionTile(
+                onExpansionChanged: opened,
             key: const ValueKey('panelen_details'),
             // Fixer 99 (r254): open when Today's chips led here.
             initiallyExpanded: host.openPanelDetails,
@@ -305,7 +311,7 @@ class RoofGroup extends SettingsGroup {
               // direction, tilt and panels.
               SunSwitchTile(
                 contentPadding: EdgeInsets.zero,
-                title: Text(S.meerDakvlakken),
+                title: WholeWords(child: Text(S.meerDakvlakken)),
                 subtitle: Text(S.meerDakvlakkenUitleg),
                 value: severalDirections,
                 onChanged: severalDirections ||
@@ -314,6 +320,32 @@ class RoofGroup extends SettingsGroup {
                     : null,
               ),
               settingsGap,
+              // The total power, as the quote or the inverter's app says
+              // it: count and power per panel follow, as in the setup.
+              // Not with several parts (each has its own count) or a
+              // balcony set.
+              if (!showParts && !s.plugInSolar) ...[
+                DetailNumberField(
+                  key: const ValueKey('instellingen_kwp'),
+                  label: S.iKwpVeld,
+                  helper: S.iKwpUitleg,
+                  suffix: S.iKwpEenheid,
+                  value: _kwpShown(s),
+                  min: kMinStartKwp,
+                  max: kMaxStartKwp,
+                  onChanged: (v) {
+                    if (v == null) return;
+                    final (panels, wp) = panelsForKwp(v);
+                    _kwpTyped[s] = (kwp: v, panels: panels, wp: wp);
+                    setState(() {
+                      s.panels = panels;
+                      s.wpPerPanel = wp;
+                    });
+                    save();
+                  },
+                ),
+                settingsGap,
+              ],
               QuestionText(S.wattPerPaneelKort),
               const SizedBox(height: 8),
               ValueStepper(
@@ -486,13 +518,32 @@ class RoofGroup extends SettingsGroup {
                     save();
                   },
                 ),
+                // Two readings of the meter. Not with a home battery: it
+                // feeds the house at night, and the meter stands still.
+                if (!s.battery.hasHome && s.offGrid == null)
+                  Align(
+                    alignment: AlignmentDirectional.centerStart,
+                    child: TextButton(
+                      key: const ValueKey('nacht_meten'),
+                      style: TextButton.styleFrom(
+                          padding: EdgeInsets.zero,
+                          minimumSize: const Size(48, 48)),
+                      onPressed: () async {
+                        final w = await askNightMeter(context);
+                        if (w == null || !mounted) return;
+                        setState(() => s.baseLoadW = w);
+                        unawaited(save());
+                      },
+                      child: Text(S.nachtMeten, textAlign: TextAlign.start),
+                    ),
+                  ),
               ],
               // R6-B (review 6, §6.1): the home battery stands above
               // "Meer details" now, right under the number of panels.
               // r5-a (review 5, §6.3): the heat pump moved to "Auto,
               // boiler en warmtepomp" (car_boiler_group.dart).
             ],
-          ),
+          )),
         ),
         // Cluster epsilon (E20, kSystemCard): "Jouw systeem", optional.
         if (systemCardEnabled) ...[
@@ -702,6 +753,8 @@ class RoofGroup extends SettingsGroup {
         battery: s.battery,
         onChanged: (b) {
           setState(() => s.battery = b);
+          // Answered here: Today does not ask it again.
+          s.openAsks.remove(Settings.askBattery);
           save();
           // Fixer 13 (r34): no snackbar "Vul de grootte in" here any
           // more: the line under the size stepper (accuZonderGrootte,
@@ -739,7 +792,11 @@ class RoofGroup extends SettingsGroup {
           if (a == now) return;
           if (!await confirmPlanChange(context)) return;
           if (!mounted) return;
-          setState(() => applyPanelAnswer(s, a));
+          final guessed = s.guessedPanels;
+          setState(() {
+            applyPanelAnswer(s, a);
+            if (!hadPanels) _panelsStillAGuess(s);
+          });
           unawaited(save());
           settingsChanged(
               host,
@@ -750,6 +807,7 @@ class RoofGroup extends SettingsGroup {
               }}',
               () {
             s.hasPanels = hadPanels;
+            s.guessedPanels = guessed;
             s.offGrid = offGrid;
             s.dynamicContract = dynamicContract;
           });
@@ -792,6 +850,35 @@ class RoofGroup extends SettingsGroup {
   String _directionsInLine() {
     final d = _directions();
     return S.dakKort(1, 'X').endsWith('x') ? d.toLowerCase() : d;
+  }
+}
+
+/// The total power as typed in Settings, with the panels it gave.
+final _kwpTyped = Expando<({double kwp, int panels, int wp})>('kwp');
+
+/// The total power of [s]'s panels in kWp: as typed while they are still
+/// the panels it gave, else their sum to two decimals.
+double _kwpShown(Settings s) {
+  final t = _kwpTyped[s];
+  return t != null && t.panels == s.panels && t.wp == s.wpPerPanel
+      ? t.kwp
+      : (s.panels * s.wpPerPanel / 10).round() / 100;
+}
+
+/// "Ja" to the panels in Settings where the setup had "Nee": the count is
+/// the app's own until the user changes it, and "Waar rekent de app mee?"
+/// says so ([Settings.guessedPanels]), as after "Weet ik niet" there. Not
+/// once anything about the panels was filled in.
+void _panelsStillAGuess(Settings s) {
+  if (s.guessedPanels == null &&
+      !s.hasRoofParts &&
+      !s.plugInSolar &&
+      s.yearlyKwh == null &&
+      s.panels == Settings.defaultPanels &&
+      s.wpPerPanel == Settings.defaultWpPerPanel &&
+      s.tiltDeg == Settings.defaultTiltDeg &&
+      s.azimuthDeg == s.equatorAzimuthDeg) {
+    s.guessedPanels = s.totalPanels;
   }
 }
 
@@ -920,7 +1007,9 @@ class _HomeBatteryFields extends StatelessWidget {
           // folded in; the size stays in sight.
           Theme(
             data: theme.copyWith(dividerColor: Colors.transparent),
-            child: ExpansionTile(
+            child: FoldInView(
+              builder: (opened) => ExpansionTile(
+                onExpansionChanged: opened,
               key: const ValueKey('thuisbatterij_details'),
               tilePadding: EdgeInsets.zero,
               childrenPadding: EdgeInsets.zero,
@@ -1059,7 +1148,7 @@ class _HomeBatteryFields extends StatelessWidget {
             const SizedBox(height: 12),
           ],
               ],
-            ),
+            )),
           ),
           // "Hoe vol is hij nu?": optional, one quiet button; the
           // estimate then starts from it (core/battery.dart). Owner's
@@ -1196,7 +1285,9 @@ class _PlugBatteryFields extends StatelessWidget {
         ] else
           Theme(
             data: theme.copyWith(dividerColor: Colors.transparent),
-            child: ExpansionTile(
+            child: FoldInView(
+              builder: (opened) => ExpansionTile(
+                onExpansionChanged: opened,
               key: const ValueKey('stekkerbatterij_details'),
               tilePadding: EdgeInsets.zero,
               childrenPadding: EdgeInsets.zero,
@@ -1253,7 +1344,7 @@ class _PlugBatteryFields extends StatelessWidget {
                 ),
                 const SizedBox(height: 12),
               ],
-            ),
+            )),
           ),
         // Fixer 13 (r32): as for the home battery. The day plan does not
         // count charging from the grid for a plug-in battery either

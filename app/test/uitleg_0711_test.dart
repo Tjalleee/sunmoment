@@ -350,6 +350,8 @@ void main() {
         expect(texts.any((x) => x.startsWith(S.waaromSchatting('').split(' ').first)),
             isTrue);
         // The way to every source.
+        await t.ensureVisible(find.byKey(const ValueKey('alle_bronnen')));
+        await t.pumpAndSettle();
         await t.tap(find.byKey(const ValueKey('alle_bronnen')));
         await t.pumpAndSettle();
         expect(find.byType(PrivacyScreen), findsOneWidget);

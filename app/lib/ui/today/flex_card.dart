@@ -97,6 +97,18 @@ class _FlexCardState extends State<FlexCard> {
     });
   }
 
+  /// The day the clocks change within the four weeks the time switch's
+  /// setting is said to fit; null when none does.
+  static DateTime? _clockChangeSoon(DateTime today) {
+    // At noon a day has the offset it keeps: the change is in the night.
+    final offset = clockOffsetMinutes(today);
+    for (var i = 1; i <= 28; i++) {
+      final d = DateTime(today.year, today.month, today.day + i);
+      if (clockOffsetMinutes(d) != offset) return d;
+    }
+    return null;
+  }
+
   Future<void> _remember(BoilerKind kind, BoilerClock clock, int offset) async {
     final mem = (kind: kind, clock: clock, offset: offset);
     widget.settings.boilerClockMemory = mem;
@@ -228,6 +240,9 @@ class _FlexCardState extends State<FlexCard> {
             : notice
                 ? S.boilerKlokNu(from, to, clockChanged: clockChanged)
                 : S.boilerKlok(from, to);
+        if (_clockChangeSoon(today) case final change?) {
+          boilerLine = '$boilerLine\n${S.klokVerzetOp(S.datumKort(change))}';
+        }
         // Today only until the block is over: later the card does not
         // know the car's window any more and could say another thing.
         final blockOver = data.day == today &&

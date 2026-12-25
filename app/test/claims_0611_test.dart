@@ -2,6 +2,7 @@
 // texts that promised more than the app does.
 import 'package:clock/clock.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:sunmoment/core/tariff.dart';
 import 'package:sunmoment/data/countries.dart';
 import 'package:sunmoment/data/settings.dart';
 import 'package:sunmoment/feedback/diagnostics.dart';
@@ -72,6 +73,15 @@ void main() {
         .firstWhere((c) => !c.ok)
         .text;
     expect(planned(_utrecht()), S.checkGepland(false));
-    expect(planned(_utrecht(panels: false)), S.checkGeplandGeenPanelen);
+    // One price all day: the app sends nothing, and says so.
+    expect(planned(_utrecht(panels: false)), S.meldingenGeenTijd);
+    // With cheap hours: the cheap-hours reason.
+    const night = Contract(
+          kind: ContractKind.timeOfUse,
+          blocks: [HourBlock(23 * 60, 7 * 60)],
+          prices: {Band.peak: 0.30, Band.offPeak: 0.20},
+          currency: 'EUR');
+    expect(planned(_utrecht(panels: false)..contract = night),
+        S.checkGeplandGeenPanelen);
   });
 }

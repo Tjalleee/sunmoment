@@ -75,12 +75,16 @@ Only the Python standard library is used. Usage:
 from __future__ import annotations
 
 import argparse
+import contextlib
 import datetime as dt
 import json
 import math
 import os
 import re
+import shutil
+import signal
 import sys
+import threading
 import time
 import urllib.parse
 import urllib.request
@@ -557,6 +561,44 @@ def _stop_module():
     return prijzen_stop
 
 
+# The most seconds one market source may take. The job stops after 15
+# minutes: on 25 December 2026 a slow New Zealand server used 14 of them,
+# so the finished files of the other countries were not uploaded.
+MARKET_SECONDS = 90
+
+
+class TooSlow(BaseException):
+    """Not an Exception: a source's own "wait and ask again" must not
+    catch it."""
+
+
+@contextlib.contextmanager
+def time_limit(seconds: float):
+    """Raises [TooSlow] when the block takes longer, also in the middle of
+    a network read. No limit where signals do not work (Windows, threads)."""
+    if (not hasattr(signal, "SIGALRM")
+            or threading.current_thread() is not threading.main_thread()):
+        yield
+        return
+
+    def stop(_signum, _frame):
+        raise TooSlow(f"langer dan {seconds:g} seconden")
+
+    old = signal.signal(signal.SIGALRM, stop)
+    signal.setitimer(signal.ITIMER_REAL, seconds)
+    try:
+        yield
+    finally:
+        signal.setitimer(signal.ITIMER_REAL, 0)
+        signal.signal(signal.SIGALRM, old)
+
+
+def _drop_zones(zones, out_dir: str) -> None:
+    """Removes what a stopped source wrote: a file may be cut off."""
+    for z in zones:
+        shutil.rmtree(os.path.join(out_dir, "prijs", "v1", z), ignore_errors=True)
+
+
 def run_markets(names, out_dir: str, made: dt.datetime, stop=None) -> list[str]:
     """Runs the mirrors of the named markets ([MARKETS]); a failure of one
     is a warning in the log, never a reason to stop the others. A market
@@ -571,11 +613,15 @@ def run_markets(names, out_dir: str, made: dt.datetime, stop=None) -> list[str]:
             print(f"{label}: gestopt ({ps.ENV}).", file=sys.stderr)
             continue
         try:
-            files = ps.drop(__import__(module).run(out_dir, made), out_dir, stop)
+            with time_limit(MARKET_SECONDS):
+                files = __import__(module).run(out_dir, made)
+            files = ps.drop(files, out_dir, stop)
             written += files
             if not files:
                 print(f"::warning::Geen volledige dag voor {label}.", file=sys.stderr)
-        except Exception as e:  # noqa: BLE001 - logged, prices go on
+        except (Exception, TooSlow) as e:  # noqa: BLE001 - logged, prices go on
+            if isinstance(e, TooSlow):
+                _drop_zones(MARKET_ZONES[name], out_dir)
             print(f"::warning::Prijzen {label} niet bijgewerkt: {type(e).__name__}: {e}",
                   file=sys.stderr)
     return written
@@ -680,13 +726,17 @@ def main(argv: list[str] | None = None) -> int:
     if not args.no_nem and not args.input and not nem_stopped:
         try:
             import prijzen_nem
-            nem = ps.drop(prijzen_nem.run(args.out, made), args.out, stop)
+            with time_limit(2 * MARKET_SECONDS):
+                nem = prijzen_nem.run(args.out, made)
+            nem = ps.drop(nem, args.out, stop)
             for rel in nem:
                 print(rel)
             if not nem:
                 print("::warning::Geen volledige dag voor de NEM-regio's (AEMO).",
                       file=sys.stderr)
-        except Exception as e:  # noqa: BLE001 - logged, prices go on
+        except (Exception, TooSlow) as e:  # noqa: BLE001 - logged, prices go on
+            if isinstance(e, TooSlow):
+                _drop_zones(NEM_ZONES, args.out)
             print(f"::warning::NEM-prijzen (AEMO) niet bijgewerkt: {type(e).__name__}: {e}",
                   file=sys.stderr)
     # New Zealand, Japan, Ontario: only when named with --markt; as for

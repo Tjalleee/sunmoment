@@ -54,7 +54,9 @@ void main() {
     await t.pumpAndSettle();
     await t.tap(find.text(S.verder));
     await t.pumpAndSettle();
-    expect(find.byKey(const ValueKey('plek_roof')), findsOneWidget);
+    // Only the roof is left: the choice of one is not shown at all.
+    expect(find.byKey(const ValueKey('plek_roof')), findsNothing);
     expect(find.byKey(const ValueKey('plek_plugInOnly')), findsNothing);
+    expect(find.byKey(const ValueKey('panelen_stepper')), findsOneWidget);
   });
 }

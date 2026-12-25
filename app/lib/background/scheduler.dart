@@ -7,6 +7,7 @@ import '../data/auto_backup.dart' show AutoBackup;
 import '../data/settings.dart';
 import '../feedback/error_log.dart';
 import 'notifications.dart';
+import 'nudge_log.dart' show AheadLog, NudgeLog;
 import 'scheduler/pipeline.dart';
 import 'scheduler/common.dart' show hourlyOffered;
 import 'scheduler/message_policy.dart' show dayMessageRecords;
@@ -105,15 +106,24 @@ Future<void> initBackground() async {
 /// [kPipelineRetryAfter] ago ([pipelineTriedRecently]).
 /// iOS: delivered messages whose time is over go away first (§1.5), also
 /// when nothing is planned again. Never throws.
+///
+/// Also within the hour when the messages were quiet by themselves, or the
+/// next one says it is the last before that ([_noteOpened]): opening the
+/// app is what that message asked for.
 Future<void> replanFromApp(Settings? s) async {
   if (s == null) return;
+  // The app is open: noted before anything is planned. It was noted only
+  // once Today had its data, so a run that got there first still saw
+  // untapped messages and left the messages quiet, now with the app open.
+  final wasNear = await _noteOpened();
   try {
     await Notifications.clearExpired();
     // M9 (verbeteringen ronde 3): a message on record that the phone no
     // longer holds (the app was stopped by force): plan again, also
     // within the hour. The ten minutes below still hold, so a run that
     // cannot plan it (offline) is not repeated on every resume.
-    if (await pipelineRanRecently(s) &&
+    if (!wasNear &&
+        await pipelineRanRecently(s) &&
         !await Notifications.plannedButGone(dayRecords: dayMessageRecords)) {
       return;
     }
@@ -131,5 +141,27 @@ Future<void> replanFromApp(Settings? s) async {
     await runMorningPipeline();
   } catch (e) {
     await logError('fg.pipeline', e);
+  }
+}
+
+/// Notes that the app is open ([NudgeLog.opened]). First whether the
+/// messages were quiet by themselves, for Today's card about it. True
+/// when they were, or when the next message was to be the last before
+/// that. Never throws.
+Future<bool> _noteOpened() async {
+  try {
+    final now = placeNow();
+    final shown = await Notifications.areEnabled() == false ||
+            await Notifications.isMorningChannelOn() == false
+        ? false
+        : null;
+    await AheadLog.countCame(shown: shown);
+    final near = shown != false &&
+        (await NudgeLog.lastBeforeQuiet(now) || await NudgeLog.autoQuiet(now));
+    await NudgeLog.opened(now);
+    return near;
+  } catch (e) {
+    await logError('fg.opened', e, typeOnly: true);
+    return false;
   }
 }

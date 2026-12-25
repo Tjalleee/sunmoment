@@ -1,3 +1,5 @@
+import 'dart:async';
+
 import 'package:flutter/material.dart';
 
 import '../core/place_clock.dart';
@@ -8,10 +10,16 @@ import '../data/forecast_cache.dart';
 import '../data/settings.dart';
 import '../l10n/strings.dart';
 import 'content_width.dart';
+import 'contract_fields.dart' show PanelAnswer;
 import 'kwh_info.dart';
 import 'savings_screen.dart' show kwhText;
 import 'plug_in_rules_link.dart';
-import 'setup_fields.dart' show CompassPicker, PlugInWattsChips, QuestionText;
+import 'save_or_say.dart';
+import 'settings/settings_group.dart' show confirmPlanChange;
+import 'settings_screen.dart'
+    show applyPanelAnswer, replanAfterSettings, settingsReplanned;
+import 'setup_fields.dart'
+    show CompassPicker, PlugInWattsChips, QuestionText;
 import 'announce.dart';
 import 'choice_mark.dart';
 
@@ -20,9 +28,10 @@ import 'choice_mark.dart';
 // for roofs and plug-in sets (core/pv_model.dart, the country's limit
 // from Country.plugInMaxWatts), without changing any setting. kWh only.
 
-/// The trial set: two panels of 430 Wp (the app's default panel), behind
-/// the set's own inverter of [watts].
+/// The trial set: panels of 430 Wp (the app's default panel), behind the
+/// set's own inverter. It starts at two; one to four can be chosen.
 const balconyPanels = 2;
+const balconyMaxPanels = 4;
 const balconyPanelWp = Settings.defaultWpPerPanel;
 
 /// The directions offered (S, SE, SW, E, W, then NE, NW, N), as compass
@@ -64,12 +73,13 @@ int balconyStartWatts(Settings s) {
 PvSystem balconySystem(
         {required int watts,
         required double azimuthDeg,
-        required double tiltDeg}) =>
+        required double tiltDeg,
+        int panels = balconyPanels}) =>
     PvSystem(planes: [
       RoofPlane(
           azimuthDeg: azimuthDeg,
           tiltDeg: tiltDeg,
-          kwp: balconyPanels * balconyPanelWp / 1000,
+          kwp: panels * balconyPanelWp / 1000,
           plugIn: true),
     ], plugInLimitKw: watts / 1000);
 
@@ -92,6 +102,26 @@ double? balconyDayKwh(PvSystem system, List<WeatherStep> steps, DateTime day,
   return kwh;
 }
 
+/// Makes the trial set the household's own panels ("Ik heb deze set"), as
+/// choosing "Ja" and only a balcony set in Settings and filling it in.
+void applyBalconySet(Settings s,
+    {required int panels,
+    required int watts,
+    required double azimuthDeg,
+    required double tiltDeg}) {
+  applyPanelAnswer(s, PanelAnswer.yes);
+  s
+    ..plugInSolar = true
+    ..roofParts = null
+    ..twoSided = false
+    ..panels = panels
+    ..guessedPanels = null
+    ..wpPerPanel = balconyPanelWp
+    ..azimuthDeg = azimuthDeg
+    ..tiltDeg = tiltDeg
+    ..plugInWatts = watts;
+}
+
 class BalconyTrialScreen extends StatefulWidget {
   final Settings settings;
   const BalconyTrialScreen({super.key, required this.settings});
@@ -104,6 +134,8 @@ class _BalconyTrialScreenState extends State<BalconyTrialScreen> {
   late int _watts = balconyStartWatts(widget.settings);
   late int _direction = balconyDirectionsFor(widget.settings.lat).first;
   bool _upright = true;
+  int _panels = balconyPanels;
+  bool _saving = false;
   ForecastCache? _forecast;
 
   Settings get s => widget.settings;
@@ -125,7 +157,44 @@ class _BalconyTrialScreenState extends State<BalconyTrialScreen> {
   PvSystem get _system => balconySystem(
       watts: _watts,
       azimuthDeg: Strings.azimuthOfIndex(_direction),
-      tiltDeg: _upright ? balconyUprightTilt : balconyTiltedTilt);
+      tiltDeg: _upright ? balconyUprightTilt : balconyTiltedTilt,
+      panels: _panels);
+
+  /// "Ik heb deze set": asked first (the whole plan changes), then stored,
+  /// and back to Today, which draws its plan on these panels.
+  Future<void> _take() async {
+    if (_saving) return;
+    if (!await confirmPlanChange(context, what: S.balkonOvernemenUitleg)) {
+      return;
+    }
+    if (!mounted || _saving) return;
+    setState(() => _saving = true);
+    applyBalconySet(s,
+        panels: _panels,
+        watts: _watts,
+        azimuthDeg: Strings.azimuthOfIndex(_direction),
+        tiltDeg: _upright ? balconyUprightTilt : balconyTiltedTilt);
+    final messenger = ScaffoldMessenger.of(context);
+    final navigator = Navigator.of(context);
+    if (!await saveOrSay(context, s, where: 'balcony.take', retry: _take)) {
+      if (mounted) setState(() => _saving = false);
+      return;
+    }
+    // Today hears it whichever way this screen was opened, and the
+    // messages and the widget follow, as after a change in Settings.
+    settingsReplanned.value++;
+    unawaited(replanAfterSettings());
+    if (!mounted) return;
+    final said = S.kanAltijdBij(S.grpPlaatsPanelen);
+    announce(context, said, alsoShown: true);
+    navigator.popUntil((r) => r.isFirst);
+    messenger
+      ..removeCurrentSnackBar()
+      ..showSnackBar(SnackBar(
+          key: const ValueKey('balkon_overgenomen'),
+          duration: const Duration(seconds: 10),
+          content: Text(said)));
+  }
 
   /// After a choice: the new year figure is out of focus, so a screen
   /// reader says it once.
@@ -156,6 +225,20 @@ class _BalconyTrialScreenState extends State<BalconyTrialScreen> {
               16, 12, 16, 16 + MediaQuery.viewPaddingOf(context).bottom),
           children: [
             Text(S.balkonUitleg, style: theme.textTheme.bodyMedium),
+            const SizedBox(height: 16),
+            QuestionText(S.aantalPanelen),
+            const SizedBox(height: 8),
+            Wrap(spacing: 8, runSpacing: 8, children: [
+              for (var n = 1; n <= balconyMaxPanels; n++)
+                ChoiceChip(
+                  key: ValueKey('balkon_panelen_$n'),
+                  label: Text('$n'),
+                  tooltip: S.panelenAantal(n),
+                  avatar: ChoiceMark(selected: _panels == n),
+                  selected: _panels == n,
+                  onSelected: (_) => _choose(() => _panels = n),
+                ),
+            ]),
             const SizedBox(height: 16),
             PlugInWattsChips(
                 watts: _watts,
@@ -210,6 +293,20 @@ class _BalconyTrialScreenState extends State<BalconyTrialScreen> {
             ],
             const SizedBox(height: 12),
             Text(S.balkonNietOpgeslagen, style: muted),
+            if (!s.hasPanels && s.offGrid == null) ...[
+              const SizedBox(height: 16),
+              Text(S.balkonOvernemenUitleg,
+                  style: theme.textTheme.bodyMedium),
+              const SizedBox(height: 8),
+              Align(
+                alignment: AlignmentDirectional.centerStart,
+                child: OutlinedButton(
+                  key: const ValueKey('balkon_overnemen'),
+                  onPressed: _saving ? null : _take,
+                  child: Text(S.balkonOvernemen, textAlign: TextAlign.center),
+                ),
+              ),
+            ],
             KwhInfoLink(washerRunKwh: s.washerRunKwh),
           ],
         ),

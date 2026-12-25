@@ -32,6 +32,7 @@ import 'theme.dart';
 import 'content_width.dart';
 import 'net_log_screen.dart';
 import 'rules_screen.dart';
+import 'save_or_say.dart';
 import 'test_message.dart';
 import 'app_icon.dart';
 import 'icon_scale.dart' show scaledIconSize;
@@ -39,6 +40,8 @@ import 'loaded_once.dart';
 import 'open_link.dart';
 import 'price_estimate_info.dart' show PriceEstimateInfoScreen;
 import 'section_heading.dart';
+import 'whole_words.dart';
+import 'modal_motion.dart' show FoldInView;
 
 /// The weetjes of [c] (their places in `S.weetjes(c)`) shown on [day]
 /// ('yyyy-mm-dd', the town's clock).
@@ -123,10 +126,10 @@ class WeetjesScreen extends StatelessWidget {
                   child: Column(
                     crossAxisAlignment: CrossAxisAlignment.start,
                     children: [
-                      Text(items[i].$1,
-                          style: Theme.of(context).textTheme.titleMedium),
+                      WholeWords(child: Text(items[i].$1,
+                          style: Theme.of(context).textTheme.titleMedium)),
                       const SizedBox(height: 4),
-                      Text(items[i].$2),
+                      WholeWords(child: Text(items[i].$2)),
                       // The sources on one quiet line of links.
                       if (i < sources.length && sources[i].isNotEmpty)
                         Wrap(
@@ -141,7 +144,7 @@ class WeetjesScreen extends StatelessWidget {
                                     padding: const EdgeInsetsDirectional.only(
                                         end: 12)),
                                 icon: AppIcon(Icons.open_in_new, size: scaledIconSize(context, 16)),
-                                label: Text(b.naam),
+                                label: WholeWords(child: Text(b.naam)),
                                 onPressed: () => openOrCopy(context, b.url),
                               )),
                           ],
@@ -203,13 +206,22 @@ class _MeldingHulpScreenState extends State<MeldingHulpScreen> {
     // "Weer aan" in Settings does; a trip still to come stays.
     final now = placeNow();
     final away = s.awayPeriod(DateTime(now.year, now.month, now.day));
+    final (quietUntil, awayFrom, awayUntil) =
+        (s.quietUntil, s.awayFrom, s.awayUntil);
     s.quietUntil = null;
     if (away != null && !away.from.isAfter(placeNow())) {
       s
         ..awayFrom = null
         ..awayUntil = null;
     }
-    await s.save();
+    // Not stored: said, with "Opnieuw", and the pause stays, as on Today.
+    if (!await saveOrSay(context, s, where: 'help.resume', retry: _resume)) {
+      s
+        ..quietUntil = quietUntil
+        ..awayFrom = awayFrom
+        ..awayUntil = awayUntil;
+      return;
+    }
     try {
       // update 4 (u4settings, a50 #26): from Settings, Settings plans
       // (and knows it did, so leaving it does not plan twice).
@@ -314,7 +326,9 @@ class _MeldingHulpScreenState extends State<MeldingHulpScreen> {
                             steps: steps),
                     _HelpCard(
                         title: S.hulpAlleTelefoons, steps: S.hulpAlleStappen),
-                    ExpansionTile(
+                    FoldInView(
+              builder: (opened) => ExpansionTile(
+                onExpansionChanged: opened,
                       key: const ValueKey('hulp_andere_telefoons'),
                       tilePadding: EdgeInsets.zero,
                       // Spacing standard (21 Nov 2026): a 48 dp row.
@@ -327,7 +341,7 @@ class _MeldingHulpScreenState extends State<MeldingHulpScreen> {
                         for (final (b, title, steps) in brands)
                           if (b != own) _HelpCard(title: title, steps: steps),
                       ],
-                    ),
+                    )),
                   ],
                 );
               },
@@ -405,7 +419,7 @@ class _HelpCard extends StatelessWidget {
                   children: [
                     NumberBadge(i + 1, size: 24),
                     const SizedBox(width: 12),
-                    Expanded(child: Text(s)),
+                    Expanded(child: WholeWords(child: Text(s))),
                   ],
                 ),
               ),
@@ -472,7 +486,9 @@ class PrivacyScreen extends StatelessWidget {
           _PrivacyPart(S.privacyKopVerstuurt, S.privacyPuntenVerstuurt),
           _PrivacyPart(S.privacyKopWeer, S.privacyPuntenWeer),
           _PrivacyPart(S.privacyKopHuisgenoten, S.privacyPuntenHuisgenoten),
-          ExpansionTile(
+          FoldInView(
+              builder: (opened) => ExpansionTile(
+                onExpansionChanged: opened,
             key: const ValueKey('privacy_alles'),
             tilePadding: EdgeInsets.zero,
             childrenPadding: const EdgeInsets.only(bottom: 8),
@@ -494,7 +510,7 @@ class PrivacyScreen extends StatelessWidget {
                   child: Text(part),
                 ),
             ],
-          ),
+          )),
           // Promises, each with the way to check it (review-4 #26).
           const _Promises(),
           const SizedBox(height: 8),

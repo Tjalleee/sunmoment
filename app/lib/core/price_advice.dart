@@ -1,5 +1,6 @@
 import 'dart:math' show max;
 
+export 'day_plan.dart' show kMaxWetLaundryWait;
 export 'quiet_hours.dart' show QuietHours, kAwakeFromHour, kAwakeUntilHour;
 
 import '../config.dart' show readyByEnabled;
@@ -509,15 +510,6 @@ Map<String, ReadyByPrice> readyByPriceNotes(List<CheapRun> withBy,
 /// How far into the next morning today's cheapest moment may lie (the
 /// night is often cheapest in winter, research note §5).
 const kOvernightUntilHour = 7;
-
-/// How long wet laundry may wait between the end of the washing machine
-/// and the start of the dryer. Product decision of 27 November 2026, on
-/// the developer's advice: wet laundry in a closed drum starts to smell
-/// within hours. In order: washer and dryer close together at the
-/// cheapest moment where that fits; else the washer ends later (its
-/// timer) so the wait stays within this; else the dryer at the first
-/// allowed moment after the wash, even when that is dearer.
-const kMaxWetLaundryWait = Duration(hours: 3);
 
 /// 10 December 2026 (open punten A7; audit of 9 December 2026, error 3):
 /// what a quarter in the sun weighs extra in the cheapest-moment search

@@ -472,11 +472,12 @@ void main() {
             today: grafiekPrices(21),
             tomorrow: grafiekPrices(22),
             allIn: _formula);
-        // 9,4 kWh of sun, 2,9 kWh fed in: 69 % used at home.
+        // 9,4 kWh of sun, 2,9 kWh fed in, of which 0,1 from the battery
+        // (Group V, [selfUsedShare]): 70 % used at home.
         // Round 8: kept on one line (no-break spaces).
         expect(
             find.textContaining(
-                S.grafiekZelfGebruikt('69%').replaceAll(' ', '\u00A0')),
+                S.grafiekZelfGebruikt('70%').replaceAll(' ', '\u00A0')),
             findsOneWidget);
         await tester.scrollUntilVisible(
             find.byKey(const ValueKey('grafiek_prijs_gemiddeld_morgen')),

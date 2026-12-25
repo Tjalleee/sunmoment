@@ -1225,7 +1225,7 @@
   "boilerVoet": "Te weinig warm water in de winter? Zet er een tweede blok in de nacht bij. Zet de boiler niet lager dan 60 °C.",
   "autoVraag": "Laad je thuis een elektrische auto op?",
   "autoGeen": "Nee",
-  "auto1Fase": "Ja, gewone aansluiting (1 fase)",
+  "auto1Fase": "Ja, op 1 fase (gewoon)",
   "auto3Fasen": "Ja, krachtstroom (3 fasen)",
   "ampVraag": "Met hoeveel ampère per fase laadt je auto? Kies het laagste van auto en laadpaal.",
   "boilerVraag": "Heb je een boiler met tijdschakelaar, of een warmtepomp met een boilervat?",
@@ -1312,7 +1312,7 @@
   "@huisVol": {
     "x-dart-only": true,
     "x-dart-reason": "$huisNieuweCode is not a simple parameter",
-    "x-dart": "String get huisVol =>\n      'Dit huishouden is vol: er kunnen 8 telefoons in. Oude telefoons die niet ontkoppeld zijn, tellen 90 dagen mee. Tik dan op „$huisNieuweCode” en stuur de nieuwe code naar je huisgenoten.';"
+    "x-dart": "String get huisVol =>\n      'Dit huishouden is vol: er kunnen 8 telefoons in. Oude telefoons die niet ontkoppeld zijn, tellen nog 90 dagen mee. Wil je niet wachten? Tik op „$huisNieuweCode” en stuur de nieuwe code naar je huisgenoten.';"
   },
   "gratisVragenKnop": "Kun je het nu niet betalen? Gebruik SunMoment gratis.",
   "@gratisVragenKnop": {
@@ -1740,11 +1740,11 @@
   "@de51Nieuw": {
     "description": "Persona audit F1: after [deNegatief] in Germany, for a system since 25 February 2025 (EEG § 51): \"may\", never a promise."
   },
-  "de51Mogelijk": "Staat je installatie er sinds 25 februari 2025? Dan krijg je in die uren mogelijk geen vergoeding voor teruglevering. Gebruik of bewaar dan je eigen zonnestroom.",
+  "de51Mogelijk": "Ging je installatie op 25 februari 2025 of later aan? Dan krijg je in die uren mogelijk geen vergoeding voor teruglevering. Gebruik of bewaar dan je eigen zonnestroom.",
   "@de51Mogelijk": {
     "description": "Persona audit F1: the same when the user has not said whether the system is from 25 February 2025 or later ([Settings.deNewSystem])."
   },
-  "deNieuwVraag": "Installatie in gebruik sinds 25 februari 2025",
+  "deNieuwVraag": "Installatie in gebruik genomen op 25 februari 2025 of later",
   "@deNieuwVraag": {
     "description": "Persona audit F1: Germany, Settings → the roof's details: the system in use since 25 February 2025 ([Settings.deNewSystem])."
   },
@@ -1765,7 +1765,7 @@
   "@netUrenTitel": {
     "description": "Persona audit F3: Germany, the grid operator's cheap hours (§ 14a EnWG Modul 3) next to a fixed price ([Settings.gridCheapBlocks])."
   },
-  "netUrenUitleg": "Heb je bij je netbedrijf een tijdvariabel nettarief voor je warmtepomp, laadpaal of thuisbatterij? Vul de goedkope uren in uit het prijsblad van je netbedrijf. Ze verschillen per netbedrijf; de app kent ze niet zelf.",
+  "netUrenUitleg": "Heb je bij je netbeheerder een nettarief dat per tijdstip verschilt, voor je warmtepomp, laadpaal of thuisbatterij? Vul de goedkope uren in uit het prijsblad van je netbeheerder. Ze verschillen per netbeheerder; de app kent ze niet zelf.",
   "@netUrenUitleg": {
     "description": "Under [netUrenTitel]: no default hours (they differ per grid area)."
   },
@@ -2832,7 +2832,7 @@
     }
   },
   "koppelStapHomeAssistant": "Maak in Home Assistant bij je profiel → Beveiliging een token voor lange tijd en plak het hieronder. Typ het IP-adres van je Home Assistant (poort 8123). De app leest net, panelen en batterij zoals je energiedashboard ze kent. Maak er het liefst een aparte gebruiker zonder beheerrechten voor.",
-  "koppelStapYouless": "Typ het IP-adres van je YouLess; je vindt het in je router. De app leest het vermogen uit de YouLess zelf, zonder cloud. Staat er een wachtwoord op? Zet dat dan uit: de app logt niet in.",
+  "koppelStapYouless": "Typ het IP-adres van je YouLess; je vindt het in je router. De app leest het vermogen uit de YouLess zelf, zonder cloud. Staat er een wachtwoord op? Dan kan de app hem niet uitlezen, want de app logt niet in. Laat het wachtwoord aan.",
   "koppelStapEsphome": "Typ het IP-adres van je SlimmeLezer of andere ESPHome-P1-lezer. De webserver van ESPHome moet aan staan; bij de SlimmeLezer staat hij standaard aan. De app leest alleen het vermogen.",
   "koppelStapPowerfox": "Typ het IP-adres van je poweropti en hieronder de apparaat-ID van het label. De lokale koppeling werkt alleen met de betaalde powerfox PRO-dienst en firmware v2.02.07 of nieuwer.",
   "koppelStapWattwaechter": "Typ het IP-adres van je WattWächter. Heb je de API-beveiliging aangezet? Plak dan hieronder het leestoken uit Einstellungen → API-Sicherheit. Geeft hij geen vermogen, ontgrendel dan eerst de pincode van je meter.",
@@ -4067,7 +4067,7 @@
     },
     "x-dart-only": true,
     "x-dart-reason": "call to approx",
-    "x-dart": "String kleinApparaatWatt(int lo, int hi) => approx('$lo–${watt(hi)}');"
+    "x-dart": "String kleinApparaatWatt(int lo, int hi) => approx('$lo\\u2060–\\u2060${watt(hi)}');"
   },
   "kleineApparatenMoment": "",
   "@kleineApparatenMoment": {
@@ -5109,7 +5109,7 @@
   },
   "thuisKortPerDag": "Per weekdag anders",
   "stilleUrenAanKort": "niet als je slaapt",
-  "wegKort": "weg t/m {datum}",
+  "wegKort": "weg t/⁠m {datum}",
   "@wegKort": {
     "placeholders": {
       "datum": {
@@ -5779,7 +5779,7 @@
       }
     }
   },
-  "balkonUitleg": "Een proefje: je instellingen veranderen niet. De app rekent met 2 gewone zonnepanelen (samen 860 Wp). Kies hieronder hoe sterk je set is.",
+  "balkonUitleg": "Een proefje: je instellingen veranderen niet. De app rekent met gewone zonnepanelen van 430 Wp per stuk. Kies hieronder hoe sterk je set is.",
   "balkonRechtop": "Rechtop (aan het balkonhek)",
   "balkonSchuin": "Schuin (op de grond of een plat dak)",
   "balkonJaar": "",
@@ -5862,7 +5862,7 @@
   "huisInstellingenFout": "Dat lukte niet. Probeer het later nog eens.",
   "huisInstellingenDelen": "Je huisgenoten krijgen ook je plaats, dak, apparaten, timers, contract, prijzen en auto, versleuteld. Zo kunnen ze die overnemen. Dat gaat nooit vanzelf. Ze zien ook de naam van deze telefoon.",
   "huisInstellingenDelenAan": "Mijn instellingen delen met huisgenoten",
-  "wegVanTot": "Weg van {van} t/m {tot}",
+  "wegVanTot": "Weg van {van} t/⁠m {tot}",
   "@wegVanTot": {
     "placeholders": {
       "van": {
@@ -5877,7 +5877,7 @@
   "@wegVandaag": {
     "x-dart-only": true,
     "x-dart-reason": "parameter offGrid (bool)",
-    "x-dart": "String wegVandaag(String tot, {required bool offGrid}) =>\n      \"Je bent weg t/m $tot. Geen plan en geen meldingen tot dan.${offGrid ? \" De app houdt alleen de batterij bij.\" : \"\"}\";"
+    "x-dart": "String wegVandaag(String tot, {required bool offGrid}) =>\n      \"Je bent weg t/\\u2060m $tot. Geen plan en geen meldingen tot dan.${offGrid ? \" De app houdt alleen de batterij bij.\" : \"\"}\";"
   },
   "wegTerug": "Ik ben terug",
   "wegWidget": "Je bent weg",
@@ -6415,6 +6415,15 @@
     "x-dart-only": true,
     "x-dart-reason": "parameter kwh (String?)",
     "x-dart": "String autoGoedkoop(String from, String to, {String? kwh}) =>\n      kwh == null\n          ? 'Auto: laad van $from tot $to. Dan is stroom het goedkoopst.'\n          : 'Auto: laad van $from tot $to ($kwh\\u00A0kWh). Dan is stroom het goedkoopst.';"
+  },
+  "autoGoedkoopHeleTijd": "Auto: tot {to} is stroom elk uur even goedkoop. Laad wanneer het je uitkomt.",
+  "@autoGoedkoopHeleTijd": {
+    "description": "Every hour until the car must be full costs the same low price (a weekend that is cheap all day).",
+    "placeholders": {
+      "to": {
+        "type": "String"
+      }
+    }
   },
   "autoGoedkoopTeKort": "Auto: laad van {from} tot {to} ({kwh} kWh). De goedkope uren alleen zijn daarvoor te kort.",
   "@autoGoedkoopTeKort": {
@@ -7248,6 +7257,11 @@
     "x-dart-reason": "call to clockTexts",
     "x-dart": "String get zonVergelijk =>\n      clockTexts('Vergeleken met een gewoon moment tussen 07:00 en 22:00: alleen de extra stroom van je eigen zon telt als besparing.');"
   },
+  "checkMeldingKlaar": "De volgende melding staat klaar",
+  "@checkMeldingKlaar": {
+    "description": "The notification check where the morning message is not the (only) daily one (\"De avond ervoor\", \"Op het moment zelf\", only \"Nu goedkoop\"): the next message waits, or none does."
+  },
+  "checkMeldingGeen": "Er staat nu geen melding klaar. Dat is normaal als er geen goed moment aankomt, of als het geen meldingsdag is in je ritme.",
   "checkGeplandGeenPanelen": "Geen ochtendmelding gepland. Dat is normaal als er vandaag geen goedkoop moment meer komt, of als vandaag geen meldingsdag is in je ritme.",
   "@checkGeplandGeenPanelen": {
     "description": "The notification check without panels: why no morning message is planned (no cheap moment left, or not a day of the rhythm), instead of the sunny-days reason of [checkGepland]."
@@ -7623,7 +7637,7 @@
   "contractEen": "De hele dag dezelfde prijs",
   "contractVast": "Goedkoper op vaste uren",
   "contractUur": "Elk uur of kwartier een andere prijs",
-  "contractHint": "Kijk op je rekening. Twee meterstanden of twee prijzen per kWh (normaal en dal, of dag en nacht): goedkoper op vaste uren. Eén meterstand en één prijs: de hele dag dezelfde prijs.",
+  "contractHint": "Kijk op je rekening. Twee verschillende prijzen per kWh (normaal en dal, of dag en nacht): goedkoper op vaste uren. Eén prijs, of twee keer dezelfde prijs: de hele dag dezelfde prijs.",
   "@contractHint": {
     "description": "How to tell from the bill (research §6), and the name on the bill where a source gives it."
   },
@@ -7753,7 +7767,7 @@
   "@tipKop": {
     "description": "Saving without a time advantage (core/tips.dart)."
   },
-  "tipWas30": "Was op 30 °C in plaats van 40 °C. Dat is 2 tot 3 keer goedkoper.",
+  "tipWas30": "Was op 30 °C in plaats van 40 °C. Dan gebruikt de machine maar een derde tot de helft van de stroom.",
   "tipWasEco": "Kies het programma eco 40-60. Dat gebruikt gemiddeld 25% minder stroom dan katoen.",
   "tipWasVol": "Was altijd met een volle trommel.",
   "tipVaatEco": "Zet de vaatwasser op eco. Dat bespaart meer dan 25% stroom.",
@@ -8436,7 +8450,7 @@
   "pauzeWeek": "1 week",
   "pauze2Weken": "2 weken",
   "pauzeDatum": "Kies een datum…",
-  "pauzeTot": "Stil t/m {datum}",
+  "pauzeTot": "Stil t/⁠m {datum}",
   "@pauzeTot": {
     "description": "\"Stil t/m zo 9 nov.\" ([datumMetDag]).",
     "placeholders": {
@@ -8445,7 +8459,7 @@
       }
     }
   },
-  "pauzeKort": "stil t/m {datum}",
+  "pauzeKort": "stil t/⁠m {datum}",
   "@pauzeKort": {
     "description": "Settings group summary: \"stil t/m 9 nov.\" ([datumKort]).",
     "placeholders": {
@@ -8454,7 +8468,7 @@
       }
     }
   },
-  "pauzeVandaag": "Meldingen stil t/m {datum}",
+  "pauzeVandaag": "Meldingen stil t/⁠m {datum}",
   "@pauzeVandaag": {
     "description": "The quiet line at the foot of Today.",
     "placeholders": {
@@ -8473,7 +8487,7 @@
     },
     "x-dart-only": true,
     "x-dart-reason": "call to datumEind",
-    "x-dart": "String pauzeCheck(String datum) => 'Je meldingen staan stil t/m ${datumEind(datum)}';"
+    "x-dart": "String pauzeCheck(String datum) => 'Je meldingen staan stil t/\\u2060m ${datumEind(datum)}';"
   },
   "pauzeWeerAan": "Weer aan",
   "snelMorgenKort": "Morgen",
@@ -9078,7 +9092,115 @@
     "x-dart-reason": "parameter isToday (bool)",
     "x-dart": "String pastNietInZon(String names, {required bool isToday}) =>\n      '${isToday ? 'Vandaag' : 'Morgen'} geen zonnig moment over voor: $names.';"
   },
-  "timerStapVraag": "Gaat je timer per half uur of per heel uur?",
+  "timerStapVraag": "In welke stappen gaat je timer?",
+  "timerStapHint": "Gaat hij eerst per half uur en later per heel uur? Kies dan „{uur}”.",
+  "@timerStapHint": {
+    "description": "Under [timerStapVraag]; [uur]: the chip for one hour.",
+    "placeholders": {
+      "uur": {
+        "type": "String"
+      }
+    }
+  },
+  "timerMerkStapEerstHalf": "Boven {grens} gaat deze machine per heel uur. Kies bij de stappen „{uur}”.",
+  "@timerMerkStapEerstHalf": {
+    "description": "A timer that goes in half hours up to [grens], then in whole hours.",
+    "placeholders": {
+      "grens": {
+        "type": "String"
+      },
+      "uur": {
+        "type": "String"
+      }
+    }
+  },
+  "timerMerkStapVan": "Deze machine gaat in stappen van {uren}.",
+  "@timerMerkStapVan": {
+    "description": "A timer with steps longer than an hour.",
+    "placeholders": {
+      "uren": {
+        "type": "String"
+      }
+    }
+  },
+  "timerMerkMaxVerschilt": "Hoe ver het kan, verschilt per model.",
+  "timerLetOpKop": "Doet de machine iets anders?",
+  "@timerLetOpKop": {
+    "description": "Timer help: what to check when the machine does something else."
+  },
+  "timerLetOpStart": "Telt hij niet af? Kijk of de deur goed dicht is en of je op start hebt gedrukt.",
+  "timerLetOpMeteen": "Begint hij meteen? Dan is de gekozen tijd korter dan het programma. Kies een langere tijd.",
+  "timerLetOpUit": "Heb je hem uitgezet, of viel de stroom uit? Dan is de timer vaak weg. Zet hem opnieuw.",
+  "timerLetOpSlot": "Doen de knoppen niets? Dan kan het kinderslot aan staan. Vaak zet je dat uit door de knop met het slotje een paar seconden in te drukken.",
+  "timerLetOpWasmiddel": "Moet de was lang wachten? Gebruik dan liever poeder dan vloeibaar wasmiddel.",
+  "accuVeilig": "Laad de accu van een fiets, step of scooter alleen op als je thuis en wakker bent. Haal de stekker eruit als hij vol is.",
+  "@accuVeilig": {
+    "description": "Own appliance: charging a bike or scooter battery (fire service advice)."
+  },
+  "voorbeeldAirco": "Mobiele airco",
+  "@voorbeeldAirco": {
+    "description": "Names of own-appliance examples, at most 20 characters."
+  },
+  "voorbeeldBroodbakmachine": "Broodbakmachine",
+  "voorbeeldStep": "E-step",
+  "voorbeeldScooter": "Elektrische scooter",
+  "voorbeeldSlowcooker": "Slowcooker",
+  "voorbeeldWasDroog": "Was-droogcombinatie",
+  "timerMerkStopUit": "Annuleren? Zet de machine uit.",
+  "@timerMerkStopUit": {
+    "description": "How to cancel a set timer, per machine (data/timer_brands.dart)."
+  },
+  "timerMerkStopNul": "Annuleren? Druk op de timerknop tot er geen tijd meer staat.",
+  "timerMerkStopPauze": "Annuleren? Druk eerst op start/pauze en zet de tijd dan op nul.",
+  "timerMerkStopStart": "Annuleren? Houd de startknop een paar seconden ingedrukt.",
+  "timerMerkStopTimer": "Annuleren? Houd de timerknop een paar seconden ingedrukt.",
+  "timerMerkStopProgramma": "Annuleren? Kies een ander programma.",
+  "timerMerkStopMeteen": "Druk je daarna nog eens op de timerknop, dan begint het programma meteen.",
+  "@timerMerkStopMeteen": {
+    "description": "After [timerMerkStopNul]: one press more starts the programme."
+  },
+  "timerMerkStroomWeg": "Viel de stroom uit, of ging de stekker eruit? Dan is de timer weg. Zet hem opnieuw.",
+  "@timerMerkStroomWeg": {
+    "description": "What a power cut does to a set timer."
+  },
+  "timerMerkStroomKlok": "Viel de stroom uit? Zet dan de klok en de timer opnieuw goed.",
+  "timerMerkStroomBlijft": "De klok loopt door als de stroom uitvalt.",
+  "timerMerkGeenSchakelaar": "Zet geen tijdschakelaar of andere schakelaar tussen het stopcontact en deze machine. Dat verbiedt de handleiding.",
+  "@timerMerkGeenSchakelaar": {
+    "description": "The manual forbids an external switching device such as a timer."
+  },
+  "timerMerkTeKort": "Is de tijd korter dan het programma? Dan begint hij meteen.",
+  "timerMerkVenster": "Je kiest op de klok een begintijd en een eindtijd. Neem die uit de app over.",
+  "@timerMerkVenster": {
+    "description": "A timer with a start and an end time on the clock (car, water heater, pool pump)."
+  },
+  "timerLetOpSchakelklok": "Sluit een wasmachine, droger of vaatwasser niet aan op een tijdschakelaar of slimme stekker. Veel makers verbieden dat. Gebruik de timer op de machine zelf.",
+  "@timerLetOpSchakelklok": {
+    "description": "In the general card of the timer help, for the three big machines."
+  },
+  "timerMerkFout": "Heb je de {modellen}, gemaakt van augustus tot en met november 2024? Dan kan hij door een fout meteen beginnen. De maker repareert dat gratis.",
+  "@timerMerkFout": {
+    "description": "A known fault; [modellen]: the model numbers.",
+    "placeholders": {
+      "modellen": {
+        "type": "String"
+      }
+    }
+  },
+  "timerMerkStap10": "Deze machine gaat in stappen van tien minuten.",
+  "timerMerkEenSchema": "Heeft je laadpaal ook een schema? Zet er dan maar één aan, anders kan het laden uitblijven.",
+  "@timerMerkEenSchema": {
+    "description": "Car and charger both with a schedule."
+  },
+  "apparaatRijstkoker": "Rijstkoker",
+  "@apparaatRijstkoker": {
+    "description": "Kinds of machine in the brand list."
+  },
+  "apparaatAirco": "Airco",
+  "timerMerkAlle": "Alles",
+  "@timerMerkAlle": {
+    "description": "The chip that shows every kind of machine."
+  },
   "halveUren": "",
   "@halveUren": {
     "description": "A short length, rounded to the half hour: \"½ uur\", \"1½ uur\", \"2 uur\".",
@@ -9325,12 +9447,121 @@
   "@regelFeitNettariefTijdTitel": {
     "description": "facts.json time_variable_grid_fee (§ 14a EnWG, Modul 3, Germany)."
   },
-  "regelFeitNettariefTijd": "Met een warmtepomp, laadpaal of thuisbatterij die het netbedrijf mag regelen (§ 14a) en een slimme meter kun je een nettarief kiezen dat per tijdstip verschilt. Je netbedrijf legt de uren elk jaar vast.",
+  "regelFeitNettariefTijd": "Met een warmtepomp, laadpaal of thuisbatterij die de netbeheerder mag regelen (§ 14a) en een slimme meter kun je een nettarief kiezen dat per tijdstip verschilt. Je netbeheerder legt de uren elk jaar vast.",
   "regelFeitExportVastTitel": "Negen jaar iets meer voor teruglevering",
   "@regelFeitExportVastTitel": {
     "description": "facts.json export_credit_locked (CPUC Net Billing Tariff, California)."
   },
   "regelFeitExportVast": "Klanten van PG&E en SCE die vóór eind 2027 nieuwe zonnepanelen aanmelden, krijgen negen jaar lang iets meer tegoed voor stroom die ze terugleveren.",
+  "regelFeitHulpTitel": "Problemen met je leverancier?",
+  "@regelFeitHulpTitel": {
+    "description": "Who helps for free with a dispute (Servizio Conciliazione, EWON, ...)."
+  },
+  "regelFeitHulp": "Klaag eerst bij het bedrijf zelf. Komen jullie er niet uit? Dan helpt {naam} je gratis.",
+  "@regelFeitHulp": {
+    "placeholders": {
+      "naam": {
+        "type": "String"
+      }
+    }
+  },
+  "regelFeitAccusubsidieTitel": "Subsidie op een thuisbatterij wordt steeds lager",
+  "@regelFeitAccusubsidieTitel": {
+    "description": "Battery rebate that shrinks in steps (Australia)."
+  },
+  "regelFeitAccusubsidie": "De subsidie van de overheid op een thuisbatterij gaat in stappen omlaag. De dag waarop de batterij wordt geplaatst telt, niet de dag waarop je hem bestelt.",
+  "regelFeitBelastingvrijTitel": "Geen belasting over teruggeleverde stroom",
+  "@regelFeitBelastingvrijTitel": {
+    "description": "Pay for power fed in is tax-free (Ireland)."
+  },
+  "regelFeitBelastingvrij": "Je betaalt geen inkomstenbelasting over wat je krijgt voor stroom die je thuis teruglevert, tot een maximum per jaar.",
+  "regelFeitKortingWegTitel": "Geen belastingkorting meer voor terugleveren",
+  "@regelFeitKortingWegTitel": {
+    "description": "Tax credit for power fed in ended (Sweden, 2026)."
+  },
+  "regelFeitKortingWeg": "Voor stroom die je sinds 2026 teruglevert, krijg je geen belastingkorting meer. Je eigen zonnestroom zelf gebruiken is daardoor meer waard dan eerst.",
+  "regelFeitTienJaarPrijsTitel": "Vaste prijs stopt na 10 jaar",
+  "@regelFeitTienJaarPrijsTitel": {
+    "description": "Fixed feed-in price for 10 years, then a new contract (Japan)."
+  },
+  "regelFeitTienJaarPrijs": "Je krijgt 10 jaar lang een vaste prijs voor je zonnestroom. Kies daarna een nieuwe koper of gebruik meer stroom zelf. Zonder nieuw contract krijg je er niets meer voor.",
+  "regelFeitTienJaarOudTitel": "Oude regeling duurt 10 jaar",
+  "@regelFeitTienJaarOudTitel": {
+    "description": "The old netting scheme lasts 10 years per home (Hungary, Croatia)."
+  },
+  "regelFeitTienJaarOud": "Heb je nog de oude regeling, waarbij teruggeleverde stroom wordt afgetrokken van je verbruik? Die stopt 10 jaar na de start van je zonnepanelen. Zoek die datum op. Daarna is het slimmer om je zonnestroom zelf te gebruiken.",
+  "regelFeitSubsidiePanelenTitel": "Subsidie voor zonnepanelen thuis",
+  "@regelFeitSubsidiePanelenTitel": {
+    "description": "Government subsidy for home solar (India)."
+  },
+  "regelFeitSubsidiePanelen": "Je kunt subsidie van de overheid krijgen voor zonnepanelen op je huis. Vraag die aan via de officiële website, PM Surya Ghar.",
+  "regelFeitGeenBtwTitel": "Nu geen btw op zonnepanelen en batterijen",
+  "@regelFeitGeenBtwTitel": {
+    "description": "No VAT on installed panels and batteries (UK)."
+  },
+  "regelFeitGeenBtw": "Laat je zonnepanelen of een thuisbatterij plaatsen? Dan betaal je nu geen btw. Daarna wordt het 5%. Koop je ze los, zonder plaatsing, dan betaal je wel btw.",
+  "regelFeitPiekVergoedingTitel": "Extra voor terugleveren op drukke uren",
+  "@regelFeitPiekVergoedingTitel": {
+    "description": "Rebate for export at peak times (New Zealand)."
+  },
+  "regelFeitPiekVergoeding": "Netbedrijven moeten een vergoeding geven voor stroom die huizen op drukke uren terugleveren. Vraag je leverancier welke uren dat zijn en wat je krijgt.",
+  "regelFeitUurprijsTitel": "Kiezen voor prijzen per uur",
+  "@regelFeitUurprijsTitel": {
+    "description": "Choice of hourly instead of monthly feed-in prices (Poland)."
+  },
+  "regelFeitUurprijs": "Krijg je voor teruggeleverde stroom nog een prijs per maand? Je kunt je leverancier vragen om prijzen per uur. Je kunt dan een groter deel van je tegoed laten uitbetalen. Terug naar een maandprijs kan niet meer.",
+  "regelFeitAftrekTitel": "Belastingaftrek voor zonnepanelen uit 2026",
+  "@regelFeitAftrekTitel": {
+    "description": "Income tax deduction for panels of 2026 (Spain)."
+  },
+  "regelFeitAftrek": "Heb je in 2026 thuis zonnepanelen laten plaatsen en betaald? Dan kun je een deel aftrekken van je inkomstenbelasting. Zet het in je aangifte over 2026 en bewaar de rekeningen.",
+  "regelFeitDelenTitel": "Zonnestroom delen",
+  "@regelFeitDelenTitel": {
+    "description": "Sharing surplus with other addresses (Spain, Czechia)."
+  },
+  "regelFeitDelen": "Zonnestroom die je zelf niet gebruikt, mag je via het net delen met andere adressen, bijvoorbeeld van familie of buren. Je moet dat wel eerst aanmelden. Bij de bron lees je wat de regels zijn.",
+  "regelFeitVerlooptTitel": "Je tegoed verloopt",
+  "@regelFeitVerlooptTitel": {
+    "description": "Credits for power fed in last [maanden] months (Brazil, Mexico)."
+  },
+  "regelFeitVerloopt": "Tegoed voor teruggeleverde stroom blijft {maanden} maanden geldig. Daarna gaat het niet meer van je rekening af. Gebruik het dus op tijd.",
+  "@regelFeitVerloopt": {
+    "placeholders": {
+      "maanden": {
+        "type": "int"
+      }
+    }
+  },
+  "regelFeitAnderHuisTitel": "Tegoed gebruiken voor een ander huis",
+  "@regelFeitAnderHuisTitel": {
+    "description": "Left-over credit for another home (Brazil, Chile, Romania)."
+  },
+  "regelFeitAnderHuis": "Houd je tegoed over van teruggeleverde stroom? Je kunt het ook gebruiken voor een ander huis op jouw naam, bij dezelfde netbeheerder of dezelfde leverancier. Vraag ernaar.",
+  "regelFeitPerMaandTitel": "Verrekend per maand",
+  "@regelFeitPerMaandTitel": {
+    "description": "Power fed in counts against the same month only (Romania)."
+  },
+  "regelFeitPerMaand": "Teruggeleverde stroom wordt alleen verrekend met stroom die je in dezelfde maand van het net haalt. Gebruik in zonnige maanden dus zo veel mogelijk zelf.",
+  "regelFeitAanmeldenTitel": "Meld je zonnepanelen aan",
+  "@regelFeitAanmeldenTitel": {
+    "description": "Registering panels, free with Eskom for now (South Africa)."
+  },
+  "regelFeitAanmelden": "Zonnepanelen die op het net zijn aangesloten, moet je aanmelden bij Eskom of je gemeente. Krijg je je stroom direct van Eskom? Dan is aanmelden nu gratis voor installaties tot 50 kVA.",
+  "regelFeitContractTitel": "Geld voor je stroom? Regel een contract",
+  "@regelFeitContractTitel": {
+    "description": "No pay for power fed in without a contract (Portugal)."
+  },
+  "regelFeitContract": "Je krijgt alleen geld voor teruggeleverde stroom als je een contract hebt met een koper. Zonder contract gaat je stroom gratis het net op.",
+  "regelFeitHelftTitel": "Tot de helft verkopen",
+  "@regelFeitHelftTitel": {
+    "description": "Sell up to half of the roof's power (Vietnam)."
+  },
+  "regelFeitHelft": "Je mag normaal gesproken tot de helft van de stroom van je dak aan het net verkopen. Als gezin hoef je daarvoor geen bedrijf in te schrijven.",
+  "regelFeitKortingOverTitel": "Belastingkorting over van eerdere jaren?",
+  "@regelFeitKortingOverTitel": {
+    "description": "Unused US federal solar credit carries forward."
+  },
+  "regelFeitKortingOver": "Voor zonnepanelen die na 2025 zijn geplaatst, is er geen landelijke belastingkorting meer. Heb je van een eerdere korting nog een deel over? Dat mag je meenemen naar je volgende aangifte.",
   "eenvoudigeWeergave": "Eenvoudige weergave",
   "@eenvoudigeWeergave": {
     "description": "The switch in Settings → \"Taal en weergave\" ([kSimpleView])."
@@ -9367,7 +9598,7 @@
     "x-dart-reason": "parameter d (DateTime)",
     "x-dart": "String datumLang(DateTime d) =>\n      '${weekdagLang(d.weekday)} ${d.day} ${maandNaam(d.month)}';"
   },
-  "contractOnbekend": "De app weet nog niet hoe je voor stroom betaalt. Daarom geeft hij nog geen tijd. Kijk op je rekening: staan er twee tarieven op, dan heb je goedkope uren.",
+  "contractOnbekend": "De app weet nog niet hoe je voor stroom betaalt. Daarom geeft hij nog geen tijd. Kijk op je rekening: staan er twee verschillende prijzen per kWh op, dan heb je goedkope uren.",
   "ogBatterijCheck": "Klopt dat? Op een accu staat vaak Ah. {ah} Ah bij {volt} V is {kwh} kWh.",
   "@ogBatterijCheck": {
     "placeholders": {
@@ -9397,7 +9628,7 @@
       }
     }
   },
-  "ampMinVraag": "Vanaf welke stroom laadt je auto?",
+  "ampMinVraag": "Wat is de laagste laadstroom van je auto?",
   "autoTraagVerlies": "Langzaam laden kost iets meer stroom aan verlies in de lader van de auto.",
   "frTempoNoot": "Tempo: de app kent de kleur van de dag nog niet. Hij rekent elke dag als een blauwe dag. Op rode dagen zijn je dure uren veel duurder.",
   "kiesEerstJaNee": "Kies eerst een antwoord.",
@@ -9833,7 +10064,7 @@
   "@prijsVanafKnop": {
     "description": "E8: the button under \"Je stroomprijs\" and the sheet's title."
   },
-  "prijsVanafUitleg": "Bijvoorbeeld een nieuw contract per 1 januari. Tot die dag rekent de app met je prijs van nu, daarna met de nieuwe. Wat je in eerdere jaren bespaarde, blijft met de oude prijs geteld. Ook wat je in dat jaar vóór die dag bespaarde, telt met de nieuwe prijs.",
+  "prijsVanafUitleg": "Bijvoorbeeld een nieuw contract per 1 januari. Tot die dag rekent de app met je prijs van nu, daarna met de nieuwe. Wat je in eerdere jaren bespaarde, blijft met de oude prijs geteld. Maar wat je in dat jaar vóór die dag bespaarde, telt vanaf dan met de nieuwe prijs.",
   "@prijsVanafUitleg": {
     "description": "E8: what a new price from a date does."
   },
@@ -10216,7 +10447,7 @@
     "description": "After [ogVraagUitleg]: on the road, set the place where you are (the app has no GPS), and check the panels' direction.",
     "x-dart-only": true,
     "x-dart-reason": "$instellingen is not a simple parameter",
-    "x-dart": "String get ogOnderweg =>\n      \"Ben je onderweg? Kies dan bij $instellingen → $grpPlaats waar je nu staat. Kijk ook of de richting van je panelen nog klopt.\";"
+    "x-dart": "String get ogOnderweg =>\n      \"Ben je onderweg? Kies dan bij $instellingen → $grpPlaatsPanelen → $grpPlaats waar je nu staat. Kijk ook of de richting van je panelen nog klopt.\";"
   },
   "ogPerDag": "",
   "@ogPerDag": {
@@ -11156,6 +11387,76 @@
   "@koppelGarantieOpenDtu": {
     "description": "K9: what OpenDTU writes."
   },
+  "vKoppelDruk": "Het apparaat antwoordt, maar geeft nu geen gegevens. Het kan zijn dat het net opstart. Probeer het over een minuut opnieuw.",
+  "@vKoppelDruk": {
+    "description": "Group V: The device answers \"busy\" or an error of its own for now."
+  },
+  "vKoppelCloudDruk": "De server van {merk} vraagt de app om te wachten. Probeer het over een kwartier opnieuw.",
+  "@vKoppelCloudDruk": {
+    "description": "Group V: The brand's server asks to wait (too many requests).",
+    "placeholders": {
+      "merk": {
+        "type": "String"
+      }
+    }
+  },
+  "vKoppelCloudStoring": "De server van {merk} geeft nu een fout. Daar kun je zelf niets aan doen. Probeer het later opnieuw.",
+  "@vKoppelCloudStoring": {
+    "description": "Group V: The brand's server has an error of its own.",
+    "placeholders": {
+      "merk": {
+        "type": "String"
+      }
+    }
+  },
+  "vKoppelKaartOnbekend": "Het apparaat geeft een antwoord dat de app niet kent. Tik hier om het opnieuw te testen.",
+  "@vKoppelKaartOnbekend": {
+    "description": "Group V: On the card of a linked device: tapping it tests again."
+  },
+  "vKoppelEcoflowHoofd": "Dit is niet de hoofdunit van je EcoFlow-systeem. Typ het IP-adres van de hoofdunit.",
+  "@vKoppelEcoflowHoofd": {
+    "description": "Group V: The address of a unit that is not the main one was entered."
+  },
+  "vKoppelFritzGeenMeter": "Je FRITZ!Box antwoordt, maar ziet nu geen FRITZ!Smart Energy 250. Staat hij aan, en is hij aangemeld bij je FRITZ!Box?",
+  "@vKoppelFritzGeenMeter": {
+    "description": "Group V: The router answers but knows no meter reader, or not now."
+  },
+  "vKoppelGeenVerseMeting": "Het apparaat antwoordt, maar heeft nu geen verse meting. Kijk in de app van het apparaat of het nog meet.",
+  "@vKoppelGeenVerseMeting": {
+    "description": "Group V: The device answers, its own value is old or its meter is offline."
+  },
+  "vWaakhondTeller": "Meegeteld: {n} van de {van} dagen.",
+  "@vWaakhondTeller": {
+    "description": "Group V: The days entered that count so far, of those needed.",
+    "placeholders": {
+      "n": {
+        "type": "int"
+      },
+      "van": {
+        "type": "int"
+      }
+    }
+  },
+  "vWaakhondHoog": "",
+  "@vWaakhondHoog": {
+    "description": "Group V: The entered yields are far above the expected ones.",
+    "placeholders": {
+      "pct": {
+        "type": "int"
+      }
+    },
+    "x-dart-only": true,
+    "x-dart-reason": "call to percent",
+    "x-dart": "String vWaakhondHoog(int pct) =>\n      \"Je panelen leveren ongeveer ${percent(pct)} van wat de app verwacht. Dat is opvallend veel. Kloppen je aantal panelen en het vermogen per paneel?\";"
+  },
+  "vWaakhondGrens": "Je vulde in dat je niet meer dan een grens mag terugleveren. Op zonnige dagen kan die grens je panelen afremmen. Dan is een lagere opbrengst normaal.",
+  "@vWaakhondGrens": {
+    "description": "Group V: Under a low yield, with a feed-in limit filled in."
+  },
+  "vCsvLeeg": "Er staan nog geen beurten in je logboek. Er is dus nog niets te delen.",
+  "@vCsvLeeg": {
+    "description": "Group V: The spreadsheet export was asked with an empty log."
+  },
   "liveOverGenoeg": "Nu {kw} kW over, genoeg voor: {namen}.",
   "@liveOverGenoeg": {
     "description": "K9 (advice step 5.10): power to spare and the user's own appliances whose heating draw it covers.",
@@ -11164,6 +11465,115 @@
         "type": "String"
       },
       "namen": {
+        "type": "String"
+      }
+    }
+  },
+  "klokVerzetOp": "Op {datum} gaat de klok een uur vooruit of terug. Kijk dan hier nog eens: de tijd kan anders zijn.",
+  "@klokVerzetOp": {
+    "description": "Boiler card, in the weeks before summer or winter time: the time may move ([datum] as datumKort).",
+    "placeholders": {
+      "datum": {
+        "type": "String"
+      }
+    }
+  },
+  "meldTijdTip": "Je zet je apparaten meestal rond {tijd} aan. De melding kan daar net voor komen.",
+  "@meldTijdTip": {
+    "description": "Settings, under the time of the morning message: when the user usually starts something ([tijd] as a clock time).",
+    "placeholders": {
+      "tijd": {
+        "type": "String"
+      }
+    }
+  },
+  "meldTijdZet": "Zet de melding op {tijd}",
+  "@meldTijdZet": {
+    "description": "The button of that tip: puts the message at [tijd].",
+    "placeholders": {
+      "tijd": {
+        "type": "String"
+      }
+    }
+  },
+  "nachtMeten": "Reken het uit met je stroommeter",
+  "@nachtMeten": {
+    "description": "Under \"Je huis gebruikt altijd ongeveer\": opens the help that works it out from two meter readings."
+  },
+  "nachtMetenUitleg": "Lees je meter af als je gaat slapen en als je opstaat, met de cijfers achter de komma. Laat in die uren geen wasmachine, vaatwasser of auto draaien of laden. Staan er twee standen? Tel ze op.",
+  "@nachtMetenUitleg": {
+    "description": "In that help: what to do."
+  },
+  "nachtStandAvond": "Stand bij het slapengaan",
+  "@nachtStandAvond": {
+    "description": "Its first field: the reading at bedtime."
+  },
+  "nachtStandOchtend": "Stand bij het opstaan",
+  "@nachtStandOchtend": {
+    "description": "Its second field: the reading in the morning."
+  },
+  "nachtUren": "Uren ertussen",
+  "@nachtUren": {
+    "description": "Its third field: the hours between the two."
+  },
+  "nachtUitkomst": "Je huis gebruikt dan ongeveer {watt}.",
+  "@nachtUitkomst": {
+    "description": "The answer of that help ([watt] as S.watt).",
+    "placeholders": {
+      "watt": {
+        "type": "String"
+      }
+    }
+  },
+  "nachtKanNiet": "Dit kan niet kloppen. Kijk de standen en de uren nog eens na.",
+  "@nachtKanNiet": {
+    "description": "That help: the numbers give no possible answer."
+  },
+  "balkonOvernemen": "Ik heb deze set",
+  "@balkonOvernemen": {
+    "description": "The balcony trial: takes the set over as the household's own panels."
+  },
+  "balkonOvernemenUitleg": "Dan plant de app je apparaten op de zon van deze set.",
+  "@balkonOvernemenUitleg": {
+    "description": "Under that button: what it does."
+  },
+  "maandMetJaar": "",
+  "@maandMetJaar": {
+    "description": "A month with its year (\"november 2026\"), in the case it has in a sentence.",
+    "placeholders": {
+      "month": {
+        "type": "int"
+      },
+      "year": {
+        "type": "int"
+      }
+    },
+    "x-dart-only": true,
+    "x-dart-reason": "call to maandNaam",
+    "x-dart": "String maandMetJaar(int month, int year) =>\n      '${maandNaam(month)} $year';"
+  },
+  "perMaand": "Per maand",
+  "@perMaand": {
+    "description": "The button and the title of the screen with the runs of each month."
+  },
+  "perMaandTelefoon": "Dit zijn de beurten van deze telefoon.",
+  "@perMaandTelefoon": {
+    "description": "On that screen: whose runs these are."
+  },
+  "perMaandEerder": "Van oudere beurten weet de app de maand niet meer. Ze tellen wel mee bij „{sinds}”.",
+  "@perMaandEerder": {
+    "description": "On that screen, when older runs have no month: where they are.",
+    "placeholders": {
+      "sinds": {
+        "type": "String"
+      }
+    }
+  },
+  "eersteBeurt": "Eerste beurt: {maand}",
+  "@eersteBeurt": {
+    "description": "Under \"since you started\": the month of the first run ([maand] from maandMetJaar).",
+    "placeholders": {
+      "maand": {
         "type": "String"
       }
     }

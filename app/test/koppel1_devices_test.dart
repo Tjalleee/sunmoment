@@ -148,7 +148,7 @@ void main() {
           () => HomeWizardV1Reader.parse({'wifi_ssid': 'x'}, DateTime.utc(2026)),
           throwsA(isA<DeviceException>()));
       final dev = FakeDevice();
-      await dev.start((r) => json(r, {'error': 'x'}, status: 403));
+      await dev.start((r) => json(r, {'error': 'x'}, status: 404));
       addTearDown(dev.close);
       await expectLater(
           HomeWizardV1Reader('127.0.0.1', port: dev.port).read(),

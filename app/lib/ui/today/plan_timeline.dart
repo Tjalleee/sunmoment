@@ -79,6 +79,9 @@ class PlanRow extends StatelessWidget {
   /// At the end of the header line: the "Waarom?" icon (review 4, item 17).
   final Widget? trailing;
 
+  /// How wide [trailing] is: 48 for each of its icon buttons.
+  final double trailingWidth;
+
   /// R3-D (review 6, §3.4): the colour of the dot and of the field of the
   /// row that is due; null: the sun's. A plan on the price (no panels)
   /// uses the theme's primary: it is not the sun that says "now".
@@ -91,6 +94,7 @@ class PlanRow extends StatelessWidget {
   final bool sayNow;
   const PlanRow({
     this.trailing,
+    this.trailingWidth = 48,
     this.tone,
     this.sayNow = false,
     super.key,
@@ -104,6 +108,21 @@ class PlanRow extends StatelessWidget {
     required this.body,
     required this.isLast,
   });
+
+  /// Whether the icon and the longest word of [name] fit [room] at the
+  /// phone's own text size.
+  bool _nameFits(BuildContext context, TextStyle? title, double room) {
+    final icon = scaledIconSize(context, newLookEnabled ? 28 : 20);
+    final style = asShown(
+        context,
+        DefaultTextStyle.of(context)
+            .style
+            .merge(title?.copyWith(fontWeight: FontWeight.w500)));
+    final size = wholeWordsFontSize(name, style, room - icon - 8,
+        scaler: MediaQuery.textScalerOf(context),
+        direction: Directionality.of(context));
+    return size == style.fontSize;
+  }
 
   @override
   Widget build(BuildContext context) {
@@ -270,29 +289,51 @@ class PlanRow extends StatelessWidget {
                         crossAxisAlignment: CrossAxisAlignment.start,
                         children: [header, body],
                       )
-                    // The icon sits centred on the header's first line,
-                    // in the room the header leaves at its end.
-                    : Stack(
-                        clipBehavior: Clip.none,
-                        children: [
-                          Column(
-                            crossAxisAlignment: CrossAxisAlignment.start,
-                            children: [
-                              Padding(
-                                padding: const EdgeInsetsDirectional.only(
-                                    end: 44),
-                                child: header,
+                    // The icons sit centred on the header's first line, in
+                    // the room the header leaves at its end. Without room
+                    // for the whole name beside them (large letters on a
+                    // small phone: the icons lay over "Wasmachine"), on a
+                    // line of their own under it.
+                    : LayoutBuilder(builder: (context, box) {
+                        final beside = _nameFits(
+                            context, title, box.maxWidth - trailingWidth + 4);
+                        return Stack(
+                          clipBehavior: Clip.none,
+                          children: [
+                            Column(
+                              crossAxisAlignment: CrossAxisAlignment.start,
+                              children: [
+                                Padding(
+                                  padding: EdgeInsetsDirectional.only(
+                                      end: beside ? trailingWidth - 4 : 0),
+                                  child: header,
+                                ),
+                                if (!beside)
+                                  Align(
+                                    alignment: AlignmentDirectional.centerEnd,
+                                    child: Transform.translate(
+                                        // The "?" in one line with the
+                                        // other rows'.
+                                        offset: Offset(
+                                            Directionality.of(context) ==
+                                                    TextDirection.rtl
+                                                ? -8
+                                                : 8,
+                                            0),
+                                        child: trailing!),
+                                  ),
+                                body,
+                              ],
+                            ),
+                            if (beside)
+                              PositionedDirectional(
+                                top: (lineHeight - 48) / 2,
+                                end: -8,
+                                child: trailing!,
                               ),
-                              body,
-                            ],
-                          ),
-                          PositionedDirectional(
-                            top: (lineHeight - 48) / 2,
-                            end: -8,
-                            child: trailing!,
-                          ),
-                        ],
-                      ),
+                          ],
+                        );
+                      }),
               ),
             ],
           ),

@@ -223,6 +223,8 @@ void main() {
       if (f is! File || !f.path.endsWith('.dart')) continue;
       // Settings is checked by its own round.
       if (f.path.contains('${Platform.pathSeparator}settings${Platform.pathSeparator}')) continue;
+      // What the user typed to find a town: search words, not on screen.
+      if (f.path.endsWith('place_query.dart')) continue;
       final lines = f.readAsLinesSync();
       for (var i = 0; i < lines.length; i++) {
         if (lines[i].contains(".join(' ')")) bad.add('${f.path}:${i + 1}');

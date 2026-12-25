@@ -20,6 +20,7 @@ import '../data/earn_back.dart'
     show hourlyKeptHere, shownAmount, sunWorthRows;
 import '../data/savings.dart';
 import '../data/settings.dart';
+import 'settings_screen.dart' show SettingsSpot;
 import '../l10n/strings.dart';
 import 'savings_screen.dart' show moneyText;
 import 'detail_number_field.dart' show trimmedDecimal;
@@ -329,7 +330,7 @@ List<String> forecastUncertainty(String? since, List<WeatherStep> steps,
 /// were never confirmed by the user, so the line ends with where to
 /// change them.
 WhyLine? timerReachLine(RunView view, DateTime nowUtc,
-    {bool assumed = false}) {
+    {bool assumed = false, Settings? settings}) {
   final a = view.run.appliance;
   final max = a.maxTimerAhead;
   if (a.timerKind == TimerKind.none || max == null) return null;
@@ -337,6 +338,9 @@ WhyLine? timerReachLine(RunView view, DateTime nowUtc,
   final where = assumed
       ? ' ${S.kloptNietPad(S.instellingen, S.grpApparaten)}'
       : '';
+  final fix = assumed && settings != null
+      ? (settings: settings, spot: SettingsSpot.appliances)
+      : null;
   if (view.instr.beyondTimerRange && from != null) {
     return WhyLine(S.regelTimerVanaf(
             S.uren(max),
@@ -345,14 +349,16 @@ WhyLine? timerReachLine(RunView view, DateTime nowUtc,
                 nextMorning: () => S.timerMorgenochtend,
                 from: (t, {required otherDay}) =>
                     otherDay ? S.morgenTijd(t) : t)) +
-        where);
+        where,
+        fix: fix);
   }
   // R5-B / kernflow: a default the user never chose is not "Je timer
   // reikt …" but what the app assumes.
   return WhyLine((assumed
           ? S.regelTimerAanname(S.uren(max))
           : S.regelTimerPast(S.uren(max))) +
-      where);
+      where,
+      fix: fix);
 }
 
 /// The date on the town's clock of [utc].
@@ -403,7 +409,7 @@ Why sunRunWhy(
   final reach =
       // update 4 (#13): the card on Today does not ask the reach.
       timerReachLine(view, nowUtc,
-          assumed: timerReachAssumed(settings, id));
+          assumed: timerReachAssumed(settings, id), settings: settings);
   // R5-B (user test): "Je zei …" only for what the user answered. While
   // the question "is er overdag iemand thuis?" is still open, the app
   // says that it assumes so, and where to change it.
@@ -444,7 +450,8 @@ Why sunRunWhy(
     // the plan used it.
     if (homeAssumed && settings.homeOn(_localDay(at)))
       WhyLine('${S.aannameThuis} '
-          '${S.kloptNietPad(S.instellingen, S.grpMeldingenThuis)}')
+          '${S.kloptNietPad(S.instellingen, S.grpMeldingenThuis)}',
+          fix: (settings: settings, spot: SettingsSpot.home))
     else
       WhyLine(S.regelThuis(
           thuis: settings.homeOn(_localDay(at)))),
@@ -484,7 +491,8 @@ Why sunRunWhy(
         if (view.run.appliance.runKwh == null &&
             view.run.appliance.id != Appliance.dryer.id)
           WhyLine('${S.gebruiktAanname} '
-              '${S.kloptNietPad(S.instellingen, S.grpApparaten)}'),
+              '${S.kloptNietPad(S.instellingen, S.grpApparaten)}',
+              fix: (settings: settings, spot: SettingsSpot.appliances)),
         WhyLine(
             S.waaromDak(whyKwh(f.sunKwh), f.sunPct,
                 balkon: settings.plugInSolar),
@@ -864,6 +872,9 @@ Why priceRunWhy(
   final where = assumed
       ? ' ${S.kloptNietPad(S.instellingen, S.grpApparaten)}'
       : '';
+  final fix = assumed
+      ? (settings: settings, spot: SettingsSpot.appliances)
+      : null;
   lines.addAll([
     WhyLine(S.regelGoedkoopst),
     if (id == Appliance.dryer.id && washerPlanned) WhyLine(S.regelNaWas),
@@ -878,11 +889,11 @@ Why priceRunWhy(
                       nextMorning: () => S.timerMorgenochtend,
                       from: (t, {required otherDay}) =>
                           otherDay ? S.morgenTijd(t) : t)) +
-              where)
+              where, fix: fix)
           : WhyLine((assumed
                   ? S.regelTimerAanname(S.uren(max))
                   : S.regelTimerPast(S.uren(max))) +
-              where),
+              where, fix: fix),
   ]);
   return Why(title: S.waaromMoment, lines: lines, sources: sources);
 }

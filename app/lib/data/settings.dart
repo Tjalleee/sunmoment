@@ -150,7 +150,7 @@ class CustomAppliance {
   final int maxAheadHours;
   final bool mayRunAway;
 
-  /// The steps its timer goes in, in minutes (30 or 60; see
+  /// The steps its timer goes in, in minutes (see
   /// [Settings.timerStepChoices]).
   final int timerStepMinutes;
 
@@ -446,6 +446,7 @@ class Settings {
   /// the setup, "Waar rekent de app mee?" and a stored file without them
   /// agree).
   static const defaultWpPerPanel = 430;
+  static const defaultPanels = 10;
   static const defaultTiltDeg = 35.0;
 
   /// The extended roof setup: up to [maxRoofParts] parts, each with its own
@@ -721,6 +722,21 @@ class Settings {
     countryAnswers = {};
     nettingSaid = null;
     contract = contractKeptAt(contract, tariffPlace);
+  }
+
+  /// Another country: what was entered about the contract and the system
+  /// there. A price planned for a day to come would else replace the new
+  /// country's price on that day, and "Contract loopt tot" would remind of
+  /// a contract that is over. The past years keep their worth
+  /// ([frozenWorth]).
+  void forgetCountryContract() {
+    priceChange = null;
+    priceHistory = [];
+    contractEnd = null;
+    exportHourly = false;
+    allInFormula = null;
+    gridCheapBlocks = const [];
+    deNewSystem = null;
   }
 
   /// Kernflow B8: [id] was answered less than [kQuestionAnswerMonths]
@@ -1750,6 +1766,16 @@ class Settings {
     }
   }
 
+  /// The suggested limit follows the panels: with more or fewer of them
+  /// (or other watts) an [exportLimitW] that still was the suggestion
+  /// [before] becomes the one of now. A limit the user typed stays.
+  void followDe60(int? before) {
+    final now = de60LimitW;
+    if (before != null && now != null && exportLimitW == before) {
+      exportLimitW = now;
+    }
+  }
+
   /// A-14 (cluster gamma, `kOwnPowerLimit`): the most the house may draw
   /// at once, kW, as the user knows it (a main fuse, or an agreed power
   /// in the contract); null = none entered. Only the user's own number:
@@ -1764,6 +1790,15 @@ class Settings {
   /// `boilerHours`.
   double? boilerKw;
   double? boilerHours;
+
+  /// Another kind of boiler starts from its own assumption: the own power
+  /// and hours belonged to the old one.
+  void chooseBoiler(BoilerKind kind) {
+    if (kind == boiler) return;
+    boilerKw = null;
+    boilerHours = null;
+    boiler = kind;
+  }
   static const minBoilerKw = 0.3, maxBoilerKw = 6.0;
   static const minBoilerHours = 1.0, maxBoilerHours = 12.0;
 
@@ -2070,7 +2105,7 @@ class Settings {
       defaultTimerStepMinutes;
   set dryerTimerStepMinutes(int v) =>
       _update(ApplianceId.dryer, (a) => a.copyWith(timerStepMinutes: v));
-  static const timerStepChoices = [30, 60];
+  static const timerStepChoices = [30, 60, 120, 180];
   static const defaultTimerStepMinutes =
       ApplianceSettings.defaultTimerStepMinutes;
 
@@ -3811,7 +3846,7 @@ class Settings {
         // 'contract' (fixed or dynamic tariff) was asked once and never
         // used: an old value is ignored.
         applianceIds:
-            ((j['applianceIds'] as List?)?.cast<String>().toSet() ??
+            ((j['applianceIds'] as List?)?.whereType<String>().toSet() ??
                 ApplianceSpec.defaultSelection()),
         // Group J (94): an id twice (a file made by hand) keeps the
         // first: one tap would mark both.
@@ -3925,7 +3960,12 @@ class Settings {
               '${e.key}': (e.value as num).toInt().clamp(0, 7),
         },
         lastCustomApplianceNo:
-            (j['lastCustomApplianceNo'] as num?)?.toInt() ?? 0,
+            // The ids have at most six digits ([CustomAppliance._ownId]);
+            // a number beyond them would give an id that does not read back.
+            switch ((j['lastCustomApplianceNo'] as num?)?.toInt() ?? 0) {
+          final n when n >= 0 && n < 900000 => n,
+          _ => 0,
+        },
       )
         // Review 5, §8.3: the per-appliance answers and who is home, away,
         // the pause and the quiet hours, read from the same flat keys by
@@ -4133,9 +4173,15 @@ class Settings {
     final y2 = roofShade != null || (hasRoofParts && hasPlugInParts)
         ? '|y2'
         : '';
+    // 25 December 2026: '|z' from 56 degrees north or south on. The light
+    // of a low sun counts better since then ([directFromFlat]): in winter
+    // 9% more there on a south roof at 60 degrees, 30% at 67. A factor
+    // learned to make up for that would now count it twice, so those roofs
+    // learn again, once.
+    final low = lat.abs() >= 56 ? '|z' : '';
     final base = '$yearlyKwh|$panels|$wpPerPanel|$azimuthDeg|$twoSides|'
         '$tiltDeg|$plugInSolar$watts|$lat|$lon'
-        '${yearlyKwh == null ? '' : '|k2'}$shade$y2';
+        '${yearlyKwh == null ? '' : '|k2'}$shade$y2$low';
     // The second side only counts when it differs from the old fixed rule
     // (opposite side, half the panels): an update alone sets nothing again.
     final oldRule = side2AzimuthDeg == (azimuthDeg + 180) % 360 &&
@@ -4225,6 +4271,7 @@ class Settings {
     // holds again.
     if (s.dynamicContract && energinetPricesStopped(s)) {
       s.dynamicContract = false;
+      s._hourlyOnHold = true;
     }
     // The active settings name the own appliances in every text (review 5,
     // §8.2: seeded here, not by any Settings object's toAppliances()).
@@ -4386,6 +4433,21 @@ class Settings {
     ]);
   }
 
+  /// [load] switched the hourly prices off in memory only
+  /// ([energinetPricesStopped]): [save] keeps the stored answer.
+  bool _hourlyOnHold = false;
+
+  /// [toJson] as [save] stores it: with the answer "hourly prices" that
+  /// [load] put on hold, as long as the contract is still that one and
+  /// the prices are still stopped here.
+  Map<String, dynamic> _toStore() => {
+        ...toJson(),
+        if (_hourlyOnHold &&
+            contract?.kind == ContractKind.dynamic &&
+            energinetPricesStopped(this))
+          'dynamicContract': true,
+      };
+
   Future<void> save() async {
     final prefs = await SharedPreferences.getInstance();
     // SLOT-LOGICA-2: another way of paying than the stored one (never on
@@ -4393,7 +4455,7 @@ class Settings {
     try {
       final before = prefs.getString(_key);
       final old = before == null ? null : jsonDecode(before);
-      if (old is Map && _payingOf(old) != _payingOf(toJson())) {
+      if (old is Map && _payingOf(old) != _payingOf(_toStore())) {
         contractSince = isoDay(placeNow());
       }
     } catch (_) {
@@ -4401,7 +4463,7 @@ class Settings {
     }
     // A full phone can answer false without an error: then nothing is
     // stored, and the caller must say so (onboarding _saved).
-    if (!await prefs.setString(_key, jsonEncode(toJson()))) {
+    if (!await prefs.setString(_key, jsonEncode(_toStore()))) {
       throw StateError('settings not stored');
     }
     // What is saved is the active setup: its own appliances' names.

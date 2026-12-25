@@ -184,11 +184,21 @@ final class StringsDeCh extends StringsDe {
   @override
   List<(String, String)> weetjes(Country c) => [for (final (a, b) in super.weetjes(c)) (_ss(a), _ss(b))];
   @override
+  String get timerLetOpSchakelklok => _ss(super.timerLetOpSchakelklok);
+  @override
   String regelTotEnMet(String datum) => _ss(super.regelTotEnMet(datum));
   @override
   String get regelPiekKwartier => _ss(super.regelPiekKwartier);
   @override
   String get regelFeitTijd => _ss(super.regelFeitTijd);
+  @override
+  String get regelFeitPiekVergoedingTitel => _ss(super.regelFeitPiekVergoedingTitel);
+  @override
+  String get regelFeitPiekVergoeding => _ss(super.regelFeitPiekVergoeding);
+  @override
+  String get regelFeitUurprijs => _ss(super.regelFeitUurprijs);
+  @override
+  String get regelFeitContractTitel => _ss(super.regelFeitContractTitel);
   @override
   String get eenvoudigeWeergaveUitleg => _ss(super.eenvoudigeWeergaveUitleg);
   @override

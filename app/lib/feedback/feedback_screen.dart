@@ -8,6 +8,7 @@ import '../config.dart';
 import '../l10n/strings.dart';
 import '../ui/theme.dart';
 import '../core/place_clock.dart';
+import '../ui/whole_words.dart';
 import 'error_log.dart' show recentErrors;
 import 'diagnostics.dart';
 import 'feedback_kind.dart';
@@ -17,7 +18,9 @@ import 'screen_trail.dart';
 import 'copy_instead.dart';
 import 'system.dart';
 import '../ui/content_width.dart';
+import '../ui/choice_mark.dart';
 import '../ui/icon_scale.dart';
+import '../ui/setup_fields.dart' show ChipText;
 import '../ui/app_icon.dart';
 import '../ui/open_link.dart';
 import '../ui/section_heading.dart';
@@ -234,7 +237,10 @@ class _FeedbackScreenState extends State<FeedbackScreen> {
                 children: [
                   for (final k in FeedbackKind.values)
                     ChoiceChip(
-                      label: Text(S.feedbackSoort(k)),
+                      // The check mark too: the choice does not hang on
+                      // the colour alone, as in every other row of chips.
+                      label: ChipText(S.feedbackSoort(k)),
+                      avatar: ChoiceMark(selected: _kind == k),
                       selected: _kind == k,
                       onSelected: (_) => _pick(k),
                     ),
@@ -278,8 +284,8 @@ class _FeedbackScreenState extends State<FeedbackScreen> {
               ),
               SunSwitchTile(
                 contentPadding: EdgeInsets.zero,
-                title: Text(S.feedbackTechInfo),
-                subtitle: Text(S.feedbackTechUitleg),
+                title: WholeWords(child: Text(S.feedbackTechInfo)),
+                subtitle: WholeWords(child: Text(S.feedbackTechUitleg)),
                 value: _withTech,
                 onChanged: (v) => setState(() {
                   _withTech = v;
@@ -474,7 +480,7 @@ class NotificationCheckCard extends StatelessWidget {
             Row(
               children: [
                 Expanded(
-                    child: SectionHeading(child: Text(S.checkTitel, style: theme.textTheme.titleMedium))),
+                    child: SectionHeading(child: WholeWords(child: Text(S.checkTitel, style: theme.textTheme.titleMedium)))),
                 if (onRecheck != null)
                   IconButton(
                     tooltip: S.opnieuw,
@@ -492,18 +498,14 @@ class NotificationCheckCard extends StatelessWidget {
             else if (d == null)
               LinearProgressIndicator(semanticsLabel: S.winkelBezig)
             else ...[
-              Row(
+              IconLine(
                 key: const ValueKey('check_reden'),
-                crossAxisAlignment: CrossAxisAlignment.start,
-                children: [
-                  AppIcon(
-                    problem == null ? Icons.check_circle : Icons.warning_amber,
-                    size: 20,
-                    color: problem == null ? sun.good : sun.warn,
-                  ),
-                  const SizedBox(width: 8),
-                  Expanded(child: Text(problem?.text ?? S.checkAllesGoed)),
-                ],
+                icon: (size) => AppIcon(
+                  problem == null ? Icons.check_circle : Icons.warning_amber,
+                  size: size,
+                  color: problem == null ? sun.good : sun.warn,
+                ),
+                child: Text(problem?.text ?? S.checkAllesGoed),
               ),
               if (button != null || makerUrl != null) ...[
                 const SizedBox(height: 12),
@@ -558,19 +560,19 @@ class NotificationCheckCard extends StatelessWidget {
                             // ok is a normal state (a grey day, the
                             // phone's default battery saving), shown
                             // with a calm info mark, not a warning.
-                            AppIcon(
+                            LineIcon(AppIcon(
                               c.ok
                                   ? Icons.check_circle_outline
                                   : problem == null
                                       ? Icons.info_outline
                                       : Icons.warning_amber,
-                              size: 20,
+                              size: scaledIconSize(context, 20),
                               color: c.ok
                                   ? sun.good
                                   : problem == null
                                       ? theme.colorScheme.onSurfaceVariant
                                       : sun.warn,
-                            ),
+                            ), null),
                             const SizedBox(width: 8),
                             Expanded(child: Text(c.text)),
                           ],

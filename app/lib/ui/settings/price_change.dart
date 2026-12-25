@@ -58,6 +58,17 @@ class PriceChangeRow extends StatelessWidget {
         crossAxisAlignment: WrapCrossAlignment.center,
         children: [
           Text(priceChangeLine(c), style: theme.textTheme.bodyMedium),
+          // Another day or amount: the same sheet, filled in. It could
+          // only be taken away and typed again.
+          TextButton(
+            key: const ValueKey('prijs_vanaf_wijzig'),
+            onPressed: () async {
+              final picked = await pickPriceChange(context, own, current: c);
+              if (picked != null) onChanged(picked);
+            },
+            child: Text(S.taalLandWijzig,
+                semanticsLabel: '${S.taalLandWijzig}: ${S.prijsVanafKnop}'),
+          ),
           TextButton(
             key: const ValueKey('prijs_vanaf_weg'),
             onPressed: () => onChanged(null),
@@ -83,20 +94,23 @@ class PriceChangeRow extends StatelessWidget {
 }
 
 /// The sheet that plans a new price: the day (the coming 1 January
-/// first) and the new amounts, checked as the own tariff's fields.
-Future<PriceChange?> pickPriceChange(BuildContext context, OwnTariff own) =>
+/// first) and the new amounts, checked as the own tariff's fields. With
+/// [current], a change planned before: its day and amounts to start from.
+Future<PriceChange?> pickPriceChange(BuildContext context, OwnTariff own,
+        {PriceChange? current}) =>
     showModalBottomSheet<PriceChange>(
       context: context,
       sheetAnimationStyle: stillSheetStyle(context),
       showDragHandle: true,
       isScrollControlled: true,
       useSafeArea: true,
-      builder: (context) => _PriceChangeSheet(own: own),
+      builder: (context) => _PriceChangeSheet(own: own, current: current),
     );
 
 class _PriceChangeSheet extends StatefulWidget {
   final OwnTariff own;
-  const _PriceChangeSheet({required this.own});
+  final PriceChange? current;
+  const _PriceChangeSheet({required this.own, this.current});
 
   @override
   State<_PriceChangeSheet> createState() => _PriceChangeSheetState();
@@ -112,6 +126,13 @@ class _PriceChangeSheetState extends State<_PriceChangeSheet> {
     super.initState();
     final now = placeNow();
     _from = nextNewYear(DateTime(now.year, now.month, now.day));
+    if (widget.current case final c?) {
+      _from = c.from;
+      String text(double? v) =>
+          v == null ? '' : S.perKwhInput(v, c.currency);
+      _price.text = text(c.price);
+      _export.text = text(c.export);
+    }
   }
 
   @override

@@ -1239,7 +1239,24 @@
       },
       "valid_from": "2026-07-01",
       "review_by": "2027-01-15",
-      "note": "Residential net metering: retail 203.7509 (31–300 kWh) and 269.2235 GHp/kWh (301+) split into an Import Tariff (122.2505 / 161.5341) paid on all energy imported and an Export Tariff (81.5004 / 107.6894) that an exported kWh offsets. Self-use saves the whole retail price, export only the Export Tariff: the gap is the Import Tariff. Only for customers in a net-metering arrangement. PURC kept Q4 2026 unchanged (GNA, 24 September 2026); next quarterly review for 1 January 2027. Rules check 6 December 2026: PURC (16 June 2026): \"The End-User Tariffs … are the rates applicable to customer-generators, from 1st July, 2026\"; \"The tariffs shall remain in force until they are reviewed by the Commission\" (quarterly indexation)."
+      "note": "Residential net metering: retail 203.7509 (31–300 kWh) and 269.2235 GHp/kWh (301+) split into an Import Tariff (122.2505 / 161.5341) paid on all energy imported and an Export Tariff (81.5004 / 107.6894) that an exported kWh offsets. Self-use saves the whole retail price, export only the Export Tariff: the gap is the Import Tariff. Only for customers in a net-metering arrangement. PURC kept Q4 2026 unchanged (GNA, 24 September 2026); next quarterly review for 1 January 2027. Rules check 6 December 2026: PURC (16 June 2026): \"The End-User Tariffs … are the rates applicable to customer-generators, from 1st July, 2026\"; \"The tariffs shall remain in force until they are reviewed by the Commission\" (quarterly indexation). From 1 January 2027: gap-gh-2027.",
+      "valid_until": "2026-12-31"
+    },
+    {
+      "id": "gap-gh-2027",
+      "where": "GH",
+      "low": 1.27,
+      "high": 1.68,
+      "currency": "GHS",
+      "source": {
+        "official": true,
+        "name": "PURC, press release of 22 December 2026 (tariffs from 1 January 2027; main input, the range is a calculation)",
+        "url": "https://purc.com.gh/attachment/68779-20261222111201.pdf",
+        "checked": "2026-12-25"
+      },
+      "valid_from": "2027-01-01",
+      "review_by": "2027-03-31",
+      "note": "Electricity +3.80% from 1 January 2027: residential 0–300 kWh 211.4972, 301 kWh and more 279.4590 GHp/kWh (were 203.7509 and 269.2235). In the net metering tariffs of 1 July 2026 (gap-gh) the Import Tariff, which self-use saves and export does not, was 60% of the retail price in both blocks. The same share gives 126.90 to 167.68 GHp: a calculation, as the net metering tariffs for 2027 themselves were not published on 25 December 2026. Only for customers in a net-metering arrangement. PURC reviews every quarter."
     },
     {
       "id": "gap-bs",

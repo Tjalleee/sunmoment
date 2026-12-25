@@ -1,3 +1,4 @@
+import 'dart:async' show TimeoutException;
 import 'dart:convert';
 import 'dart:io' show gzip;
 import 'dart:math';
@@ -11,9 +12,8 @@ import 'package:shared_preferences/shared_preferences.dart';
 import '../config.dart';
 import '../core/off_main.dart';
 import '../core/place_clock.dart';
-import '../core/pv_model.dart' show kDefaultWindMs;
+import '../core/pv_model.dart' show directFromFlat, kDefaultWindMs;
 import '../core/pv_system.dart';
-import '../core/solar_position.dart';
 import '../core/weather_source.dart';
 import 'brightsky.dart';
 import 'knmi_nl.dart';
@@ -144,8 +144,20 @@ class WorldTileSource implements WeatherSource {
     lastFineSource = null;
     if (!enabled) throw WeatherUnavailable('Geen wereldweer ingesteld');
     if (fineWeatherEnabled) {
-      final v3 =
-          await _fromPack(fineWorldPack, latitude, longitude, lastTry: false);
+      final List<WeatherStep>? v3;
+      try {
+        v3 =
+            await _fromPack(fineWorldPack, latitude, longitude, lastTry: false);
+      } on TimeoutException {
+        // A slow line cannot bring a few hundred kB in time, but it can
+        // bring the much smaller v2 pack: one more try, with half the time.
+        // Any other network failure ends here, as before.
+        final v2 = await _fromPack(
+            worldPackVersions.first, latitude, longitude,
+            lastTry: false, limit: timeout ~/ 2);
+        if (v2 != null) return v2;
+        rethrow;
+      }
       if (v3 != null && !lastPackStale) return v3;
       // 28 November 2026 (kFineWeather on): a v3 pack that missed an
       // upload ([packStaleAfter]) while v2 or v1 is still renewed (v3 is
@@ -213,7 +225,7 @@ class WorldTileSource implements WeatherSource {
   /// second wait). [lastTry]: every failure is thrown.
   Future<List<WeatherStep>?> _fromPack(
       WorldPackVersion version, double latitude, double longitude,
-      {required bool lastTry}) async {
+      {required bool lastTry, Duration? limit}) async {
     final fine = version.v == fineWorldPack.v;
     final root = baseUrl.replaceAll(RegExp(r'/+$'), '');
     final url = fine
@@ -231,7 +243,13 @@ class WorldTileSource implements WeatherSource {
     // ETag the server made per phone could otherwise link its requests.
     // The url holds the version, so a v1 memo never answers for v2.
     final memo = await store.read();
-    final known = memo != null && memo.url == url && memo.place == place
+    // A kept point that does not read (cut off, damaged) sends no
+    // validator: the CDN would answer "not changed" each time, with nothing
+    // here to use, until the next upload.
+    final known = memo != null &&
+            memo.url == url &&
+            memo.place == place &&
+            _wholeCell(memo.cell, latitude, longitude)
         ? memo
         : null;
     // A-46 O1 (review 6, §19.9): stopped for real after [timeout].
@@ -240,7 +258,7 @@ class WorldTileSource implements WeatherSource {
       'If-None-Match': ?contentValidator(known?.etag),
       if (known?.lastModified case final lm? when httpDateUtc(lm) != null)
         'If-Modified-Since': lm,
-    }, timeout: timeout);
+    }, timeout: limit ?? timeout);
     // Update 2 (audit D82): the CDN's own clock. A phone a day or more
     // off would read the pack's days as other days ("today" is the
     // model's day after tomorrow): no forecast, as with Bright Sky.
@@ -848,22 +866,16 @@ const maxCellsAway = 2;
   final steps = <WeatherStep>[];
   for (var k = 0; k < b.length && k < d.length; k++) {
     final start = first.add(Duration(hours: k));
-    final sun = solarPosition(start.add(const Duration(minutes: 30)), lat, lon);
     final direct = max(0.0, b[k].toDouble());
     final diffuse = max(0.0, d[k].toDouble());
-    final cosZ = cos(sun.zenithDeg * pi / 180);
-    // Direct light on a flat surface back to direct normal light. Near the
-    // horizon that blows up: there the direct part is tiny anyway, and it
-    // is counted as diffuse light, as [erbsSplit] does, instead of being
-    // lost (update 1, audit dimension 1: low evening sun read too low).
-    final lowSun = cosZ <= 0.087;
-    final dni = lowSun ? 0.0 : min(1100.0, direct / cosZ);
+    final light = directFromFlat(
+        direct, diffuse, start, const Duration(hours: 1), lat, lon);
     steps.add(WeatherStep(
       startUtc: start,
       duration: const Duration(hours: 1),
       ghi: direct + diffuse,
-      dni: dni,
-      dhi: lowSun ? diffuse + direct : diffuse,
+      dni: light.dni,
+      dhi: light.dhi,
       temperatureC: k < t.length ? t[k] / 10 : 12,
       tempKnown: k < t.length,
       windMs: kDefaultWindMs,
@@ -879,6 +891,18 @@ const maxCellsAway = 2;
     throw WeatherUnavailable('Wereldweer te kort vooruit');
   }
   return (steps: steps, runUtc: run);
+}
+
+/// Whether a kept [cell] still reads, apart from its age: judged on its own
+/// first hour, so an old but whole one counts as whole.
+bool _wholeCell(Map<String, dynamic> cell, double lat, double lon) {
+  try {
+    _cellStepsRun(cell, lat, lon,
+        nowUtc: DateTime.parse(cell['first'] as String).toUtc());
+    return true;
+  } catch (_) {
+    return false;
+  }
 }
 
 /// The KNMI hours of one cell ([pickWorldCell] with knmi): the pack's "k"
@@ -905,18 +929,16 @@ List<WeatherStep> knmiCellSteps(
         return const [];
       }
       final start = first.add(Duration(hours: i));
-      final sun =
-          solarPosition(start.add(const Duration(minutes: 30)), lat, lon);
       final direct = max(0.0, b[i].toDouble());
       final diffuse = max(0.0, d[i].toDouble());
-      final cosZ = cos(sun.zenithDeg * pi / 180);
-      final lowSun = cosZ <= 0.087; // as [cellStepsRun]
+      final light = directFromFlat( // as [cellStepsRun]
+          direct, diffuse, start, const Duration(hours: 1), lat, lon);
       steps.add(WeatherStep(
         startUtc: start,
         duration: const Duration(hours: 1),
         ghi: direct + diffuse,
-        dni: lowSun ? 0.0 : min(1100.0, direct / cosZ),
-        dhi: lowSun ? diffuse + direct : diffuse,
+        dni: light.dni,
+        dhi: light.dhi,
         temperatureC: t[i] / 10,
         windMs: kDefaultWindMs,
         knmi: true,

@@ -1,7 +1,9 @@
 import 'package:flutter/material.dart';
 
 import 'app_icon.dart';
+import 'icon_scale.dart' show ScaledControl;
 import 'theme.dart';
+import 'whole_words.dart';
 
 // Owner's list, 27 November 2026, item 3: a chip in Settings jumped to the
 // next line when tapped. Flutter's own check mark is drawn in a space that
@@ -40,7 +42,7 @@ class ChoiceMark extends StatelessWidget {
         switchInCurve: Curves.easeOutCubic,
         child: AppIcon(icon,
             key: ValueKey(icon),
-            size: 18,
+            size: 18 * ScaledControl.scaleOf(context),
             color: selected ? chosenText(scheme) : scheme.onSurfaceVariant),
       ),
     );
@@ -79,14 +81,16 @@ class SteadyChoiceText extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final base = DefaultTextStyle.of(context).style;
-    return Stack(
+    // Large letters: a long word shrinks to the tile instead of breaking.
+    return WholeWords(
+        child: Stack(
       children: [
         // Only takes room: not drawn, not read aloud, not a Text widget.
         ExcludeSemantics(
           child: Opacity(
             opacity: 0,
             child: RichText(
-              text: TextSpan(text: text, style: base.merge(chosenStyle)),
+              text: TextSpan(text: text, style: asShown(context, base.merge(chosenStyle))),
               textScaler: MediaQuery.textScalerOf(context),
               locale: Localizations.maybeLocaleOf(context),
             ),
@@ -94,6 +98,6 @@ class SteadyChoiceText extends StatelessWidget {
         ),
         Text(text, style: style),
       ],
-    );
+    ));
   }
 }

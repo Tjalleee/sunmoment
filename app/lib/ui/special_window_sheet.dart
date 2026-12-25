@@ -5,11 +5,11 @@ import 'package:flutter/material.dart';
 import '../core/place_clock.dart';
 import '../core/tariff.dart' show SpecialWindow;
 import '../data/settings.dart';
-import '../feedback/error_log.dart';
 import '../l10n/strings.dart';
 import 'announce.dart';
 import 'app_icon.dart';
 import 'modal_motion.dart';
+import 'save_or_say.dart';
 import 'section_heading.dart';
 
 /// E3 (prijs1; internal notes, E3):
@@ -86,7 +86,7 @@ Future<bool> pickSpecialWindow(BuildContext context, Settings s) async {
   if (pick == null || !context.mounted) return false;
   if (pick == 'weg') {
     s.specialWindow = null;
-    return _save(s);
+    return _save(context, s);
   }
   // F4 (verbeteringen ronde 2): the next whole hour, but after 23:00
   // the time it is now: (23 + 1) clamped to 23:00 proposed a start in
@@ -129,7 +129,7 @@ Future<bool> pickSpecialWindow(BuildContext context, Settings s) async {
   }
   s.specialWindow = SpecialWindow(
       day: today, fromMin: f, toMin: t, avoid: pick == 'niet');
-  return _save(s);
+  return _save(context, s);
 }
 
 /// F4 (verbeteringen ronde 2): the start the time picker proposes at
@@ -163,11 +163,8 @@ Future<TimeOfDay?> _time(
       helpText: help,
     );
 
-Future<bool> _save(Settings s) async {
-  try {
-    await s.save();
-  } catch (e) {
-    await logError('today.special', e);
-  }
+/// The hours count now; a phone that cannot store them says so.
+Future<bool> _save(BuildContext context, Settings s) async {
+  await keepOrSay(context, s, 'today.special');
   return true;
 }

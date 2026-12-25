@@ -3,8 +3,10 @@ import 'dart:async';
 import 'package:flutter/foundation.dart' show ValueNotifier;
 import 'package:shared_preferences/shared_preferences.dart';
 
+import '../core/month_sums.dart';
 import '../core/place_clock.dart';
 import 'access.dart';
+import 'brightsky.dart' show logPruneNow;
 import 'json_store.dart';
 import '../feedback/error_log.dart';
 
@@ -192,6 +194,13 @@ class ShiftLog {
   /// is not known which one, so that stays.
   bool oldNoMoney;
 
+  /// Runs (no tips) and kWh per month ('yyyy-mm') that are older than
+  /// [_keepDays] and left the log ([monthHistory]).
+  final Map<String, MonthSum> months = {};
+
+  /// Tips that left the log: [lifeCount] counts them too.
+  int oldTips = 0;
+
   bool get lifeMoneyComplete => lifeNoMoney == 0 && !oldNoMoney;
 
   ShiftLog(this.entries,
@@ -287,7 +296,7 @@ class ShiftLog {
     for (final k in const ['lk', 'ln', 'lu']) {
       if (m[k] != null && _total(m[k], maxLife) == null) damaged();
     }
-    return ShiftLog(
+    final log = ShiftLog(
       entries,
       lifeKwh: _total(m['lk'], maxLife) ?? 0,
       lifeCount: _total(m['ln'], maxLife)?.toInt() ?? 0,
@@ -296,6 +305,9 @@ class ShiftLog {
       // Before 'lu' (6 November 2026) only this flag was kept.
       oldNoMoney: m['lc'] == false && m['lu'] == null,
     );
+    log.months.addAll(MonthSums.fromJson(m['pm']));
+    log.oldTips = _total(m['pt'], maxLife)?.toInt() ?? 0;
+    return log;
   }
 
   /// Takes over what [fresh] holds (after a change on the stored log).
@@ -310,6 +322,10 @@ class ShiftLog {
       ..addAll(fresh.lifeMoney);
     lifeNoMoney = fresh.lifeNoMoney;
     oldNoMoney = fresh.oldNoMoney;
+    months
+      ..clear()
+      ..addAll(fresh.months);
+    oldTips = fresh.oldTips;
   }
 
   /// Stores this log as it is (replaces what was stored), without the
@@ -324,11 +340,35 @@ class ShiftLog {
   }
 
   void _prune() {
-    final cutoff = placeNow().subtract(const Duration(days: _keepDays));
+    final now = logPruneNow(placeNow());
+    final cutoff = DateTime(now.year, now.month, now.day - _keepDays);
     entries.removeWhere((e) {
       final d = DateTime.tryParse(e.day);
-      return d == null || d.isBefore(cutoff);
+      if (d != null && !d.isBefore(cutoff)) return false;
+      // The run goes, its month keeps the sum ([months]).
+      if (e.isRun) {
+        MonthSums.add(months, e.day, e.kwh);
+      } else {
+        oldTips++;
+      }
+      return true;
     });
+    MonthSums.trim(months);
+  }
+
+  /// The runs in the cheap hours per month: the sums kept ([months]) and
+  /// the runs still in the log. Tips are no runs.
+  MonthHistory monthHistory() {
+    final all = {...months};
+    var tips = oldTips;
+    for (final e in entries) {
+      if (e.isRun) {
+        MonthSums.add(all, e.day, e.kwh);
+      } else {
+        tips++;
+      }
+    }
+    return MonthHistory.of(all, lifeRuns: lifeCount - tips);
   }
 
   Map<String, dynamic> _json() => {
@@ -338,6 +378,8 @@ class ShiftLog {
         'lm': lifeMoney,
         if (!lifeMoneyComplete) 'lc': false,
         if (!oldNoMoney) 'lu': lifeNoMoney,
+        if (months.isNotEmpty) 'pm': MonthSums.toJson(months),
+        if (oldTips > 0) 'pt': oldTips,
       };
 
   bool has(String day, String id) =>
@@ -454,12 +496,14 @@ class ShiftLog {
 
   /// Adds [e] to the stored log (read again first, so nothing written
   /// since this copy was loaded is lost); this copy then holds it too.
+  /// Throws when it cannot be stored, as [SunLog.logDone]: the caller says
+  /// so, instead of a tap that seems to do nothing.
   Future<void> add(ShiftEntry e) async {
     final added = await _store.update((s) {
       final done = s._add(e);
       _take(s);
       return done;
-    }).catchError((Object _) => false);
+    });
     if (!added) return;
     changes.value++;
     // A counted run, or a tip without panels: a day on which the app
@@ -482,13 +526,13 @@ class ShiftLog {
   }
 
   /// Takes the entry back off the stored log (read again first, as
-  /// [add]); this copy then follows.
+  /// [add]); this copy then follows. Throws as [add].
   Future<void> remove(String day, String id) async {
     final removed = await _store.update((s) {
       final done = s._remove(day, id);
       _take(s);
       return done;
-    }).catchError((Object _) => false);
+    });
     if (removed) changes.value++;
   }
 

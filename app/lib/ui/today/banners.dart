@@ -1,6 +1,8 @@
 // Small notes above and around the plan, and the error view.
 library;
 
+import 'dart:async';
+
 import 'package:flutter/material.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
@@ -13,12 +15,14 @@ import '../../data/settings.dart';
 import '../../feedback/feedback_kind.dart';
 import '../../feedback/feedback_screen.dart';
 import '../../l10n/strings.dart';
+import '../whole_words.dart';
 import 'note_box.dart';
 import '../info_screens.dart' show WeetjesScreen;
 import '../sky_art.dart';
 import '../theme.dart';
 import '../icon_scale.dart';
 import '../app_icon.dart';
+import '../retry_button.dart';
 import '../section_heading.dart';
 
 /// "07:00" for today, "gisteren 07:00" for yesterday, else the weekday
@@ -113,8 +117,12 @@ class SalderingLine extends StatelessWidget {
               const SizedBox(width: 12),
             ],
             Expanded(
-              child: Text(S.salderingStraks(end),
-                  style: theme.textTheme.bodyMedium),
+              // As much room above several lines as in every other card.
+              child: Padding(
+                padding: const EdgeInsets.symmetric(vertical: 8),
+                child: Text(S.salderingStraks(end),
+                    style: theme.textTheme.bodyMedium),
+              ),
             ),
             if (factsEnabled)
               AppIcon(Icons.chevron_right,
@@ -229,7 +237,7 @@ class StaleBanner extends StatelessWidget {
 
   /// Review (Dec 2026): offline, a "Opnieuw proberen" button next to the
   /// pull-down hint, for TalkBack/VoiceOver and switch access.
-  final VoidCallback? onRetry;
+  final FutureOr<void> Function()? onRetry;
 
   /// For tests: the phone's clock skew; null reads [phoneClockSkew].
   final Duration? clockSkew;
@@ -275,7 +283,8 @@ class InfoBanner extends StatelessWidget {
 
   /// R8 #9: one optional button under the text.
   final String? action;
-  final VoidCallback? onAction;
+  /// One that gives a future back (trying again) shows it is busy.
+  final FutureOr<void> Function()? onAction;
 
   /// P028-3 (open findings, 30 Nov 2026): a second button under the first
   /// ([kAwayFromZone]: "Ik ben een paar dagen weg…").
@@ -302,27 +311,28 @@ class InfoBanner extends StatelessWidget {
         decoration: noteBox(context),
         child: Padding(
           padding: const EdgeInsets.all(12),
-          child: Row(
-            children: [
-              AppIcon(icon, size: 18),
-              const SizedBox(width: 8),
-              Expanded(
+          // The icon on the first line, not halfway down the text and its
+          // buttons.
+          child: IconLine(
+                size: 18,
+                fill: true,
+                style: Theme.of(context).textTheme.bodySmall,
+                icon: (size) => AppIcon(icon, size: size),
                 child: action == null
                     ? Text(text,
                         style: Theme.of(context).textTheme.bodySmall)
                     : Column(
                         crossAxisAlignment: CrossAxisAlignment.start,
                         children: [
-                          Text(text,
-                              style: Theme.of(context).textTheme.bodySmall),
-                          TextButton(
-                              key: const ValueKey('meld_toch_thuistijd'),
+                          WholeWords(child: Text(text,
+                              style: Theme.of(context).textTheme.bodySmall)),
+                          RetryButton(
+                              buttonKey: const ValueKey('meld_toch_thuistijd'),
                               style: TextButton.styleFrom(
                                   padding: EdgeInsets.zero,
                                   minimumSize: const Size(48, 48)),
                               onPressed: onAction,
-                              child: Text(action!,
-                                  textAlign: TextAlign.start)),
+                              label: action!),
                           if (action2 != null)
                             TextButton(
                                 key: const ValueKey('banner_actie_2'),
@@ -334,8 +344,6 @@ class InfoBanner extends StatelessWidget {
                                     textAlign: TextAlign.start)),
                         ],
                       ),
-              ),
-            ],
           ),
         ),
       ),
@@ -369,14 +377,17 @@ class PauseBanner extends StatelessWidget {
               padding: const EdgeInsets.symmetric(vertical: 8),
               child: Row(
                 mainAxisSize: MainAxisSize.min,
+                crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
-                  AppIcon(Icons.notifications_paused_outlined,
-                      size: scaledIconSize(context, 20)),
+                  LineIcon(
+                      AppIcon(Icons.notifications_paused_outlined,
+                          size: scaledIconSize(context, 20)),
+                      theme.textTheme.bodyLarge),
                   const SizedBox(width: 8),
                   Flexible(
-                    child: Text(text,
+                    child: WholeWords(child: Text(text,
                         style: theme.textTheme.bodyLarge
-                            ?.copyWith(fontWeight: FontWeight.w600)),
+                            ?.copyWith(fontWeight: FontWeight.w600))),
                   ),
                 ],
               ),

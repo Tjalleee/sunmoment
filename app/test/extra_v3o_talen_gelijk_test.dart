@@ -108,7 +108,6 @@ const _numbersMayDiffer = <String, Set<String>>{
   'btwFout': {'*'},
   // A dual or a number word.
   'koelkastTitel': {'ar'},
-  'balkonUitleg': {'ar'},
   'backupUitleg': {'ar', 'fi'},
   'pauze2Weken': {'ar', 'he'},
   'tweeAutos': {'ar', 'he'},

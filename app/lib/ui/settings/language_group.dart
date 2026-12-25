@@ -14,6 +14,7 @@ import '../language_picker.dart';
 import '../setup_fields.dart';
 import '../theme.dart';
 import '../today/simple_view.dart';
+import '../whole_words.dart';
 import 'settings_group.dart';
 import 'widget_pin_row.dart';
 import '../choice_mark.dart';
@@ -83,8 +84,8 @@ class LanguageGroup extends StatelessWidget {
             builder: (context, on, _) => SwitchListTile.adaptive(
               key: const ValueKey('contrast_schakelaar'),
               contentPadding: EdgeInsets.zero,
-              title: Text(S.meerContrast),
-              subtitle: Text(S.meerContrastUitleg),
+              title: WholeWords(child: Text(S.meerContrast)),
+              subtitle: WholeWords(child: Text(S.meerContrastUitleg)),
               value: on,
               onChanged: setHighContrast,
             ),

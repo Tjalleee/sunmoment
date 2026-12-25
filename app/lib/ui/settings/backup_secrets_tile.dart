@@ -24,6 +24,8 @@ import '../../feedback/system.dart' show copySecretText;
 import '../../l10n/strings.dart';
 import '../app_icon.dart';
 import '../announce.dart' show showSaidBar;
+import '../setup_fields.dart' show LabelAboveWhenLarge;
+import '../whole_words.dart';
 import 'settings_group.dart' show showSettingsMessage;
 import '../modal_motion.dart';
 
@@ -103,8 +105,8 @@ class _BackupSecretsTileState extends State<BackupSecretsTile> {
         SwitchListTile.adaptive(
           key: const ValueKey('backup_sleutels_switch'),
           contentPadding: EdgeInsets.zero,
-          title: Text(S.backupSleutelsTitel),
-          subtitle: Text(S.backupSleutelsUitleg),
+          title: WholeWords(child: Text(S.backupSleutelsTitel)),
+          subtitle: WholeWords(child: Text(S.backupSleutelsUitleg)),
           value: _on ?? false,
           onChanged: _busy || _on == null ? null : _toggle,
         ),
@@ -140,7 +142,11 @@ Widget _field(String key, TextEditingController c, String label,
         VoidCallback? onShow,
         ValueChanged<String>? onSubmitted,
         TextInputAction action = TextInputAction.done}) =>
-    TextField(
+    // The dialog's own margins (2 × 40) and padding (2 × 24).
+    LabelAboveWhenLarge(
+        label: label,
+        margins: 128,
+        builder: (labelText) => TextField(
       key: ValueKey(key),
       controller: c,
       autofocus: autofocus,
@@ -153,9 +159,8 @@ Widget _field(String key, TextEditingController c, String label,
       enableIMEPersonalizedLearning: false,
       onTapOutside: (_) => FocusManager.instance.primaryFocus?.unfocus(),
       decoration: InputDecoration(
-          labelText: label,
+          labelText: labelText,
           errorText: error,
-          errorMaxLines: 3,
           suffixIcon: onShow == null
               ? null
               : IconButton(
@@ -166,7 +171,7 @@ Widget _field(String key, TextEditingController c, String label,
                       ? Icons.visibility_off_outlined
                       : Icons.visibility_outlined),
                   onPressed: onShow)),
-    );
+    ));
 
 /// The passphrase for turning it on, with the plain warning that without
 /// it the keys cannot come back. Security review of 23 December 2026
@@ -262,18 +267,18 @@ class _NewPassphraseDialogState extends State<_NewPassphraseDialog> {
 
   @override
   Widget build(BuildContext context) => AlertDialog(
-        title: Text(S.backupSleutelsKies),
+        title: WholeWords(child: Text(S.backupSleutelsKies)),
         scrollable: true,
         content: Column(
           mainAxisSize: MainAxisSize.min,
           crossAxisAlignment: CrossAxisAlignment.stretch,
           children: [
-            Text(S.backupSleutelsWaarschuwing,
-                key: const ValueKey('backup_sleutels_waarschuwing')),
+            WholeWords(child: Text(S.backupSleutelsWaarschuwing,
+                key: const ValueKey('backup_sleutels_waarschuwing'))),
             if (_suggested != null) ...[
               const SizedBox(height: 12),
-              Text(S.backupSleutelsVoorstel,
-                  key: const ValueKey('backup_sleutels_voorstel')),
+              WholeWords(child: Text(S.backupSleutelsVoorstel,
+                  key: const ValueKey('backup_sleutels_voorstel'))),
               Wrap(
                 spacing: 8,
                 children: [
@@ -306,7 +311,7 @@ class _NewPassphraseDialogState extends State<_NewPassphraseDialog> {
           TextButton(
               onPressed: () => Navigator.pop(context),
               child: Text(S.annuleren)),
-          TextButton(
+          FilledButton(
               key: const ValueKey('backup_sleutels_aan'),
               onPressed: _done,
               child: Text(S.backupSleutelsAan)),
@@ -356,7 +361,7 @@ Future<void> restoreMovedDeviceKeys(
       animationStyle: stillDialogStyle(context),
       builder: (c) => AlertDialog(
             scrollable: true,
-            title: Text(S.backupSleutelsOpnieuwTitel),
+            title: WholeWords(child: Text(S.backupSleutelsOpnieuwTitel)),
             content: Text(S.backupSleutelsOpnieuw(S.joinNames(linkNames)),
                 key: const ValueKey('backup_sleutels_opnieuw')),
             actions: [
@@ -490,13 +495,13 @@ class _RestoreDialogState extends State<_RestoreDialog> {
 
   @override
   Widget build(BuildContext context) => AlertDialog(
-        title: Text(S.backupSleutelsTerugVraag),
+        title: WholeWords(child: Text(S.backupSleutelsTerugVraag)),
         scrollable: true,
         content: Column(
           mainAxisSize: MainAxisSize.min,
           crossAxisAlignment: CrossAxisAlignment.stretch,
           children: [
-            Text(S.backupSleutelsTerugUitleg),
+            WholeWords(child: Text(S.backupSleutelsTerugUitleg)),
             if (widget.createdUtc case final at?) ...[
               const SizedBox(height: 8),
               Text(
@@ -540,7 +545,7 @@ class _RestoreDialogState extends State<_RestoreDialog> {
               key: const ValueKey('backup_sleutels_overslaan'),
               onPressed: () => Navigator.pop(context),
               child: Text(S.backupSleutelsOverslaan)),
-          TextButton(
+          FilledButton(
               key: const ValueKey('backup_sleutels_terug'),
               onPressed: _busy ? null : _restore,
               child: Text(S.terugzetten)),

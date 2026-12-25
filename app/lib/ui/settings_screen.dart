@@ -62,7 +62,6 @@ final settingsReplanned = ValueNotifier<int>(0);
 /// Notifications._useCategory). Before, only Today's gear did this after
 /// the screen closed: a pause chosen here and then Home still let
 /// tonight's and tomorrow's messages come. Tests replace it.
-@visibleForTesting
 Future<void> Function() replanAfterSettings = () => runMorningPipeline()
     .catchError((Object e) => logError('fg.pipeline', e));
 
@@ -115,6 +114,29 @@ BuildContext? settingsElementByKey(
   return null;
 }
 
+/// A place in Settings another screen can open: the main group it is in
+/// and what comes into view, tried in this order.
+enum SettingsSpot {
+  panels('hoofd1', ['groep2']),
+  panelDetails('hoofd1', ['panelen_details', 'groep2']),
+  battery(
+      'hoofd1', ['thuisbatterij_vraag', 'stekkerbatterij_vraag', 'groep2']),
+  offGrid('hoofd1', ['groep_offgrid', 'hoofd1']),
+  appliances('hoofd3', ['hoofd3']),
+  carBoiler('hoofd3', ['groep4', 'hoofd3']),
+  home('hoofd4', ['groep_thuis', 'hoofd4']);
+
+  const SettingsSpot(this.group, this.targets);
+  final String group;
+  final List<String> targets;
+}
+
+/// Opens Settings at [spot] for a line that names a wrong assumption.
+Future<void> openSettingsAt(
+        BuildContext context, Settings settings, SettingsSpot spot) =>
+    Navigator.of(context).push<void>(MaterialPageRoute(
+        builder: (_) => SettingsScreen(settings: settings, openAt: spot)));
+
 class SettingsScreen extends StatefulWidget {
   final Settings settings;
 
@@ -149,6 +171,9 @@ class SettingsScreen extends StatefulWidget {
   /// Fixer 99 (r254): opened from the assumption chips on Today: also
   /// the fold "Meer details" with the direction, roof and watts open.
   final bool openPanelDetails;
+
+  /// Opened from an assumption ("Waar rekent de app mee?", "Waarom?").
+  final SettingsSpot? openAt;
   const SettingsScreen(
       {super.key,
       required this.settings,
@@ -159,7 +184,8 @@ class SettingsScreen extends StatefulWidget {
       this.openDevices = false,
       this.openHousehold = false,
       this.openBattery = false,
-      this.openPanelDetails = false});
+      this.openPanelDetails = false,
+      this.openAt});
 
   /// The contract's group is the one to open and show.
   bool get _toContract => openContract || (openTariff && !settings.hasPanels);
@@ -175,10 +201,14 @@ class _SettingsScreenState extends State<SettingsScreen>
 
   // Fixer 99 (r254).
   @override
-  bool get openPanelDetails => widget.openPanelDetails;
+  bool get openPanelDetails =>
+      widget.openPanelDetails || widget.openAt == SettingsSpot.panelDetails;
 
   @override
   int? panelsBeforeSteps;
+
+  @override
+  PriceChange? droppedPriceChange;
 
   @override
   List<RoofPart>? partsBeforeSteps;
@@ -267,6 +297,15 @@ class _SettingsScreenState extends State<SettingsScreen>
     await replanAfterSettings();
   }
 
+  /// Every change here goes through this: the suggested German feed-in
+  /// limit follows the panels ([Settings.followDe60]).
+  @override
+  void setState(VoidCallback fn) => super.setState(() {
+        final suggested = s.de60LimitW;
+        fn();
+        s.followDe60(suggested);
+      });
+
   void _onPhoneBlocks() {
     if (mounted) setState(() {});
   }
@@ -319,7 +358,9 @@ class _SettingsScreenState extends State<SettingsScreen>
                   : const Duration(milliseconds: 300));
         }
       });
-    } else if (widget.openPanelDetails || widget.openBattery) {
+    } else if (widget.openPanelDetails ||
+        widget.openBattery ||
+        widget.openAt != null) {
       // Group H (round 2): opened from Today's assumption chips or the
       // battery question: the group opened, but its panels' "Meer
       // details" (direction, tilt, watts: what the timer's hours rest
@@ -327,6 +368,8 @@ class _SettingsScreenState extends State<SettingsScreen>
       WidgetsBinding.instance.addPostFrameCallback((_) {
         if (!mounted) return;
         final target = settingsElementByKey(context, [
+          if (widget.openAt case final spot?)
+            for (final k in spot.targets) ValueKey(k),
           if (widget.openPanelDetails) const ValueKey('panelen_details'),
           const ValueKey('thuisbatterij_vraag'),
           const ValueKey('stekkerbatterij_vraag'),
@@ -457,7 +500,12 @@ class _SettingsScreenState extends State<SettingsScreen>
                   ? const ValueKey('hoofd5')
                   : widget.openBattery || widget.openDevices
                       ? const ValueKey('hoofd1')
-                      : null);
+                      : switch (widget.openAt) {
+                          final spot? => ValueKey(spot.group),
+                          null => null,
+                        });
+
+  bool _opensAt(String group) => widget.openAt?.group == group;
 
   // Review 6, §11.12 (R4-A): where "SunMoment volledig" is, to scroll to.
   final _fullKey = GlobalKey();
@@ -597,7 +645,9 @@ class _SettingsScreenState extends State<SettingsScreen>
           key: const ValueKey('hoofd1'),
           icon: Icons.place_outlined,
           title: S.grpPlaatsPanelen,
-          initiallyExpanded: widget.openBattery || widget.openDevices,
+          initiallyExpanded: widget.openBattery ||
+              widget.openDevices ||
+              _opensAt('hoofd1'),
           parts: place),
       // Not for a country without a currency (Antarctica), nor
       // off-grid: nothing is bought or sold there. "Stroom en prijs":
@@ -615,11 +665,13 @@ class _SettingsScreenState extends State<SettingsScreen>
           key: const ValueKey('hoofd3'),
           icon: Icons.local_laundry_service_outlined,
           title: S.grpApparaten,
+          initiallyExpanded: _opensAt('hoofd3'),
           parts: appliances),
       settingsMainGroup(
           key: const ValueKey('hoofd4'),
           icon: Icons.notifications_outlined,
           title: S.grpMeldingenThuis,
+          initiallyExpanded: _opensAt('hoofd4'),
           parts: notify),
       // Language and look first: the translate icon keeps it findable
       // for who cannot read the language that is on (review 4, #22).

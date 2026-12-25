@@ -157,6 +157,15 @@ Duration? notePhoneClock(String? served, DateTime nowUtc) {
   return off;
 }
 
+/// The day old log entries are dropped from: [now], or that much earlier
+/// when a server said the phone's clock runs more than a day ahead. With
+/// the date set months on, one tap would otherwise drop every real entry
+/// as too old.
+DateTime logPruneNow(DateTime now) {
+  final off = _phoneClockSkew;
+  return off != null && off < -kPhoneClockOff ? now.add(off) : now;
+}
+
 /// Resets [phoneClockSkew] and the once-per-run log (tests).
 void debugResetPhoneClock() {
   _phoneClockSkew = null;
@@ -278,8 +287,11 @@ List<WeatherStep> _parseBrightSky(String body, double lat, double lon) {
         rawWind is num && rawWind.isFinite && rawWind >= 0 && rawWind <= 250
             ? rawWind.toDouble()
             : 10.0;
-    final mid = ts.add(const Duration(minutes: 30));
-    final sun = solarPosition(mid, lat, lon);
+    // The sun over the whole hour, not at its middle: in the hour of
+    // sunrise or sunset it can be down then while the hour has light.
+    final cosZ = meanCosZenith(ts, const Duration(hours: 1), lat, lon);
+    final zenithDeg =
+        cosZ <= 0 ? 90.0 : acos(cosZ.clamp(0.0, 1.0)) * 180 / pi;
     var cloud = (r['cloud_cover'] as num?)?.toDouble();
     // Per hour: in Europe too, the last few hours ("current") can come
     // without radiation.
@@ -295,14 +307,14 @@ List<WeatherStep> _parseBrightSky(String body, double lat, double lon) {
     }
     if (solar == null && cloud == null) {
       cloud = nearCloud(i);
-      if (cloud == null && sun.zenithDeg < 90) {
+      if (cloud == null && zenithDeg < 90) {
         throw WeatherUnavailable('Bright Sky mist bewolking');
       }
     }
     final ghi = solar != null
         ? solar * 1000.0
-        : cloudEstimatedGhi(sun.zenithDeg, cloud ?? 100);
-    final split = erbsSplit(ghi, sun.zenithDeg,
+        : cloudEstimatedGhi(zenithDeg, cloud ?? 100);
+    final split = erbsSplit(ghi, zenithDeg,
         dniExtra: extraterrestrialDni(ts.add(const Duration(minutes: 30))));
     steps.add(WeatherStep(
       startUtc: ts,

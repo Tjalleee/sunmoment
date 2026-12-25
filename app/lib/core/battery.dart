@@ -1290,6 +1290,11 @@ BatteryDayInput? _movedAfterFull(BatteryDayInput d, BatteryDay est) {
   if (runs.any((r) => r.endUtc.isAfter(doneBy))) return null;
   // A-15 (kReadyBy): never past an appliance's own end time.
   if (runs.any((r) => pastReadyBy(r.appliance, r.startUtc))) return null;
+  // Nor into the hours the plan keeps free (asleep, or "rather no power"
+  // today).
+  if (runs.any((r) => runTouchesQuiet(plan.quiet, r.appliance, r.startUtc))) {
+    return null;
+  }
   return (
     day: d.day,
     steps: d.steps,

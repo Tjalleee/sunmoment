@@ -1,4 +1,8 @@
+import 'dart:async';
+
 import 'package:flutter/material.dart';
+
+import 'theme.dart' show kExpandCurve, kExpandDuration;
 
 /// Animation pass (implementer 3): bottom sheets and dialogs follow "less
 /// movement" (MediaQuery.disableAnimations), which the SDK's modal routes
@@ -34,6 +38,59 @@ Widget stillFoldsWhenAsked(BuildContext context, Widget child) =>
                 .copyWith(expansionAnimationStyle: AnimationStyle.noAnimation),
             child: child)
         : child;
+
+/// A fold ("Meer details", a question of the FAQ) low on the screen opened
+/// its text below the screen's edge: only the arrow turned, and nothing
+/// seemed to happen. Once open, the list moves up just far enough to show
+/// what came out; a fold taller than the screen moves to the top. Nothing
+/// moves when all of it is in view already.
+class FoldInView extends StatefulWidget {
+  /// The tile; give it [opened] as its onExpansionChanged.
+  final Widget Function(ValueChanged<bool> opened) builder;
+  const FoldInView({super.key, required this.builder});
+
+  @override
+  State<FoldInView> createState() => _FoldInViewState();
+}
+
+class _FoldInViewState extends State<FoldInView> {
+  Timer? _wait;
+
+  @override
+  void dispose() {
+    _wait?.cancel();
+    super.dispose();
+  }
+
+  void _opened(bool open) {
+    _wait?.cancel();
+    if (!open) return;
+    final still = _still(context);
+    // After the opening itself: only then is its height known.
+    _wait = Timer(still ? Duration.zero : kExpandDuration, () {
+      WidgetsBinding.instance
+        ..addPostFrameCallback((_) => _show(still))
+        ..scheduleFrame();
+    });
+  }
+
+  void _show(bool still) {
+    if (!mounted) return;
+    final list = Scrollable.maybeOf(context, axis: Axis.vertical);
+    final box = context.findRenderObject();
+    if (list == null || box is! RenderBox || !box.hasSize) return;
+    final tall = box.size.height > list.position.viewportDimension;
+    unawaited(Scrollable.ensureVisible(context,
+        duration: still ? Duration.zero : kExpandDuration,
+        curve: kExpandCurve,
+        alignmentPolicy: tall
+            ? ScrollPositionAlignmentPolicy.explicit
+            : ScrollPositionAlignmentPolicy.keepVisibleAtEnd));
+  }
+
+  @override
+  Widget build(BuildContext context) => widget.builder(_opened);
+}
 
 /// Group Y (round 5): [showTimePicker], following "less movement". The
 /// SDK's picker has no animation setting of its own and faded in over

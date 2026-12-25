@@ -277,7 +277,7 @@ class _HomeConnectScreenState extends State<HomeConnectScreen> {
       builder: (c) => AlertDialog(
         scrollable: true,
         key: const ValueKey('hc_ontkoppel_vraag'),
-        title: Text(S.hcOntkoppelTitel),
+        title: WholeWords(child: Text(S.hcOntkoppelTitel)),
         content: Text(S.hcOntkoppelVraag),
         actions: [
           TextButton(
@@ -589,7 +589,7 @@ class _HomeConnectPanelState extends State<HomeConnectPanel> {
       builder: (c) => AlertDialog(
         scrollable: true,
         key: const ValueKey('hc_bevestig'),
-        title: Text(S.hcBevestigTitel),
+        title: WholeWords(child: Text(S.hcBevestigTitel)),
         content: Text(x.type.setsEnd
             ? S.hcBevestigEind(clockAt(target))
             : S.hcBevestigStart(clockAt(target))),

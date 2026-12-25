@@ -19,6 +19,7 @@ import '../../l10n/strings.dart';
 import '../save_or_say.dart';
 import '../whole_words.dart';
 import '../app_icon.dart';
+import '../icon_scale.dart';
 
 class WasQuietCard extends StatelessWidget {
   final Settings settings;
@@ -65,8 +66,12 @@ class WasQuietCard extends StatelessWidget {
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
                 Row(
+                  crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
-                    const AppIcon(Icons.notifications_paused_outlined),
+                    LineIcon(
+                        AppIcon(Icons.notifications_paused_outlined,
+                            size: scaledIconSize(context, 24)),
+                        Theme.of(context).textTheme.titleSmall),
                     const SizedBox(width: 8),
                     Expanded(
                       child: WholeWordsText(S.stilVraag,

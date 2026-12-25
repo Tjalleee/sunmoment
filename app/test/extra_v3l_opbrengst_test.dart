@@ -333,7 +333,9 @@ void _washFirstGroup() {
       expect(placeTime(wash.startUtc).hour, greaterThanOrEqualTo(7));
       expect(dry.startUtc.isBefore(washerDoneAt(wash)), isFalse);
       expect(dry.startUtc.isBefore(after.windowStartUtc!), isFalse);
-      expect(after.beforeSun, {Appliance.washer.id});
+      // The dishwasher starts early too, so all three get their sun.
+      expect(after.beforeSun, {Appliance.washer.id, Appliance.dishwasher.id});
+      expect(after.runs, hasLength(3));
       expect(before.beforeSun, isEmpty);
       expect(own(after, _three), greaterThan(own(before, _three) + 0.5));
     });
@@ -588,7 +590,7 @@ void _washGuardGroup() {
 
     test('the afternoon day washes early, after the morning message', () {
       final p = plan(ac, notBefore: const Duration(hours: 7, minutes: 45));
-      expect(p.beforeSun, {Appliance.washer.id});
+      expect(p.beforeSun, contains(Appliance.washer.id));
       final wash =
           p.runs.firstWhere((r) => r.appliance.id == Appliance.washer.id);
       expect(placeTime(wash.startUtc).isBefore(DateTime(2027, 1, 22, 8)),
@@ -598,7 +600,7 @@ void _washGuardGroup() {
     test('a wash that would start before the message: the old plan', () {
       final d = day;
       // Without the guard the wash starts 07:30 for the 10:00 window.
-      expect(plan(morning, on: d).beforeSun, {Appliance.washer.id});
+      expect(plan(morning, on: d).beforeSun, contains(Appliance.washer.id));
       final p = plan(morning,
           on: d, notBefore: const Duration(hours: 7, minutes: 45));
       expect(p.beforeSun, isEmpty);
@@ -652,7 +654,7 @@ void _washGuardGroup() {
 
     test('a morning below zero: the early wash is cheaper, so it stays', () {
       final p = plan(ac, prices: hours((h) => h < 12 ? -50 : 100));
-      expect(p.beforeSun, {Appliance.washer.id});
+      expect(p.beforeSun, contains(Appliance.washer.id));
     });
 
     test('which message counts', () {

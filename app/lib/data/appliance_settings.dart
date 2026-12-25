@@ -28,7 +28,7 @@ class ApplianceSettings {
   /// the washing machine's.
   final int? maxAheadHours;
 
-  /// The steps a relative timer goes in, minutes (30 or 60); null for the
+  /// The steps a relative timer goes in, minutes ([Settings.timerStepChoices]); null for the
   /// dishwasher: the washing machine's.
   final int? timerStepMinutes;
 
@@ -151,7 +151,8 @@ const Object _keep = Object();
 /// Every built-in appliance's answers from the flat keys of `settings_v1`,
 /// read as Settings always read them: a missing or unknown answer takes
 /// [ApplianceSettings.defaults] (the dishwasher's timer answers stay null:
-/// the same as the washing machine's); a step that is not 30 or 60, a
+/// the same as the washing machine's); a step that is no
+/// choice of the app, a
 /// program outside 15..480 minutes (clamped) or an unbelievable kWh is not
 /// taken. A value of the wrong type throws (the safe start then drops that
 /// one key, `Settings._withoutOneField`).

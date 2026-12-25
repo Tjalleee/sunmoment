@@ -464,8 +464,9 @@ void main() {
     test('a glossary of six words in every language', () {
       for (final l in AppLanguage.values) {
         final g = Strings.of(l).woordenlijst;
-        // P018-3: Dutch and English also explain the app's own words.
-        expect(g, hasLength(switch (l) { AppLanguage.nl => 12, AppLanguage.en => 10, _ => 6 }),
+        // P018-3: Dutch and English also explain the app's own words,
+        // English also "unit" on a bill.
+        expect(g, hasLength(switch (l) { AppLanguage.nl => 12, AppLanguage.en => 11, _ => 6 }),
             reason: l.name);
         for (final (word, meaning) in g) {
           expect(word.trim(), isNotEmpty, reason: l.name);

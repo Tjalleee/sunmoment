@@ -53,7 +53,7 @@ void main() {
     await tester.tap(find.byKey(const ValueKey('auto_kwh_anders')));
     await tester.pumpAndSettle();
     await tester.enterText(find.byKey(const ValueKey('auto_kwh_veld')), '45');
-    await tester.tap(find.byType(TextButton).last);
+    await tester.tap(find.byKey(const ValueKey('auto_kwh_opslaan')));
     await tester.pumpAndSettle();
     expect(got, 45);
   });

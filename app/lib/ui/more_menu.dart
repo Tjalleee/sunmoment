@@ -15,16 +15,19 @@ import '../data/settings.dart';
 import '../l10n/strings.dart';
 import 'content_width.dart';
 import 'setup_fields.dart' show TariffFields, tariffFromFields;
+import 'whole_words.dart';
 import 'why_text.dart' show perKwhText;
-import 'today/tariff_day.dart' show TipCard, sourceForReader;
+import 'today/tariff_day.dart' show TipCard, hasEco4060, sourceForReader;
 import 'app_icon.dart';
 import 'menu_node.dart';
 import 'modal_motion.dart';
+import 'save_or_say.dart';
 
 /// The tips that fit the appliances of [s] (core/tips.dart).
 List<Tip> tipsFor(Settings s) => [
       for (final t in allTips(
-          dryerKwh: s.planContext().runKwh(Appliance.dryer.id)))
+          dryerKwh: s.planContext().runKwh(Appliance.dryer.id),
+          eco4060: hasEco4060(s)))
         if (s.applianceIds.contains(t.appliance)) t,
     ];
 
@@ -166,7 +169,7 @@ class TipsScreen extends StatelessWidget {
                 child: Column(
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
-                    Text(S.tipTekst(t.id), style: theme.textTheme.bodyLarge),
+                    WholeWords(child: Text(S.tipTekst(t.id), style: theme.textTheme.bodyLarge)),
                     if (t.source.isNotEmpty)
                       Text(S.bron(sourceForReader(t.source, settings.country)),
                           style: theme.textTheme.bodySmall
@@ -240,7 +243,7 @@ class _OwnPowerScreenState extends State<OwnPowerScreen> {
           exportCost: cost.text,
           exportCostFixed: _costFixed);
       setState(() {});
-      unawaited(s.save());
+      unawaited(keepOrSay(context, s, 'savings.price'));
       return;
     }
     final t = tariffFromFields(_price.text, _export.text, _cur,
@@ -262,7 +265,7 @@ class _OwnPowerScreenState extends State<OwnPowerScreen> {
             currency: _cur);
     if (s.ownTariff?.isEmpty ?? false) s.ownTariff = null;
     setState(() {});
-    unawaited(s.save());
+    unawaited(keepOrSay(context, s, 'savings.price'));
   }
 
   /// Review 9 #2 (R9B): the same answer as Je besparing: while the

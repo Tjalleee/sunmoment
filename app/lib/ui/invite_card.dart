@@ -17,7 +17,7 @@ import '../sync/household.dart';
 import '../sync/invite.dart';
 import '../sync/phone_name.dart';
 import '../sync/sync.dart';
-import 'announce.dart' show announce;
+import 'announce.dart' show announce, showSaidBar;
 import 'app_icon.dart';
 import 'content_width.dart';
 import 'icon_scale.dart';
@@ -293,12 +293,23 @@ class _InviteCardState extends State<InviteCard> {
 
   Future<void> _copy(InviteHost h) async {
     await copySecretText(h.code.text);
-    if (mounted) announce(context, S.codeGekopieerd);
+    if (!mounted) return;
+    // Group V: seen too, as on the other code of this screen; it was only
+    // spoken.
+    final m = ScaffoldMessenger.maybeOf(context);
+    if (m == null) return announce(context, S.codeGekopieerd);
+    m.removeCurrentSnackBar();
+    showSaidBar(m, S.codeGekopieerd);
   }
 
-  Future<void> _share(InviteHost h) => SystemChannel.share(
-      subject: S.huisBerichtOnderwerp,
-      text: S.uitnodigingBericht('\u2066${h.code.text}\u2069'));
+  Future<void> _share(InviteHost h) async {
+    final shared = await SystemChannel.share(
+        subject: S.huisBerichtOnderwerp,
+        text: S.uitnodigingBericht('\u2066${h.code.text}\u2069'));
+    // Group V: no share sheet: the code on the clipboard, and said so; the
+    // tap did nothing.
+    if (!shared && mounted) await _copy(h);
+  }
 
   @override
   Widget build(BuildContext context) {

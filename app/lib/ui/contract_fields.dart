@@ -23,11 +23,13 @@ import 'place_picker.dart' show menuArrow;
 import 'setup_fields.dart'
     show LabelAbove, QuestionText, UnitSuffix, priceUnitOf, unitLtr, yearlyKwhNumber;
 import 'theme.dart';
+import 'whole_words.dart';
 import 'why_text.dart' show perKwhDigits;
 import 'latin_digits.dart';
 import 'app_icon.dart';
 import 'save_or_say.dart';
 import 'choice_mark.dart';
+import 'while_typing.dart';
 
 /// c5pkg4 (concurrentie p1 step 1a): whether "Laat weten dat je dit
 /// wilt" shows for a place with country code [iso] that has no hourly
@@ -216,8 +218,8 @@ class _PanelsQuestionState extends State<PanelsQuestion> {
         if (w.large)
           Semantics(
             header: true,
-            child: Text(S.panelenVraag,
-                style: Theme.of(context).textTheme.headlineSmall),
+            child: WholeWords(child: Text(S.panelenVraag,
+                style: Theme.of(context).textTheme.headlineSmall)),
           )
         else
           QuestionText(S.panelenVraag),
@@ -473,6 +475,40 @@ class _ContractFieldsState extends State<ContractFields> {
     }
   }
 
+  /// The contract this form last handed on ([_set]).
+  Contract? _sent;
+
+  /// A contract changed elsewhere ("Ongedaan maken") or of another kind:
+  /// the fields say what is stored. The old amounts stayed in view, and
+  /// the next key press stored them again.
+  @override
+  void didUpdateWidget(ContractFields old) {
+    super.didUpdateWidget(old);
+    final c = widget.value;
+    if (!identical(c, old.value) &&
+        (!identical(c, _sent) || c?.kind != old.value?.kind)) {
+      _follow(_price, c?.price);
+      for (final e in _bandPrices.entries) {
+        _follow(e.value, c?.prices[e.key]);
+      }
+      if (!identical(c, _sent)) {
+        for (final p in _pending.values) {
+          p.clear();
+        }
+        _opened.clear();
+        _extraBlock.clear();
+      }
+    }
+    if (widget.onePrice != old.onePrice) _follow(_onePrice, widget.onePrice);
+  }
+
+  /// [field] shows [v]; what the user typed for the same amount stays.
+  void _follow(TextEditingController field, double? v) {
+    final cur = widget.currency;
+    if (cur == null || _perKwhOrPence(field.text, cur) == v) return;
+    field.text = v == null ? '' : S.perKwhInput(v, cur);
+  }
+
   @override
   void dispose() {
     _price.dispose();
@@ -486,7 +522,8 @@ class _ContractFieldsState extends State<ContractFields> {
   Contract get _c =>
       widget.value ?? Contract(kind: ContractKind.unknown, currency: widget.currency);
 
-  void _set(Contract c) => widget.onChanged(c.copyWith(currency: widget.currency));
+  void _set(Contract c) =>
+      widget.onChanged(_sent = c.copyWith(currency: widget.currency));
 
   void _kind(ContractKind k) {
     if (k == _c.kind) return;
@@ -495,10 +532,10 @@ class _ContractFieldsState extends State<ContractFields> {
     // with one price (or "Weet ik niet") the price is the one in
     // [Settings.ownPrice] (Settings._mergeOnePrice).
     if (k == ContractKind.single || k == ContractKind.unknown) {
-      c = c.copyWith(clearPrice: true);
       // Review 3-5: the field says what is stored: a price shown after
-      // switching back would not count.
-      _price.clear();
+      // switching back would not count. It is emptied once the change
+      // holds ([didUpdateWidget]): "Doorgaan?" may still be a no.
+      c = c.copyWith(clearPrice: true);
     }
     // The one preset there is (Spain, Portugal, Wallonia …) at once.
     if (k == ContractKind.timeOfUse && c.preset == null && c.blocks.isEmpty) {
@@ -526,13 +563,21 @@ class _ContractFieldsState extends State<ContractFields> {
         prices: prices, price: one, clearPrice: one == null, currency: cur));
   }
 
-  /// [c] with only the prices of the periods its hours use
-  /// ([contractBands]).
+  /// [c] (other hours chosen) with the prices its fields show: only the
+  /// periods it uses ([contractBands]), and also a price typed for
+  /// another choice before. Looking at a second tariff and back left the
+  /// first one's prices in view, but no longer counted.
   Contract _bandsOnly(Contract c) {
+    final cur = widget.currency;
     final shown = contractBands(c, widget.place);
     return c.copyWith(prices: {
-      for (final e in c.prices.entries)
-        if (shown.contains(e.key)) e.key: e.value,
+      for (final b in shown)
+        if ((cur == null
+                ? null
+                : _perKwhOrPence(_bandPrices[b]!.text, cur)) ??
+            c.prices[b]
+            case final double v)
+          b: v,
     });
   }
 
@@ -617,7 +662,7 @@ class _ContractFieldsState extends State<ContractFields> {
       child: LabelAbove(
         label: label,
         unit: unitLtr('${_unitOf(cur)}/kWh'),
-        child: TextField(
+        child: WhileTyping(builder: (context, typing) => TextField(
         textInputAction: TextInputAction.done,
         // The number pad has no return key on iOS, and Flutter does not
         // close the keyboard on a tap beside a field on phones: do so here.
@@ -638,7 +683,7 @@ class _ContractFieldsState extends State<ContractFields> {
               const BoxConstraints(minWidth: 0, minHeight: 0),
           helperText:
               pence == null ? null : S.geteldAls(S.perKwhInput(pence, cur)),
-          errorText: bad
+          errorText: bad && !(typing && priceBegun(ctrl.text))
               ? (meant != null
                   ? S.tariefBedoelJe(S.perKwhInput(meant, cur))
                   : S.tariefFout)
@@ -652,7 +697,7 @@ class _ContractFieldsState extends State<ContractFields> {
             _prices();
           }
         },
-      ),
+      )),
       ),
     );
   }
@@ -723,18 +768,33 @@ class _ContractFieldsState extends State<ContractFields> {
   bool _isOpen(Contract c, _Own w) =>
       w.of(c).isNotEmpty || _opened.contains(w);
 
+  /// The hours (and months) a switch took away, while this form is open:
+  /// a tap by mistake on "Eigen uren in het weekend" wiped up to six
+  /// blocks of two menus each. Switched on again, they are back.
+  final _kept = <_Own, (List<HourBlock>, List<int>)>{};
+
+  void _keep(_Own w) {
+    if (w.of(_c).isNotEmpty) _kept[w] = (w.of(_c), _c.seasonMonths);
+  }
+
   /// Switches the weekend's or the season's own hours on or off; off
-  /// forgets them (and the season's months).
+  /// takes them out of the contract (and the season's months).
   void _open(_Own w, bool on) {
     setState(() {
       on ? _opened.add(w) : _opened.remove(w);
       _pending[w]!.clear();
       _extraBlock.remove(w);
     });
-    if (!on) {
-      final c = w.put(_c, const []);
-      _set(w == _Own.season ? c.copyWith(seasonMonths: const []) : c);
+    if (on) {
+      final kept = _kept[w];
+      if (kept == null || w.of(_c).isNotEmpty) return;
+      final c = w.put(_c, kept.$1);
+      _set(w == _Own.season ? c.copyWith(seasonMonths: kept.$2) : c);
+      return;
     }
+    _keep(w);
+    final c = w.put(_c, const []);
+    _set(w == _Own.season ? c.copyWith(seasonMonths: const []) : c);
   }
 
   /// "Nog een goedkoop blok" under the rows of [w].
@@ -957,7 +1017,7 @@ class _ContractFieldsState extends State<ContractFields> {
               // 2026: two with the same name (the Dutch "Dubbeltarief" of
               // 23–7 and of 21–7) get their cheap hours in the title.
               label: _sameName(presets, p)
-                  ? '${S.tariefNaam(p.id, p.name)} (${clockTexts(p.cheapHoursOn(null))})'
+                  ? '${S.tariefNaam(p.id, p.name)} (${keepRanges(clockTexts(p.cheapHoursOn(null)))})'
                   : S.tariefNaam(p.id, p.name),
               subtitle: [
                 presetSummary(p),
@@ -979,7 +1039,9 @@ class _ContractFieldsState extends State<ContractFields> {
               selected: ownHours && (c.blocks.isNotEmpty || _ownChosen),
               onTap: () => setState(() {
                 _ownChosen = true;
-                if (c.preset != null) _set(c.copyWith(clearPreset: true));
+                if (c.preset != null) {
+                  _set(_bandsOnly(c.copyWith(clearPreset: true)));
+                }
               }),
             ),
           if (presets.isEmpty || (ownHours && (c.blocks.isNotEmpty || _ownChosen))) ...[
@@ -990,7 +1052,7 @@ class _ContractFieldsState extends State<ContractFields> {
             SunSwitchTile(
               key: const ValueKey('weekend_goedkoop'),
               contentPadding: EdgeInsets.zero,
-              title: Text(S.weekendGoedkoop),
+              title: WholeWords(child: Text(S.weekendGoedkoop)),
               // Saturday and Sunday: where the weekend is Friday and
               // Saturday, "weekend" alone would not say which days.
               // u2price (D26): the country's weekend ([weekendDaysFor]).
@@ -998,10 +1060,14 @@ class _ContractFieldsState extends State<ContractFields> {
               value: c.weekendCheap,
               onChanged: (v) {
                 // A weekend cheap all day has no own hours of its own.
-                if (v) setState(() => _opened.remove(_Own.weekend));
+                if (v) {
+                  _keep(_Own.weekend);
+                  setState(() => _opened.remove(_Own.weekend));
+                }
                 _set(c.copyWith(
                     weekendCheap: v,
-                    weekendBlocks: v ? const [] : null,
+                    weekendBlocks:
+                        v ? const [] : _kept[_Own.weekend]?.$1,
                     clearPreset: true));
               },
             ),
@@ -1213,9 +1279,9 @@ class _ContractFieldsState extends State<ContractFields> {
             if (!(preset?.id.startsWith('au_') ?? false)) ...[
               Padding(
                 padding: const EdgeInsets.only(top: 12),
-                child: Text(S.prijsEenVergelijk,
+                child: WholeWords(child: Text(S.prijsEenVergelijk,
                     key: const ValueKey('prijs_een_vergelijk_vraag'),
-                    style: note),
+                    style: note)),
               ),
               _priceField(_price, S.prijsPerKwh, 'prijs_een_vergelijk'),
             ],
@@ -1481,7 +1547,7 @@ class _AllInFormulaScreenState extends State<AllInFormulaScreen> {
       child: LabelAbove(
         label: label,
         unit: percent ? '%' : unitLtr('${_unitOf(cur)}/kWh'),
-        child: TextField(
+        child: WhileTyping(builder: (context, typing) => TextField(
           textInputAction: TextInputAction.done,
           // The number pad has no return key on iOS, and Flutter does not
           // close the keyboard on a tap beside a field on phones: do so here.
@@ -1495,12 +1561,11 @@ class _AllInFormulaScreenState extends State<AllInFormulaScreen> {
             helperText: !bad && meant != null
                 ? S.tariefBedoelJe(S.perKwhInput(meant, cur))
                 : null,
-            helperMaxLines: 12,
             suffixIcon:
                 UnitSuffix(percent ? '%' : unitLtr('${_unitOf(cur)}/kWh')),
             suffixIconConstraints:
                 const BoxConstraints(minWidth: 0, minHeight: 0),
-            errorText: !bad
+            errorText: !bad || typing && !percent && priceBegun(c.text)
                 ? null
                 : percent
                     ? S.btwFout
@@ -1509,7 +1574,7 @@ class _AllInFormulaScreenState extends State<AllInFormulaScreen> {
                         : S.tariefFout),
           ),
           onChanged: (_) => _changed(),
-        ),
+        )),
       ),
     );
   }
@@ -1670,7 +1735,6 @@ class _ExportedKwhFieldState extends State<ExportedKwhField> {
           // Said in words, not only a red line: the same rule (a whole
           // number) as the yearly kWh field, so its sentence.
           errorText: error,
-          errorMaxLines: 3,
         ),
         onChanged: (_) => _changed(),
       ),

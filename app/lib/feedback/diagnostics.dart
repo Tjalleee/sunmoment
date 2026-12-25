@@ -5,7 +5,7 @@ import '../core/place_clock.dart';
 
 import '../background/notifications.dart';
 import '../background/scheduler/message_policy.dart'
-    show cheapNowOn, messagesOn;
+    show cheapNowOn, dailyMessagesSilent, messagesOn;
 import '../config.dart' show forceStopHintEnabled;
 import '../data/access.dart';
 import '../data/forecast_cache.dart';
@@ -54,6 +54,9 @@ class Diagnostics {
   final bool? morningChannelOn;
   final bool? batteryUnrestricted;
   final bool morningScheduled;
+
+  /// Whether any daily message waits ([Notifications.isDailyScheduled]).
+  final bool dailyScheduled;
   final DateTime? lastForecastUtc;
   final DateTime? lastBackgroundRunUtc;
 
@@ -80,6 +83,7 @@ class Diagnostics {
     this.morningChannelOn,
     required this.batteryUnrestricted,
     required this.morningScheduled,
+    bool? dailyScheduled,
     required this.lastForecastUtc,
     required this.lastBackgroundRunUtc,
     this.unlocked,
@@ -87,7 +91,7 @@ class Diagnostics {
     this.errorCounts = const {},
     this.morningDays = const {},
     this.morningPendingDay,
-  });
+  }) : dailyScheduled = dailyScheduled ?? morningScheduled;
 }
 
 /// Group J (v2): how long one question to the phone (a platform channel)
@@ -121,6 +125,7 @@ Future<Diagnostics> collectDiagnostics() async {
   final batteryF =
       phoneFact<bool?>(SystemChannel.batteryUnrestricted(), null);
   final scheduledF = phoneFact(Notifications.isMorningScheduled(), false);
+  final dailyF = phoneFact(Notifications.isDailyScheduled(), false);
   final pendingDayF =
       phoneFact<String?>(Notifications.pendingMorningDay(), null);
   final (cache, lastRun, access, errors, counts, mornings) = await (
@@ -131,12 +136,14 @@ Future<Diagnostics> collectDiagnostics() async {
     errorCounts(),
     MorningWhyLog.load(),
   ).wait;
-  final (app, allowed, channelOn, battery, scheduled, pendingDay) = await (
+  final (app, allowed, channelOn, battery, scheduled, daily, pendingDay) =
+      await (
     appF,
     allowedF,
     channelOnF,
     batteryF,
     scheduledF,
+    dailyF,
     pendingDayF,
   ).wait;
   return Diagnostics(
@@ -147,6 +154,7 @@ Future<Diagnostics> collectDiagnostics() async {
     morningChannelOn: channelOn,
     batteryUnrestricted: battery,
     morningScheduled: scheduled,
+    dailyScheduled: daily,
     lastForecastUtc: cache?.fetchedUtc,
     lastBackgroundRunUtc: lastRun == null
         ? null
@@ -296,7 +304,10 @@ List<CheckItem> notificationCheck(Diagnostics d, {required DateTime nowUtc}) {
         ok: d.batteryUnrestricted!,
         text: S.checkBatterij(d.batteryUnrestricted!),
       ),
-    (ok: d.morningScheduled, text: _plannedText(d)),
+    (
+      ok: _morningOnly(d) ? d.morningScheduled : d.dailyScheduled,
+      text: _plannedText(d)
+    ),
     (
       ok: runRecent,
       text: run == null
@@ -327,18 +338,40 @@ List<CheckItem> notificationChecklist(Diagnostics d,
   ];
 }
 
+/// Whether the morning message is the daily message: on, and not "Op het
+/// moment zelf" (then the start message, or "Nu goedkoop", is).
+bool _morningOnly(Diagnostics d) {
+  final s = d.settings;
+  if (s == null) return true;
+  if (s.notifyWhen == NotifyWhen.moment) return false;
+  return s.morningNotification || !messagesOn(s);
+}
+
 /// Whether the next morning notification is ready, and if not, the reason
 /// when the app knows it: switched off, or the phone in another time zone
 /// than the panels. Otherwise the usual reasons (little sun, not one of
 /// the sunniest days).
+///
+/// With another moment than the morning ([_morningOnly]) the line is about
+/// the next message of any kind: "no morning message" was no news there,
+/// also while the evening or start message waited.
 String _plannedText(Diagnostics d) {
-  if (d.morningScheduled) return S.checkGepland(true);
-  if (d.settings?.morningNotification == false) return S.checkGeplandUit;
+  final s = d.settings;
+  final morningOnly = _morningOnly(d);
+  if (morningOnly ? d.morningScheduled : d.dailyScheduled) {
+    return morningOnly ? S.checkGepland(true) : S.checkMeldingKlaar;
+  }
+  // No daily message is sent at all here, whatever the switches say.
+  if (s != null && dailyMessagesSilent(s) && !cheapNowOn(s)) {
+    return S.meldingenGeenTijd;
+  }
+  if (s != null && !messagesOn(s)) return S.checkGeplandUit;
   if (!(d.settings == null
       ? phoneInPlaceZone()
       : messagesOnHomeClock(d.settings!))) {
     return S.checkGeplandTijdzone;
   }
+  if (!morningOnly) return S.checkMeldingGeen;
   // Without panels the message follows the cheap hours, not the sun.
   if (d.settings?.hasPanels == false) return S.checkGeplandGeenPanelen;
   return S.checkGepland(false);
@@ -378,6 +411,11 @@ String _plannedText(Diagnostics d) {
       !s.eveningNotification &&
       !cheapNowOn(s)) {
     return (text: S.checkGeplandUit, fix: null, battery: false);
+  }
+  // The time does not matter for the bill: no message is sent, so neither
+  // the phone nor battery saving is the reason.
+  if (s != null && dailyMessagesSilent(s) && !cheapNowOn(s)) {
+    return (text: S.meldingenGeenTijd, fix: null, battery: false);
   }
   if (d.notificationsAllowed == false) {
     return (

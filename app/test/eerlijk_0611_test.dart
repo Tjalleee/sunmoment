@@ -281,8 +281,15 @@ void main() {
             expect({for (final r in neu.runs) r.appliance.id},
                 containsAll({for (final r in old.runs) r.appliance.id}));
             final sp = power(s, steps);
-            double covered(DayPlan p) => p.runs.fold(0.0,
-                (a, r) => a + refitCoveredKwh(r.appliance, r.startUtc, sp));
+            // Runs that overlap share the same sun, as the planner counts.
+            double covered(DayPlan p) => p.runs.fold(
+                0.0,
+                (a, r) =>
+                    a +
+                    sunShareAfter(r.appliance, r.startUtc, sp,
+                            earlierRuns(p.runs, r.appliance.id, r.startUtc),
+                            refit: true) *
+                        planRunKwh(r.appliance));
             expect(covered(neu), greaterThanOrEqualTo(covered(old) - 1e-9));
             for (final r in neu.runs) {
               expect(r.startUtc.isBefore(neu.windowEndUtc!), isTrue);

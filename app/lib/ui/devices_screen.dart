@@ -61,6 +61,7 @@ import 'content_width.dart';
 import 'icon_scale.dart' show scaledIconSize;
 import 'settings/settings_group.dart';
 import 'today/banners.dart' show seenLabel;
+import 'theme.dart' show startEdgeLink;
 import 'whole_words.dart';
 import 'app_icon.dart';
 import 'smart_plug_screen.dart';
@@ -698,6 +699,38 @@ String? deviceFaultText(DeviceBrand b, DeviceException e) {
         ? null
         : S.amKoppelTasmotaPad(e.paths.take(6).join(', '));
   }
+  // Group V: the HTTP status a reader passed on. 401 and 403: the device
+  // wants a login this brand's steps do not know of. 429, 5xx: the device
+  // is there and answers, but not now.
+  final status = int.tryParse(
+      RegExp(r'^(?:status|realtime|meter|login) (\d{3})$')
+              .firstMatch(detail)
+              ?.group(1) ??
+          '');
+  if (e.fault == DeviceFault.unknownAnswer && status != null) {
+    if (status == 401 || status == 403) return S.amKoppelWachtwoordGevraagd;
+    if (status == 429 || status >= 500) return S.vKoppelDruk;
+  }
+  // Group V: Modbus exceptions 5 (Acknowledge) and 6 (Server Device
+  // Busy): the device asks to come back later (Modbus Application Protocol
+  // v1.1b3 §7).
+  if (e.fault == DeviceFault.unknownAnswer &&
+      const {'modbus exception 5', 'modbus exception 6'}.contains(detail)) {
+    return S.vKoppelDruk;
+  }
+  // Group V: the FRITZ!Box says itself what is wrong: logins blocked for a
+  // while, the reader head on the meter, or no reader head at all.
+  if (b == DeviceBrand.fritz) {
+    if (detail.startsWith('blocked')) return S.koppelFritzGeblokkeerd;
+    if (detail == 'meter: scatteredLight') return S.koppelFritzStrooilicht;
+    if (detail.startsWith('meter: ') || detail.startsWith('state ')) {
+      return S.koppelFritzGeenWaarden;
+    }
+    if (const {'no FSE250', 'not connected', 'no feed-in unit'}
+        .contains(detail)) {
+      return S.vKoppelFritzGeenMeter;
+    }
+  }
   switch (e.fault) {
     // A password the app does not log in with. Shelly's, IoTaWatt's and
     // YouLess's steps say it themselves.
@@ -746,6 +779,25 @@ String? deviceFaultText(DeviceBrand b, DeviceException e) {
                     b == DeviceBrand.ecoTracker) &&
                 detail == 'stale'):
       return S.amKoppelGeenMeterData;
+    // Group V: a device that answers without a value of now: BLUETTI's
+    // meter register says "offline", a Neurio sample is minutes old, Home
+    // Assistant's sensors are "unavailable" (just after a restart).
+    case DeviceFault.unknownAnswer
+        when (b == DeviceBrand.bluettiMeter && detail == 'meter offline') ||
+            (b == DeviceBrand.shelly && detail == 'meter fault') ||
+            (b == DeviceBrand.neurio && detail == 'stale') ||
+            (b == DeviceBrand.homeAssistant && detail == 'no values'):
+      return S.vKoppelGeenVerseMeting;
+    // Group V: the address of another unit than the main one.
+    case DeviceFault.unknownAnswer
+        when b == DeviceBrand.ecoflow && detail == 'not master':
+      return S.vKoppelEcoflowHoofd;
+    // Group V: a WARP without a meter has no power to read; its steps say
+    // so.
+    case DeviceFault.unknownAnswer
+        when b == DeviceBrand.warp &&
+            (detail == 'meter 404' || detail == 'no power'):
+      return S.koppelStapWarp;
     // Home Assistant without grid, panels or battery in its Energy
     // dashboard.
     case DeviceFault.unknownAnswer
@@ -767,6 +819,36 @@ String? deviceFaultText(DeviceBrand b, DeviceException e) {
       return null;
   }
 }
+
+/// Group V: the words for a fault of the maker's own server
+/// ([deviceProtocolCloud]), for the test and for the card; null: the
+/// general text.
+String? deviceCloudFaultText(String maker, DeviceException e) {
+  final detail = e.detail ?? '';
+  // The key works, the account has no system (Verbeteringen A18).
+  if (e.fault == DeviceFault.unknownAnswer &&
+      const {'no device', 'no site', 'no system'}.contains(detail)) {
+    return S.koppelCloudLeeg(maker);
+  }
+  // "Come back later" (HTTP 429): the server is there, and so is the
+  // internet.
+  if (e.fault == DeviceFault.unreachable && detail == 'busy') {
+    return S.vKoppelCloudDruk(maker);
+  }
+  if (e.fault == DeviceFault.unknownAnswer &&
+      RegExp(r'^status 5\d\d$').hasMatch(detail)) {
+    return S.vKoppelCloudStoring(maker);
+  }
+  return null;
+}
+
+/// Group V: whether a linked inverter at [lat], [lon] may be asleep at
+/// [nowUtc]: the sun is down (many inverters answer only by day).
+bool deviceMayBeAsleep(
+        DeviceBrand b, DateTime nowUtc, double lat, double lon) =>
+    b.group == DeviceKind.inverter &&
+    !b.cloud &&
+    solarPosition(nowUtc, lat, lon).zenithDeg > 90;
 
 String deviceSuccessText(LiveReading r, DeviceBrand brand) {
   String kw(double w) => S.decimal(w / 1000, digits: 1);
@@ -1733,6 +1815,7 @@ class _DevicesScreenState extends State<DevicesScreen> {
       final now = _now().toUtc();
       _live.lastSeen[d.linkKey] = now;
       _live.lastFault.remove(d.linkKey);
+      _live.lastFaultDetail.remove(d.linkKey);
       ok = true;
       message = deviceSuccessText(got, _brand!);
       // Group T: a reading the device itself dates minutes back: Today
@@ -1794,8 +1877,7 @@ class _DevicesScreenState extends State<DevicesScreen> {
   String _fault(DeviceException e) {
     final b = _brand!;
     // An inverter in the dark: many sleep until the sun is up.
-    final night = b.group == DeviceKind.inverter &&
-        solarPosition(_now().toUtc(), s.lat, s.lon).zenithDeg > 90;
+    final night = deviceMayBeAsleep(b, _now().toUtc(), s.lat, s.lon);
     String withNight(String m) => night ? '$m${S.zinTussen}${S.koppelNacht}' : m;
     if (e is HomeWizardCertException) return S.koppelCertFout;
     // KOPPEL-H2: another certificate than the pinned one (lan_tls.dart).
@@ -1810,6 +1892,7 @@ class _DevicesScreenState extends State<DevicesScreen> {
     }
     // KOPPEL-CLOUD: the maker's server, not the home network.
     if (b.cloud) {
+      if (deviceCloudFaultText(b.makerName, e) case final t?) return t;
       return switch (e.fault) {
         // Verbeteringen A19: a key from the other Fox ESS server.
         DeviceFault.expired => b == DeviceBrand.foxEssCloud
@@ -1817,11 +1900,6 @@ class _DevicesScreenState extends State<DevicesScreen> {
                 '${S.koppelFoxServerNakijken}'
             : S.koppelCloudSleutelWeg(b.makerName),
         DeviceFault.secretUnreadable => S.koppelSleutelNietGelezen,
-        // Verbeteringen A18: the key works, the account has no system.
-        DeviceFault.unknownAnswer
-            when const {'no device', 'no site', 'no system'}
-                .contains(e.detail) =>
-          S.koppelCloudLeeg(b.makerName),
         DeviceFault.unknownAnswer => S.koppelOnbekend,
         _ => S.koppelCloudNietBereikbaar,
       };
@@ -1857,10 +1935,7 @@ class _DevicesScreenState extends State<DevicesScreen> {
       // the password stays on.
       DeviceFault.apiOff => b == DeviceBrand.shelly && e.detail == 'login'
           ? _steps(b)
-          // Verbeteringen B7: the box blocks logins after a wrong one.
-          : b == DeviceBrand.fritz && (e.detail ?? '').startsWith('blocked')
-              ? S.koppelFritzGeblokkeerd
-              : '${S.koppelApiUit}${S.zinTussen}${_steps(b)}',
+          : '${S.koppelApiUit}${S.zinTussen}${_steps(b)}',
       // Verbeteringen B7: a stored password or token the device refuses;
       // "press the button again" is HomeWizard's way only.
       DeviceFault.expired => b.secretKind == DeviceSecretKind.none
@@ -2018,7 +2093,6 @@ class _DevicesScreenState extends State<DevicesScreen> {
           decoration: InputDecoration(
               labelText: label,
               helperText: helper,
-              helperMaxLines: 6,
               suffixIcon: hide
                   ? IconButton(
                       key: ValueKey('${key}_toon'),
@@ -2175,12 +2249,15 @@ class _DevicesScreenState extends State<DevicesScreen> {
       }
       _live.lastSeen.remove(o.linkKey);
       _live.lastFault.remove(o.linkKey);
+      _live.lastFaultDetail.remove(o.linkKey);
     }
     widget.edit(() => s.devices = s.devices.withDevice(d));
     _pendingSecret = null; // KOPPEL-3: the token now belongs to the link
     _restoreSecret = null; // Verbeteringen A3: the new key is the link's now
     _live.start(s.devices,
-        batteryKwh: s.homeBatterySpec?.capacityKwh, panelKwp: s.totalKwp);
+        batteryKwh: s.homeBatterySpec?.capacityKwh, panelKwp: s.totalKwp,
+        place: (s.lat, s.lon),
+        exportLimitW: s.exportLimitW);
     setState(() {
       _brand = null;
       _tested = null;
@@ -2262,6 +2339,17 @@ class _DevicesScreenState extends State<DevicesScreen> {
   }
 
   /// Unlinking wipes the key: ask first.
+  /// "Ontkoppel" of a linked device: at the end of its row, or
+  /// ([atStart]) under its text.
+  Widget _unlinkButton(DeviceConfig d, String id, bool readOnly,
+          {bool atStart = false}) =>
+      TextButton(
+        key: ValueKey('ontkoppel_$id'),
+        style: atStart ? startEdgeLink() : null,
+        onPressed: readOnly ? null : () => _confirmUnlink(d),
+        child: Text(S.koppelOntkoppel),
+      );
+
   Future<void> _confirmUnlink(DeviceConfig d) async {
     final go = await showDialog<bool>(
       context: context,
@@ -2270,7 +2358,7 @@ class _DevicesScreenState extends State<DevicesScreen> {
         scrollable: true,
         key: const ValueKey('ontkoppel_vraag'),
         // Verbeteringen A22: the question mark of each language.
-        title: Text(S.koppelOntkoppelVraag),
+        title: WholeWords(child: Text(S.koppelOntkoppelVraag)),
         // Verbeteringen A23: what unlinking does.
         content: Text('${_cardTitle(d)}\n\n${_hasKey(d) ? S.koppelOntkoppelUitleg : S.koppelOntkoppelUitlegZonderSleutel}'),
         actions: [
@@ -2323,6 +2411,7 @@ class _DevicesScreenState extends State<DevicesScreen> {
       }
       _live.lastSeen.remove(o.linkKey);
       _live.lastFault.remove(o.linkKey);
+      _live.lastFaultDetail.remove(o.linkKey);
     }
     // Group T: the open test of this very device closes with it, so
     // leaving does not ask to save the link just removed.
@@ -2336,7 +2425,9 @@ class _DevicesScreenState extends State<DevicesScreen> {
     // Restart reading the devices that are still linked.
     _live.reading.value = null;
     _live.start(s.devices,
-        batteryKwh: s.homeBatterySpec?.capacityKwh, panelKwp: s.totalKwp);
+        batteryKwh: s.homeBatterySpec?.capacityKwh, panelKwp: s.totalKwp,
+        place: (s.lat, s.lon),
+        exportLimitW: s.exportLimitW);
     if (!mounted) return;
     setState(() {
       if (closeOpen) {
@@ -2391,13 +2482,23 @@ class _DevicesScreenState extends State<DevicesScreen> {
 
   /// Verbeteringen A29: why a linked device did not answer the last time.
   static String? _faultLine(DeviceConfig d, DeviceFault? f,
-      {bool othersAnswer = false, bool keyMissing = false, String? detail}) {
+      {bool othersAnswer = false,
+      bool keyMissing = false,
+      bool asleep = false,
+      String? detail}) {
     // Group T (round 4): no key on this phone at all (a move without the
     // keys): ask for it; nothing was refused.
     if (f == DeviceFault.expired && keyMissing) return S.koppelSleutelNodig;
     if (deviceProtocolCloud(d.protocol)) {
+      // Group V: what the server said, as the test says it.
+      if (f != null) {
+        final t = deviceCloudFaultText(
+            deviceMakerName(d), DeviceException(f, detail));
+        if (t != null) return t;
+      }
       return switch (f) {
         null => null,
+        DeviceFault.unknownAnswer => S.vKoppelKaartOnbekend,
         DeviceFault.expired => S.koppelCloudSleutelWeg(deviceMakerName(d)),
         DeviceFault.secretUnreadable => S.koppelSleutelNietGelezen,
         _ => S.koppelCloudNietBereikbaar,
@@ -2417,10 +2518,27 @@ class _DevicesScreenState extends State<DevicesScreen> {
             S.amKoppelBezet,
             S.amKoppelGeenMeterData,
             S.amKoppelMeterPin,
+            S.koppelFritzGeblokkeerd,
+            S.koppelFritzStrooilicht,
+            S.koppelFritzGeenWaarden,
+            S.vKoppelFritzGeenMeter,
+            S.vKoppelDruk,
+            S.vKoppelGeenVerseMeting,
+            S.vKoppelEcoflowHoofd,
           }.contains(t)) {
         return t;
       }
     }
+    // Group V: another certificate than the first time: as the test says
+    // (link it again), not "an answer the app does not know".
+    if (f == DeviceFault.unknownAnswer &&
+        detail == 'certificate' &&
+        const {DeviceProtocol.sunStrongPvs, DeviceProtocol.boschK40}
+            .contains(d.protocol)) {
+      return S.koppelCertAnders;
+    }
+    String withNight(String m) =>
+        asleep ? '$m${S.zinTussen}${S.koppelNacht}' : m;
     return switch (f) {
       null => null,
       // Verbeteringen B7: only HomeWizard has a button for a new key;
@@ -2431,11 +2549,15 @@ class _DevicesScreenState extends State<DevicesScreen> {
           : S.koppelLoginFout,
       // Group T (round 4): another device in the home network answered
       // just now, so "are you at home?" is not the question.
-      DeviceFault.unreachable =>
-        othersAnswer ? S.tKoppelAnderAntwoordt : S.koppelNietBereikbaar,
+      // Group V: an inverter after dark is mostly asleep; "is it on, did
+      // the address change?" sent people looking every evening.
+      DeviceFault.unreachable => othersAnswer
+          ? (asleep ? S.koppelNacht : S.tKoppelAnderAntwoordt)
+          : withNight(S.koppelNietBereikbaar),
       DeviceFault.apiOff => S.koppelApiUit,
-      DeviceFault.refused => S.koppelPoortDicht,
-      DeviceFault.unknownAnswer => S.koppelOnbekend,
+      DeviceFault.refused => withNight(S.koppelPoortDicht),
+      // Group V: nothing stands "below" a card; a tap tests it again.
+      DeviceFault.unknownAnswer => S.vKoppelKaartOnbekend,
       DeviceFault.secretUnreadable => S.koppelSleutelNietGelezen,
       DeviceFault.notPrivate => S.koppelGeenThuisAdres,
     };
@@ -2517,6 +2639,9 @@ class _DevicesScreenState extends State<DevicesScreen> {
             ? '${d.host}_${d.protocol?.code}'
             : d.host;
     // Verbeteringen A26: a good test is not left behind without asking.
+    // Beside a large "Ontkoppel" the name and the state got one letter per
+    // line: then the button stands under them.
+    final unlinkBelow = MediaQuery.textScalerOf(context).scale(14) > 14 * 1.3;
     return PopScope(
       canPop: !(_ok && _brand != null && !readOnly),
       onPopInvokedWithResult: (didPop, _) {
@@ -2557,8 +2682,11 @@ class _DevicesScreenState extends State<DevicesScreen> {
                   child: ListTile(
                   key: ValueKey('gekoppeld_${cardId(d)}'),
                   leading: const AppIcon(Icons.electric_meter_outlined),
-                  title: Text(_cardTitle(d)),
-                  subtitle: Text([
+                  title: WholeWords(child: Text(_cardTitle(d))),
+                  subtitle: Column(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: [
+                  WholeWords(child: Text([
                     // Verbeteringen A32: a link that came with a phone move
                     // and that an iPhone does not read.
                     if (!deviceWorksOnThisPhone(d))
@@ -2583,18 +2711,22 @@ class _DevicesScreenState extends State<DevicesScreen> {
                         othersAnswer: deviceOthersAnswer(
                             d, linked, _live.lastSeen, _now().toUtc()),
                         keyMissing: _live.keyMissing.contains(d.linkKey),
+                        asleep: DeviceBrand.values.any((b) =>
+                            b.key == deviceBrandKey(d) &&
+                            b.protocol == d.protocol &&
+                            deviceMayBeAsleep(
+                                b, _now().toUtc(), s.lat, s.lon)),
                         detail: _live.lastFaultDetail[d.linkKey]),
                     ],
-                  ].join('\n')),
+                  ].join('\n'))),
+                  if (unlinkBelow) _unlinkButton(d, cardId(d), readOnly, atStart: true),
+                  ]),
                   // Verbeteringen A30: tap to test it again.
                   onTap: readOnly || !deviceBrandAllowed(d)
                       ? null
                       : () => _retest(d),
-                  trailing: TextButton(
-                    key: ValueKey('ontkoppel_${cardId(d)}'),
-                    onPressed: readOnly ? null : () => _confirmUnlink(d),
-                    child: Text(S.koppelOntkoppel),
-                  ),
+                  trailing:
+                      unlinkBelow ? null : _unlinkButton(d, cardId(d), readOnly),
                 ),
                 ),
               ),
@@ -2869,7 +3001,9 @@ class _DevicesScreenState extends State<DevicesScreen> {
                 if (deviceWhy(p) case (final title, final body))
                   Theme(
                     data: theme.copyWith(dividerColor: Colors.transparent),
-                    child: ExpansionTile(
+                    child: FoldInView(
+              builder: (opened) => ExpansionTile(
+                onExpansionChanged: opened,
                       key: const ValueKey('koppel_waarom'),
                       tilePadding: EdgeInsets.zero,
                       childrenPadding: const EdgeInsets.only(bottom: 8),
@@ -2882,7 +3016,7 @@ class _DevicesScreenState extends State<DevicesScreen> {
                             key: const ValueKey('koppel_waarom_tekst'),
                             style: theme.textTheme.bodyMedium),
                       ],
-                    ),
+                    )),
                   ),
                 // KOPPEL-FLOW: what to have ready before "Test".
                 if (p.secretKind.needed)
@@ -2936,7 +3070,6 @@ class _DevicesScreenState extends State<DevicesScreen> {
                   decoration: InputDecoration(
                     labelText: S.koppelIpAdres,
                     helperText: S.koppelIpHulp,
-                    helperMaxLines: 12,
                   ),
                   onChanged: (_) => setState(_changed),
                 ),

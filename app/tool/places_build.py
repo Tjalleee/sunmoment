@@ -13,12 +13,15 @@ Sources (both CC BY 4.0, GeoNames, https://www.geonames.org):
   - https://download.geonames.org/export/dump/admin1CodesASCII.txt
   - https://download.geonames.org/export/dump/admin2Codes.txt
   - https://download.geonames.org/export/zip/NL.zip (NL 4-digit postcodes)
+  - https://download.geonames.org/export/dump/alternateNamesV2.zip (names
+    in the languages of the country, only for searching)
 Downloads go to the scratchpad (DORP_RAW or the default below), never into
 the repo. Outputs (new files only):
   assets/places_villages.tsv  name, lat, lon, cc, admin1 name, region,
                               plain-letters name ('' when equal to name),
                               district (only when a namesake in the same
-                              province needs it, else '')
+                              province needs it, else ''), and only where
+                              there are any: other names joined by "|"
   assets/postcodes_nl.tsv     pc4, lat, lon (0.01 degree), place name
 Left out (the country's facts and amounts do not apply there, see the
 comment above placesFr in lib/data/places.dart and test/places_test.dart):
@@ -279,11 +282,12 @@ def postcode_places(rows, names=()):
 # every populated place with at least NNN inhabitants or the seat of an
 # admin division. Output (a new file): assets/places_world_villages.tsv
 #   name, lat, lon (0.01 degree), cc, IANA time zone, plain-letters name
-#   ('' when not needed), province (GeoNames admin1 name or '')
+#   ('' when not needed), province (GeoNames admin1 name or ''), and,
+#   only where there are any, other search names joined by "|"
 # Rules (each keeps an app lookup by name right):
 #   - only countries the app knows (lib/data/world_countries.dart), not
 #     the ten detailed ones;
-#   - left out: city districts and historical, abandoned, destroyed or
+#   - left out: city districts under DISTRICT_MIN and historical, abandoned, destroyed or
 #     religious places (as above), and STLMT (Israeli settlements; a
 #     political choice for the owner, see the research doc);
 #   - US, CA, AU: the name gets ", <state>" ("Ansonia, CT"): the savings
@@ -302,7 +306,7 @@ def postcode_places(rows, names=()):
 #   - a village more than WORLD_MAX_KM from every world town of its
 #     country is left out (a GeoNames slip, or a part far overseas whose
 #     rules the app does not know).
-WORLD_SKIP_CODES = ('PPLX', 'PPLH', 'PPLQ', 'PPLW', 'PPLCH', 'STLMT')
+WORLD_SKIP_CODES = ('PPLH', 'PPLQ', 'PPLW', 'PPLCH', 'STLMT')
 WORLD_MAX_KM = 1500.0
 WORLD_TOWN_KM = 20.0
 STATE_SUFFIX = ('US', 'CA', 'AU')
@@ -372,8 +376,121 @@ def state_code(cc, a1, a1name, region_codes, names_by_cc):
     return code if code and cc + '-' + code in region_codes else None
 
 
+# Search names (25 December 2026): the names a town has in the languages
+# of its own country, so "横浜", "Καλλιθέα", "Київ", "القاهرة", "Uccle" and
+# "Ukkel" all find their town (docs of the source: GeoNames
+# alternateNamesV2.zip, CC BY 4.0). Only for searching.
+OWN_LANGS = {
+    'AE': 'ar', 'AF': 'fa ps', 'AL': 'sq', 'AM': 'hy', 'AZ': 'az ru',
+    'BA': 'bs sr hr', 'BD': 'bn', 'BE': 'nl fr de', 'BG': 'bg',
+    'BH': 'ar', 'BY': 'be ru', 'CH': 'de fr it rm', 'CN': 'zh',
+    'CY': 'el tr en', 'CZ': 'cs', 'DZ': 'ar fr', 'EE': 'et ru',
+    'EG': 'ar en', 'ER': 'ti', 'ES': 'es ca gl eu', 'ET': 'am en',
+    'FI': 'fi sv', 'GB': 'cy gd ga', 'GE': 'ka', 'GR': 'el en',
+    'HK': 'zh en', 'HR': 'hr it', 'HU': 'hu', 'IE': 'ga en', 'IL': 'he ar en',
+    'IQ': 'ar ku', 'IR': 'fa', 'IT': 'it de fr sl', 'JO': 'ar', 'JP': 'ja',
+    'KG': 'ky ru', 'KH': 'km', 'KP': 'ko', 'KR': 'ko en', 'KW': 'ar',
+    'KZ': 'kk ru', 'LA': 'lo', 'LB': 'ar', 'LI': 'de', 'LK': 'si ta en',
+    'LT': 'lt pl', 'LU': 'fr de lb', 'LV': 'lv ru', 'LY': 'ar',
+    'MA': 'ar fr', 'MD': 'ro ru', 'ME': 'sr', 'MK': 'mk sq', 'MM': 'my',
+    'MN': 'mn', 'MO': 'zh pt', 'MR': 'ar', 'MT': 'mt en', 'MY': 'ms en zh',
+    'NL': 'nl fy', 'NO': 'no nb nn se', 'NP': 'ne', 'NZ': 'en mi',
+    'OM': 'ar', 'PH': 'en tl fil', 'PK': 'ur', 'PL': 'pl', 'PS': 'ar he en',
+    'PT': 'pt', 'QA': 'ar', 'RO': 'ro hu de', 'RS': 'sr hu', 'RU': 'ru',
+    'SA': 'ar', 'SD': 'ar', 'SE': 'sv fi', 'SG': 'zh en', 'SI': 'sl it hu',
+    'SK': 'sk hu', 'SY': 'ar ku', 'TH': 'th', 'TJ': 'tg ru', 'TM': 'tk ru',
+    'TN': 'ar fr', 'TR': 'tr ku', 'TW': 'zh en', 'UA': 'uk ru',
+    'US': 'en', 'UZ': 'uz ru', 'VN': 'vi', 'XK': 'sq sr', 'YE': 'ar',
+    'ZA': 'en af zu xh st tn', 'CA': 'en fr', 'AU': 'en',
+}
+for _cc in ('MX', 'GT', 'HN', 'SV', 'NI', 'CR', 'PA', 'CU', 'DO', 'PR', 'CO',
+            'VE', 'EC', 'PE', 'BO', 'CL', 'AR', 'UY', 'PY', 'GQ'):
+    OWN_LANGS[_cc] = 'es'
+for _cc in ('BR', 'AO', 'MZ', 'CV', 'GW', 'ST'):
+    OWN_LANGS[_cc] = 'pt'
+# India: Hindi and the language of the state (GeoNames admin1 name).
+INDIA_LANGS = {
+    'Maharashtra': 'mr', 'West Bengal': 'bn', 'Tripura': 'bn',
+    'Tamil Nadu': 'ta', 'Puducherry': 'ta', 'Telangana': 'te',
+    'Andhra Pradesh': 'te', 'Karnataka': 'kn', 'Kerala': 'ml',
+    'Gujarat': 'gu', 'Punjab': 'pa', 'Odisha': 'or', 'Assam': 'as',
+}
+MAX_NAMES = 4
+# City districts ("Uccle", "Blacktown", "Setagaya") from this size on:
+# people type the part of the city they live in. They come after the towns
+# and villages.
+DISTRICT_MIN = 1000
+# A large district counts by its size, like a town (Kreuzberg in Berlin
+# before thirteen hamlets of that name).
+DISTRICT_LARGE = 20000
+# Italian districts entered under a misspelt number, not a name.
+DISTRICT_JUNK = ('Circoiscrizione ', 'Circoscrizione ')
+
+
+def own_langs(cc, a1name):
+    if cc == 'IN':
+        return [INDIA_LANGS[a1name], 'hi'] if a1name in INDIA_LANGS else ['hi']
+    return OWN_LANGS.get(cc, '').split()
+
+
+def key(s):
+    """Close to the app's foldForSearch: enough to see that a name adds
+    nothing to one that is there."""
+    s = ''.join(
+        plain(ch) if 'LATIN' in unicodedata.name(ch, '') or
+        'GREEK' in unicodedata.name(ch, '') else ch
+        for ch in unicodedata.normalize('NFC', s.lower())
+        if not '\u0300' <= ch <= '\u036f').translate(KEY_MAP)
+    return ' '.join(re.sub(r"[-‐–—'’‘‛ʼʻ`´()./,]", ' ', s).split())
+
+
+KEY_MAP = str.maketrans({'ø': 'o', 'ı': 'i', 'ł': 'l', 'đ': 'd', 'ß': 'ss',
+                         'æ': 'ae', 'œ': 'oe', 'ς': 'σ', 'ə': 'e'})
+
+
+def alternate_names(path, ids):
+    """GeoNames id -> [(rank, language, name)] of the places [ids], without
+    old, colloquial and code entries; preferred names first."""
+    out = {}
+    with zipfile.ZipFile(path) as z:
+        with io.TextIOWrapper(z.open('alternateNamesV2.txt'),
+                              encoding='utf-8') as f:
+            for line in f:
+                c = line.rstrip('\n').split('\t')
+                if c[1] not in ids or c[6] or c[7]:
+                    continue
+                lang = c[2].split('-')[0]
+                if len(lang) > 3:  # link, post, iata, wkdt, ...
+                    continue
+                out.setdefault(c[1], []).append(
+                    (0 if c[4] else 1, int(c[0]), lang, c[3].strip()))
+    return {k: sorted(v) for k, v in out.items()}
+
+
+def search_names(alts, langs, have, most=MAX_NAMES):
+    """The names among [alts] in [langs], the first language first, that
+    the names in [have] do not find already."""
+    keys = [key(h) for h in have if h]
+    out = []
+    # One name per language in turn, so four Japanese spellings do not
+    # push out a second language.
+    per = [[a[3] for a in alts if a[2] == lang] for lang in langs]
+    for i in range(max((len(p) for p in per), default=0)):
+        for p in per:
+            if i >= len(p) or len(out) >= most:
+                continue
+            n = p[i]
+            k = key(n)
+            if (not n or len(n) > 40 or any(c in n for c in '|\t(),;') or
+                    len(k) < 1 or any(h.startswith(k) for h in keys)):
+                continue
+            keys.append(k)
+            out.append(n)
+    return out
+
+
 def world_villages(lines, admin1, towns, countries, region_codes, zones,
-                   names_by_cc, valid_tz):
+                   names_by_cc, valid_tz, alts=None, town_alts=None):
     """GeoNames rows ([lines], tab-separated) -> the output lines of
     assets/places_world_villages.tsv, and a count of what was left out
     and why. [towns]: world_towns(); [names_by_cc]: per country the folded
@@ -398,7 +515,10 @@ def world_villages(lines, admin1, towns, countries, region_codes, zones,
         if cc in DETAILED or cc not in countries:
             skip('country')
             continue
-        if c[7] in WORLD_SKIP_CODES:
+        district = c[7] == 'PPLX'
+        if c[7] in WORLD_SKIP_CODES or district and (
+                int(c[14] or 0) < DISTRICT_MIN or
+                name.startswith(DISTRICT_JUNK)):
             skip('feature ' + c[7])
             continue
         if not name or '\t' in name or '|' in name:
@@ -414,15 +534,28 @@ def world_villages(lines, admin1, towns, countries, region_codes, zones,
             skip('far')
             continue
         # The same place as a world town (its name or another name).
-        alts = {fold_name(name), fold_name(ascii_)} | {
+        same = {fold_name(name), fold_name(ascii_)} | {
             fold_name(a) for a in c[3].split(',') if a}
-        if any(km(lat, lon, t[1], t[2]) < WORLD_TOWN_KM and (
-                fold_name(t[0]) in alts or fold_name(t[5]) in alts or
-                any(fold_name(o) in alts for o in t[6]))
-               for t in own):
-            skip('world town')
-            continue
         a1name = admin1.get(cc + '.' + a1, '')
+        found = (alts or {}).get(c[0], ())
+        langs = own_langs(cc, a1name)
+        twins = [t for t in own if km(lat, lon, t[1], t[2]) < WORLD_TOWN_KM
+                 and (fold_name(t[0]) in same or fold_name(t[5]) in same or
+                      any(fold_name(o) in same for o in t[6]))]
+        if twins:
+            skip('world town')
+            if town_alts is not None and not district:
+                # The town takes over its names; the largest twin counts.
+                town = min(twins, key=lambda t: (
+                    fold_name(t[0]) not in (fold_name(name),
+                                            fold_name(ascii_)),
+                    km(lat, lon, t[1], t[2])))
+                k = (cc, town[0])
+                if k not in town_alts or town_alts[k][0] < int(c[14] or 0):
+                    town_alts[k] = (int(c[14] or 0), [
+                        n for n in (name, ascii_) if n] + search_names(
+                            found, langs, [name, ascii_]))
+            continue
         if cc in STATE_SUFFIX:
             code = state_code(cc, a1, a1name, region_codes, names_by_cc)
             if code is None:
@@ -442,14 +575,51 @@ def world_villages(lines, admin1, towns, countries, region_codes, zones,
             tz = near[4]
         alt = ascii_ if (ascii_ and ascii_.isascii() and
                          ascii_ != plain(c[1])) else ''
-        rows.append((rank(int(c[14] or 0), c[7], gid), name,
-                     '%.2f' % lat, '%.2f' % lon, cc, a1name, tz, alt))
+        names = search_names(found, langs, [c[1], ascii_])
+        # Small districts after every town and village of the country.
+        pop = int(c[14] or 0)
+        rows.append(((1 if district and pop < DISTRICT_LARGE else 0,) +
+                     rank(pop, c[7], gid), name,
+                     '%.2f' % lat, '%.2f' % lon, cc, a1name, tz, alt,
+                     '|'.join(names)))
     kept = dedup(rows)
     if len(rows) > len(kept):
         why['namesake within 5 km'] = len(rows) - len(kept)
-    out = ['\t'.join((r[1], r[2], r[3], r[4], r[6], r[7], r[5]))
+    out = ['\t'.join((r[1], r[2], r[3], r[4], r[6], r[7], r[5]) +
+                     ((r[8],) if r[8] else ()))
            for r in sorted(kept, key=lambda r: (r[4], r[0]))]
     return out, why
+
+
+def update_towns(town_alts, moves, path=None, out_path=None):
+    """assets/places_world.tsv with the towns that lay in the wrong place
+    moved ([moves]: world_places.PLACE_FIX) and the names of [town_alts]
+    ({(cc, name): (population, names)}) added to the other names. Running
+    it again changes nothing."""
+    path = path or os.path.join(APP, 'assets', 'places_world.tsv')
+    out, added = [], 0
+    with open(path, encoding='utf-8') as f:
+        lines = [x.rstrip('\n') for x in f if x.strip()]
+    for line in lines:
+        name, lat, lon, cc, tz, ascii_, other = line.split('\t')
+        if (cc, name) in moves:
+            cc, la, lo, zone = moves[(cc, name)]
+            lat, lon, tz = str(la), str(lo), zone or tz
+        others = other.split('|') if other else []
+        keys = [key(n) for n in [name, ascii_] + others if n]
+        for n in town_alts.get((cc, name), (0, ()))[1]:
+            k = key(n)
+            if ('|' in n or '\t' in n or not k or
+                    any(h.startswith(k) for h in keys)):
+                continue
+            keys.append(k)
+            others.append(n)
+            added += 1
+        out.append('\t'.join((name, lat, lon, cc, tz, ascii_,
+                              '|'.join(others))))
+    with open(out_path or path, 'w', encoding='utf-8', newline='\n') as f:
+        f.write('\n'.join(out) + '\n')
+    return added
 
 
 def build_world(args):
@@ -466,10 +636,16 @@ def build_world(args):
         for cc, m in world_places.REGIONS.items()}
     lst = args.world_list
     lines = zip_text(fetch(DUMP + lst + '.zip'), lst + '.txt').splitlines()
+    update_towns({}, world_places.PLACE_FIX)
+    alts = alternate_names(fetch(DUMP + 'alternateNamesV2.zip'),
+                           {line.split('\t', 1)[0] for line in lines})
+    town_alts = {}
     out, why = world_villages(
         lines, admin1, world_towns(), world_country_codes(),
         world_region_codes(), zone_tab(), names_by_cc,
-        zoneinfo.available_timezones())
+        zoneinfo.available_timezones(), alts, town_alts)
+    print('names added to the towns:',
+          update_towns(town_alts, world_places.PLACE_FIX))
     path = os.path.join(args.out_dir, 'places_world_villages.tsv')
     with open(path, 'w', encoding='utf-8', newline='\n') as f:
         f.write('\n'.join(out) + '\n')
@@ -481,6 +657,85 @@ def build_world(args):
           os.path.getsize(path), 'bytes; left out:',
           dict(sorted(why.items())))
     print('largest', sorted(counts.items(), key=lambda e: -e[1])[:8])
+
+
+# The detailed countries with more than one language: their villages get
+# the other names too ("Mouscron" and "Moeskroen").
+NAMES_IN = ('BE', 'CH', 'LU', 'NL', 'GB')
+
+
+def enrich(path):
+    """assets/places_villages.tsv, once written: the city districts of
+    cities500 ([DISTRICT_MIN]; "Uccle", "Kreuzberg", "Croydon") at the
+    end, and a ninth field with the other names in the languages of the
+    country ([NAMES_IN]). Running it again changes nothing."""
+    with open(path, encoding='utf-8') as f:
+        rows = [x.rstrip('\n').split('\t') for x in f if x.strip()]
+    admin1 = {}
+    with open(fetch(DUMP + 'admin1CodesASCII.txt'), encoding='utf-8') as f:
+        for line in f:
+            code, name, *_ = line.rstrip('\n').split('\t')
+            admin1[code] = name
+    near = {}
+    for r in rows:
+        near.setdefault((r[3], r[0]), []).append((float(r[1]), float(r[2])))
+    listed = listed_towns()
+    ids = {}
+    found = []
+    size = {}
+    for line in zip_text(fetch(DUMP + 'cities500.zip'),
+                         'cities500.txt').splitlines():
+        c = line.split('\t')
+        cc, name, pop = c[8], c[1], int(c[14] or 0)
+        size[(cc, name, '%.2f' % float(c[4]), '%.2f' % float(c[5]))] = pop
+        if cc not in DETAILED or c[7] != 'PPLX' or pop < DISTRICT_MIN:
+            continue
+        lat, lon = float(c[4]), float(c[5])
+        area = admin1.get(cc + '.' + c[10], '')
+        a, b, lo, hi = BOXES[cc]
+        if excluded(cc, area, name) or not (
+                a <= lat <= b and lo <= lon <= hi):
+            continue
+        ids[(cc, name, '%.2f' % lat, '%.2f' % lon)] = (c[0], c[2])
+        if (any(km(lat, lon, *x) < DEDUP_KM for x in near.get((cc, name), ()))
+                or any(t[0] == name and km(lat, lon, t[1], t[2]) < 20
+                       for t in listed.get(cc, ()))):
+            continue
+        near.setdefault((cc, name), []).append((lat, lon))
+        found.append((rank(pop, c[7], int(c[0])), [
+            name, '%.2f' % lat, '%.2f' % lon, cc, area, region(cc, c[10]),
+            c[2] if c[2] and c[2] != plain(name) else '', '']))
+    # Largest first ([rows] are in that order already), small ones last.
+    found.sort(key=lambda e: e[0])
+    large = [(-k[0], r) for k, r in found if -k[0] >= DISTRICT_LARGE]
+    small = [r for k, r in found if -k[0] < DISTRICT_LARGE]
+    merged = []
+    for r in rows:
+        while large and size.get((r[3], r[0], r[1], r[2]),
+                                 large[0][0]) < large[0][0]:
+            merged.append(large.pop(0)[1])
+        merged.append(r)
+    rows = merged + [r for _, r in large] + small
+    for cc in NAMES_IN:
+        for line in zip_text(fetch(DUMP + cc + '.zip', cc + '.dump.zip'),
+                             cc + '.txt').splitlines():
+            c = line.split('\t')
+            if c[6] == 'P':
+                ids[(cc, c[1], '%.2f' % float(c[4]),
+                     '%.2f' % float(c[5]))] = (c[0], c[2])
+    alts = alternate_names(fetch(DUMP + 'alternateNamesV2.zip'),
+                           {i for i, _ in ids.values()})
+    named = 0
+    out = []
+    for r in rows:
+        gid, ascii_ = ids.get((r[3], r[0], r[1], r[2]), ('', ''))
+        names = search_names(alts.get(gid, ()), own_langs(r[3], r[4]),
+                             [r[0], ascii_]) if r[3] in NAMES_IN else []
+        named += bool(names)
+        out.append('\t'.join(r[:8] + (['|'.join(names)] if names else [])))
+    with open(path, 'w', encoding='utf-8', newline='\n') as f:
+        f.write('\n'.join(out) + '\n')
+    print('districts added', len(found), 'places with other names', named)
 
 
 def main():
@@ -496,12 +751,18 @@ def main():
     ap.add_argument('--world', action='store_true',
                     help='only assets/places_world_villages.tsv: the '
                          'villages of every other country')
+    ap.add_argument('--names', action='store_true',
+                    help='only add the city districts and the other names '
+                         'to assets/places_villages.tsv ([enrich])')
     ap.add_argument('--world-list', default='cities500',
                     help='the GeoNames list for --world (cities500, '
                          'cities1000, cities5000, cities15000)')
     args = ap.parse_args()
     if args.world:
         build_world(args)
+        return
+    if args.names:
+        enrich(os.path.join(args.out_dir, 'places_villages.tsv'))
         return
 
     admin1 = {}
@@ -591,6 +852,7 @@ def main():
     vpath = os.path.join(args.out_dir, 'places_villages.tsv')
     with open(vpath, 'w', encoding='utf-8', newline='\n') as f:
         f.write('\n'.join(out) + '\n')
+    enrich(vpath)
 
     text = zip_text(fetch(ZIP + 'NL.zip'), 'NL.txt')
     pcs = postcode_places(csv.reader(io.StringIO(text), delimiter='\t'),

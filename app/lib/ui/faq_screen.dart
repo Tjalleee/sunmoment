@@ -21,6 +21,8 @@ import 'content_width.dart';
 import 'faq_data.dart';
 import 'app_icon.dart';
 import 'open_link.dart';
+import 'whole_words.dart';
+import 'modal_motion.dart' show FoldInView;
 
 /// The list for [language]: its own, or else the English one.
 /// Review 15 A2: the question about net metering ("zolang ik saldeer")
@@ -324,7 +326,11 @@ class _FaqScreenState extends State<FaqScreen> {
                 style: theme.textTheme.bodyLarge),
           ),
         for (final (i, question, answers) in shown)
-          ExpansionTile(
+          FoldInView(
+              // A filter moves the questions: the open one stays itself.
+              key: ValueKey('faq_vak_$i'),
+              builder: (opened) => ExpansionTile(
+                onExpansionChanged: opened,
             key: ValueKey('faq_$i'),
             controller: _fold(i),
             tilePadding: EdgeInsets.zero,
@@ -336,7 +342,7 @@ class _FaqScreenState extends State<FaqScreen> {
             // group Y); it read only as a button among the answers.
             title: Semantics(
                 header: true,
-                child: Text(question, style: theme.textTheme.titleMedium)),
+                child: WholeWords(child: Text(question, style: theme.textTheme.titleMedium))),
             children: [
               for (final (a, links) in answers) ...[
                 Padding(
@@ -365,7 +371,7 @@ class _FaqScreenState extends State<FaqScreen> {
                     ),
               ],
             ],
-          ),
+          )),
       ],
     );
     return Scaffold(

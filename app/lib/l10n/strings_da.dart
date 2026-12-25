@@ -343,7 +343,7 @@ final class StringsDa extends Strings {
   String get zetNuAan => 'Tænd den nu';
   @override
   String get geenApparaten =>
-      'Vælg under Indstillinger, hvilke apparater der skal planlægges.';
+      'Vælg under $instellingen → $grpApparaten, hvilke apparater der skal planlægges.';
   @override
   String get drogerNaThuiskomst =>
       'Vi planlægger kun tørretumbleren, når nogen er hjemme, og ifølge dine indstillinger er ingen hjemme i dagens mest solrige timer.';
@@ -512,7 +512,7 @@ final class StringsDa extends Strings {
       'Husstand';
   @override
   String get huisUitleg =>
-      'Forbind telefonerne i dit hjem. Så tæller ugekortet alles kørsler, og du kan se, hvad andre allerede har startet. Alt er krypteret; vi kan ikke læse det.';
+      'Forbind telefonerne i dit hjem. Så tæller ugekortet alles kørsler på egen sol, og du kan se, hvad andre allerede har startet. Alt er krypteret; vi kan ikke læse det.';
   @override
   String get huisStart =>
       'Vis min kode';
@@ -948,7 +948,7 @@ final class StringsDa extends Strings {
   String zonweek(int n) => n == 0 ? 'Ikke på egen sol endnu i denne uge' : '$n× på egen sol i denne uge';
   @override
   String get huisVol =>
-      'Denne husstand er fuld: der er plads til højst 8 telefoner. Gamle telefoner, der ikke er koblet fra, tæller med i 90 dage. Tryk så på »$huisNieuweCode«, og send den nye kode til de andre i husstanden.';
+      'Denne husstand er fuld: der er plads til højst 8 telefoner. Gamle telefoner, der ikke er koblet fra, tæller stadig med i 90 dage. Vil du ikke vente? Tryk på »$huisNieuweCode«, og send den nye kode til de andre i husstanden.';
   // free1 (kFreeOnRequest)
   @override
   String get gratisVragenKnop =>
@@ -1245,10 +1245,10 @@ final class StringsDa extends Strings {
       "Nyere anlæg får måske ingen betaling for strøm, der sendes ud på nettet i de timer. Brug eller gem så din egen solstrøm.";
   @override
   String get de51Mogelijk =>
-      "Er dit anlæg taget i brug siden 25. februar 2025? Så får du måske ingen betaling for strøm, der sendes ud på nettet i de timer. Brug eller gem så din egen solstrøm.";
+      "Er dit anlæg taget i brug den 25. februar 2025 eller senere? Så får du måske ingen betaling for strøm, der sendes ud på nettet i de timer. Brug eller gem så din egen solstrøm.";
   @override
   String get deNieuwVraag =>
-      "Anlæg taget i brug siden 25. februar 2025";
+      "Anlæg taget i brug den 25. februar 2025 eller senere";
   @override
   String get deNieuwUitleg =>
       "Så får du måske ingen betaling for strøm, der sendes ud på nettet i timer med en spotpris under nul.";
@@ -1836,7 +1836,7 @@ final class StringsDa extends Strings {
   // R11B (review 11, 14 November 2026).
   @override
   String get geldDalprijsOnbekend =>
-      "Din strøm er billigere på faste tidspunkter. Uden appen kører en maskine ofte i de billige timer. Derfor står der intet beløb her. Indtast priserne pr. kWh for dine timer under Indstillinger; så regner appen beløbet ud.";
+      "Din strøm er billigere på faste tidspunkter. Uden appen kører en maskine ofte i de billige timer. Derfor står der intet beløb her. Indtast priserne pr. kWh for dine timer under $instellingen → $stroomEnPrijs; så regner appen beløbet ud.";
   @override
   String zinnen(String a, String b) => '$a $b';
   @override
@@ -1891,7 +1891,7 @@ final class StringsDa extends Strings {
       "Det er mørkt nu. Nogle invertere sover så og svarer ikke. Prøv igen i løbet af dagen.";
   @override
   String get koppelStapHomeWizardV2 =>
-      "Til en P1-måler med det nye API (v2). Tryk på Test. Tryk derefter på knappen på din P1-måler, når appen beder om det.";
+      "Til en P1-måler med den nye API (v2). Tryk på Test. Tryk derefter på knappen på din P1-måler, når appen beder om det.";
   @override
   String get koppelDrukKnop =>
       "Tryk nu kort på knappen på din P1-måler. Appen venter.";
@@ -1963,10 +1963,10 @@ final class StringsDa extends Strings {
   // Afgewezen-C (18 Dec 2026): the smart plug, off by default.
   @override
   String get stekkerTitel =>
-      "Smart stikkontakt (Shelly)";
+      "Smart stik (Shelly)";
   @override
   String get stekkerUitleg =>
-      "Tænd et apparat med en Shelly-stikkontakt på dit eget wifi. Kun når du trykker på knappen, aldrig af sig selv. Ikke til tørretumbleren. Lad kun et apparat køre, når det er sikkert. Virker kun med et apparat, der selv fortsætter med det valgte program efter en strømafbrydelse. Prøv det først.";
+      "Tænd et apparat med et Shelly-stik på dit eget wifi. Kun når du trykker på knappen, aldrig af sig selv. Ikke til tørretumbleren. Lad kun et apparat køre, når det er sikkert. Virker kun med et apparat, der selv fortsætter med det valgte program efter en strømafbrydelse. Prøv det først.";
   @override
   String stekkerAdres(String name) =>
       "Adresse på stikket til $name";
@@ -2068,7 +2068,7 @@ final class StringsDa extends Strings {
       "I Home Assistant skal du lave et langtidsgyldigt adgangstoken under din profil → Sikkerhed og sætte det ind nedenfor. Skriv IP-adressen på din Home Assistant (port 8123). Appen læser nettet, panelerne og batteriet, som dit energidashboard kender dem. Lav helst en separat bruger uden administratorrettigheder til det.";
   @override
   String get koppelStapYouless =>
-      "Skriv IP-adressen på din YouLess; du finder den i din router. Appen læser effekten direkte fra YouLess, uden sky. Har den en adgangskode? Så slå den fra: appen logger ikke ind.";
+      "Skriv IP-adressen på din YouLess; du finder den i din router. Appen læser effekten direkte fra YouLess, uden cloud. Har den en adgangskode? Så kan appen ikke læse den, for appen logger ikke ind. Lad adgangskoden være slået til.";
   @override
   String get koppelStapEsphome =>
       "Skriv IP-adressen på din SlimmeLezer eller en anden ESPHome-P1-læser. ESPHomes webserver skal være slået til; på SlimmeLezer er den slået til fra start. Appen læser kun effekten.";
@@ -2086,7 +2086,7 @@ final class StringsDa extends Strings {
       "Skriv IP-adressen på din FRITZ!Box (som regel 192.168.178.1) og en FRITZ!Box-bruger med rettigheden Smart Home; lav helst en separat bruger til det. Appen læser kun, hvad din FRITZ!Smart Energy 250 måler.";
   @override
   String get koppelStapTasmota =>
-      "Skriv IP-adressen på din Tasmota-enhed. Til et smartstik lader du Måleværdi stå tom. Til en IR-læser på din måler skriver du navnet fra dit script, for eksempel SML.Power_curr. Er der en webadgangskode, så udfyld den.";
+      "Skriv IP-adressen på din Tasmota-enhed. Til et smart stik lader du Måleværdi stå tom. Til en IR-læser på din måler skriver du navnet fra dit script, for eksempel SML.Power_curr. Er der en webadgangskode, så udfyld den.";
   @override
   String get koppelStapGoodwe =>
       "Slå Modbus TCP til i SEMS+-appen; inverteren skal være online imens. Virker det ikke, så spørg din installatør. Skriv din inverters IP-adresse her. Appen læser kun.";
@@ -2437,7 +2437,7 @@ final class StringsDa extends Strings {
       "Hvorfor?";
   @override
   String get eigenPrijsWaaromTekst =>
-      "Priserne går fra Tibber direkte til denne telefon. Der er ingen server fra os imellem. Dit login forbliver krypteret på denne telefon. Vil du stoppe? Tryk på Afbryd her: appen sletter så dit login og dine priser. Slår du den krypterede backup af forbindelsesnøgler til, kommer dit login med i backuppen, krypteret med din adgangssætning. Din tilladelse trækker du helt tilbage i din Tibber-konto.";
+      "Priserne går fra Tibber direkte til denne telefon. Der er ingen server fra os imellem. Dit login forbliver krypteret på denne telefon. Vil du stoppe? Tryk på Afbryd her: appen sletter så dit login og dine priser. Slår du den krypterede backup af enhedsnøgler til, kommer dit login med i backuppen, krypteret med din adgangssætning. Din tilladelse trækker du helt tilbage i din Tibber-konto.";
   @override
   String get eigenPrijsInloggen =>
       "Log ind hos Tibber";
@@ -2551,7 +2551,7 @@ final class StringsDa extends Strings {
       "Måleværdi";
   @override
   String get koppelMeetwaardeHulp =>
-      "Tom for et smartstik. For en målerlæser for eksempel SML.Power_curr.";
+      "Tom for et smart stik. For en målerlæser for eksempel SML.Power_curr.";
   @override
   String get koppelSleutelNodig =>
       "Udfyld først nøglen eller adgangskoden.";
@@ -2624,7 +2624,7 @@ final class StringsDa extends Strings {
       "Til Bosch, Siemens, Neff, Gaggenau og Constructa. Appen ser, hvornår din vaskemaskine, tørretumbler eller opvaskemaskine er færdig.";
   @override
   String get hcWaarom =>
-      "Du logger ind på Home Connects egen side, i din browser. Appen ser aldrig din adgangskode. Nøglen bliver på denne telefon. Kun hvis du slår den krypterede backup af forbindelsesnøgler til, kommer den med i backuppen, krypteret med din adgangssætning. Appen starter kun noget, når du trykker.";
+      "Du logger ind på Home Connects egen side, i din browser. Appen ser aldrig din adgangskode. Nøglen bliver på denne telefon. Kun hvis du slår den krypterede backup af enhedsnøgler til, kommer den med i backuppen, krypteret med din adgangssætning. Appen starter kun noget, når du trykker.";
   @override
   String get hcKoppel =>
       "Forbind Home Connect";
@@ -3041,7 +3041,7 @@ final class StringsDa extends Strings {
   @override
   String get kleineApparatenUitleg => "I dag fortæller dig så, hvornår dine paneler giver nok til det. Effekten af hver lader er et skøn.";
   @override
-  String kleinApparaatWatt(int lo, int hi) => approx('$lo–${watt(hi)}');
+  String kleinApparaatWatt(int lo, int hi) => approx('$lo\u2060–\u2060${watt(hi)}');
   @override
   String kleineApparatenMoment(String van, String tot, List<String> namen) =>
       "Fra $van til $tot giver dine paneler nok til: ${namen.join(', ')}.";
@@ -3349,7 +3349,7 @@ final class StringsDa extends Strings {
       "Bilen tæller ikke med. Den gør nok den største forskel hos dig.";
   @override
   String get contractCheckGroot =>
-      "Hjemmebatteriet og varmepumpen tæller ikke med. Resultatet gælder kun vaskemaskinen, opvaskeren og tørretumbleren.";
+      "Hjemmebatteriet og varmepumpen tæller ikke med. Resultatet gælder kun vaskemaskinen, opvaskemaskinen og tørretumbleren.";
   @override
   String get tariefStaatOp =>
       "Står på din årsopgørelse.";
@@ -3687,7 +3687,7 @@ final class StringsDa extends Strings {
       "Med dit hjemmebatteri tæller dette som besparelse: det, dit hus henter mindre fra nettet end med kørslen på et almindeligt tidspunkt (en start mellem $van og $tot). Appen regner det ud pr. halvtime, med dit batteri.";
   @override
   String get geldBatterijOnbekend =>
-      "Du har et hjemmebatteri, men appen kender ikke størrelsen. Derfor står der intet beløb her. Skriv størrelsen i Indstillinger; så regner appen med dit batteri.";
+      "Du har et hjemmebatteri, men appen kender ikke størrelsen. Derfor står der intet beløb her. Skriv størrelsen under $instellingen → $grpPlaatsPanelen → $grpDak; så regner appen med dit batteri.";
   // R6-D2 (review 6, §3.3, §3.5, §1.9)
   @override
   String get nietNodig =>
@@ -3881,7 +3881,7 @@ final class StringsDa extends Strings {
       "I Danmark lægger appen selv dit netselskabs nettarif til for hver time. Skriv den ikke her.";
   @override
   String get allInNettariefKies =>
-      "I Danmark lægger appen dit netselskabs nettarif til for hver time. Vælg først dit netselskab under $stroomEnPrijs. Indtil da ser du ingen beløb.";
+      "I Danmark lægger appen dit netselskabs nettarif til for hver time. Vælg først dit netselskab under $instellingen → $stroomEnPrijs. Indtil da ser du ingen beløb.";
   @override
   String get meldingOplossen =>
       "Løs det";
@@ -3905,7 +3905,7 @@ final class StringsDa extends Strings {
       "Tryk på de dage, hvor nogen er hjemme om dagen.";
   @override
   String get thuisWisseltMeer =>
-      "Et særskilt tidspunkt for hver dag vælger du under $instellingen → $grpMeldingenThuis.";
+      "Et særskilt tidspunkt for hver dag vælger du under $instellingen → $grpMeldingenThuis → $grpThuisWeg.";
   @override
   String get hintNacht =>
       "Helst ikke om natten?";
@@ -4303,7 +4303,7 @@ final class StringsDa extends Strings {
       "Hvad giver $watt W på min altan?";
   @override
   String get balkonUitleg =>
-      "Kun en prøve: dine indstillinger ændres ikke. Appen regner med 2 almindelige solpaneler (tilsammen 860\u00A0Wp). Vælg herunder, hvor stærkt dit anlæg er.";
+      "Kun en prøve: dine indstillinger ændres ikke. Appen regner med almindelige solpaneler på 430\u00A0Wp hver. Vælg herunder, hvor stærkt dit anlæg er.";
   @override
   String get balkonRechtop =>
       "Lodret (på altanrækværket)";
@@ -4797,6 +4797,9 @@ final class StringsDa extends Strings {
           ? 'Bil: lad fra kl. $from til $to. Så er strømmen billigst.'
           : 'Bil: lad fra kl. $from til $to ($kwh\u00A0kWh). Så er strømmen billigst.';
   @override
+  String autoGoedkoopHeleTijd(String to) =>
+      'Bil: strømmen er lige billig hver time indtil kl. $to. Lad, når det passer dig.';
+  @override
   String autoGoedkoopTeKort(String from, String to, String kwh) =>
       'Bil: lad fra kl. $from til $to ($kwh\u00A0kWh). De billige timer alene er ikke nok til det.';
   @override
@@ -5164,6 +5167,11 @@ final class StringsDa extends Strings {
   String get zonVergelijk =>
       clockTexts('Sammenlignet med et almindeligt tidspunkt mellem 07:00 og 22:00: kun den ekstra strøm fra din egen sol tæller som sparet.');
   @override
+  String get checkMeldingKlaar => 'Den næste besked er planlagt';
+  @override
+  String get checkMeldingGeen =>
+      'Der er ingen besked planlagt lige nu. Det er normalt, når der ikke er et godt tidspunkt på vej, eller når det ikke er en af dine beskeddage.';
+  @override
   String get checkGeplandGeenPanelen =>
       'Ingen morgenbesked planlagt. Det er normalt, når der ikke kommer flere billige tidspunkter i dag, eller når i dag ikke er en af dine beskeddage.';
   @override
@@ -5307,7 +5315,7 @@ final class StringsDa extends Strings {
       'Endnu $approxPrefix${_plural(beurten, one: '$beurten kørsel', other: '$beurten kørsler')}, så har du tjent de $prijs hjem.';
   @override
   String proefAlTerug(String prijs) =>
-      'Det er allerede mere end de $prijs, SunMoment koster.';
+      'Det er efter vores skøn allerede mere end de $prijs, SunMoment koster.';
   @override
   String get terugverdiendTitel =>
       'SunMoment har tjent sig hjem (skøn)';
@@ -5406,7 +5414,7 @@ final class StringsDa extends Strings {
       'I weekenden gælder det, du valgte for weekenden, også i disse måneder.';
   @override
   String get nlVoorstel =>
-      'Sådan er det oftest. I nogle områder er det anderledes: se i din kontrakt.';
+      'Sådan er det oftest. I nogle områder er det anderledes: se i din aftale.';
   @override
   String get prijzenVraag =>
       'Hvad koster en kWh? Du kan lade feltet stå tomt.';
@@ -5451,7 +5459,7 @@ final class StringsDa extends Strings {
       'Tip';
   @override
   String get tipWas30 =>
-      'Vask ved 30 °C i stedet for 40 °C. Det er 2 til 3 gange billigere.';
+      'Vask ved 30 °C i stedet for 40 °C. Så bruger maskinen kun en tredjedel til halvdelen af strømmen.';
   @override
   String get tipWasEco =>
       'Vælg programmet eco 40-60. Det bruger i gennemsnit 25\u00A0% mindre strøm end bomuld.';
@@ -6371,8 +6379,8 @@ final class StringsDa extends Strings {
         'I juni er dagene længst, men i juli skinner solen mest i gennemsnit. Det måler Belgiens meteorologiske institut (KMI) i Uccle.',
       ),
       (
-        'Dynamisk kontrakt: en pris for hvert kvarter',
-        'Med en dynamisk kontrakt skifter din elpris hvert kvarter. Morgendagens priser kendes en dag i forvejen. Du skal have en digital måler.',
+        'Dynamisk elaftale: en pris for hvert kvarter',
+        'Med en dynamisk elaftale skifter din elpris hvert kvarter. Morgendagens priser kendes en dag i forvejen. Du skal have en digital måler.',
       ),
       (
         'Varmepumpe-vandvarmer: varmt vand på solstrøm',
@@ -7148,7 +7156,118 @@ final class StringsDa extends Strings {
   String pastNietInZon(String names, {required bool isToday}) =>
       'Ingen solrig tid tilbage ${isToday ? 'i dag' : 'i morgen'} til: $names.';
   @override
-  String get timerStapVraag => 'Går din timer i halve eller hele timer?';
+  String get timerStapVraag => "Hvilke trin går din timer i?";
+  @override
+  String timerStapHint(String uur) =>
+      "Først halve timer og senere hele? Vælg så »$uur«.";
+  @override
+  String timerMerkStapEerstHalf(String grens, String uur) =>
+      "Over $grens går denne maskine i hele timer. Vælg »$uur« ved trinene.";
+  @override
+  String timerMerkStapVan(String uren) =>
+      "Denne maskine går i trin på $uren.";
+  @override
+  String get timerMerkMaxVerschilt =>
+      "Hvor langt frem den går, afhænger af modellen.";
+  @override
+  String get timerLetOpKop =>
+      "Gør maskinen noget andet?";
+  @override
+  String get timerLetOpStart =>
+      "Tæller den ikke ned? Se efter, om døren er lukket helt, og om du har trykket på start.";
+  @override
+  String get timerLetOpMeteen =>
+      "Starter den med det samme? Så er den valgte tid kortere end programmet. Vælg en længere tid.";
+  @override
+  String get timerLetOpUit =>
+      "Har du slukket den, eller gik strømmen? Så er timeren ofte væk. Indstil den igen.";
+  @override
+  String get timerLetOpSlot =>
+      "Sker der ikke noget, når du trykker? Måske er børnesikringen slået til. Ofte slår du den fra ved at holde knappen med låsen nede i nogle sekunder.";
+  @override
+  String get timerLetOpWasmiddel =>
+      "Skal vasketøjet vente længe? Så brug hellere pulver end flydende vaskemiddel.";
+  @override
+  String get accuVeilig =>
+      "Oplad kun batteriet til en cykel, et løbehjul eller en scooter, når du er hjemme og vågen. Tag stikket ud, når det er fuldt.";
+  @override
+  String get voorbeeldAirco =>
+      "Mobil aircondition";
+  @override
+  String get voorbeeldBroodbakmachine =>
+      "Bagemaskine";
+  @override
+  String get voorbeeldStep =>
+      "Elløbehjul";
+  @override
+  String get voorbeeldScooter =>
+      "Elscooter";
+  @override
+  String get voorbeeldSlowcooker =>
+      "Slowcooker";
+  @override
+  String get voorbeeldWasDroog =>
+      "Vaske-tørremaskine";
+  @override
+  String get timerMerkStopUit =>
+      "Vil du annullere? Sluk maskinen.";
+  @override
+  String get timerMerkStopNul =>
+      "Vil du annullere? Tryk på timerknappen, til der ikke vises nogen tid.";
+  @override
+  String get timerMerkStopPauze =>
+      "Vil du annullere? Tryk først på start/pause, og sæt så tiden til nul.";
+  @override
+  String get timerMerkStopStart =>
+      "Vil du annullere? Hold startknappen inde i nogle sekunder.";
+  @override
+  String get timerMerkStopTimer =>
+      "Vil du annullere? Hold timerknappen inde i nogle sekunder.";
+  @override
+  String get timerMerkStopProgramma =>
+      "Vil du annullere? Vælg et andet program.";
+  @override
+  String get timerMerkStopMeteen =>
+      "Trykker du derefter en gang til på timerknappen, starter programmet med det samme.";
+  @override
+  String get timerMerkStroomWeg =>
+      "Gik strømmen, eller var stikket ude? Så er timeren væk. Indstil den igen.";
+  @override
+  String get timerMerkStroomKlok =>
+      "Gik strømmen? Så stil uret og timeren igen.";
+  @override
+  String get timerMerkStroomBlijft =>
+      "Uret går videre, selv om strømmen går.";
+  @override
+  String get timerMerkGeenSchakelaar =>
+      "Sæt ikke et tænd/sluk-ur eller en anden kontakt mellem stikkontakten og maskinen. Det forbyder vejledningen.";
+  @override
+  String get timerMerkTeKort =>
+      "Er tiden kortere end programmet? Så starter den med det samme.";
+  @override
+  String get timerMerkVenster =>
+      "Du vælger et starttidspunkt og et sluttidspunkt på uret. Tag dem fra appen.";
+  @override
+  String get timerLetOpSchakelklok =>
+      "Slut ikke en vaskemaskine, tørretumbler eller opvaskemaskine til et tænd/sluk-ur eller et smart stik. Mange producenter forbyder det. Brug timeren på selve maskinen.";
+  @override
+  String timerMerkFout(String modellen) =>
+      "Har du $modellen, lavet fra august til november 2024? Så kan en fejl få den til at starte med det samme. Producenten reparerer det gratis.";
+  @override
+  String get timerMerkStap10 =>
+      "Denne maskine indstilles i trin på ti minutter.";
+  @override
+  String get timerMerkEenSchema =>
+      "Har din ladeboks også en tidsplan? Slå kun den ene til, ellers lader bilen måske ikke.";
+  @override
+  String get apparaatRijstkoker =>
+      "Riskoger";
+  @override
+  String get apparaatAirco =>
+      "Aircondition";
+  @override
+  String get timerMerkAlle =>
+      "Alle";
   @override
   String halveUren(int minutes) {
     final halves = (minutes + 15) ~/ 30;
@@ -7239,7 +7358,7 @@ final class StringsDa extends Strings {
       "Der blev ikke lavet en ny backup nu. Den seneste backup ligger stadig i din mappe.";
   @override
   String get backupNuNiet =>
-      "Der blev ikke lavet en sikkerhedskopi lige nu. Prøv igen senere.";
+      "Der blev ikke lavet en backup lige nu. Prøv igen senere.";
   @override
   String get backupTerugzetten =>
       'Vil du gendanne? Tryk på »$verhuisOpenen«, og vælg den nyeste fil i den mappe.';
@@ -7306,7 +7425,7 @@ final class StringsDa extends Strings {
       "Gebyr for salg af strøm";
   @override
   String get regelFeitKosten =>
-      "Tager dit elselskab betaling for strøm, du sender ud på nettet? Fra 2027 står det gebyr pr. kWh på din regning. I din kontrakt står, hvordan elselskabet regner det ud.";
+      "Tager dit elselskab betaling for strøm, du sender ud på nettet? Fra 2027 står det gebyr pr. kWh på din regning. I din aftale står, hvordan elselskabet regner det ud.";
   @override
   String get regelFeitBatterijTitel =>
       "Dobbelt energiafgift med et hjemmebatteri";
@@ -7350,6 +7469,122 @@ final class StringsDa extends Strings {
   String get regelFeitExportVast =>
       "Kunder hos PG&E og SCE, der før udgangen af 2027 søger om at tilslutte nye solceller, får i ni år lidt mere kredit for den strøm, de sender ud på nettet.";
 
+  // Facts of more countries (regels/facts.json, 25 December 2026).
+  @override
+  String get regelFeitHulpTitel =>
+      "Problemer med din leverandør?";
+  @override
+  String regelFeitHulp(String naam) =>
+      "Klag først til selskabet. Ingen løsning? Så hjælper $naam dig gratis.";
+  @override
+  String get regelFeitAccusubsidieTitel =>
+      "Tilskud til hjemmebatteri bliver mindre";
+  @override
+  String get regelFeitAccusubsidie =>
+      "Statens tilskud til et hjemmebatteri falder i trin. Det er dagen, hvor batteriet bliver installeret, der tæller, ikke dagen, hvor du bestiller det.";
+  @override
+  String get regelFeitBelastingvrijTitel =>
+      "Ingen skat af strøm, du sælger";
+  @override
+  String get regelFeitBelastingvrij =>
+      "Du betaler ikke indkomstskat af det, du får for strøm, du sender ud på nettet hjemmefra, op til en grænse pr. år.";
+  @override
+  String get regelFeitKortingWegTitel =>
+      "Intet skattefradrag mere for solgt strøm";
+  @override
+  String get regelFeitKortingWeg =>
+      "Du får ikke længere skattefradrag for strøm, du har sendt ud på nettet siden 2026. Derfor er det mere værd end før at bruge din egen solstrøm.";
+  @override
+  String get regelFeitTienJaarPrijsTitel =>
+      "Fast pris slutter efter 10 år";
+  @override
+  String get regelFeitTienJaarPrijs =>
+      "Du får en fast pris for din solstrøm i 10 år. Vælg derefter en ny køber, eller brug mere af den selv. Uden en ny aftale får du ikke noget for den.";
+  @override
+  String get regelFeitTienJaarOudTitel =>
+      "Den gamle ordning varer 10 år";
+  @override
+  String get regelFeitTienJaarOud =>
+      "Har du stadig den gamle ordning, hvor strøm, du sender ud, trækkes fra dit forbrug? Den slutter 10 år efter, at dine solceller blev sat i gang. Find datoen. Derefter er det klogere selv at bruge solstrømmen.";
+  @override
+  String get regelFeitSubsidiePanelenTitel =>
+      "Tilskud til solceller derhjemme";
+  @override
+  String get regelFeitSubsidiePanelen =>
+      "Du kan få statstilskud til solceller på dit hus. Søg på den officielle hjemmeside, PM Surya Ghar.";
+  @override
+  String get regelFeitGeenBtwTitel =>
+      "Ingen moms på solceller og batterier nu";
+  @override
+  String get regelFeitGeenBtw =>
+      "Får du installeret solceller eller et hjemmebatteri? Så betaler du ikke moms nu. Derefter bliver den 5\u00A0%. Køber du dem uden installation, betaler du moms.";
+  @override
+  String get regelFeitPiekVergoedingTitel =>
+      "Ekstra for strøm på travle tidspunkter";
+  @override
+  String get regelFeitPiekVergoeding =>
+      "Netselskaber skal betale for strøm, som hjem sender ud på travle tidspunkter. Spørg din leverandør, hvilke timer det er, og hvad du får.";
+  @override
+  String get regelFeitUurprijsTitel =>
+      "Vælg priser pr. time";
+  @override
+  String get regelFeitUurprijs =>
+      "Får du stadig én pris pr. måned for strøm, du sender ud? Du kan bede din leverandør om priser pr. time. Så kan en større del af dit tilgodehavende udbetales. Du kan ikke skifte tilbage til en månedspris.";
+  @override
+  String get regelFeitAftrekTitel =>
+      "Skattefradrag for solceller fra 2026";
+  @override
+  String get regelFeitAftrek =>
+      "Fik du installeret og betalt solceller derhjemme i 2026? Så kan du trække en del fra i din indkomstskat. Skriv det i din selvangivelse for 2026, og gem regningerne.";
+  @override
+  String get regelFeitDelenTitel =>
+      "Del din solstrøm";
+  @override
+  String get regelFeitDelen =>
+      "Du kan dele solstrøm, du ikke selv bruger, med andre adresser via nettet, for eksempel familie eller naboer. Du skal tilmelde det først. Reglerne står i kilden.";
+  @override
+  String get regelFeitVerlooptTitel =>
+      "Dit tilgodehavende udløber";
+  @override
+  String regelFeitVerloopt(int maanden) =>
+      "Tilgodehavende for strøm, du har sendt ud, gælder i $maanden måneder. Derefter trækkes det ikke længere fra din regning. Brug det derfor i tide.";
+  @override
+  String get regelFeitAnderHuisTitel =>
+      "Brug tilgodehavende til en anden bolig";
+  @override
+  String get regelFeitAnderHuis =>
+      "Har du tilgodehavende tilbage fra strøm, du har sendt ud? Du kan også bruge det til en anden bolig i dit navn hos samme netselskab eller leverandør. Spørg om det.";
+  @override
+  String get regelFeitPerMaandTitel =>
+      "Modregnes måned for måned";
+  @override
+  String get regelFeitPerMaand =>
+      "Strøm, du sender ud, modregnes kun i strøm, du henter fra nettet i samme måned. Brug derfor så meget som muligt selv i solrige måneder.";
+  @override
+  String get regelFeitAanmeldenTitel =>
+      "Tilmeld dine solceller";
+  @override
+  String get regelFeitAanmelden =>
+      "Solceller, der er koblet til nettet, skal tilmeldes hos Eskom eller din kommune. Får du strøm direkte fra Eskom? Så er det gratis at tilmelde anlæg op til 50 kVA lige nu.";
+  @override
+  String get regelFeitContractTitel =>
+      "Vil du have penge for din strøm? Lav en aftale";
+  @override
+  String get regelFeitContract =>
+      "Du får kun penge for strøm, du sender ud, hvis du har en aftale med en køber. Uden aftale går strømmen gratis ud på nettet.";
+  @override
+  String get regelFeitHelftTitel =>
+      "Sælg op til halvdelen";
+  @override
+  String get regelFeitHelft =>
+      "Du må normalt sælge op til halvdelen af strømmen fra dit tag til nettet. Som husstand skal du ikke registrere en virksomhed for det.";
+  @override
+  String get regelFeitKortingOverTitel =>
+      "Skattefradrag tilbage fra tidligere år?";
+  @override
+  String get regelFeitKortingOver =>
+      "Der er ikke længere føderalt skattefradrag for solceller, der er installeret efter 2025. Har du noget tilbage af et tidligere fradrag? Du kan tage det med til din næste selvangivelse.";
+
   // V7 simple1: "Eenvoudige weergave" (ui/today/simple_view.dart).
   @override
   String get eenvoudigeWeergave =>
@@ -7380,7 +7615,7 @@ final class StringsDa extends Strings {
   // UK, slow car charging with a capacity tariff, Tempo in France.
   @override
   String get contractOnbekend =>
-      'Appen ved endnu ikke, hvordan du betaler for strøm. Derfor giver den endnu ikke et tidspunkt. Se på din regning: står der to priser, har du billige timer.';
+      'Appen ved endnu ikke, hvordan du betaler for strøm. Derfor giver den endnu ikke et tidspunkt. Se på din regning: står der to forskellige priser pr. kWh, har du billige timer.';
   @override
   String ogBatterijCheck(String ah, int volt, String kwh) =>
       'Passer det? På et batteri står der ofte Ah. $ah\u00A0Ah ved $volt\u00A0V er $kwh\u00A0kWh.';
@@ -7392,7 +7627,7 @@ final class StringsDa extends Strings {
       'Bil: lad fra kl. $from til $to med $amps\u00A0A pr. fase. Langsom opladning holder din højeste spids i måneden lav.';
   @override
   String get ampMinVraag =>
-      'Fra hvilken strømstyrke lader din bil?';
+      "Hvad er den laveste ladestrøm for din bil?";
   @override
   String get autoTraagVerlies =>
       'Langsom opladning taber lidt mere strøm i bilens lader.';
@@ -7647,7 +7882,7 @@ final class StringsDa extends Strings {
       'Ny pris fra en dato';
   @override
   String get prijsVanafUitleg =>
-      'For eksempel en ny aftale fra 1. januar. Indtil den dag regner appen med din pris nu, derefter med den nye. Det, du sparede i tidligere år, tælles stadig med den gamle pris. Det, du sparede i det år før den dag, tælles også med den nye pris.';
+      'For eksempel en ny aftale fra 1. januar. Indtil den dag regner appen med din pris nu, derefter med den nye. Det, du sparede i tidligere år, tælles stadig med den gamle pris. Men det, du sparede i det år før den dag, tælles derefter med den nye pris.';
   @override
   String get prijsVanafDag =>
       'Fra';
@@ -7719,7 +7954,7 @@ final class StringsDa extends Strings {
       'Skriv også den anden pris, så regner vi din besparelse ud.';
   @override
   String contractLiepKop(String datum) =>
-      "Din kontrakt løb til $datum. Passer dine billige timer og din pris stadig?";
+      "Din aftale løb til $datum. Passer dine billige timer og din pris stadig?";
   // end fixer 18
   // fixer 20 (r50): the outcome while the average is the app's own
   // estimate from today's (and tomorrow's) hourly prices, not the bill.
@@ -7892,7 +8127,7 @@ final class StringsDa extends Strings {
       "Passer det? På et batteri står der ofte Ah. $ah\u00A0Ah er ${withKwh(kwh12)} ved 12\u00A0V, ${withKwh(kwh24)} ved 24\u00A0V eller ${withKwh(kwh48)} ved 48\u00A0V.";
   @override
   String get ogOnderweg =>
-      "Er du på farten? Så vælg under $instellingen → $grpPlaats, hvor du er nu. Tjek også, at retningen på dine paneler stadig passer.";
+      "Er du på farten? Så vælg under $instellingen → $grpPlaatsPanelen → $grpPlaats, hvor du er nu. Tjek også, at retningen på dine paneler stadig passer.";
   @override
   String ogPerDag(String kwh) =>
       "${withKwh(kwh)} pr. dag";
@@ -8029,16 +8264,16 @@ final class StringsDa extends Strings {
   // (A-25: E19, V15, N16, E20).
   @override
   String get contractTot =>
-      "Kontrakten løber til";
+      "Aftalen løber til";
   @override
   String get contractTotUitleg =>
-      "Vil du skrive slutdatoen? Så får du cirka seks uger før ét roligt kort, så du kan se din kontrakt efter.";
+      "Vil du skrive slutdatoen? Så får du cirka seks uger før ét roligt kort, så du kan se din aftale efter.";
   @override
   String get nietIngevuld =>
       "Ikke udfyldt";
   @override
   String contractEindeKop(String datum) =>
-      "Din kontrakt løber til $datum. Et godt tidspunkt at se efter i ro og mag:";
+      "Din aftale løber til $datum. Et godt tidspunkt at se efter i ro og mag:";
   @override
   String get contractKijkUren =>
       "om den har billige timer, og hvilke";
@@ -8522,6 +8757,90 @@ final class StringsDa extends Strings {
   @override
   String get koppelGarantieOpenDtu =>
       "OpenDTU skriver, at du bruger denne grænseflade på eget ansvar, og at den kan ændre sig.";
+  @override
+  String get vKoppelDruk =>
+      "Enheden svarer, men giver ingen data lige nu. Måske er den ved at starte op. Prøv igen om et minut.";
+  @override
+  String vKoppelCloudDruk(String merk) =>
+      "Serveren hos $merk beder appen om at vente. Prøv igen om et kvarter.";
+  @override
+  String vKoppelCloudStoring(String merk) =>
+      "Serveren hos $merk melder fejl lige nu. Det kan du ikke selv gøre noget ved. Prøv igen senere.";
+  @override
+  String get vKoppelKaartOnbekend =>
+      "Enheden giver et svar, som appen ikke kender. Tryk her for at teste den igen.";
+  @override
+  String get vKoppelEcoflowHoofd =>
+      "Det er ikke hovedenheden i dit EcoFlow-system. Skriv hovedenhedens IP-adresse.";
+  @override
+  String get vKoppelFritzGeenMeter =>
+      "Din FRITZ!Box svarer, men ser ikke nogen FRITZ!Smart Energy 250 lige nu. Er den tændt og tilmeldt din FRITZ!Box?";
+  @override
+  String get vKoppelGeenVerseMeting =>
+      "Enheden svarer, men har ingen ny måling lige nu. Se i enhedens egen app, om den stadig måler.";
+  @override
+  String vWaakhondTeller(int n, int van) =>
+      "Talt med: $n af $van dage.";
+  @override
+  String vWaakhondHoog(int pct) =>
+      "Dine paneler leverer omkring ${percent(pct)} af det, appen forventer. Det er påfaldende meget. Passer antallet af paneler og effekten pr. panel?";
+  @override
+  String get vWaakhondGrens =>
+      "Du har angivet en grænse for, hvor meget du må sende til nettet. På solrige dage kan den grænse bremse dine paneler. Så er et lavere udbytte normalt.";
+  @override
+  String get vCsvLeeg =>
+      "Der er ingen kørsler i din log endnu. Der er altså ikke noget at dele.";
+  @override
+  String maandMetJaar(int month, int year) =>
+      '${maandNaam(month)} $year';
+  @override
+  String get perMaand =>
+      'Måned for måned';
+  @override
+  String get perMaandTelefoon =>
+      'Det er kørslerne fra denne telefon.';
+  @override
+  String perMaandEerder(String sinds) =>
+      'Appen kender ikke længere måneden for ældre kørsler. De tæller med i »$sinds«.';
+  @override
+  String eersteBeurt(String maand) =>
+      'Første kørsel: $maand';
+  @override
+  String get balkonOvernemen =>
+      'Jeg har dette sæt';
+  @override
+  String get balkonOvernemenUitleg =>
+      'Så planlægger appen dine apparater efter solen på dette sæt.';
+  @override
+  String klokVerzetOp(String datum) =>
+      '$datum stilles uret en time. Se her igen til den tid: Tiden kan være en anden.';
+  @override
+  String meldTijdTip(String tijd) =>
+      'Du starter som regel dine apparater omkring kl. $tijd. Beskeden kan komme lige før.';
+  @override
+  String meldTijdZet(String tijd) =>
+      'Sæt beskeden til kl. $tijd';
+  @override
+  String get nachtMeten =>
+      'Regn det ud med din elmåler';
+  @override
+  String get nachtMetenUitleg =>
+      'Aflæs måleren, når du går i seng, og når du står op, med tallene efter kommaet. Lad ingen vaskemaskine eller opvaskemaskine køre og ingen bil lade i de timer. Viser den to tal? Læg dem sammen.';
+  @override
+  String get nachtStandAvond =>
+      'Måleren ved sengetid';
+  @override
+  String get nachtStandOchtend =>
+      'Måleren om morgenen';
+  @override
+  String get nachtUren =>
+      'Timer imellem';
+  @override
+  String nachtUitkomst(String watt) =>
+      'Så bruger dit hjem omkring $watt.';
+  @override
+  String get nachtKanNiet =>
+      'Det kan ikke passe. Tjek tallene og timerne igen.';
   @override
   String liveOverGenoeg(String kw, String namen) =>
       "$kw\u00A0kW til overs nu, nok til: $namen.";

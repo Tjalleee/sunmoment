@@ -47,6 +47,10 @@ abstract interface class SettingsHost {
   /// of − or +, for "Ongedaan maken"; null again once undone.
   abstract int? panelsBeforeSteps;
 
+  /// The planned price that went when the price field was emptied: typed
+  /// again while Settings is open, it is back (contract_group.dart).
+  abstract PriceChange? droppedPriceChange;
+
   /// Batch UI (P012-0): the same for the roof parts' counts.
   abstract List<RoofPart>? partsBeforeSteps;
   abstract int? panelsBeforePlugIn;
@@ -602,7 +606,10 @@ class _SettingsGroupCardState extends State<SettingsGroupCard>
   /// chevron follow how far the group is open, and a screen reader hears
   /// whether it is open.
   Widget _header(
-      {required Widget leading, required Widget title, Widget? subtitle}) {
+      {required Widget leading,
+      required Widget title,
+      Widget? subtitle,
+      double? titleGap}) {
     final colors = Theme.of(context).colorScheme;
     final l = MaterialLocalizations.of(context);
     final hint = switch (defaultTargetPlatform) {
@@ -626,6 +633,7 @@ class _SettingsGroupCardState extends State<SettingsGroupCard>
             onTap: () => _setExpanded(!_expanded),
             contentPadding:
                 const EdgeInsetsDirectional.fromSTEB(16, 4, 12, 4),
+            horizontalTitleGap: titleGap,
             leading: leading,
             title: title,
             subtitle: subtitle,
@@ -689,9 +697,9 @@ class _SettingsGroupCardState extends State<SettingsGroupCard>
             if (summary != null && summary != flat.summary)
               Padding(
                 padding: const EdgeInsets.only(bottom: 12),
-                child: Text(summary,
+                child: WholeWords(child: Text(summary,
                     style: Theme.of(context).textTheme.bodyMedium?.copyWith(
-                        color: Theme.of(context).colorScheme.onSurfaceVariant)),
+                        color: Theme.of(context).colorScheme.onSurfaceVariant))),
               ),
           ],
           ...widget.children,
@@ -702,7 +710,10 @@ class _SettingsGroupCardState extends State<SettingsGroupCard>
     final cardTheme = Theme.of(context).cardTheme;
     final big = MediaQuery.textScalerOf(context).scale(1) > 1.3;
     // §14.3: the round mark and its icon grow with large text.
-    final mark = scaledIconSize(context, 36);
+    // Not on a narrow phone: there the title needs that room (its words
+    // shrink to fit, and each title then had a size of its own).
+    final tight = big && MediaQuery.sizeOf(context).width < 400;
+    final mark = tight ? 36.0 : scaledIconSize(context, 36);
     // Drawn as the app's cards, but not a Card: the roof parts inside are
     // the cards of this screen.
     return Padding(
@@ -719,6 +730,7 @@ class _SettingsGroupCardState extends State<SettingsGroupCard>
           crossAxisAlignment: CrossAxisAlignment.stretch,
           children: [
             _header(
+              titleGap: tight ? 8 : null,
               leading: Container(
                 width: mark,
                 height: mark,

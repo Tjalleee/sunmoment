@@ -54,7 +54,7 @@ def get(url, cache):
     name = os.path.join(cache, url.split('://', 1)[1].replace('/', '_').replace('?', '_').replace('&', '_'))
     if os.path.exists(name):
         return open(name, 'rb').read()
-    with urllib.request.urlopen(urllib.request.Request(url, headers=UA), timeout=180) as r:
+    with urllib.request.urlopen(urllib.request.Request(url, headers=UA), timeout=60) as r:
         data = r.read()
     with open(name, 'wb') as f:
         f.write(data)

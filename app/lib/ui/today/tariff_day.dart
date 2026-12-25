@@ -24,7 +24,7 @@ import '../../core/also_good.dart';
 import '../../core/tariff.dart';
 import '../../core/tips.dart';
 import '../../core/regelboek.dart' show CapacityForm;
-import '../../data/countries.dart' show Country;
+import '../../data/countries.dart' show Country, europeCodes;
 import '../../data/day_prices.dart'
     show energinetPricesStopped, hourlyPricesUnreached;
 import '../../data/places.dart' show Region;
@@ -60,6 +60,7 @@ import 'sky_card.dart';
 import 'timer_reminder.dart';
 import '../../feedback/error_log.dart';
 import '../app_icon.dart';
+import '../retry_button.dart';
 import '../section_heading.dart';
 
 /// The price of a kWh the user entered for all day (tips count money
@@ -221,7 +222,7 @@ class _CheapRunRow extends StatelessWidget {
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
-                Text(name, style: theme.textTheme.bodyMedium),
+                WholeWords(child: Text(name, style: theme.textTheme.bodyMedium)),
                 ...body,
               ],
             ),
@@ -480,21 +481,19 @@ class _CheapRunRow extends StatelessWidget {
     final theme = Theme.of(context);
     final muted = theme.colorScheme.onSurfaceVariant;
     return _frame(context, status: RunStatus.skipped, body: [
-      Row(children: [
-        AppIcon(
-            k == SkipKind.notToday
-                ? Icons.do_not_disturb_on_outlined
-                : Icons.check,
-            size: 18,
-            color: muted),
-        const SizedBox(width: 8),
-        Flexible(
+      IconLine(
+          size: 18,
+          icon: (size) => AppIcon(
+              k == SkipKind.notToday
+                  ? Icons.do_not_disturb_on_outlined
+                  : Icons.check,
+              size: size,
+              color: muted),
+          style: theme.textTheme.bodyMedium,
           child: Text(
               k == SkipKind.notToday ? S.vandaagNiet : S.alGedaanNietGeteld,
               key: ValueKey('goedkoop_overgeslagen_${appliance.id}'),
-              style: theme.textTheme.bodyMedium?.copyWith(color: muted)),
-        ),
-      ]),
+              style: theme.textTheme.bodyMedium?.copyWith(color: muted))),
       if (isToday && onSkip != null)
         TextButton.icon(
             key: ValueKey('goedkoop_terug_${appliance.id}'),
@@ -518,18 +517,17 @@ class _CheapRunRow extends StatelessWidget {
     final timer = mark?.timer ?? false;
     final text = mark?.text ?? S.gedaan;
     return _frame(context, status: RunStatus.logged, body: [
-      Row(children: [
-        AppIcon(Icons.check_circle,
-            size: 18,
-            color: SunColors.of(context).good,
-            semanticLabel: timer ? S.isTimerGezet(name) : S.isAangezet(name)),
-        const SizedBox(width: 8),
-        Flexible(
+      IconLine(
+          size: 18,
+          icon: (size) => AppIcon(Icons.check_circle,
+              size: size,
+              color: SunColors.of(context).good,
+              semanticLabel:
+                  timer ? S.isTimerGezet(name) : S.isAangezet(name)),
+          style: theme.textTheme.bodyMedium,
           child: Text(text,
               key: ValueKey('goedkoop_gedaan_${appliance.id}'),
-              style: theme.textTheme.bodyMedium?.copyWith(color: muted)),
-        ),
-      ]),
+              style: theme.textTheme.bodyMedium?.copyWith(color: muted))),
       if (isToday) ...[
         const SizedBox(height: 8),
         Semantics(
@@ -567,8 +565,17 @@ String? alsoGoodOnPriceLine(Settings s, DateTime day, Appliance a,
     final home = placeDateUtc(day.year, day.month, day.day, h);
     if (home.isAfter(from)) from = home;
   }
+  final byId = {for (final x in s.toAppliances()) x.id: x};
   final found = alsoGoodOnPrice(hours, a, run.startUtc,
-      notBeforeUtc: from, quiet: s.quietRange);
+      notBeforeUtc: from,
+      quiet: s.quietRange,
+      others: [
+        for (final r in runs)
+          for (final id in r.applianceIds)
+            if (id != a.id)
+              if (byId[id] case final Appliance x)
+                PlannedRun(appliance: x, startUtc: r.startUtc),
+      ]);
   return found == null ? null : S.ookGoed(clockAt(found.startUtc));
 }
 
@@ -741,7 +748,7 @@ class TariffDayCard extends StatefulWidget {
 
   /// Review 8.16.1: "Opnieuw" under "today's hourly prices are not in";
   /// null: no button.
-  final VoidCallback? onRetryPrices;
+  final FutureOr<void> Function()? onRetryPrices;
 
   /// The timer question while the timers are not chosen yet.
   final Widget? timerQuestion;
@@ -945,13 +952,19 @@ class _TariffDayState extends State<TariffDayCard> {
     final w = placeTime(startUtc);
     // Into the log, no "Nu goedkoop" for it any more, off the widget at
     // once, as on the sunny card (data/run_log.dart).
-    final done = await logRun(widget.day, a.id, RunSource.card,
-        shift: ShiftEntry(_dayKey, a.id, s.planContext().runKwh(a.id),
-            money: money,
-            currency: money == null ? null : s.currency,
-            startMin: w.hour * 60 + w.minute,
-            startUtc: startUtc,
-            minutes: a.programDuration.inMinutes));
+    final LogResult done;
+    try {
+      done = await logRun(widget.day, a.id, RunSource.card,
+          shift: ShiftEntry(_dayKey, a.id, s.planContext().runKwh(a.id),
+              money: money,
+              currency: money == null ? null : s.currency,
+              startMin: w.hour * 60 + w.minute,
+              startUtc: startUtc,
+              minutes: a.programDuration.inMinutes));
+    } catch (e) {
+      _notSaved(e);
+      return;
+    }
     if (mounted) setState(() => _log = done.shiftLog);
   }
 
@@ -959,9 +972,25 @@ class _TariffDayState extends State<TariffDayCard> {
   /// last night shown on today's card ([ShiftLog.runsFor]).
   Future<void> _unlogRun(String id, {DateTime? day}) async {
     runTapFeel();
-    final undone =
-        await unlogRun(day ?? widget.day, id, RunSource.card, shift: true);
+    final LogResult undone;
+    try {
+      undone =
+          await unlogRun(day ?? widget.day, id, RunSource.card, shift: true);
+    } catch (e) {
+      _notSaved(e);
+      return;
+    }
     if (mounted) setState(() => _log = undone.shiftLog);
+  }
+
+  /// Not kept (a full phone): the row stays as it was and the user hears
+  /// it, as on the sunny card.
+  void _notSaved(Object e) {
+    unawaited(logError('today.run', e, typeOnly: true));
+    if (!mounted) return;
+    announce(context, S.nietBewaard, alsoShown: true);
+    ScaffoldMessenger.maybeOf(context)
+        ?.showSnackBar(SnackBar(content: Text(S.nietBewaard)));
   }
 
   @override
@@ -1024,6 +1053,7 @@ class _TariffDayState extends State<TariffDayCard> {
       Span? expensive,
       bool? flatCheap,
       Span? restFlat,
+      Span? nextCheap,
       Map<String, ReadyByPrice> readyBy
     }) planWith(QuietHours? quiet) {
     List<CheapRun> runs = const [];
@@ -1034,6 +1064,7 @@ class _TariffDayState extends State<TariffDayCard> {
     // R8 #4: the rest of the day has one price (the span: tomorrow's
     // cheap stretch, or an empty one).
     Span? restFlat;
+    Span? nextCheap;
     if (hourly) {
       final advice = priceAdvice(
         hours: widget.dynamicHours,
@@ -1097,6 +1128,7 @@ class _TariffDayState extends State<TariffDayCard> {
       runs = t.runs;
       expensive = t.expensive;
       readyBy = t.readyBy;
+      nextCheap = t.nextCheap;
       if (t.flat) flatCheap = t.flatBand?.cheap ?? false;
       if (t.restFlat) {
         restFlat = t.nextCheap ?? (fromUtc: from, toUtc: from);
@@ -1107,6 +1139,7 @@ class _TariffDayState extends State<TariffDayCard> {
       expensive: expensive,
       flatCheap: flatCheap,
       restFlat: restFlat,
+      nextCheap: nextCheap,
       readyBy: readyBy
     );
     }
@@ -1178,11 +1211,11 @@ class _TariffDayState extends State<TariffDayCard> {
       if (widget.isToday && retry != null) {
         children.add(Align(
           alignment: AlignmentDirectional.centerStart,
-          child: TextButton(
+          child: RetryButton(
               style: startEdgeLink(),
-              key: const ValueKey('uurprijzen_opnieuw'),
+              buttonKey: const ValueKey('uurprijzen_opnieuw'),
               onPressed: retry,
-              child: Text(S.opnieuw)),
+              label: S.opnieuw),
         ));
       }
     } else if (!withPanels &&
@@ -1221,8 +1254,8 @@ class _TariffDayState extends State<TariffDayCard> {
         children.add(Padding(
             padding: const EdgeInsets.only(top: 4),
             child: Text(
-                S.prijsMorgenGoedkoop(
-                    windowText(restFlat.fromUtc, restFlat.toUtc)),
+                keepRanges(S.prijsMorgenGoedkoop(
+                    windowText(restFlat.fromUtc, restFlat.toUtc))),
                 key: const ValueKey('prijs_morgen_goedkoop'),
                 style: theme.textTheme.bodyMedium)));
       }
@@ -1541,6 +1574,9 @@ class _TariffDayState extends State<TariffDayCard> {
       // line per appliance that has no moment, with the reason. Hourly
       // prices plan today only.
       final missing = <String>[];
+      // No moment left outside the dear hours today: when tomorrow is
+      // cheap, so the line is no dead end.
+      var waitForNext = false;
       if (schedule != null || (hourly && widget.isToday)) {
         final inRuns = {for (final r in runs) ...r.applianceIds};
         final quiet = s.quietRange;
@@ -1568,6 +1604,7 @@ class _TariffDayState extends State<TariffDayCard> {
             missing.add(S.klaarVoorPrijsPastNiet(name, _readyByClock(by)));
             continue;
           }
+          if (!withoutQuiet.contains(a.id) && !byHand) waitForNext = true;
           missing.add(withoutQuiet.contains(a.id)
               ? S.prijsNietStil(name, hhmm(DateTime(2000, 1, 1, quiet!.fromHour)),
                   hhmm(DateTime(2000, 1, 1, quiet.toHour)),
@@ -1582,6 +1619,11 @@ class _TariffDayState extends State<TariffDayCard> {
                           isToday: isToday)
                       : S.prijsNietDuur(name, isToday: isToday));
         }
+      }
+      final nextCheap = planned.nextCheap;
+      if (waitForNext && widget.isToday && nextCheap != null) {
+        missing.add(S.prijsMorgenGoedkoop(
+            windowText(nextCheap.fromUtc, nextCheap.toUtc)));
       }
       // A-15 ([readyByEnabled]): an own end time that moves a run to a
       // dearer moment says so, as in the sun ([S.klaarVoorKost]).
@@ -2032,13 +2074,19 @@ class TipCard extends StatefulWidget {
             sunny: sunny,
             state: st,
             dryerKwh: settings.planContext().runKwh(Appliance.dryer.id),
-            onlyLineDry: lineDryOnly) !=
+            onlyLineDry: lineDryOnly,
+            eco4060: hasEco4060(settings)) !=
         null;
   }
 
   @override
   State<TipCard> createState() => _TipCardState();
 }
+
+/// Whether the washing machines where [s] is have "eco 40-60"
+/// (core/tips.dart): in Europe.
+bool hasEco4060(Settings s) =>
+    s.country != Country.world || europeCodes.contains(s.placeCc);
 
 const _tipsKey = 'tips_v1';
 
@@ -2081,7 +2129,8 @@ class _TipCardState extends State<TipCard> {
         sunny: widget.sunny,
         state: st,
         dryerKwh: _dryerKwh,
-        onlyLineDry: widget.lineDryOnly);
+        onlyLineDry: widget.lineDryOnly,
+        eco4060: hasEco4060(widget.settings));
     if (tip != null && st.shownDay != today) {
       st = TipState(
           never: st.never, done: st.done, shown: tip.id, shownDay: today);
@@ -2199,12 +2248,11 @@ class _TipCardState extends State<TipCard> {
             ],
             const SizedBox(height: 12),
             if (_done)
-              Row(children: [
-                AppIcon(Icons.check_circle,
-                    size: 18, color: SunColors.of(context).good),
-                const SizedBox(width: 8),
-                Flexible(child: Text(S.tipGeteld)),
-              ])
+              IconLine(
+                  size: 18,
+                  icon: (size) => AppIcon(Icons.check_circle,
+                      size: size, color: SunColors.of(context).good),
+                  child: Text(S.tipGeteld))
             else
               Wrap(
                 spacing: 8,
@@ -2300,7 +2348,7 @@ class _ShiftWeekCardState extends State<ShiftWeekCard> {
             children: [
               Row(children: [
                 AppIcon(Icons.savings_outlined,
-                    size: 20, color: SunColors.of(context).sunText),
+                    size: scaledIconSize(context, 20), color: SunColors.of(context).sunText),
                 const SizedBox(width: 8),
                 Expanded(
                     child: SectionHeading(child: Text(S.goedkoopTitel,

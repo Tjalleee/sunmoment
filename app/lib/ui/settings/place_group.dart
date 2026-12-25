@@ -10,18 +10,20 @@ import 'package:flutter/material.dart';
 import '../../background/notifications.dart';
 import '../../core/dk_grid.dart' show GridCompany, GridTariff;
 import '../../core/place_clock.dart';
-import '../../core/tariff.dart' show Contract;
+import '../../core/price_advice.dart' show AllInFormula;
+import '../../core/tariff.dart' show Contract, HourBlock;
 import '../../data/countries.dart';
 import '../../data/dk_grid_store.dart';
 import '../../data/earn_back.dart' show freezeSunWorth;
 import '../../data/places.dart';
-import '../../data/savings.dart' show OwnTariff;
+import '../../data/savings.dart' show OwnTariff, PriceChange;
 import '../../data/settings.dart';
 import '../../data/yield_log.dart' show YieldLog;
 import '../../l10n/strings.dart';
 import '../adaptive.dart';
 import '../grid_company_screen.dart';
 import '../place_picker.dart';
+import '../whole_words.dart';
 import 'settings_group.dart';
 import '../icon_scale.dart';
 import '../announce.dart' show keepBar;
@@ -94,8 +96,12 @@ void applyRuleMove(Settings s, String keyBefore,
 void samePanelsNewPlace(Settings s) {
   s.calibration = 1.0;
   s.clearShade();
-  // E14: a feed-in limit belongs to the old address's connection.
-  s.exportLimitW = null;
+  // E14: a feed-in limit belongs to the old address's connection. The
+  // suggested one for a new German system belongs to the panels, which
+  // move along: it stays with the answer it came from.
+  if (s.de60LimitW == null || s.exportLimitW != s.de60LimitW) {
+    s.exportLimitW = null;
+  }
   // A-14 (cluster gamma): so does the fuse or agreed power.
   s.powerLimitKw = null;
   _forgetYieldFactor(s);
@@ -154,10 +160,16 @@ void startRoofOver(Settings s) {
   s.clearShade();
   s.inverterKw = null;
   s.exportLimitW = null;
+  // "Since 25 February 2025?" was about the old roof's system.
+  s.deNewSystem = null;
   // impl3-3: the fuse or agreed power belongs to the old address too.
   s.powerLimitKw = null;
   _forgetYieldFactor(s);
 }
+
+/// The town a change of country in this Settings screen filled in: the
+/// next pick of a town completes that change.
+final _countryTown = Expando<(String, double, double)>();
 
 class PlaceGroup extends SettingsGroup {
   const PlaceGroup(super.host);
@@ -175,116 +187,7 @@ class PlaceGroup extends SettingsGroup {
           code: s.country == Country.world
               ? s.placeCc
               : codeOf(s.country),
-          onChanged: (code) async {
-            // The country's largest town below comes from the town list.
-            if (countryForCode(code) == Country.world) await loadWorldPlaces();
-            if (!mounted) return;
-            // Review 6, §12.1 (R3-E): another country changes the plan
-            // (and may take the prices): asked first.
-            final now =
-                s.country == Country.world ? s.placeCc : codeOf(s.country);
-            if (code == now) return;
-            // update 4 (a50 #33): with panels the same question as for a
-            // new town, "Ook een ander dak?" (it was only "Je plan
-            // verandert", and the old roof's shade and correction moved
-            // along abroad).
-            final to = countryForCode(code) == Country.world
-                ? searchWorldPlaces('', cc: code, limit: 1).firstOrNull
-                : countryForCode(code).defaultPlace;
-            bool? otherRoof;
-            if (s.hasPanels && to != null) {
-              otherRoof = await _askOtherRoof(to.name,
-                  extra: S.verhuisPrijzenWeg);
-              if (otherRoof == null) {
-                if (mounted) setState(() {});
-                return;
-              }
-            // ignore: use_build_context_synchronously
-            } else if (!await confirmPlanChange(context,
-                // Fixer 11 (review r32): what goes, said before.
-                what: S.verhuisPrijzenWeg)) {
-              // The list shows the country that stays.
-              if (mounted) setState(() {});
-              return;
-            }
-            if (!mounted) return;
-            // Review 6, §1.9 (R6-D2): one wrong tap in the list wiped the
-            // prices for good. What the change takes away is kept for
-            // "Ongedaan maken".
-            final undo = _CountryUndo.of(this);
-            var wiped = false;
-            var turned = false;
-            setState(() {
-              final before =
-                  s.country == Country.world ? s.placeCc : codeOf(s.country);
-              final c = countryForCode(code);
-              // Update 2 (u2settings, D89): the own sun's kWh so far keep
-              // the old country's worth and currency.
-              if (code != before) {
-                s.frozenWorth = freezeSunWorth(s, placeNow());
-              }
-              s.country = c;
-              if (c == Country.world) {
-                // The country's largest town for now; the field below
-                // shows its other towns.
-                final towns = searchWorldPlaces('', cc: code, limit: 1);
-                if (towns.isNotEmpty) turned = _setPlace(towns.first);
-              } else {
-                turned = _setPlace(c.defaultPlace);
-              }
-              // SCEN #7: the answers about the old country's contract.
-              if (code != before) s.forgetCountryAnswers();
-              // Fixer 12: own cheap hours and own prices of the old
-              // country's contract go too, so the contract is asked
-              // again (as the tariff below; "Ongedaan maken" keeps it).
-              final ct = s.contract;
-              if (code != before &&
-                  ct != null &&
-                  (ct.blocks.isNotEmpty ||
-                      ct.weekendCheap ||
-                      ct.weekendBlocks.isNotEmpty ||
-                      ct.seasonBlocks.isNotEmpty ||
-                      ct.prices.isNotEmpty ||
-                      ct.price != null)) {
-                wiped = true;
-                s.contract = null;
-              }
-              // The tariff belongs to the old country (as in the setup),
-              // also where the currency is the same.
-              if (s.ownTariff != null && code != before) {
-                wiped = true;
-                s.ownTariff = null;
-                priceCtrl.clear();
-                exportCtrl.clear();
-                costCtrl.clear();
-              }
-              if (otherRoof == true) {
-                startRoofOver(s);
-                yearlyCtrl.clear();
-              } else if (otherRoof == false) {
-                samePanelsNewPlace(s);
-              } else if (code != before) {
-                // Without panels: the old address's fuse or agreed power
-                // goes too ("Ongedaan maken" keeps it).
-                s.powerLimitKw = null;
-              }
-            });
-            unawaited(save());
-            if (otherRoof != null) unawaited(_forgetLearned(undo));
-            // Fixer 11 (review r29): "Plaats" stays open after a change of
-            // country: the town is the country's default one, and the
-            // user picks their own next (that pick opens the panels).
-            // No line about panels a home without them does not have.
-            final turnedLine =
-                turned && s.hasPanels ? S.panelenNaar(s.lat < 0) : null;
-            if (wiped) {
-              _offerUndo(undo, extra: turnedLine);
-            } else {
-              settingsChanged(host, s.placeName, () => undo.restore(this),
-                  extra: turnedLine);
-            }
-            await _askGridCompanyAgain(undo);
-          },
+          onChanged: _countryPicked,
         ),
         const SizedBox(height: 12),
         // Review 6, §2.5 (R4-A): the same picker as the introduction;
@@ -301,6 +204,7 @@ class PlaceGroup extends SettingsGroup {
                   Place(s.placeName, s.lat, s.lon, s.placeRegion, null, null,
                       null, null, s.placeArea),
           onSelected: _placePicked,
+          onElsewhere: (code, p) => unawaited(_countryPicked(code, p)),
         ),
         // Batch UI (P029-0): most moves stay in the same town; picking it
         // again changed nothing, so the old roof's shade and correction
@@ -320,13 +224,13 @@ class PlaceGroup extends SettingsGroup {
           const SizedBox(height: 8),
           SunSwitchTile(
             contentPadding: EdgeInsets.zero,
-            title: Text(S.oudeRegelingVraag(S.regelingNaam(s.legacyScheme!))),
+            title: WholeWords(child: Text(S.oudeRegelingVraag(S.regelingNaam(s.legacyScheme!)))),
             // Review (round 3): where the old scheme hides no amount a
             // yes only pauses the money advice ([Settings.legacyNettingOn]
             // stays false): say so under the switch.
-            subtitle: Text(s.legacyNetting && !s.legacyHidesAmount
+            subtitle: WholeWords(child: Text(s.legacyNetting && !s.legacyHidesAmount
                 ? '${S.oudeRegelingUitleg} ${S.oudeRegelingAlleenGeld}'
-                : S.oudeRegelingUitleg),
+                : S.oudeRegelingUitleg)),
             value: s.legacyNetting,
             onChanged: (v) {
               setState(() => s.legacyNetting = v);
@@ -336,6 +240,129 @@ class PlaceGroup extends SettingsGroup {
         ],
       ],
     );
+
+  /// Another country, with its largest town for now, or with [town] (a
+  /// town abroad typed in the search field).
+  Future<void> _countryPicked(String code, [Place? town]) async {
+    // The country's largest town below comes from the town list.
+    if (countryForCode(code) == Country.world) await loadWorldPlaces();
+    if (!mounted) return;
+    // Review 6, §12.1 (R3-E): another country changes the plan
+    // (and may take the prices): asked first.
+    final now =
+        s.country == Country.world ? s.placeCc : codeOf(s.country);
+    if (code == now) return;
+    // update 4 (a50 #33): with panels the same question as for a
+    // new town, "Ook een ander dak?" (it was only "Je plan
+    // verandert", and the old roof's shade and correction moved
+    // along abroad).
+    final to = town ?? (countryForCode(code) == Country.world
+        ? searchWorldPlaces('', cc: code, limit: 1).firstOrNull
+        : countryForCode(code).defaultPlace);
+    bool? otherRoof;
+    if (s.hasPanels && to != null) {
+      otherRoof = await _askOtherRoof(to.name,
+          extra: S.verhuisPrijzenWeg);
+      if (otherRoof == null) {
+        if (mounted) setState(() {});
+        return;
+      }
+    // ignore: use_build_context_synchronously
+    } else if (!await confirmPlanChange(context,
+        // Fixer 11 (review r32): what goes, said before.
+        what: S.verhuisPrijzenWeg)) {
+      // The list shows the country that stays.
+      if (mounted) setState(() {});
+      return;
+    }
+    if (!mounted) return;
+    // Review 6, §1.9 (R6-D2): one wrong tap in the list wiped the
+    // prices for good. What the change takes away is kept for
+    // "Ongedaan maken".
+    final undo = _CountryUndo.of(this);
+    var wiped = false;
+    var turned = false;
+    setState(() {
+      final before =
+          s.country == Country.world ? s.placeCc : codeOf(s.country);
+      final c = countryForCode(code);
+      // Update 2 (u2settings, D89): the own sun's kWh so far keep
+      // the old country's worth and currency.
+      if (code != before) {
+        s.frozenWorth = freezeSunWorth(s, placeNow());
+      }
+      s.country = c;
+      if (town != null) {
+        turned = _setPlace(town);
+      } else if (c == Country.world) {
+        // The country's largest town for now; the field below
+        // shows its other towns.
+        final towns = searchWorldPlaces('', cc: code, limit: 1);
+        if (towns.isNotEmpty) turned = _setPlace(towns.first);
+      } else {
+        turned = _setPlace(c.defaultPlace);
+      }
+      // SCEN #7: the answers about the old country's contract.
+      if (code != before) {
+        s
+          ..forgetCountryAnswers()
+          ..forgetCountryContract();
+      }
+      // Fixer 12: own cheap hours and own prices of the old
+      // country's contract go too, so the contract is asked
+      // again (as the tariff below; "Ongedaan maken" keeps it).
+      final ct = s.contract;
+      if (code != before &&
+          ct != null &&
+          (ct.blocks.isNotEmpty ||
+              ct.weekendCheap ||
+              ct.weekendBlocks.isNotEmpty ||
+              ct.seasonBlocks.isNotEmpty ||
+              ct.prices.isNotEmpty ||
+              ct.price != null)) {
+        wiped = true;
+        s.contract = null;
+      }
+      if (code != before) host.droppedPriceChange = null;
+      // The tariff belongs to the old country (as in the setup),
+      // also where the currency is the same.
+      if (s.ownTariff != null && code != before) {
+        wiped = true;
+        s.ownTariff = null;
+        priceCtrl.clear();
+        exportCtrl.clear();
+        costCtrl.clear();
+      }
+      if (otherRoof == true) {
+        startRoofOver(s);
+        yearlyCtrl.clear();
+      } else if (otherRoof == false) {
+        samePanelsNewPlace(s);
+      } else if (code != before) {
+        // Without panels: the old address's fuse or agreed power
+        // goes too ("Ongedaan maken" keeps it).
+        s.powerLimitKw = null;
+      }
+    });
+    unawaited(save());
+    if (town == null) {
+      _countryTown[host] = (s.placeName, s.lat, s.lon);
+    }
+    if (otherRoof != null) unawaited(_forgetLearned(undo));
+    // Fixer 11 (review r29): "Plaats" stays open after a change of
+    // country: the town is the country's default one, and the
+    // user picks their own next (that pick opens the panels).
+    // No line about panels a home without them does not have.
+    final turnedLine =
+        turned && s.hasPanels ? S.panelenNaar(s.lat < 0) : null;
+    if (wiped) {
+      _offerUndo(undo, extra: turnedLine);
+    } else {
+      settingsChanged(host, s.placeName, () => undo.restore(this),
+          extra: turnedLine);
+    }
+    await _askGridCompanyAgain(undo);
+  }
 
   /// Another town. Review 6 (R3-E): §12.5 moving house did not exist:
   /// with panels one question, "Ook een ander dak?". "Ja, ander dak"
@@ -354,7 +381,14 @@ class PlaceGroup extends SettingsGroup {
   Future<void> _moved(Place? p) async {
     final undo = _CountryUndo.of(this);
     bool? otherRoof;
-    if (s.hasPanels) {
+    // The own town right after another country: the change of country
+    // asked the question and applied the answer; not asked twice, and
+    // what was filled in since stays.
+    final asked = p != null &&
+        _countryTown[host] == (s.placeName, s.lat, s.lon);
+    if (asked) {
+      otherRoof = null;
+    } else if (s.hasPanels) {
       otherRoof = await _askOtherRoof(p?.name ?? s.placeName);
       // Closed without an answer: the place stays as it was.
       if (otherRoof == null) {
@@ -385,15 +419,15 @@ class PlaceGroup extends SettingsGroup {
         yearlyCtrl.clear();
       } else if (otherRoof == false) {
         samePanelsNewPlace(s);
-      } else if (p != null) {
+      } else if (p != null && !asked) {
         // A move without panels: the fuse or agreed power belongs to the
         // old address, as with panels ("Ongedaan maken" keeps it).
         s.powerLimitKw = null;
       }
     });
     unawaited(save());
-    if (otherRoof != null) {
-      unawaited(_forgetLearned(undo));
+    if (otherRoof != null) unawaited(_forgetLearned(undo));
+    if (otherRoof != null || asked && s.hasPanels) {
       // Batch UI (P029-1): "Nee" too: check the side and tilt.
       // ignore: use_build_context_synchronously
       SettingsAccordion.maybeOf(context)?.value = const ValueKey('groep2');
@@ -415,7 +449,7 @@ class PlaceGroup extends SettingsGroup {
           scrollable: true,
           // P029-3: what each answer keeps and clears ([startRoofOver]);
           // a balcony kit is asked about its balcony.
-          title: Text(s.plugInSolar ? S.anderBalkonVraag : S.anderDakVraag),
+          title: WholeWords(child: Text(s.plugInSolar ? S.anderBalkonVraag : S.anderDakVraag)),
           // Fixer 10 (r29): and what "Nee" clears ([samePanelsNewPlace]).
           content: Text(
               '${S.anderDakUitleg(name, balkon: s.plugInSolar)}\n\n'
@@ -552,6 +586,7 @@ class _CountryUndo {
   final double? inverterKw;
   // E14: the feed-in limit, emptied with the roof.
   final int? exportLimitW;
+  final bool? deNewSystem;
   // A-14 (cluster gamma): the own power limit, emptied with a move.
   final double? powerLimitKw;
   final String yearly;
@@ -573,6 +608,13 @@ class _CountryUndo {
   final String? yieldFactorFor;
   final int yieldFactorDays;
   LearnedYieldBefore? logBefore;
+  // What [Settings.forgetCountryContract] takes.
+  final PriceChange? priceChange;
+  final List<PriceChange> priceHistory;
+  final DateTime? contractEnd;
+  final bool exportHourly;
+  final AllInFormula? allInFormula;
+  final List<HourBlock> gridCheapBlocks;
   _CountryUndo._(
       this.country,
       this.place,
@@ -594,6 +636,7 @@ class _CountryUndo {
       this.shadeFromOn,
       this.inverterKw,
       this.exportLimitW,
+      this.deNewSystem,
       this.yearly,
       this.countryAnswers,
       this.nettingSaid,
@@ -603,7 +646,13 @@ class _CountryUndo {
       this.dkGridName,
       this.dkGridZone,
       this.dkGridTariff,
-      {this.powerLimitKw,
+      {this.priceChange,
+      this.priceHistory = const [],
+      this.contractEnd,
+      this.exportHourly = false,
+      this.allInFormula,
+      this.gridCheapBlocks = const [],
+      this.powerLimitKw,
       this.yearlyKwhKwp,
       this.yearlyKwhAt,
       this.yieldFactor,
@@ -634,6 +683,7 @@ class _CountryUndo {
         s.shadeFromOn,
         s.inverterKw,
         s.exportLimitW,
+        s.deNewSystem,
         g.yearlyCtrl.text,
         s.countryAnswers,
         s.nettingSaid,
@@ -643,6 +693,12 @@ class _CountryUndo {
         s.dkGridName,
         s.dkGridZone,
         s.dkGridTariff,
+        priceChange: s.priceChange,
+        priceHistory: s.priceHistory,
+        contractEnd: s.contractEnd,
+        exportHourly: s.exportHourly,
+        allInFormula: s.allInFormula,
+        gridCheapBlocks: s.gridCheapBlocks,
         powerLimitKw: s.powerLimitKw,
         yearlyKwhKwp: s.yearlyKwhKwp,
         yearlyKwhAt: s.yearlyKwhAt,
@@ -684,7 +740,15 @@ class _CountryUndo {
     s.shadeFromOn = shadeFromOn;
     s.inverterKw = inverterKw;
     s.exportLimitW = exportLimitW;
-    s.powerLimitKw = powerLimitKw;
+    s
+      ..powerLimitKw = powerLimitKw
+      ..priceChange = priceChange
+      ..priceHistory = priceHistory
+      ..contractEnd = contractEnd
+      ..exportHourly = exportHourly
+      ..allInFormula = allInFormula
+      ..gridCheapBlocks = gridCheapBlocks
+      ..deNewSystem = deNewSystem;
     g.yearlyCtrl.text = yearly;
     s.countryAnswers = countryAnswers;
     s.nettingSaid = nettingSaid;

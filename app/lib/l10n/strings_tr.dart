@@ -53,7 +53,7 @@ class StringsTr extends Strings {
       "Yarın saat $tijd için bir bildirim alacaksınız.";
   @override
   String fAvondVanafMorgen(String name, String tijd) =>
-      '$name: zamanlayıcınız için henüz çok erken — yarın saat $tijd sonrası kurun.';
+      '$name: zamanlayıcınız için henüz çok erken — yarın saat $tijd olduktan sonra kurun.';
   @override
   String get fSpecialAlVoorbij =>
       "Bu bitiş saati bugün zaten geçti. Daha geç bir saat seçin.";
@@ -348,7 +348,7 @@ class StringsTr extends Strings {
   String get zetNuAan => 'Şimdi açın';
   @override
   String get geenApparaten =>
-      'Hangi cihazların planlanacağını Ayarlar\'dan seçin.';
+      'Hangi cihazların planlanacağını $instellingen → $grpApparaten bölümünden seçin.';
   @override
   String get drogerNaThuiskomst =>
       'Kurutma makinesini yalnızca evde biri varken planlıyoruz; ayarlarınıza göre günün en güneşli kısmında evde kimse yok.';
@@ -405,6 +405,11 @@ class StringsTr extends Strings {
     Currency.gbp => '£$amount',
     Currency.dkk => 'DKK $amount',
   };
+  // Turkish writes the lira as "TL" after the amount.
+  @override
+  String moneyIso(String iso, String amount) => iso == 'TRY'
+      ? '${groupThousands(amount)} TL'
+      : super.moneyIso(iso, amount);
   @override
   String get besparingZonderBedrag =>
       'Çamaşır makinesi, bulaşık makinesi ve kurutma makinesi birlikte yılda '
@@ -510,7 +515,7 @@ class StringsTr extends Strings {
   String get huisTitel => 'Ev halkı';
   @override
   String get huisUitleg =>
-      'Evinizdeki telefonları bağlayın. Böylece hafta kartı herkesin çalıştırmalarını sayar ve başkasının neyi zaten başlattığını görürsünüz. Her şey şifrelenir; biz okuyamayız.';
+      'Evinizdeki telefonları bağlayın. Böylece hafta kartı herkesin güneşle çalıştırmalarını sayar ve başkasının neyi zaten başlattığını görürsünüz. Her şey şifrelenir; biz okuyamayız.';
   @override
   String get huisStart => 'Kodumu göster';
   @override
@@ -700,7 +705,7 @@ class StringsTr extends Strings {
   @override
   String get weggooien => 'Kaydetme';
   @override
-  String get voorbeeldEbike => 'Elektrikli bisiklet bataryası';
+  String get voorbeeldEbike => 'E-bisiklet bataryası';
   @override
   String get voorbeeldOntvochtiger => 'Nem alıcı';
   @override
@@ -824,9 +829,9 @@ class StringsTr extends Strings {
   @override
   String get autoGeen => 'Hayır';
   @override
-  String get auto1Fase => 'Evet, standart bağlantı (1\u00A0faz)';
+  String get auto1Fase => "Evet, tek fazlı (1\u00A0faz)";
   @override
-  String get auto3Fasen => 'Evet, üç fazlı bağlantı (3\u00A0faz)';
+  String get auto3Fasen => "Evet, üç fazlı (3\u00A0faz)";
   @override
   String get ampVraag =>
       "Aracınız faz başına kaç amperle şarj oluyor? Araç ve şarj istasyonundan düşük olanı seçin.";
@@ -872,7 +877,7 @@ class StringsTr extends Strings {
   @override
   String get tijdAvondmelding => 'Akşam bildiriminin saati';
   @override
-  String get tijdAvondmeldingUitleg => clockTexts('16:00 veya sonrası bir saat seçin. Gece yarısı kaybolur; plan sonra uygulamada.');
+  String get tijdAvondmeldingUitleg => clockTexts('16:00 veya sonrası bir saat seçin. Bildirim gece yarısı kaybolur; plan sonra uygulamada.');
   @override
   String get avondmelding => 'Akşam bildirimi: yarının planı';
   @override
@@ -909,7 +914,7 @@ class StringsTr extends Strings {
       : 'Bu hafta $n kez kendi güneşinizle';
   @override
   String get huisVol =>
-      'Bu ev halkı dolu: en fazla 8 telefon olabilir. Bağlantısı kesilmemiş eski telefonlar 90 gün boyunca sayılır. O zaman “$huisNieuweCode” düğmesine dokunun ve yeni kodu ev halkınıza gönderin.';
+      'Bu ev halkı dolu: en fazla 8 telefon olabilir. Bağlantısı kesilmemiş eski telefonlar 90 gün daha sayılır. Beklemek istemiyor musunuz? “$huisNieuweCode” düğmesine dokunun ve yeni kodu ev halkınıza gönderin.';
   // free1 (kFreeOnRequest)
   @override
   String get gratisVragenKnop =>
@@ -1206,10 +1211,10 @@ class StringsTr extends Strings {
       "Yeni sistemler bu saatlerde şebekeye verilen elektrik için ödeme almayabilir. O saatlerde kendi güneş elektriğinizi kullanın veya depolayın.";
   @override
   String get de51Mogelijk =>
-      "Sisteminiz 25 Şubat 2025'ten beri mi çalışıyor? O zaman bu saatlerde şebekeye verdiğiniz elektrik için ödeme almayabilirsiniz. Kendi güneş elektriğinizi kullanın veya depolayın.";
+      "Sisteminiz 25 Şubat 2025'te veya daha sonra mı çalışmaya başladı? O zaman bu saatlerde şebekeye verdiğiniz elektrik için ödeme almayabilirsiniz. Kendi güneş elektriğinizi kullanın veya depolayın.";
   @override
   String get deNieuwVraag =>
-      "Sistem 25 Şubat 2025'ten beri çalışıyor";
+      "Sistem 25 Şubat 2025'te veya daha sonra çalışmaya başladı";
   @override
   String get deNieuwUitleg =>
       "O zaman borsa fiyatının sıfırın altında olduğu saatlerde şebekeye verdiğiniz elektrik için ödeme almayabilirsiniz.";
@@ -1525,7 +1530,7 @@ class StringsTr extends Strings {
   // dontkillmyapp.com/motorola, /realme and /vivo.
   @override
   List<String> get hulpMotorola => const [
-    'Ayarlar → Uygulamalar → SunMoment → Uygulama pil kullanımı → “Kısıtlanmamış”ı seçin.',
+    'Ayarlar → Uygulamalar → SunMoment → Uygulamaların pil kullanımı → “Kısıtlanmamış”ı seçin.',
   ];
   @override
   List<String> get hulpRealme => const [
@@ -1779,7 +1784,7 @@ class StringsTr extends Strings {
   // KOPPEL-4 (14 November 2026).
   @override
   String get koppelTitelProef =>
-      'Sayacınızı veya invertörünüzü bağlayın (deneme)';
+      'Sayacınızı veya invertörünüzü bağlayın (beta)';
   @override
   String get koppelProefUitleg =>
       'Yeni: uygulama yalnızca okur, kendi wifi\'nizde. Bir test raporu bize yardımcı olur.';
@@ -1797,7 +1802,7 @@ class StringsTr extends Strings {
   // R11B (review 11, 14 November 2026).
   @override
   String get geldDalprijsOnbekend =>
-      "Elektriğiniz belirli saatlerde daha ucuz. Uygulama olmadan bir cihaz çoğu zaman bu ucuz saatlerde çalışır. Bu yüzden burada tutar yok. Ayarlar'da saatlerinizin kWh başına fiyatlarını girin; uygulama tutarı o zaman hesaplar.";
+      "Elektriğiniz belirli saatlerde daha ucuz. Uygulama olmadan bir cihaz çoğu zaman bu ucuz saatlerde çalışır. Bu yüzden burada tutar yok. $instellingen → $stroomEnPrijs bölümünde saatlerinizin kWh başına fiyatlarını girin; uygulama tutarı o zaman hesaplar.";
   @override
   String zinnen(String a, String b) => '$a $b';
   @override
@@ -2029,7 +2034,7 @@ class StringsTr extends Strings {
       "Home Assistant'ta profiliniz → Güvenlik altında uzun ömürlü bir erişim token'ı oluşturun ve aşağıya yapıştırın. Home Assistant'ınızın IP adresini yazın (port 8123). Uygulama şebekeyi, panelleri ve bataryayı Enerji panonuzun bildiği gibi okur. En iyisi bunun için yönetici hakları olmayan ayrı bir kullanıcı oluşturun.";
   @override
   String get koppelStapYouless =>
-      "YouLess'inizin IP adresini yazın; modeminizde bulabilirsiniz. Uygulama gücü bulut olmadan doğrudan YouLess'ten okur. Şifresi mi var? O zaman kapatın: uygulama giriş yapmaz.";
+      "YouLess'inizin IP adresini yazın; modeminizde bulabilirsiniz. Uygulama gücü bulut olmadan doğrudan YouLess'ten okur. Şifresi mi var? O zaman uygulama onu okuyamaz, çünkü giriş yapmaz. Şifreyi açık bırakın.";
   @override
   String get koppelStapEsphome =>
       "SlimmeLezer'inizin veya başka bir ESPHome P1 okuyucunuzun IP adresini yazın. ESPHome web sunucusu açık olmalı; SlimmeLezer'de varsayılan olarak açıktır. Uygulama yalnızca gücü okur.";
@@ -2398,7 +2403,7 @@ class StringsTr extends Strings {
       "Neden?";
   @override
   String get eigenPrijsWaaromTekst =>
-      "Fiyatlar Tibber'dan doğrudan bu telefona gelir. Arada bize ait bir sunucu yoktur. Girişiniz bu telefonda şifreli kalır. Bırakmak mı istiyorsunuz? Buradan Bağlantıyı kes'e dokunun: uygulama girişinizi ve fiyatlarınızı siler. Bağlantı anahtarlarının şifreli yedeğini açarsanız, girişiniz parola ifadenizle şifrelenmiş olarak yedeğe girer. İzninizi tamamen Tibber hesabınızdan geri çekersiniz.";
+      "Fiyatlar Tibber'dan doğrudan bu telefona gelir. Arada bize ait bir sunucu yoktur. Giriş bilgileriniz bu telefonda şifreli kalır. Bırakmak mı istiyorsunuz? Buradan Bağlantıyı kes'e dokunun: uygulama giriş bilgilerinizi ve fiyatlarınızı siler. Bağlantı anahtarlarının şifreli yedeğini açarsanız, giriş bilgileriniz parola ifadenizle şifrelenmiş olarak yedeğe girer. İzninizi tamamen Tibber hesabınızdan geri çekersiniz.";
   @override
   String get eigenPrijsInloggen =>
       "Tibber'a giriş yapın";
@@ -2473,13 +2478,13 @@ class StringsTr extends Strings {
       "Bağlantı kesilsin mi?";
   @override
   String get eigenPrijsOntkoppelVraag =>
-      "Uygulama Tibber girişinizi ve fiyatlarınızı bu telefondan siler. Sonra yeniden kendi fiyatınız olmadan plan yapar.";
+      "Uygulama Tibber giriş bilgilerinizi ve fiyatlarınızı bu telefondan siler. Sonra yeniden kendi fiyatınız olmadan plan yapar.";
   @override
   String get onlineEigenPrijs =>
       "Kendi elektrik fiyatınız, Tibber'da";
   @override
   String get onlineStuurtEigenAccount =>
-      "Gönderilen: kendi Tibber girişiniz. Gelen: kendi fiyatlarınız.";
+      "Gönderilen: kendi Tibber giriş bilgileriniz. Gelen: kendi fiyatlarınız.";
   @override
   String get onlineViaInternet =>
       "İnternet üzerinden kendi anahtarınızla bağladığınız bir cihaz bu listede yer alır.";
@@ -2539,7 +2544,7 @@ class StringsTr extends Strings {
       "Ulaşılamıyor. Evde, kendi wifi'nizde misiniz?";
   @override
   String get koppelToestemming =>
-      "Uygulama ev ağını kullanabilir mi? Ayarlar → SunMoment'te Yerel Ağ'ı açın.";
+      "Uygulama ev ağınızı kullanabilir mi? Ayarlar → SunMoment'te Yerel Ağ'ı açın.";
   @override
   String get koppelOnbekend =>
       "Bu cihaz uygulamanın tanımadığı bir yanıt veriyor. Seçtiğiniz marka doğru mu? O zaman aşağıdaki test raporunu bize gönderin.";
@@ -2554,7 +2559,7 @@ class StringsTr extends Strings {
       'Cihaz yanıt veriyor, ancak şu anda başka uygulamalar onu okuyor. Bir dakika sonra yeniden deneyin.';
   @override
   String get amKoppelMeterPin =>
-      "WattWächter'ınız sayacınızdan henüz güç almıyor. Sayacın optik portunda mı? Hâlâ bir şey vermiyorsa, önce sayacınızın PIN kodunu açın.";
+      "WattWächter'ınız sayacınızdan henüz güç değeri almıyor. Sayacın optik portunda mı? Hâlâ bir şey vermiyorsa, önce sayacınızın PIN kodunu açın.";
   @override
   String get amKoppelEsphomeNamen =>
       "ESPHome okuyucunuzda “Power Consumed” ve “Power Produced” adlı sensörler yok. Uygulama yalnızca SlimmeLezer'deki bu adları okur.";
@@ -2585,7 +2590,7 @@ class StringsTr extends Strings {
       "Bosch, Siemens, Neff, Gaggenau ve Constructa için. Uygulama çamaşır makinenizin, kurutma makinenizin veya bulaşık makinenizin ne zaman bittiğini görür.";
   @override
   String get hcWaarom =>
-      "Home Connect sayfasında, tarayıcınızda oturum açarsınız. Uygulama şifrenizi asla görmez. Anahtar bu telefonda kalır. Yalnızca bağlantı anahtarlarının şifreli yedeğini açarsanız, parola ifadenizle şifrelenmiş olarak yedeğe girer. Uygulama yalnızca siz dokunduğunuzda bir şey başlatır.";
+      "Home Connect sayfasında, tarayıcınızda oturum açarsınız. Uygulama şifrenizi asla görmez. Anahtar bu telefonda kalır. Yalnızca cihaz anahtarlarının şifreli yedeğini açarsanız, parola ifadenizle şifrelenmiş olarak yedeğe girer. Uygulama yalnızca siz dokunduğunuzda bir şey başlatır.";
   @override
   String get hcKoppel =>
       "Home Connect bağla";
@@ -2630,13 +2635,13 @@ class StringsTr extends Strings {
       "Başlangıç: $tijd (makinenize göre)";
   @override
   String hcNaAdvies(String duur) =>
-      "Bu, öneriden $duur sonra.";
+      "Bu, önerilen zamandan $duur sonra.";
   @override
   String hcVoorAdvies(String duur) =>
-      "Bu, öneriden $duur önce.";
+      "Bu, önerilen zamandan $duur önce.";
   @override
   String get hcZoalsAdvies =>
-      "Bu tam olarak öneri.";
+      "Bu tam önerilen zaman.";
   @override
   String get hcGeenEindtijd =>
       "Makinenizin henüz bitiş saati yok.";
@@ -2651,7 +2656,7 @@ class StringsTr extends Strings {
       "Makine ayarlansın mı?";
   @override
   String hcBevestigEind(String tijd) =>
-      "Makineniz seçilen programı daha sonra başlatır ve $tijd saatinde biter.";
+      "Makineniz seçilen programı daha sonra başlatır ve saat $tijd itibarıyla işini bitirir.";
   @override
   String hcBevestigStart(String tijd) =>
       "Bulaşık makineniz seçilen programı $tijd saatinde başlatır.";
@@ -2776,7 +2781,7 @@ class StringsTr extends Strings {
       "Ev";
   @override
   String get grafiekHuisUitleg =>
-      "Ev hesaplanmıştır: şebeke artı güneş artı batarya.";
+      "Evin tüketimi hesaplanır: şebeke artı güneş artı batarya.";
   @override
   String get grafiekBesteUren =>
       "En iyi saatler";
@@ -2916,7 +2921,7 @@ class StringsTr extends Strings {
   String meldingenTijdThuis(String plaats) => "Bildirimler $plaats saatiyle gelir.";
   @override
   String ogKrapMorgen({required bool washToday}) =>
-      washToday ? "Yarından itibaren akünüzdeki enerji azalacak. Çamaşırı bugün yıkamanız daha iyi." : "Yarından itibaren akünüzdeki enerji azalacak.";
+      washToday ? "Yarından itibaren akünüz zor yetecek. Çamaşırı bugün yıkamanız daha iyi." : "Yarından itibaren akünüz zor yetecek.";
   @override
   String actieGeregeld(String apparaat) =>
       // Review 14 #5: one word for "I did it".
@@ -2977,13 +2982,13 @@ class StringsTr extends Strings {
       "Burada güneş elektriğiniz şebekeye verdiğinizde daha çok kazandırır. Bu yüzden cihazlarınız güneşe göre değil, en ucuz saatlere göre planlanır.";
   @override
   String get boilerOpPrijs =>
-      "Termosifon: güneşte değil, en ucuz saatlerde ısınmasına izin verin. Güneş elektriğiniz şebekeye verdiğinizde daha çok kazandırır.";
+      "Termosifon: güneşli saatlerde değil, en ucuz saatlerde ısınsın. Güneş elektriğiniz şebekeye verdiğinizde daha çok kazandırır.";
   @override
   String get zonGelijkPrijsTelt =>
       "Burada güneş elektriğiniz şebekeye verdiğinizde en az aynı kazancı sağlar. Bu yüzden cihazlarınız güneşe göre değil, en ucuz saatlere göre planlanır.";
   @override
   String get boilerOpPrijsGelijk =>
-      "Termosifon: güneşte değil, en ucuz saatlerde ısınmasına izin verin. Güneş elektriğiniz şebekeye verdiğinizde en az aynı kazancı sağlar.";
+      "Termosifon: güneşli saatlerde değil, en ucuz saatlerde ısınsın. Güneş elektriğiniz şebekeye verdiğinizde en az aynı kazancı sağlar.";
   @override
   String get zonAllesVerkocht =>
       "Güneş elektriğinizin tamamı satılır. Evde kullandığınız elektrik şebekeden gelir. Saat, faturanız için fark etmez.";
@@ -3002,10 +3007,10 @@ class StringsTr extends Strings {
   @override
   String get kleineApparatenUitleg => "Bugün ekranı size panellerinizin ne zaman yeterli verdiğini gösterir. Her şarj cihazının gücü bir tahmindir.";
   @override
-  String kleinApparaatWatt(int lo, int hi) => approx('$lo–${watt(hi)}');
+  String kleinApparaatWatt(int lo, int hi) => approx('$lo\u2060–\u2060${watt(hi)}');
   @override
   String kleineApparatenMoment(String van, String tot, List<String> namen) =>
-      "$van ile $tot arasında paneller şunlar için yeterli veriyor: ${namen.join(', ')}.";
+      "$van ile $tot arasında paneller şunlar için yeterli elektrik veriyor: ${namen.join(', ')}.";
   @override
   String get balkonsetKnop => "Balkon seti";
   @override
@@ -3645,20 +3650,20 @@ class StringsTr extends Strings {
       "Kurşun-asit akünüze giren enerjinin yaklaşık ${percent(pct)} kadarı geri gelir. Bu rakam ABD Enerji Bakanlığı için yapılmış bir çalışmadan alınmıştır (PNNL, 2020).";
   @override
   String accuAannames(String avondKw, String nachtKw, String? warmtepompKw) =>
-      "Uygulamanın seçimi: güneş yokken eviniz akşam $avondKw\u00A0kW, gece $nachtKw\u00A0kW kullanır.${warmtepompKw == null ? '' : " Isı pompanız güneşten sonra da sayılır: yaklaşık $warmtepompKw\u00A0kW."}";
+      "Uygulamanın seçimi: güneş yokken eviniz akşam $avondKw\u00A0kW, gece $nachtKw\u00A0kW kullanır.${warmtepompKw == null ? '' : " Isı pompanız güneş battıktan sonra da sayılır: yaklaşık $warmtepompKw\u00A0kW."}";
   @override
   String accuBesparing(String van, String tot) =>
       "Ev bataryanızla tasarruf şöyle sayılır: eviniz, aynı çalıştırmanın olağan bir saatte ($van–$tot arasında bir başlangıç) yapılmasına göre şebekeden ne kadar az elektrik alıyorsa o kadar. Uygulama bunu yarım saatlik adımlarla, bataryanızla birlikte hesaplar.";
   @override
   String get geldBatterijOnbekend =>
-      "Ev bataryanız var, ama uygulama boyutunu bilmiyor. Bu yüzden burada tutar yok. Boyutu Ayarlar'da girin; o zaman uygulama bataryanızla hesaplar.";
+      "Ev bataryanız var, ama uygulama boyutunu bilmiyor. Bu yüzden burada tutar yok. Boyutu $instellingen → $grpPlaatsPanelen → $grpDak bölümünde girin; o zaman uygulama bataryanızla hesaplar.";
   // R6-D2 (review 6, §3.3, §3.5, §1.9)
   @override
   String get nietNodig =>
       "Gerek yok";
   @override
   String timerZetVanaf(String tijd) =>
-      "Zamanlayıcıyı saat $tijd sonrası kurun.";
+      "Zamanlayıcıyı saat $tijd olduktan sonra kurun.";
   @override
   String nuNietsMelding(String tijd) =>
       "Şimdi bir şey yapmanız gerekmiyor. Saat $tijd olduğunda bildirim alırsınız.";
@@ -3845,7 +3850,7 @@ class StringsTr extends Strings {
       "Danimarka'da uygulama, dağıtım şirketinizin şebeke tarifesini her saat için kendisi ekler. Buraya girmeyin.";
   @override
   String get allInNettariefKies =>
-      "Danimarka'da uygulama, dağıtım şirketinizin şebeke tarifesini her saat için ekler. Önce $stroomEnPrijs bölümünde dağıtım şirketinizi seçin. O zamana kadar tutar görmezsiniz.";
+      "Danimarka'da uygulama, dağıtım şirketinizin şebeke tarifesini her saat için ekler. Önce $instellingen → $stroomEnPrijs bölümünde dağıtım şirketinizi seçin. O zamana kadar tutar görmezsiniz.";
   @override
   String get meldingOplossen =>
       "Düzelt";
@@ -3869,7 +3874,7 @@ class StringsTr extends Strings {
       "Gündüz evde birinin olduğu günlere dokunun.";
   @override
   String get thuisWisseltMeer =>
-      "Her gün için ayrı bir saati $instellingen → $grpMeldingenThuis bölümünde seçersiniz.";
+      "Her gün için ayrı bir saati $instellingen → $grpMeldingenThuis → $grpThuisWeg bölümünde seçersiniz.";
   @override
   String get hintNacht =>
       "Gece olmasın mı?";
@@ -3962,7 +3967,7 @@ class StringsTr extends Strings {
       "Güneş bugün onu yaklaşık $kwh\u00A0kWh şarj ediyor.";
   @override
   String accuWhyHuis(String kwh) =>
-      "Güneşten sonra eviniz ondan yaklaşık $kwh\u00A0kWh kullanır (buzdolabı, ışık).";
+      "Güneş battıktan sonra eviniz ondan yaklaşık $kwh\u00A0kWh kullanır (buzdolabı, ışık).";
   @override
   String accuWhyRun(String name, String kwh) =>
       "$name: bataryanızdan yaklaşık $kwh\u00A0kWh.";
@@ -4145,7 +4150,7 @@ class StringsTr extends Strings {
       "Dil, bildirimler ve satın alımınız tüm evler için geçerlidir. Ev halkı tek bir eve bağlıdır. Yeni telefon için dosya tüm evleri içerir.";
   @override
   String batterijAvond(String kwh) =>
-      "Tahmin: güneşten sonra bataryanız akşam için yaklaşık $kwh\u00A0kWh verir.";
+      "Tahmin: güneş battıktan sonra bataryanız akşam için yaklaşık $kwh\u00A0kWh verir.";
   @override
   String get batterijWhyTitel =>
       "Bataryanızı nasıl tahmin ediyoruz";
@@ -4225,7 +4230,7 @@ class StringsTr extends Strings {
       "kWh başına kendi fiyatınız";
   @override
   String get allInUitleg =>
-      "Saatlik fiyatlarda borsa fiyatından fazlasını ödersiniz. Faturanızda veya sözleşmenizde yazdığı gibi kWh başına eklenenleri girin: vergiler ve tedarikçinizin kâr payı, ikisi de KDV hariç. O zaman her çalıştırmanın maliyetini sent olarak görürsünüz. Bu sayılar olmadan yalnızca ucuz ve pahalıyı görürsünüz. Fiyatınızı silmek için alanları boşaltın.";
+      "Saatlik fiyatlarda borsa fiyatından fazlasını ödersiniz. Faturanızda veya sözleşmenizde yazdığı gibi kWh başına eklenenleri girin: vergiler ve tedarikçinizin kâr payı, ikisi de KDV hariç. O zaman her çalıştırmanın kaç para tuttuğunu görürsünüz. Bu sayılar olmadan yalnızca ucuz ve pahalıyı görürsünüz. Fiyatınızı silmek için alanları boşaltın.";
   @override
   String get allInBelasting =>
       "kWh başına vergiler (KDV hariç)";
@@ -4267,7 +4272,7 @@ class StringsTr extends Strings {
       "Balkonumda $watt W ne verir?";
   @override
   String get balkonUitleg =>
-      "Sadece bir deneme: ayarlarınız değişmez. Uygulama 2 normal güneş paneliyle hesaplar (toplam 860\u00A0Wp). Setinizin ne kadar güçlü olduğunu aşağıda seçin.";
+      "Sadece bir deneme: ayarlarınız değişmez. Uygulama her biri 430\u00A0Wp olan normal güneş panelleriyle hesaplar. Setinizin ne kadar güçlü olduğunu aşağıda seçin.";
   @override
   String get balkonRechtop =>
       "Dik (balkon korkuluğunda)";
@@ -4489,7 +4494,7 @@ class StringsTr extends Strings {
       "Önce kendi kWh fiyatınızı girin. Sonra uygulama karşılaştırabilir.";
   @override
   String get vergelijkEenAltijd =>
-      "Bu fiyatlarla kendi fiyatınız her zaman daha ucuz.";
+      "Bu fiyatlarla kendi fiyatınız her zaman daha düşük.";
   @override
   String get vergelijkUrenAltijd =>
       "Bu fiyatlarla ucuz saatli bir sözleşme her zaman daha ucuzdur. Pahalı saatlerdeki fiyatı bile kendi fiyatınızdan düşüktür.";
@@ -4760,6 +4765,9 @@ class StringsTr extends Strings {
           ? 'Araç: $from ile $to arasında şarj edin. Elektrik o zaman en ucuz.'
           : 'Araç: $from ile $to arasında şarj edin ($kwh\u00A0kWh). Elektrik o zaman en ucuz.';
   @override
+  String autoGoedkoopHeleTijd(String to) =>
+      'Araç: saat $to olana kadar elektrik her saat aynı ucuzlukta. Size uygun olduğunda şarj edin.';
+  @override
   String autoGoedkoopTeKort(String from, String to, String kwh) =>
       'Araç: $from ile $to arasında şarj edin ($kwh\u00A0kWh). Yalnızca ucuz saatler buna yetmez.';
   @override
@@ -4795,10 +4803,10 @@ class StringsTr extends Strings {
       'Hava durumu: DWD (CC BY 4.0).';
   @override
   String ogKrapVanaf(int weekday) =>
-      '${weekdagLang(weekday)} gününden itibaren akünüzdeki enerji kısıtlı olacak.';
+      '${weekdagLang(weekday)} gününden itibaren akünüz zor yetecek.';
   @override
   String ogWachtNietDag(int weekday, int dag) =>
-      '${weekdagLang(weekday)} gününden itibaren akünüzdeki enerji kısıtlı olacak. Çamaşır için ondan önceki en iyi gün: ${weekdagLang(dag)}.';
+      '${weekdagLang(weekday)} gününden itibaren akünüz zor yetecek. Çamaşır için ondan önceki en iyi gün: ${weekdagLang(dag)}.';
   @override
   String somNietGoedkoper(String at, String normal) =>
       'O saatte bir kWh $at, sıradan bir saatte $normal. Bu daha ucuz değil, bu yüzden uygulama burada tasarruf saymaz.';
@@ -4873,7 +4881,7 @@ class StringsTr extends Strings {
       'Gönderilen: sizinle ilgili hiçbir şey';
   @override
   String get onlineStuurtHuis =>
-      'Gönderilen: hanenizin ve bu telefonun numarası ile bir kontrol numarası. Gerisi şifreli.';
+      'Gönderilen: haneniz ve bu telefon için rastgele birer kod (telefon numaranız değil) ile bir kontrol numarası. Gerisi şifreli.';
   @override
   String get onlineGelukt =>
       'Başarılı';
@@ -4938,7 +4946,7 @@ class StringsTr extends Strings {
       'Sıradan bir saatte ($van ile $tot arasında başlatınca) bu ortalama ${approxKwh(kwh)} (${approxPercent(pct)}).';
   @override
   String get regelBesteStart =>
-      'Uygulama her yarım saati dener ve güneşin çalıştırmaları en iyi karşıladığı başlangıcı seçer.';
+      'Uygulama başlangıç saatlerini yarım saat arayla karşılaştırır ve güneşin çalıştırmaları en iyi karşıladığı saati seçer.';
   @override
   String get regelNaWas =>
       'Kurutma makinesi ancak çamaşır makinesi bitince başlar.';
@@ -4960,7 +4968,7 @@ class StringsTr extends Strings {
       : 'Gündüz evde kimsenin olmadığını söylediniz. O zaman çalıştırmayı zamanlayıcı başlatır, kurutma makinesi ise yalnızca evde biri varken çalışır.';
   @override
   String regelThuiskomst(String tijd) =>
-      'Eve yaklaşık $tijd gibi geliyorsunuz: çalıştırma tam o sırada biter.';
+      'Eve $tijd gibi geliyorsunuz: çalıştırma tam o sırada biter.';
   @override
   String get regelOffGrid =>
       'Şebekeden bağımsız: uygulama yalnızca akünüzün ve invertörünüzün kaldırabileceğini planlar.';
@@ -4990,7 +4998,7 @@ class StringsTr extends Strings {
   String somAlleenGemarkeerd(String aan, String timer) =>
       'Yalnızca “$aan” ya da “$timer” ile işaretlediğiniz çalıştırmalar sayılır.';
   @override
-  String somBeurten(int n, String kwh) => '$n çalıştırma: toplam ${approxKwh(kwh)} fazladan kendi güneşi.';
+  String somBeurten(int n, String kwh) => '$n çalıştırma: toplam ${approxKwh(kwh)} fazladan kendi güneşiniz.';
   @override
   String somGewoonMoment(String van, String tot, String prijs) =>
       'Sıradan saat ($van–$tot): ortalama kWh başına $prijs.';
@@ -5057,7 +5065,7 @@ class StringsTr extends Strings {
       'Akü: gün başında ${approxKwh(begin)}, gün sonunda ${approxKwh(eind)}.';
   @override
   String ogSomKrap(String reserve) =>
-      'Sıkışık demek: akü gün sonunda ${approxKwh(reserve)} altında kalır ya da biter. Uygulama bu kadarını kendisi yedek olarak ayırır.';
+      '“Zor yetecek” demek: akü gün sonunda ${approxKwh(reserve)} altında kalır ya da biter. Uygulama bu kadarını kendisi yedek olarak ayırır.';
   @override
   String get taalLandWijzig => 'Değiştir';
   @override
@@ -5126,6 +5134,11 @@ class StringsTr extends Strings {
   @override
   String get zonVergelijk =>
       clockTexts('07:00–22:00 arası sıradan bir zamanla karşılaştırıldı: yalnızca kendi güneşinizden gelen ek elektrik tasarruf sayılır.');
+  @override
+  String get checkMeldingKlaar => 'Bir sonraki bildirim planlandı';
+  @override
+  String get checkMeldingGeen =>
+      'Şu anda planlanmış bildirim yok. Yaklaşan uygun bir an yoksa veya bildirim günlerinizden biri değilse normaldir.';
   @override
   String get checkGeplandGeenPanelen =>
       'Planlanmış sabah bildirimi yok. Bugün başka ucuz bir an kalmadıysa veya bugün bildirim günlerinizden biri değilse normaldir.';
@@ -5248,7 +5261,7 @@ class StringsTr extends Strings {
         'SunMoment\'i arada bir açın. Uygulama o zaman sonraki günlerin bildirimlerini hazırlar.',
         'Bildirimlerin açık olduğunu kontrol edin: Ayarlar → Bildirimler → SunMoment.',
         // u2msg (low of D10): Low Power Mode stops the background refresh.
-        'Arka Planda Uygulama Yenileme\'yi açın: Ayarlar → Genel → Arka Planda Uygulama Yenileme → SunMoment. Düşük Güç Modu bunu duraklatır.',
+        'Arka Planda Uygulama Yenile\'yi açın: Ayarlar → Genel → Arka Planda Uygulama Yenile → SunMoment. Düşük Güç Modu bunu duraklatır.',
       ];
   @override
   String get widgetPinUitlegIos =>
@@ -5270,7 +5283,7 @@ class StringsTr extends Strings {
       '${approxStart(beurten)} çalıştırma daha, sonra $prijs geri kazanılmış olur.';
   @override
   String proefAlTerug(String prijs) =>
-      'Bu, SunMoment\'in fiyatı olan $prijs tutarından bile fazla.';
+      'Tahminen bu, SunMoment\'in fiyatı olan $prijs tutarından bile fazla.';
   @override
   String get terugverdiendTitel =>
       'SunMoment kendini amorti etti (tahmini)';
@@ -5330,7 +5343,7 @@ class StringsTr extends Strings {
   // 24 December 2026: hourly prices stopped (kEnerginetPrices off).
   @override
   String get contractUurGestopt =>
-      "Uygulama burada şimdilik saatlik fiyatları artık göstermiyor: bu fiyatları artık kullanamıyoruz. Bunlar için tedarikçinizin uygulamasına bakın.";
+      "Uygulama burada şimdilik saatlik fiyatları artık göstermiyor: bu fiyatları artık kullanmamıza izin yok. Bunlar için tedarikçinizin uygulamasına bakın.";
   @override
   String get welkeUren =>
       'Hangi saatler daha ucuz?';
@@ -5414,7 +5427,7 @@ class StringsTr extends Strings {
       'İpucu';
   @override
   String get tipWas30 =>
-      '40\u00A0°C yerine 30\u00A0°C\'de yıkayın. Bu, 2 ila 3 kat daha ucuzdur.';
+      '40\u00A0°C yerine 30\u00A0°C\'de yıkayın. Makine böylece elektriğin yalnızca üçte biri ile yarısı kadarını harcar.';
   @override
   String get tipWasEco =>
       'Eco 40-60 programını seçin. Pamuklu programa göre ortalama %25 daha az elektrik harcar.';
@@ -5539,7 +5552,7 @@ class StringsTr extends Strings {
   String get voorwaarden => 'Koşullar';
   @override
   String get koopGeldTerug =>
-      "Memnun kalmadınız mı? 14 gün içinde paranızı iade ederiz.";
+      "Memnun kalmadınız mı? Satın aldıktan sonraki 14 gün içinde paranızı iade ediyoruz.";
   @override
   String get ogVraag =>
       "Elektrik şebekesine bağlantı yok (ev, kulübe, tekne, karavan)";
@@ -5602,7 +5615,7 @@ class StringsTr extends Strings {
       'Etiket plakasında yazar. Bilmiyorsanız boş bırakın.';
   @override
   String get ogWaarschuw =>
-      'Sıkışık bir günden önceki akşam beni uyar';
+      'Akünün zor yeteceği bir günden önceki akşam beni uyar';
   @override
   String get ogKaartTitel =>
       'Akünüz';
@@ -5881,7 +5894,7 @@ class StringsTr extends Strings {
   String pauzeVandaag(String datum) => 'Bildirimler $datum dahil duraklatıldı';
   @override
   String pauzeCheck(String datum) =>
-      'Bildirimleriniz ${datumEind(datum)} dahil duraklatıldı';
+      'Bildirimleriniz $datum dahil duraklatıldı.';
   @override
   String get pauzeWeerAan => 'Yeniden aç';
   @override
@@ -5905,7 +5918,7 @@ class StringsTr extends Strings {
   @override
   String get perWeekGeleerd => 'Onları bu sıklıkta açtınız.';
   @override
-  String get kloptGisteren => 'Dün doğru muydu?';
+  String get kloptGisteren => 'Dünkü tahmin doğru muydu?';
   @override
   String get weetJePrecies => 'Tam rakamı biliyor musunuz? kWh girin';
   @override
@@ -6065,7 +6078,7 @@ class StringsTr extends Strings {
       ExplanationKind.mixedClouds =>
         '$day muhtemelen parçalı bulutlu: güneş gelip gider.',
       ExplanationKind.evenGrey =>
-        '$day muhtemelen düzgün gri (sis veya ince bir bulut tabakası): panelleriniz gün boyu daha az üretir.',
+        '$day muhtemelen her yer gri (sis veya ince bir bulut tabakası): panelleriniz gün boyu daha az üretir.',
       ExplanationKind.clearCool =>
         'Açık ve yeterince serin — panelleriniz için en iyi koşullar.',
       ExplanationKind.clearLowSun => balkon
@@ -6099,7 +6112,7 @@ class StringsTr extends Strings {
       '$name: zamanlayıcınız için henüz çok erken — yarın sabah kurun.';
   @override
   String avondVanaf(String name, String tijd) =>
-      '$name: zamanlayıcınız için henüz çok erken — saat $tijd sonrası kurun.';
+      '$name: zamanlayıcınız için henüz çok erken — saat $tijd olduktan sonra kurun.';
 
   @override
   String widgetWeinigZon({required bool isToday}) =>
@@ -6400,7 +6413,7 @@ class StringsTr extends Strings {
       ),
       (
         'Her tedarikçi dinamik tarife sunmalı',
-        '2025\'ten beri her elektrik tedarikçisi dinamik tarife sunmak zorundadır. Bunun için akıllı sayaç gerekir. Kendiniz isteyebilirsiniz; 100 euroya kadar tek seferlik bir ücret makul sayılır.',
+        '2025\'ten beri her elektrik tedarikçisi dinamik tarife sunmak zorundadır. Bunun için akıllı sayaç gerekir. Kendiniz isteyebilirsiniz; 100 avroya kadar tek seferlik bir ücret makul sayılır.',
       ),
       (
         'Borsa fiyatı her çeyrek saatte değişir',
@@ -6412,7 +6425,7 @@ class StringsTr extends Strings {
       ),
       (
         'Kışın çok daha az güneş',
-        'Haziran ve temmuzda her metrekareye ortalama 160 kWh\'ten fazla güneş ışığı düşer, aralıkta 20 kWh\'ten az. Panelleriniz kışın bu yüzden çok daha az üretir.',
+        'Haziran ve temmuzda her metrekareye ayda ortalama 160 kWh\'ten fazla güneş ışığı düşer, aralıkta 20 kWh\'ten az. Panelleriniz kışın bu yüzden çok daha az üretir.',
       ),
       (
         'Soğuk, güneşli günler paneller için iyidir',
@@ -6485,8 +6498,8 @@ class StringsTr extends Strings {
         'ORF katkı payından muafsanız (öğrenci olarak değil), enerji için kWh başına yalnızca 6 sent ödersiniz, yılda en fazla 2.900 kWh için. Şebeke, vergiler ve harçlar ayrıca eklenir.',
       ),
       (
-        'Isı pompası: 2027\'de 5.000 euroya kadar destek',
-        'Yağlı, gazlı, kömürlü ısıtmayı veya elektrikli depolamalı sobaları ısı pompasıyla değiştirirseniz, 2027\'de bütçe yettiği sürece 5.000 euroya kadar alırsınız. Bir şey sipariş etmeden önce başvurun: önceki işler sayılmaz.',
+        'Isı pompası: 2027\'de 5.000 avroya kadar destek',
+        'Mazotlu, gazlı, kömürlü ısıtmayı veya elektrikli depolamalı sobaları ısı pompasıyla değiştirirseniz, 2027\'de bütçe yettiği sürece 5.000 avroya kadar alırsınız. Bir şey sipariş etmeden önce başvurun: önceki işler sayılmaz.',
       ),
       (
         'Güneş bölgeden bölgeye çok değişir',
@@ -6742,7 +6755,7 @@ class StringsTr extends Strings {
       ),
       (
         'Isı pompalı kurutma makinesi mi? Geri çağırmaya bakın',
-        'Londra İtfaiyesi, Haier, Hoover, Candy, Caple, Baumatic, Iberna, Lamona ve Montpellier markalı bazı ısı pompalı kurutma makinelerinin kullanılmamasını istiyor. Sizinkini kontrol edin ve değiştirtin.',
+        'Londra İtfaiyesi, Haier, Hoover, Candy, Caple, Baumatic, Iberna, Lamona ve Montpellier markalı bazı ısı pompalı kurutma makinelerinin kullanılmamasını istiyor. Sizinkini kontrol edin ve onarttırın.',
       ),
       // GB weetjes editor (27 November 2026): ten sourced facts,
       // see weetjes_bronnen.dart.
@@ -6835,7 +6848,7 @@ class StringsTr extends Strings {
       ),
       (
         'Gece her zaman en az 5 ucuz saat',
-        'Öğleden sonra ucuz saatler olsa bile gece 23:00 ile 7:00 arasında art arda en az 5 ucuz saatiniz kalır.',
+        'Öğleden sonra ucuz saatler olsa bile gece 23:00 ile 07:00 arasında art arda en az 5 ucuz saatiniz kalır.',
       ),
       (
         'Zamanlayıcılı termosifon mu? Kendiniz ayarlayın',
@@ -6890,7 +6903,7 @@ class StringsTr extends Strings {
       // Denmark weetjes editor (27 November 2026): researched facts with official sources.
       (
         'Pahalı saatlerde dondurucuyu kapatmayın',
-        'Danimarka enerji ajansı diyor ki: birkaç kron kazanmak için dondurucuyu kapatmayın. Yiyecekler daha kısa dayanır ve sonra dondurucu yeniden soğumak için daha çok elektrik harcar.',
+        'Danimarka enerji ajansı diyor ki: birkaç kron tasarruf etmek için dondurucuyu kapatmayın. Yiyecekler daha kısa dayanır ve sonra dondurucu yeniden soğumak için daha çok elektrik harcar.',
       ),
       (
         'Uzun eko program daha az harcar',
@@ -7030,7 +7043,7 @@ class StringsTr extends Strings {
   @override
   List<String> get hulpAlleStappen => const [
     'SunMoment\'i arada bir açın — bu, uygulamayı Android için “etkin” tutar.',
-    'Ayarlar → Uygulamalar → SunMoment → Pil → “Kısıtlamasız”ı seçin veya “Kullanılmıyorsa uygulama etkinliğini duraklat”ı kapatın.',
+    'Ayarlar → Uygulamalar → SunMoment → Pil → “Kısıtlanmamış”ı seçin veya “Kullanılmıyorsa etkinliği duraklat”ı kapatın.',
     'Bildirimlerin açık olduğunu kontrol edin: Ayarlar → Uygulamalar → SunMoment → Bildirimler.',
   ];
   @override
@@ -7097,7 +7110,118 @@ class StringsTr extends Strings {
       '${isToday ? 'Bugün' : 'Yarın'} şunlar için güneşli zaman kalmadı: $names.';
   @override
   String get timerStapVraag =>
-      'Zamanlayıcınız yarım saatlik mi, tam saatlik mi ilerliyor?';
+      "Zamanlayıcınız hangi adımlarla ilerliyor?";
+  @override
+  String timerStapHint(String uur) =>
+      "Önce yarım saat, sonra tam saat mi? O zaman “$uur” seçin.";
+  @override
+  String timerMerkStapEerstHalf(String grens, String uur) =>
+      "Bu makine $grens üzerinde tam saat ilerler. Adım olarak “$uur” seçin.";
+  @override
+  String timerMerkStapVan(String uren) =>
+      "Bu makinenin adımı: $uren.";
+  @override
+  String get timerMerkMaxVerschilt =>
+      "En uzun süre modele göre değişir.";
+  @override
+  String get timerLetOpKop =>
+      "Makine başka bir şey mi yapıyor?";
+  @override
+  String get timerLetOpStart =>
+      "Geri sayım başlamıyor mu? Kapağın iyice kapalı olduğuna ve başlata bastığınıza bakın.";
+  @override
+  String get timerLetOpMeteen =>
+      "Hemen mi başlıyor? Seçtiğiniz süre programdan kısadır. Daha uzun bir süre seçin.";
+  @override
+  String get timerLetOpUit =>
+      "Makineyi kapattınız mı ya da elektrik mi kesildi? Zamanlayıcı çoğu zaman silinir. Yeniden ayarlayın.";
+  @override
+  String get timerLetOpSlot =>
+      "Düğmeler çalışmıyor mu? Çocuk kilidi açık olabilir. Genellikle kilit simgeli düğmeye birkaç saniye basılı tutunca kapanır.";
+  @override
+  String get timerLetOpWasmiddel =>
+      "Çamaşır uzun süre mi bekleyecek? O zaman sıvı yerine toz deterjan kullanın.";
+  @override
+  String get accuVeilig =>
+      "Bisiklet, scooter veya motosiklet bataryasını yalnızca evde ve uyanıkken şarj edin. Dolunca fişten çekin.";
+  @override
+  String get voorbeeldAirco =>
+      "Taşınabilir klima";
+  @override
+  String get voorbeeldBroodbakmachine =>
+      "Ekmek makinesi";
+  @override
+  String get voorbeeldStep =>
+      "Elektrikli scooter";
+  @override
+  String get voorbeeldScooter =>
+      "Elektrikli moped";
+  @override
+  String get voorbeeldSlowcooker =>
+      "Yavaş pişirici";
+  @override
+  String get voorbeeldWasDroog =>
+      "Kurutmalı çamaşır m.";
+  @override
+  String get timerMerkStopUit =>
+      "İptal etmek mi istiyorsunuz? Makineyi kapatın.";
+  @override
+  String get timerMerkStopNul =>
+      "İptal etmek mi istiyorsunuz? Süre kaybolana kadar zamanlayıcı düğmesine basın.";
+  @override
+  String get timerMerkStopPauze =>
+      "İptal etmek mi istiyorsunuz? Önce başlat/duraklat düğmesine basın, sonra süreyi sıfırlayın.";
+  @override
+  String get timerMerkStopStart =>
+      "İptal etmek mi istiyorsunuz? Başlat düğmesini birkaç saniye basılı tutun.";
+  @override
+  String get timerMerkStopTimer =>
+      "İptal etmek mi istiyorsunuz? Zamanlayıcı düğmesini birkaç saniye basılı tutun.";
+  @override
+  String get timerMerkStopProgramma =>
+      "İptal etmek mi istiyorsunuz? Başka bir program seçin.";
+  @override
+  String get timerMerkStopMeteen =>
+      "Ardından zamanlayıcı düğmesine bir kez daha basarsanız program hemen başlar.";
+  @override
+  String get timerMerkStroomWeg =>
+      "Elektrik mi kesildi ya da fiş mi çekildi? Zamanlayıcı silinmiştir. Yeniden ayarlayın.";
+  @override
+  String get timerMerkStroomKlok =>
+      "Elektrik mi kesildi? Saati ve zamanlayıcıyı yeniden ayarlayın.";
+  @override
+  String get timerMerkStroomBlijft =>
+      "Saat, elektrik kesilse de çalışmaya devam eder.";
+  @override
+  String get timerMerkGeenSchakelaar =>
+      "Prizle bu makine arasına zaman saati veya başka bir anahtar koymayın. Kullanım kılavuzu bunu yasaklar.";
+  @override
+  String get timerMerkTeKort =>
+      "Süre programdan kısa mı? O zaman hemen başlar.";
+  @override
+  String get timerMerkVenster =>
+      "Saatten bir başlangıç ve bir bitiş saati seçersiniz. Bunları uygulamadan alın.";
+  @override
+  String get timerLetOpSchakelklok =>
+      "Çamaşır makinesini, kurutma makinesini veya bulaşık makinesini zaman saatine ya da akıllı prize bağlamayın. Birçok üretici bunu yasaklar. Makinenin kendi zamanlayıcısını kullanın.";
+  @override
+  String timerMerkFout(String modellen) =>
+      "Ağustos–Kasım 2024 arasında üretilmiş $modellen modeliniz mi var? Bir arıza yüzünden hemen başlayabilir. Üretici bunu ücretsiz onarır.";
+  @override
+  String get timerMerkStap10 =>
+      "Bu makine onar dakikalık adımlarla ayarlanır.";
+  @override
+  String get timerMerkEenSchema =>
+      "Şarj istasyonunuzun da programı mı var? Yalnızca birini açın, yoksa araba şarj olmayabilir.";
+  @override
+  String get apparaatRijstkoker =>
+      "Pilav pişirici";
+  @override
+  String get apparaatAirco =>
+      "Klima";
+  @override
+  String get timerMerkAlle =>
+      "Tümü";
   @override
   String halveUren(int minutes) {
     final halves = (minutes + 15) ~/ 30;
@@ -7131,7 +7255,7 @@ class StringsTr extends Strings {
   @override
   String get faqZoeken => 'Sorularda ara';
   @override
-  String get accuInvullen => 'Ev bataryasını doldur';
+  String get accuInvullen => 'Ev bataryasını girin';
   @override
   String get feedbackEerstBericht => 'Önce mesajınızı yazın';
   @override
@@ -7209,13 +7333,13 @@ class StringsTr extends Strings {
   // and the Dutch facts of app/regels/facts.json.
   @override
   String regelWaardeBesparing(String bedrag) =>
-      "Kendi kullandığınız bir kWh, şebekeye verdiğiniz bir kWh'tan yaklaşık $bedrag daha değerlidir.";
+      "Kendi kullandığınız bir kWh, şebekeye verdiğiniz bir kWh'ten yaklaşık $bedrag daha değerlidir.";
   @override
   String get regelWaardeSchatting =>
       "Bu temkinli bir tahmindir. Aşağıdaki kaynakla kendimiz hesapladık.";
   @override
   String regelTotEnMet(String datum) =>
-      "$datum dahil geçerli";
+      "Geçerli olduğu son gün: $datum";
   @override
   String get regelAlleenOnderzoek =>
       "Resmî bir kaynak bulunamadı. Bu, kendi araştırmamızdan geliyor.";
@@ -7298,6 +7422,122 @@ class StringsTr extends Strings {
   String get regelFeitExportVast =>
       "2027 sonundan önce yeni panellerin bağlantısı için başvuran PG&E ve SCE müşterileri, dokuz yıl boyunca şebekeye verdikleri elektrik için biraz daha yüksek kredi alır.";
 
+  // Facts of more countries (regels/facts.json, 25 December 2026).
+  @override
+  String get regelFeitHulpTitel =>
+      "Elektrik şirketinizle sorun mu var?";
+  @override
+  String regelFeitHulp(String naam) =>
+      "Önce şirkete şikâyette bulunun. Çözüm yok mu? $naam size ücretsiz yardım eder.";
+  @override
+  String get regelFeitAccusubsidieTitel =>
+      "Ev bataryası desteği azalıyor";
+  @override
+  String get regelFeitAccusubsidie =>
+      "Ev bataryası için devlet desteği adım adım azalıyor. Sipariş günü değil, bataryanın takıldığı gün geçerlidir.";
+  @override
+  String get regelFeitBelastingvrijTitel =>
+      "Şebekeye verdiğiniz elektriğe vergi yok";
+  @override
+  String get regelFeitBelastingvrij =>
+      "Evden şebekeye verdiğiniz elektrik için aldığınız paraya, yıllık bir sınıra kadar gelir vergisi ödemezsiniz.";
+  @override
+  String get regelFeitKortingWegTitel =>
+      "Şebekeye verilen elektrik için vergi indirimi bitti";
+  @override
+  String get regelFeitKortingWeg =>
+      "2026'dan beri şebekeye verdiğiniz elektrik için artık vergi indirimi yok. Bu yüzden kendi güneş elektriğinizi kullanmak eskisinden daha değerli.";
+  @override
+  String get regelFeitTienJaarPrijsTitel =>
+      "Sabit fiyat 10 yıl sonra biter";
+  @override
+  String get regelFeitTienJaarPrijs =>
+      "Güneş elektriğiniz için 10 yıl sabit fiyat alırsınız. Sonra yeni bir alıcı seçin ya da evde daha çok kullanın. Yeni sözleşme olmadan bir şey almazsınız.";
+  @override
+  String get regelFeitTienJaarOudTitel =>
+      "Eski sistem 10 yıl sürer";
+  @override
+  String get regelFeitTienJaarOud =>
+      "Şebekeye verdiğiniz elektriğin tüketiminizden düşüldüğü eski sistemde misiniz? Panelleriniz çalışmaya başladıktan 10 yıl sonra biter. O tarihi bulun. Sonrasında güneş elektriğini evde kullanmak daha akıllıca.";
+  @override
+  String get regelFeitSubsidiePanelenTitel =>
+      "Evdeki güneş panelleri için destek";
+  @override
+  String get regelFeitSubsidiePanelen =>
+      "Evinize güneş paneli için devlet desteği alabilirsiniz. Resmî site PM Surya Ghar üzerinden başvurun.";
+  @override
+  String get regelFeitGeenBtwTitel =>
+      "Şimdi panel ve bataryada KDV yok";
+  @override
+  String get regelFeitGeenBtw =>
+      "Güneş paneli ya da ev bataryası mı taktırıyorsunuz? Şimdi KDV ödemezsiniz. Sonra %5 olacak. Montajsız alırsanız KDV ödersiniz.";
+  @override
+  String get regelFeitPiekVergoedingTitel =>
+      "Yoğun saatlerde verilen elektriğe ek para";
+  @override
+  String get regelFeitPiekVergoeding =>
+      "Şebeke şirketleri, evlerin yoğun saatlerde verdiği elektrik için ödeme yapmak zorunda. Hangi saatler olduğunu ve ne alacağınızı elektrik şirketinize sorun.";
+  @override
+  String get regelFeitUurprijsTitel =>
+      "Saatlik fiyatları seçmek";
+  @override
+  String get regelFeitUurprijs =>
+      "Verdiğiniz elektrik için hâlâ aylık fiyat mı alıyorsunuz? Elektrik şirketinizden saatlik fiyat isteyebilirsiniz. O zaman kalan alacağınızın daha büyük kısmı ödenebilir. Aylık fiyata geri dönemezsiniz.";
+  @override
+  String get regelFeitAftrekTitel =>
+      "2026 panelleri için vergi indirimi";
+  @override
+  String get regelFeitAftrek =>
+      "2026'da evinize güneş paneli taktırıp ödediniz mi? Bir kısmını gelir vergisinden düşebilirsiniz. 2026 beyannamenize yazın ve faturaları saklayın.";
+  @override
+  String get regelFeitDelenTitel =>
+      "Güneş elektriğini paylaşmak";
+  @override
+  String get regelFeitDelen =>
+      "Kullanmadığınız güneş elektriğini şebeke üzerinden başka adreslerle, örneğin aile ya da komşularla paylaşabilirsiniz. Önce kaydettirmeniz gerekir. Kurallar kaynakta yazıyor.";
+  @override
+  String get regelFeitVerlooptTitel =>
+      "Alacağınızın süresi doluyor";
+  @override
+  String regelFeitVerloopt(int maanden) =>
+      "Şebekeye verdiğiniz elektrikten kalan alacak $maanden ay geçerlidir. Sonra faturanızdan düşülmez. Zamanında kullanın.";
+  @override
+  String get regelFeitAnderHuisTitel =>
+      "Alacağınızı başka bir evde kullanın";
+  @override
+  String get regelFeitAnderHuis =>
+      "Şebekeye verdiğiniz elektrikten alacağınız mı kaldı? Aynı dağıtım şirketi ya da elektrik şirketindeyse, adınıza kayıtlı başka bir evde de kullanabilirsiniz. Şirketinize sorun.";
+  @override
+  String get regelFeitPerMaandTitel =>
+      "Ay ay mahsup edilir";
+  @override
+  String get regelFeitPerMaand =>
+      "Verdiğiniz elektrik yalnızca aynı ay şebekeden aldığınız elektrikle mahsup edilir. Bu yüzden güneşli aylarda evde olabildiğince çok kullanın.";
+  @override
+  String get regelFeitAanmeldenTitel =>
+      "Güneş panellerinizi kaydettirin";
+  @override
+  String get regelFeitAanmelden =>
+      "Şebekeye bağlı güneş panelleri Eskom'a ya da belediyenize kaydettirilmelidir. Elektriği doğrudan Eskom'dan mı alıyorsunuz? O zaman 50 kVA'ya kadar kayıt şimdilik ücretsiz.";
+  @override
+  String get regelFeitContractTitel =>
+      "Elektriğiniz için para mı istiyorsunuz? Sözleşme yapın";
+  @override
+  String get regelFeitContract =>
+      "Verdiğiniz elektrik için ancak bir alıcıyla sözleşmeniz varsa para alırsınız. Sözleşme yoksa elektriğiniz şebekeye bedava gider.";
+  @override
+  String get regelFeitHelftTitel =>
+      "Yarısına kadar satabilirsiniz";
+  @override
+  String get regelFeitHelft =>
+      "Normalde çatınızdaki elektriğin yarısına kadarını şebekeye satabilirsiniz. Hane olarak bunun için şirket kurmanız gerekmez.";
+  @override
+  String get regelFeitKortingOverTitel =>
+      "Önceki yıllardan vergi indirimi kaldı mı?";
+  @override
+  String get regelFeitKortingOver =>
+      "2025'ten sonra takılan güneş panelleri için artık federal vergi indirimi yok. Önceki indirimden kullanmadığınız kısım mı var? Onu bir sonraki beyannamenize aktarabilirsiniz.";
+
   // V7 simple1: "Eenvoudige weergave" (ui/today/simple_view.dart).
   @override
   String get eenvoudigeWeergave =>
@@ -7328,7 +7568,7 @@ class StringsTr extends Strings {
   // UK, slow car charging with a capacity tariff, Tempo in France.
   @override
   String get contractOnbekend =>
-      'Uygulama elektriği nasıl ödediğinizi henüz bilmiyor. Bu yüzden henüz bir saat vermiyor. Faturanıza bakın: iki tarife yazıyorsa daha ucuz saatleriniz var.';
+      'Uygulama elektriği nasıl ödediğinizi henüz bilmiyor. Bu yüzden henüz bir saat vermiyor. Faturanıza bakın: kWh başına iki farklı fiyat yazıyorsa daha ucuz saatleriniz var.';
   @override
   String ogBatterijCheck(String ah, int volt, String kwh) =>
       'Doğru mu? Akünün üzerinde çoğu zaman Ah yazar. $ah\u00A0Ah, $volt\u00A0V ile $kwh\u00A0kWh eder.';
@@ -7340,7 +7580,7 @@ class StringsTr extends Strings {
       'Araç: $from ile $to arasında faz başına $amps\u00A0A ile şarj edin. Yavaş şarj, ayın en yüksek tepe değerini düşük tutar.';
   @override
   String get ampMinVraag =>
-      'Arabanız hangi akımdan itibaren şarj oluyor?';
+      "Arabanızın en düşük şarj akımı nedir?";
   @override
   String get autoTraagVerlies =>
       'Yavaş şarj, aracın kendi şarj cihazında biraz daha fazla elektrik kaybeder.';
@@ -7595,7 +7835,7 @@ class StringsTr extends Strings {
       'Bir tarihten itibaren yeni fiyat';
   @override
   String get prijsVanafUitleg =>
-      'Örneğin 1 Ocak\'tan itibaren yeni bir sözleşme. O güne kadar uygulama şimdiki fiyatınızla, sonra yenisiyle hesaplar. Önceki yıllarda tasarruf ettiğiniz, eski fiyatla sayılmaya devam eder. O yıl o günden önce tasarruf ettiğiniz de yeni fiyatla sayılır.';
+      'Örneğin 1 Ocak\'tan itibaren yeni bir sözleşme. O güne kadar uygulama şimdiki fiyatınızla, sonra yenisiyle hesaplar. Önceki yıllarda tasarruf ettiğiniz, eski fiyatla sayılmaya devam eder. Ama aynı yıl o günden önce tasarruf ettiğiniz, artık yeni fiyatla sayılır.';
   @override
   String get prijsVanafDag =>
       'Başlangıç';
@@ -7623,10 +7863,10 @@ class StringsTr extends Strings {
       "Boş = sınır yok. Bunu dağıtım şirketiniz veya kurulumcunuz bilir. Uygulama bunu yalnızca bataryanızın şarj saati için kullanır.";
   @override
   String accuLaadPas(String tijd) =>
-      "Bataryanızı bugün ancak saat $tijd civarında şarj etmeye başlatın. Böylece güneş enerjiniz sınırınızı aştığında hâlâ yeri olur. Her batarya uygulaması bir başlangıç saati ayarlayamaz.";
+      "Bataryanızı bugün ancak saat $tijd civarında şarj etmeye başlatın. Böylece şebekeye verebileceğinizden fazla güneş elektriğiniz olduğunda hâlâ yeri olur. Her batarya uygulaması bir başlangıç saati ayarlayamaz.";
   @override
   String accuLaadPasMorgen(String tijd) =>
-      "Bataryanızı yarın ancak saat $tijd civarında şarj etmeye başlatın. Böylece güneş enerjiniz sınırınızı aştığında hâlâ yeri olur. Her batarya uygulaması bir başlangıç saati ayarlayamaz.";
+      "Bataryanızı yarın ancak saat $tijd civarında şarj etmeye başlatın. Böylece şebekeye verebileceğinizden fazla güneş elektriğiniz olduğunda hâlâ yeri olur. Her batarya uygulaması bir başlangıç saati ayarlayamaz.";
   @override
   String accuLaadPasWinst(String kwh, String watt) =>
       "Güneş beklendiği gibi gelirse, böylece aksi halde $watt\u00A0W şebekeye verme sınırınızın üstünde kaybolacak yaklaşık $kwh\u00A0kWh güneşi korursunuz.";
@@ -7831,7 +8071,7 @@ class StringsTr extends Strings {
       "Doğru mu? Akünün üzerinde çoğu zaman Ah yazar. $ah\u00A0Ah; 12\u00A0V ile ${withKwh(kwh12)}, 24\u00A0V ile ${withKwh(kwh24)}, 48\u00A0V ile ${withKwh(kwh48)} eder.";
   @override
   String get ogOnderweg =>
-      "Yolda mısınız? O zaman $instellingen → $grpPlaats bölümünde şu an nerede olduğunuzu seçin. Panellerinizin yönünün hâlâ doğru olup olmadığına da bakın.";
+      "Yolda mısınız? O zaman $instellingen → $grpPlaatsPanelen → $grpPlaats bölümünde şu an nerede olduğunuzu seçin. Panellerinizin yönünün hâlâ doğru olup olmadığına da bakın.";
   @override
   String ogPerDag(String kwh) =>
       "günde ${withKwh(kwh)}";
@@ -7840,7 +8080,7 @@ class StringsTr extends Strings {
       "Büyük cihazlar olmadan günlük sabit tüketim: ${withKwh(kwh)}.";
   @override
   String aannameOgReserve(int pct) =>
-      "Akünüz kullanılabilir kısmın ${percent(pct)} oranının altına düşerse uygulama o günü sıkışık sayar. Bu, hava tahmini tutmazsa diye yedeğinizdir.";
+      "Akünüz kullanılabilir kısmın ${percent(pct)} oranının altına düşerse uygulama o gün akünün zor yeteceğini söyler. Bu, hava tahmini tutmazsa diye yedeğinizdir.";
   @override
   String get aannameOgStart =>
       "Uygulama akünüzün ne kadar dolu olduğunu bilmiyor mu? O zaman kullanılabilir kısım yarı doluymuş gibi hesaplar.";
@@ -7878,7 +8118,7 @@ class StringsTr extends Strings {
   // A-17, A-20).
   @override
   String get terugleverGrensUitlegPlan =>
-      "Boş = sınır yok. Dağıtım şirketiniz veya kurulumcunuz bilir. Uygulama ağır cihazları o zaman tercihen güneşinizin bu sınırı aştığı saatlere koyar.";
+      "Boş = sınır yok. Dağıtım şirketiniz veya kurulumcunuz bilir. O zaman uygulama çok elektrik çeken cihazları tercihen panellerinizin bu sınırdan fazlasını verdiği saatlere koyar.";
   @override
   String get eigenGrens =>
       "Bağlantınızın en yüksek gücü";
@@ -7915,10 +8155,10 @@ class StringsTr extends Strings {
       "Sabit saat yok";
   @override
   String klaarVoorKost(String naam, String tijd, String kwh) =>
-      "$naam, saat $tijd öncesi bitecek: en iyi ana göre yaklaşık $kwh daha az kendi güneşiniz.";
+      "$naam, saat $tijd olmadan bitecek: en iyi ana göre yaklaşık $kwh daha az kendi güneşiniz.";
   @override
   String klaarVoorPastNiet(String naam, String tijd) =>
-      "$naam, saat $tijd öncesi bitecek: bu bugün güneşinize sığmıyor.";
+      "$naam, saat $tijd olmadan bitecek: bugün güneş buna yetmiyor.";
   @override
   String accuNetLaden(String van, String tot, String lo, String hi) =>
       "Yarın güneş bataryanızı doldurmayacak. Bu gece ucuz saatlerde ($van–$tot) şarj etmek ister misiniz? O zaman yaklaşık $lo–$hi\u00A0kWh yeter. Yalnızca tahmin: uygulama bataryanıza bağlı değil, gerçek seviyeyi bilmez ve hiçbir şeyi kontrol etmez.";
@@ -8079,7 +8319,7 @@ class StringsTr extends Strings {
   // Open findings (30 Nov 2026): honderd perspectieven, verwerking-stap4.
   @override
   String ogGeneratorNietNodig({required bool isToday}) =>
-      "Jeneratör: ${isToday ? 'bugün' : 'yarın'} gerekmiyor. Güneş bataryayı zaten dolduruyor.";
+      "Jeneratör: ${isToday ? 'bugün' : 'yarın'} gerekmiyor. Güneş aküyü zaten dolduruyor.";
   @override
   String ogWeerVoor(String plaats) =>
       "Hava durumu $plaats için. Başka bir yerde misiniz? Yeri Ayarlar'dan seçin.";
@@ -8135,10 +8375,10 @@ class StringsTr extends Strings {
   // Cluster tester readyBy (30 Nov 2026): A-15 (kReadyBy) on the price.
   @override
   String klaarVoorPrijsDuurder(String naam, String tijd) =>
-      "$naam, saat $tijd öncesi bitecek: bu, en ucuz andan daha pahalı.";
+      "$naam, saat $tijd olmadan bitecek: bu, en ucuz andan daha pahalı.";
   @override
   String klaarVoorPrijsPastNiet(String naam, String tijd) =>
-      "$naam, saat $tijd öncesi bitecek: bu sığmıyor. Bu bitiş saati olmadan uygun bir an olurdu.";
+      "$naam, saat $tijd olmadan bitecek: bu sığmıyor. Bu bitiş saati olmadan uygun bir an olurdu.";
 
   // Tester kHouses, round 2 (30 Nov 2026): a link of a removed house.
   @override
@@ -8374,7 +8614,7 @@ class StringsTr extends Strings {
       "$apparaat – gerekirse en iyisi saat $tijd";
   @override
   String get lVoorDeZon =>
-      "Güneşten önce, böylece kurutma makinesi güneşi alır.";
+      "Güneşli saatlerden önce, böylece güneş kurutma makinesine kalır.";
   @override
   String get sJaarBedragFout =>
       "Yıllık bir tutar girin, virgül veya noktayla.";
@@ -8384,7 +8624,7 @@ class StringsTr extends Strings {
   // Group Z (round 5): the evening use the user filled in, not the app's.
   @override
   String zAccuAannamesEigen(String avondKw, String nachtKw, String? warmtepompKw) =>
-      "Güneş yokken eviniz akşam $avondKw\u00A0kW (kendi girdiğiniz değer), gece $nachtKw\u00A0kW (uygulamanın seçimi) kullanır.${warmtepompKw == null ? '' : " Isı pompanız güneşten sonra da sayılır: yaklaşık $warmtepompKw\u00A0kW."}";
+      "Güneş yokken eviniz akşam $avondKw\u00A0kW (kendi girdiğiniz değer), gece $nachtKw\u00A0kW (uygulamanın seçimi) kullanır.${warmtepompKw == null ? '' : " Isı pompanız güneş battıktan sonra da sayılır: yaklaşık $warmtepompKw\u00A0kW."}";
   // Group Z (round 5): the home battery's own round trip.
   @override
   String zAccuRendementEigen(int pct) =>
@@ -8442,7 +8682,7 @@ class StringsTr extends Strings {
       "Uygulama ağ geçidinizde bir kez erişim anahtarı oluşturur ve başka hiçbir ayar göndermez. Bağlantıyı kesmek bu anahtarı ağ geçidinden silmez. Emin değilseniz garanti koşullarınıza bakın.";
   @override
   String get koppelGarantieKostal =>
-      "KOSTAL, her türlü kötüye kullanımın garantiyi sona erdirdiğini yazıyor.";
+      "KOSTAL, her türlü yanlış kullanımın garantiyi sona erdirdiğini yazıyor.";
   @override
   String get koppelGarantieAnker =>
       "Anker, yanlış kullanımın garantiyi etkileyebileceğini veya cihaza zarar verebileceğini yazıyor.";
@@ -8457,10 +8697,94 @@ class StringsTr extends Strings {
       "SunStrong, bu arayüzü kendi sorumluluğunuzda kullandığınızı ve SunStrong'un bunun için sorumluluk kabul etmediğini yazıyor.";
   @override
   String get koppelGarantieHomevolt =>
-      "Tibber, bunun gibi kendi entegrasyonlar için istikrar, destek veya uyumluluk garanti etmediğini yazıyor.";
+      "Tibber, bunun gibi özel entegrasyonlar için istikrar, destek veya uyumluluk garanti etmediğini yazıyor.";
   @override
   String get koppelGarantieOpenDtu =>
       "OpenDTU, bu arayüzü kendi sorumluluğunuzda kullandığınızı ve arayüzün değişebileceğini yazıyor.";
+  @override
+  String get vKoppelDruk =>
+      "Cihaz yanıt veriyor, ancak şu anda veri vermiyor. Belki yeni açılıyordur. Bir dakika sonra yeniden deneyin.";
+  @override
+  String vKoppelCloudDruk(String merk) =>
+      "$merk sunucusu uygulamadan beklemesini istiyor. On beş dakika sonra yeniden deneyin.";
+  @override
+  String vKoppelCloudStoring(String merk) =>
+      "$merk sunucusu şu anda hata veriyor. Bu konuda yapabileceğiniz bir şey yok. Daha sonra yeniden deneyin.";
+  @override
+  String get vKoppelKaartOnbekend =>
+      "Cihaz, uygulamanın tanımadığı bir yanıt veriyor. Yeniden test etmek için buraya dokunun.";
+  @override
+  String get vKoppelEcoflowHoofd =>
+      "Bu, EcoFlow sisteminizin ana ünitesi değil. Ana ünitenin IP adresini yazın.";
+  @override
+  String get vKoppelFritzGeenMeter =>
+      "FRITZ!Box yanıt veriyor, ancak şu anda bir FRITZ!Smart Energy 250 görmüyor. Cihaz açık mı ve FRITZ!Box'a kayıtlı mı?";
+  @override
+  String get vKoppelGeenVerseMeting =>
+      "Cihaz yanıt veriyor, ancak şu anda yeni bir ölçümü yok. Hâlâ ölçüm yapıp yapmadığına cihazın kendi uygulamasından bakın.";
+  @override
+  String vWaakhondTeller(int n, int van) =>
+      "Sayılan gün: $n / $van.";
+  @override
+  String vWaakhondHoog(int pct) =>
+      "Panelleriniz, uygulamanın beklediğinin yaklaşık ${percent(pct)} kadarını veriyor. Bu dikkat çekecek kadar yüksek. Panel sayısı ve panel başına güç doğru mu?";
+  @override
+  String get vWaakhondGrens =>
+      "Şebekeye verebileceğiniz elektrik için bir sınır girdiniz. Güneşli günlerde bu sınır panellerinizi kısabilir. O zaman daha düşük üretim normaldir.";
+  @override
+  String get vCsvLeeg =>
+      "Kaydınızda henüz çalıştırma yok. Bu yüzden paylaşılacak bir şey de yok.";
+  @override
+  String maandMetJaar(int month, int year) =>
+      '${maandNaam(month)} $year';
+  @override
+  String get perMaand =>
+      'Aylara göre';
+  @override
+  String get perMaandTelefoon =>
+      'Bunlar bu telefondaki çalıştırmalardır.';
+  @override
+  String perMaandEerder(String sinds) =>
+      'Uygulama daha eski çalıştırmaların ayını artık bilmiyor. Bunlar “$sinds” bölümünde sayılır.';
+  @override
+  String eersteBeurt(String maand) =>
+      'İlk çalıştırma: $maand';
+  @override
+  String get balkonOvernemen =>
+      'Bu set bende var';
+  @override
+  String get balkonOvernemenUitleg =>
+      'Uygulama o zaman cihazlarınızı bu setin güneşine göre planlar.';
+  @override
+  String klokVerzetOp(String datum) =>
+      '$datum tarihinde saatler bir saat değişir. O gün buraya tekrar bakın: saat farklı olabilir.';
+  @override
+  String meldTijdTip(String tijd) =>
+      'Cihazlarınızı genellikle $tijd civarında çalıştırıyorsunuz. Bildirim hemen öncesinde gelebilir.';
+  @override
+  String meldTijdZet(String tijd) =>
+      'Bildirimi $tijd olarak ayarla';
+  @override
+  String get nachtMeten =>
+      'Elektrik sayacıyla hesapla';
+  @override
+  String get nachtMetenUitleg =>
+      'Yatarken ve kalkarken sayacı okuyun, virgülden sonraki rakamlarla birlikte. Bu saatlerde çamaşır veya bulaşık makinesi çalıştırmayın ve araba şarj etmeyin. İki değer mi var? Toplayın.';
+  @override
+  String get nachtStandAvond =>
+      'Yatarkenki değer';
+  @override
+  String get nachtStandOchtend =>
+      'Kalkınca değer';
+  @override
+  String get nachtUren =>
+      'Aradaki saat';
+  @override
+  String nachtUitkomst(String watt) =>
+      'Eviniz bu sırada yaklaşık $watt kullanır.';
+  @override
+  String get nachtKanNiet =>
+      'Bu doğru olamaz. Değerleri ve saatleri tekrar kontrol edin.';
   @override
   String liveOverGenoeg(String kw, String namen) =>
       "Şu an $kw\u00A0kW fazla, şunlar için yeterli: $namen.";

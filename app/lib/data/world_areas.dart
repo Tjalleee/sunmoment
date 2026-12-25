@@ -1,7 +1,7 @@
 /// Location facts (5 December 2026): the state, province or territory
 /// (ISO 3166-2) of a world village by its GeoNames admin-1 name
-/// ([Place.area], "Maharashtra"), for India, Malaysia and the United Arab
-/// Emirates, whose rules differ per state or emirate. Keyed
+/// ([Place.area], "Maharashtra"), for India, Malaysia, the United Arab
+/// Emirates and Brazil, whose rules differ per state or emirate. Keyed
 /// "country|area". The codes are those of tool/world_places.py (REGIONS,
 /// checked against ISO 3166-2 on 29 November 2026); the names are the
 /// admin-1 names in assets/places_world_villages.tsv. Labuan (MY-15) and
@@ -66,4 +66,31 @@ const worldAreaRegions = <String, String>{
   'AE|Ras Al Khaimah': 'AE-RK',
   'AE|Sharjah': 'AE-SH',
   'AE|Umm Al Quwain': 'AE-UQ',
+  'BR|Acre': 'BR-AC',
+  'BR|Alagoas': 'BR-AL',
+  'BR|Amapá': 'BR-AP',
+  'BR|Amazonas': 'BR-AM',
+  'BR|Bahia': 'BR-BA',
+  'BR|Ceará': 'BR-CE',
+  'BR|Espírito Santo': 'BR-ES',
+  'BR|Federal District': 'BR-DF',
+  'BR|Goiás': 'BR-GO',
+  'BR|Maranhão': 'BR-MA',
+  'BR|Mato Grosso': 'BR-MT',
+  'BR|Mato Grosso do Sul': 'BR-MS',
+  'BR|Minas Gerais': 'BR-MG',
+  'BR|Pará': 'BR-PA',
+  'BR|Paraíba': 'BR-PB',
+  'BR|Paraná': 'BR-PR',
+  'BR|Pernambuco': 'BR-PE',
+  'BR|Piauí': 'BR-PI',
+  'BR|Rio Grande do Norte': 'BR-RN',
+  'BR|Rio Grande do Sul': 'BR-RS',
+  'BR|Rio de Janeiro': 'BR-RJ',
+  'BR|Rondônia': 'BR-RO',
+  'BR|Roraima': 'BR-RR',
+  'BR|Santa Catarina': 'BR-SC',
+  'BR|Sergipe': 'BR-SE',
+  'BR|São Paulo': 'BR-SP',
+  'BR|Tocantins': 'BR-TO',
 };

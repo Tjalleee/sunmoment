@@ -1,6 +1,7 @@
 import 'dart:math';
 
 import '../core/place_clock.dart' show isoDay;
+import 'brightsky.dart' show logPruneNow;
 import 'json_store.dart';
 import 'settings.dart';
 
@@ -135,9 +136,10 @@ class YieldLog {
   /// Stores this log as it is (replaces what was stored).
   Future<void> save() => _store.save(this);
 
-  /// Drops the days older than [_keepDays] (400) before [now], so the
+  /// Drops the days older than [_keepDays] (400) before [day], so the
   /// log never grows without end. Not stored yet ([save]).
-  void prune(DateTime now) {
+  void prune(DateTime day) {
+    final now = logPruneNow(day);
     final cutoff = dayKey(DateTime(now.year, now.month, now.day - _keepDays));
     expected.removeWhere((k, _) => k.compareTo(cutoff) < 0);
     actual.removeWhere((k, _) => k.compareTo(cutoff) < 0);
@@ -174,7 +176,7 @@ class WatchdogStatus {
 /// the roof, and a snowy week made the watchdog suspect it.
 WatchdogStatus watchdogStatus(
   YieldLog log, {
-  int minSamples = 5,
+  int minSamples = watchdogMinSamples,
   double minExpectedKwh = 1.5,
   DateTime? today,
   double? ratedKw,
@@ -205,6 +207,13 @@ WatchdogStatus watchdogStatus(
   }
   return WatchdogStatus(WatchdogState.check, pct, ratios.length);
 }
+
+/// How many comparable days the watchdog needs before it says anything.
+const watchdogMinSamples = 5;
+
+/// Group V: from this share of the expected yield on (%) the watchdog
+/// asks whether the panels are entered right, instead of calling it healthy.
+const watchdogHighPct = 130;
 
 /// The days the watchdog compares (what the log kept before it kept 400).
 const watchdogDays = 120;

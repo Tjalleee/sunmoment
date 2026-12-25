@@ -54,6 +54,7 @@ import 'modal_motion.dart';
 import 'paywall.dart' show freeAfterTrialLine;
 import 'safe_start_card.dart' show settingsPath;
 import 'bar_action.dart';
+import 'whole_words.dart';
 
 /// Three or four short questions, no personal data (product decision, 7
 /// November 2026; internal notes): panels (with the
@@ -183,9 +184,24 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
   /// facing the equator, [_compassIdx]); [_roofEastWest] for two sides.
   int? _roofIdx;
   bool _roofEastWest = false;
-  int _compassIdx = 4; // south
-  /// Batch UI (P010-0): a balcony set's side, picked on the panels step.
-  bool _compassChosen = false;
+
+  /// A balcony set's side as picked, or null: the side facing the equator.
+  int? _compassPicked;
+  int get _compassIdx => _compassPicked ?? _equatorIdx;
+
+  /// South of the equator panels usually face north.
+  int get _equatorIdx => _southern ? 0 : 4;
+
+  /// Whether the home is south of the equator: the town once picked, before
+  /// that the chosen country's largest town (Australia started with "we
+  /// reckon with south").
+  bool get _southern {
+    final lat = _place?.lat ??
+        (_country == Country.world && _worldCc != null
+            ? searchWorldPlaces('', cc: _worldCc, limit: 1).firstOrNull?.lat
+            : null);
+    return lat != null && lat < 0;
+  }
   PanelPlace _panelPlace = PanelPlace.roof;
   int? _panelsBeforePlugIn;
   bool _legacyNetting = false;
@@ -438,10 +454,14 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
     // One tap is enough: the first network fetch can take a while.
     if (_busy) return;
     // Fixer 7 (r24): never without a place ("Niet nu" on the last step).
-    if (_place == null) {
+    final hadPlace = _place != null;
+    if (_step == 1 && !_settlePlace() || _place == null) {
       _askPlace();
       return;
     }
+    // The town was only typed: how the power is paid is asked now
+    // ([_stepPlaceAndContract]), not skipped.
+    if (!hadPlace && _panelAnswer == PanelAnswer.no) return;
     setState(() => _busy = true);
     final plugInOnly = _panelAnswer != PanelAnswer.no &&
         _panelPlace == PanelPlace.plugInOnly;
@@ -465,7 +485,7 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
           ? _compassIdx
           : _roofEastWest
               ? 2
-              : _roofIdx ?? _compassIdx),
+              : _roofIdx ?? _equatorIdx),
       twoSided: !plugInOnly && _roofEastWest,
       // Update 2 (u2settings, D60): a balcony set alone hangs upright, as
       // everywhere else in the app (the parts editor, a set next to the
@@ -806,6 +826,15 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
   /// Review 7, fix 6: "Toon mijn plan" without a place: the search
   /// field gets the focus, with "Kies eerst je plaats" above it.
   final _placeFocus = FocusNode();
+  final _placeTyped = PlacePickerTyped();
+
+  /// "Verder" or "Toon mijn plan" with a town typed but not tapped in the
+  /// list: the one town it can be is taken; with more than one the list
+  /// asks. True when the town is settled.
+  bool _settlePlace() {
+    if (_placeTyped.settle()) return _place != null;
+    return false;
+  }
   bool _placeAsked = false;
 
   void _askPlace() {
@@ -990,7 +1019,15 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
                   child: TextButton.icon(
                     key: const ValueKey('al_elders'),
                     style: startEdgeLink(),
-                    icon: const AppIcon(Icons.devices_outlined),
+                    // Busy with the old phone's file or a housemate's
+                    // settings: said here, where it was tapped.
+                    icon: _busy
+                        ? SizedBox.square(
+                            key: const ValueKey('al_elders_bezig'),
+                            dimension: 18,
+                            child: CircularProgressIndicator(
+                                strokeWidth: 2, semanticsLabel: S.winkelBezig))
+                        : const AppIcon(Icons.devices_outlined),
                     label: Text(S.alElders, textAlign: TextAlign.start),
                     onPressed: _busy ? null : _elsewhere,
                   ),
@@ -1068,7 +1105,7 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
                                 ? (_panelAnswer == null
                                     ? _askPanels
                                     : _askCountry)
-                                : _askPlace,
+                                : () => _go(1),
                         child: Text(S.verder, textAlign: TextAlign.center),
                       ),
                     )
@@ -1084,7 +1121,7 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
                                 child:
                                     CircularProgressIndicator(strokeWidth: 2))
                             : const AppIcon(Icons.wb_sunny_outlined),
-                        label: Text(
+                        label: WholeWords(child: Text(
                             _trialReady
                                 ? S.proefStartKnop(Access.trialDays)
                                 // P001-6 (open findings, 30 Nov 2026):
@@ -1093,14 +1130,12 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
                                 : _freeForGood
                                     ? S.klaar
                                     : S.zonderMelding,
-                            textAlign: TextAlign.center),
+                            textAlign: TextAlign.center)),
                         // Review 7, fix 6: never grey; without a place
                         // the search field asks for one.
                         onPressed: _busy
                             ? null
-                            : !_canContinue
-                                ? _askPlace
-                                : () => _finish(withTrial: _trialReady),
+                            : () => _finish(withTrial: _trialReady),
                       ),
                     ),
                   ],
@@ -1119,6 +1154,11 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
   /// the button, out of a screen reader's focus, so the new step is said
   /// ("Stap 2 van 3"); its title is a heading to jump to.
   void _go(int delta) {
+    // Forward from the town: never with another town still typed.
+    if (delta > 0 && _step == 1 && !_settlePlace()) {
+      _askPlace();
+      return;
+    }
     // Fixer 9 (review 25): not halfway down the next step.
     if (_stepScroll.hasClients) _stepScroll.jumpTo(0);
     setState(() => _step += delta);
@@ -1140,8 +1180,8 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
         const SizedBox(height: 16),
         // A heading to jump to, as every other step's title ([_title]).
         SectionHeading(
-            child: Text(S.welkomTitel,
-                style: theme.textTheme.headlineMedium)),
+            child: WholeWords(child: Text(S.welkomTitel,
+                style: theme.textTheme.headlineMedium))),
         const SizedBox(height: 8),
         // R3-D (review 6, §2.8): two sentences, then one small line.
         Text(S.welkomUitleg,
@@ -1188,9 +1228,9 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
             }
             setState(() {
             _panelAnswer = a;
-            _offGrid = a == PanelAnswer.offGrid
-                ? (_offGrid ?? const OffGrid())
-                : null;
+            // Another answer keeps the battery filled in so far ([_finish]
+            // only takes it along off the grid): back is back.
+            if (a == PanelAnswer.offGrid) _offGrid ??= const OffGrid();
           });
           },
         ),
@@ -1284,6 +1324,7 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
           code: _country == Country.world ? _worldCc : codeOf(_country),
           onChanged: (code) => setState(() {
             _countryChosen = true;
+            _countryFromTown = false;
             _setCountry(code);
           }),
         ),
@@ -1309,6 +1350,33 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
         ],
       );
 
+  /// The country came with a town picked on the second screen.
+  bool _countryFromTown = false;
+
+  void _placeChosen(Place p) {
+    _showContractOnce(firstPick: _place == null);
+    setState(() {
+      // Another state or region may have another old scheme, or none.
+      if (_country == Country.world
+          ? _regionSchemeOf(p) != _regionSchemeOf(_place)
+          : p.region != _place?.region) {
+        _legacyNetting = false;
+      }
+      // Logic cycle 2, round 2 (E2): the grid company is where the
+      // meter is; another town is asked again.
+      if (p.name != _place?.name ||
+          p.lat != _place?.lat ||
+          p.lon != _place?.lon) {
+        _gridCompany = null;
+      }
+      // A tariff preset of the old place that does not exist here
+      // gives no hours: forgotten, as after a move (Settings).
+      _contract = contractKeptAt(
+          _contract, _noPanelsProbe(p).tariffPlace);
+      _place = p;
+    });
+  }
+
   Widget _stepPlace() {
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
@@ -1324,7 +1392,7 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
           PanelAnswer.offGrid => S.adPlaatsUitlegOffGrid,
           _ => S.stap1Uitleg,
         }),
-        if (_placeAsked && _place == null) ...[
+        if (_placeAsked && (_place == null || _placeTyped.open)) ...[
           const SizedBox(height: 8),
           Semantics(
             liveRegion: true,
@@ -1342,47 +1410,50 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
         PlacePicker(
           key: ValueKey((_country, _worldCc)),
           focusNode: _placeFocus,
+          typed: _placeTyped,
           country: _country,
           countryCode: _country == Country.world ? _worldCc : null,
           selected: _place,
           // "Geen adres, geen GPS" stands right above ([stap1Uitleg]).
           privacyLine: false,
-          notFound: _country == Country.world
-              ? null
-              : Text(S.plaatsNietGevonden,
-                  key: const ValueKey('plaats_niet_gevonden')),
+          // The same words as the standing hint said nothing new when a
+          // typed name was not found: say that first.
+          notFound: Text(S.geenPlaatsGevonden,
+              key: const ValueKey('plaats_niet_gevonden')),
           // Review 6, §2.3: what to do when your village is not listed,
           // in the normal text size. R5-B (user test): once, not also
           // under the "not found" line that says the same.
           help: Text(S.plaatsNietGevonden,
               key: const ValueKey('plaats_hulp'),
               style: Theme.of(context).textTheme.bodyMedium),
-          onSelected: (p) {
-            _showContractOnce(firstPick: _place == null);
+          onSelected: _placeChosen,
+          // A home abroad typed under the phone's own country: the town
+          // brings its country along.
+          onElsewhere: (code, p) {
             setState(() {
-            // Another state or region may have another old scheme, or none.
-            if (_country == Country.world
-                ? _regionSchemeOf(p) != _regionSchemeOf(_place)
-                : p.region != _place?.region) {
-              _legacyNetting = false;
-            }
-            // Logic cycle 2, round 2 (E2): the grid company is where the
-            // meter is; another town is asked again.
-            if (p.name != _place?.name ||
-                p.lat != _place?.lat ||
-                p.lon != _place?.lon) {
-              _gridCompany = null;
-            }
-            // A tariff preset of the old place that does not exist here
-            // gives no hours: forgotten, as after a move (Settings).
-            _contract = contractKeptAt(
-                _contract, _noPanelsProbe(p).tariffPlace);
-            _place = p;
-            // South of the equator panels usually face north.
-            if (!_compassChosen) _compassIdx = p.lat < 0 ? 0 : 4;
+              _countryChosen = true;
+              _countryFromTown = true;
+              _setCountry(code);
             });
+            _placeChosen(p);
           },
         ),
+        // Its country's old scheme is asked on the first screen, which is
+        // past.
+        if (_countryFromTown &&
+            _panelAnswer == PanelAnswer.yes &&
+            _country == Country.world &&
+            legacyNettingSchemes.containsKey(_worldCc)) ...[
+          const SizedBox(height: 12),
+          SunSwitchTile(
+            contentPadding: EdgeInsets.zero,
+            title: Text(S.oudeRegelingVraag(
+                S.regelingNaam(legacyNettingSchemes[_worldCc]!))),
+            subtitle: Text(S.oudeRegelingUitleg),
+            value: _legacyNetting,
+            onChanged: (v) => setState(() => _legacyNetting = v),
+          ),
+        ],
         // A state with an old scheme of its own (California's NEM 1.0/2.0):
         // known only now the town is picked.
         if (_panelAnswer == PanelAnswer.yes &&
@@ -1475,6 +1546,9 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
         // Kernflow B3 (§2): [Op het dak] [Balkonset] in view. KE: both
         // (roof + plug-in panels) as the third chip here, so "Meer
         // details" no longer asks the place again.
+        // Off grid there is only the roof: a question with one answer,
+        // already chosen, asks nothing.
+        if (_panelAnswer != PanelAnswer.offGrid)
         Wrap(
           spacing: 8,
           runSpacing: 8,
@@ -1485,7 +1559,7 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
             // rules (regels/plug_in.json): the neutral "Plug-in panels".
             for (final (p, label) in [
               (PanelPlace.roof, S.panelenOpDak),
-              if (_panelAnswer != PanelAnswer.offGrid) (
+              (
                 PanelPlace.plugInOnly,
                 _plugInWordNeutral ? S.stekkerDeel : S.balkonsetKnop
               ),
@@ -1528,7 +1602,7 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
               settings: _plugInProbe!,
               line: _plugAllowedHere && _plugRuleKnownHere),
         ],
-        const SizedBox(height: 24),
+        if (_panelAnswer != PanelAnswer.offGrid) const SizedBox(height: 24),
         // [_title] brings its 8 below, as on every step.
         _title(S.panelenOngeveer),
         ValueStepper(
@@ -1623,7 +1697,7 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
             spacing: 8,
             runSpacing: 8,
             children: [
-              for (final i in balconyDirectionsFor(_place?.lat ?? 52))
+              for (final i in balconyDirectionsFor(_southern ? -1 : 1))
                 ChoiceChip(
                   key: ValueKey('dak_richting_$i'),
                   label: ChipText(S.compassLong[i]),
@@ -1660,7 +1734,7 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
           ),
           if (!_roofEastWest && _roofIdx == null) ...[
             const SizedBox(height: 8),
-            Text(S.iRichtingGeschat(S.compassLong[_compassIdx]),
+            Text(S.iRichtingGeschat(S.compassLong[_equatorIdx]),
                 key: const ValueKey('dak_richting_geschat'),
                 style: theme.textTheme.bodyMedium?.copyWith(
                     color: theme.colorScheme.onSurfaceVariant)),
@@ -1679,8 +1753,7 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
             keyPrefix: 'balkon_richting',
             selected: _compassIdx,
             onSelected: (i) => setState(() {
-              _compassIdx = i;
-              _compassChosen = true;
+              _compassPicked = i;
             }),
           ),
         ],
@@ -1751,12 +1824,6 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
           // Chosen back by mistake: the old count returns.
           _panels = _panelsBeforePlugIn!;
           _panelsBeforePlugIn = null;
-        }
-        if (!only && _compassChosen) {
-          // Batch UI (P010-0): the balcony's side was for the set; a roof
-          // starts again facing the equator (its side is in Settings).
-          _compassChosen = false;
-          _compassIdx = (_place?.lat ?? 52) < 0 ? 0 : 4;
         }
         _panelPlace = p;
         // "Weet ik niet" follows the place: 2 for a balcony set, 10 else.
@@ -1858,8 +1925,8 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
           CountryBadge(cc),
           const SizedBox(width: 8),
           Expanded(
-            child: Text('$name · ${_language.nativeName}',
-                style: theme.textTheme.titleMedium),
+            child: WholeWords(child: Text('$name · ${_language.nativeName}',
+                style: theme.textTheme.titleMedium)),
           ),
           // As wide as its word, at most 40% of the line: a long word
           // (hu) at large text wraps inside the button instead of pushing
@@ -1870,7 +1937,7 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
               key: const ValueKey('taal_land_wijzig'),
               style: TextButton.styleFrom(minimumSize: const Size(48, 48)),
               onPressed: () => setState(() => _editLangCountry = true),
-              child: Text(S.taalLandWijzig, textAlign: TextAlign.center),
+              child: WholeWords(child: Text(S.taalLandWijzig, textAlign: TextAlign.center)),
             ),
           ),
         ],
@@ -1929,8 +1996,11 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
                 child: Row(
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
-                    AppIcon(Icons.lock_outline,
-                        size: 18, color: theme.colorScheme.onSurfaceVariant),
+                    LineIcon(
+                        AppIcon(Icons.lock_outline,
+                            size: scaledIconSize(context, 18),
+                            color: theme.colorScheme.onSurfaceVariant),
+                        null),
                     const SizedBox(width: 8),
                     Expanded(child: Text(point)),
                   ],
@@ -1959,9 +2029,6 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
   }
 }
 
-/// Verbeteringen I: "Samen ongeveer 4,3 kWp (430 Wp per paneel)" for
-/// [panels] of [wp] watt-peak each: two decimals below 1 kWp, one below
-/// 100, none above.
 /// Verbeteringen I: the range of the total power the start takes: one
 /// panel of 100 Wp up to [Settings.maxPanels] panels of
 /// [Settings.maxWpPerPanel].
@@ -1983,20 +2050,14 @@ const kMaxStartKwp = Settings.maxPanels * Settings.maxWpPerPanel / 1000;
   return (panels, wp);
 }
 
+/// Verbeteringen I: "Samen ongeveer 4,3 kWp (430 Wp per paneel)" for
+/// [panels] of [wp] watt-peak each: two decimals below 1 kWp, one below
+/// 100, none above.
 String kwpLine(int panels, int wp) {
   final kwp = panels * wp / 1000;
   return S.iKwpSamen(
       S.decimal(kwp, digits: kwp < 1 ? 2 : kwp < 100 ? 1 : 0), S.wp(wp));
 }
-
-/// European countries by ISO code (outside the ten detailed ones too).
-const _europe = {
-  'AD', 'AL', 'AT', 'BA', 'BE', 'BG', 'BY', 'CH', 'CY', 'CZ', 'DE', 'DK',
-  'EE', 'ES', 'FI', 'FO', 'FR', 'GB', 'GI', 'GR', 'HR', 'HU', 'IE', 'IM',
-  'IS', 'IT', 'JE', 'GG', 'LI', 'LT', 'LU', 'LV', 'MC', 'MD', 'ME', 'MK',
-  'MT', 'NL', 'NO', 'PL', 'PT', 'RO', 'RS', 'SE', 'SI', 'SK', 'SM', 'UA',
-  'VA', 'XK', 'TR', 'AX', 'SJ',
-};
 
 /// Review 15 A3: whether the phone's region [cc] is a country outside
 /// Europe while its clock ([offset]) is on European time (UTC+0 to +3):
@@ -2007,7 +2068,7 @@ const _europe = {
 /// South Africa at +2, Morocco at +0/+1 are where those phones are.
 bool looksAway(String cc, Duration offset) {
   final c = cc.toUpperCase();
-  if (_europe.contains(c) ||
+  if (europeCodes.contains(c) ||
       offset < Duration.zero ||
       offset > const Duration(hours: 3)) {
     return false;
@@ -2018,7 +2079,7 @@ bool looksAway(String cc, Duration offset) {
       !hours.contains(offset.inHours);
 }
 
-/// C36: countries outside [_europe] whose clocks (standard or summer time)
+/// C36: countries outside [europeCodes] whose clocks (standard or summer time)
 /// can be at UTC+0 to +3, with those whole hours. Countries outside this
 /// list never are.
 const _nearHours = <String, Set<int>>{

@@ -46,6 +46,7 @@ import 'ui/clock_format.dart';
 import 'ui/icon_scale.dart';
 import 'feedback/screen_trail.dart';
 import 'ui/theme.dart';
+import 'ui/whole_words.dart' show RoomyDialogs;
 import 'ui/home.dart';
 import 'ui/settings_unreadable.dart';
 import 'ui/system_bars.dart';
@@ -587,7 +588,9 @@ class SunMomentApp extends StatelessWidget {
                     child: TextScaledIcons(
                         // GROUP-AP: a ring around the keyboard's focus.
                         child: KeyboardFocusRing(
-                            child: child ?? const SizedBox.shrink()))))))),
+                            child: RoomyDialogs(
+                                child:
+                                    child ?? const SizedBox.shrink())))))))),
         // The screens opened, for "Deze zin klopt niet" in the feedback.
         navigatorObservers: [ScreenTrail.app],
         home: SunMomentHome(

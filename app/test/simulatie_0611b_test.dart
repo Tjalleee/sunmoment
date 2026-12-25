@@ -71,6 +71,8 @@ DayPlan _narrow(double after, {bool afterSun = true}) {
       acKw: d.ac,
       appliances: _apps,
       someoneHome: true,
+      // Told only when the window starts: nothing runs before it.
+      earlyWashNotBefore: const Duration(hours: 11),
       afterSun: afterSun);
 }
 

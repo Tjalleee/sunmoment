@@ -43,6 +43,7 @@ final Map<IconData, (IconData, double)> symbolFor = {
   Icons.bedtime_outlined: (Symbols.bedtime, 0),
   Icons.bolt: (Symbols.bolt, 0),
   Icons.calculate_outlined: (Symbols.calculate, 0),
+  Icons.calendar_month_outlined: (Symbols.calendar_month, 0),
   Icons.calendar_view_week_outlined: (Symbols.calendar_view_week, 0),
   Icons.call_split: (Symbols.call_split, 0),
   Icons.campaign_outlined: (Symbols.campaign, 0),

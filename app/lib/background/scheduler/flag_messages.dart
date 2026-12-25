@@ -26,8 +26,11 @@ import '../../feedback/error_log.dart';
 import '../../l10n/strings.dart';
 import '../notifications.dart';
 import '../nudge_log.dart';
-import 'message_policy.dart' show dailyMessagesSilent, messagesOn, startNudgeAtKey;
+import 'message_policy.dart' show dailyMessagesSilent, messagesOn;
 import 'common.dart';
+
+// The keys of the day records; still importable from here.
+export '../nudge_log.dart' show cheapNowAtKey, priceAlertKey, startNudgeAtKey;
 
 // ---------------------------------------------------------------------
 // Backlog M8: "Melding bij een lage prijs".
@@ -45,10 +48,6 @@ const priceAlertLimits = <String, List<double>>{
 /// cents, none for a currency without them.
 String priceLimitText(String iso, double v) => S.moneyEstimate(iso, v,
     digits: currencyDecimals(iso) == 0 ? 0 : currencyDecimals(iso));
-
-/// Where the day the low-price message reached the phone is kept
-/// (the day and the UTC moment), so a later plan that day sends no second.
-const priceAlertKey = 'price_alert_v1';
 
 /// Whether people are awake at the wall time [w]: 07:00–22:00, or outside
 /// "Niet 's nachts plannen" when that is on (as "Nu goedkoop",
@@ -140,11 +139,6 @@ bool _awake(Settings s, DateTime w) {
   }
   return null;
 }
-
-/// The day and moment of the last planned "Nu goedkoop" ('yyyy-mm-dd|UTC'):
-/// at most one a day (update 1, u1msg, C8), and [schedulePriceAlert]
-/// knows it. Gone when a waiting one is taken away.
-const cheapNowAtKey = 'cheap_now_at_v1';
 
 /// Logic cycle 3, round 1 (the year simulation): the low-price message
 /// came on top of the morning message and "Nu goedkoop" or the evening
@@ -271,6 +265,15 @@ Future<MonthSun?> monthWeatherFor(Settings settings, SunMonth month) async {
   return monthSunVsUsual(log.expected, month.year, month.month,
       typicalKwh: typicalDayKwh(settings.yieldYardstick(k), settings.lat,
           settings.lon, month.year, month.month));
+}
+
+/// As [Notifications.cancelFlagMessages], but only the ones that still
+/// wait (with their records); one the phone shows stays until its end.
+Future<void> withdrawFlagMessages() async {
+  if (priceAlertEnabled) await Notifications.withdrawPriceAlert();
+  if (monthMessageEnabled && await Notifications.withdrawMonth()) {
+    await SharedPreferencesAsync().remove(monthForKey);
+  }
 }
 
 /// Plans (or cancels) the month message for tonight. True when one is

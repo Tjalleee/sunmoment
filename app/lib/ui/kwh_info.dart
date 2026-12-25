@@ -93,7 +93,15 @@ class SelfCheckLines extends StatelessWidget {
         ])
           Padding(
             padding: const EdgeInsets.only(top: 4),
-            child: Text('• $t', style: small),
+            // The second line stands under the first word, not under the
+            // dot.
+            child: Row(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                ExcludeSemantics(child: Text('•  ', style: small)),
+                Expanded(child: Text(t, style: small)),
+              ],
+            ),
           ),
       ],
     );

@@ -6,6 +6,7 @@ import '../l10n/strings.dart';
 import '../sync/phone_name.dart';
 import 'loaded_once.dart';
 import 'setup_fields.dart' show LabelAboveWhenLarge;
+import 'whole_words.dart';
 
 /// Review 6, §13.4 (R3-F): "Gekoppeld met: Anna, Piet" when every other
 /// phone in use gave itself a name, else [fallback] ("Gekoppeld met 2
@@ -30,11 +31,11 @@ class LinkedTitle extends StatelessWidget {
       load: PhoneNames.others,
       builder: (context, snap) {
         final names = snap.data ?? const <String>[];
-        return Text(
+        return WholeWords(child: Text(
             others > 0 && names.length == others
                 ? S.huisGekoppeldMet(names.map(PhoneNames.display).join(S.listSeparator))
                 : fallback,
-            style: style);
+            style: style));
       });
 }
 
@@ -101,7 +102,6 @@ class _PhoneNameFieldState extends State<PhoneNameField> {
         decoration: InputDecoration(
           labelText: labelText,
           helperText: S.huisTelefoonNaamUitleg,
-          helperMaxLines: 12,
           counterText: '',
         ),
         onSubmitted: (_) => _save(),

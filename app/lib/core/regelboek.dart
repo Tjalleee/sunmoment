@@ -423,6 +423,67 @@ enum FactKind {
   /// PG&E and SCE homes that apply before the end of 2027 get slightly
   /// higher export credits for nine years (California, CPUC NBT).
   exportCreditLocked,
+
+  /// An independent body helps for free with a dispute; [FactRule.name]
+  /// says which.
+  complaintHelp,
+
+  /// The battery rebate goes down in steps (Australia).
+  batteryRebateShrinks,
+
+  /// Pay for power fed in is free of income tax, up to a limit (Ireland).
+  feedInTaxFree,
+
+  /// The tax credit for power fed in ended (Sweden, from 2026).
+  feedInCreditGone,
+
+  /// The fixed feed-in price lasts 10 years (Japan).
+  feedInTenYears,
+
+  /// The old netting scheme lasts 10 years from the start of the panels
+  /// (Hungary, Croatia).
+  oldSchemeTenYears,
+
+  /// A government subsidy for panels on a home (India).
+  panelSubsidy,
+
+  /// No VAT on panels and batteries that are installed (United Kingdom).
+  noVat,
+
+  /// Grid companies pay for power fed in at peak times (New Zealand).
+  peakExportRebate,
+
+  /// Homes on a monthly feed-in price may choose hourly ones (Poland).
+  hourlyFeedInChoice,
+
+  /// Income tax deduction for panels installed in 2026 (Spain).
+  panelTaxDeduction,
+
+  /// Surplus may be shared with other addresses (Spain, Czechia).
+  shareSurplus,
+
+  /// Credits for power fed in expire after [FactRule.months] months
+  /// (Brazil, Mexico).
+  creditsExpire,
+
+  /// Left-over credit also counts for another home of the same person
+  /// (Brazil, Chile, Romania).
+  creditsOtherHome,
+
+  /// Power fed in is offset within the same month (Romania).
+  offsetSameMonth,
+
+  /// Panels must be registered; free with Eskom for now (South Africa).
+  registerPanels,
+
+  /// No contract, no pay for power fed in (Portugal).
+  feedInNeedsContract,
+
+  /// At most half of the power may be sold (Vietnam).
+  sellUpToHalf,
+
+  /// What is left of the federal tax credit carries over (US).
+  taxCreditLeft,
 }
 
 class FactRule extends PlaceRule {
@@ -431,7 +492,13 @@ class FactRule extends PlaceRule {
   @override
   final String where;
   final FactKind kind;
-  const FactRule(this.meta, this.where, this.kind);
+
+  /// [FactKind.complaintHelp] only: the name of the body.
+  final String? name;
+
+  /// [FactKind.creditsExpire] only.
+  final int? months;
+  const FactRule(this.meta, this.where, this.kind, {this.name, this.months});
 }
 
 /// One holiday of a [HolidayRule]: [kind] with its numbers.

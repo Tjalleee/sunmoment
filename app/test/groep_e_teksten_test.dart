@@ -117,7 +117,7 @@ void main() {
   });
 
   test('a number and its unit stay on one line', () {
-    expect(fr.balkonUitleg, contains('860\u00A0Wc'));
+    expect(fr.balkonUitleg, contains('430\u00A0Wc'));
     expect(fr.eigenGrensUitleg, contains('9\u00A0kVA'));
     expect(it.boilerVoetZonderPanelen, contains('60\u00A0°C'));
     expect(it.onlineStuurtPlaats, contains('10\u00A0km'));

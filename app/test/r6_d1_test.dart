@@ -409,7 +409,7 @@ void main() {
       testWidgets('the help page in ${l.name}', (t) async {
         useLanguage(l);
         addTearDown(() => useLanguage(AppLanguage.nl));
-        t.view.physicalSize = const Size(1080, 9000);
+        t.view.physicalSize = const Size(1080, 24000);
         t.view.devicePixelRatio = 2.5;
         addTearDown(t.view.reset);
         await t.pumpWidget(_app(const TimerHelpScreen()));

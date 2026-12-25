@@ -19,8 +19,10 @@ import '../../config.dart' show priceAlertEnabled, weekMessageEnabled;
 import '../../core/nudge_budget.dart';
 import '../../core/place_clock.dart';
 import '../../core/price_plan.dart' show priceTimeMatters;
+import '../../core/usual_start.dart';
 import '../../data/day_prices.dart';
 import '../../data/settings.dart';
+import '../../data/sun_log.dart' show SunLog;
 import '../../data/tibber_prices.dart' show tibberActive;
 import '../../l10n/strings.dart';
 import '../info_screens.dart';
@@ -123,14 +125,11 @@ class NotificationsGroup extends SettingsGroup {
             ),
           // After the trial, without buying: nothing is sent.
           if (!(access?.unlocked(utcNow()) ?? true)) ...[
-            Row(
-              children: [
-                AppIcon(Icons.lock_outline,
-                    size: 20,
-                    color: Theme.of(context).colorScheme.onSurfaceVariant),
-                const SizedBox(width: 8),
-                Expanded(child: Text(S.meldingenVolledig)),
-              ],
+            IconLine(
+              icon: (size) => AppIcon(Icons.lock_outline,
+                  size: size,
+                  color: Theme.of(context).colorScheme.onSurfaceVariant),
+              child: Text(S.meldingenVolledig),
             ),
             const SizedBox(height: 4),
           ],
@@ -199,6 +198,18 @@ class NotificationsGroup extends SettingsGroup {
               }
             },
           ),
+          if (morningOn && s.notifyWhen != NotifyWhen.moment)
+            UsualStartTip(
+              key: const ValueKey('meldtijd_tip'),
+              now: s.notifyHour * 60 + s.notifyMinute,
+              onPick: (m) {
+                setState(() {
+                  s.notifyHour = m ~/ 60;
+                  s.notifyMinute = m % 60;
+                });
+                unawaited(save());
+              },
+            ),
           // Review 9 #5 (R9B): "Startsein" is gone; an old setting
           // became "Op het moment zelf" (Settings.migrateOldMessageSwitches).
           // update 4 (#18, u4plan): the off-grid warning goes at this
@@ -208,8 +219,8 @@ class NotificationsGroup extends SettingsGroup {
               contentPadding: EdgeInsets.zero,
               leading: const AppIcon(Icons.schedule),
               title: WholeWordsText(S.tijdAvondmelding),
-              subtitle: Text('${settingsClock(s.eveningHour, s.eveningMinute)} · '
-                  '${S.tijdAvondmeldingUitleg}'),
+              subtitle: WholeWords(child: Text('${settingsClock(s.eveningHour, s.eveningMinute)} · '
+                  '${S.tijdAvondmeldingUitleg}')),
               trailing: const AppIcon(Icons.chevron_right),
               // A list, as the morning (review 5, §3.2, r5-f).
               onTap: () async {
@@ -306,7 +317,7 @@ class NotificationsGroup extends SettingsGroup {
               key: const ValueKey('week_melding'),
               contentPadding: EdgeInsets.zero,
               title: WholeWordsText(S.weekKeuze),
-              subtitle: Text(S.weekKeuzeUitleg),
+              subtitle: WholeWords(child: Text(S.weekKeuzeUitleg)),
               value: s.weekMessage,
               onChanged: (v) => setState(() {
                 s.weekMessage = v;
@@ -381,8 +392,8 @@ class NotificationsGroup extends SettingsGroup {
         // Group AL (round 7): what the switch is for, in the words the
         // phone's own notification settings use for this channel; the
         // bare "Dagmelding" said nothing about what comes.
-        subtitle: Text(S.kanaalDagUitleg,
-            key: const ValueKey('meldingen_aan_uitleg')),
+        subtitle: WholeWords(child: Text(S.kanaalDagUitleg,
+            key: const ValueKey('meldingen_aan_uitleg'))),
         value: on,
         onChanged: (v) => v
             // GROUP-P (158): back on at the moment chosen before.
@@ -594,4 +605,61 @@ List<TimeOfDay> eveningTimeChoices(TimeOfDay current) {
   int mins(TimeOfDay t) => t.hour * 60 + t.minute;
   list.sort((a, b) => mins(a).compareTo(mins(b)));
   return list;
+}
+
+/// Under the time of the morning message: when the user usually starts
+/// something, and one tap to put the message just before it. Only read
+/// from the log on this phone, only shown here, never changed by itself.
+class UsualStartTip extends StatefulWidget {
+  /// The message's time now, in minutes after midnight.
+  final int now;
+  final ValueChanged<int> onPick;
+  const UsualStartTip({super.key, required this.now, required this.onPick});
+
+  @override
+  State<UsualStartTip> createState() => _UsualStartTipState();
+}
+
+class _UsualStartTipState extends State<UsualStartTip> {
+  int? _usual;
+
+  @override
+  void initState() {
+    super.initState();
+    unawaited(_read());
+  }
+
+  Future<void> _read() async {
+    try {
+      final log = await SunLog.load();
+      final usual = usualStartMinutes(log.appTaps, utcNow());
+      if (mounted && usual != null) setState(() => _usual = usual);
+    } catch (_) {
+      // Without the log there is no tip.
+    }
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    final usual = _usual;
+    final better = betterMorningTime(usual, widget.now);
+    if (usual == null || better == null) return const SizedBox.shrink();
+    // A quarter is as exact as a habit is.
+    final about = (usual / 15).round() * 15;
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.start,
+      children: [
+        Text(S.meldTijdTip(settingsClock(about ~/ 60, about % 60)),
+            style: Theme.of(context).textTheme.bodySmall),
+        TextButton(
+          key: const ValueKey('meldtijd_zet'),
+          style: TextButton.styleFrom(
+              padding: EdgeInsets.zero, minimumSize: const Size(48, 48)),
+          onPressed: () => widget.onPick(better),
+          child: Text(S.meldTijdZet(
+              settingsClock(better ~/ 60, better % 60))),
+        ),
+      ],
+    );
+  }
 }

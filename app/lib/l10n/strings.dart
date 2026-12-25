@@ -33,6 +33,7 @@ import 'strings_cs.dart';
 import 'strings_hu.dart';
 import 'strings_it.dart';
 import 'swiss_it.dart';
+import 'american_en.dart';
 import 'mexican_es.dart';
 import 'swiss_fr.dart';
 import 'strings_es.dart';
@@ -111,15 +112,18 @@ abstract class Strings {
   /// [swiss]: Switzerland or Liechtenstein ([useRegion]): German without
   /// "ß" and German and Italian with a decimal point (P024-0, P024-1).
   /// [austrian]: Austria, German with "Jänner" (P025-3).
-  /// [mexican]: a place in Mexico, Spanish with a decimal point.
+  /// [latin]: Latin America, Spanish with the words used there; [mexican]:
+  /// a part of it that writes a decimal point.
+  /// [american]: the United States, English with the month first.
   static Strings of(AppLanguage language,
-          {bool swiss = false, bool austrian = false, bool mexican = false}) =>
+          {bool swiss = false, bool austrian = false, bool mexican = false,
+          bool latin = false, bool american = false}) =>
       switch (language) {
     AppLanguage.nl => const StringsNl(),
     AppLanguage.de when swiss => const StringsDeCh(),
     AppLanguage.de when austrian => const StringsDeAt(),
     AppLanguage.de => const StringsDe(),
-    AppLanguage.en => const StringsEn(),
+    AppLanguage.en => american ? const StringsEnUs() : const StringsEn(),
     AppLanguage.fr => swiss ? const StringsFrCh() : const StringsFr(),
     AppLanguage.da => const StringsDa(),
     AppLanguage.sv => const StringsSv(),
@@ -131,7 +135,8 @@ abstract class Strings {
     AppLanguage.cs => const StringsCs(),
     AppLanguage.hu => const StringsHu(),
     AppLanguage.it => swiss ? const StringsItCh() : const StringsIt(),
-    AppLanguage.es => mexican ? const StringsEsMx() : const StringsEs(),
+    AppLanguage.es when mexican => const StringsEsMx(),
+    AppLanguage.es => latin ? const StringsEsLatam() : const StringsEs(),
     AppLanguage.pt => const StringsPt(),
     AppLanguage.el => const StringsEl(),
     AppLanguage.ro => const StringsRo(),
@@ -3274,6 +3279,9 @@ abstract class Strings {
   String get autoKwhAnders;
   /// The window to charge in; [kwh] when the user said how much.
   String autoGoedkoop(String from, String to, {String? kwh});
+  /// Every hour until the car must be full costs the same low price (a
+  /// weekend that is cheap all day).
+  String autoGoedkoopHeleTijd(String to);
   /// [autoGoedkoop] with fixed cheap hours too short for [kwh]: part of
   /// the window lies in the dear hours.
   String autoGoedkoopTeKort(String from, String to, String kwh);
@@ -3606,6 +3614,11 @@ abstract class Strings {
   /// The overview: what the money of the own sun is compared with (only the
   /// extra own sun over an ordinary moment, 07:00–22:00).
   String get zonVergelijk;
+  /// The notification check where the morning message is not the (only)
+  /// daily one ("De avond ervoor", "Op het moment zelf", only "Nu
+  /// goedkoop"): the next message waits, or none does.
+  String get checkMeldingKlaar;
+  String get checkMeldingGeen;
   /// The notification check without panels: why no morning message is
   /// planned (no cheap moment left, or not a day of the rhythm), instead
   /// of the sunny-days reason of [checkGepland].
@@ -4340,6 +4353,59 @@ abstract class Strings {
   /// ([names] already joined, e.g. "Vaatwasser, Wasdroger").
   String pastNietInZon(String names, {required bool isToday});
   String get timerStapVraag;
+  /// Under [timerStapVraag]; [uur]: the chip for one hour.
+  String timerStapHint(String uur);
+  /// A timer that goes in half hours up to [grens], then in whole hours.
+  String timerMerkStapEerstHalf(String grens, String uur);
+  /// A timer with steps longer than an hour.
+  String timerMerkStapVan(String uren);
+  String get timerMerkMaxVerschilt;
+  /// Timer help: what to check when the machine does something else.
+  String get timerLetOpKop;
+  String get timerLetOpStart;
+  String get timerLetOpMeteen;
+  String get timerLetOpUit;
+  String get timerLetOpSlot;
+  String get timerLetOpWasmiddel;
+  /// Own appliance: charging a bike or scooter battery (fire service advice).
+  String get accuVeilig;
+  /// Names of own-appliance examples, at most 20 characters.
+  String get voorbeeldAirco;
+  String get voorbeeldBroodbakmachine;
+  String get voorbeeldStep;
+  String get voorbeeldScooter;
+  String get voorbeeldSlowcooker;
+  String get voorbeeldWasDroog;
+  /// How to cancel a set timer, per machine (data/timer_brands.dart).
+  String get timerMerkStopUit;
+  String get timerMerkStopNul;
+  String get timerMerkStopPauze;
+  String get timerMerkStopStart;
+  String get timerMerkStopTimer;
+  String get timerMerkStopProgramma;
+  /// After [timerMerkStopNul]: one press more starts the programme.
+  String get timerMerkStopMeteen;
+  /// What a power cut does to a set timer.
+  String get timerMerkStroomWeg;
+  String get timerMerkStroomKlok;
+  String get timerMerkStroomBlijft;
+  /// The manual forbids an external switching device such as a timer.
+  String get timerMerkGeenSchakelaar;
+  String get timerMerkTeKort;
+  /// A timer with a start and an end time on the clock (car, water heater, pool pump).
+  String get timerMerkVenster;
+  /// In the general card of the timer help, for the three big machines.
+  String get timerLetOpSchakelklok;
+  /// A known fault; [modellen]: the model numbers.
+  String timerMerkFout(String modellen);
+  String get timerMerkStap10;
+  /// Car and charger both with a schedule.
+  String get timerMerkEenSchema;
+  /// Kinds of machine in the brand list.
+  String get apparaatRijstkoker;
+  String get apparaatAirco;
+  /// The chip that shows every kind of machine.
+  String get timerMerkAlle;
 
   /// A short length, rounded to the half hour: "½ uur", "1½ uur", "2 uur".
   String halveUren(int minutes);
@@ -4471,6 +4537,65 @@ abstract class Strings {
   /// facts.json export_credit_locked (CPUC Net Billing Tariff, California).
   String get regelFeitExportVastTitel;
   String get regelFeitExportVast;
+
+  // Facts of more countries (regels/facts.json, 25 December 2026).
+  /// Who helps for free with a dispute (Servizio Conciliazione, EWON, ...).
+  String get regelFeitHulpTitel;
+  String regelFeitHulp(String naam);
+  /// Battery rebate that shrinks in steps (Australia).
+  String get regelFeitAccusubsidieTitel;
+  String get regelFeitAccusubsidie;
+  /// Pay for power fed in is tax-free (Ireland).
+  String get regelFeitBelastingvrijTitel;
+  String get regelFeitBelastingvrij;
+  /// Tax credit for power fed in ended (Sweden, 2026).
+  String get regelFeitKortingWegTitel;
+  String get regelFeitKortingWeg;
+  /// Fixed feed-in price for 10 years, then a new contract (Japan).
+  String get regelFeitTienJaarPrijsTitel;
+  String get regelFeitTienJaarPrijs;
+  /// The old netting scheme lasts 10 years per home (Hungary, Croatia).
+  String get regelFeitTienJaarOudTitel;
+  String get regelFeitTienJaarOud;
+  /// Government subsidy for home solar (India).
+  String get regelFeitSubsidiePanelenTitel;
+  String get regelFeitSubsidiePanelen;
+  /// No VAT on installed panels and batteries (UK).
+  String get regelFeitGeenBtwTitel;
+  String get regelFeitGeenBtw;
+  /// Rebate for export at peak times (New Zealand).
+  String get regelFeitPiekVergoedingTitel;
+  String get regelFeitPiekVergoeding;
+  /// Choice of hourly instead of monthly feed-in prices (Poland).
+  String get regelFeitUurprijsTitel;
+  String get regelFeitUurprijs;
+  /// Income tax deduction for panels of 2026 (Spain).
+  String get regelFeitAftrekTitel;
+  String get regelFeitAftrek;
+  /// Sharing surplus with other addresses (Spain, Czechia).
+  String get regelFeitDelenTitel;
+  String get regelFeitDelen;
+  /// Credits for power fed in last [maanden] months (Brazil, Mexico).
+  String get regelFeitVerlooptTitel;
+  String regelFeitVerloopt(int maanden);
+  /// Left-over credit for another home (Brazil, Chile, Romania).
+  String get regelFeitAnderHuisTitel;
+  String get regelFeitAnderHuis;
+  /// Power fed in counts against the same month only (Romania).
+  String get regelFeitPerMaandTitel;
+  String get regelFeitPerMaand;
+  /// Registering panels, free with Eskom for now (South Africa).
+  String get regelFeitAanmeldenTitel;
+  String get regelFeitAanmelden;
+  /// No pay for power fed in without a contract (Portugal).
+  String get regelFeitContractTitel;
+  String get regelFeitContract;
+  /// Sell up to half of the roof's power (Vietnam).
+  String get regelFeitHelftTitel;
+  String get regelFeitHelft;
+  /// Unused US federal solar credit carries forward.
+  String get regelFeitKortingOverTitel;
+  String get regelFeitKortingOver;
 
   // V7 simple1: "Eenvoudige weergave" (ui/today/simple_view.dart).
   /// The switch in Settings → "Taal en weergave" ([kSimpleView]).
@@ -5335,8 +5460,64 @@ abstract class Strings {
   String get koppelGarantieHomevolt;
   /// K9: what OpenDTU writes.
   String get koppelGarantieOpenDtu;
+  /// Group V: The device answers "busy" or an error of its own for now.
+  String get vKoppelDruk;
+  /// Group V: The brand's server asks to wait (too many requests).
+  String vKoppelCloudDruk(String merk);
+  /// Group V: The brand's server has an error of its own.
+  String vKoppelCloudStoring(String merk);
+  /// Group V: On the card of a linked device: tapping it tests again.
+  String get vKoppelKaartOnbekend;
+  /// Group V: The address of a unit that is not the main one was entered.
+  String get vKoppelEcoflowHoofd;
+  /// Group V: The router answers but knows no meter reader, or not now.
+  String get vKoppelFritzGeenMeter;
+  /// Group V: The device answers, its own value is old or its meter is offline.
+  String get vKoppelGeenVerseMeting;
+  /// Group V: The days entered that count so far, of those needed.
+  String vWaakhondTeller(int n, int van);
+  /// Group V: The entered yields are far above the expected ones.
+  String vWaakhondHoog(int pct);
+  /// Group V: Under a low yield, with a feed-in limit filled in.
+  String get vWaakhondGrens;
+  /// Group V: The spreadsheet export was asked with an empty log.
+  String get vCsvLeeg;
   /// K9 (advice step 5.10): power to spare and the user's own appliances whose heating draw it covers.
   String liveOverGenoeg(String kw, String namen);
+  /// Boiler card, in the weeks before summer or winter time: the time may move ([datum] as datumKort).
+  String klokVerzetOp(String datum);
+  /// Settings, under the time of the morning message: when the user usually starts something ([tijd] as a clock time).
+  String meldTijdTip(String tijd);
+  /// The button of that tip: puts the message at [tijd].
+  String meldTijdZet(String tijd);
+  /// Under "Je huis gebruikt altijd ongeveer": opens the help that works it out from two meter readings.
+  String get nachtMeten;
+  /// In that help: what to do.
+  String get nachtMetenUitleg;
+  /// Its first field: the reading at bedtime.
+  String get nachtStandAvond;
+  /// Its second field: the reading in the morning.
+  String get nachtStandOchtend;
+  /// Its third field: the hours between the two.
+  String get nachtUren;
+  /// The answer of that help ([watt] as S.watt).
+  String nachtUitkomst(String watt);
+  /// That help: the numbers give no possible answer.
+  String get nachtKanNiet;
+  /// The balcony trial: takes the set over as the household's own panels.
+  String get balkonOvernemen;
+  /// Under that button: what it does.
+  String get balkonOvernemenUitleg;
+  /// A month with its year ("november 2026"), in the case it has in a sentence.
+  String maandMetJaar(int month, int year);
+  /// The button and the title of the screen with the runs of each month.
+  String get perMaand;
+  /// On that screen: whose runs these are.
+  String get perMaandTelefoon;
+  /// On that screen, when older runs have no month: where they are.
+  String perMaandEerder(String sinds);
+  /// Under "since you started": the month of the first run ([maand] from maandMetJaar).
+  String eersteBeurt(String maand);
 }
 
 /// The active language. A plain variable rather than an InheritedWidget,
@@ -5389,20 +5570,27 @@ var _swissRegion = false;
 /// [Settings.save], Today's load, as [useApplianceNames]): in
 /// Switzerland and Liechtenstein German loses its "ß" and German and
 /// Italian write a decimal point. Applies to the language in use.
-/// [iso]: the place's own country code (a place in the world); "MX" writes
-/// Spanish the Mexican way ([StringsEsMx]).
+/// [iso]: the place's own country code (a place in the world); Latin
+/// America has its own Spanish words ([StringsEsLatam]) and part of it a
+/// decimal point ([StringsEsMx]).
 void useRegion(Country country, {String? iso}) {
   final swiss = country == Country.ch || country == Country.li;
   final austria = country == Country.at;
-  final mexico = iso == 'MX';
+  final mexico = _pointCountries.contains(iso);
+  final american = iso == 'US' || iso == 'PR';
+  final latin = mexico || _latinCommaCountries.contains(iso);
   if (swiss == _swissRegion &&
       austria == _austrianRegion &&
-      mexico == _mexicanRegion) {
+      mexico == _mexicanRegion &&
+      latin == _latinRegion &&
+      american == _americanRegion) {
     return;
   }
   _swissRegion = swiss;
   _austrianRegion = austria;
   _mexicanRegion = mexico;
+  _latinRegion = latin;
+  _americanRegion = american;
   S = _regional(appLanguage.value);
 }
 
@@ -5411,16 +5599,29 @@ void useRegion(Country country, {String? iso}) {
 bool get austrianRegion => _austrianRegion;
 var _austrianRegion = false;
 
-/// Whether the active settings' place is in Mexico; set by [useRegion].
+/// Whether the active settings' place is where Spanish has a decimal point
+/// ([StringsEsMx]); set by [useRegion].
 bool get mexicanRegion => _mexicanRegion;
 var _mexicanRegion = false;
+var _latinRegion = false;
+var _americanRegion = false;
+
+/// Unicode CLDR, es-XX numbers (see mexican_es.dart).
+const _pointCountries = {
+  'MX', 'US', 'PR', 'GT', 'HN', 'SV', 'NI', 'PA', 'CU', 'DO', 'PE', //
+};
+const _latinCommaCountries = {
+  'AR', 'BO', 'CL', 'CO', 'CR', 'EC', 'PY', 'UY', 'VE', //
+};
 
 /// The texts of [language] as the active settings' country writes them.
 Strings _regional(AppLanguage language) =>
     Strings.of(language,
         swiss: _swissRegion,
         austrian: _austrianRegion,
-        mexican: _mexicanRegion);
+        mexican: _mexicanRegion,
+        latin: _latinRegion,
+        american: _americanRegion);
 
 void useLanguage(AppLanguage language) {
   S = _regional(language);
@@ -5477,6 +5678,19 @@ TariefSoort? tariefSoort(String id) => switch (id) {
       'za_eskom_homeflex' || 'bc_tod' || 'us_xcel_co_tou' ||
       'us_sce_tou_d_4_9pm' || 'us_aps_tou_4_7' =>
         TariefSoort.tijdvakken,
+      // Rule book of 25 December 2026: more grid companies and utilities.
+      'se_vattenfall_tid' || 'fi_yosiirto' || 'fi_kausisiirto' ||
+      'no_bkk' || 'no_glitre_arva' =>
+        TariefSoort.netUren,
+      'ch_winterthur' || 'bg_dn' || 'ua_2zone' || 'us_pse_tou' || 'us_ga_nights' ||
+      'us_oge_smarthours' || 'us_coned_tou' || 'us_pnm_tod' =>
+        TariefSoort.tweeTijden,
+      'be_wal_impact' || 'ua_3zone' || 'us_seattle_tou' ||
+      'us_pse_tou_super' || 'us_srp_e28' || 'us_ga_overnight' ||
+      'us_oge_overnight' || 'us_evergy_default' || 'us_evergy_nights' ||
+      'us_dominion_1g' =>
+        TariefSoort.tijdvakken,
+      final b when b.startsWith('br_') => TariefSoort.tijdvakken,
       // Rule book of 29 November 2026 (India, sub-regions, re-check):
       // cheap day hours for smart meters, no dear block.
       'in_msedcl_tod' || 'in_mp_smart_tod' || 'in_gj_smart_tou' =>
@@ -5502,9 +5716,34 @@ TariefSoort? tariefSoort(String id) => switch (id) {
       'jp_chubu_smart' || 'jp_kyuden_ohisama' ||
       'nz_electrickiwi_movemaster' =>
         TariefSoort.tijdvakken,
+      // 25 December 2026: more utilities and regions, by their number of
+      // price levels; Austria's is the network charge.
+      'us_tep_tou' || 'us_li_tod' || 'us_fpl_rtr' || 'us_bge_rd' ||
+      'us_potomac_tou' || 'us_ppl_tou' || 'us_ct_rate7' || 'us_gmp_r11' ||
+      'us_ftcollins_tod' || 'us_csu_energywise' || 'us_bhe_co_tou' ||
+      'us_nve_south_tou' || 'us_ameren_eve' || 'us_ameren_overnight' ||
+      'us_liberty_mo_tc' || 'us_rmp_ut_tou' || 'us_al_rta' || 'us_pso_tod' ||
+      'us_epe_tx_tod' || 'us_ku_rtod' || 'us_santee_rt' || 'us_aep_ohio_tou' ||
+      'us_pacific_or_tou' || 'us_pacific_wa_tou' || 'ca_ns_tou' ||
+      'us_nj_jcpl_rt' || 'ch_geneve_double' || 'ch_lausanne_double' ||
+      'ba_fbih_2tar' || 'ba_rs_2tar' =>
+        TariefSoort.tweeTijden,
+      'us_oru_tou' || 'us_natgrid_ny_vtou' || 'us_li_super' ||
+      'us_duke_fl_rst' || 'us_teco_rsvp' || 'us_peco_tou' || 'us_fe_pa_tou' ||
+      'us_nj_pseg_tou' || 'us_unitil_tou' || 'us_mnpower_tod' ||
+      'us_sce_tou_d_5_8pm' || 'us_pge_eelec' || 'us_ladwp_r1b' ||
+      'us_ameren_smart' || 'us_idaho_s5' || 'us_pec_tou' || 'us_epe_nm_tod' ||
+      'us_mge_tou_2027' || 'us_wps_rg5' || 'us_alliant_wi_tod' ||
+      'us_desc_tou' || 'us_midamerican_tou' || 'us_apco_va_stou' ||
+      'us_consumers_night' || 'us_dte_overnight' || 'za_citypower_tou' ||
+      'ca_ns_tod' || 'us_hi_shift' || 'us_versant_eco' || 'us_comed_tod' =>
+        TariefSoort.tijdvakken,
+      'at_snap' => TariefSoort.netUren,
       // R3 (round 4): Tasmania's Tariff 93 is peak and off-peak (cheap at
       // midday and at night, au_tou_tas), not cheap midday hours only.
-      'au_tou_tas' => TariefSoort.tijdvakken,
+      // So are Western Australia's Midday Saver and Queensland's 12E.
+      'au_tou_tas' || 'au_wa_midday' || 'au_qld_tou' =>
+        TariefSoort.tijdvakken,
       final p when p.startsWith('au_') => TariefSoort.middag,
       'dk_net' || 'ee_vork2' || 'no_elvia' => TariefSoort.netUren,
       _ => null,

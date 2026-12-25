@@ -45,3 +45,19 @@ Future<bool> saveOrSay(BuildContext context, Settings s,
     return false;
   }
 }
+
+/// [saveOrSay] for a change that shows already: "Opnieuw" stores the same
+/// settings again. Never throws, so the caller goes on (the plan follows
+/// the new value, also when the phone could not store it).
+Future<bool> keepOrSay(BuildContext context, Settings s, String where) =>
+    saveOrSay(context, s, where: where, retry: () async {
+      if (context.mounted) {
+        await keepOrSay(context, s, where);
+        return;
+      }
+      try {
+        await s.save();
+      } catch (e) {
+        await logError(where, e, typeOnly: true);
+      }
+    });

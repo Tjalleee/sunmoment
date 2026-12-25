@@ -6,6 +6,7 @@ grid apply.
 """
 import os
 import sys
+import tempfile
 import unittest
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
@@ -37,7 +38,7 @@ def rows():
 class BorderTest(unittest.TestCase):
     def test_every_village_inside_its_country(self):
         out = []
-        for name, lat, lon, cc, area, _region, _ascii, _district in rows():
+        for name, lat, lon, cc, *_rest in rows():
             a, b, c, d = BOXES[cc]
             if not (a <= float(lat) <= b and c <= float(lon) <= d):
                 out.append((cc, name, lat, lon))
@@ -221,8 +222,10 @@ class WorldVillagesTest(unittest.TestCase):
         countries = pb.world_country_codes()
         seen = set()
         for r in rows_:
-            self.assertEqual(len(r), 7, r)
-            name, lat, lon, cc, tz, _ascii, _area = r
+            self.assertIn(len(r), (7, 8), r)
+            name, lat, lon, cc, tz, *_rest = r
+            if len(r) == 8:
+                self.assertTrue(all(r[7].split('|')), r)
             self.assertNotIn(cc, pb.DETAILED)
             self.assertIn(cc, countries)
             self.assertTrue(tz)
@@ -238,6 +241,43 @@ class WorldVillagesTest(unittest.TestCase):
         order = [r[3] for r in rows_]
         self.assertEqual(order, sorted(order))
         self.assertGreater(len(seen), 200)
+
+
+class SearchNamesTest(unittest.TestCase):
+    def test_own_languages_only_and_nothing_double(self):
+        alts = [(0, 1, 'ja', '横浜市'), (1, 2, 'ja', '横浜'),
+                (0, 3, 'fr', 'Yokohama-sur-Mer'), (1, 4, 'en', 'Yokohama')]
+        self.assertEqual(pb.search_names(alts, ['ja'], ['Yokohama']),
+                         ['横浜市'])
+        self.assertEqual(
+            pb.search_names([(0, 1, 'el', 'Καλλιθέα'),
+                             (0, 2, 'el', 'Καλλιθεα')], ['el'], ['Kallithéa']),
+            ['Καλλιθέα'])
+        many = [(0, i, 'nl', n) for i, n in enumerate('abcdef')]
+        self.assertEqual(len(pb.search_names(many, ['nl'], ['X'])),
+                         pb.MAX_NAMES)
+
+    def test_language_of_the_indian_state(self):
+        self.assertEqual(pb.own_langs('IN', 'Tamil Nadu'), ['ta', 'hi'])
+        self.assertEqual(pb.own_langs('IN', 'Bihar'), ['hi'])
+        self.assertEqual(pb.own_langs('KE', ''), [])
+
+    def test_towns_get_names_and_places_once(self):
+        with tempfile.TemporaryDirectory() as d:
+            a, b = os.path.join(d, 'a.tsv'), os.path.join(d, 'b.tsv')
+            with open(a, 'w', encoding='utf-8') as f:
+                f.write('Yacuíba\t-22.0\t-63.7\tAR\tX/Y\tYacuiba\t\n')
+            moves = {('AR', 'Yacuíba'): ('BO', -22.02, -63.68, 'America/La_Paz')}
+            names = {('BO', 'Yacuíba'): (1, ['Yacuiba', 'Villa Uno'])}
+            pb.update_towns({}, moves, a, b)
+            self.assertEqual(pb.update_towns(names, moves, b, a), 1)
+            with open(a, encoding='utf-8') as f:
+                once = f.read()
+            self.assertEqual(once, 'Yacuíba\t-22.02\t-63.68\tBO\t'
+                             'America/La_Paz\tYacuiba\tVilla Uno\n')
+            self.assertEqual(pb.update_towns(names, moves, a, b), 0)
+            with open(b, encoding='utf-8') as f:
+                self.assertEqual(f.read(), once)
 
 
 if __name__ == '__main__':

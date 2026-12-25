@@ -18,6 +18,7 @@ import '../data/shift_log.dart';
 import '../data/sun_log.dart';
 import '../l10n/strings.dart';
 import '../sync/household.dart';
+import 'icon_scale.dart';
 import 'savings_screen.dart' show kwhText, moneyText;
 import 'sky_art.dart';
 import 'theme.dart';
@@ -29,6 +30,7 @@ import 'app_icon.dart';
 import 'section_heading.dart';
 import 'announce.dart';
 import 'modal_motion.dart';
+import 'today/day_cards.dart' show keepNumberWithUnit;
 import 'whole_words.dart';
 import 'open_link.dart';
 
@@ -71,12 +73,12 @@ const appleRefundUrl = 'https://reportaproblem.apple.com';
 /// names Apple's refund page: there it is a link (review: plain text
 /// could not be tapped).
 Widget moneyBackText(ThemeData theme, {Key? key}) {
-  final text = Text(moneyBackLine(),
+  final text = WholeWords(child: Text(moneyBackLine(),
       key: key,
       textAlign: TextAlign.start,
       style: theme.textTheme.bodyMedium?.copyWith(
           color: theme.colorScheme.onSurfaceVariant,
-          decoration: usesAppleTrial ? TextDecoration.underline : null));
+          decoration: usesAppleTrial ? TextDecoration.underline : null)));
   if (!usesAppleTrial) return text;
   return Semantics(
     link: true,
@@ -546,12 +548,13 @@ class _PaywallCardState extends State<PaywallCard> {
     return [
       Row(crossAxisAlignment: CrossAxisAlignment.start, children: [
         Flexible(
-          child: Text(
-              keepSignsTogether(
-                  S.proefResultaat(m.runs, m.tips, kwhText(m.kwh), money)),
+          child: WholeWords(child: Text(
+              // A count with its word: "12" stood alone at a line's end.
+              keepNumberWithUnit(keepSignsTogether(
+                  S.proefResultaat(m.runs, m.tips, kwhText(m.kwh), money))),
               key: const ValueKey('proef_resultaat'),
               style: theme.textTheme.bodyLarge
-                  ?.copyWith(fontWeight: FontWeight.w600)),
+                  ?.copyWith(fontWeight: FontWeight.w600))),
         ),
         // How the amount is counted (design §0b).
         if (money != null && cur != null && widget.settings != null)
@@ -953,12 +956,10 @@ class _PaywallCardState extends State<PaywallCard> {
               // under the text, where its label ("Kopen voor 4,99 €") can
               // wrap; beside the text it pushed the row past the card.
               if (bannerStacked(context)) ...[
-                Row(
-                  children: [
-                    const SkyArt(mood: SkyMood.sunny, size: 20),
-                    const SizedBox(width: 12),
-                    Expanded(child: bannerText),
-                  ],
+                IconLine(
+                  gap: 12,
+                  icon: (size) => SkyArt(mood: SkyMood.sunny, size: size),
+                  child: bannerText,
                 ),
                 const SizedBox(height: 8),
                 Align(
@@ -1011,9 +1012,9 @@ class _PaywallCardState extends State<PaywallCard> {
           // follow the sun.
           if (!widget.supportOnly) ...[
             if (_freeLine case final free?) ...[
-              Text(free,
+              WholeWords(child: Text(free,
                   key: const ValueKey('koop_gratis'),
-                  style: theme.textTheme.bodyLarge),
+                  style: theme.textTheme.bodyLarge)),
               const SizedBox(height: 12),
             ],
             Text(_freeLine == null ? S.koopGeeftJe : S.koopOok,
@@ -1029,11 +1030,11 @@ class _PaywallCardState extends State<PaywallCard> {
                 children: [
                   // Precision round (13 Dec 2026): the 20 dp icon centred
                   // on the first 24 dp line of the text, not on its top.
-                  Padding(
-                    padding: const EdgeInsets.only(top: 2),
-                    child: AppIcon(Icons.check_circle,
-                        size: 20, color: colors.good),
-                  ),
+                  LineIcon(
+                      AppIcon(Icons.check_circle,
+                          size: scaledIconSize(context, 20),
+                          color: colors.good),
+                      theme.textTheme.bodyLarge),
                   const SizedBox(width: 12),
                   Expanded(
                       // 30 Nov 2026: whole words with large letters
@@ -1231,7 +1232,9 @@ class _PaywallCardState extends State<PaywallCard> {
   /// too).
   Widget _moreAboutBuying(ThemeData theme) => Theme(
         data: theme.copyWith(dividerColor: Colors.transparent),
-        child: ExpansionTile(
+        child: FoldInView(
+              builder: (opened) => ExpansionTile(
+                onExpansionChanged: opened,
           key: const ValueKey('koop_meer'),
           // Animation implementer 5: with "less movement" on the phone, at
           // once, as in Settings (on Today nothing else stills it).
@@ -1252,7 +1255,7 @@ class _PaywallCardState extends State<PaywallCard> {
                 style: theme.textTheme.bodyMedium),
             ..._perPhone(theme),
           ],
-        ),
+        )),
       );
 
   /// Review 6, §11.6: linked to housemates: a purchase is for one phone
@@ -1351,11 +1354,11 @@ class _PaywallCardState extends State<PaywallCard> {
               child: Row(
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
-                  Padding(
-                    padding: const EdgeInsets.only(top: 2),
-                    child: AppIcon(Icons.lock_outline,
-                        size: 20, color: theme.colorScheme.onSurfaceVariant),
-                  ),
+                  LineIcon(
+                      AppIcon(Icons.lock_outline,
+                          size: scaledIconSize(context, 20),
+                          color: theme.colorScheme.onSurfaceVariant),
+                      theme.textTheme.bodyLarge),
                   const SizedBox(width: 12),
                   Expanded(
                       // 30 Nov 2026: whole words with large letters
@@ -1582,9 +1585,10 @@ class FreeCheapLine extends StatelessWidget {
               AppIcon(Icons.schedule, color: theme.colorScheme.onSurfaceVariant),
               const SizedBox(width: 12),
               Expanded(
-                  child: Text(text,
-                      style: theme.textTheme.titleMedium
-                          ?.copyWith(fontWeight: FontWeight.w600))),
+                  child: WholeWords(
+                      child: Text(keepRanges(text),
+                          style: theme.textTheme.titleMedium
+                              ?.copyWith(fontWeight: FontWeight.w600)))),
             ],
           ),
         ),

@@ -231,11 +231,17 @@ void main() {
       expect(ids(const TariffPlace(Country.be, region: Region.flanders)),
           isEmpty);
       expect(ids(const TariffPlace(Country.be, region: Region.wallonia)),
-          ['be_wal_bi']);
+          ['be_wal_bi', 'be_wal_impact']);
+      expect(
+          defaultPresetFor(
+                  const TariffPlace(Country.be, region: Region.wallonia))
+              ?.id,
+          'be_wal_bi');
       expect(ids(const TariffPlace(Country.world, cc: 'CA', adm: 'CA-ON')),
           ['on_tou', 'on_ulo']);
       expect(ids(const TariffPlace(Country.world, cc: 'US', adm: 'US-NY')),
-          isEmpty);
+          ['us_coned_tou', 'us_oru_tou', 'us_natgrid_ny_vtou', 'us_li_tod',
+            'us_li_super']);
       // u1price (audit dim 6/7): Portugal has more cycles than this one
       // (ciclo semanal, tri-horária): the user confirms it.
       expect(defaultPresetFor(const TariffPlace(Country.world, cc: 'PT')),

@@ -31,15 +31,14 @@ void main() {
     });
 
     test('tariffs without 2027 prices: checked, prices end, hours stay', () {
-      // Read again on 24 December 2026, still without 2027 prices: Sri
-      // Lanka, Uruguay and Costa Rica. The other two: 22 December.
+      // Last read on these days, still without 2027 prices.
       const checked = {
-        'us_pge_etouc': '2026-12-22',
+        'us_pge_etouc': '2026-12-25',
         'lk_tou': '2026-12-24',
         'kh_solar_night': '2026-12-22',
         'uy_trt': '2026-12-24',
         'uy_trd': '2026-12-24',
-        'cr_cnfl_trh': '2026-12-24',
+        'cr_cnfl_trh': '2026-12-25',
         'cr_esph_trh': '2026-12-24',
         'cr_ice_trh': '2026-12-24',
       };

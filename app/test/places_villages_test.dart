@@ -57,7 +57,11 @@ void main() {
     expect(searchCountryPlaces(Country.fr, 'Ajaccio'), isEmpty);
     expect(searchCountryPlaces(Country.fr, 'Bastia'), isEmpty);
     // Masterplan P8: Büsingen am Hochrhein is on the Swiss grid.
-    expect(searchCountryPlaces(Country.de, 'Büsingen'), isEmpty);
+    // (Names one letter away may show.)
+    expect(
+        searchCountryPlaces(Country.de, 'Büsingen')
+            .where((p) => p.name.startsWith('Büsingen')),
+        isEmpty);
     for (final p in villages['GB']!) {
       expect(p.lat > 49.8 && p.lat < 61 && p.lon > -8.7 && p.lon < 2,
           isTrue, reason: p.name);

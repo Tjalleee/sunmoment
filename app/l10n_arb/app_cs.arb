@@ -219,7 +219,12 @@
   "startOm": "Zapněte v {tijd}",
   "momentVoorbij": "Na celý cyklus ze slunce je už pozdě.",
   "zetNuAan": "Zapněte teď",
-  "geenApparaten": "V Nastavení vyberte, které spotřebiče se mají plánovat.",
+  "geenApparaten": "",
+  "@geenApparaten": {
+    "x-dart-only": true,
+    "x-dart-reason": "$instellingen is not a simple parameter",
+    "x-dart": "String get geenApparaten =>\n      'V části $instellingen → $grpApparaten vyberte, které spotřebiče se mají plánovat.';"
+  },
   "drogerNaThuiskomst": "Sušičku plánujeme, jen když je někdo doma. Podle vašeho nastavení ale nikdo není doma, když svítí nejvíc slunce.",
   "alleenAlsThuis": "Tyto spotřebiče plánujeme, jen když je někdo doma. Podle vašeho nastavení ale nikdo není doma, když svítí nejvíc slunce.",
   "timerVanaf": "",
@@ -370,7 +375,7 @@
   "winkelWeg": "Obchod Play teď není dostupný. Otevřete Obchod Play, zkontrolujte, že jste přihlášeni, a zkuste to znovu.",
   "geenAankoop": "Na tomto účtu Google jsme nenašli žádný nákup. Nekupovali jste pod jiným účtem? Přepněte na něj v Obchodě Play a klepněte znovu.",
   "huisTitel": "Domácnost",
-  "huisUitleg": "Propojte telefony ve vaší domácnosti. Týdenní karta pak započítá cykly všech a uvidíte, co už zapnul někdo jiný. Vše je šifrované, takže to nemůžeme číst.",
+  "huisUitleg": "Propojte telefony ve vaší domácnosti. Týdenní karta pak započítá cykly všech na vlastní slunce a uvidíte, co už zapnul někdo jiný. Vše je šifrované, takže to nemůžeme číst.",
   "huisStart": "Zobrazit můj kód",
   "huisCodeUitleg": "",
   "@huisCodeUitleg": {
@@ -568,7 +573,7 @@
     "x-dart": "String autoBoilerTitel({required bool car, required bool boiler}) =>\n      car && boiler ? 'Auto a bojler' : (car ? 'Elektromobil' : 'Bojler');"
   },
   "autoAdvies": "Auto: nastavte nabíječku nebo aplikaci auta na {amps} A (nabíjecí proud), od {from} do {to}. Asi {kwh} kWh z vaší střechy.",
-  "auto2Vraag": "Nabíjíte doma i druhé elektroauto?",
+  "auto2Vraag": "Nabíjíte doma i druhý elektromobil?",
   "auto2ThuisVraag": "Kdy je druhé auto přes den doma?",
   "auto2Uitleg": "Druhé auto dostane slunce, které zbude, když nabíjí první. Levné hodiny a oznámení zůstávají prvnímu autu.",
   "auto2Advies": "Druhé auto: nastavte nabíjecí proud na {amps} A, od {from} do {to}. Asi {kwh} kWh z vaší střechy.",
@@ -584,8 +589,8 @@
   "boilerVoet": "V zimě málo teplé vody? Přidejte druhý blok v noci. Bojler nenastavujte pod 60 °C.",
   "autoVraag": "Nabíjíte doma elektromobil?",
   "autoGeen": "Ne",
-  "auto1Fase": "Ano, běžná přípojka (1 fáze)",
-  "auto3Fasen": "Ano, třífázová přípojka (3 fáze)",
+  "auto1Fase": "Ano, jednofázově (1 fáze)",
+  "auto3Fasen": "Ano, třífázově (3 fáze)",
   "ampVraag": "Jakým proudem (A na fázi) se vaše auto nabíjí? Zvolte nižší z hodnot auta a nabíječky.",
   "boilerVraag": "Máte bojler na spínací hodiny, nebo tepelné čerpadlo se zásobníkem teplé vody?",
   "boilerGeen": "Ne, nebo nevím",
@@ -618,11 +623,11 @@
   "@tijdAvondmeldingUitleg": {
     "x-dart-only": true,
     "x-dart-reason": "call to clockTexts",
-    "x-dart": "String get tijdAvondmeldingUitleg => clockTexts('Vyberte čas od 16:00. O půlnoci zmizí; plán pak najdete v aplikaci.');"
+    "x-dart": "String get tijdAvondmeldingUitleg => clockTexts('Vyberte čas od 16:00. Oznámení o půlnoci zmizí; plán pak najdete v aplikaci.');"
   },
   "avondmelding": "Večerní oznámení: plán na zítřek",
   "privacyBronnen": "Soukromí a zdroje",
-  "privacyTekst": "Nepotřebujete účet. Aplikace nám neposílá žádné údaje o vás, které bychom mohli číst. Číst můžeme jen zpětnou vazbu, kterou sami odešlete.\n\nPředpověď počasí si telefon vyžádá sám (data meteorologických služeb, například německé DWD). Předpověď platí pro vaše vlastní místo a aplikace ji spojí s vašimi vlastními panely, střechou a spotřebiči. V každé zemi nejdřív z našich vlastních souborů počasí u Bunny.net (evropská firma). Aby vaše poloha zůstala soukromá, telefon si tam stáhne počasí pro velkou oblast. Z něj si telefon sám vybere předpověď pro vaše vlastní místo, čtverec asi 10 km. Nikdo tak nedostane vaši přesnou polohu, a předpověď je přesto místní. Když naše soubory počasí selžou, telefon s Androidem se zeptá Bright Sky. Aplikace přitom posílá vaši polohu zaokrouhlenou na oblast asi 10 km. Jako u každého požadavku na internetu vidí dotázaná služba počasí vaši IP adresu.\n\nNa iPhonu nebo iPadu si aplikace bere počasí jen z našich vlastních souborů počasí u Bunny.net, v každé zemi.\n\nBez propojení zůstávají všechna vaše nastavení v telefonu. Když propojíte domácnost, přenášejí se vaše vlastní cykly šifrovaně přes náš malý skript u Bunny.net; nemůžeme je číst. Když propojíte domácnost, přenášejí se šifrovaně také nastavení vašeho domu (třeba místo, střecha, spotřebiče a smlouva), aby je člen domácnosti mohl převzít jedním tlačítkem. Nemůžeme je číst. Dále se přenáší, který spotřebič jste dnes označili jako Už hotovo. To se nikdy nepočítá jako úspora.\n\nS dynamickým tarifem telefon také stahuje z Bunny.net soubor s cenami vaší cenové zóny. V Austrálii (kromě Západní Austrálie a Severního teritoria) je to soubor vašeho regionu trhu NEM. Když si v Dánsku vyberete provozovatele sítě, stáhne i jeho soubor s tarify. Vaše místo se neodesílá. Při každém požadavku, i na Androidu, vidí služba vaši IP adresu, jako u každého webu.",
+  "privacyTekst": "Nepotřebujete účet. Aplikace nám neposílá žádné údaje o vás, které bychom mohli číst. Číst můžeme jen zpětnou vazbu, kterou sami odešlete.\n\nPředpověď počasí si telefon vyžádá sám (data meteorologických služeb, například německé DWD). Předpověď platí pro vaše vlastní místo a aplikace ji spojí s vašimi vlastními panely, střechou a spotřebiči. V každé zemi si ji aplikace bere nejdřív z našich vlastních souborů počasí u Bunny.net (evropská firma). Aby vaše poloha zůstala soukromá, telefon si tam stáhne počasí pro velkou oblast. Z něj si telefon sám vybere předpověď pro vaše vlastní místo, čtverec asi 10 km. Nikdo tak nedostane vaši přesnou polohu, a předpověď je přesto místní. Když naše soubory počasí selžou, telefon s Androidem se zeptá Bright Sky. Aplikace přitom posílá vaši polohu zaokrouhlenou na oblast asi 10 km. Jako u každého požadavku na internetu vidí dotázaná služba počasí vaši IP adresu.\n\nNa iPhonu nebo iPadu si aplikace bere počasí jen z našich vlastních souborů počasí u Bunny.net, v každé zemi.\n\nBez propojení zůstávají všechna vaše nastavení v telefonu. Když propojíte domácnost, přenášejí se vaše vlastní cykly šifrovaně přes náš malý skript u Bunny.net; nemůžeme je číst. Když propojíte domácnost, přenášejí se šifrovaně také nastavení vašeho domu (třeba místo, střecha, spotřebiče a smlouva), aby je člen domácnosti mohl převzít jedním tlačítkem. Nemůžeme je číst. Dále se přenáší, který spotřebič jste dnes označili jako Už hotovo. To se nikdy nepočítá jako úspora.\n\nS dynamickým tarifem telefon také stahuje z Bunny.net soubor s cenami vaší cenové zóny. V Austrálii (kromě Západní Austrálie a Severního teritoria) je to soubor vašeho regionu trhu NEM. Když si v Dánsku vyberete provozovatele sítě, stáhne i jeho soubor s tarify. Vaše místo se neodesílá. Při každém požadavku, i na Androidu, vidí služba vaši IP adresu, jako u každého webu.",
   "privacyTekstKoppelen": "Když propojíte elektroměr, střídač nebo baterii, telefon je čte jen tehdy, když je aplikace otevřená: většinou přímo ve vaší vlastní wifi, u několika značek přes službu výrobce, s klíčem, který si tam sami vytvoříte. Tento klíč jde jen k tomu výrobci, ne k nám. Když propojíte i domácnost, posílá se šifrovaně i adresa zařízení (bez klíče) a jeho naměřené hodnoty.",
   "privacyVerklaring": "Úplné zásady ochrany soukromí",
   "ossLicenties": "Licence open source",
@@ -642,7 +647,7 @@
   "@huisVol": {
     "x-dart-only": true,
     "x-dart-reason": "$huisNieuweCode is not a simple parameter",
-    "x-dart": "String get huisVol =>\n      'Tato domácnost je plná: vejde se do ní 8 telefonů. Staré telefony, které nebyly odpojeny, se počítají ještě 90 dní. Klepněte proto na „$huisNieuweCode“ a pošlete nový kód ostatním.';"
+    "x-dart": "String get huisVol =>\n      'Tato domácnost je plná: vejde se do ní 8 telefonů. Staré telefony, které nebyly odpojeny, se počítají ještě 90 dní. Nechcete čekat? Klepněte na „$huisNieuweCode“ a pošlete nový kód ostatním.';"
   },
   "gratisVragenKnop": "Teď nemůžete zaplatit? Používejte SunMoment zdarma.",
   "gratisVragenTitel": "Používat SunMoment zdarma",
@@ -780,9 +785,9 @@
   "@prijsNegatiefKaal": {
     "x-dart-only": true,
     "x-dart-reason": "parameter isToday (bool)",
-    "x-dart": "String prijsNegatiefKaal(String van, String tot, {required bool isToday}) =>\n      \"Burzovní cena je ${isToday ? \"dnes\" : \"zítra\"} od $van do $tot pod nulou. Přesto je jiná doba levnější, protože poplatky za síť jsou pak vyšší.\";"
+    "x-dart": "String prijsNegatiefKaal(String van, String tot, {required bool isToday}) =>\n      \"Burzovní cena je ${isToday ? \"dnes\" : \"zítra\"} od $van do $tot pod nulou. Přesto je jiná doba levnější, protože poplatky za síť jsou v těchto hodinách vyšší.\";"
   },
-  "prijsNegatiefNuKaal": "Burzovní cena je teď pod nulou, do {tot}. Přesto je jiná doba levnější, protože poplatky za síť jsou pak vyšší.",
+  "prijsNegatiefNuKaal": "Burzovní cena je teď pod nulou, do {tot}. Přesto je jiná doba levnější, protože poplatky za síť jsou v těchto hodinách vyšší.",
   "deNegatief": "",
   "@deNegatief": {
     "x-dart-only": true,
@@ -792,7 +797,7 @@
   "deMeestalNl": "V Nizozemsku tomu tak pak většinou je také.",
   "deMeestalBe": "V Belgii tomu tak pak většinou je také.",
   "deAdviesDynamisch": "S dynamickou smlouvou v tu dobu raději nedodávejte do sítě. Případně vypněte střídač v jeho aplikaci. Velké spotřebiče pouštějte v těchto hodinách.",
-  "deAdviesVast": "S pevnou cenou nebo net meteringem nemusíte nic dělat. Prostě využívejte vlastní solární elektřinu.",
+  "deAdviesVast": "S pevnou cenou nebo se saldováním nemusíte nic dělat. Prostě využívejte vlastní solární elektřinu.",
   "deGoedkoopst": "Podle německé ceny jsou tři nejlevnější hodiny {uren}. Většinou jsou nejlevnější i pro vás.",
   "deBron": "Podle německé burzovní ceny, ne vaší vlastní ceny. Zdroj: Energinet (energidataservice.dk).",
   "deBronEigen": "Zdroj: německá burzovní cena, Energinet (energidataservice.dk).",
@@ -800,8 +805,8 @@
   "deKanOokCh": "Ve Švýcarsku může burzovní cena pak také klesnout pod nulu.",
   "deKanOokCz": "V Česku může burzovní cena pak také klesnout pod nulu.",
   "de51Nieuw": "Novější instalace v těchto hodinách možná nedostanou žádnou platbu za elektřinu dodanou do sítě. Spotřebujte nebo uložte v tu dobu vlastní solární elektřinu.",
-  "de51Mogelijk": "Je vaše instalace v provozu od 25. února 2025? Pak v těchto hodinách možná nedostanete žádnou platbu za elektřinu dodanou do sítě. Spotřebujte nebo uložte v tu dobu vlastní solární elektřinu.",
-  "deNieuwVraag": "Instalace v provozu od 25. února 2025",
+  "de51Mogelijk": "Byla vaše instalace uvedena do provozu 25. února 2025 nebo později? Pak v těchto hodinách možná nedostanete žádnou platbu za elektřinu dodanou do sítě. Spotřebujte nebo uložte v tu dobu vlastní solární elektřinu.",
+  "deNieuwVraag": "Instalace uvedená do provozu 25. února 2025 nebo později",
   "deNieuwUitleg": "Pak v hodinách s burzovní cenou pod nulou možná nedostanete žádnou platbu za elektřinu dodanou do sítě.",
   "de60Voorstel": "Návrh: 60 % výkonu, {watt}. Nové instalace bez chytrého měřiče často nesmějí dodávat víc. Změňte to, pokud je to u vás jinak.",
   "netUrenTitel": "Levné hodiny sítě (§ 14a, modul 3)",
@@ -975,7 +980,7 @@
   "@hulpMotorola": {
     "x-dart-only": true,
     "x-dart-reason": "returns List<String>",
-    "x-dart": "List<String> get hulpMotorola => const [\n    'Nastavení → Aplikace → SunMoment → Využití baterie aplikací → zvolte „Bez omezení“.',\n  ];"
+    "x-dart": "List<String> get hulpMotorola => const [\n    'Nastavení → Aplikace → SunMoment → Využití baterie aplikací → zvolte „Neomezeno“.',\n  ];"
   },
   "hulpRealme": "",
   "@hulpRealme": {
@@ -1109,7 +1114,12 @@
   "koppelVerslagVraag": "Funguje to. Chcete nám pomoct? Pošlete krátkou zprávu z testu. Není v ní adresa ani sériové číslo.",
   "verdictGeschat": "{oordeel} (odhad)",
   "heleDagUren": "celý den",
-  "geldDalprijsOnbekend": "Elektřina je u vás levnější v pevných hodinách. Bez aplikace spotřebič často běží právě v těch levných hodinách. Proto tu není částka. Zadejte v Nastavení ceny za kWh pro své hodiny; pak aplikace částku spočítá.",
+  "geldDalprijsOnbekend": "",
+  "@geldDalprijsOnbekend": {
+    "x-dart-only": true,
+    "x-dart-reason": "$instellingen is not a simple parameter",
+    "x-dart": "String get geldDalprijsOnbekend =>\n      \"Elektřina je u vás levnější v pevných hodinách. Bez aplikace spotřebič často běží právě v těch levných hodinách. Proto tu není částka. Zadejte v části $instellingen → $stroomEnPrijs ceny za kWh pro své hodiny; pak aplikace částku spočítá.\";"
+  },
   "zinnen": "{a} {b}",
   "sneeuwKeuze": "Panely pod sněhem",
   "sneeuwUitleg": "Dnes aplikace nepočítá se sluncem. Tento den aplikace vynechá, když se učí, kolik vaše panely vyrobí.",
@@ -1124,7 +1134,7 @@
   "koppelBatterijViaOmvormer": "Je vaše baterie připojená ke střídači (například BYD)? Pak propojte střídač. Ukáže i baterii.",
   "koppelIpNakijken": "Zkontrolujte také, zda je IP adresa správná. Najdete ji v routeru nebo v aplikaci zařízení.",
   "tKoppelAnderAntwoordt": "Neodpovídá, přestože vaše druhé zařízení odpovídá. Je zapnuté, nebo mu router přidělil jinou IP adresu?",
-  "tKoppelMetingVan": "Pozor: podle jeho vlastních hodin je toto měření z {tijd}. Dostává zařízení ještě data a jdou jeho hodiny správně?",
+  "tKoppelMetingVan": "Pozor: podle hodin samotného zařízení je toto měření z {tijd}. Dostává zařízení ještě data a jdou jeho hodiny správně?",
   "koppelPoortDicht": "Zařízení tam je, ale aplikaci nepustí dovnitř. Propojení je asi ještě vypnuté.",
   "koppelNacht": "Teď je tma. Některé střídače pak spí a neodpovídají. Zkuste to znovu přes den.",
   "koppelStapHomeWizardV2": "Pro elektroměr P1 s novým API (v2). Klepněte na Vyzkoušet. Pak stiskněte tlačítko na elektroměru P1, až o to aplikace požádá.",
@@ -1189,7 +1199,7 @@
   "koppelGeluktTerug": "Hotovo: elektroměr říká, že teď posíláte do sítě {kw} kW.",
   "koppelGeluktAf": "Hotovo: elektroměr říká, že teď berete ze sítě {kw} kW.",
   "koppelStapHomeAssistant": "V Home Assistantu vytvořte ve svém profilu → Zabezpečení dlouhodobý přístupový token a vložte ho níže. Zadejte IP adresu svého Home Assistantu (port 8123). Aplikace čte síť, panely a baterii tak, jak je zná váš energetický přehled. Nejlépe si k tomu vytvořte samostatného uživatele bez administrátorských práv.",
-  "koppelStapYouless": "Zadejte IP adresu svého YouLess; najdete ji ve svém routeru. Aplikace čte výkon přímo z YouLess, bez cloudu. Má heslo? Pak ho vypněte: aplikace se nepřihlašuje.",
+  "koppelStapYouless": "Zadejte IP adresu svého YouLess; najdete ji ve svém routeru. Aplikace čte výkon přímo z YouLess, bez cloudu. Má heslo? Pak ho aplikace nemůže číst, protože se nepřihlašuje. Heslo nechte zapnuté.",
   "koppelStapEsphome": "Zadejte IP adresu svého SlimmeLezeru nebo jiné čtečky P1 s ESPHome. Webový server ESPHome musí být zapnutý; u SlimmeLezeru je zapnutý od výroby. Aplikace čte jen výkon.",
   "koppelStapPowerfox": "Zadejte IP adresu svého poweropti a níže ID zařízení ze štítku. Místní připojení funguje jen s placenou službou powerfox PRO a firmwarem v2.02.07 nebo novějším.",
   "koppelStapWattwaechter": "Zadejte IP adresu svého WattWächteru. Zapnuli jste zabezpečení API? Pak níže vložte token pro čtení z Einstellungen → API-Sicherheit. Pokud neukazuje výkon, nejdřív odemkněte PIN svého elektroměru.",
@@ -1313,7 +1323,7 @@
   "eigenPrijsNiet": "S vlastním účtem Tibber",
   "eigenPrijsUitleg": "Máte u Tibberu dynamickou smlouvu? Pak se přihlaste vlastním účtem Tibber. Aplikace pak plánuje s vaší vlastní cenou za každou čtvrthodinu, vše v ceně. Je to beta, jen v testovacích verzích.",
   "eigenPrijsWaarom": "Proč?",
-  "eigenPrijsWaaromTekst": "Ceny jdou z Tibberu přímo do tohoto telefonu. Není mezi tím žádný náš server. Vaše přihlášení zůstává šifrované v tomto telefonu. Chcete skončit? Klepněte zde na Odpojit: aplikace pak smaže vaše přihlášení i ceny. Když zapnete šifrovanou zálohu klíčů propojení, uloží se do ní i vaše přihlášení, zašifrované vaší heslovou frází. Souhlas úplně odvoláte ve svém účtu Tibber.",
+  "eigenPrijsWaaromTekst": "Ceny jdou z Tibberu přímo do tohoto telefonu. Není mezi tím žádný náš server. Vaše přihlašovací údaje zůstávají šifrované v tomto telefonu. Chcete skončit? Klepněte zde na Odpojit: aplikace pak smaže vaše přihlašovací údaje i ceny. Když zapnete šifrovanou zálohu klíčů propojení, uloží se do ní i vaše přihlašovací údaje, zašifrované vaší heslovou frází. Souhlas úplně odvoláte ve svém účtu Tibber.",
   "eigenPrijsInloggen": "Přihlásit se k Tibberu",
   "eigenPrijsPlakUitleg": "Po přihlášení se dostanete na stránku SunMoment. Zkopírujte adresu té stránky a vložte ji sem.",
   "eigenPrijsPlakVeld": "Adresa po přihlášení",
@@ -1331,7 +1341,7 @@
     "x-dart-reason": "parameter isToday (bool)",
     "x-dart": "String prijsEigenNegatief(String van, String tot, {required bool isToday}) =>\n      \"Vaše vlastní cena je ${isToday ? \"dnes\" : \"zítra\"} od $van do $tot pod nulou: za elektřinu, kterou v tu dobu spotřebujete, dostanete zaplaceno. Co stejně musí běžet, zapněte v tu dobu.\";"
   },
-  "prijsEigenNegatiefNu": "Vaše vlastní cena je teď pod nulou, do {tot}: za elektřinu, kterou spotřebujete, dostanete zaplaceno. Co stejně musí běžet: teď.",
+  "prijsEigenNegatiefNu": "Vaše vlastní cena je teď pod nulou, do {tot}: za elektřinu, kterou spotřebujete, dostanete zaplaceno. Co stejně musí běžet, zapněte teď.",
   "eigenPrijsBekendTot": "Vaše ceny jsou známé do: {moment}.",
   "eigenPrijsBekendVandaag": "Vaše dnešní ceny jsou známé. Zítřejší obvykle přicházejí během odpoledne.",
   "eigenPrijsBekendMorgen": "Vaše ceny na dnešek i zítřek jsou známé.",
@@ -1343,9 +1353,9 @@
   "eigenPrijsNietBereikbaar": "Tibber teď není dostupný. Zkuste to za chvíli znovu se stejnou adresou.",
   "eigenPrijsPlakken": "Vložit",
   "eigenPrijsOntkoppelTitel": "Odpojit?",
-  "eigenPrijsOntkoppelVraag": "Aplikace smaže vaše přihlášení k Tibberu a vaše ceny v tomto telefonu. Potom zase plánuje bez vaší vlastní ceny.",
+  "eigenPrijsOntkoppelVraag": "Aplikace smaže vaše přihlašovací údaje k Tibberu a vaše ceny v tomto telefonu. Potom zase plánuje bez vaší vlastní ceny.",
   "onlineEigenPrijs": "Vaše vlastní cena elektřiny, u Tibberu",
-  "onlineStuurtEigenAccount": "Odesláno: vaše vlastní přihlášení k Tibberu. Zpět: vaše vlastní ceny.",
+  "onlineStuurtEigenAccount": "Odesláno: vaše vlastní přihlašovací údaje k Tibberu. Zpět: vaše vlastní ceny.",
   "onlineViaInternet": "Zařízení, které jste propojili přes internet vlastním klíčem, v tomto seznamu je.",
   "koppelGeluktLaden": "Hotovo: vaše nabíječka teď nabíjí výkonem {kw} kW.",
   "koppelSleutel": "Token",
@@ -1368,7 +1378,7 @@
   "amKoppelWachtwoordGevraagd": "Toto zařízení vyžaduje heslo. Aplikace se nepřihlašuje, takže ho zatím nemůže číst.",
   "amKoppelWachtwoordInvullen": "Toto zařízení vyžaduje heslo nebo token. Zadejte ho níže a znovu klepněte na Vyzkoušet.",
   "amKoppelBezet": "Zařízení odpovídá, ale právě ho čtou jiné aplikace. Zkuste to znovu za minutu.",
-  "amKoppelMeterPin": "Váš WattWächter zatím nedostává z elektroměru žádný výkon. Je na optickém portu elektroměru? Pokud stále nic nedává, nejdřív odemkněte PIN elektroměru.",
+  "amKoppelMeterPin": "Váš WattWächter zatím nedostává z elektroměru hodnotu výkonu. Je na optickém portu elektroměru? Pokud stále nic nedává, nejdřív odemkněte PIN elektroměru.",
   "amKoppelEsphomeNamen": "Vaše čtečka ESPHome nemá senzory s názvy „Power Consumed“ a „Power Produced“. Aplikace čte jen tyto názvy, jak je má SlimmeLezer.",
   "amKoppelLocalNaam": "Nefunguje to s názvem? Zadejte tedy IP adresu; najdete ji ve svém routeru.",
   "amKoppelShellyGeenEm": "Tento Shelly nemá měřič energie, který aplikace čte. Aplikace čte Shelly Pro 3EM, Pro EM nebo EM Gen3.",
@@ -1378,7 +1388,7 @@
   "koppelGeenThuisAdres": "Tohle není adresa ve vaší wifi. Aplikace tam nic neposílá.",
   "hcTitel": "Spotřebiče přes Home Connect (beta)",
   "hcUitleg": "Pro Bosch, Siemens, Neff, Gaggenau a Constructa. Aplikace vidí, kdy vaše pračka, sušička nebo myčka skončí.",
-  "hcWaarom": "Přihlásíte se na stránce Home Connect ve svém prohlížeči. Aplikace vaše heslo nikdy nevidí. Klíč zůstane v tomto telefonu. Jen když zapnete šifrovanou zálohu klíčů propojení, uloží se do zálohy, zašifrovaný vaší heslovou frází. Aplikace něco spustí, jen když klepnete.",
+  "hcWaarom": "Přihlásíte se na stránce Home Connect ve svém prohlížeči. Aplikace vaše heslo nikdy nevidí. Klíč zůstane v tomto telefonu. Jen když zapnete šifrovanou zálohu klíčů zařízení, uloží se do zálohy, zašifrovaný vaší heslovou frází. Aplikace něco spustí, jen když klepnete.",
   "hcKoppel": "Propojit Home Connect",
   "hcCodeUitleg": "Přihlaste se na stránce Home Connect. Chce kód? Zadejte tento kód:",
   "hcOpenPagina": "Otevřít stránku",
@@ -1393,9 +1403,9 @@
   "hcOntkoppelVraag": "Klíč Home Connect z tohoto telefonu zmizí. Vaše spotřebiče nic nepoznají. Souhlas, který jste dali, zůstává u Home Connect platný, dokud ho tam neodvoláte.",
   "hcKlaarOm": "Hotovo v {tijd} (podle vašeho spotřebiče)",
   "hcStartOm": "Start v {tijd} (podle vašeho spotřebiče)",
-  "hcNaAdvies": "To je {duur} po doporučení.",
-  "hcVoorAdvies": "To je {duur} před doporučením.",
-  "hcZoalsAdvies": "To je přesně doporučení.",
+  "hcNaAdvies": "To je později, než doporučujeme: o {duur}.",
+  "hcVoorAdvies": "To je dřív, než doporučujeme: o {duur}.",
+  "hcZoalsAdvies": "Přesně podle doporučení.",
   "hcGeenEindtijd": "Váš spotřebič zatím nemá čas ukončení.",
   "hcZetEindtijd": "Nastavit čas ukončení na {tijd}",
   "hcZetStarttijd": "Nastavit čas startu na {tijd}",
@@ -1447,7 +1457,7 @@
   "grafiekVanNet": "Ze sítě",
   "grafiekNaarNet": "Do sítě",
   "grafiekHuis": "Dům",
-  "grafiekHuisUitleg": "Dům je dopočítaný: síť plus slunce plus baterie.",
+  "grafiekHuisUitleg": "Spotřeba domu je dopočítaná: síť plus slunce plus baterie.",
   "grafiekBesteUren": "Nejlepší hodiny",
   "grafiekPrijzen": "Ceny elektřiny",
   "grafiekPrijsZonderBedrag": "Výš znamená dráž. Částky uvidíte, až zadáte vlastní cenu za kWh.",
@@ -1515,7 +1525,7 @@
   "@ogKrapMorgen": {
     "x-dart-only": true,
     "x-dart-reason": "parameter washToday (bool)",
-    "x-dart": "String ogKrapMorgen({required bool washToday}) =>\n      washToday ? \"Od zítřka bude baterie na hraně. Raději perte dnes.\" : \"Od zítřka bude baterie na hraně.\";"
+    "x-dart": "String ogKrapMorgen({required bool washToday}) =>\n      washToday ? \"Od zítřka bude v baterii málo energie. Raději perte dnes.\" : \"Od zítřka bude v baterii málo energie.\";"
   },
   "actieGeregeld": "",
   "@actieGeregeld": {
@@ -1565,10 +1575,10 @@
   "rekenhulpTitel": "Jakou hodnotu má vaše vlastní elektřina?",
   "rekenhulpUitleg": "Zadejte, kolik stojí kWh ze sítě a kolik dostanete za kWh, kterou dodáte do sítě. Pak uvidíte, jakou hodnotu má kWh z vaší střechy.",
   "zelfGebruikGeenWinst": "S vaším tarifem vlastní spotřeba nic neušetří. Na čase nezáleží.",
-  "zonVerkochtPrijsTelt": "Tady vám solární elektřina vynese víc, když ji pošlete do sítě. Proto jsou vaše spotřebiče v nejlevnějších hodinách, ne na slunci.",
-  "boilerOpPrijs": "Bojler: nechte ho ohřívat v nejlevnějších hodinách, ne na slunci. Solární elektřina vám vynese víc, když ji pošlete do sítě.",
-  "zonGelijkPrijsTelt": "Tady vám solární elektřina vynese aspoň stejně, když ji pošlete do sítě. Proto jsou vaše spotřebiče v nejlevnějších hodinách, ne na slunci.",
-  "boilerOpPrijsGelijk": "Bojler: nechte ho ohřívat v nejlevnějších hodinách, ne na slunci. Solární elektřina vám vynese aspoň stejně, když ji pošlete do sítě.",
+  "zonVerkochtPrijsTelt": "Tady vám solární elektřina vynese víc, když ji pošlete do sítě. Proto aplikace plánuje vaše spotřebiče do nejlevnějších hodin, ne podle slunce.",
+  "boilerOpPrijs": "Bojler: nechte ho ohřívat v nejlevnějších hodinách, ne když svítí slunce. Solární elektřina vám vynese víc, když ji pošlete do sítě.",
+  "zonGelijkPrijsTelt": "Tady vám solární elektřina vynese aspoň stejně, když ji pošlete do sítě. Proto aplikace plánuje vaše spotřebiče do nejlevnějších hodin, ne podle slunce.",
+  "boilerOpPrijsGelijk": "Bojler: nechte ho ohřívat v nejlevnějších hodinách, ne když svítí slunce. Solární elektřina vám vynese aspoň stejně, když ji pošlete do sítě.",
   "zonAllesVerkocht": "Veškerá vaše solární elektřina se prodává. Co doma spotřebujete, jde ze sítě. Na čase pro váš účet nezáleží.",
   "zonNettoLiever": "",
   "@zonNettoLiever": {
@@ -1585,18 +1595,18 @@
     "x-dart": "String kleinApparaat(String id) => switch (id) { 'ebike' => \"elektrokolo\", 'laptop' => \"notebook\", 'phone' => \"telefon nebo powerbanka\", 'tools' => \"baterie nářadí\", 'mower' => \"robotická sekačka\", _ => id };"
   },
   "kleineApparatenVraag": "Co rádi nabíjíte ze sluneční energie?",
-  "kleineApparatenUitleg": "Dnes vám pak řekne, kdy vaše panely dávají dost. Výkon každé nabíječky je odhad.",
+  "kleineApparatenUitleg": "Obrazovka Dnes vám pak ukáže, kdy vaše panely dávají dost. Výkon každé nabíječky je odhad.",
   "kleinApparaatWatt": "",
   "@kleinApparaatWatt": {
     "x-dart-only": true,
     "x-dart-reason": "call to approx",
-    "x-dart": "String kleinApparaatWatt(int lo, int hi) => approx('$lo–${watt(hi)}');"
+    "x-dart": "String kleinApparaatWatt(int lo, int hi) => approx('$lo\\u2060–\\u2060${watt(hi)}');"
   },
   "kleineApparatenMoment": "",
   "@kleineApparatenMoment": {
     "x-dart-only": true,
     "x-dart-reason": "parameter namen (List<String>)",
-    "x-dart": "String kleineApparatenMoment(String van, String tot, List<String> namen) =>\n      \"Od $van do $tot dávají vaše panely dost pro: ${namen.join(', ')}.\";"
+    "x-dart": "String kleineApparatenMoment(String van, String tot, List<String> namen) =>\n      \"Od $van do $tot dávají vaše panely dost pro tato zařízení: ${namen.join(', ')}.\";"
   },
   "wachtTotDag": "",
   "@wachtTotDag": {
@@ -1804,7 +1814,7 @@
   "tariefKostenHoe": "Jak platíte poplatek za přetoky?",
   "tariefKostenPerKwh": "Za kWh",
   "tariefKostenVast": "Pevná částka za měsíc nebo pásmo",
-  "tariefKostenVastUitleg": "Pevnou částku aplikace nepočítá na jeden cyklus: jedno praní na slunci ji nezmění. Když dodáte méně, můžete se ale dostat do nižšího pásma.",
+  "tariefKostenVastUitleg": "Pevnou částku aplikace nepočítá na jeden cyklus: jedno praní na vlastní elektřinu ze slunce ji nezmění. Když dodáte méně, můžete se ale dostat do nižšího pásma.",
   "autoRest": "",
   "@autoRest": {
     "x-dart-only": true,
@@ -2017,10 +2027,15 @@
   "@accuAannames": {
     "x-dart-only": true,
     "x-dart-reason": "parameter warmtepompKw (String?)",
-    "x-dart": "String accuAannames(String avondKw, String nachtKw, String? warmtepompKw) =>\n      \"Zvoleno aplikací: bez slunce dům spotřebuje večer $avondKw\\u00A0kW a v noci $nachtKw\\u00A0kW.${warmtepompKw == null ? '' : \" Vaše tepelné čerpadlo se počítá i po slunci: asi $warmtepompKw\\u00A0kW.\"}\";"
+    "x-dart": "String accuAannames(String avondKw, String nachtKw, String? warmtepompKw) =>\n      \"Zvoleno aplikací: bez slunce dům spotřebuje večer $avondKw\\u00A0kW a v noci $nachtKw\\u00A0kW.${warmtepompKw == null ? '' : \" Vaše tepelné čerpadlo se počítá i po západu slunce: asi $warmtepompKw\\u00A0kW.\"}\";"
   },
   "accuBesparing": "S domácí baterií se jako úspora počítá to, o kolik méně si dům vezme ze sítě než při cyklu v běžnou dobu (start mezi {van} a {tot}). Aplikace to počítá po půlhodinách, i s baterií.",
-  "geldBatterijOnbekend": "Máte domácí baterii, ale aplikace nezná její velikost. Proto tu není částka. Zadejte velikost v Nastavení; pak bude aplikace počítat s vaší baterií.",
+  "geldBatterijOnbekend": "",
+  "@geldBatterijOnbekend": {
+    "x-dart-only": true,
+    "x-dart-reason": "$instellingen is not a simple parameter",
+    "x-dart": "String get geldBatterijOnbekend =>\n      \"Máte domácí baterii, ale aplikace nezná její velikost. Proto tu není částka. Zadejte velikost v části $instellingen → $grpPlaatsPanelen → $grpDak; pak bude aplikace počítat s vaší baterií.\";"
+  },
   "nietNodig": "Není třeba",
   "timerZetVanaf": "Nastavte časovač od {tijd}.",
   "nuNietsMelding": "Teď nemusíte dělat nic. V {tijd} dostanete oznámení.",
@@ -2111,8 +2126,8 @@
   "allInNettariefKies": "",
   "@allInNettariefKies": {
     "x-dart-only": true,
-    "x-dart-reason": "$stroomEnPrijs is not a simple parameter",
-    "x-dart": "String get allInNettariefKies =>\n      \"V Dánsku aplikace přičte síťový tarif vašeho provozovatele sítě za každou hodinu. Nejdřív si vyberte provozovatele sítě v části $stroomEnPrijs. Do té doby neuvidíte žádné částky.\";"
+    "x-dart-reason": "$instellingen is not a simple parameter",
+    "x-dart": "String get allInNettariefKies =>\n      \"V Dánsku aplikace přičte síťový tarif vašeho provozovatele sítě za každou hodinu. Nejdřív si vyberte provozovatele sítě v části $instellingen → $stroomEnPrijs. Do té doby neuvidíte žádné částky.\";"
   },
   "meldingOplossen": "Opravit",
   "batterijVooraf": "Váš telefon omezuje spotřebu baterie této aplikace. Oznámení pak může přijít pozdě nebo vůbec. Nastavte spotřebu baterie aplikace na „Neomezeno“.",
@@ -2125,7 +2140,7 @@
   "@thuisWisseltMeer": {
     "x-dart-only": true,
     "x-dart-reason": "$instellingen is not a simple parameter",
-    "x-dart": "String get thuisWisseltMeer =>\n      \"Vlastní čas pro každý den vyberete zde: $instellingen → $grpMeldingenThuis.\";"
+    "x-dart": "String get thuisWisseltMeer =>\n      \"Vlastní čas pro každý den vyberete zde: $instellingen → $grpMeldingenThuis → $grpThuisWeg.\";"
   },
   "hintNacht": "Raději ne v noci?",
   "nieuwKoppelenZon": "Novinka: propojte elektroměr, střídač nebo domácí baterii, většinou ve vlastní wifi. Pak aplikace ukáže, kolik panely teď opravdu dávají a kolik zbývá.",
@@ -2295,7 +2310,7 @@
   "agendaTitel": "Zapnout: {apparaat}",
   "agendaMislukt": "V tomto telefonu nebyl nalezen žádný kalendář.",
   "csvKnop": "Deník jako tabulka (CSV)",
-  "fooiUitleg": "Spropitné pomáhá platit servery pro počasí, ceny elektřiny a sdílení se spolubydlícími a náklady na samotný vývoj, například GitHub. Díky tomu zůstává SunMoment bez reklam a bez účtu a zdarma pro ty, kdo platit nemohou. Spropitné je dobrovolné: nic navíc za ně nedostanete.",
+  "fooiUitleg": "Spropitné pomáhá platit servery pro počasí, ceny elektřiny a sdílení v domácnosti a náklady na samotný vývoj, například GitHub. Díky tomu zůstává SunMoment bez reklam a bez účtu a zdarma pro ty, kdo platit nemohou. Spropitné je dobrovolné: nic navíc za ně nedostanete.",
   "fooiKnop": "Spropitné {prijs}",
   "fooiDank": "Děkuji za spropitné.",
   "fooiMinder": "O jedno méně",
@@ -2303,7 +2318,7 @@
   "fooiAantal": "Počet spropitných",
   "fooiAantalInPlay": "Více než jedno? Počet zvolíte na platební obrazovce Google Play.",
   "allInTitel": "Vaše vlastní cena za kWh",
-  "allInUitleg": "S hodinovými cenami platíte víc než burzovní cenu. Zadejte, co se k ceně za kWh přičítá, jak to stojí na vyúčtování nebo ve smlouvě: daně a poplatky a přirážku dodavatele, obojí bez DPH. Pak uvidíte, kolik stojí každý cyklus, v centech. Bez těchto čísel vidíte jen levně a draho. Chcete-li cenu smazat, vyprázdněte pole.",
+  "allInUitleg": "S hodinovými cenami platíte víc než burzovní cenu. Zadejte, co se k ceně za kWh přičítá, jak to stojí na vyúčtování nebo ve smlouvě: daně a poplatky a přirážku dodavatele, obojí bez DPH. Pak uvidíte, kolik peněz stojí každý cyklus. Bez těchto čísel vidíte jen levně a draho. Chcete-li cenu smazat, vyprázdněte pole.",
   "allInBelasting": "Daně a poplatky za kWh (bez DPH)",
   "allInOpslag": "Přirážka dodavatele za kWh (bez DPH)",
   "allInBtw": "DPH",
@@ -2327,7 +2342,7 @@
   },
   "voorproefStaffels": "Někteří dodavatelé účtují poplatek za přetoky po pásmech: nad určité množství kWh platíte vyšší částku. Jak to je u vás, vám řekne váš dodavatel.",
   "balkonTitel": "Kolik by dalo {watt} W na mém balkoně?",
-  "balkonUitleg": "Jen zkouška: vaše nastavení se nemění. Aplikace počítá se 2 běžnými solárními panely (dohromady 860 Wp). Níže vyberte, jak silná je vaše sada.",
+  "balkonUitleg": "Jen zkouška: vaše nastavení se nemění. Aplikace počítá s běžnými solárními panely, každý má 430 Wp. Níže vyberte, jak silná je vaše sada.",
   "balkonRechtop": "Svisle (na zábradlí balkonu)",
   "balkonSchuin": "Šikmo (na zemi nebo na ploché střeše)",
   "balkonJaar": "",
@@ -2370,7 +2385,7 @@
   "huisInstellingenKlaar": "Nastavení převzato",
   "huisInstellingenFout": "To se nepovedlo. Zkuste to prosím později.",
   "huisInstellingenDelen": "Vaše domácnost dostane také vaše místo, střechu, spotřebiče, časovače, smlouvu, ceny a auto, zašifrované, aby je mohla převzít. Samo se to nikdy nestane. Uvidí také název tohoto telefonu.",
-  "huisInstellingenDelenAan": "Sdílet moje nastavení se spolubydlícími",
+  "huisInstellingenDelenAan": "Sdílet moje nastavení s domácností",
   "wegVanTot": "Pryč od {van} do {tot} včetně",
   "wegVandaag": "",
   "@wegVandaag": {
@@ -2503,7 +2518,7 @@
   "vergelijkGoedkoop": "Cena v levných hodinách, vše v ceně",
   "vergelijkDuur": "Cena v drahých hodinách, vše v ceně",
   "vergelijkEigenPrijsNodig": "Nejdřív zadejte svou cenu za kWh. Pak může aplikace porovnat.",
-  "vergelijkEenAltijd": "S těmito cenami je vaše cena vždy levnější.",
+  "vergelijkEenAltijd": "S těmito cenami je vaše cena vždy nižší.",
   "vergelijkUrenAltijd": "S těmito cenami je smlouva s levnými hodinami vždy levnější. I její cena v drahých hodinách je nižší než vaše cena.",
   "vergelijkDrempel": "",
   "@vergelijkDrempel": {
@@ -2565,7 +2580,7 @@
     "x-dart-reason": "$andersMenu is not a simple parameter",
     "x-dart": "String runKeuzes(String naam) =>\n      '$andersMenu, $naam: dnes ne nebo už hotovo';"
   },
-  "drogerMorgen": "Zítra v {tijd} se sušička do slunce vejde.",
+  "drogerMorgen": "Zítra v {tijd} se sušička do slunných hodin vejde.",
   "meldingWinterSub": "V zimě: v neděli večer nejlepší den týdne na praní, pokud nějaký je. A za slunečného dne oznámení ráno.",
   "meldingAvondSub": "Večer před slunečným dnem: co připravit na zítřek.",
   "meldingGemist": "Ranní oznámení v posledních dnech {n, plural, one{jednou} few{{n}krát} other{{n}krát}} nepřišlo. Často telefon aplikaci zastaví, aby šetřil baterii.",
@@ -2655,6 +2670,7 @@
     "x-dart-reason": "parameter kwh (String?)",
     "x-dart": "String autoGoedkoop(String from, String to, {String? kwh}) =>\n      kwh == null\n          ? 'Auto: nabíjejte od $from do $to. Tehdy je elektřina nejlevnější.'\n          : 'Auto: nabíjejte od $from do $to ($kwh\\u00A0kWh). Tehdy je elektřina nejlevnější.';"
   },
+  "autoGoedkoopHeleTijd": "Auto: do {to} je elektřina každou hodinu stejně levná. Nabíjejte, kdy se vám to hodí.",
   "autoGoedkoopTeKort": "Auto: nabíjejte od {from} do {to} ({kwh} kWh). Jen v levných hodinách se to nestihne.",
   "autoTeKort": "Auto: do {to} není dost času na {kwh} kWh. Nabíjejte od {from} do {to}.",
   "autoTeKortPast": "Za tu dobu se vejde zhruba {fits} kWh. Chcete víc? V části {waar} posuňte čas, kdy má být auto nabité, na později.",
@@ -2673,13 +2689,13 @@
   "@ogKrapVanaf": {
     "x-dart-only": true,
     "x-dart-reason": "call to weekdagLang",
-    "x-dart": "String ogKrapVanaf(int weekday) =>\n      'Baterie bude napjatá od: ${weekdagLang(weekday)}.';"
+    "x-dart": "String ogKrapVanaf(int weekday) =>\n      'V baterii bude málo energie od: ${weekdagLang(weekday)}.';"
   },
   "ogWachtNietDag": "",
   "@ogWachtNietDag": {
     "x-dart-only": true,
     "x-dart-reason": "call to weekdagLang",
-    "x-dart": "String ogWachtNietDag(int weekday, int dag) =>\n      'Baterie bude napjatá od: ${weekdagLang(weekday)}. Nejlepší den na praní před tím: ${weekdagLang(dag)}.';"
+    "x-dart": "String ogWachtNietDag(int weekday, int dag) =>\n      'V baterii bude málo energie od: ${weekdagLang(weekday)}. Nejlepší den na praní před tím: ${weekdagLang(dag)}.';"
   },
   "somNietGoedkoper": "1 kWh pak stojí {at}, v běžnou dobu {normal}. To není levnější, takže aplikace tu nepočítá žádnou úsporu.",
   "winterTitel": "Zima: málo slunce",
@@ -2719,18 +2735,18 @@
   "onlineStuurtZone": "Odesláno: vaše cenová zóna a datum",
   "onlineStuurtNetbedrijf": "Odesláno: váš provozovatel sítě",
   "onlineStuurtNiets": "Odesláno: nic o vás",
-  "onlineStuurtHuis": "Odesláno: číslo vaší domácnosti a tohoto telefonu a kontrolní číslo. Zbytek je šifrovaný.",
+  "onlineStuurtHuis": "Odesláno: náhodný kód vaší domácnosti a tohoto telefonu (ne vaše telefonní číslo) a kontrolní číslo. Zbytek je šifrovaný.",
   "onlineGelukt": "Hotovo",
   "onlineNietNieuw": "Hotovo, nic nového",
   "onlineMislukt": "Nepodařilo se",
   "tariefKostenKort": "Poplatek za přetoky za kWh",
   "tariefKostenVraag": "Kolik platíte za každou kWh dodanou do sítě? Pokud nic, nechte pole prázdné.",
   "tariefKostenBedoelJe": "To je víc než vaše cena elektřiny. Myslíte {amount}?",
-  "tariefSaldeertKosten": "Dokud máte saldování, každá kWh spotřebovaná sami ušetří poplatek za přetoky: asi {cost}.",
+  "tariefSaldeertKosten": "Dokud máte saldování, každá kWh, kterou spotřebujete sami, ušetří poplatek za přetoky: asi {cost}.",
   "tariefSaldeertVraag": "Dokud máte saldování, načasování ušetří málo. Platíte poplatek za přetoky? Zadejte ho v části „Vaše cena elektřiny“.",
-  "besparingEigenKosten": "S vaším tarifem každá kWh spotřebovaná sami ušetří teď {now} (poplatek za přetoky) a od roku {fromYear} {later}.",
-  "somEigenTariefKosten": "S vaším tarifem: nákup elektřiny stojí {prijs} za kWh, přetok do sítě přinese {terug} a stojí {kosten}. Každá kWh spotřebovaná sami tedy ušetří {verschil}.",
-  "somSalderenKosten": "Dokud máte saldování, co dodáte do sítě, se odečte od toho, co odeberete. Poplatek za přetoky ale platíte ze všeho, co dodáte. Každá kWh spotřebovaná sami tedy ušetří {kosten}.",
+  "besparingEigenKosten": "S vaším tarifem každá kWh, kterou spotřebujete sami, ušetří teď {now} (poplatek za přetoky) a od roku {fromYear} {later}.",
+  "somEigenTariefKosten": "S vaším tarifem: nákup elektřiny stojí {prijs} za kWh, přetok do sítě přinese {terug} a stojí {kosten}. Každá kWh, kterou spotřebujete sami, tedy ušetří {verschil}.",
+  "somSalderenKosten": "Dokud máte saldování, co dodáte do sítě, se odečte od toho, co odeberete. Poplatek za přetoky ale platíte ze všeho, co dodáte. Každá kWh, kterou spotřebujete sami, tedy ušetří {kosten}.",
   "bronTerugleverkosten": "Poplatek za přetoky: částka, kterou jste sami zadali, z ročního vyúčtování nebo ceníku.",
   "waarom": "Proč?",
   "waaromMoment": "Proč tento čas?",
@@ -2745,7 +2761,7 @@
     "x-dart-reason": "call to approxKwh",
     "x-dart": "String waaromGewoon(String kwh, int pct, String van, String tot) =>\n      'V běžnou dobu (start mezi $van a $tot) je to v průměru ${approxKwh(kwh)} (${approxPercent(pct)}).';"
   },
-  "regelBesteStart": "Aplikace zkouší každou půlhodinu a volí start, kdy slunce pokryje cykly nejlépe.",
+  "regelBesteStart": "Aplikace porovnává časy startu po půlhodinách a vybere ten, při kterém slunce pokryje cykly nejlépe.",
   "regelNaWas": "Sušička se spustí až po dokončení pračky.",
   "regelNaVenster": "",
   "@regelNaVenster": {
@@ -2777,7 +2793,7 @@
     "x-dart-reason": "parameter isToday (bool)",
     "x-dart": "String waaromBewaar(String dag, String kwhDag, String kwhNu, String grens,\n          {required bool isToday}) =>\n      \"$dag může praní dostat ${approxKwh(kwhDag)} vlastního slunce, ${isToday ? 'dnes' : 'zítra'} ${approxKwh(kwhNu)}. Aplikace řekne „nechte praní“, jen když pozdější den dá aspoň o $grens\\u00A0kWh víc.\";"
   },
-  "somEigenTarief": "S vaším tarifem: nákup elektřiny stojí {prijs} za kWh, přetok do sítě přinese {terug}. Každá kWh spotřebovaná sami tedy ušetří {verschil}.",
+  "somEigenTarief": "S vaším tarifem: nákup elektřiny stojí {prijs} za kWh, přetok do sítě přinese {terug}. Každá kWh, kterou spotřebujete sami, tedy ušetří {verschil}.",
   "somSchatting": "Nezadali jste vlastní tarif. Aplikace počítá s odhadem pro vaši zemi: kWh spotřebovaná sami ušetří {bereik}. Bereme spodní hranici: {laag}.",
   "bronSchatting": "Odhad pro vaši zemi: vlastní průzkum SunMoment cen elektřiny a výkupu přetoků (říjen–listopad 2026).",
   "somNietGeteld": "Nezapočteno: zbytek vaší spotřeby elektřiny a to, co dělá domácí baterie.",
@@ -2799,7 +2815,7 @@
     "x-dart-reason": "parameter isToday (bool)",
     "x-dart": "String prijsKansNegatief(String van, String tot, {required bool isToday}) =>\n      \"${isToday ? \"Dnes\" : \"Zítra\"} od $van do $tot může být cena záporná. Je to odhad, takže to není jisté. Co stejně musí běžet, zapněte v tu dobu.\";"
   },
-  "prijsKansNegatiefNu": "Cena teď může být záporná, do {tot}. Je to odhad, takže to není jisté. Co stejně musí běžet: teď.",
+  "prijsKansNegatiefNu": "Cena teď může být záporná, do {tot}. Je to odhad, takže to není jisté. Co stejně musí běžet, zapněte teď.",
   "prijsKansNegatiefZon": "Mezi {van} a {tot} může být cena záporná: dodávka do sítě vás pak může stát peníze. Spotřebujte v tu dobu co nejvíc sami.",
   "schattingBeurt": "Odhadovaná cena během cyklu: průměrně {prijs} za kWh, pravděpodobně mezi {lo} a {hi}. V běžnou dobu ({van}–{tot}) toho dne: průměrně {gewoon}. Odhad, ne burzovní cena.",
   "beursBeurt": "Burzovní cena během cyklu: průměrně {prijs} za kWh. V běžnou dobu ({van}–{tot}) toho dne: průměrně {gewoon}.",
@@ -2833,7 +2849,7 @@
   "@ogSomKrap": {
     "x-dart-only": true,
     "x-dart-reason": "call to approxKwh",
-    "x-dart": "String ogSomKrap(String reserve) =>\n      'Těsné znamená: baterie má na konci dne méně než ${approxKwh(reserve)}, nebo se vybije. Tolik si aplikace sama nechává jako rezervu.';"
+    "x-dart": "String ogSomKrap(String reserve) =>\n      '„Málo energie“ znamená: baterie má na konci dne méně než ${approxKwh(reserve)}, nebo se vybije. Tolik si aplikace sama nechává jako rezervu.';"
   },
   "taalLandWijzig": "Změnit",
   "beveiligingMail": "Bezpečnostní problém? Napište nám e-mail.",
@@ -2888,6 +2904,8 @@
     "x-dart-reason": "call to clockTexts",
     "x-dart": "String get zonVergelijk =>\n      clockTexts('Ve srovnání s běžnou dobou mezi 07:00 a 22:00: jako úspora se počítá jen elektřina z vlastního slunce navíc.');"
   },
+  "checkMeldingKlaar": "Další oznámení je naplánované",
+  "checkMeldingGeen": "Teď není naplánované žádné oznámení. To je normální, když se neblíží vhodná chvíle, nebo když to není váš den pro oznámení.",
   "checkGeplandGeenPanelen": "Ranní oznámení není naplánované. To je normální, když už dnes nepřijde levná chvíle, nebo když dnes není váš den pro oznámení.",
   "proefStartKort": "Zkušební doba začne, když klepnete na tlačítko, a trvá {dagen} dní.",
   "plaatsVraag": "Kde bydlíte?",
@@ -2941,7 +2959,7 @@
   "@hulpStappenIos": {
     "x-dart-only": true,
     "x-dart-reason": "returns List<String>",
-    "x-dart": "List<String> get hulpStappenIos => const [\n        'Občas SunMoment otevřete. Aplikace pak připraví oznámení na další dny.',\n        'Zkontrolujte, že jsou oznámení zapnutá: Nastavení → Oznámení → SunMoment.',\n        // u2msg (low of D10): Low Power Mode stops the background refresh.\n        'Zapněte Aktualizace na pozadí: Nastavení → Obecné → Aktualizace na pozadí → SunMoment. Úsporný režim je pozastaví.',\n      ];"
+    "x-dart": "List<String> get hulpStappenIos => const [\n        'Občas SunMoment otevřete. Aplikace pak připraví oznámení na další dny.',\n        'Zkontrolujte, že jsou oznámení zapnutá: Nastavení → Oznámení → SunMoment.',\n        // u2msg (low of D10): Low Power Mode stops the background refresh.\n        'Zapněte Aktualizace na pozadí: Nastavení → Obecné → Aktualizace na pozadí → SunMoment. Režim nízké spotřeby je pozastaví.',\n      ];"
   },
   "widgetPinUitlegIos": "Podržte prst na prázdném místě plochy. Pak přidejte widget SunMoment.",
   "vooruitTitel": "Dnes možná slunce",
@@ -2993,7 +3011,7 @@
     "x-dart-reason": "call to approx",
     "x-dart": "String terugverdienNog(int beurten, String prijs) =>\n      'Ještě ${approx(beurten)} ${_plural(beurten, one: 'cyklus', few: 'cykly', other: 'cyklů')} a $prijs se vám vrátí.';"
   },
-  "proefAlTerug": "To je už víc než {prijs}, které SunMoment stojí.",
+  "proefAlTerug": "To je podle odhadu už víc než {prijs}, které SunMoment stojí.",
   "terugverdiendTitel": "SunMoment se vám už vrátil (odhad)",
   "terugverdiendTekst": "",
   "@terugverdiendTekst": {
@@ -3095,7 +3113,7 @@
     "x-dart": "String get goedkoopUitleg =>\n      clockTexts('Ve srovnání s průměrnou cenou toho dne od 07:00 do 22:00.');"
   },
   "tipKop": "Tip",
-  "tipWas30": "Perte na 30 °C místo 40 °C. Je to 2× až 3× levnější.",
+  "tipWas30": "Perte na 30 °C místo 40 °C. Pračka pak spotřebuje jen třetinu až polovinu elektřiny.",
   "tipWasEco": "Zvolte program eco 40-60. Spotřebuje v průměru o 25 % méně elektřiny než program bavlna.",
   "tipWasVol": "Perte vždy s plným bubnem.",
   "tipVaatEco": "Nastavte myčku na eco. Ušetří to přes 25 % elektřiny.",
@@ -3129,7 +3147,7 @@
   "@meldingDag": {
     "x-dart-only": true,
     "x-dart-reason": "parameter n (DayNote)",
-    "x-dart": "String meldingDag(DayNote n, String tijd) => switch (n) {\n        DayNote.planned => 'Oznámení naplánováno na $tijd.',\n        DayNote.sent => 'Oznámení odesláno v $tijd.',\n        DayNote.heldBack => 'Oznámení z $tijd ještě nepřišlo: Android ho zadržuje.',\n        DayNote.off => 'Bez oznámení: ranní oznámení je vypnuté.',\n        DayNote.quiet => 'Bez oznámení: oznámení jsou pozastavená.',\n        DayNote.noForecast => 'Bez oznámení: ještě nebyla předpověď počasí.',\n        DayNote.trialOver => 'Bez oznámení: zkušební doba skončila.',\n        DayNote.trialNotStarted => 'Bez oznámení: zkušební doba ještě nezačala.',\n        DayNote.otherZone => 'Bez oznámení: telefon byl v jiném časovém pásmu.',\n        DayNote.noGoodMoment => 'Bez oznámení: žádná dobrá chvíle se sluncem.',\n        DayNote.rhythm => 'Bez oznámení: nebyl to jeden z vašich nejslunečnějších dnů.',\n        // u2msg (D70): the steady sun, not the rhythm.\n        DayNote.steady => 'Bez oznámení: stejné slunce jako v předchozích dnech, které už oznámení dostaly.',\n        DayNote.notRun => 'Bez oznámení: aplikace nemohla plánovat.',\n      };"
+    "x-dart": "String meldingDag(DayNote n, String tijd) => switch (n) {\n        DayNote.planned => 'Oznámení naplánováno na $tijd.',\n        DayNote.sent => 'Oznámení odesláno v $tijd.',\n        DayNote.heldBack => 'Oznámení z $tijd ještě nepřišlo: Android ho zadržuje.',\n        DayNote.off => 'Bez oznámení: ranní oznámení je vypnuté.',\n        DayNote.quiet => 'Bez oznámení: oznámení jsou pozastavená.',\n        DayNote.noForecast => 'Bez oznámení: ještě nebyla předpověď počasí.',\n        DayNote.trialOver => 'Bez oznámení: zkušební doba skončila.',\n        DayNote.trialNotStarted => 'Bez oznámení: zkušební doba ještě nezačala.',\n        DayNote.otherZone => 'Bez oznámení: telefon byl v jiném časovém pásmu.',\n        DayNote.noGoodMoment => 'Bez oznámení: žádná dobrá chvíle se sluncem.',\n        DayNote.rhythm => 'Bez oznámení: nebyl to jeden z vašich nejslunečnějších dnů.',\n        // u2msg (D70): the steady sun, not the rhythm.\n        DayNote.steady => 'Bez oznámení: stejně slunečno jako v předchozích dnech, a na ty už oznámení přišlo.',\n        DayNote.notRun => 'Bez oznámení: aplikace nemohla plánovat.',\n      };"
   },
   "meldingPerDag": "Po dnech",
   "checkAllesGoed": "V tomto telefonu je pro oznámení vše v pořádku.",
@@ -3161,7 +3179,7 @@
   },
   "overzichtSamen": "Týden a měsíc počítají celou domácnost. Od začátku: jen vaše cykly.",
   "voorwaarden": "Podmínky",
-  "koopGeldTerug": "Nejste spokojeni? Do 14 dnů dostanete peníze zpět.",
+  "koopGeldTerug": "Nejste spokojeni? Do 14 dnů od nákupu můžete žádat o vrácení peněz.",
   "ogVraag": "Bez připojení k elektrické síti (dům, chata, loď, obytné auto)",
   "ogVraagUitleg": "Pro chatu, loď, obytné auto nebo dům jen s panely a baterií. Aplikace pak počítá v kWh a baterii, ne v penězích.",
   "ogTitel": "Ostrovní systém a baterie",
@@ -3197,7 +3215,7 @@
   },
   "ogOmvormer": "Kolik wattů zvládne váš střídač?",
   "ogOmvormerUitleg": "Je to na typovém štítku. Pokud nevíte, nechte prázdné.",
-  "ogWaarschuw": "Upozornit mě večer před napjatým dnem",
+  "ogWaarschuw": "Upozornit mě večer předem, když bude málo elektřiny",
   "ogKaartTitel": "Vaše baterie",
   "ogNu": "",
   "@ogNu": {
@@ -3233,7 +3251,7 @@
   "@ogGrijsVanaf": {
     "x-dart-only": true,
     "x-dart-reason": "call to weekdagLang",
-    "x-dart": "String ogGrijsVanaf(int weekday) =>\n      'Napjato od: ${weekdagLang(weekday)}. Perte raději dřív.';"
+    "x-dart": "String ogGrijsVanaf(int weekday) =>\n      'Málo elektřiny od: ${weekdagLang(weekday)}. Perte raději dřív.';"
   },
   "ogGeschat": "Odhad: aplikace neví, jak je vaše baterie nabitá.",
   "ogStandKnop": "Jak je teď nabitá?",
@@ -3246,7 +3264,7 @@
     "x-dart": "String ogPastNiet(String names, {required bool isToday}) =>\n      isToday ? 'Dnes se do baterie nevejde: $names.' : 'Zítra se do baterie nevejde: $names.';"
   },
   "ogTeZwaar": "Příliš silné pro váš střídač: {names}.",
-  "ogMeldingTitel": "Zítra to bude na hraně",
+  "ogMeldingTitel": "Zítra bude málo elektřiny",
   "ogMeldingTekst": "",
   "@ogMeldingTekst": {
     "x-dart-only": true,
@@ -3273,7 +3291,7 @@
     "x-dart-reason": "parameter isToday (bool)",
     "x-dart": "String prijsNegatief(String van, String tot, {required bool isToday}) =>\n      \"Burzovní cena je ${isToday ? \"dnes\" : \"zítra\"} od $van do $tot pod nulou. Elektřina je v tu dobu nejlevnější za celý den. Co stejně musí běžet, zapněte v tu dobu.\";"
   },
-  "prijsNegatiefNu": "Burzovní cena je teď pod nulou, do {tot}. Elektřina je teď nejlevnější za celý den. Co stejně musí běžet: teď.",
+  "prijsNegatiefNu": "Burzovní cena je teď pod nulou, do {tot}. Elektřina je teď nejlevnější za celý den. Co stejně musí běžet, zapněte teď.",
   "prijsBron": "Burzovní ceny (dynamický tarif): Energinet (www.energidataservice.dk), CC BY 4.0. Aplikace je řadí po dnech.",
   "prijsBronAemo": "Burzovní ceny (dynamický tarif) v Austrálii. Zdroj: AEMO. Aplikace je řadí po dnech.",
   "prijsSchattingBron": "Odhadované hodinové ceny: náš vlastní odhad, ne burzovní cena. Vytvořeno z burzovních cen sousedních zemí (Zdroj: Energinet, www.energidataservice.dk) a německých předpovědí (Zdroj: Bundesnetzagentur | SMARD.de), CC BY 4.0, upraveno. Skutečná cena se může lišit.",
@@ -3321,7 +3339,7 @@
     "x-dart-reason": "parameter isToday (bool)",
     "x-dart": "String prijsNegatiefVerwacht(String van, String tot,\n          {required bool isToday}) =>\n      \"Očekávaná velkoobchodní cena je ${isToday ? \"dnes\" : \"zítra\"} od $van do $tot pod nulou. Elektřina je v tu dobu nejspíš nejlevnější za celý den. Co stejně musí běžet, zapněte v tu dobu.\";"
   },
-  "prijsNegatiefNuVerwacht": "Očekávaná velkoobchodní cena je teď pod nulou, do {tot}. Elektřina je teď nejspíš nejlevnější za celý den. Co stejně musí běžet: teď.",
+  "prijsNegatiefNuVerwacht": "Očekávaná velkoobchodní cena je teď pod nulou, do {tot}. Elektřina je teď nejspíš nejlevnější za celý den. Co stejně musí běžet, zapněte teď.",
   "beursBeurtVerwacht": "Očekávaná velkoobchodní cena během cyklu: průměrně {prijs} za kWh. V běžnou dobu ({van}–{tot}) toho dne: průměrně {gewoon}.",
   "prijsMeldingNegVerwachtTitel": "Očekávaná velkoobchodní cena pod 0: {venster}",
   "tariefBedoelJe": "To je za 1 kWh příliš mnoho. Myslíte {amount}?",
@@ -3646,7 +3664,7 @@
   "@checkGepland": {
     "x-dart-only": true,
     "x-dart-reason": "parameter ok (bool)",
-    "x-dart": "String checkGepland(bool ok) => ok\n      ? 'Další ranní oznámení je naplánované'\n      : 'Ranní oznámení není naplánované. Při malém slunci je to normální, nebo když nejde o jeden z vašich nejslunečnějších dnů.';"
+    "x-dart": "String checkGepland(bool ok) => ok\n      ? 'Další ranní oznámení je naplánované'\n      : 'Ranní oznámení není naplánované. Je to normální, když je málo slunce nebo když nejde o jeden z vašich nejslunečnějších dnů.';"
   },
   "checkAchtergrond": "",
   "@checkAchtergrond": {
@@ -3668,7 +3686,7 @@
   "@hulpAlleStappen": {
     "x-dart-only": true,
     "x-dart-reason": "returns List<String>",
-    "x-dart": "List<String> get hulpAlleStappen => const [\n        'Občas SunMoment otevřete – pro Android tak aplikace zůstane „aktivní“.',\n        'Nastavení → Aplikace → SunMoment → Baterie → zvolte „Neomezeno“, nebo vypněte „Pozastavit aktivitu aplikace, pokud se nepoužívá“.',\n        'Zkontrolujte, že jsou oznámení zapnutá: Nastavení → Aplikace → SunMoment → Oznámení.',\n      ];"
+    "x-dart": "List<String> get hulpAlleStappen => const [\n        'Občas SunMoment otevřete – pro Android tak aplikace zůstane „aktivní“.',\n        'Nastavení → Aplikace → SunMoment → Baterie → zvolte „Neomezeno“, nebo vypněte „Pozastavit aktivitu při nepoužívání“.',\n        'Zkontrolujte, že jsou oznámení zapnutá: Nastavení → Aplikace → SunMoment → Oznámení.',\n      ];"
   },
   "hulpSamsung": "",
   "@hulpSamsung": {
@@ -3724,7 +3742,44 @@
     "x-dart-reason": "parameter isToday (bool)",
     "x-dart": "String pastNietInZon(String names, {required bool isToday}) =>\n      '${isToday ? 'Dnes' : 'Zítra'} už není slunečné okno pro: $names.';"
   },
-  "timerStapVraag": "Jde váš časovač po půlhodinách, nebo po celých hodinách?",
+  "timerStapVraag": "Po jakých krocích jde váš časovač?",
+  "timerStapHint": "Nejdřív po půlhodinách a pak po celých hodinách? Zvolte „{uur}“.",
+  "timerMerkStapEerstHalf": "Nad {grens} jde tento spotřebič po celých hodinách. U kroků zvolte „{uur}“.",
+  "timerMerkStapVan": "Krok tohoto spotřebiče je {uren}.",
+  "timerMerkMaxVerschilt": "Maximum se liší podle modelu.",
+  "timerLetOpKop": "Dělá spotřebič něco jiného?",
+  "timerLetOpStart": "Neodpočítává? Zkontrolujte, zda jsou dvířka dobře zavřená a zda jste stiskli start.",
+  "timerLetOpMeteen": "Spustí se hned? Zvolená doba je kratší než program. Zvolte delší.",
+  "timerLetOpUit": "Vypnuli jste ho, nebo vypadl proud? Nastavení časovače se často ztratí. Nastavte ho znovu.",
+  "timerLetOpSlot": "Tlačítka nereagují? Možná je zapnutý dětský zámek. Často se vypne, když pár sekund podržíte tlačítko se zámkem.",
+  "timerLetOpWasmiddel": "Má prádlo dlouho čekat? Lepší je prášek než tekutý prací prostředek.",
+  "accuVeilig": "Baterii kola, koloběžky nebo skútru nabíjejte, jen když jste doma a vzhůru. Až bude plná, odpojte ji ze zásuvky.",
+  "voorbeeldAirco": "Mobilní klimatizace",
+  "voorbeeldBroodbakmachine": "Domácí pekárna",
+  "voorbeeldStep": "E-koloběžka",
+  "voorbeeldScooter": "Elektrický skútr",
+  "voorbeeldSlowcooker": "Pomalý hrnec",
+  "voorbeeldWasDroog": "Pračka se sušičkou",
+  "timerMerkStopUit": "Chcete zrušit? Vypněte spotřebič.",
+  "timerMerkStopNul": "Chcete zrušit? Tiskněte tlačítko časovače, dokud čas nezmizí.",
+  "timerMerkStopPauze": "Chcete zrušit? Stiskněte nejprve start/pauza a pak nastavte čas na nulu.",
+  "timerMerkStopStart": "Chcete zrušit? Podržte tlačítko start několik sekund.",
+  "timerMerkStopTimer": "Chcete zrušit? Podržte tlačítko časovače několik sekund.",
+  "timerMerkStopProgramma": "Chcete zrušit? Zvolte jiný program.",
+  "timerMerkStopMeteen": "Když pak tlačítko časovače stisknete ještě jednou, program začne hned.",
+  "timerMerkStroomWeg": "Vypadl proud, nebo byla vytažená zástrčka? Nastavení časovače je pryč. Nastavte ho znovu.",
+  "timerMerkStroomKlok": "Vypadl proud? Nastavte znovu hodiny i časovač.",
+  "timerMerkStroomBlijft": "Hodiny jdou dál i při výpadku proudu.",
+  "timerMerkGeenSchakelaar": "Nedávejte mezi zásuvku a tento spotřebič spínací hodiny ani jiný vypínač. Návod to zakazuje.",
+  "timerMerkTeKort": "Je čas kratší než program? Pak spotřebič začne hned.",
+  "timerMerkVenster": "Na hodinách zvolíte čas začátku a konce. Převezměte je z aplikace.",
+  "timerLetOpSchakelklok": "Nepřipojujte pračku, sušičku ani myčku ke spínacím hodinám ani k chytré zásuvce. Mnoho výrobců to zakazuje. Použijte časovač přímo na spotřebiči.",
+  "timerMerkFout": "Máte {modellen}, vyrobenou od srpna do listopadu 2024? Kvůli závadě může začít hned. Výrobce ji opraví zdarma.",
+  "timerMerkStap10": "Tento spotřebič se nastavuje po deseti minutách.",
+  "timerMerkEenSchema": "Má plán i vaše nabíječka? Zapněte jen jeden, jinak se auto možná nenabije.",
+  "apparaatRijstkoker": "Rýžovar",
+  "apparaatAirco": "Klimatizace",
+  "timerMerkAlle": "Vše",
   "halveUren": "",
   "@halveUren": {
     "x-dart-only": true,
@@ -3808,6 +3863,44 @@
   "regelFeitNettariefTijd": "S tepelným čerpadlem, nabíječkou nebo domácí baterií, které smí provozovatel sítě řídit (§ 14a), a s chytrým elektroměrem si můžete zvolit síťový poplatek, který se mění podle denní doby. Provozovatel sítě stanoví hodiny každý rok.",
   "regelFeitExportVastTitel": "Devět let o něco víc za přetoky",
   "regelFeitExportVast": "Zákazníci PG&E a SCE, kteří požádají o připojení nových panelů do konce roku 2027, dostávají devět let o něco vyšší kredit za elektřinu dodanou do sítě.",
+  "regelFeitHulpTitel": "Problém s dodavatelem?",
+  "regelFeitHulp": "Nejdřív podejte reklamaci u firmy. Nevyřešilo se to? {naam} vám zdarma pomůže.",
+  "regelFeitAccusubsidieTitel": "Příspěvek na domácí baterii klesá",
+  "regelFeitAccusubsidie": "Státní příspěvek na domácí baterii klesá po krocích. Rozhoduje den, kdy se baterie nainstaluje, ne den objednávky.",
+  "regelFeitBelastingvrijTitel": "Žádná daň z dodané elektřiny",
+  "regelFeitBelastingvrij": "Z toho, co dostanete za elektřinu dodanou z domu do sítě, neplatíte daň z příjmů, a to do ročního limitu.",
+  "regelFeitKortingWegTitel": "Konec slevy na dani za dodanou elektřinu",
+  "regelFeitKortingWeg": "Za elektřinu dodanou do sítě od roku 2026 už slevu na dani nedostanete. Proto se vyplatí spotřebovat vlastní solární elektřinu víc než dřív.",
+  "regelFeitTienJaarPrijsTitel": "Pevná cena končí po 10 letech",
+  "regelFeitTienJaarPrijs": "Za svou solární elektřinu dostáváte 10 let pevnou cenu. Potom si vyberte nového odběratele, nebo víc spotřebujte sami. Bez nové smlouvy za ni nedostanete nic.",
+  "regelFeitTienJaarOudTitel": "Starý režim trvá 10 let",
+  "regelFeitTienJaarOud": "Máte ještě starý režim, kdy se dodaná elektřina odečítá od spotřeby? Končí 10 let po spuštění vašich panelů. Zjistěte si to datum. Potom je lepší spotřebovat solární elektřinu doma.",
+  "regelFeitSubsidiePanelenTitel": "Příspěvek na solární panely",
+  "regelFeitSubsidiePanelen": "Na solární panely na svém domě můžete dostat státní příspěvek. Požádejte na oficiálním webu PM Surya Ghar.",
+  "regelFeitGeenBtwTitel": "Teď bez DPH na panely a baterie",
+  "regelFeitGeenBtw": "Necháváte si nainstalovat solární panely nebo domácí baterii? Teď neplatíte DPH. Potom to bude 5 %. Když je koupíte bez instalace, DPH platíte.",
+  "regelFeitPiekVergoedingTitel": "Něco navíc za dodávku ve špičce",
+  "regelFeitPiekVergoeding": "Provozovatelé sítí musí platit za elektřinu, kterou domácnosti dodají ve špičce. Zeptejte se dodavatele, které hodiny to jsou a kolik dostanete.",
+  "regelFeitUurprijsTitel": "Volba hodinových cen",
+  "regelFeitUurprijs": "Dostáváte za dodanou elektřinu ještě měsíční cenu? Můžete dodavatele požádat o hodinové ceny. Pak vám může vyplatit větší část zbylého kreditu. K měsíční ceně se už vrátit nedá.",
+  "regelFeitAftrekTitel": "Odpočet z daně za panely z roku 2026",
+  "regelFeitAftrek": "Nechali jste si doma v roce 2026 nainstalovat panely a zaplatili je? Část můžete odečíst z daně z příjmů. Uveďte to v přiznání za rok 2026 a účty si schovejte.",
+  "regelFeitDelenTitel": "Sdílení solární elektřiny",
+  "regelFeitDelen": "Solární elektřinu, kterou nespotřebujete, můžete přes síť sdílet s jinými adresami, třeba s rodinou nebo sousedy. Nejdřív je nutná registrace. Pravidla najdete ve zdroji.",
+  "regelFeitVerlooptTitel": "Váš kredit propadne",
+  "regelFeitVerloopt": "Kredit za dodanou elektřinu platí {maanden} měsíců. Potom už se z účtu neodečítá. Využijte ho včas.",
+  "regelFeitAnderHuisTitel": "Kredit pro jiný dům",
+  "regelFeitAnderHuis": "Zbývá vám kredit za dodanou elektřinu? Můžete ho použít i pro jiný dům na vaše jméno u stejného provozovatele sítě nebo dodavatele. Zeptejte se na to.",
+  "regelFeitPerMaandTitel": "Započítává se po měsících",
+  "regelFeitPerMaand": "Dodaná elektřina se započítává jen proti elektřině, kterou odeberete ze sítě ve stejném měsíci. Ve slunečných měsících proto co nejvíc spotřebujte sami.",
+  "regelFeitAanmeldenTitel": "Zaregistrujte své panely",
+  "regelFeitAanmelden": "Solární panely připojené k síti musíte zaregistrovat u společnosti Eskom nebo u své obce. Máte elektřinu přímo od Eskomu? Pak je registrace systémů do 50 kVA zatím zdarma.",
+  "regelFeitContractTitel": "Chcete za elektřinu peníze? Uzavřete smlouvu",
+  "regelFeitContract": "Peníze za dodanou elektřinu dostanete, jen když máte smlouvu s odběratelem. Bez smlouvy jde vaše elektřina do sítě zadarmo.",
+  "regelFeitHelftTitel": "Prodejte až polovinu",
+  "regelFeitHelft": "Běžně můžete do sítě prodat až polovinu elektřiny ze své střechy. Jako domácnost kvůli tomu nemusíte zakládat firmu.",
+  "regelFeitKortingOverTitel": "Zbyla vám sleva na dani z dřívějška?",
+  "regelFeitKortingOver": "Na panely nainstalované po roce 2025 už federální sleva na dani není. Zbyla vám část dřívější slevy? Můžete ji převést do dalšího přiznání.",
   "eenvoudigeWeergave": "Jednoduché zobrazení",
   "eenvoudigeWeergaveUitleg": "Ukazuje velkým písmem jen to, co máte teď udělat.",
   "meerContrast": "Větší kontrast",
@@ -3820,11 +3913,11 @@
     "x-dart-reason": "parameter d (DateTime)",
     "x-dart": "String datumLang(DateTime d) =>\n      '${weekdagLang(d.weekday)} ${d.day}. ${const [\n        'ledna', 'února', 'března', 'dubna', 'května', 'června',\n        'července', 'srpna', 'září', 'října', 'listopadu', 'prosince'\n      ][d.month - 1]}';"
   },
-  "contractOnbekend": "Zatím jste nevybrali, jak za elektřinu platíte. Proto aplikace zatím neukazuje čas. Podívejte se na vyúčtování: jsou-li na něm dvě sazby, máte levnější hodiny.",
+  "contractOnbekend": "Zatím jste nevybrali, jak za elektřinu platíte. Proto aplikace zatím neukazuje čas. Podívejte se na vyúčtování: jsou-li na něm dvě různé ceny za kWh, máte levnější hodiny.",
   "ogBatterijCheck": "Je to správně? Na baterii bývá uvedeno Ah. {ah} Ah při {volt} V je {kwh} kWh.",
   "hintNachtGb": "Hasiči v Cornwallu nedoporučují nechávat pračku nebo sušičku běžet přes noc. Raději ne v noci?",
   "autoGoedkoopTraag": "Auto: nabíjejte od {from} do {to} proudem {amps} A na fázi. Pomalé nabíjení udrží vaši nejvyšší měsíční špičku nízkou.",
-  "ampMinVraag": "Od jakého proudu se vaše auto nabíjí?",
+  "ampMinVraag": "Jaký je nejnižší nabíjecí proud vašeho auta?",
   "autoTraagVerlies": "Pomalé nabíjení ztrácí v nabíječce auta o něco víc elektřiny.",
   "frTempoNoot": "Tempo: aplikace zatím nezná barvu dne. Počítá každý den jako modrý. V červené dny stojí drahé hodiny mnohem víc.",
   "kiesEerstJaNee": "Nejdřív vyberte odpověď.",
@@ -3881,7 +3974,7 @@
   "tegelLabel": "Kdy zapnout?",
   "bijDeMachine": "U spotřebiče",
   "lopendAanRond": "{naam}: zapne se kolem {aan}, hotovo kolem {klaar}",
-  "seizoenGoedeDag": "Na toto roční období je to dobrý den.",
+  "seizoenGoedeDag": "Na toto roční období je to příznivý den.",
   "maandZonMinder": "Slunce bylo méně než obvykle v tomto ročním období. Bylo to počasím, ne vámi.",
   "maandZonMeer": "Slunce bylo více než obvykle v tomto ročním období.",
   "maandZonGewoon": "Slunce bylo zhruba tolik jako obvykle v tomto ročním období.",
@@ -3953,7 +4046,7 @@
     "x-dart": "String specialWaarom(bool avoid, String from, String to) => avoid\n      ? 'Uvedli jste, že dnes od $from do $to raději nechcete používat elektřinu. Aplikace v tu dobu nic neplánuje.'\n      : 'Uvedli jste, že elektřina je dnes od $from do $to zdarma nebo hodně levná. Aplikace vybere tyto hodiny, když to jde.';"
   },
   "prijsVanafKnop": "Nová cena od data",
-  "prijsVanafUitleg": "Například nová smlouva od 1. ledna. Do toho dne aplikace počítá s vaší současnou cenou, potom s novou. Co jste ušetřili v dřívějších letech, se dál počítá se starou cenou. I to, co jste v tom roce ušetřili před tím dnem, se počítá s novou cenou.",
+  "prijsVanafUitleg": "Například nová smlouva od 1. ledna. Do toho dne aplikace počítá s vaší současnou cenou, potom s novou. Co jste ušetřili v dřívějších letech, se dál počítá se starou cenou. Ale to, co jste v tom roce ušetřili před tím dnem, se pak počítá s novou cenou.",
   "prijsVanafDag": "Od",
   "prijsVanafRegel": "Od {datum}: {bedragen}",
   "margeRand": "Aplikace se drží {min} minut od začátku a konce levných hodin, pokud se program ještě vejde. Hodiny ve vašem elektroměru se mohou trochu lišit. Těch {min} minut je vlastní volba aplikace.",
@@ -3961,8 +4054,8 @@
   "schaduwUitlegSeizoen": "Stojí před sluncem strom nebo dům? Vyberte, do kolika nebo od kolika hodin jsou panely ve stínu. V těch hodinách aplikace počítá jen se světlem z oblohy, ne se sluncem samotným. Aplikace si pamatuje den, kdy to vyberete. V jiných měsících je slunce jinde; pak aplikace čas sama přepočítá. Strom, který shazuje listí, se tímto pravidlem neřídí.",
   "terugleverGrens": "Váš střídač smí do sítě dodat nejvýše",
   "terugleverGrensUitleg": "Prázdné = bez omezení. Ví to váš provozovatel sítě nebo instalační firma. Aplikace to používá jen pro čas nabíjení baterie.",
-  "accuLaadPas": "Nechte baterii dnes nabíjet až zhruba od {tijd}. Pak bude mít ještě místo, až vaše slunce překročí váš limit. Ne každá aplikace baterie umí nastavit čas začátku.",
-  "accuLaadPasMorgen": "Nechte baterii zítra nabíjet až zhruba od {tijd}. Pak bude mít ještě místo, až vaše slunce překročí váš limit. Ne každá aplikace baterie umí nastavit čas začátku.",
+  "accuLaadPas": "Nechte baterii dnes nabíjet až zhruba od {tijd}. Pak bude mít ještě místo, až budete mít víc solární elektřiny, než smíte dodat do sítě. Ne každá aplikace baterie umí nastavit čas začátku.",
+  "accuLaadPasMorgen": "Nechte baterii zítra nabíjet až zhruba od {tijd}. Pak bude mít ještě místo, až budete mít víc solární elektřiny, než smíte dodat do sítě. Ne každá aplikace baterie umí nastavit čas začátku.",
   "accuLaadPasWinst": "Pokud slunce přijde podle očekávání, ponecháte si tak zhruba {kwh} kWh slunce, které by jinak přišlo nazmar nad vaším limitem dodávky do sítě {watt} W.",
   "huisCameraUit": "SunMoment zatím nesmí používat fotoaparát. Povolte fotoaparát v nastavení telefonu. Nebo vložte či napište kód.",
   "allInNetzentgelt": "",
@@ -4059,7 +4152,7 @@
   "@ogOnderweg": {
     "x-dart-only": true,
     "x-dart-reason": "$instellingen is not a simple parameter",
-    "x-dart": "String get ogOnderweg =>\n      \"Jste na cestě? Pak v $instellingen → $grpPlaats zvolte, kde teď jste. Zkontrolujte také, zda směr vašich panelů stále sedí.\";"
+    "x-dart": "String get ogOnderweg =>\n      \"Jste na cestě? Pak v $instellingen → $grpPlaatsPanelen → $grpPlaats zvolte, kde teď jste. Zkontrolujte také, zda směr vašich panelů stále sedí.\";"
   },
   "ogPerDag": "",
   "@ogPerDag": {
@@ -4077,7 +4170,7 @@
   "@aannameOgReserve": {
     "x-dart-only": true,
     "x-dart-reason": "call to percent",
-    "x-dart": "String aannameOgReserve(int pct) =>\n      \"Klesne vaše baterie pod ${percent(pct)} využitelné části? Pak aplikace označí den jako těsný. To je vaše rezerva pro případ, že předpověď počasí nevyjde.\";"
+    "x-dart": "String aannameOgReserve(int pct) =>\n      \"Klesne vaše baterie pod ${percent(pct)} využitelné části? Pak aplikace hlásí, že je ten den málo elektřiny. To je vaše rezerva pro případ, že předpověď počasí nevyjde.\";"
   },
   "aannameOgStart": "Aplikace neví, jak plná je vaše baterie? Pak počítá, jako by využitelná část byla z poloviny plná.",
   "aannameOgWeg": "",
@@ -4091,7 +4184,7 @@
   "gratisVoorJouProefAl": "Nemáte solární panely a celý den platíte stejnou cenu. Pak není co odemykat: vše v aplikaci zůstává zdarma. Pokud přibudou panely, levné hodiny nebo hodinové ceny, nová bezplatná zkušební doba nezačne. Platí vaše dřívější zkušební doba.",
   "verhuisFoutTeGroot": "Tento soubor je příliš velký. Soubor ze SunMoment je mnohem menší. Vyberte soubor, který vytvořil starý telefon.",
   "bronnenData": "Místa: GeoNames (CC BY 4.0). Průběh odběru spotřebičů: REFIT, University of Strathclyde (CC BY 4.0). Sluneční rok pro místo: PVGIS, © Evropská unie. Aplikace tato data upravila.",
-  "terugleverGrensUitlegPlan": "Prázdné = bez limitu. Váš provozovatel sítě nebo instalační firma ho zná. Aplikace pak raději dá náročné spotřebiče do hodin, kdy vaše slunce ten limit překročí.",
+  "terugleverGrensUitlegPlan": "Prázdné = bez limitu. Váš provozovatel sítě nebo instalační firma ho zná. Aplikace pak raději dá náročné spotřebiče do hodin, kdy vaše panely dávají víc, než je tento limit.",
   "eigenGrens": "Maximální příkon vaší přípojky",
   "eigenGrensUitleg": "Prázdné = bez limitu. Například váš hlavní jistič nebo výkon ve smlouvě. Aplikace varuje, když váš plán dohromady limit překročí. Sama nic neposouvá. V kW: 3 × 25 A je asi 17 kW, 1 × 40 A asi 9 kW.",
   "eigenGrensNotitie": "Jeden po druhém, ne najednou: pomůže vám to zůstat pod limitem {kw}.",
@@ -4104,7 +4197,7 @@
   "klaarVoorUitleg": "Musí být hotovo včas? Aplikace pak vybere nejlepší chvíli, která skončí dřív.",
   "klaarVoorGeen": "Žádný pevný čas",
   "klaarVoorKost": "{naam} (čas konce {tijd}): asi o {kwh} méně vlastního slunce než v nejlepší chvíli.",
-  "klaarVoorPastNiet": "{naam} (čas konce {tijd}): dnes se to do vašeho slunce nevejde.",
+  "klaarVoorPastNiet": "{naam} (čas konce {tijd}): dnes na to slunce nestačí.",
   "accuNetLaden": "Zítra slunce vaši baterii nenabije doplna. Chcete ji v noci nabít v levných hodinách ({van}–{tot})? Pak stačí asi {lo} až {hi} kWh. Jen odhad: aplikace není propojená s vaší baterií, nezná skutečný stav a nic neřídí.",
   "accuNetNiet": "Zítra slunce vaši baterii nabije doplna. Nabíjení ze sítě v noci pak není potřeba. Jen odhad: aplikace není propojená s vaší baterií, nezná skutečný stav a nic neřídí.",
   "accuNetLadenGemeten": "Zítra slunce vaši baterii nenabije doplna. Chcete ji v noci nabít v levných hodinách ({van}–{tot})? Pak stačí asi {lo} až {hi} kWh. Odhad podle současného stavu vaší propojené baterie. Aplikace nic neřídí.",
@@ -4246,7 +4339,7 @@
   "onlineRegelsVerlopen": "Seznam zrušených pravidel vypršel {datum}. Aplikace ho dál používá, ale novější se nepodařilo získat.",
   "verhuisSleutelsInBestand": "V tomto souboru jsou vaše klíče zařízení, zašifrované. Mějte heslovou frázi po ruce.",
   "nieuweTelefoonSleutels": "Vrátit klíče zařízení",
-  "huisMetingenDelenAan": "Sdílet moje měření se spolubydlícími",
+  "huisMetingenDelenAan": "Sdílet moje měření s domácností",
   "uitnodigingGastMislukt": "Tento telefon nemohl propojení uložit. Požádejte o nový kód.",
   "uitnodigingWachtOvername": "Čeká se, až to druhý telefon převezme…",
   "uitnodigingNietOvergenomen": "Druhý telefon to nepřevzal. Vytvořte nový kód.",
@@ -4266,14 +4359,14 @@
   "iKwpUitleg": "Najdete ho v nabídce nebo v aplikaci střídače. Aplikace dopočítá počet panelů.",
   "iKwpEenheid": "kWp",
   "lGrijsBeste": "{apparaat}: pokud je to nutné, nejlépe v {tijd}",
-  "lVoorDeZon": "Před sluncem, aby sušička dostala slunce.",
+  "lVoorDeZon": "Před slunečnými hodinami, aby slunce zbylo na sušičku.",
   "sJaarBedragFout": "Zadejte částku za rok, s čárkou nebo tečkou.",
   "sGetalGroterDanNul": "Zadejte číslo větší než 0.",
   "zAccuAannamesEigen": "",
   "@zAccuAannamesEigen": {
     "x-dart-only": true,
     "x-dart-reason": "parameter warmtepompKw (String?)",
-    "x-dart": "String zAccuAannamesEigen(String avondKw, String nachtKw, String? warmtepompKw) =>\n      \"Bez slunce dům spotřebuje večer $avondKw\\u00A0kW (vaše vlastní číslo) a v noci $nachtKw\\u00A0kW (zvoleno aplikací).${warmtepompKw == null ? '' : \" Vaše tepelné čerpadlo se počítá i po slunci: asi $warmtepompKw\\u00A0kW.\"}\";"
+    "x-dart": "String zAccuAannamesEigen(String avondKw, String nachtKw, String? warmtepompKw) =>\n      \"Bez slunce dům spotřebuje večer $avondKw\\u00A0kW (vaše vlastní číslo) a v noci $nachtKw\\u00A0kW (zvoleno aplikací).${warmtepompKw == null ? '' : \" Vaše tepelné čerpadlo se počítá i po západu slunce: asi $warmtepompKw\\u00A0kW.\"}\";"
   },
   "zAccuRendementEigen": "",
   "@zAccuRendementEigen": {
@@ -4295,12 +4388,50 @@
   "koppelGarantieAlgemeen": "Aplikace jen čte naměřené hodnoty a neposílá do vašeho zařízení žádná nastavení. Za záruku odpovídá výrobce; v případě pochybností se podívejte do svých záručních podmínek.",
   "koppelGarantieMaker": "Aplikace jen čte; v případě pochybností se podívejte do svých záručních podmínek.",
   "koppelGarantieBosch": "Aplikace jednou vytvoří ve vaší bráně přístupový klíč a jiná nastavení neposílá. Odpojení tento klíč z brány neodstraní. V případě pochybností se podívejte do svých záručních podmínek.",
-  "koppelGarantieKostal": "KOSTAL píše, že jakékoli zneužití ukončuje záruku.",
+  "koppelGarantieKostal": "KOSTAL píše, že jakékoli nesprávné použití ukončuje záruku.",
   "koppelGarantieAnker": "Anker píše, že nesprávné použití může ovlivnit záruku nebo poškodit zařízení.",
   "koppelGarantieVictron": "Victron poskytuje Modbus TCP tak, jak je, zdarma a bez záruky.",
   "koppelGarantieFritz": "AVM na toto rozhraní neposkytuje žádnou záruku a může ho bez ohlášení změnit.",
   "koppelGarantieSunStrong": "SunStrong píše, že toto rozhraní používáte na vlastní riziko a že SunStrong za to nepřebírá žádnou odpovědnost.",
   "koppelGarantieHomevolt": "Tibber píše, že pro vlastní integrace, jako je tato, nezaručuje stabilitu, podporu ani kompatibilitu.",
   "koppelGarantieOpenDtu": "OpenDTU píše, že toto rozhraní používáte na vlastní riziko a že se může změnit.",
-  "liveOverGenoeg": "Teď je {kw} kW navíc, dost pro: {namen}."
+  "vKoppelDruk": "Zařízení odpovídá, ale teď nedává žádná data. Možná se právě spouští. Zkuste to znovu za minutu.",
+  "vKoppelCloudDruk": "Server {merk} žádá aplikaci, aby počkala. Zkuste to znovu za čtvrt hodiny.",
+  "vKoppelCloudStoring": "Server {merk} teď hlásí chybu. S tím sami nic neuděláte. Zkuste to znovu později.",
+  "vKoppelKaartOnbekend": "Zařízení dává odpověď, kterou aplikace nezná. Klepnutím sem ho vyzkoušíte znovu.",
+  "vKoppelEcoflowHoofd": "Tohle není hlavní jednotka vašeho systému EcoFlow. Zadejte IP adresu hlavní jednotky.",
+  "vKoppelFritzGeenMeter": "Váš FRITZ!Box odpovídá, ale teď nevidí žádné FRITZ!Smart Energy 250. Je zapnuté a přihlášené k vašemu FRITZ!Boxu?",
+  "vKoppelGeenVerseMeting": "Zařízení odpovídá, ale teď nemá čerstvé měření. Podívejte se v aplikaci zařízení, jestli ještě měří.",
+  "vWaakhondTeller": "Započítané dny: {n} z {van}.",
+  "vWaakhondHoog": "",
+  "@vWaakhondHoog": {
+    "x-dart-only": true,
+    "x-dart-reason": "call to percent",
+    "x-dart": "String vWaakhondHoog(int pct) =>\n      \"Vaše panely dodávají asi ${percent(pct)} toho, co aplikace čeká. To je nápadně hodně. Souhlasí počet panelů a výkon jednoho panelu?\";"
+  },
+  "vWaakhondGrens": "Máte zadaný limit pro dodávku do sítě. Ve slunečných dnech může tento limit vaše panely brzdit. Nižší výroba je pak normální.",
+  "vCsvLeeg": "Ve vašem deníku zatím nejsou žádná spuštění. Zatím tedy není co sdílet.",
+  "liveOverGenoeg": "Teď je {kw} kW navíc, dost pro: {namen}.",
+  "klokVerzetOp": "{datum} se posouvají hodiny o hodinu. Pak se sem podívejte znovu: čas může být jiný.",
+  "meldTijdTip": "Spotřebiče obvykle zapínáte kolem {tijd}. Oznámení může přijít těsně předtím.",
+  "meldTijdZet": "Nastavit oznámení na {tijd}",
+  "nachtMeten": "Spočítat podle elektroměru",
+  "nachtMetenUitleg": "Odečtěte elektroměr, když jdete spát a když vstanete, i s číslicemi za čárkou. V těch hodinách nezapínejte pračku ani myčku a nenabíjejte auto. Ukazuje dvě hodnoty? Sečtěte je.",
+  "nachtStandAvond": "Stav před spaním",
+  "nachtStandOchtend": "Stav ráno",
+  "nachtUren": "Hodin mezi tím",
+  "nachtUitkomst": "Vaše domácnost pak spotřebuje asi {watt}.",
+  "nachtKanNiet": "To nemůže být správně. Zkontrolujte hodnoty a hodiny.",
+  "balkonOvernemen": "Mám tuto sadu",
+  "balkonOvernemenUitleg": "Aplikace pak naplánuje vaše spotřebiče podle slunce na této sadě.",
+  "maandMetJaar": "",
+  "@maandMetJaar": {
+    "x-dart-only": true,
+    "x-dart-reason": "call to maandNaam",
+    "x-dart": "String maandMetJaar(int month, int year) =>\n      '${maandNaam(month)} $year';"
+  },
+  "perMaand": "Po měsících",
+  "perMaandTelefoon": "Toto jsou cykly z tohoto telefonu.",
+  "perMaandEerder": "U starších cyklů už aplikace nezná měsíc. Počítají se v části „{sinds}“.",
+  "eersteBeurt": "První cyklus: {maand}"
 }

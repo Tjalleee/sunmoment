@@ -211,7 +211,7 @@ void main() {
   });
 
   group('dimension 1 low: a low sun is not lost on the world packs', () {
-    test('direct light below 5 degrees of sun goes to the diffuse part', () {
+    test('direct light below 5 degrees of sun stays in the forecast', () {
       // 60 N, 21 June: the sun sets about 20:00 UTC at 10 E. Find an hour
       // with the mid-hour sun between 85 and 90 degrees of zenith.
       final day = DateTime.utc(2026, 6, 21);
@@ -233,10 +233,14 @@ void main() {
       final steps =
           cellStepsRun(cell, 60, 10, nowUtc: day.add(const Duration(hours: 1)))
               .steps;
-      expect(steps[k].dni, 0);
       expect(steps[k].ghi, 50);
-      // Before: 20 (the 30 W/m² of direct light vanished).
-      expect(steps[k].dhi, 50);
+      // First the 30 W/m² of direct light vanished, then (until 25 December
+      // 2026) it counted as diffuse; now it shines on a panel that faces
+      // it. Together it is always the 50 of the file.
+      expect(steps[k].dni, greaterThan(100));
+      final cosZ = meanCosZenith(
+          steps[k].startUtc, const Duration(hours: 1), 60, 10);
+      expect(steps[k].dni * cosZ + steps[k].dhi, closeTo(50, 1e-6));
     });
   });
 }

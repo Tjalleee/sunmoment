@@ -12,6 +12,8 @@ import 'app_icon.dart';
 import 'modal_motion.dart';
 import 'theme.dart';
 import 'section_heading.dart';
+import 'whole_words.dart';
+import 'while_typing.dart';
 
 /// A number as typed: "2,5", "2.5" or "2,5 kWh". Null when it is not a
 /// number. With [whole] (watts, kWh a year: no fractions there) "1.200"
@@ -92,6 +94,30 @@ class _OffGridFieldsState extends State<OffGridFields> {
   late final _inverter =
       TextEditingController(text: widget.value?.inverterW?.toString() ?? '');
 
+  /// Numbers changed elsewhere (another answer undone, a file read in):
+  /// the fields follow. What the user types stays: it reads as the value.
+  @override
+  void didUpdateWidget(OffGridFields old) {
+    super.didUpdateWidget(old);
+    final og = widget.value, was = old.value;
+    if (og == null || identical(og, was)) return;
+    if (og.batteryKwh != was?.batteryKwh &&
+        parseOffGridNumber(_kwh.text) != og.batteryKwh) {
+      _kwh.text = _fieldText(og.batteryKwh);
+    }
+    // The least the plan takes counts for a smaller number typed; that
+    // number stays in the field with its error.
+    final base = parseOffGridNumber(_base.text)
+        ?.clamp(OffGrid.minBaseKwh, OffGrid.maxBaseKwh);
+    if (og.baseKwhPerDay != was?.baseKwhPerDay && base != og.baseKwhPerDay) {
+      _base.text = _fieldText(og.baseKwhPerDay);
+    }
+    if (og.inverterW != was?.inverterW &&
+        int.tryParse(_inverter.text) != og.inverterW) {
+      _inverter.text = og.inverterW?.toString() ?? '';
+    }
+  }
+
   @override
   void dispose() {
     _kwh.dispose();
@@ -136,9 +162,9 @@ class _OffGridFieldsState extends State<OffGridFields> {
             showSelectedIcon: false,
             segments: [
               ButtonSegment(
-                  value: BatteryChem.lithium, label: Text(S.ogLithium)),
+                  value: BatteryChem.lithium, label: WholeWords(child: Text(S.ogLithium))),
               ButtonSegment(
-                  value: BatteryChem.leadAcid, label: Text(S.ogLood)),
+                  value: BatteryChem.leadAcid, label: WholeWords(child: Text(S.ogLood))),
             ],
             selected: {og.chem},
             onSelectionChanged: (v) => _set(og.copyWith(
@@ -180,11 +206,9 @@ class _OffGridFieldsState extends State<OffGridFields> {
             decoration: InputDecoration(
               labelText: labelText,
               helperText: S.ogVerbruikUitleg,
-              helperMaxLines: 12,
               suffixText: 'kWh',
               errorText: _outOfRange(_base.text, OffGrid.minBaseKwh,
                   OffGrid.maxBaseKwh, 'kWh'),
-              errorMaxLines: 3,
             ),
             onChanged: (t) {
               setState(() {});
@@ -229,7 +253,8 @@ class _OffGridFieldsState extends State<OffGridFields> {
           const SizedBox(height: 12),
           LabelAboveWhenLarge(
     label: S.ogOmvormer,
-    builder: (labelText) => TextField(
+    builder: (labelText) => WhileTyping(
+        builder: (context, typing) => TextField(
             textInputAction: TextInputAction.done,
             // The number pad has no return key on iOS, and Flutter does not
             // close the keyboard on a tap beside a field on phones: do so here.
@@ -244,14 +269,16 @@ class _OffGridFieldsState extends State<OffGridFields> {
             decoration: InputDecoration(
               labelText: labelText,
               helperText: S.ogOmvormerUitleg,
-              helperMaxLines: 12,
               suffixText: 'W',
-              errorText: _outOfRange(
+              errorText: typing &&
+                      (int.tryParse(_inverter.text) ?? OffGrid.minInverterW) <
+                          OffGrid.minInverterW
+                  ? null
+                  : _outOfRange(
                   _inverter.text,
                   OffGrid.minInverterW.toDouble(),
                   OffGrid.maxInverterW.toDouble(),
                   'W'),
-              errorMaxLines: 3,
             ),
             onChanged: (t) {
               setState(() {});
@@ -266,7 +293,7 @@ class _OffGridFieldsState extends State<OffGridFields> {
                         OffGrid.minInverterW, OffGrid.maxInverterW)));
               }
             },
-          )),
+          ))),
       ];
 
   /// Verbeteringen I: "Kies een getal van 0,2 tot 1000 kWh." under a
@@ -364,7 +391,6 @@ class _OffGridFieldsState extends State<OffGridFields> {
             decoration: InputDecoration(
               labelText: labelText,
               helperText: _ahCheck(og) ?? S.ogBatterijKwhHint,
-              helperMaxLines: 12,
               suffixText: 'kWh',
               // Past the range the Ah sum stays in view with the error.
               errorText: switch (_outOfRange(_kwh.text,
@@ -372,7 +398,6 @@ class _OffGridFieldsState extends State<OffGridFields> {
                 final range? => [range, ?_ahCheck(og)].join(S.zinTussen),
                 null => null,
               },
-              errorMaxLines: 3,
             ),
             onChanged: (t) {
               setState(() {});
@@ -395,7 +420,9 @@ class _OffGridFieldsState extends State<OffGridFields> {
           else
             Theme(
               data: theme.copyWith(dividerColor: Colors.transparent),
-              child: ExpansionTile(
+              child: FoldInView(
+              builder: (opened) => ExpansionTile(
+                onExpansionChanged: opened,
                 key: const ValueKey('offgrid_details'),
                 tilePadding: EdgeInsets.zero,
                 childrenPadding: EdgeInsets.zero,
@@ -404,7 +431,7 @@ class _OffGridFieldsState extends State<OffGridFields> {
                 subtitle: Text(
                     '${og.chem == BatteryChem.lithium ? S.ogLithium : S.ogLood} · ${S.percent(og.usablePct)} · ${S.ogPerDag(S.decimalShort(og.baseKwhPerDay))}'),
                 children: _details(og, theme, note, decimal),
-              ),
+              )),
             ),
           if (widget.showWarn) ...[
             const SizedBox(height: 8),
@@ -489,15 +516,14 @@ class _BaseEstimateDialogState extends State<_BaseEstimateDialog> {
               errorText: _hours.contains(c) &&
                       (parseOffGridNumber(c.text) ?? 0) > 24
                   ? S.detailBereik('0', '24', S.uurEenheid)
-                  : null,
-              errorMaxLines: 4),
+                  : null),
           onChanged: (_) => setState(() {}),
         );
     final kwh = _kwh;
     final stacked = MediaQuery.sizeOf(context).width < 360 ||
         MediaQuery.textScalerOf(context).scale(10) > 13;
     return AlertDialog(
-      title: Text(S.ogSchatten),
+      title: WholeWords(child: Text(S.ogSchatten)),
       scrollable: true,
       content: Column(
         crossAxisAlignment: CrossAxisAlignment.stretch,

@@ -344,8 +344,10 @@ double? parsePerKwh(String text, String iso, {bool zeroOk = false}) {
 double? perKwhNumber(String text, String iso) => _perKwhNumber(text, iso);
 
 /// Currencies whose bills print the price per kWh in cents (pence,
-/// c/kWh): the price fields also read "32" as 0.32 there.
-const centsOnBill = {'GBP', 'AUD'};
+/// c/kWh): the price fields also read "32" as 0.32 there. US, Canadian,
+/// New Zealand and South African tariffs are in cents too (the sources
+/// of their rules in regels/savings.json and tariffs.json).
+const centsOnBill = {'GBP', 'AUD', 'NZD', 'USD', 'CAD', 'ZAR'};
 
 /// What [text] probably meant when it is too high for an amount per kWh:
 /// the same in whole units, typed in cents ("25" for 0.25). Null when

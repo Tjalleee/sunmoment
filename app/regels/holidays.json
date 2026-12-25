@@ -1596,6 +1596,1329 @@
       },
       "review_by": "2027-11-01",
       "note": "The national holidays of 2027 from the Cabinet Office; those of 2028 are published in February 2027. Chubu Electric Power Miraiz adds 2 and 3 January, 30 April, 1 and 2 May, 30 and 31 December (https://miraiz.chuden.co.jp/files/01/revision/2027/price_01.pdf, opened 25 December 2026)."
+    },
+    {
+      "id": "br",
+      "days": [
+        {
+          "fixed": [
+            1,
+            1
+          ]
+        },
+        {
+          "easter": -47
+        },
+        {
+          "easter": -2
+        },
+        {
+          "fixed": [
+            4,
+            21
+          ]
+        },
+        {
+          "fixed": [
+            5,
+            1
+          ]
+        },
+        {
+          "easter": 60
+        },
+        {
+          "fixed": [
+            9,
+            7
+          ]
+        },
+        {
+          "fixed": [
+            10,
+            12
+          ]
+        },
+        {
+          "fixed": [
+            11,
+            2
+          ]
+        },
+        {
+          "fixed": [
+            11,
+            15
+          ]
+        },
+        {
+          "fixed": [
+            12,
+            25
+          ]
+        }
+      ],
+      "source": {
+        "official": true,
+        "name": "ANEEL, Postos tarifários (Postos Tarifários das Distribuidoras)",
+        "url": "https://www.gov.br/aneel/pt-br/assuntos/tarifas/entenda-a-tarifa/postos-tarifarios",
+        "checked": "2026-12-25"
+      },
+      "review_by": "2027-12-01",
+      "note": "The national holidays ANEEL lists for the tariff periods: 1 January, Carnival Tuesday, Good Friday, 21 April, 1 May, Corpus Christi, 7 September, 12 October, 2 November, 15 November, 25 December. 20 November is not on that list. All follow from a fixed date or from Easter, so 2027 is right too."
+    },
+    {
+      "id": "se_vattenfall",
+      "days": [
+        {
+          "fixed": [
+            1,
+            1
+          ]
+        },
+        {
+          "fixed": [
+            1,
+            6
+          ]
+        },
+        {
+          "easter": -2
+        },
+        {
+          "easter": 1
+        },
+        {
+          "fixed": [
+            12,
+            24
+          ]
+        },
+        {
+          "fixed": [
+            12,
+            25
+          ]
+        },
+        {
+          "fixed": [
+            12,
+            26
+          ]
+        },
+        {
+          "fixed": [
+            12,
+            31
+          ]
+        }
+      ],
+      "source": {
+        "name": "Vattenfall Eldistribution, Säkringsabonnemang 2027 (price list)",
+        "url": "https://www.vattenfalleldistribution.se/abonnemang-och-avgifter/avtal-och-avgifter/elnatsavgifter/sakringsabonnemang-16-63a/",
+        "checked": "2026-12-25"
+      },
+      "review_by": "2027-12-01",
+      "note": "\"betraktas som helgdagar: nyårsdagen, trettondedag jul, långfredag, annandag påsk, julafton, juldagen, annandag jul och nyårsafton.\" The price list valid from 1 January 2027."
+    },
+    {
+      "id": "us_nerc",
+      "days": [
+        {
+          "fixed": [
+            1,
+            1
+          ]
+        },
+        {
+          "nth_weekday": [
+            5,
+            1,
+            -1
+          ]
+        },
+        {
+          "fixed": [
+            7,
+            4
+          ]
+        },
+        {
+          "nth_weekday": [
+            9,
+            1,
+            1
+          ]
+        },
+        {
+          "nth_weekday": [
+            11,
+            4,
+            4
+          ]
+        },
+        {
+          "fixed": [
+            12,
+            25
+          ]
+        },
+        {
+          "date": "2027-07-05"
+        }
+      ],
+      "source": {
+        "name": "Seattle City Light, Time of Use (holidays of NERC)",
+        "url": "https://www.seattle.gov/city-light/residential-services/billing-information/time-of-use",
+        "checked": "2026-12-25"
+      },
+      "review_by": "2027-12-01",
+      "note": "New Year's Day, Memorial Day, Independence Day, Labor Day, Thanksgiving Day, Christmas Day. \"If any of these fall on a Sunday, the NERC holiday is observed on the following Monday. If they fall on a Saturday, the holiday remains on that Saturday.\" In 2027: Monday 5 July."
+    },
+    {
+      "id": "us_pse",
+      "days": [
+        {
+          "fixed": [
+            1,
+            1
+          ]
+        },
+        {
+          "nth_weekday": [
+            1,
+            1,
+            3
+          ]
+        },
+        {
+          "nth_weekday": [
+            2,
+            1,
+            3
+          ]
+        },
+        {
+          "nth_weekday": [
+            5,
+            1,
+            -1
+          ]
+        },
+        {
+          "fixed": [
+            6,
+            19
+          ]
+        },
+        {
+          "fixed": [
+            7,
+            4
+          ]
+        },
+        {
+          "nth_weekday": [
+            9,
+            1,
+            1
+          ]
+        },
+        {
+          "fixed": [
+            11,
+            11
+          ]
+        },
+        {
+          "nth_weekday": [
+            11,
+            4,
+            4
+          ]
+        },
+        {
+          "date": "2027-11-26"
+        },
+        {
+          "fixed": [
+            12,
+            25
+          ]
+        }
+      ],
+      "source": {
+        "name": "Puget Sound Energy, Time-of-Use FAQs",
+        "url": "https://www.pse.com/en/account-and-billing/time-of-use/tou-faq",
+        "checked": "2026-12-25"
+      },
+      "review_by": "2027-11-20",
+      "note": "New Year's Day, MLK Day, Presidents' Day, Memorial Day, Juneteenth, Independence Day, Labor Day, Veterans' Day, Thanksgiving Day, the day after Thanksgiving, Christmas Day. No other observed day is named when one falls in the weekend. The day after Thanksgiving is stored per year (2027: 26 November)."
+    },
+    {
+      "id": "us_srp",
+      "days": [
+        {
+          "fixed": [
+            1,
+            1
+          ]
+        },
+        {
+          "nth_weekday": [
+            5,
+            1,
+            -1
+          ]
+        },
+        {
+          "fixed": [
+            7,
+            4
+          ]
+        },
+        {
+          "nth_weekday": [
+            9,
+            1,
+            1
+          ]
+        },
+        {
+          "nth_weekday": [
+            11,
+            4,
+            4
+          ]
+        },
+        {
+          "fixed": [
+            12,
+            25
+          ]
+        },
+        {
+          "date": "2027-07-05"
+        }
+      ],
+      "source": {
+        "name": "SRP, E-28 price plan sheet (Conserve 6-9 p.m. and Save)",
+        "url": "https://www.srpnet.com/assets/srpnet/pdf/price-plans/FY26/2025%20Ratebook%20E-28.pdf",
+        "checked": "2026-12-25"
+      },
+      "review_by": "2027-11-20",
+      "note": "New Year's Day (observed), Memorial Day, Independence Day (observed), Labor Day, Thanksgiving Day, Christmas Day (observed). 4 July 2027 is a Sunday, so Monday 5 July counts too. The sheet does not say which day is observed for a holiday on a Saturday (25 December 2027), so no other day is stored."
+    },
+    {
+      "id": "us_ga",
+      "days": [
+        {
+          "fixed": [
+            7,
+            4
+          ]
+        },
+        {
+          "nth_weekday": [
+            9,
+            1,
+            1
+          ]
+        },
+        {
+          "date": "2027-07-05"
+        }
+      ],
+      "source": {
+        "name": "Georgia Power, Nights & Weekends (TOU-RD) tariff",
+        "url": "https://www.georgiapower.com/content/dam/georgia-power/pdfs/tariffs/tou-rd.pdf",
+        "checked": "2026-12-25"
+      },
+      "review_by": "2027-11-01",
+      "note": "\"The above hours on days in which the following holidays are observed shall be considered Off-Peak: Independence Day and Labor Day.\" 4 July 2027 is a Sunday, observed on Monday 5 July."
+    },
+    {
+      "id": "us_oge",
+      "days": [
+        {
+          "fixed": [
+            6,
+            19
+          ]
+        },
+        {
+          "fixed": [
+            7,
+            4
+          ]
+        },
+        {
+          "nth_weekday": [
+            9,
+            1,
+            1
+          ]
+        },
+        {
+          "date": "2027-07-05"
+        }
+      ],
+      "source": {
+        "name": "OG&E, SmartHours Overnight (R-EV-TOU) pricing schedule",
+        "url": "https://www.oge.com/documents/d/portal/3-60_r-ev-tou_smarthours_overnight_stamped-approved",
+        "checked": "2026-12-25"
+      },
+      "review_by": "2027-11-01",
+      "note": "\"excluding Saturdays, Sundays, Juneteenth (as observed), Independence Day (as observed) and Labor Day.\" 4 July 2027 is a Sunday, so Monday 5 July counts too; the sheet does not say on which day a holiday on a Saturday (19 June 2027) is observed, so no other day is stored."
+    },
+    {
+      "id": "us_evergy",
+      "days": [
+        {
+          "fixed": [
+            1,
+            1
+          ]
+        },
+        {
+          "nth_weekday": [
+            5,
+            1,
+            -1
+          ]
+        },
+        {
+          "fixed": [
+            7,
+            4
+          ]
+        },
+        {
+          "nth_weekday": [
+            9,
+            1,
+            1
+          ]
+        },
+        {
+          "nth_weekday": [
+            11,
+            4,
+            4
+          ]
+        },
+        {
+          "fixed": [
+            12,
+            25
+          ]
+        }
+      ],
+      "source": {
+        "name": "Evergy Missouri Metro, residential rates",
+        "url": "https://www.evergy.com/-/media/documents/billing/missouri/detailed_tariffs_mo/mo-metro-rate.pdf",
+        "checked": "2026-12-25"
+      },
+      "review_by": "2027-11-01",
+      "note": "New Year's Day, Memorial Day, Independence Day, Labor Day, Thanksgiving Day, and Christmas Day. No observed day is named for a holiday in the weekend, so none is stored."
+    },
+    {
+      "id": "us_dominion",
+      "days": [
+        {
+          "fixed": [
+            1,
+            1
+          ]
+        },
+        {
+          "nth_weekday": [
+            5,
+            1,
+            -1
+          ]
+        },
+        {
+          "fixed": [
+            7,
+            4
+          ]
+        },
+        {
+          "nth_weekday": [
+            9,
+            1,
+            1
+          ]
+        },
+        {
+          "nth_weekday": [
+            11,
+            4,
+            4
+          ]
+        },
+        {
+          "fixed": [
+            12,
+            25
+          ]
+        }
+      ],
+      "source": {
+        "name": "Dominion Energy Virginia, Schedule 1G",
+        "url": "https://www.dominionenergy.com/-/media/content/rates-and-tariffs/pdfs/virginia/residential/schedule-1g.pdf",
+        "checked": "2026-12-25"
+      },
+      "review_by": "2027-12-01",
+      "note": "New Year's Day, Memorial Day, Independence Day, Labor Day, Thanksgiving, and Christmas. No observed day is named for a holiday in the weekend, so none is stored."
+    },
+    {
+      "id": "us_shift",
+      "days": [
+        {
+          "fixed": [
+            1,
+            1
+          ]
+        },
+        {
+          "nth_weekday": [
+            5,
+            1,
+            -1
+          ]
+        },
+        {
+          "fixed": [
+            7,
+            4
+          ]
+        },
+        {
+          "nth_weekday": [
+            9,
+            1,
+            1
+          ]
+        },
+        {
+          "nth_weekday": [
+            11,
+            4,
+            4
+          ]
+        },
+        {
+          "fixed": [
+            12,
+            25
+          ]
+        },
+        {
+          "date": "2027-07-05"
+        },
+        {
+          "date": "2027-12-24"
+        },
+        {
+          "date": "2027-12-31"
+        }
+      ],
+      "source": {
+        "name": "Tucson Electric Power, Time of Use",
+        "url": "https://www.tep.com/time-of-use/",
+        "checked": "2026-12-25"
+      },
+      "review_by": "2027-12-01",
+      "note": "New Year's Day, Memorial Day, Independence Day, Labor Day, Thanksgiving Day, Christmas Day; one on a Saturday counts on the Friday before, one on a Sunday on the Monday after. In 2027: 5 July, 24 December and, for 1 January 2028, 31 December. Also Duke Energy Florida (\"the adjacent weekday\")."
+    },
+    {
+      "id": "us_bge",
+      "days": [
+        {
+          "fixed": [
+            1,
+            1
+          ]
+        },
+        {
+          "nth_weekday": [
+            2,
+            1,
+            3
+          ]
+        },
+        {
+          "easter": -2
+        },
+        {
+          "nth_weekday": [
+            5,
+            1,
+            -1
+          ]
+        },
+        {
+          "fixed": [
+            7,
+            4
+          ]
+        },
+        {
+          "nth_weekday": [
+            9,
+            1,
+            1
+          ]
+        },
+        {
+          "nth_weekday": [
+            11,
+            4,
+            4
+          ]
+        },
+        {
+          "fixed": [
+            12,
+            25
+          ]
+        },
+        {
+          "date": "2027-07-05"
+        }
+      ],
+      "source": {
+        "name": "Baltimore Gas and Electric, Schedule RD",
+        "url": "https://azure-na-assets.contentstack.com/v3/assets/blt71bfe6e8a1c2d265/bltd9617a8f40ce427f/P3_SCH_RD.pdf",
+        "checked": "2026-12-25"
+      },
+      "review_by": "2027-12-01",
+      "note": "\"New Year's Day, President's Day, Good Friday, Memorial Day, Independence Day, Labor Day, Thanksgiving, Christmas, and the Monday following such of these as fall on Sunday.\" In 2027: Monday 5 July."
+    },
+    {
+      "id": "us_ppl",
+      "days": [
+        {
+          "fixed": [
+            1,
+            1
+          ]
+        },
+        {
+          "nth_weekday": [
+            2,
+            1,
+            3
+          ]
+        },
+        {
+          "easter": -2
+        },
+        {
+          "nth_weekday": [
+            5,
+            1,
+            -1
+          ]
+        },
+        {
+          "fixed": [
+            7,
+            4
+          ]
+        },
+        {
+          "nth_weekday": [
+            9,
+            1,
+            1
+          ]
+        },
+        {
+          "nth_weekday": [
+            11,
+            4,
+            4
+          ]
+        },
+        {
+          "fixed": [
+            12,
+            24
+          ]
+        },
+        {
+          "fixed": [
+            12,
+            25
+          ]
+        },
+        {
+          "date": "2027-11-26"
+        }
+      ],
+      "source": {
+        "name": "PPL Electric Utilities, Time-of-Use Plan",
+        "url": "https://pplelectric.com/site/Ways-to-Save/Rates-and-Shopping/Time-of-Use-Plan",
+        "checked": "2026-12-25"
+      },
+      "review_by": "2027-12-01",
+      "note": "New Year's Day, Presidents' Day, Good Friday, Memorial Day, Independence Day, Labor Day, Thanksgiving Day and the day after (26 November 2027), Christmas Eve, Christmas Day."
+    },
+    {
+      "id": "us_ameren",
+      "days": [
+        {
+          "fixed": [
+            1,
+            1
+          ]
+        },
+        {
+          "easter": -2
+        },
+        {
+          "nth_weekday": [
+            5,
+            1,
+            -1
+          ]
+        },
+        {
+          "fixed": [
+            7,
+            4
+          ]
+        },
+        {
+          "nth_weekday": [
+            9,
+            1,
+            1
+          ]
+        },
+        {
+          "nth_weekday": [
+            11,
+            4,
+            4
+          ]
+        },
+        {
+          "fixed": [
+            12,
+            24
+          ]
+        },
+        {
+          "fixed": [
+            12,
+            25
+          ]
+        },
+        {
+          "date": "2027-11-26"
+        }
+      ],
+      "source": {
+        "name": "Ameren Missouri, Rate Options",
+        "url": "https://www.ameren.com/missouri/company/rate-options",
+        "checked": "2026-12-25"
+      },
+      "review_by": "2027-12-01",
+      "note": "New Year's Day, Good Friday, Memorial Day, Independence Day, Labor Day, Thanksgiving Day, Thanksgiving Friday (26 November 2027), Christmas Eve Day and Christmas Day. No observed day is named."
+    },
+    {
+      "id": "us_wps",
+      "days": [
+        {
+          "fixed": [
+            1,
+            1
+          ]
+        },
+        {
+          "easter": -2
+        },
+        {
+          "nth_weekday": [
+            5,
+            1,
+            -1
+          ]
+        },
+        {
+          "fixed": [
+            7,
+            4
+          ]
+        },
+        {
+          "nth_weekday": [
+            9,
+            1,
+            1
+          ]
+        },
+        {
+          "nth_weekday": [
+            11,
+            4,
+            4
+          ]
+        },
+        {
+          "fixed": [
+            12,
+            24
+          ]
+        },
+        {
+          "fixed": [
+            12,
+            25
+          ]
+        },
+        {
+          "fixed": [
+            12,
+            31
+          ]
+        },
+        {
+          "date": "2027-11-26"
+        }
+      ],
+      "source": {
+        "name": "Wisconsin Public Service, Schedule Rg5-OTOU",
+        "url": "https://www.wisconsinpublicservice.com/company/wi_tariffs/rg5otou.pdf",
+        "checked": "2026-12-25"
+      },
+      "review_by": "2027-12-01",
+      "note": "New Year's Day, Good Friday, Memorial Day, Fourth of July, Labor Day, Thanksgiving Day, Friday after Thanksgiving (26 November 2027), Day before Christmas, Christmas Day, Day before New Year's Day."
+    },
+    {
+      "id": "us_rmp_ut",
+      "days": [
+        {
+          "fixed": [
+            1,
+            1
+          ]
+        },
+        {
+          "nth_weekday": [
+            2,
+            1,
+            3
+          ]
+        },
+        {
+          "nth_weekday": [
+            5,
+            1,
+            -1
+          ]
+        },
+        {
+          "fixed": [
+            7,
+            4
+          ]
+        },
+        {
+          "fixed": [
+            7,
+            24
+          ]
+        },
+        {
+          "nth_weekday": [
+            9,
+            1,
+            1
+          ]
+        },
+        {
+          "nth_weekday": [
+            11,
+            4,
+            4
+          ]
+        },
+        {
+          "fixed": [
+            12,
+            25
+          ]
+        },
+        {
+          "date": "2027-07-05"
+        },
+        {
+          "date": "2027-07-23"
+        },
+        {
+          "date": "2027-12-24"
+        },
+        {
+          "date": "2027-12-31"
+        }
+      ],
+      "source": {
+        "name": "Rocky Mountain Power, Utah Schedule 1",
+        "url": "https://pscdocs.utah.gov/electric/26docs/26035T08/346341Trf8-5-2026.pdf",
+        "checked": "2026-12-25"
+      },
+      "review_by": "2027-12-01",
+      "note": "New Year's Day, President's Day, Memorial Day, Independence Day, Pioneer Day (24 July), Labor Day, Thanksgiving Day, Christmas Day; one on a Saturday counts on the Friday before, one on a Sunday on the Monday after. In 2027: 5 July, 23 July, 24 December and, for 1 January 2028, 31 December."
+    },
+    {
+      "id": "us_al",
+      "days": [
+        {
+          "fixed": [
+            1,
+            1
+          ]
+        },
+        {
+          "fixed": [
+            7,
+            4
+          ]
+        },
+        {
+          "nth_weekday": [
+            9,
+            1,
+            1
+          ]
+        },
+        {
+          "nth_weekday": [
+            11,
+            4,
+            4
+          ]
+        },
+        {
+          "fixed": [
+            12,
+            25
+          ]
+        },
+        {
+          "date": "2027-07-05"
+        }
+      ],
+      "source": {
+        "name": "Alabama Power, Rate RTA Energy Only",
+        "url": "https://www.alabamapower.com/content/dam/alabama-power/pdfs-docs/Rates/RTA_Energy.pdf",
+        "checked": "2026-12-25"
+      },
+      "review_by": "2027-12-01",
+      "note": "New Year's Day, Independence Day, Labor Day, Thanksgiving Day, Christmas Day. \"When any of the foregoing holidays fall on Sunday, the Monday following shall be treated as the holiday.\" In 2027: Monday 5 July. Memorial Day is not one."
+    },
+    {
+      "id": "us_aep_oh",
+      "days": [
+        {
+          "fixed": [
+            1,
+            1
+          ]
+        },
+        {
+          "nth_weekday": [
+            2,
+            1,
+            3
+          ]
+        },
+        {
+          "nth_weekday": [
+            5,
+            1,
+            -1
+          ]
+        },
+        {
+          "fixed": [
+            7,
+            4
+          ]
+        },
+        {
+          "nth_weekday": [
+            9,
+            1,
+            1
+          ]
+        },
+        {
+          "nth_weekday": [
+            11,
+            4,
+            4
+          ]
+        },
+        {
+          "fixed": [
+            12,
+            25
+          ]
+        }
+      ],
+      "source": {
+        "name": "AEP Ohio, Time-of-Use",
+        "url": "https://aepohio.com/account/bills/programs/time-of-use",
+        "checked": "2026-12-25"
+      },
+      "review_by": "2027-12-01",
+      "note": "\"the legal holidays of New Year's Day, Presidents' Day, Memorial Day, Independence Day, Labor Day, Thanksgiving Day and Christmas Day.\" No observed day is named, so none is stored."
+    },
+    {
+      "id": "us_federal",
+      "days": [
+        {
+          "fixed": [
+            1,
+            1
+          ]
+        },
+        {
+          "nth_weekday": [
+            1,
+            1,
+            3
+          ]
+        },
+        {
+          "nth_weekday": [
+            2,
+            1,
+            3
+          ]
+        },
+        {
+          "nth_weekday": [
+            5,
+            1,
+            -1
+          ]
+        },
+        {
+          "fixed": [
+            6,
+            19
+          ]
+        },
+        {
+          "fixed": [
+            7,
+            4
+          ]
+        },
+        {
+          "nth_weekday": [
+            9,
+            1,
+            1
+          ]
+        },
+        {
+          "nth_weekday": [
+            10,
+            1,
+            2
+          ]
+        },
+        {
+          "fixed": [
+            11,
+            11
+          ]
+        },
+        {
+          "nth_weekday": [
+            11,
+            4,
+            4
+          ]
+        },
+        {
+          "fixed": [
+            12,
+            25
+          ]
+        }
+      ],
+      "source": {
+        "name": "U.S. Code, title 5, section 6103",
+        "url": "https://www.govinfo.gov/content/pkg/USCODE-2023-title5/html/USCODE-2023-title5-partIII-subpartE-chap61-subchapI-sec6103.htm",
+        "official": true,
+        "checked": "2026-12-25"
+      },
+      "review_by": "2027-12-01",
+      "note": "The eleven federal holidays. The Friday or Monday off for a holiday in the weekend is a rule for federal staff; whether a utility follows it is not said, so those days are not stored (the safe side)."
+    },
+    {
+      "id": "za",
+      "days": [
+        {
+          "fixed": [
+            1,
+            1
+          ]
+        },
+        {
+          "fixed": [
+            3,
+            21
+          ]
+        },
+        {
+          "easter": -2
+        },
+        {
+          "easter": 1
+        },
+        {
+          "fixed": [
+            4,
+            27
+          ]
+        },
+        {
+          "fixed": [
+            5,
+            1
+          ]
+        },
+        {
+          "fixed": [
+            6,
+            16
+          ]
+        },
+        {
+          "fixed": [
+            8,
+            9
+          ]
+        },
+        {
+          "fixed": [
+            9,
+            24
+          ]
+        },
+        {
+          "fixed": [
+            12,
+            16
+          ]
+        },
+        {
+          "fixed": [
+            12,
+            25
+          ]
+        },
+        {
+          "fixed": [
+            12,
+            26
+          ]
+        },
+        {
+          "date": "2027-03-22"
+        },
+        {
+          "date": "2027-12-27"
+        }
+      ],
+      "source": {
+        "name": "South African Government, Public holidays",
+        "url": "https://www.gov.za/public-holidays",
+        "official": true,
+        "checked": "2026-12-25"
+      },
+      "review_by": "2027-12-01",
+      "note": "New Year's Day, Human Rights Day, Good Friday, Family Day (Easter Monday), Freedom Day, Workers' Day, Youth Day, National Women's Day, Heritage Day, Day of Reconciliation, Christmas Day, Day of Goodwill. \"Whenever any public holiday falls on a Sunday, the Monday following on it shall be a public holiday\": in 2027 Monday 22 March (on the page) and, by the same rule, Monday 27 December."
+    },
+    {
+      "id": "ca_ns",
+      "days": [
+        {
+          "fixed": [
+            1,
+            1
+          ]
+        },
+        {
+          "nth_weekday": [
+            2,
+            1,
+            3
+          ]
+        },
+        {
+          "easter": -2
+        },
+        {
+          "easter": 1
+        },
+        {
+          "weekday_before": [
+            5,
+            25,
+            1
+          ]
+        },
+        {
+          "fixed": [
+            7,
+            1
+          ]
+        },
+        {
+          "nth_weekday": [
+            8,
+            1,
+            1
+          ]
+        },
+        {
+          "nth_weekday": [
+            9,
+            1,
+            1
+          ]
+        },
+        {
+          "fixed": [
+            9,
+            30
+          ]
+        },
+        {
+          "nth_weekday": [
+            10,
+            1,
+            2
+          ]
+        },
+        {
+          "fixed": [
+            11,
+            11
+          ]
+        },
+        {
+          "fixed": [
+            12,
+            25
+          ]
+        },
+        {
+          "fixed": [
+            12,
+            26
+          ]
+        }
+      ],
+      "source": {
+        "name": "Nova Scotia Power, Time of Day",
+        "url": "https://nspower.ca/your-home/residential-rates/time-of-day",
+        "checked": "2026-12-25"
+      },
+      "review_by": "2027-12-01",
+      "note": "New Year's Day, Heritage Day (third Monday of February), Good Friday, Easter Monday, Victoria Day, Canada Day, Natal Day (first Monday of August), Labour Day, Truth and Reconciliation Day, Thanksgiving, Remembrance Day, Christmas Day, Boxing Day. The page names no other day for one that falls on a weekend."
+    },
+    {
+      "id": "us_versant",
+      "days": [
+        {
+          "fixed": [
+            1,
+            1
+          ]
+        },
+        {
+          "nth_weekday": [
+            2,
+            1,
+            3
+          ]
+        },
+        {
+          "nth_weekday": [
+            4,
+            1,
+            3
+          ]
+        },
+        {
+          "nth_weekday": [
+            5,
+            1,
+            -1
+          ]
+        },
+        {
+          "fixed": [
+            7,
+            4
+          ]
+        },
+        {
+          "nth_weekday": [
+            9,
+            1,
+            1
+          ]
+        },
+        {
+          "nth_weekday": [
+            10,
+            1,
+            2
+          ]
+        },
+        {
+          "fixed": [
+            11,
+            11
+          ]
+        },
+        {
+          "nth_weekday": [
+            11,
+            4,
+            4
+          ]
+        },
+        {
+          "fixed": [
+            12,
+            25
+          ]
+        },
+        {
+          "date": "2027-07-05"
+        }
+      ],
+      "source": {
+        "name": "Versant Power, Bangor Hydro District tariffs, Rate A-4",
+        "url": "https://www.versantpower.com/docs/default-source/rates/january-2026/versantpower-bhd-tariffs-2026-01-01.pdf",
+        "checked": "2026-12-25"
+      },
+      "review_by": "2027-12-01",
+      "note": "New Year's Day, Washington's Birthday, Patriots' Day, Memorial Day, Independence Day, Labor Day, Columbus Day, Veterans Day, Thanksgiving Day and Christmas \"as the same are actually observed in any year\". In 2027: Monday 5 July."
     }
   ]
 }

@@ -483,7 +483,14 @@ class DayPlan {
         battery: battery,
         quiet: quiet,
         readyByLossKwh: readyByLossKwh,
-        beforeSun: beforeSun,
+        // Moved into the window it is no run before the sun any more.
+        beforeSun: {
+          for (final r in runs)
+            if (beforeSun.contains(r.appliance.id) &&
+                windowStartUtc != null &&
+                r.startUtc.isBefore(windowStartUtc!))
+              r.appliance.id
+        },
         greyRuns: greyRuns,
         greyShares: greyShares,
       );
@@ -766,6 +773,17 @@ const _kwMixed = 0.7;
 /// of the panels' power is no sunny sky.
 const kSunnyShareOfRated = 0.3;
 
+/// A day is only labelled "zonnig" when the sun shines for at least about
+/// 3/8 of the time it is up ([sunShareOfDay], sun_hours.dart). With less it
+/// is "mostly cloudy" for the US National Weather Service (clouds over 5/8
+/// to 7/8 of the sky, https://www.weather.gov/bgm/forecast_terms, read 25
+/// December 2026). 0.33 and not 0.375, as the share from hourly light comes
+/// out 0.05 below the measured one. Tested on 388 days of 2025 at NOAA's
+/// seven SURFRAD stations (one-minute sun): on a roof of 4 kWp 34 of the
+/// 299 days called "zonnig" had less than 3/8 sun; this rule takes 31 of
+/// them out, and one day with sun for more than half of the time.
+const kSunnySunShare = 0.33;
+
 /// How a day is judged, in kW. Without a known [capacityKw]: the plan's
 /// fixed thresholds on surplus above the base load. With it: on production,
 /// where the same fixed thresholds (1.5 / 0.7 kW above the base load) apply
@@ -862,6 +880,8 @@ DateTime roundToHalfHour(DateTime t, {required bool up}) {
 /// heat pump's daytime load ([PlanContext.heatingLoadKw]), in every
 /// surplus the plan uses ([baseLoadKw]).
 ///
+/// [sunShare]: the part of the day with sun, for the label only
+/// ([kSunnySunShare]).
 /// With [afterSun] (on the grid; product decision on the simulation of 6
 /// November 2026): an appliance that does not fit in the window is planned
 /// after it when the forecast sun still covers at least
@@ -875,6 +895,7 @@ DayPlan buildDayPlan({
   DateTime? anchorEndUtc,
   double? capacityKw,
   double? labelCapacityKw,
+  double? sunShare,
   bool honest = false,
   Map<String, double> shareCaps = const {},
   bool afterSun = false,
@@ -895,6 +916,7 @@ DayPlan buildDayPlan({
       anchorEndUtc: anchorEndUtc,
       capacityKw: capacityKw,
       labelCapacityKw: labelCapacityKw,
+      sunShare: sunShare,
       honest: honest,
       shareCaps: shareCaps,
       afterSun: afterSun,
@@ -927,6 +949,7 @@ DayPlan _buildDayPlan({
   DateTime? anchorEndUtc,
   double? capacityKw,
   double? labelCapacityKw,
+  double? sunShare,
   bool honest = false,
   Map<String, double> shareCaps = const {},
   bool afterSun = false,
@@ -1029,6 +1052,14 @@ DayPlan _buildDayPlan({
       _verdict(acKw, stepLen, kSunnyShareOfRated * capacityKw,
               double.infinity) !=
           DayVerdict.zonnig) {
+    verdict = DayVerdict.wisselend;
+  }
+  // One bright hour gives the panels enough for "zonnig"; whoever looks
+  // outside sees a cloudy day ([kSunnySunShare]). The runs and the window
+  // stay as they are.
+  if (verdict == DayVerdict.zonnig &&
+      sunShare != null &&
+      sunShare < kSunnySunShare) {
     verdict = DayVerdict.wisselend;
   }
 
@@ -1233,17 +1264,31 @@ DayPlan _buildDayPlan({
 
   if (anchorEndUtc == null) {
     // The runs one after the other, the first from [first].
+    // A washing machine that must be done before the sun is of use
+    // ([Appliance.readyBy]) and has no moment in it: the laundry is done by
+    // then, so the dryer need not wait for a run of the plan, only for
+    // that end time. Set below, when the plan has room for neither.
+    DateTime? washedBy;
     (List<PlannedRun>, Map<String, SkipReason>) place(DateTime first,
-        [List<Appliance>? order, PlannedRun? pre]) {
-      final placed = <PlannedRun>[?pre];
+        [List<Appliance>? order, List<PlannedRun> pre = const []]) {
+      final placed = <PlannedRun>[...pre];
       final skips = <String, SkipReason>{};
       var startAt = first;
+      for (final r in pre) {
+        // Started before the window, it may still be heating in it.
+        final next = _nextStart(r);
+        if (next.isAfter(startAt)) startAt = next;
+      }
       for (final a in order ?? toRun) {
-        if (_waitsForWasher(a, toRun, placed)) {
+        final by = washedBy;
+        if (by == null && _waitsForWasher(a, toRun, placed)) {
           skips[a.id] = SkipReason.noRoom;
           continue;
         }
-        final at = _afterWasher(a, startAt, placed);
+        var at = _afterWasher(a, startAt, placed);
+        if (by != null && a.id == Appliance.dryer.id && by.isAfter(at)) {
+          at = by;
+        }
         final why = whyNot(a, at, placed);
         if (why != null) {
           skips[a.id] = why;
@@ -1368,19 +1413,19 @@ DayPlan _buildDayPlan({
     // after its own end time; the rest are placed in the window as above.
     final washer =
         toRun.where((a) => a.id == Appliance.washer.id).firstOrNull;
+    // The dishwasher too: started up to two hours before the window it
+    // heats again in the sun, and the dryer gets the window.
+    final dishwasher =
+        toRun.where((a) => a.id == Appliance.dishwasher.id).firstOrNull;
     final hasDryer = toRun.any((a) => a.id == Appliance.dryer.id);
     if (!debugStartAtWindow &&
         !debugPlanOrderOnly &&
         !debugNoWashBeforeSun &&
         !earlyWashBlocked &&
-        washer != null &&
+        (washer != null || dishwasher != null) &&
         hasDryer &&
         toRun.length <= 4 &&
         !best.$1.any((r) => r.appliance.id == Appliance.dryer.id)) {
-      final rest = [
-        for (final a in toRun)
-          if (a.id != washer.id) a
-      ];
       double score(List<PlannedRun> list) {
         final inIt = {for (final r in list) r.appliance.id};
         return covered(list) +
@@ -1403,29 +1448,27 @@ DayPlan _buildDayPlan({
             up: true);
         if (told.isAfter(earliest)) earliest = told;
       }
-      // With hourly prices: the wash's grid part may cost no more than
-      // at its spot in the plan above, and never in a dear hour.
-      final plainWash = plain.$1
-          .where((r) => r.appliance.id == washer.id)
-          .firstOrNull;
-      bool priceOk(DateTime w) {
+      // With hourly prices: the early run's grid part may cost no more
+      // than at its spot in the plan above, and never in a dear hour.
+      bool priceOk(Appliance a, DateTime w) {
         final hours = earlyWashPrices;
         if (hours == null) return true;
-        if (plainWash == null) return false;
+        final plainRun =
+            plain.$1.where((r) => r.appliance.id == a.id).firstOrNull;
+        if (plainRun == null) return false;
         WashPriceHour? hourAt(DateTime t) => hours
             .where((h) => !t.isBefore(h.startUtc) && t.isBefore(h.endUtc))
             .firstOrNull;
         for (var t = w;
-            t.isBefore(w.add(washer.programDuration));
+            t.isBefore(w.add(a.programDuration));
             t = t.add(const Duration(minutes: 15))) {
           final h = hourAt(t);
           if (h == null || h.expensive) return false;
         }
         double? gridCost(DateTime start) {
-          final kwh = planRunKwh(washer);
+          final kwh = planRunKwh(a);
           var sum = 0.0;
-          for (final piece
-              in runPieces(washer.id, start, washer.programDuration)) {
+          for (final piece in runPieces(a.id, start, a.programDuration)) {
             final h = hourAt(piece.fromUtc);
             if (h == null) return null;
             final hours = piece.toUtc.difference(piece.fromUtc).inSeconds /
@@ -1439,33 +1482,84 @@ DayPlan _buildDayPlan({
           return sum;
         }
 
-        final early = gridCost(w), normal = gridCost(plainWash.startUtc);
+        final early = gridCost(w), normal = gridCost(plainRun.startUtc);
         return early != null && normal != null && early <= normal + 1e-9;
       }
 
-      var latest = roundToHalfHour(
-          windowStart.subtract(washer.programDuration), up: false);
-      while (washerDoneAt(PlannedRun(appliance: washer, startUtc: latest))
-          .isAfter(windowStart)) {
-        latest = latest.subtract(const Duration(minutes: 30));
+      bool earlyOk(Appliance a, DateTime at) =>
+          !at.isBefore(earliest) &&
+          !inQuiet(a, at) &&
+          !_pastReadyBy(a, at) &&
+          priceOk(a, at);
+      const half = Duration(minutes: 30);
+      final pres = <List<PlannedRun>>[];
+      final washes = <PlannedRun>[];
+      if (washer != null) {
+        var latest = roundToHalfHour(
+            windowStart.subtract(washer.programDuration), up: false);
+        while (washerDoneAt(PlannedRun(appliance: washer, startUtc: latest))
+            .isAfter(windowStart)) {
+          latest = latest.subtract(half);
+        }
+        // With an own end time before the sun the wash may be done longer
+        // before it, as long as wet laundry may wait.
+        final back = washer.readyBy == null
+            ? const Duration(hours: 2)
+            : kMaxWetLaundryWait;
+        // From just before the window: a wash that is only done in it still
+        // leaves the dryer the sunniest hours of a long morning.
+        for (var w = windowStart.subtract(half);
+            !w.isBefore(earliest) && !w.isBefore(latest.subtract(back));
+            w = w.subtract(half)) {
+          if (earlyOk(washer, w)) {
+            washes.add(PlannedRun(appliance: washer, startUtc: w));
+          }
+        }
+        pres.addAll([for (final w in washes) [w]]);
       }
-      for (var w = latest;
-          !w.isBefore(earliest) &&
-              !w.isBefore(latest.subtract(const Duration(hours: 2)));
-          w = w.subtract(const Duration(minutes: 30))) {
-        if (inQuiet(washer, w) || _pastReadyBy(washer, w) || !priceOk(w)) {
+      if (dishwasher != null) {
+        for (var d = windowStart.subtract(half);
+            !d.isBefore(earliest) &&
+                !d.isBefore(windowStart.subtract(const Duration(hours: 2)));
+            d = d.subtract(half)) {
+          if (!earlyOk(dishwasher, d)) continue;
+          final dish = PlannedRun(appliance: dishwasher, startUtc: d);
+          if (washer == null) {
+            pres.add([dish]);
+            continue;
+          }
+          for (final w in washes) {
+            // Never two machines heating together.
+            if (d.isBefore(_nextStart(w)) &&
+                w.startUtc.isBefore(_nextStart(dish))) {
+              continue;
+            }
+            pres.add([w, dish]);
+          }
+        }
+      }
+      for (final pre in pres) {
+        // The dishwasher stays in the window when washing early is enough.
+        if (washer != null &&
+            pre.length > 1 &&
+            bestIds.length == toRun.length) {
           continue;
         }
-        final pre = PlannedRun(appliance: washer, startUtc: w);
+        final early = {for (final r in pre) r.appliance.id};
+        final rest = [
+          for (final a in toRun)
+            if (!early.contains(a.id)) a
+        ];
         for (final order in _orders(rest)) {
           for (var t = windowStart;
               t.isBefore(windowEnd);
-              t = t.add(const Duration(minutes: 30))) {
+              t = t.add(half)) {
             final c = place(t, order, pre);
             final cIds = {for (final r in c.$1) r.appliance.id};
             if (cIds.length <= ids.length ||
                 !cIds.containsAll(ids) ||
-                !cIds.contains(Appliance.dryer.id)) {
+                !cIds.contains(Appliance.dryer.id) ||
+                _wetTooLong(c.$1)) {
               continue;
             }
             final sc = score(c.$1);
@@ -1501,8 +1595,55 @@ DayPlan _buildDayPlan({
         final p0 = finished(plain), p1 = finished(best);
         final ids0 = {for (final r in p0) r.appliance.id};
         if (!{for (final r in p1) r.appliance.id}.containsAll(ids0) ||
-            score(p1) <= score(p0) + kBetterStartKwh) {
+            score(p1) <=
+                score(p0) +
+                    (p0.length == toRun.length
+                        ? kTooLittleSunKwh
+                        : kBetterStartKwh)) {
           best = plain;
+        }
+      }
+    }
+    if (!debugStartAtWindow && !debugPlanOrderOnly) {
+      best = (_spread(best.$1,
+          windowStart: windowStart,
+          windowEnd: windowEnd,
+          whyNot: whyNot,
+          covered: covered), best.$2);
+    }
+    if (hasDryer && !debugStartAtWindow && !debugPlanOrderOnly) {
+      final inIt = {for (final r in best.$1) r.appliance.id};
+      final by = washer == null ? null : _readyByOn(washer, windowStart);
+      if (by != null &&
+          by.isBefore(windowEnd) &&
+          !inIt.contains(Appliance.washer.id) &&
+          !inIt.contains(Appliance.dryer.id)) {
+        washedBy = roundToHalfHour(by, up: true);
+        final rest = [
+          for (final a in toRun)
+            if (a.id != Appliance.washer.id) a
+        ];
+        (List<PlannedRun>, Map<String, SkipReason>)? found;
+        var foundKwh = 0.0;
+        for (final order in _orders(rest.take(4).toList())) {
+          for (var t = windowStart;
+              t.isBefore(windowEnd);
+              t = t.add(const Duration(minutes: 30))) {
+            final c = place(t, [...order, ...rest.skip(4)]);
+            final cIds = {for (final r in c.$1) r.appliance.id};
+            if (!cIds.contains(Appliance.dryer.id) || !cIds.containsAll(inIt)) {
+              continue;
+            }
+            final got = covered(c.$1);
+            if (found == null || got > foundKwh + kBetterStartKwh) {
+              found = c;
+              foundKwh = got;
+            }
+          }
+        }
+        if (found != null) {
+          found.$2[Appliance.washer.id] = SkipReason.noRoom;
+          best = found;
         }
       }
     }
@@ -1535,6 +1676,7 @@ DayPlan _buildDayPlan({
           freshBefore: beforeSun,
           windowStart: windowStart,
           whyNot: whyNot,
+          washedBy: washedBy,
           inQuiet: inQuiet,
           sun: sunPower,
           gain: gain);
@@ -1745,6 +1887,7 @@ DayPlan _buildDayPlan({
   required SkipReason? Function(
           Appliance a, DateTime at, List<PlannedRun> placed)
       whyNot,
+  DateTime? washedBy,
   required bool Function(Appliance a, DateTime at) inQuiet,
   required SunPower sun,
   required SunGain gain,
@@ -1772,7 +1915,10 @@ DayPlan _buildDayPlan({
   DateTime? notBefore;
   for (final r in old) {
     final a = r.appliance, at = r.startUtc;
-    if (_waitsForWasher(a, toRun, placed) || _afterWasher(a, at, placed) != at) {
+    if (washedBy == null
+        ? _waitsForWasher(a, toRun, placed) ||
+            _afterWasher(a, at, placed) != at
+        : a.id == Appliance.dryer.id && at.isBefore(washedBy)) {
       return null;
     }
     if (!at.isBefore(windowStart) &&
@@ -1943,6 +2089,11 @@ bool debugPlanOrderOnly = false;
 /// zon" is a moment no better than many others.
 const kGreyMinShare = 0.3;
 
+/// The same for an appliance the advice of before named already
+/// ([PlanAnchor.starts]): a bit lower, so a share around the limit does
+/// not come and go with every new forecast.
+const kGreyKeepShare = 0.25;
+
 /// Tests only: no moments on a grey day (L5, group L).
 @visibleForTesting
 bool debugNoGreyRuns = false;
@@ -1959,7 +2110,7 @@ bool debugNoGreyRuns = false;
 /// hours, an own end time, and without anyone at home only what has a
 /// timer. A run is only named when it saves at least [kTooLittleSunKwh]
 /// over an ordinary moment and the sun covers at least [kGreyMinShare] of
-/// it in its measured shape; [greyShares] keeps the counted share
+/// it in its measured shape ([kGreyKeepShare] when named before); [greyShares] keeps the counted share
 /// ([countedSunShare]) every channel shows. Null when none is.
 ({List<PlannedRun> runs, Map<String, double> shares})? greyRunsOf({
   required List<WeatherStep> steps,
@@ -1986,70 +2137,229 @@ bool debugNoGreyRuns = false;
   final from = placeDateUtc(day.year, day.month, day.day, kOrdinaryFromHour);
   final until =
       placeDateUtc(day.year, day.month, day.day, kOrdinaryUntilHour);
-  final runs = <PlannedRun>[];
-  final shares = <String, double>{};
-  for (final a in toRun) {
-    if (_waitsForWasher(a, toRun, runs)) continue;
-    final kwh = planRunKwh(a);
-    if (!(kwh > 0)) continue;
-    final slack = _timerSlack(a);
-    // The share of [a] from [t] the sun covers, or null when [t] is no
-    // start for it.
-    double? shareAt(DateTime t) {
-      if (t.isBefore(from) || !t.isBefore(until)) return null;
-      if (runTouchesQuiet(quiet, a, t) || _pastReadyBy(a, t)) return null;
-      if (_afterWasher(a, t, runs) != t) return null;
-      final end = _nextStart(PlannedRun(appliance: a, startUtc: t));
-      if (runs.any((r) => t.isBefore(_nextStart(r)) && r.startUtc.isBefore(end))) {
-        return null;
+  // The moments one after the other; with [laundryBy] the wash is done by
+  // then. `kwh`: what they get from the sun more than an ordinary moment.
+  ({List<PlannedRun> runs, Map<String, double> shares, double kwh}) moments(
+      [DateTime? laundryBy]) {
+    final runs = <PlannedRun>[];
+    final shares = <String, double>{};
+    var total = 0.0;
+    for (final a in toRun) {
+      if (_waitsForWasher(a, toRun, runs)) continue;
+      final kwh = planRunKwh(a);
+      if (!(kwh > 0)) continue;
+      final slack = _timerSlack(a);
+      // The share of [a] from [t] the sun covers, or null when [t] is no
+      // start for it.
+      double? shareAt(DateTime t) {
+        if (t.isBefore(from) || !t.isBefore(until)) return null;
+        if (runTouchesQuiet(quiet, a, t) || _pastReadyBy(a, t)) return null;
+        if (_afterWasher(a, t, runs) != t) return null;
+        if (laundryBy != null &&
+            a.id == Appliance.washer.id &&
+            washerDoneAt(PlannedRun(appliance: a, startUtc: t))
+                .isAfter(laundryBy)) {
+          return null;
+        }
+        final end = _nextStart(PlannedRun(appliance: a, startUtc: t));
+        if (runs.any((r) => t.isBefore(_nextStart(r)) && r.startUtc.isBefore(end))) {
+          return null;
+        }
+        final before = [
+          for (final r in runs)
+            if (r.startUtc.isBefore(t)) r
+        ];
+        var share = sunShareAfter(a, t, sun, before, refit: true);
+        if (slack > Duration.zero) {
+          share = min(
+              share, sunShareAfter(a, t.add(slack), sun, before, refit: true));
+        }
+        return share;
+      }
+
+      DateTime? bestAt;
+      var bestShare = 0.0;
+      for (var t = from; t.isBefore(until); t = t.add(const Duration(minutes: 30))) {
+        final share = shareAt(t);
+        if (share != null && share > bestShare + kBetterStartKwh / kwh) {
+          bestShare = share;
+          bestAt = t;
+        }
+      }
+      if (bestAt == null) continue;
+      // Ronde 6, groep AC (V13): the moment named before stays while the
+      // sun covers it nearly as well ([stickyMarginKwh]).
+      if (keep[a.id] case final k? when k != bestAt) {
+        final share = shareAt(k);
+        if (share != null &&
+            share * kwh >= bestShare * kwh - stickyMarginKwh(bestShare * kwh)) {
+          bestShare = share;
+          bestAt = k;
+        }
       }
       final before = [
         for (final r in runs)
-          if (r.startUtc.isBefore(t)) r
+          if (r.startUtc.isBefore(bestAt)) r
       ];
-      var share = sunShareAfter(a, t, sun, before, refit: true);
-      if (slack > Duration.zero) {
-        share = min(
-            share, sunShareAfter(a, t.add(slack), sun, before, refit: true));
+      final saved = gain.savedKwh(a.id, bestAt, before: before);
+      if (saved < kTooLittleSunKwh) continue;
+      if (bestShare <
+          (keep.containsKey(a.id) ? kGreyKeepShare : kGreyMinShare)) {
+        continue;
       }
-      return share;
+      final counted = countedSunShare(gain, a, bestAt, before);
+      runs.add(PlannedRun(appliance: a, startUtc: bestAt));
+      shares[a.id] = counted;
+      total += saved;
     }
-
-    DateTime? bestAt;
-    var bestShare = 0.0;
-    for (var t = from; t.isBefore(until); t = t.add(const Duration(minutes: 30))) {
-      final share = shareAt(t);
-      if (share != null && share > bestShare + kBetterStartKwh / kwh) {
-        bestShare = share;
-        bestAt = t;
-      }
-    }
-    if (bestAt == null) continue;
-    // Ronde 6, groep AC (V13): the moment named before stays while the
-    // sun covers it nearly as well ([stickyMarginKwh]).
-    if (keep[a.id] case final k? when k != bestAt) {
-      final share = shareAt(k);
-      if (share != null &&
-          share * kwh >= bestShare * kwh - stickyMarginKwh(bestShare * kwh)) {
-        bestShare = share;
-        bestAt = k;
-      }
-    }
-    final before = [
-      for (final r in runs)
-        if (r.startUtc.isBefore(bestAt)) r
-    ];
-    if (gain.savedKwh(a.id, bestAt, before: before) < kTooLittleSunKwh) {
-      continue;
-    }
-    if (bestShare < kGreyMinShare) continue;
-    final counted = countedSunShare(gain, a, bestAt, before);
-    runs.add(PlannedRun(appliance: a, startUtc: bestAt));
-    shares[a.id] = counted;
+    return (runs: runs, shares: shares, kwh: total);
   }
+
+  var best = moments();
+  // The wash took the best hour and left none for the dryer, which uses
+  // about three times as much: washing earlier, so that it can dry in that
+  // hour, wins when it gives clearly more.
+  bool dries(List<PlannedRun> l) =>
+      l.any((r) => r.appliance.id == Appliance.dryer.id);
+  if (best.runs.any((r) => r.appliance.id == Appliance.washer.id) &&
+      toRun.any((a) => a.id == Appliance.dryer.id) &&
+      !dries(best.runs)) {
+    final wash = best.runs
+        .firstWhere((r) => r.appliance.id == Appliance.washer.id)
+        .startUtc;
+    // As the advice of before, unless the plain moments are clearly better.
+    var most = best.kwh +
+        (keep.containsKey(Appliance.dryer.id) ? -1 : 1) * kTooLittleSunKwh;
+    for (var k = 0; k <= 6; k++) {
+      final c = moments(wash.add(Duration(minutes: 30 * k)));
+      if (dries(c.runs) &&
+          c.runs.length > best.runs.length &&
+          c.kwh > most) {
+        best = c;
+        most = c.kwh;
+      }
+    }
+  }
+  final runs = best.runs;
   if (runs.isEmpty) return null;
   runs.sort((x, y) => x.startUtc.compareTo(y.startUtc));
-  return (runs: runs, shares: shares);
+  return (runs: runs, shares: best.shares);
+}
+
+/// How long wet laundry may wait between the end of the washing machine
+/// and the start of the dryer. Product decision of 27 November 2026, on
+/// the developer's advice: wet laundry in a closed drum starts to smell
+/// within hours.
+const kMaxWetLaundryWait = Duration(hours: 3);
+
+/// How much more own sun the day's runs must get before one of them leaves
+/// its place right after the run before it ([_spread]): the least the app
+/// can show ([kTooLittleSunKwh]), so nobody walks to a machine at another
+/// time for a difference the app calls nothing.
+const kSpreadMinKwh = kTooLittleSunKwh;
+
+/// The runs of a plan one after the other ([runs]), each moved to the half
+/// hour in the window where the sun covers the runs best, or changed places
+/// with the next one, as long as one move at a time gains at least [kSpreadMinKwh]: past a cloudy hour, or
+/// to a stronger afternoon. Every run is kept and passes the same checks
+/// at its new start ([whyNot]); no two heat together ([_nextStart]) and
+/// the dryer stays after the washing machine. A run before the window
+/// keeps its place, and an own appliance never passes a machine that the
+/// plan put before it.
+List<PlannedRun> _spread(
+  List<PlannedRun> runs, {
+  required DateTime windowStart,
+  required DateTime windowEnd,
+  required SkipReason? Function(
+          Appliance a, DateTime at, List<PlannedRun> placed)
+      whyNot,
+  required double Function(List<PlannedRun> runs) covered,
+}) {
+  if (runs.isEmpty) return runs;
+  bool fits(List<PlannedRun> l) {
+    for (final (i, r) in l.indexed) {
+      if (i > 0 && r.startUtc.isBefore(_nextStart(l[i - 1]))) return false;
+      final placed = l.sublist(0, i);
+      if (_waitsForWasher(r.appliance, [for (final x in l) x.appliance],
+              placed) ||
+          _afterWasher(r.appliance, r.startUtc, placed) != r.startUtc) {
+        return false;
+      }
+      if (!r.startUtc.isBefore(windowStart) &&
+          whyNot(r.appliance, r.startUtc, placed) != null) {
+        return false;
+      }
+    }
+    return !_wetTooLong(l);
+  }
+
+  // The own appliances with a built-in machine later than them.
+  int passed(List<PlannedRun> l) => [
+        for (final (i, r) in l.indexed)
+          if (_isOwn(r.appliance) == 1)
+            l.skip(i + 1).where((x) => _isOwn(x.appliance) == 0).length
+      ].fold(0, (a, n) => a + n);
+
+  var now = [...runs]..sort((a, b) => a.startUtc.compareTo(b.startUtc));
+  final ownFirst = passed(now);
+  var got = covered(now);
+  for (var pass = 0; pass < runs.length; pass++) {
+    List<PlannedRun>? better;
+    var most = got + kSpreadMinKwh;
+    void tryIt(List<PlannedRun> l) {
+      if (passed(l) > ownFirst || !fits(l)) return;
+      final kwh = covered(l);
+      if (kwh > most) {
+        most = kwh;
+        better = l;
+      }
+    }
+
+    for (final r in now) {
+      if (r.startUtc.isBefore(windowStart)) continue;
+      for (var t = windowStart;
+          t.isBefore(windowEnd);
+          t = t.add(const Duration(minutes: 30))) {
+        if (t.isAtSameMomentAs(r.startUtc)) continue;
+        final l = [
+          for (final x in now)
+            identical(x, r) ? PlannedRun(appliance: r.appliance, startUtc: t) : x
+        ]..sort((a, b) => a.startUtc.compareTo(b.startUtc));
+        tryIt(l);
+      }
+    }
+    // Or two runs in a row the other way round.
+    for (var i = 0; i + 1 < now.length; i++) {
+      final a = now[i], b = now[i + 1];
+      if (a.startUtc.isBefore(windowStart)) continue;
+      final first = PlannedRun(appliance: b.appliance, startUtc: a.startUtc);
+      var next = _nextStart(first);
+      if (next.isBefore(b.startUtc)) next = b.startUtc;
+      if (!next.isBefore(windowEnd)) continue;
+      tryIt([
+        ...now.take(i),
+        first,
+        PlannedRun(appliance: a.appliance, startUtc: next),
+        ...now.skip(i + 2),
+      ]);
+    }
+    if (better == null) break;
+    now = better!;
+    got = most;
+  }
+  return now;
+}
+
+/// Whether the dryer of [runs] starts more than [kMaxWetLaundryWait] after
+/// their washing machine is done.
+bool _wetTooLong(List<PlannedRun> runs) {
+  final wash =
+      runs.where((r) => r.appliance.id == Appliance.washer.id).firstOrNull;
+  final dry =
+      runs.where((r) => r.appliance.id == Appliance.dryer.id).firstOrNull;
+  return wash != null &&
+      dry != null &&
+      dry.startUtc.isAfter(washerDoneAt(wash).add(kMaxWetLaundryWait));
 }
 
 /// Tests only: no wash before the window for the dryer (L6, group L).
@@ -2160,15 +2470,22 @@ const kTooLittleSunKwh = 0.05;
 /// timer's step) after its own end time ([Appliance.readyBy]) on the
 /// town's clock of the day it starts.
 bool _pastReadyBy(Appliance a, DateTime at) {
+  final deadline = _readyByOn(a, at);
+  if (deadline == null) return false;
+  return at.add(a.programDuration + _timerSlack(a)).isAfter(deadline);
+}
+
+/// The moment on the town's day of [at] a run of [a] must be done by, or
+/// null without an own end time.
+DateTime? _readyByOn(Appliance a, DateTime at) {
   final by = a.readyBy;
-  if (!readyByEnabled || by == null) return false;
+  if (!readyByEnabled || by == null) return null;
   final w = placeFields(at);
   // 00:00 from the time picker means "before midnight": the end of the
   // day the run starts, not its start (tester gamma, 30 Nov 2026).
-  final deadline = by.inMinutes <= 0
+  return by.inMinutes <= 0
       ? placeDateUtc(w.year, w.month, w.day + 1)
       : placeDateUtc(w.year, w.month, w.day, by.inHours, by.inMinutes % 60);
-  return at.add(a.programDuration + _timerSlack(a)).isAfter(deadline);
 }
 
 /// [_pastReadyBy] for the home battery's moved runs (core/battery.dart).

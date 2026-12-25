@@ -24,7 +24,7 @@ import '../../feedback/error_log.dart';
 import '../../feedback/review_ask.dart' show markReviewAfterEarnedBack;
 import '../../feedback/system.dart';
 import '../../l10n/strings.dart';
-import '../icon_scale.dart' show shareIcon;
+import '../icon_scale.dart' show scaledIconSize, shareIcon;
 import '../month_share.dart' show storeLine;
 import '../savings_screen.dart';
 import '../theme.dart';
@@ -353,7 +353,8 @@ class _EarnedBackCardState extends State<EarnedBackCard> {
           children: [
             Row(children: [
               AppIcon(Icons.savings_outlined,
-                  size: 20, color: SunColors.of(context).sunText),
+                  size: scaledIconSize(context, 20),
+                  color: SunColors.of(context).sunText),
               const SizedBox(width: 8),
               Expanded(
                 child: SectionHeading(child: Text(S.terugverdiendTitel,

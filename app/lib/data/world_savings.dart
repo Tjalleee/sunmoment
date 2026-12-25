@@ -189,9 +189,9 @@ LegacyRule? worldLegacyRuleFor(String? cc, String? adm,
 /// (data/world_regions.dart), or null where the app has no regions.
 ///
 /// Location facts (5 December 2026): [area], a village's GeoNames
-/// admin-1 name ([Place.area]), gives the state in India, Malaysia and
-/// the United Arab Emirates (data/world_areas.dart), after the town
-/// table and the state suffix.
+/// admin-1 name ([Place.area]), gives the state in India, Malaysia, the
+/// United Arab Emirates and Brazil (data/world_areas.dart), after the
+/// town table and the state suffix.
 String? worldRegionOf(String? cc, String? name, [String? area]) {
   if (cc == null || name == null) return null;
   final byName = _regionByName ??= {

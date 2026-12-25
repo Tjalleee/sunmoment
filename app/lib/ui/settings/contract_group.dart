@@ -360,6 +360,9 @@ class ContractGroup extends SettingsGroup {
     final old = ownHere;
     final nets = netMetering ?? old?.netMetering ?? false;
     final change = s.priceChange;
+    // Typed again: the planned price of before is back, in view below.
+    final dropped = host.droppedPriceChange;
+    var back = false;
     setState(() {
       s.ownTariff = tariffFromFields(priceCtrl.text, exportCtrl.text, cur,
           netMetering: nets,
@@ -375,9 +378,24 @@ class ContractGroup extends SettingsGroup {
       // price of earlier years.
       if (s.ownTariff == null && !(s.priceChange?.done ?? false)) {
         s.planPriceChange(null);
+        host.droppedPriceChange = change;
+      } else if (dropped != null &&
+          s.ownTariff?.price != null &&
+          !identical(s.priceChange, dropped)) {
+        if (s.ownTariff!.currency == dropped.currency &&
+            (s.priceChange?.done ?? true)) {
+          s.planPriceChange(dropped);
+          back = true;
+        }
+        host.droppedPriceChange = null;
       }
     });
     save();
+    if (back) {
+      // Its "Ongedaan maken" has nothing left to undo.
+      hideSettingsUndo();
+      return;
+    }
     // 9.3: a field empty for a moment while typing must not lose the
     // planned price for good: it can be undone, as "Weghalen".
     if (change != null && !identical(s.priceChange, change)) {
@@ -502,6 +520,7 @@ class ContractGroup extends SettingsGroup {
             pending: pending,
             onChanged: (c) {
               final before = s.priceChange;
+              host.droppedPriceChange = null;
               setState(() => s.planPriceChange(c));
               save();
               // Fixer 21 (review r48): "Weghalen" can be undone, as a
@@ -588,8 +607,8 @@ class ContractGroup extends SettingsGroup {
           SunSwitchTile(
             key: const ValueKey('tarief_saldeer'),
             contentPadding: EdgeInsets.zero,
-            title: Text(S.tariefSaldeerVraag),
-            subtitle: Text(S.tariefSaldeerUitleg),
+            title: WholeWords(child: Text(S.tariefSaldeerVraag)),
+            subtitle: WholeWords(child: Text(S.tariefSaldeerUitleg)),
             // a25fix6 (e2e-3): where everyone nets, "Klopt" is this
             // answer too ([Settings.nettingQuiet]); both change together.
             value: (own?.netMetering ?? false) || s.nettingQuiet,
@@ -642,6 +661,7 @@ class ContractGroup extends SettingsGroup {
                 priceCtrl.clear();
                 exportCtrl.clear();
                 costCtrl.clear();
+                host.droppedPriceChange = null;
                 setState(() {
                   s.ownTariff = null;
                   // E8 (prijs1): a planned price goes with it.

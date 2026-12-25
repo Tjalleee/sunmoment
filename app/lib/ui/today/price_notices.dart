@@ -5,6 +5,8 @@ import '../../data/prices_reminder.dart' show confirmPrices;
 import '../../data/settings.dart';
 import '../../l10n/strings.dart';
 import '../app_icon.dart';
+import '../content_width.dart' show EndButtons;
+import '../whole_words.dart';
 
 // R6-C (review 6, §7.1 and §7.2): the two price notices of
 // data/price_notices.dart, in the shape of Today's other notices
@@ -78,10 +80,10 @@ class _PriceNoticeState extends State<_PriceNotice> {
                   ? widget.texts
                   : widget.texts.skip(1)) ...[
                 const SizedBox(height: 8),
-                Text(t, style: theme.textTheme.bodyMedium),
+                WholeWords(
+                    child: Text(t, style: theme.textTheme.bodyMedium)),
               ],
-              Wrap(
-                alignment: WrapAlignment.end,
+              EndButtons(
                 children: [
                   TextButton(
                       key: const ValueKey('prijs_melding_begrepen'),

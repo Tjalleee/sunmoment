@@ -16,6 +16,7 @@ import '../../l10n/strings.dart';
 import '../adaptive.dart' show isApple;
 import '../app_icon.dart';
 import '../theme.dart' show growSmooth;
+import '../whole_words.dart';
 import 'settings_group.dart' show showSettingsMessage;
 
 class AutoBackupTile extends StatefulWidget {
@@ -146,8 +147,8 @@ class _AutoBackupTileState extends State<AutoBackupTile> {
         SwitchListTile.adaptive(
           key: const ValueKey('backup_switch'),
           contentPadding: EdgeInsets.zero,
-          title: Text(S.backupTitel),
-          subtitle: Text(S.backupUitleg),
+          title: WholeWords(child: Text(S.backupTitel)),
+          subtitle: WholeWords(child: Text(S.backupUitleg)),
           value: s.on,
           onChanged: _busy || loaded == null ? null : _toggle,
         ),

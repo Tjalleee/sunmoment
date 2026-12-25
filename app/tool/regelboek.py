@@ -131,6 +131,26 @@ FACTS = {
     "export_cap": "exportCap",
     "time_variable_grid_fee": "timeVariableGridFee",
     "export_credit_locked": "exportCreditLocked",
+    # More countries (25 December 2026).
+    "complaint_help": "complaintHelp",
+    "battery_rebate_shrinks": "batteryRebateShrinks",
+    "feed_in_tax_free": "feedInTaxFree",
+    "feed_in_credit_gone": "feedInCreditGone",
+    "feed_in_ten_years": "feedInTenYears",
+    "old_scheme_ten_years": "oldSchemeTenYears",
+    "panel_subsidy": "panelSubsidy",
+    "no_vat": "noVat",
+    "peak_export_rebate": "peakExportRebate",
+    "hourly_feed_in_choice": "hourlyFeedInChoice",
+    "panel_tax_deduction": "panelTaxDeduction",
+    "share_surplus": "shareSurplus",
+    "credits_expire": "creditsExpire",
+    "credits_other_home": "creditsOtherHome",
+    "offset_same_month": "offsetSameMonth",
+    "register_panels": "registerPanels",
+    "feed_in_needs_contract": "feedInNeedsContract",
+    "sell_up_to_half": "sellUpToHalf",
+    "tax_credit_left": "taxCreditLeft",
 }
 
 
@@ -648,6 +668,13 @@ class Book:
             # A fact is a sentence about the law: always its page.
             if not (r.get("source") or {}).get("url"):
                 self.err(tag, "een feit vraagt de officiële pagina (source.url)")
+            # Two facts fill in a word of their sentence; no other has one.
+            if (r.get("fact") == "complaint_help") != bool(r.get("name")):
+                self.err(tag, "name hoort bij complaint_help, en alleen daar")
+            months = r.get("months")
+            if (r.get("fact") == "credits_expire") != (
+                    type(months) is int and months > 0):
+                self.err(tag, "months hoort bij credits_expire, en alleen daar")
         self.check_overlap("facts.json", rules,
                            key=lambda r: (r.get("where"), r.get("fact")))
 
@@ -959,8 +986,11 @@ class Book:
             out.append(f"  QuestionRule({', '.join(parts)}),")
         out.append("];\n\nconst factRules = <FactRule>[")
         for r in k["facts"]:
+            extra = f", name: {q(r['name'])}" if r.get("name") else ""
+            if r.get("months"):
+                extra += f", months: {r['months']}"
             out.append(f"  FactRule({self.meta(r, 'facts')}, {q(r['where'])}, "
-                       f"FactKind.{FACTS[r['fact']]}),")
+                       f"FactKind.{FACTS[r['fact']]}{extra}),")
         out.append("];\n\nconst holidayRules = <HolidayRule>[")
         for r in k["holidays"]:
             days = []

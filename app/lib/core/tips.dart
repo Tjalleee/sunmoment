@@ -14,7 +14,10 @@ enum TipId {
   wash30,
 
   /// Eco 40-60: "gemiddeld 25%" less than cotton at the same temperature
-  /// (Milieu Centraal): 25% of 0.65 kWh = 0.16 kWh (research §4).
+  /// (Milieu Centraal): 25% of 0.65 kWh = 0.16 kWh (research §4). A
+  /// programme European law asks for (Regulation (EU) 2019/2023, from 1
+  /// March 2021; Great Britain, S.I. 2021/745): only in Europe
+  /// ([allTips]' eco4060), machines sold elsewhere need not have it.
   washEco,
 
   /// "Was altijd met een volle trommel" (Milieu Centraal, no figure).
@@ -70,10 +73,11 @@ const _mc = 'Milieu Centraal';
 /// Belgium do not know (review 6, §15.4).
 const dutchTipSource = _mc;
 
-/// [dryerKwh]: one dryer run as the app counts it.
-List<Tip> allTips({required double dryerKwh}) => [
+/// [dryerKwh]: one dryer run as the app counts it. [eco4060]: washing
+/// machines here have the programme "eco 40-60" (Europe).
+List<Tip> allTips({required double dryerKwh, bool eco4060 = true}) => [
       const Tip(TipId.wash30, ApplianceId.washer, _mc, null),
-      const Tip(TipId.washEco, ApplianceId.washer, _mc, 0.16),
+      if (eco4060) const Tip(TipId.washEco, ApplianceId.washer, _mc, 0.16),
       const Tip(TipId.washFull, ApplianceId.washer, _mc, null),
       const Tip(TipId.dishEco, ApplianceId.dishwasher, _mc, 0.22),
       const Tip(TipId.dishFull, ApplianceId.dishwasher, _mc, 0.18),
@@ -151,9 +155,10 @@ Tip? tipFor({
   required TipState state,
   required double dryerKwh,
   bool onlyLineDry = false,
+  bool eco4060 = true,
 }) {
   final tips = [
-    for (final t in allTips(dryerKwh: dryerKwh))
+    for (final t in allTips(dryerKwh: dryerKwh, eco4060: eco4060))
       if (appliances.contains(t.appliance) &&
           !state.never.contains(t.id) &&
           (t.id != TipId.lineDry || sunny) &&

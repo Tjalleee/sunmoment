@@ -198,8 +198,14 @@ Future<bool> wipeSecrets({FlutterSecureStorage? store}) async {
 /// app, so an own key there means this install started before. The logs
 /// ([_notInstallKeys]) do not count: they may be written by this very
 /// start before this check.
+///
+/// main() waits for this before the first screen: at most [limit], so a
+/// phone whose key store does not answer still opens the app (the wipe
+/// itself goes on).
 Future<bool> wipeSecretsOnFreshInstall(
-    {FlutterSecureStorage? store, SharedPreferencesAsync? newer}) async {
+    {FlutterSecureStorage? store,
+    SharedPreferencesAsync? newer,
+    Duration limit = const Duration(seconds: 3)}) async {
   final prefs = await SharedPreferences.getInstance();
   if (prefs.getKeys().any((k) => !keptOnStartOver(k))) return false;
   try {
@@ -215,7 +221,7 @@ Future<bool> wipeSecretsOnFreshInstall(
     // a later start checks again).
     return false;
   }
-  await wipeSecrets(store: store);
+  await wipeSecrets(store: store).timeout(limit, onTimeout: () => false);
   return true;
 }
 

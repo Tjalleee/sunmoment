@@ -28,6 +28,7 @@ import '../icon_scale.dart';
 import '../place_picker.dart';
 import '../setup_fields.dart';
 import '../today/ask_cards.dart' show eveningHelpsWhenAway;
+import '../whole_words.dart';
 import 'settings_group.dart';
 import '../app_icon.dart';
 import '../theme.dart' show SunMotion, kExpandCurve, kExpandDuration;
@@ -86,7 +87,7 @@ class HomeAwayGroup extends SettingsGroup {
             // a25fix5 (home-2): with a week schedule a tap is an answer for
             // every day (it clears the schedule below).
             if (v == s.someoneHome && s.weekHome == null) return;
-            setState(() {
+            _change(() {
               s.someoneHome = v;
               // Away in the daytime: plan the washing to be done when
               // someone comes home (17:00 unless changed).
@@ -94,7 +95,6 @@ class HomeAwayGroup extends SettingsGroup {
               // r4-m1: an answer for every day replaces the week schedule.
               s.weekHome = null;
             });
-            save();
             // As in the setup: away all day, so the heads-up the
             // evening before comes on too (with notifications on).
             // a25fix5 (appliances-4): with a timer that reaches that far
@@ -126,12 +126,9 @@ class HomeAwayGroup extends SettingsGroup {
                   label: Text(clockHour(h)),
                   avatar: ChoiceMark(selected: s.homecomingHour == h),
                   selected: s.homecomingHour == h,
-                  onSelected: (_) {
-                    setState(() => s
-                      ..homecomingHour = h
-                      ..weekHome = null);
-                    save();
-                  },
+                  onSelected: (_) => _change(() => s
+                    ..homecomingHour = h
+                    ..weekHome = null),
                 ),
               ActionChip(
                 key: const ValueKey('thuiskom_ander'),
@@ -143,22 +140,18 @@ class HomeAwayGroup extends SettingsGroup {
                   final h = await _pickOtherHour(
                       S.thuiskomVraag, s.homecomingHour);
                   if (h == null || !mounted) return;
-                  setState(() => s
+                  _change(() => s
                     ..homecomingHour = h
                     ..weekHome = null);
-                  unawaited(save());
                 },
               ),
               ChoiceChip(
                 label: Text(S.thuiskomWisselt),
                 avatar: ChoiceMark(selected: s.homecomingHour == null),
                 selected: s.homecomingHour == null,
-                onSelected: (_) {
-                  setState(() => s
-                    ..homecomingHour = null
-                    ..weekHome = null);
-                  save();
-                },
+                onSelected: (_) => _change(() => s
+                  ..homecomingHour = null
+                  ..weekHome = null),
               ),
             ],
           ),
@@ -204,6 +197,25 @@ class HomeAwayGroup extends SettingsGroup {
         ],
       ],
     );
+  }
+
+  /// One answer for every day, saved. Where it wipes a week filled in day
+  /// by day, "Ongedaan maken" brings that week back.
+  void _change(VoidCallback apply) {
+    final week = s.weekHome;
+    final home = s.someoneHome, hour = s.homecomingHour;
+    setState(apply);
+    // Answered here: Today does not ask it again.
+    s.openAsks.remove(Settings.askHome);
+    unawaited(save());
+    if (week == null || s.weekHome != null) return;
+    settingsChanged(
+        host,
+        S.weekroosterTitel,
+        () => s
+          ..weekHome = week
+          ..someoneHome = home
+          ..homecomingHour = hour);
   }
 
   /// "Overdag niemand thuis · niet 's nachts", or the pause.
@@ -280,7 +292,7 @@ class HomeAwayGroup extends SettingsGroup {
         tilePadding: EdgeInsets.zero,
         childrenPadding: EdgeInsets.zero,
         leading: const AppIcon(Icons.calendar_view_week_outlined),
-        title: Text(S.weekroosterTitel),
+        title: WholeWords(child: Text(S.weekroosterTitel)),
         initiallyExpanded: s.weekHome != null,
         expandedCrossAxisAlignment: CrossAxisAlignment.start,
         children: [
@@ -308,10 +320,7 @@ class HomeAwayGroup extends SettingsGroup {
           if (s.weekHome != null)
             TextButton(
               key: const ValueKey('weekrooster_gelijk'),
-              onPressed: () {
-                setState(() => s.weekHome = null);
-                save();
-              },
+              onPressed: () => _change(() => s.weekHome = null),
               child: Text(S.weekroosterGelijk),
             ),
         ],
@@ -404,6 +413,7 @@ class HomeAwayGroup extends SettingsGroup {
       final week = s.weekHome ?? List.filled(7, s.usualDayHome);
       week[weekday - 1] = choice;
       s.weekHome = week;
+      s.openAsks.remove(Settings.askHome);
     });
     await save();
     // As for "nobody home": a day away gets the heads-up the evening
@@ -479,13 +489,13 @@ class HomeAwayGroup extends SettingsGroup {
       SunSwitchTile(
         key: const ValueKey('stille_uren'),
         contentPadding: EdgeInsets.zero,
-        title: Text(S.stilleUrenTitel),
+        title: WholeWords(child: Text(S.stilleUrenTitel)),
         // r5-a (review 5, §3.6): the car charges at night anyway.
-        subtitle: Text([
-          S.stilleUrenTijden(clock(from), clock(to)),
+        subtitle: WholeWords(child: Text([
+          keepRanges(S.stilleUrenTijden(clock(from), clock(to))),
           S.stilleUrenUitleg,
           if (s.evPhases > 0) S.stilleUrenAuto,
-        ].join(' ')),
+        ].join(' '))),
         value: s.quietHours,
         onChanged: (v) {
           setState(() {
@@ -534,8 +544,9 @@ class HomeAwayGroup extends SettingsGroup {
           key: const ValueKey('stille_uren_2'),
           contentPadding: EdgeInsets.zero,
           title: Text(S.stilleUren2Titel),
-          subtitle: Text(S.stilleUrenTijden(
-              clockHour(s.quiet2FromHour), clockHour(s.quiet2ToHour))),
+          subtitle: WholeWords(
+              child: Text(keepRanges(S.stilleUrenTijden(
+                  clockHour(s.quiet2FromHour), clockHour(s.quiet2ToHour))))),
           value: s.quiet2,
           onChanged: (v) {
             setState(() => s.quiet2 = v);
@@ -667,8 +678,8 @@ class HomeAwayGroup extends SettingsGroup {
       key: const ValueKey('pauze'),
       contentPadding: EdgeInsets.zero,
       leading: big ? null : const AppIcon(Icons.notifications_paused_outlined),
-      title: Text(S.pauzeSamenTitel),
-      subtitle: Text(S.pauzeSamenUitleg),
+      title: WholeWords(child: Text(S.pauzeSamenTitel)),
+      subtitle: WholeWords(child: Text(S.pauzeSamenUitleg)),
       trailing: big ? null : const AppIcon(Icons.chevron_right),
       onTap: _pickPause,
     );

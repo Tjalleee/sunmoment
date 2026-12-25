@@ -405,6 +405,26 @@ class Notifications {
     }
   }
 
+  /// Whether any daily message waits: morning, evening, at the start, "Nu
+  /// goedkoop", or one set days ahead. For "Melding komt niet?" where the
+  /// morning message is not the (only) one.
+  static Future<bool> isDailyScheduled() async {
+    try {
+      await init();
+      final ids = {
+        _morningId,
+        _eveningId,
+        _startNudgeId,
+        _cheapNowId,
+        ...aheadIds,
+      };
+      return (await _plugin.pendingNotificationRequests())
+          .any((p) => ids.contains(p.id));
+    } catch (_) {
+      return false;
+    }
+  }
+
   /// M9 (verbeteringen ronde 3): whether a morning or evening message is
   /// on record as still to come while the phone no longer holds it:
   /// Android takes away every alarm of an app that was stopped by force
@@ -533,10 +553,12 @@ class Notifications {
     final prefs = SharedPreferencesAsync();
     final old = await prefs.getString(_morningAtKey);
     final oldAt = await _readAt(_morningAtKey);
-    if (old != null && oldAt != null && !oldAt.isAfter(utcNow())) {
-      await prefs.setString(_morningSentKey, old);
-    }
-    await prefs.setString(_morningAtKey, at.toUtc().toIso8601String());
+    await onRecord(() async {
+      if (old != null && oldAt != null && !oldAt.isAfter(utcNow())) {
+        await prefs.setString(_morningSentKey, old);
+      }
+      await prefs.setString(_morningAtKey, at.toUtc().toIso8601String());
+    });
     final timeout = _timeoutMs(at, expiresUtc);
     final payload = MessagePayload(
       kind: MessagePayload.morning,
@@ -852,21 +874,47 @@ class Notifications {
 
   /// Review 11.19.1: a tap on "… aangezet" after the trial: in place of the
   /// message, quietly, one line that says why nothing was noted, without
-  /// buttons. A tap opens the app (no payload: its plain start).
-  static Future<void> showLockedNotice(MessagePayload payload) async {
+  /// buttons. A tap opens the app (kind [MessagePayload.test]).
+  static Future<void> showLockedNotice(MessagePayload payload) =>
+      _showNotice(payload, S.widgetProefVoorbij);
+
+  /// A tap on a button that the phone could not store (storage full): said
+  /// in place of the message, as the app says it on the screen.
+  static Future<void> showNotSavedNotice(MessagePayload payload) =>
+      _showNotice(payload, S.nietBewaard);
+
+  static Future<void> _showNotice(MessagePayload payload, String text) async {
     await init();
     await _ensureChannels();
     final id = _idOf(payload);
     await _forgetShown(id);
-    final title = await withHouseName(S.widgetProefVoorbij);
+    final title = await withHouseName(text);
+    // Over when the message it replaces is (else at midnight): before, it
+    // had no end and stayed until it was swiped away.
+    final nowMs = utcNow().millisecondsSinceEpoch;
+    final until = payload.untilMs != null && payload.untilMs! > nowMs
+        ? payload.untilMs!
+        : nowMs +
+            _untilMidnight(tz.TZDateTime.from(utcNow(), tz.local))
+                .inMilliseconds;
     await _plugin.show(
       id: id,
       title: title,
       body: '',
+      // Kind test: a tap only opens the app; iOS reads the end from it
+      // ([clearExpired]).
+      payload: MessagePayload(
+        kind: MessagePayload.test,
+        day: payload.day,
+        runs: const [],
+        title: title,
+        body: '',
+        untilMs: until,
+      ).encode(),
       notificationDetails: NotificationDetails(
         android: _ios
             ? null
-            : _morningDetails('', null, const [], quiet: true),
+            : _morningDetails('', until - nowMs, const [], quiet: true),
         iOS: _ios
             ? const DarwinNotificationDetails(
                 presentSound: false,
@@ -910,7 +958,8 @@ class Notifications {
         phoneNightAbroad(at)) {
       return false;
     }
-    await SharedPreferencesAsync().setString(_startNudgeArgsKey, args);
+    await onRecord(() =>
+        SharedPreferencesAsync().setString(_startNudgeArgsKey, args));
     final timeout = _timeoutMs(at, expiresUtc);
     final payload = MessagePayload(
       kind: MessagePayload.startNudge,
@@ -968,6 +1017,9 @@ class Notifications {
       if (p == null || !p.runs.contains(forRun)) return;
     }
     await _plugin.cancel(id: _startNudgeId);
+    // One that still waited never comes: without this its record read as
+    // "came" later that day, and a next run got no start message.
+    await forgetFutureRecord(startNudgeAtKey);
   }
 
   static const _startNudgeArgsKey = 'start_nudge_args_v1';
@@ -990,7 +1042,7 @@ class Notifications {
     if (!at.isAfter(utcNow())) return false;
     final pending = await _plugin.pendingNotificationRequests();
     if (pending.any((p) => p.id == _startNudgeId)) return false;
-    return scheduleStartNudge(
+    final planned = await scheduleStartNudge(
         title: a['title'] as String,
         body: a['body'] as String,
         atUtc: at,
@@ -999,6 +1051,12 @@ class Notifications {
             ? null
             : DateTime.fromMillisecondsSinceEpoch(a['exp'] as int,
                 isUtc: true));
+    // On record again too, as when it was first planned.
+    if (planned) {
+      await SharedPreferencesAsync().setString(startNudgeAtKey,
+          '${dayKey(placeTime(at))}|${at.toIso8601String()}');
+    }
+    return planned;
   }
 
   /// The waiting start-moment message's appliance, or null.
@@ -1195,7 +1253,7 @@ class Notifications {
     final prefs = SharedPreferencesAsync();
     final at = await _readAt(_morningAtKey);
     if (at != null && at.isAfter(utcNow())) {
-      await prefs.remove(_morningAtKey);
+      await onRecord(() => prefs.remove(_morningAtKey));
     }
   }
 
@@ -1310,12 +1368,15 @@ class Notifications {
   /// With [day] (a local date) it goes out on that day only, as the morning
   /// message does. Returns whether a message was planned (review 64: not
   /// when [day]'s time has passed, nor in the phone's night abroad).
+  /// With [aboutTonight] it is about the night that follows ("Vannacht
+  /// goedkoop"), which is in the plan of the day it goes out on.
   static Future<bool> scheduleEvening({
     required String title,
     required String body,
     int hour = 21,
     int minute = 0,
     DateTime? day,
+    bool aboutTonight = false,
   }) async {
     await init();
     // Review 5, §4.6 (r5-c): with several houses, which one.
@@ -1341,16 +1402,20 @@ class Notifications {
     final prefs = SharedPreferencesAsync();
     final old = await prefs.getString(_eveningAtKey);
     final oldAt = await _readAt(_eveningAtKey);
-    if (old != null && oldAt != null && !oldAt.isAfter(utcNow())) {
-      await prefs.setString(_eveningSentKey, old);
-    }
-    await prefs.setString(_eveningAtKey, at.toUtc().toIso8601String());
+    await onRecord(() async {
+      if (old != null && oldAt != null && !oldAt.isAfter(utcNow())) {
+        await prefs.setString(_eveningSentKey, old);
+      }
+      await prefs.setString(_eveningAtKey, at.toUtc().toIso8601String());
+    });
     final untilMs =
         at.millisecondsSinceEpoch + _untilMidnight(at).inMilliseconds;
-    // A tap opens the app on tomorrow, the day it is about.
+    // A tap opens the app on the day it is about: tomorrow, or today for
+    // the coming night ([aboutTonight]).
     final payload = MessagePayload(
             kind: MessagePayload.evening,
-            day: dayKey(DateTime(at.year, at.month, at.day + 1)),
+            day: dayKey(DateTime(
+                at.year, at.month, at.day + (aboutTonight ? 0 : 1))),
             // Gone at the town's midnight; iOS: [clearExpired]. Update 2
             // (u2msg, D4): title and text kept, so a cancel of tomorrow's
             // can put tonight's back ([_cancelWaiting]).
@@ -1795,7 +1860,7 @@ class Notifications {
     final prefs = SharedPreferencesAsync();
     final at = await _readAt(_eveningAtKey);
     if (at != null && at.isAfter(utcNow())) {
-      await prefs.remove(_eveningAtKey);
+      await onRecord(() => prefs.remove(_eveningAtKey));
     }
   }
 
@@ -1841,7 +1906,8 @@ class Notifications {
         phoneNightAbroad(at)) {
       return false;
     }
-    await SharedPreferencesAsync().setString(_weeklyForKey, dayKey(atLocal));
+    await onRecord(() =>
+        SharedPreferencesAsync().setString(_weeklyForKey, dayKey(atLocal)));
     // Fixer 25 (r63): iOS has no timeoutAfter; with its end in a
     // payload [clearExpired] takes it away there too. Kind [test]: a tap
     // only opens the app, as it did without a payload.
@@ -1894,6 +1960,39 @@ class Notifications {
     await init();
     await _plugin.cancel(id: _weekId);
     await SharedPreferencesAsync().remove(_weeklyForKey);
+  }
+
+  /// As [withdrawMorning], for the Sunday message: only a waiting one,
+  /// and then its record too.
+  static Future<void> withdrawWeekly() async {
+    if (!await _waits(_weekId)) return;
+    await _cancelWaiting([_weekId]);
+    await SharedPreferencesAsync().remove(_weeklyForKey);
+  }
+
+  /// As [withdrawWeekly], for the month message; true when one waited.
+  static Future<bool> withdrawMonth() async {
+    if (!await _waits(_monthId)) return false;
+    await _cancelWaiting([_monthId]);
+    return true;
+  }
+
+  /// As [withdrawWeekly], for the low-price message.
+  static Future<void> withdrawPriceAlert() async {
+    if (!await _waits(_priceAlertId)) return;
+    await _cancelWaiting([_priceAlertId]);
+    await forgetFutureRecord(priceAlertKey);
+  }
+
+  /// Whether a message waits under [id]; unknown counts as yes.
+  static Future<bool> _waits(int id) async {
+    await init();
+    try {
+      return (await _plugin.pendingNotificationRequests())
+          .any((p) => p.id == id);
+    } catch (_) {
+      return true;
+    }
   }
 
   /// Review 6, §3.6 (R4-A): one message at [atUtc], the moment from
@@ -2075,20 +2174,19 @@ class Notifications {
         phoneNightAbroad(at)) {
       return false;
     }
-    final timeout = _timeoutMs(at, expiresUtc);
+    // Without an end of its own: over at the end of the day, as the others.
+    final timeout =
+        _timeoutMs(at, expiresUtc) ?? _untilMidnight(at).inMilliseconds;
     final payload = MessagePayload(
       kind: MessagePayload.morning,
       day: dayKey(at),
       runs: const [],
       title: title,
       body: body,
-      untilMs:
-          timeout == null ? null : at.millisecondsSinceEpoch + timeout,
+      untilMs: at.millisecondsSinceEpoch + timeout,
     );
     // Fixer 23: as the start message ([clearExpired]).
-    if (payload.untilMs != null) {
-      await _noteUntil(_cheapNowId, at, payload.untilMs!);
-    }
+    await _noteUntil(_cheapNowId, at, payload.untilMs!);
     await _plugin.zonedSchedule(
       id: _cheapNowId,
       title: title,
@@ -2114,6 +2212,8 @@ class Notifications {
   static Future<void> cancelCheapNow() async {
     await init();
     await _plugin.cancel(id: _cheapNowId);
+    // As [cancelStartNudge]: a waiting one never comes.
+    await forgetFutureRecord(cheapNowAtKey);
   }
 
   // FLAGS agent (16 November 2026): two messages behind their own switches
@@ -2147,19 +2247,18 @@ class Notifications {
         phoneNightAbroad(at)) {
       return false;
     }
-    final timeout = _timeoutMs(at, expiresUtc);
+    // Without an end of its own: over at the end of the day, as the others.
+    final timeout =
+        _timeoutMs(at, expiresUtc) ?? _untilMidnight(at).inMilliseconds;
     final payload = MessagePayload(
       kind: MessagePayload.morning,
       day: dayKey(at),
       runs: const [],
       title: title,
       body: body,
-      untilMs:
-          timeout == null ? null : at.millisecondsSinceEpoch + timeout,
+      untilMs: at.millisecondsSinceEpoch + timeout,
     );
-    if (payload.untilMs != null) {
-      await _noteUntil(_priceAlertId, at, payload.untilMs!);
-    }
+    await _noteUntil(_priceAlertId, at, payload.untilMs!);
     await _plugin.zonedSchedule(
       id: _priceAlertId,
       title: title,
@@ -2185,6 +2284,7 @@ class Notifications {
   static Future<void> cancelPriceAlert() async {
     await init();
     await _plugin.cancel(id: _priceAlertId);
+    await forgetFutureRecord(priceAlertKey);
   }
 
   // BACKLOG-DEVICES (M7, kRunOngoing): "Wasmachine klaar rond 15:00" while

@@ -1,5 +1,5 @@
 [kop] Household
-[tekst] Link the phones in your home. Then the week card counts everyone's appliance runs, and you see what someone else already started. Everything is encrypted; we cannot read it.
+[tekst] Link the phones in your home. Then the week card counts everyone's appliance runs on solar power, and you see what someone else already started. Everything is encrypted; we cannot read it.
 [tekst] Your housemates also get your place, roof, appliances, timers, contract, prices and car, encrypted, so they can take them over. That never happens by itself. They also see the name of this phone.
 [knop] Show my code
 [knop] I have a code

@@ -238,8 +238,98 @@ double acPowerKw(PvSystem system, WeatherStep w, SolarPosition sun) {
   return max(0.0, ac);
 }
 
+/// How many moments of an hour the sun's place is taken at, for the light
+/// of that hour ([meanCosZenith], [acPowerSeries]).
+const _sunMoments = 4;
+
+/// The [_sunMoments] equal parts of the step from [startUtc]: the sun in
+/// the middle of each. A step of a quarter hour or less is one part.
+List<SolarPosition> _sunParts(
+    DateTime startUtc, Duration duration, double latitude, double longitude) {
+  final n = duration.inMinutes > 15 ? _sunMoments : 1;
+  return [
+    for (var i = 0; i < n; i++)
+      solarPosition(
+          startUtc.add(Duration(
+              microseconds: duration.inMicroseconds * (2 * i + 1) ~/ (2 * n))),
+          latitude,
+          longitude),
+  ];
+}
+
+double _cosZ(SolarPosition sun) =>
+    sun.isUp ? cos(sun.zenithDeg * pi / 180.0) : 0.0;
+
+/// The mean over a step of the cosine of the sun's zenith angle, 0 while
+/// the sun is down: what turns direct light on a flat surface (an hour's
+/// mean) into direct light facing the sun, and the other way round. The
+/// sun in the middle of the hour is not enough around sunrise and sunset:
+/// it can be down then, while the hour has sun.
+double meanCosZenith(
+    DateTime startUtc, Duration duration, double latitude, double longitude) {
+  final parts = _sunParts(startUtc, duration, latitude, longitude);
+  return parts.fold(0.0, (a, s) => a + _cosZ(s)) / parts.length;
+}
+
+/// The most direct light the sun can give at [elevationDeg], W/m² facing
+/// the sun: a line just above the highest one-minute values measured up to
+/// 15 degrees at Helsinki and Sodankylä (Finnish Meteorological Institute,
+/// open data, November 2025 to December 2026) and the seven SURFRAD
+/// stations of NOAA (every sixth day of 2025): 290 at 0.5 degrees, 391 at
+/// 1.5, 568 at 4.5, 767 at 8.5, 874 at 12.5; at most 1100. It only stops a
+/// few W/m² on the ground in the hour of sunrise from becoming a beam that
+/// cannot be.
+double maxDirectNormal(double elevationDeg) =>
+    min(1100.0, 300.0 + 60.0 * max(0.0, elevationDeg));
+
+/// Direct light facing the sun and diffuse light of a step, from the
+/// step's mean direct ([direct]) and diffuse ([diffuse]) light on a flat
+/// surface, W/m². What [maxDirectNormal] does not allow counts as diffuse,
+/// so no light is lost.
+///
+/// Until 25 December 2026 all direct light with the sun below 5 degrees
+/// counted as diffuse. A panel that stands up catches that light far
+/// better than the ground does: measured light at Helsinki and Sodankylä
+/// (November to February) gave a south roof of 45 degrees 9% and 30% more
+/// than the model then said; now it is within 2% there.
+({double dni, double dhi}) directFromFlat(double direct, double diffuse,
+    DateTime startUtc, Duration duration, double latitude, double longitude) {
+  if (direct <= 0) return (dni: 0, dhi: diffuse);
+  final cosZ = meanCosZenith(startUtc, duration, latitude, longitude);
+  if (cosZ <= 0.003) return (dni: 0, dhi: diffuse + direct);
+  final elevation = asin(cosZ.clamp(0.0, 1.0)) * 180 / pi;
+  final dni = min(direct / cosZ, maxDirectNormal(elevation));
+  return (dni: dni, dhi: diffuse + direct - dni * cosZ);
+}
+
+/// How the direct light grows with the sun's height within an hour (only
+/// the ratio between moments counts): Meinel & Meinel (1976), 0.7 to the
+/// power of the air mass^0.678, with the air mass of Kasten & Young (1989).
+double _beamShape(SolarPosition sun) =>
+    sun.isUp ? _clearBeam(sun.zenithDeg) : 0;
+
+double _clearBeam(double zenithDeg) {
+  final airMass = 1 /
+      (cos(zenithDeg * pi / 180) +
+          0.50572 * pow(96.07995 - zenithDeg, -1.6364));
+  return pow(0.7, pow(airMass, 0.678)).toDouble();
+}
+
+/// Direct light facing the sun under a clear sky, W/m², with the sun at
+/// [cosZenith] (above 0): Meinel & Meinel (1976), as [_beamShape].
+double clearBeamNormal(double cosZenith) =>
+    1361.0 *
+    _clearBeam(acos(cosZenith.clamp(0.0, 1.0)) * 180 / pi);
+
 /// Expected AC power per weather step for a day, in kW.
 /// [latitude]/[longitude] are the (rounded) location of the roof.
+///
+/// A step's light is a mean over the step; the sun moves 15 degrees in an
+/// hour. So the panels' angle is taken at [_sunMoments] moments, with the
+/// step's light spread over them: the diffuse light over the time the sun
+/// is up, the direct light by [_beamShape]. Against one-minute
+/// measurements of SURFRAD (427 days of 2025) the hours of an east or west
+/// facade were 5% and 6% off with one moment per hour and are 2% off now.
 List<double> acPowerSeries(
   PvSystem system,
   List<WeatherStep> steps,
@@ -247,9 +337,43 @@ List<double> acPowerSeries(
   double longitude,
 ) {
   return [
-    for (final w in steps)
-      acPowerKw(system, w, solarPosition(w.midUtc, latitude, longitude)),
+    for (final w in steps) _stepPowerKw(system, w, latitude, longitude),
   ];
+}
+
+double _stepPowerKw(
+    PvSystem system, WeatherStep w, double latitude, double longitude) {
+  if (w.ghi <= 0 && w.dni <= 0 && w.dhi <= 0) return 0;
+  final sun = _sunParts(w.startUtc, w.duration, latitude, longitude);
+  final n = sun.length;
+  if (n == 1) return acPowerKw(system, w, sun.single);
+  final up = sun.where((s) => s.isUp).length;
+  if (up == 0) return 0;
+  var flat = 0.0, shaped = 0.0;
+  for (final s in sun) {
+    flat += _cosZ(s);
+    shaped += _cosZ(s) * _beamShape(s);
+  }
+  final part = Duration(microseconds: w.duration.inMicroseconds ~/ n);
+  final dhi = w.dhi * n / up;
+  var kw = 0.0;
+  for (var i = 0; i < n; i++) {
+    if (!sun[i].isUp) continue;
+    final dni = shaped <= 0 ? 0.0 : w.dni * _beamShape(sun[i]) * flat / shaped;
+    kw += acPowerKw(
+        system,
+        WeatherStep(
+          startUtc: w.startUtc.add(part * i),
+          duration: part,
+          ghi: dni * _cosZ(sun[i]) + dhi,
+          dni: dni,
+          dhi: dhi,
+          temperatureC: w.temperatureC,
+          windMs: w.windMs,
+        ),
+        sun[i]);
+  }
+  return kw / n;
 }
 
 /// What this model expects of [system] in a typical year at a place, in

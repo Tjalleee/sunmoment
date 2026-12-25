@@ -199,8 +199,9 @@ class AppliancesGroup extends SettingsGroup {
             key: ValueKey('klein_${d.id}'),
             contentPadding: EdgeInsets.zero,
             checkboxScaleFactor: ScaledControl.scaleOf(context),
-            title: Text(S.kleinApparaat(d.id)),
-            subtitle: Text(S.kleinApparaatWatt(d.lowW, d.highW)),
+            title: WholeWords(child: Text(S.kleinApparaat(d.id))),
+            subtitle: WholeWords(
+                child: Text(S.kleinApparaatWatt(d.lowW, d.highW))),
             value: s.smallDevices.contains(d.id),
             onChanged: (v) {
               setState(() => v == true

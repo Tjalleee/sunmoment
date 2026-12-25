@@ -137,6 +137,15 @@ CapacityRule? peakChargeRuleFor(Country c,
   return r != null && r.advice && stackingForms.contains(r.form) ? r : null;
 }
 
+/// European countries by ISO code (outside the ten detailed ones too).
+const europeCodes = {
+  'AD', 'AL', 'AT', 'BA', 'BE', 'BG', 'BY', 'CH', 'CY', 'CZ', 'DE', 'DK',
+  'EE', 'ES', 'FI', 'FO', 'FR', 'GB', 'GI', 'GR', 'HR', 'HU', 'IE', 'IM',
+  'IS', 'IT', 'JE', 'GG', 'LI', 'LT', 'LU', 'LV', 'MC', 'MD', 'ME', 'MK',
+  'MT', 'NL', 'NO', 'PL', 'PT', 'RO', 'RS', 'SE', 'SI', 'SK', 'SM', 'UA',
+  'VA', 'XK', 'TR', 'AX', 'SJ',
+};
+
 /// Countries the app supports. Each researched country is a single-time-zone
 /// country, so it also fixes the roof's time zone for notifications.
 /// [world] covers every other country: its places carry their own country

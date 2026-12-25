@@ -35,6 +35,7 @@ import 'package:sunmoment/data/day_prices.dart';
 import 'package:sunmoment/data/savings.dart' show OwnTariff;
 import 'package:sunmoment/data/settings.dart';
 import 'package:sunmoment/l10n/strings.dart';
+import 'package:sunmoment/ui/whole_words.dart';
 import 'package:sunmoment/ui/household_screen.dart';
 import 'package:sunmoment/ui/paywall.dart';
 import 'package:sunmoment/ui/today.dart';
@@ -343,7 +344,8 @@ void main() {
               expect(t.takeException(), isNull);
               expect(find.byKey(const ValueKey('gratis_daluren')),
                   findsOneWidget);
-              expect(find.text(FreeCheapLine.textOf(s, roofToday())!),
+              expect(find.text(
+                      keepRanges(FreeCheapLine.textOf(s, roofToday())!)),
                   findsOneWidget);
               expect(find.byType(PaywallCard), findsOneWidget);
               // What stays free is said on the card too.

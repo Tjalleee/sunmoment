@@ -70,7 +70,7 @@ class OffGridCard extends StatelessWidget {
             if (isToday && now != null) S.ogNu(outlook.pct(now)),
             if (day != null)
               S.ogAvond(outlook.pct(day.endKwh), isToday: isToday),
-          ].join('  ·  ');
+          ].join('\u00A0·  ');
     final String? status;
     final Color? statusColor;
     if (day == null) {
@@ -111,12 +111,12 @@ class OffGridCard extends StatelessWidget {
           children: [
             Row(children: [
               AppIcon(Icons.battery_charging_full,
-                  size: 20, color: sun.sunText),
+                  size: scaledIconSize(context, 20), color: sun.sunText),
               const SizedBox(width: 8),
               Expanded(
-                child: SectionHeading(child: Text(S.ogKaartTitel,
+                child: SectionHeading(child: WholeWords(child: Text(S.ogKaartTitel,
                     style: theme.textTheme.titleSmall
-                        ?.copyWith(fontWeight: FontWeight.w600))),
+                        ?.copyWith(fontWeight: FontWeight.w600)))),
               ),
               // How the day's battery is counted (design §0b).
               if (day != null)
@@ -341,7 +341,8 @@ class _OffGridDetailsState extends State<_OffGridDetails> {
               turns: _open ? 0.5 : 0,
               duration: motion,
               curve: Curves.easeOutCubic,
-              child: const AppIcon(Icons.expand_more, size: 18)),
+              child: AppIcon(Icons.expand_more,
+                  size: scaledIconSize(context, 18))),
           // 14 Dec 2026: its own name; "Meer details" stood twice, this
           // one and the day's own link right under the card.
           label: Text(S.ogBatterijPerDag),
@@ -464,7 +465,7 @@ class _OffGridDayTile extends StatelessWidget {
                 overflow: TextOverflow.ellipsis,
                 style: small?.copyWith(fontWeight: FontWeight.w600)),
             const SizedBox(height: 2),
-            AppIcon(icon, size: 20, color: color),
+            AppIcon(icon, size: scaledIconSize(context, 20), color: color),
             const SizedBox(height: 2),
             FittedBox(
                 fit: BoxFit.scaleDown,

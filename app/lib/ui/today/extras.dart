@@ -38,6 +38,7 @@ import '../latin_digits.dart';
 import '../app_icon.dart';
 import '../announce.dart';
 import '../modal_motion.dart';
+import '../save_or_say.dart';
 import '../section_heading.dart';
 import '../bar_action.dart';
 
@@ -123,14 +124,14 @@ class ZonweekCard extends StatelessWidget {
               Expanded(
                 // A dot is a day; with more runs than days the title says
                 // both, so the count and the dots agree.
-                child: Text(
+                child: WholeWords(child: Text(
                     w.runs > dayCount
                         ? S.zonweekDagen(w.runs, dayCount, samen: together)
                         : together && w.runs > 0
                             ? S.zonweekSamen(w.runs)
                             : S.zonweek(w.runs),
                     style: theme.textTheme.titleSmall
-                        ?.copyWith(fontWeight: FontWeight.w600)),
+                        ?.copyWith(fontWeight: FontWeight.w600))),
               ),
               if (onOpen != null)
                 AppIcon(Icons.chevron_right,
@@ -163,7 +164,8 @@ class ZonweekCard extends StatelessWidget {
               Row(children: [
                 if (emptyWeek) ...[
                   AppIcon(Icons.wb_sunny,
-                      size: 20, color: _sunIcon(context)),
+                      size: scaledIconSize(context, 20),
+                      color: _sunIcon(context)),
                   const SizedBox(width: 8),
                 ],
                 Flexible(
@@ -571,7 +573,7 @@ Future<void> adjustHabits(BuildContext context, Map<String, Habit> habits,
     builder: (context) => StatefulBuilder(
       builder: (context, setDialog) => AlertDialog(
         scrollable: true,
-        title: Text(S.hoeVaakPerWeek),
+        title: WholeWords(child: Text(S.hoeVaakPerWeek)),
         content: Column(
           mainAxisSize: MainAxisSize.min,
           children: [
@@ -614,8 +616,8 @@ Future<void> adjustHabits(BuildContext context, Map<String, Habit> habits,
       settings.runsPerWeek[h.applianceId] = v;
     }
   }
-  if (!changed) return;
-  await settings.save();
+  if (!changed || !context.mounted) return;
+  await keepOrSay(context, settings, 'today.habits');
   onChanged();
 }
 
@@ -789,7 +791,15 @@ Future<bool> _enterYesterdayYield(BuildContext context, Settings s) async {
   // The forecast learns from it (data/yield_log.dart).
   final today = DateTime(now.year, now.month, now.day);
   final calibrationBefore = s.computedCalibration();
-  if (updateYieldFactor(s, log, today)) await s.save();
+  if (updateYieldFactor(s, log, today)) {
+    try {
+      await s.save();
+    } catch (e) {
+      // The kWh are kept; what the forecast learned from them is worked
+      // out again at the next one.
+      await logError('yield.learn', e, typeOnly: true);
+    }
+  }
   final String said;
   final usableDays = usableYieldDays(log,
       today: today,
@@ -1347,6 +1357,9 @@ class _YesterdayCardState extends State<YesterdayCard> {
                     children: compare),
               ),
             ListTile(
+              // Three lines of text stood 8 from the card's edge, less
+              // than in every other card.
+              minVerticalPadding: 12,
               // P015-5: with large text the sentence gets the room of the
               // decorative icon; the chevron stays (it opens something).
               leading: MediaQuery.textScalerOf(context).scale(1) > 1.3
@@ -1391,7 +1404,19 @@ class _YesterdayCardState extends State<YesterdayCard> {
       WatchdogState.unknown => (
           Icons.shield_outlined,
           c.cloud,
-          S.waakhondUnknown
+          // Group V: how far the count is: days entered that expect too
+          // little (dark, snow) do not count, and nothing said so.
+          status.samples == 0
+              ? S.waakhondUnknown
+              : S.zinnen(S.waakhondUnknown,
+                  S.vWaakhondTeller(status.samples, watchdogMinSamples))
+        ),
+      // Group V: far above the forecast is no healthy roof but an entry
+      // (panels, watts) that does not match it.
+      WatchdogState.healthy when status.ratioPct! >= watchdogHighPct => (
+          Icons.gpp_maybe,
+          c.warn,
+          S.vWaakhondHoog(status.ratioPct!)
         ),
       WatchdogState.healthy => (
           Icons.verified_user,
@@ -1459,6 +1484,16 @@ class _YesterdayCardState extends State<YesterdayCard> {
               const SizedBox(height: 4),
               Text(margin,
                   key: const ValueKey('marge_eigen_dagen'),
+                  style: Theme.of(context).textTheme.bodySmall),
+            ],
+            // Group V: with a feed-in limit the forecast is the roof's, the
+            // meter's yield what the limit let through.
+            if (widget.settings.exportLimitW != null &&
+                (status.state == WatchdogState.slightlyLow ||
+                    status.state == WatchdogState.check)) ...[
+              const SizedBox(height: 4),
+              Text(S.vWaakhondGrens,
+                  key: const ValueKey('waakhond_grens'),
                   style: Theme.of(context).textTheme.bodySmall),
             ],
             // Panels that lag: what to look at, in the help pages.
@@ -1718,7 +1753,7 @@ class _YieldDialogState extends State<_YieldDialog> {
     return AlertDialog(
       // Scrolls above the keyboard, also with large fonts.
       scrollable: true,
-      title: Text(S.voerOpbrengstIn),
+      title: WholeWords(child: Text(S.voerOpbrengstIn)),
       // The question as text, not as the field's label: a label is one
       // line and was cut off.
       content: Column(
@@ -1744,8 +1779,7 @@ class _YieldDialogState extends State<_YieldDialog> {
             decoration: InputDecoration(
                 labelText: S.opbrengstVeld,
                 suffixText: 'kWh',
-                errorText: error,
-                errorMaxLines: 6),
+                errorText: error),
           ),
         ],
       ),

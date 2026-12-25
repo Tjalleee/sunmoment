@@ -5,7 +5,7 @@
 // the plan stays the forecast's.
 library;
 
-import 'dart:math' show min;
+import 'dart:math' show max, min;
 
 import 'package:clock/clock.dart';
 import 'package:flutter/material.dart';
@@ -202,7 +202,7 @@ const kLessSunMinKw = 0.2;
 /// expects [kLessSunMinKw], so it never compared.
 bool lessSunThanExpected(
     LiveReading? r, DateTime nowUtc, double? expectedKw,
-    {double? panelKwp}) {
+    {double? panelKwp, int? exportLimitW}) {
   final pv = r?.pvW;
   final floor = panelKwp == null || panelKwp <= 0
       ? kLessSunMinKw
@@ -217,6 +217,13 @@ bool lessSunThanExpected(
   final soc = r!.batterySocPct;
   final g = r.gridW;
   if (soc != null && soc >= 95 && (g == null || g < 100)) return false;
+  // Group V: the same at the feed-in limit the user filled in (within 10 %
+  // or 100 W of it; the grid not measured: it may be). The limit, not the
+  // panels, is then why there is less.
+  if (exportLimitW != null &&
+      (g == null || g <= max(100 - exportLimitW, -0.9 * exportLimitW))) {
+    return false;
+  }
   return pv / 1000 < 0.3 * expectedKw;
 }
 
@@ -320,7 +327,8 @@ class LiveLine extends StatelessWidget {
         // than expected": one line, not two.
         final less = !fault &&
             lessSunThanExpected(r, now, expectedKw?.call(now),
-                panelKwp: svc.panelKwp);
+                panelKwp: svc.panelKwp,
+                exportLimitW: svc.exportLimitW);
         return Padding(
           padding: const EdgeInsets.only(top: 2),
           child: Column(
@@ -370,13 +378,14 @@ class LiveTroubleWatch {
   /// longer, counted by the readings' own times. A fresh reading without
   /// trouble, or none fresh, starts over.
   bool lasted(LiveReading? r, DateTime nowUtc,
-      {double? expectedKw, double? panelKwp}) {
+      {double? expectedKw, double? panelKwp, int? exportLimitW}) {
     if (r == null || !r.freshAt(nowUtc)) {
       _since = null;
       return false;
     }
     final trouble = r.inverterFault == true ||
-        lessSunThanExpected(r, nowUtc, expectedKw, panelKwp: panelKwp);
+        lessSunThanExpected(r, nowUtc, expectedKw,
+            panelKwp: panelKwp, exportLimitW: exportLimitW);
     if (!trouble) {
       _since = null;
       return false;
@@ -414,7 +423,8 @@ class LiveHeadNote extends StatelessWidget {
       builder: (context, r, _) {
         final now = clock.now().toUtc();
         final show = troubleWatchOf(svc).lasted(r, now,
-            expectedKw: expectedKw?.call(now), panelKwp: svc.panelKwp);
+            expectedKw: expectedKw?.call(now), panelKwp: svc.panelKwp,
+                exportLimitW: svc.exportLimitW);
         if (!show) return const SizedBox.shrink();
         final theme = Theme.of(context);
         return Padding(

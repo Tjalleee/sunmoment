@@ -263,9 +263,10 @@ void main() {
         // The coming days, each with its sun bar and temperature; no
         // "beste" (waiting saves nothing without panels).
         expect(find.byKey(const ValueKey('zon_balk')), findsWidgets);
-        expect(find.byKey(const ValueKey('temp_3')), findsOneWidget);
-        expect(t.widget<Text>(find.byKey(const ValueKey('temp_3'))).data,
-            matches(RegExp(r'^-?\d+°$')));
+        // The wide test letters put the days under each other: the
+        // temperature then ends the line with the word of the day.
+        expect(find.textContaining(RegExp(r' · \u2066-?\d+°\u2069$')),
+            findsAtLeastNWidgets(4));
         expect(find.text(S.besteLabel), findsNothing);
         // One card, not three: no second "Komende dagen".
         expect(find.text(S.komendeDagen), findsNothing);

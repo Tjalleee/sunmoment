@@ -146,6 +146,467 @@
       },
       "review_by": "2027-06-01",
       "note": "\"Export compensation adder : Residential PG&E and SCE customers who apply to interconnect NBT facilities to the grid before the end of 2027 receive slightly higher-than-normal bill credits for exported energy for nine years. (SDG&E customers are excluded because their solar systems generate more bill savings due to SDG&E's higher electric rates).\" (read on cpuc.ca.gov, 5 December 2026). valid_until: the last day to apply; the nine years then run for those who applied. No amount."
+    },
+    {
+      "id": "it-complaint-help",
+      "where": "IT",
+      "fact": "complaint_help",
+      "name": "Servizio Conciliazione",
+      "source": {
+        "official": true,
+        "name": "ARERA, Conciliazione",
+        "url": "https://www.arera.it/consumatori/conciliazione",
+        "checked": "2026-12-25"
+      },
+      "review_by": "2027-06-01",
+      "note": "\"Il Servizio Conciliazione ... è gratuito e si svolge on line\"; \"disponibile anche per i prosumer\". First a complaint to the company."
+    },
+    {
+      "id": "cz-complaint-help",
+      "where": "CZ",
+      "fact": "complaint_help",
+      "name": "ERÚ",
+      "source": {
+        "official": true,
+        "name": "ERÚ, Spor s dodavatelem",
+        "url": "https://eru.gov.cz/spor-s-dodavatelem",
+        "checked": "2026-12-25"
+      },
+      "review_by": "2027-06-01",
+      "note": "\"Podání návrhu na zahájení spotřebitelského sporu nepodléhá zaplacení správního poplatku.\""
+    },
+    {
+      "id": "se-complaint-help",
+      "where": "SE",
+      "fact": "complaint_help",
+      "name": "Energimarknadsbyrån",
+      "source": {
+        "official": true,
+        "name": "Konsumenternas Energimarknadsbyrå",
+        "url": "https://energimarknadsbyran.se/",
+        "checked": "2026-12-25"
+      },
+      "review_by": "2027-06-01",
+      "note": "\"oberoende och kostnadsfri vägledning i frågor som rör el, gas och fjärrvärme\" (guidance, it does not decide)."
+    },
+    {
+      "id": "fi-complaint-help",
+      "where": "FI",
+      "fact": "complaint_help",
+      "name": "Kuluttajariitalautakunta",
+      "source": {
+        "official": true,
+        "name": "Kuluttajariitalautakunta",
+        "url": "https://www.kuluttajariita.fi/en/",
+        "checked": "2026-12-25"
+      },
+      "review_by": "2027-06-01",
+      "note": "\"The Board procedure is free of charge.\" Its decisions are recommendations."
+    },
+    {
+      "id": "au-nsw-complaint-help",
+      "where": "AU-NSW",
+      "fact": "complaint_help",
+      "name": "EWON",
+      "source": {
+        "official": true,
+        "name": "EWON (Energy & Water Ombudsman NSW)",
+        "url": "https://www.ewon.com.au/",
+        "checked": "2026-12-25"
+      },
+      "review_by": "2027-06-01",
+      "note": "\"Our services are free.\""
+    },
+    {
+      "id": "au-vic-complaint-help",
+      "where": "AU-VIC",
+      "fact": "complaint_help",
+      "name": "EWOV",
+      "source": {
+        "official": true,
+        "name": "EWOV (Energy and Water Ombudsman Victoria)",
+        "url": "https://www.ewov.com.au/",
+        "checked": "2026-12-25"
+      },
+      "review_by": "2027-06-01",
+      "note": "\"We’re free for Victorian consumers, and we’re independent and fair.\""
+    },
+    {
+      "id": "au-sa-complaint-help",
+      "where": "AU-SA",
+      "fact": "complaint_help",
+      "name": "EWOSA",
+      "source": {
+        "official": true,
+        "name": "EWOSA (Energy & Water Ombudsman SA)",
+        "url": "https://www.ewosa.com.au/",
+        "checked": "2026-12-25"
+      },
+      "review_by": "2027-06-01",
+      "note": "\"a free, independent, accessible, fair and informal service to consumers\""
+    },
+    {
+      "id": "nz-complaint-help",
+      "where": "NZ",
+      "fact": "complaint_help",
+      "name": "Utilities Disputes",
+      "source": {
+        "official": true,
+        "name": "Utilities Disputes",
+        "url": "https://www.udl.co.nz/",
+        "checked": "2026-12-25"
+      },
+      "review_by": "2027-06-01",
+      "note": "\"Our service is free, independent, and fair.\""
+    },
+    {
+      "id": "au-battery-rebate-shrinks",
+      "where": "AU",
+      "fact": "battery_rebate_shrinks",
+      "valid_until": "2029-12-31",
+      "source": {
+        "official": true,
+        "name": "Clean Energy Regulator",
+        "url": "https://cer.gov.au/news-and-media/media/2026/december/industry-notice-upcoming-changes-to-home-battery-rebate",
+        "checked": "2026-12-25"
+      },
+      "review_by": "2027-04-15",
+      "note": "Notice of 22 December 2026: the STC factor falls on 1 January 2027 and further in 2027; the installation date counts, not the purchase date; the program ends on 31 December 2029. No amount."
+    },
+    {
+      "id": "ie-feed-in-tax-free",
+      "where": "IE",
+      "fact": "feed_in_tax_free",
+      "valid_until": "2028-12-31",
+      "source": {
+        "official": true,
+        "name": "Revenue, eBrief 020/26",
+        "url": "https://www.revenue.ie/en/tax-professionals/ebrief/2026/no-0202026.aspx",
+        "checked": "2026-12-25"
+      },
+      "review_by": "2027-06-01",
+      "note": "Microgeneration of electricity (section 216D TCA): the exemption is extended to 31 December 2028, up to a yearly limit. No amount."
+    },
+    {
+      "id": "se-feed-in-credit-gone",
+      "where": "SE",
+      "fact": "feed_in_credit_gone",
+      "valid_from": "2026-01-01",
+      "source": {
+        "official": true,
+        "name": "Skatteverket, mikroproduktion",
+        "url": "https://www.skatteverket.se/privat/fastigheterochbostad/mikroproduktionavfornybarelprivatbostad.4.12815e4f14a62bc048f41a7.html",
+        "checked": "2026-12-25"
+      },
+      "review_by": "2027-06-01",
+      "note": "\"Du kan inte få någon skattereduktion för el som du levererar efter 2025.\""
+    },
+    {
+      "id": "jp-feed-in-ten-years",
+      "where": "JP",
+      "fact": "feed_in_ten_years",
+      "source": {
+        "official": true,
+        "name": "資源エネルギー庁, FIT買取期間の満了",
+        "url": "https://www.enecho.meti.go.jp/about/special/johoteikyo/taiyoko_manryo.html",
+        "checked": "2026-12-25"
+      },
+      "review_by": "2027-06-01",
+      "note": "Homes: \"買取期間が「10年間」\"; after it self-use or a new contract; without a buyer the grid company takes the surplus for free (無償)."
+    },
+    {
+      "id": "hu-old-scheme-ten-years",
+      "where": "HU",
+      "fact": "old_scheme_ten_years",
+      "source": {
+        "name": "MVM Next, HMKE szaldó elszámolása",
+        "url": "https://www.mvmnext.hu/aram/pages/aloldal.jsp?id=12796453",
+        "checked": "2026-12-25"
+      },
+      "review_by": "2027-06-01",
+      "note": "\"az üzembe helyezés időpontjától ... még nem telt el 10 év\". See old-hu for who has it."
+    },
+    {
+      "id": "hr-old-scheme-ten-years",
+      "where": "HR",
+      "fact": "old_scheme_ten_years",
+      "source": {
+        "name": "HEP Opskrba, samoopskrba",
+        "url": "https://hepi.hep.hr/aktualno/vijesti/kupac-korisnik-postrojenja-za-samoopskrbu/218",
+        "checked": "2026-12-25"
+      },
+      "review_by": "2027-06-01",
+      "note": "\"Pravo obračuna na razliku preuzete i isporučene energije zadržavaju: postojeći korisnici ... narednih deset godina od datuma trajnog pogona\". Law: NN 78/2025, see old-hr."
+    },
+    {
+      "id": "in-panel-subsidy",
+      "where": "IN",
+      "fact": "panel_subsidy",
+      "valid_until": "2027-03-31",
+      "source": {
+        "official": true,
+        "name": "MNRE, PM Surya Ghar guidelines",
+        "url": "https://mnre.gov.in/static/uploads/2025/08/f20f6d61628866e66b612810b49abd78.pdf",
+        "checked": "2026-12-25"
+      },
+      "review_by": "2027-03-31",
+      "note": "\"The implementation period of the scheme shall be till 31st March, 2027.\" No amount."
+    },
+    {
+      "id": "gb-no-vat",
+      "where": "GB",
+      "fact": "no_vat",
+      "valid_until": "2027-03-31",
+      "source": {
+        "official": true,
+        "name": "GOV.UK, VAT Notice 708/6",
+        "url": "https://www.gov.uk/guidance/vat-on-energy-saving-materials-and-heating-equipment-notice-7086",
+        "checked": "2026-12-25"
+      },
+      "review_by": "2027-03-31",
+      "note": "\"A zero rate applies to the installation of certain specified energy-saving materials from 1 May 2023 to 31 March 2027 ... From 1 April 2027 onwards these will revert to the reduced rate of VAT of 5%\"; includes solar panels and batteries (2.19); sold without installing: standard rate."
+    },
+    {
+      "id": "nz-peak-export-rebate",
+      "where": "NZ",
+      "fact": "peak_export_rebate",
+      "valid_from": "2026-04-01",
+      "source": {
+        "official": true,
+        "name": "Electricity Authority, peak export rebates",
+        "url": "https://www.ea.govt.nz/news/press-release/clarification-on-small-business-eligibility-for-peak-export-rebates/",
+        "checked": "2026-12-25"
+      },
+      "review_by": "2027-06-01",
+      "note": "\"from 1 April 2026, electricity distribution businesses will need to pay negative charges (rebates) to households and small businesses supplying power to the network at peak times\""
+    },
+    {
+      "id": "pl-hourly-feed-in-choice",
+      "where": "PL",
+      "fact": "hourly_feed_in_choice",
+      "source": {
+        "name": "PGE, przewodnik prosumenta",
+        "url": "https://www.gkpge.pl/dla-domu/strefa-klienta/przewodnik-prosumenta/pytania-i-odpowiedzi",
+        "checked": "2026-12-25"
+      },
+      "review_by": "2027-06-01",
+      "note": "A statement to the seller moves a home from RCEm to RCE; \"nie ma możliwości powrotu\"; the refund cap is \"20% dla RCEm i 30% dla RCE\". The ministry's page did not open on 25 December 2026."
+    },
+    {
+      "id": "es-panel-tax-deduction",
+      "where": "ES",
+      "fact": "panel_tax_deduction",
+      "valid_until": "2027-06-30",
+      "source": {
+        "official": true,
+        "name": "Agencia Tributaria, novedades 2026 (IRPF)",
+        "url": "https://sede.agenciatributaria.gob.es/Sede/irpf/novedades-impuesto/novedades-normativa-2026/principales-novedades-tributarias-introducidas-real-marzo.html",
+        "checked": "2026-12-25"
+      },
+      "review_by": "2027-06-01",
+      "note": "\"siempre que la instalación se realice y finalice en 2026, y las cantidades sean satisfechas también en 2026\" (Real Decreto-ley 7/2026). valid_until: about the end of the tax return for 2026. No amount."
+    },
+    {
+      "id": "es-share-surplus",
+      "where": "ES",
+      "fact": "share_surplus",
+      "source": {
+        "official": true,
+        "name": "BOE, Real Decreto 244/2019 (consolidado)",
+        "url": "https://www.boe.es/buscar/act.php?id=BOE-A-2019-5089",
+        "checked": "2026-12-25"
+      },
+      "review_by": "2027-06-01",
+      "note": "Collective self-consumption through the grid, \"a una distancia inferior a 5.000 metros\"; art. 4.2 c, surplus shared by a main consumer (Real Decreto 1063/2026)."
+    },
+    {
+      "id": "cz-share-surplus",
+      "where": "CZ",
+      "fact": "share_surplus",
+      "source": {
+        "official": true,
+        "name": "ERÚ, sdílení elektřiny (EDC)",
+        "url": "https://eru.gov.cz/desatero-elektrarny-v-bytovem-dome-aneb-uspesne-pripojeni-sdileni-elektriny",
+        "checked": "2026-12-25"
+      },
+      "review_by": "2027-06-01",
+      "note": "\"Registrujte se u EDC\": the plant, the sharing group and its metering points are registered with the data centre EDC first."
+    },
+    {
+      "id": "br-credits-expire",
+      "where": "BR",
+      "fact": "credits_expire",
+      "months": 60,
+      "source": {
+        "official": true,
+        "name": "Lei 14.300/2022, art. 13",
+        "url": "https://www.planalto.gov.br/ccivil_03/_ato2019-2022/2022/lei/l14300.htm",
+        "checked": "2026-12-25"
+      },
+      "review_by": "2027-06-01",
+      "note": "\"Os créditos de energia elétrica expiram em 60 (sessenta) meses após a data do faturamento em que foram gerados\""
+    },
+    {
+      "id": "mx-credits-expire",
+      "where": "MX",
+      "fact": "credits_expire",
+      "months": 12,
+      "source": {
+        "official": true,
+        "name": "DOF, RES/142/2017 (CRE)",
+        "url": "https://dof.gob.mx/nota_detalle_popup.php?codigo=5474790",
+        "checked": "2026-12-25"
+      },
+      "review_by": "2027-06-01",
+      "note": "Net metering: the credit is used in later bills for at most 12 months; what is left is then settled at the average local marginal price."
+    },
+    {
+      "id": "br-credits-other-home",
+      "where": "BR",
+      "fact": "credits_other_home",
+      "source": {
+        "official": true,
+        "name": "Lei 14.300/2022, art. 12",
+        "url": "https://www.planalto.gov.br/ccivil_03/_ato2019-2022/2022/lei/l14300.htm",
+        "checked": "2026-12-25"
+      },
+      "review_by": "2027-06-01",
+      "note": "\"outras unidades consumidoras do mesmo consumidor-gerador ... atendidas pela mesma concessionária ou permissionária de distribuição\""
+    },
+    {
+      "id": "cl-credits-other-home",
+      "where": "CL",
+      "fact": "credits_other_home",
+      "source": {
+        "official": true,
+        "name": "Ley 21.118, art. 149 ter",
+        "url": "https://www.sec.cl/sitio-web/wp-content/uploads/2020/10/Ley-21118_17-NOV-2018.pdf",
+        "checked": "2026-12-25"
+      },
+      "review_by": "2027-06-01",
+      "note": "\"podrán, a voluntad del cliente, ser descontados de los cargos por suministro eléctrico correspondientes a inmuebles o instalaciones de propiedad del mismo cliente\", with the same distributor."
+    },
+    {
+      "id": "ro-credits-other-home",
+      "where": "RO",
+      "fact": "credits_other_home",
+      "source": {
+        "official": true,
+        "name": "ANRE, reguli noi pentru prosumatori",
+        "url": "https://anre.ro/comunicat-de-presa-anre-aproba-noi-reguli-pentru-prosumatori-compensare-lunara-utilizarea-excedentului-pentru-mai-multe-locuri-de-consum-si-plata-sumelor-restante/",
+        "checked": "2026-12-25"
+      },
+      "review_by": "2027-06-01",
+      "note": "Order 67/2026: the value left can pay the bills of other homes, \"cu condiția ca acestea să fie în portofoliul aceluiași furnizor\"."
+    },
+    {
+      "id": "ro-offset-same-month",
+      "where": "RO",
+      "fact": "offset_same_month",
+      "valid_from": "2026-07-26",
+      "valid_until": "2030-12-31",
+      "source": {
+        "official": true,
+        "name": "ANRE, compensare lunară",
+        "url": "https://anre.ro/comunicat-de-presa-anre-aproba-noi-reguli-pentru-prosumatori-compensare-lunara-utilizarea-excedentului-pentru-mai-multe-locuri-de-consum-si-plata-sumelor-restante/",
+        "checked": "2026-12-25"
+      },
+      "review_by": "2027-06-01",
+      "note": "\"Pentru energia livrată în rețea începând cu 26 iulie 2026, compensarea se realizează lunar\"; the scheme for up to 200 kW ends on 31 December 2030."
+    },
+    {
+      "id": "za-register-panels",
+      "where": "ZA",
+      "fact": "register_panels",
+      "source": {
+        "official": true,
+        "name": "Eskom, 30 September 2026",
+        "url": "https://www.eskom.co.za/eskom-extends-assistance-to-customers-to-register-their-grid-tied-solar-installations-in-the-interests-of-safe-grid-integration-and-customer-value-in-line-with-international-best-practice/",
+        "checked": "2026-12-25"
+      },
+      "review_by": "2027-06-01",
+      "note": "\"The waiver has been extended until further notice\" for systems up to 50 kVA connected directly to Eskom; it \"does not change the underlying regulatory requirement for qualifying grid-connected generation facilities to be registered\". Municipal customers: their municipality."
+    },
+    {
+      "id": "pt-feed-in-needs-contract",
+      "where": "PT",
+      "fact": "feed_in_needs_contract",
+      "source": {
+        "official": true,
+        "name": "ERSE, FAQ do autoconsumo",
+        "url": "https://www.erse.pt/media/441ar2pe/faq-do-regime-de-autoconsumo_v20250513.pdf",
+        "checked": "2026-12-25"
+      },
+      "review_by": "2027-06-01",
+      "note": "Surplus is stored, \"Cedida à rede (gratuitamente)\" or \"Vendida a um comercializador ou agregador\"; to sell: \"Celebrar um contrato de venda da energia excedente\"."
+    },
+    {
+      "id": "vn-sell-up-to-half",
+      "where": "VN",
+      "fact": "sell_up_to_half",
+      "source": {
+        "official": true,
+        "name": "Cổng TTĐT Chính phủ, TP.HCM, 10/9/2026",
+        "url": "https://tphcm.chinhphu.vn/mo-rong-du-dia-ban-dien-thuc-day-dien-mat-troi-mai-nha-101260910163509124.htm",
+        "checked": "2026-12-25"
+      },
+      "review_by": "2027-06-01",
+      "note": "Decree 243/2026/NĐ-CP: \"từ 20% lên tối đa 50%\"; \"Đối với hộ gia đình bán điện dư, không phải đăng ký hộ kinh doanh.\" Until the end of 2030 the parties may agree on more."
+    },
+    {
+      "id": "us-tax-credit-left",
+      "where": "US",
+      "fact": "tax_credit_left",
+      "valid_from": "2026-01-01",
+      "source": {
+        "official": true,
+        "name": "IRS, Residential Clean Energy Credit",
+        "url": "https://www.irs.gov/credits-deductions/residential-clean-energy-credit",
+        "checked": "2026-12-25"
+      },
+      "review_by": "2027-06-01",
+      "note": "\"not available for any property placed in service after December 31, 2025\"; \"You can carry forward any excess unused credit\"."
+    },
+    {
+      "id": "pl-time-varying-offer",
+      "where": "PL",
+      "fact": "time_varying_offer",
+      "valid_from": "2024-08-24",
+      "source": {
+        "official": true,
+        "name": "URE, ceny dynamiczne",
+        "url": "https://www.ure.gov.pl/pl/urzad/informacje-ogolne/aktualnosci/13308,Juz-ponad-48-tys-gospodarstw-domowych-korzysta-z-umow-z-cenami-dynamicznymi.html",
+        "checked": "2026-12-25"
+      },
+      "review_by": "2027-06-01",
+      "note": "Since 24 August 2024 sellers with at least 200,000 customers must offer a contract with dynamic prices; a remotely read meter is needed."
+    },
+    {
+      "id": "se-time-varying-offer",
+      "where": "SE",
+      "fact": "time_varying_offer",
+      "source": {
+        "official": true,
+        "name": "Energimarknadsinspektionen",
+        "url": "https://ei.se/bransch/ellagens-kundnara-bestammelser/kundnara-bestammelser---elhandelsforetag/skyldighet-att-erbjuda-avtal",
+        "checked": "2026-12-25"
+      },
+      "review_by": "2027-06-01",
+      "note": "\"Ett elhandelsföretag som har leveransavtal med fler än 200 000 elanvändare ska kunna erbjuda avtal med dynamiska elpriser\""
+    },
+    {
+      "id": "fi-time-varying-offer",
+      "where": "FI",
+      "fact": "time_varying_offer",
+      "valid_from": "2023-06-01",
+      "source": {
+        "official": true,
+        "name": "Finlex, sähkömarkkinalaki 68 a §",
+        "url": "https://www.finlex.fi/api/media/statute/691577/mainPdf/main.pdf?timestamp=2023-03-22T22:00:00.000Z",
+        "checked": "2026-12-25"
+      },
+      "review_by": "2027-06-01",
+      "note": "\"Vähittäismyyjän, joka toimittaa sähköä yli 200 000 loppukäyttäjälle, on tarjottava dynaamisen hinnan sähköntoimitussopimuksia\""
     }
   ]
 }

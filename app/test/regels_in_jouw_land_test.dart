@@ -80,8 +80,8 @@ const _expected = <String, Set<String>>{
   // capacity-li: decided, from 1 January 2027 (shown with its date).
   'li': {'gap-li', 'plug-li', 'capacity-li'},
   'lu': {'gap-lu', 'capacity-lu', 'plug-lu'},
-  'gb greatBritain': {'gap-gb', 'plug-gb'},
-  'gb northernIreland': {'gap-gb', 'plug-gb-nir'},
+  'gb greatBritain': {'gap-gb', 'gb-no-vat', 'plug-gb'},
+  'gb northernIreland': {'gap-gb', 'gb-no-vat', 'plug-gb-nir'},
   'fr': {'gap-fr', 'plug-fr'},
   'dk': {'gap-dk', 'plug-dk'},
 };

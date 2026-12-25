@@ -6,6 +6,49 @@ import 'package:shared_preferences/shared_preferences.dart';
 import '../config.dart';
 import '../core/place_clock.dart' show isoDay, placeTime, utcNow;
 import '../data/json_store.dart';
+import '../feedback/error_log.dart';
+
+/// The day and moment of the last planned start-moment message
+/// ('yyyy-mm-dd|UTC'), for "at most one a day".
+const startNudgeAtKey = 'start_nudge_at_v1';
+
+/// The day and moment of the last planned "Nu goedkoop" ('yyyy-mm-dd|UTC'):
+/// at most one a day (update 1, u1msg, C8), and the low-price message
+/// knows it. Gone when a waiting one is taken away.
+const cheapNowAtKey = 'cheap_now_at_v1';
+
+/// Where the day the low-price message reached the phone is kept
+/// (the day and the UTC moment), so a later plan that day sends no second.
+const priceAlertKey = 'price_alert_v1';
+
+/// The moment of a 'yyyy-mm-dd|UTC' record, or null.
+DateTime? dayRecordAt(String? v) {
+  final parts = v?.split('|');
+  return parts != null && parts.length == 2 ? DateTime.tryParse(parts[1]) : null;
+}
+
+/// Writes what the app keeps about a message ([write]). A phone that
+/// cannot keep it (storage full) still gets the message, and the ones
+/// planned after it: the record only guards against one too many.
+Future<void> onRecord(Future<void> Function() write) async {
+  try {
+    await write();
+  } catch (e) {
+    await logError('keep.notif', e, typeOnly: true);
+  }
+}
+
+/// Removes the 'yyyy-mm-dd|UTC' record under [key] when its moment is
+/// still ahead: the message was taken away and never came. Never fails.
+Future<void> forgetFutureRecord(String key) async {
+  try {
+    final prefs = SharedPreferencesAsync();
+    final at = dayRecordAt(await prefs.getString(key));
+    if (at != null && at.isAfter(utcNow())) await prefs.remove(key);
+  } catch (_) {
+    // Only a guard against a second message.
+  }
+}
 
 /// The days that got (or will get) a nudge, for the weekly budget
 /// (core/nudge_budget.dart). Kept for two weeks, on the phone only.
@@ -93,7 +136,7 @@ class NudgeLog {
   /// clock); the earliest one counts. With [firstPlannedAt] a cancelled
   /// nudge can tell whether one already reached the phone.
   static Future<void> plannedAt(DateTime day, DateTime wall) =>
-      _at.update((raw) {
+      onRecord(() => _at.update((raw) {
         final key = isoDay(day);
         final map = <String, String>{
           for (final e in raw)
@@ -106,7 +149,7 @@ class NudgeLog {
         raw
           ..clear()
           ..addAll([for (final e in map.entries) '${e.key}|${e.value}']..sort());
-      });
+      }));
 
   /// The earliest planned delivery of a message about [day], or null.
   static Future<DateTime?> firstPlannedAt(DateTime day) async {
@@ -123,16 +166,17 @@ class NudgeLog {
   /// before it could reach the phone. Otherwise that old time would make a
   /// later cancel think a message already came, and the day would keep
   /// counting for the budget.
-  static Future<void> clearPlanned(DateTime day) => _at.update((raw) {
+  static Future<void> clearPlanned(DateTime day) =>
+      onRecord(() => _at.update((raw) {
         final key = isoDay(day);
         raw.removeWhere((e) => e.split('|').first == key);
-      });
+      }));
 
   /// Counts a message about [day] for the weekly budget ([nudged] true),
   /// or takes it out again (false: it was cancelled before it came).
   /// Days further than two weeks from [day] are dropped at the same time.
   static Future<void> mark(DateTime day, {required bool nudged}) =>
-      _days.update((list) {
+      onRecord(() => _days.update((list) {
         final days = list.toSet();
         final key = isoDay(day);
         if (nudged ? !days.add(key) : !days.remove(key)) return;
@@ -141,7 +185,7 @@ class NudgeLog {
         list
           ..clear()
           ..addAll(days.toList()..sort());
-      });
+      }));
 
   // Kernflow B5 (§4, "Vanzelf stil"): after [kAutoQuietAfter] messages
   // without a tap and without the app being opened, no more messages

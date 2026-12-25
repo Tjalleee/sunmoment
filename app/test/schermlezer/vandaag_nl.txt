@@ -3,7 +3,7 @@
 [tekst] maandag 14 juni
 [knop; gekozen] Vandaag
 [knop] Morgen
-[tekst] Zonnige dag / Zon op je panelen / van 09:00 tot 18:00 / Vanaf morgen: zonnig tot en met zaterdag.
+[tekst] Zonnige dag / Zon op je panelen / van 09:00 tot 18:00 / Vanaf morgen: wisselend tot en met zaterdag.
 [knop] Deel met huisgenoot
 [kop] Wasmachine: zet hem nu aan. Klaar rond 11:30.
 [kop] Je plan voor vandaag
@@ -26,11 +26,11 @@
 [knop] Niet voor mij
 [kop] Komende dagen
 [knop] Wat betekenen de balkjes?
-[knop] Morgen, dinsdag: Zonnige dag
-[knop] woensdag: Zonnige dag
-[knop] donderdag: Zonnige dag
-[knop] vrijdag: Zonnige dag
-[knop] zaterdag: Zonnige dag
+[knop] Morgen, dinsdag: Wisselend
+[knop] woensdag: Wisselend
+[knop] donderdag: Wisselend
+[knop] vrijdag: Wisselend
+[knop] zaterdag: Wisselend
 [tekst] Nog 21 dagen gratis
 [knop; dicht] Meer
 [knop] Weer: Duitse weerdienst (DWD) (hint: Toont de weerbron)

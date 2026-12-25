@@ -3,7 +3,7 @@
 [tekst] Monday 14 June
 [knop; gekozen] Today
 [knop] Tomorrow
-[tekst] Sunny day / Sun on your panels / from 09:00 to 18:00 / From tomorrow: sunny up to and including Saturday.
+[tekst] Sunny day / Sun on your panels / from 09:00 to 18:00 / From tomorrow: partly sunny up to and including Saturday.
 [knop] Share with your household
 [kop] Washing machine: switch it on now. Done around 11:30.
 [kop] Your plan for today
@@ -26,11 +26,11 @@
 [knop] Not for me
 [kop] Next few days
 [knop] What do the bars mean?
-[knop] Tomorrow, Tuesday: Sunny day
-[knop] Wednesday: Sunny day
-[knop] Thursday: Sunny day
-[knop] Friday: Sunny day
-[knop] Saturday: Sunny day
+[knop] Tomorrow, Tuesday: Partly sunny
+[knop] Wednesday: Partly sunny
+[knop] Thursday: Partly sunny
+[knop] Friday: Partly sunny
+[knop] Saturday: Partly sunny
 [tekst] Free for 21 more days
 [knop; dicht] More
 [knop] Weather: German Weather Service (DWD) (hint: Shows the weather source)

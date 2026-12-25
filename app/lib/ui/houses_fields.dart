@@ -12,6 +12,7 @@ import 'sky_art.dart';
 import 'app_icon.dart';
 import 'modal_motion.dart';
 import 'setup_fields.dart' show LabelAboveWhenLarge;
+import 'whole_words.dart';
 
 /// The name of [h] as shown: a house rebuilt without its name (review
 /// 17.1.2, a list that could not be read) shows the default name with its
@@ -248,7 +249,7 @@ class _AddHouseDialogState extends State<_AddHouseDialog> {
   @override
   Widget build(BuildContext context) => AlertDialog(
         scrollable: true,
-        title: Text(S.huisToevoegen),
+        title: WholeWords(child: Text(S.huisToevoegen)),
         content: Column(
           mainAxisSize: MainAxisSize.min,
           crossAxisAlignment: CrossAxisAlignment.stretch,
@@ -318,7 +319,7 @@ Future<String?> askHouseName(BuildContext context,
       // With large text and the keyboard up the field stays reachable,
       // as in the other dialogs here.
       scrollable: true,
-      title: Text(title),
+      title: WholeWords(child: Text(title)),
       content: TextField(
         key: const ValueKey('huis_naam'),
         controller: c,

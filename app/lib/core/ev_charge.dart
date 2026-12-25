@@ -171,6 +171,21 @@ bool evPartDear(List<PriceHour> slots, EvCheapAdvice a) {
           costs.reduce((x, y) => x < y ? x : y) + 1e-9;
 }
 
+/// From this length on a window of one low price that starts now is no
+/// moment to pick: "from 09:00 to 07:00" reads as a mistake.
+const kEvAllAlongFrom = Duration(hours: 12);
+
+/// Whether the window [a] is simply all the time left until [readyByUtc],
+/// at one price and at least [kEvAllAlongFrom] long: a weekend or holiday
+/// that is cheap all day on fixed hours.
+bool evCheapAllAlong(List<PriceHour> slots, EvCheapAdvice a,
+        {required DateTime nowUtc, required DateTime readyByUtc}) =>
+    !a.tooShort &&
+    !a.fromUtc.isAfter(_nextQuarter(nowUtc)) &&
+    !a.toUtc.isBefore(readyByUtc) &&
+    a.toUtc.difference(a.fromUtc) >= kEvAllAlongFrom &&
+    !evPartDear(slots, a);
+
 /// Why there is no window ([evCheapAdvice] returned null).
 enum EvNoAdvice {
   /// Every hour costs the same: the time makes no difference.
@@ -351,7 +366,7 @@ bool _flat(List<PriceHour> slots, DateTime nowUtc) {
   // Hourly prices: every hour "normal" and the whole stretch (also over
   // two days) within the spread.
   return left.every((s) => s.rank == PriceRank.normal) &&
-      hi - lo < kFlatDaySpread;
+      hi - lo < kFlatDaySpread * left.first.spreadScale;
 }
 
 /// The quarters outside the grid tariff's dear hours are all "normal"

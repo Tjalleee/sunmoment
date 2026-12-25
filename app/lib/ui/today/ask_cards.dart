@@ -33,6 +33,7 @@ import '../contract_fields.dart' show weekendDaysText;
 import '../setup_fields.dart';
 import '../test_message.dart';
 import '../icon_scale.dart';
+import '../whole_words.dart';
 import 'timer_question_card.dart';
 import '../app_icon.dart';
 import '../announce.dart';
@@ -508,7 +509,7 @@ class _AskFrame extends StatelessWidget {
                 TextButton(
                   key: ValueKey('${keyName}_sluiten'),
                   onPressed: onClose,
-                  child: Text(closeLabel),
+                  child: WholeWords(child: Text(closeLabel)),
                 ),
                 if (!closeLast) action,
               ],
@@ -561,7 +562,7 @@ class _AppliancesAskCardState extends State<_AppliancesAskCard> {
 
   Future<void> _toggle(String id, bool on) async {
     setState(() => on ? s.applianceIds.add(id) : s.applianceIds.remove(id));
-    await s.save();
+    await keepOrSay(context, s, 'ask.save');
     widget.onChanged();
   }
 
@@ -599,8 +600,57 @@ class _AppliancesAskCardState extends State<_AppliancesAskCard> {
 
   Future<void> _edit(VoidCallback f) async {
     setState(f);
-    await s.save();
+    await keepOrSay(context, s, 'ask.save');
     widget.onChanged();
+  }
+
+  /// What was set when the card came up (Settings may have been open
+  /// before it): a box tapped by mistake and tapped back brings the
+  /// phases, the heat pump's power or the heat-pump boiler back.
+  late final ({
+    int phases,
+    bool self,
+    EvHome home,
+    BoilerKind boiler,
+    double? boilerKw,
+    double? boilerHours,
+    double? heatPumpKw,
+  }) _before;
+
+  @override
+  void initState() {
+    super.initState();
+    _before = (
+      phases: s.evPhases,
+      self: s.evSelf,
+      home: s.evHome,
+      boiler: s.boiler,
+      boilerKw: s.boilerKw,
+      boilerHours: s.boilerHours,
+      heatPumpKw: s.heatPumpKw,
+    );
+  }
+
+  void _car(bool on) {
+    final had = _before.phases > 0 || _before.self;
+    s
+      ..evSelf = on && had && _before.self
+      ..evPhases = !on ? 0 : had ? _before.phases : 1
+      ..evHome = on && had ? _before.home : EvHome.daily;
+  }
+
+  void _boiler(bool electric) {
+    final kind = electric
+        ? BoilerKind.electric
+        : _before.boiler == BoilerKind.electric
+            ? BoilerKind.none
+            : _before.boiler;
+    s.chooseBoiler(kind);
+    if (kind == _before.boiler) {
+      s
+        ..boilerKw = _before.boilerKw
+        ..boilerHours = _before.boilerHours;
+    }
   }
 
   /// "Opslaan" or "Zo laten". a25fix5 (asks-4): with the car and the
@@ -624,11 +674,7 @@ class _AppliancesAskCardState extends State<_AppliancesAskCard> {
         );
     return [
       box('vraag_auto', S.autoBoilerTitel(car: true, boiler: false), car,
-          (v) => _edit(() {
-                s.evSelf = false;
-                s.evPhases = v ? 1 : 0;
-                if (!v) s.evHome = EvHome.daily;
-              })),
+          (v) => _edit(() => _car(v))),
       // The same assumption as on the big-users card, with its way
       // (only while it is still the assumption: one phase).
       if (s.evPhases == 1)
@@ -665,12 +711,13 @@ class _AppliancesAskCardState extends State<_AppliancesAskCard> {
         // a heat-pump boiler (its own program) is chosen in Settings.
         box('vraag_boiler', S.boilerElektrisch,
             s.boiler == BoilerKind.electric,
-            (v) => _edit(() =>
-                s.boiler = v ? BoilerKind.electric : BoilerKind.none)),
+            (v) => _edit(() => _boiler(v))),
       if (s.hasPanels)
         box('vraag_warmtepomp', S.warmtepompVraag, s.heatPumpKw != null,
             (v) => _edit(() {
-                  s.heatPumpKw = v ? HeatPumpFields.startKw : null;
+                  s.heatPumpKw = v
+                      ? _before.heatPumpKw ?? HeatPumpFields.startKw
+                      : null;
                   s.heatPumpNone = !v;
                 })),
     ];
@@ -705,7 +752,9 @@ class _BigUsersAskCardState extends State<_BigUsersAskCard> {
       s.evSelf = false;
       s.evPhases = 1;
     }
-    if (boilerAsked(s) && _boiler != BoilerKind.none) s.boiler = _boiler;
+    if (boilerAsked(s) && _boiler != BoilerKind.none) {
+      s.chooseBoiler(_boiler);
+    }
     await _closeAsk(s, Settings.askBigUsers, widget.onChanged, context);
   }
 
@@ -799,6 +848,9 @@ class _HomeAskCardState extends State<_HomeAskCard> {
     }
   }
 
+  /// The days as they were before an answer for every day.
+  List<int>? _week;
+
   /// Every day home again: the moment from before this card ([_whenBefore]).
   void _restoreWhen() {
     final w = _whenBefore;
@@ -817,7 +869,9 @@ class _HomeAskCardState extends State<_HomeAskCard> {
     if (home == s.someoneHome && !_varies) return;
     setState(() {
       _varies = false;
-      // An answer for every day replaces the week schedule (as Settings).
+      // An answer for every day replaces the week schedule (as Settings);
+      // "Wisselt per dag" tapped again brings the days back.
+      _week = s.weekHome ?? _week;
       s.weekHome = null;
       s.someoneHome = home;
       // Away in the daytime: the washing done when someone comes home
@@ -833,7 +887,7 @@ class _HomeAskCardState extends State<_HomeAskCard> {
       // a25fix5 (asks-2): "Ja" after "Nee" puts the moment back.
       if (home) _restoreWhen();
     });
-    await s.save();
+    await keepOrSay(context, s, 'ask.save');
     widget.onChanged();
   }
 
@@ -845,9 +899,9 @@ class _HomeAskCardState extends State<_HomeAskCard> {
     if (_varies) return;
     setState(() {
       _varies = true;
-      s.weekHome ??= List.filled(7, s.usualDayHome);
+      s.weekHome ??= _week ?? List.filled(7, s.usualDayHome);
     });
-    await s.save();
+    await keepOrSay(context, s, 'ask.save');
     widget.onChanged();
   }
 
@@ -872,7 +926,7 @@ class _HomeAskCardState extends State<_HomeAskCard> {
         _restoreWhen();
       }
     });
-    await s.save();
+    await keepOrSay(context, s, 'ask.save');
     widget.onChanged();
   }
 
@@ -1015,14 +1069,15 @@ class _CountryAskCard extends StatelessWidget {
       required this.onChanged,
       this.onOpenPrices});
 
-  Future<void> _answer(String a, {TouPreset? choose}) async {
+  Future<void> _answer(BuildContext context, String a,
+      {TouPreset? choose}) async {
     settings.countryAnswers[question.meta.id] =
         (answer: a, day: ruleDay());
     if (choose != null) {
       settings.contract =
           Contract(kind: ContractKind.timeOfUse, preset: choose.id);
     }
-    await settings.save();
+    await keepOrSay(context, settings, 'ask.save');
     onChanged();
     if (a == 'yes' && choose == null) onOpenPrices?.call();
   }
@@ -1036,7 +1091,7 @@ class _CountryAskCard extends StatelessWidget {
       keyName: 'vraag_land',
       closeLast: true,
       closeLabel: S.tariefWeetNiet,
-      onClose: () => _answer('unknown'),
+      onClose: () => _answer(context, 'unknown'),
       action: Wrap(
         spacing: 8,
         runSpacing: 4,
@@ -1046,18 +1101,18 @@ class _CountryAskCard extends StatelessWidget {
           if (!newLookEnabled)
             OutlinedButton(
               key: const ValueKey('vraag_land_nee'),
-              onPressed: () => _answer('no'),
+              onPressed: () => _answer(context, 'no'),
               child: Text(S.nee),
             ),
           FilledButton(
             key: const ValueKey('vraag_land_ja'),
-            onPressed: () => _answer('yes', choose: tariff),
+            onPressed: () => _answer(context, 'yes', choose: tariff),
             child: Text(S.ja),
           ),
           if (newLookEnabled)
             OutlinedButton(
               key: const ValueKey('vraag_land_nee'),
-              onPressed: () => _answer('no'),
+              onPressed: () => _answer(context, 'no'),
               child: Text(S.nee),
             ),
         ],
@@ -1210,8 +1265,8 @@ class _NotifyAskCardState extends State<_NotifyAskCard> {
     } else {
       s.openAsks.remove(Settings.askNotifyRetry);
     }
-    await s.save();
-    if (mounted) {
+    final kept = await keepOrSay(context, s, 'ask.save');
+    if (kept && mounted) {
       announce(context, S.meldingenLaterAan, alsoShown: true);
       ScaffoldMessenger.of(context).showSnackBar(SnackBar(
         key: const ValueKey('melding_later_aan'),

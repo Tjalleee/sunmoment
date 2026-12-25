@@ -8,11 +8,16 @@ import '../data/area_names_gen.dart';
 import '../data/countries.dart';
 import '../data/places.dart';
 import '../data/world_countries.dart';
+import '../data/world_savings.dart' show worldRegionOf;
 import '../l10n/strings.dart';
+import 'icon_scale.dart';
+import 'whole_words.dart';
 import 'announce.dart';
 import 'app_icon.dart';
+import 'place_query.dart';
 
 export '../data/places.dart' show foldForSearch;
+export 'place_query.dart' show isNameOf, looksLikePostcode;
 
 /// Flag emoji for an ISO 3166 code; a globe when there is none. Not shown
 /// in the UI any more (see [CountryBadge]); kept for the tests.
@@ -90,6 +95,9 @@ List<(Place, List<String>)> get _index {
           foldForSearch(p.name),
           if (p.ascii != null) foldForSearch(p.ascii!),
           for (final n in p.otherNames ?? const <String>[]) foldForSearch(n),
+          // "Bombay".
+          for (final (c, other, name) in worldTownAliases)
+            if (c == p.cc && name == p.name) foldForSearch(other),
         ]),
     ];
   }
@@ -123,12 +131,197 @@ List<String> _countryKeysOf(String? cc) {
   });
 }
 
+/// How well a town with the folded names [keys] fits [q]: 0 the name
+/// itself, 1 a name that starts with it, 2 a later word that does, 3 a
+/// name that contains it, 4 not. A state behind the name ("paris tx")
+/// does not make "paris" less exact ([suffixed]), nor does the "city" or
+/// "ward" of a Japanese, Chinese or Korean name ("横浜市").
+int _fit(List<String> keys, String q, {bool suffixed = false}) {
+  var best = 4;
+  for (final k in keys) {
+    if (k.startsWith(q)) {
+      if (k.length == q.length ||
+          (suffixed && k.lastIndexOf(' ') == q.length) ||
+          (k.length == q.length + 1 && _cityMark.hasMatch(k))) {
+        return 0;
+      }
+      best = 1;
+    } else if (best > 2 && k.contains(q)) {
+      best = k.contains(' $q') ? 2 : 3;
+    }
+  }
+  return best;
+}
+
+/// The folded query [q] without the word for "city" around it, only when
+/// [q] itself finds nothing with [search]: a Japanese name with its "city"
+/// or "ward" behind it, "Kota Semarang", "Dubai City".
+List<Place> _withoutCityWord(
+    String q, int limit, List<Place> Function(String, int) search) {
+  final bare = q.length > 2 && _cityMark.hasMatch(q)
+      ? q.substring(0, q.length - 1)
+      : q.replaceFirst(_cityWord, '');
+  if (bare == q || bare.length < 2 || search(q, 1).isNotEmpty) return const [];
+  return search(bare, limit);
+}
+
+/// "City", "ward", "town" or "village" behind a Japanese, Chinese or
+/// Korean name.
+final _cityMark = RegExp(r'[市区區町村县縣시군구]$');
+
+/// The word for "city" people put with a name: "Kota Semarang", "Ciudad
+/// de Bacolod", "Dubai City".
+final _cityWord = RegExp(
+    r'^(kota|kabupaten|city of|ciudad de|cidade de|dakbayan sa|lungsod ng) | city$');
+
+final _stateBehind = RegExp(r'[(,]');
+
+String _squash(String s) => s.replaceAll(' ', '');
+
+/// Whether [a] and [b] differ by one slip of the finger: one letter
+/// more, less or other, or two letters swapped.
+bool _oneSlip(String a, String b) {
+  if ((a.length - b.length).abs() > 1) return false;
+  var i = 0;
+  while (i < a.length && i < b.length && a[i] == b[i]) {
+    i++;
+  }
+  if (a.length > b.length) return a.substring(i + 1) == b.substring(i);
+  if (a.length < b.length) return a.substring(i) == b.substring(i + 1);
+  if (i >= a.length - 1) return true;
+  return a.substring(i + 1) == b.substring(i + 1) ||
+      (a[i] == b[i + 1] &&
+          a[i + 1] == b[i] &&
+          a.substring(i + 2) == b.substring(i + 2));
+}
+
+/// The last tries for a folded query [q] that [searchAllForms] does not
+/// find either: "aa" for one a, the name without spaces ("Kotelnich" for
+/// "Kotel'nich"), the name before a region the town does not carry
+/// ("kochi kerala"; [areas]: the region's names, empty: not known), and
+/// last a name one slip away. [all]: every town of the country with its
+/// folded names.
+List<Place> _lastTries(String q, int limit,
+    Iterable<(Place, List<String>)> all, Iterable<String> Function(Place) areas) {
+  if (q.length < 3) return const [];
+  final oneA = q.replaceAll('aa', 'a');
+  if (oneA != q) {
+    final hits = [
+      for (final (p, keys) in all)
+        if (keys.any((k) => k.startsWith(oneA))) p
+    ];
+    if (hits.isNotEmpty) return hits.take(limit).toList();
+  }
+  final sq = _squash(q);
+  final squashed = [
+    for (final (p, keys) in all)
+      if (keys.any((k) => k.contains(' ') || sq.length != q.length
+          ? _squash(k).startsWith(sq)
+          : false))
+        p
+  ];
+  if (squashed.isNotEmpty) return squashed.take(limit).toList();
+  final named = _byRegion(q, limit, all, areas);
+  if (named.isNotEmpty) return named;
+  // One slip: from five letters on, and the first letter is right. A
+  // state behind the name ("Springfield (Illinois)") does not count.
+  if (q.length < 5) return const [];
+  bool near(Place p, String k) {
+    final cut = p.name.indexOf(_stateBehind);
+    final bare = cut > 0 && k.length > cut ? k.substring(0, cut).trim() : k;
+    return bare.isNotEmpty && bare[0] == q[0] && _oneSlip(bare, q);
+  }
+
+  return [
+    for (final (p, keys) in all)
+      if (keys.any((k) => near(p, k))) p
+  ].take(limit).toList();
+}
+
+/// A town by the first words of [q], the rest a region: only exact names,
+/// those known to lie in that region first.
+List<Place> _byRegion(
+    String q,
+    int limit,
+    Iterable<(Place, List<String>)> all,
+    Iterable<String> Function(Place) areas) {
+  for (var i = q.lastIndexOf(' '); i > 1; i = q.lastIndexOf(' ', i - 1)) {
+    final name = q.substring(0, i), rest = q.substring(i + 1);
+    final sure = <Place>[], maybe = <Place>[];
+    for (final (p, keys) in all) {
+      if (_fit(keys, name, suffixed: p.name.contains(', ')) != 0) continue;
+      final known = areas(p);
+      if (known.any((a) => foldForSearch(a).startsWith(rest))) sure.add(p);
+      if (known.isEmpty) maybe.add(p);
+    }
+    if (sure.isNotEmpty) return sure.take(limit).toList();
+    if (maybe.isNotEmpty) return maybe.take(limit).toList();
+  }
+  return const [];
+}
+
 /// Towns in [placesWorld] whose name (or "name country") starts with
 /// [query]; then towns whose name contains it. Largest towns first.
 /// With [cc] only that country, and an empty query gives its largest towns.
 /// Nothing before [loadWorldPlaces] has finished.
+///
+/// The other ways to write a town ([searchAllForms]) only within one
+/// country: in the whole world too many towns share a name.
 List<Place> searchWorldPlaces(String query, {int limit = 8, String? cc}) {
   final q = foldForSearch(query.trim());
+  if (cc == null || q.isEmpty) return _searchWorld(q, limit, cc);
+  List<Place> search(String q, int n) => _searchWorld(q, n, cc);
+  Iterable<String> areas(Place p) => _areasOf(cc, p);
+  final cityWord = _withoutCityWord(q, limit, search);
+  if (cityWord.isNotEmpty) return cityWord;
+  final hits = searchAllForms(query, limit, search, areas);
+  if (hits.isNotEmpty) return hits;
+  return _lastTries(q, limit, _worldTownsAndVillages(cc), areas);
+}
+
+/// The towns of [cc] and then its villages, with their folded names.
+Iterable<(Place, List<String>)> _worldTownsAndVillages(String cc) sync* {
+  for (final e in _index) {
+    if (e.$1.cc == cc) yield e;
+  }
+  final villages = worldVillagesByCc[cc] ?? const <Place>[];
+  final keys = worldVillageKeysByCc[cc];
+  for (var i = 0; i < villages.length; i++) {
+    yield (
+      villages[i],
+      keys != null && keys.length == villages.length
+          ? keys[i]
+          : [foldForSearch(villages[i].name)]
+    );
+  }
+}
+
+/// The region of [p] in country [cc]: its name and its code ("tx");
+/// empty when the app does not know it.
+List<String> _areasOf(String cc, Place p) {
+  final code = worldRegionOf(cc, p.name, p.area)?.substring(3).toLowerCase();
+  return [?(p.area ?? (code == null ? null : _areaOfCode(cc, code))), ?code];
+}
+
+/// The name of the state [code] ("tx") of [cc], from its villages.
+String? _areaOfCode(String cc, String code) {
+  if (!identical(_codeAreasOf, worldVillagesByCc)) {
+    _codeAreasOf = worldVillagesByCc;
+    _codeAreas.clear();
+  }
+  final names = _codeAreas[cc] ??= {
+    for (final v in worldVillagesByCc[cc] ?? const <Place>[])
+      if (v.area != null)
+        if (worldRegionOf(cc, v.name, v.area) case final r?)
+          r.substring(3).toLowerCase(): v.area!,
+  };
+  return names[code];
+}
+
+Map<String, List<Place>>? _codeAreasOf;
+final _codeAreas = <String, Map<String, String>>{};
+
+List<Place> _searchWorld(String q, int limit, String? cc) {
   if (cc != null && q.isEmpty) {
     return [
       for (final (p, _) in _index)
@@ -138,47 +331,57 @@ List<Place> searchWorldPlaces(String query, {int limit = 8, String? cc}) {
   // Fixer 10 (r19): in one country one letter is enough, as the list
   // shows it in the picker; in the whole world two.
   if (q.length < (cc == null ? 2 : 1)) return const [];
-  final first = <Place>[];
-  final later = <Place>[];
+  // Per fit (0 to 3): the towns, and with a country its villages.
+  final towns = [for (var i = 0; i < 4; i++) <Place>[]];
   for (final (p, keys) in _index) {
     if (cc != null && p.cc != cc) continue;
-    if (keys.any((k) => k.startsWith(q))) {
-      first.add(p);
-    } else if (q.contains(' ') &&
-        keys.any((k) => _countryKeysOf(p.cc).any((c) => '$k $c'.startsWith(q)))) {
-      first.add(p);
-    } else if (later.length < limit && keys.any((k) => k.contains(q))) {
-      later.add(p);
+    var fit = _fit(keys, q);
+    if (fit > 1 &&
+        q.contains(' ') &&
+        keys.any(
+            (k) => _countryKeysOf(p.cc).any((c) => '$k $c'.startsWith(q)))) {
+      fit = 1;
     }
-    if (first.length >= limit) break;
+    if (fit < 4 && towns[fit].length < limit) towns[fit].add(p);
   }
   // PLACES (precision work): with a country, its villages after its
   // towns ([worldVillagesByCc], once read), largest first; "name
   // province" finds a village by its province too.
   final villages = cc == null ? null : worldVillagesByCc[cc];
-  if (villages == null || first.length >= limit) {
-    return [...first, ...later].take(limit).toList();
-  }
-  final vKeys = worldVillageKeysByCc[cc];
-  final vFirst = <Place>[], vLater = <Place>[];
-  for (var i = 0; i < villages.length; i++) {
-    final p = villages[i];
-    final keys = vKeys != null && vKeys.length == villages.length
-        ? vKeys[i]
-        : [foldForSearch(p.name)];
-    if (keys.any((k) => k.startsWith(q))) {
-      vFirst.add(p);
-    } else if (q.contains(' ') &&
-        p.area != null &&
-        q.startsWith(keys.first) &&
-        '${keys.first} ${foldForSearch(p.area!)}'.startsWith(q)) {
-      vFirst.add(p);
-    } else if (vLater.length < limit && keys.any((k) => k.contains(q))) {
-      vLater.add(p);
+  final out = [for (var i = 0; i < 4; i++) <Place>[]];
+  if (villages != null) {
+    final vKeys = worldVillageKeysByCc[cc];
+    final known = vKeys != null && vKeys.length == villages.length;
+    for (var i = 0; i < villages.length; i++) {
+      final p = villages[i];
+      final keys = known ? vKeys[i] : [foldForSearch(p.name)];
+      var fit = _fit(keys, q, suffixed: p.name.contains(', '));
+      if (fit > 1 &&
+          q.contains(' ') &&
+          p.area != null &&
+          keys.any((k) =>
+              q.startsWith(k) &&
+              '$k ${foldForSearch(p.area!)}'.startsWith(q))) {
+        fit = 1;
+      }
+      if (fit < 4 && out[fit].length < limit) out[fit].add(p);
+      if (out[0].length >= limit) break;
     }
-    if (first.length + vFirst.length >= limit) break;
   }
-  return [...first, ...vFirst, ...later, ...vLater].take(limit).toList();
+  // The typed name itself first, a few villages of that name before the
+  // towns whose name only starts with it ("Hof" before "Hofheim").
+  final exact = out[0];
+  return [
+    ...towns[0],
+    ...exact.take(3),
+    ...towns[1],
+    ...exact.skip(3),
+    ...out[1],
+    ...towns[2],
+    ...out[2],
+    ...towns[3],
+    ...out[3],
+  ].take(limit).toList();
 }
 
 /// The code of a detailed country ("NL"), as in the country list.
@@ -288,7 +491,10 @@ class CountryPicker extends StatelessWidget {
       dropdownMenuEntries: [
         for (final (cc, name) in _entries())
           DropdownMenuEntry(
-              value: cc, label: name, trailingIcon: CountryBadge(cc)),
+              value: cc,
+              label: name,
+              labelWidget: WholeWords(child: Text(name)),
+              trailingIcon: CountryBadge(cc)),
       ],
       onSelected: (cc) {
         if (cc != null && cc != code) onChanged(cc);
@@ -302,31 +508,80 @@ class CountryPicker extends StatelessWidget {
 /// "GB") and the short forms people type ("USA", "UK", "England",
 /// "Holland"): on a first start with an English phone in Utrecht,
 /// "Holland" or "Netherlands" found nothing in a Dutch list.
+///
+/// A code or short form comes first ("US" is the United States, not
+/// Australia), and a name no other rule finds is looked up in every
+/// language of the app: "Schweiz" or "Polska" typed on a Dutch phone.
 List<DropdownMenuEntry<String>> countryFilter(
     List<DropdownMenuEntry<String>> entries, String filter) {
   final q = foldForSearch(filter.trim());
   if (q.isEmpty) return entries;
   final alias = _countryAliases[q];
+  bool same(DropdownMenuEntry<String> e) =>
+      e.value.toLowerCase() == q || alias == e.value;
+  final out = [
+    for (final e in entries)
+      if (same(e)) e,
+    for (final e in entries)
+      if (!same(e) &&
+          (foldForSearch(e.label).contains(q) ||
+              foldForSearch(englishCountryName(e.value)).contains(q)))
+        e
+  ];
+  if (out.isNotEmpty || q.length < 2) return out;
   return [
     for (final e in entries)
-      if (foldForSearch(e.label).contains(q) ||
-          foldForSearch(englishCountryName(e.value)).contains(q) ||
-          e.value.toLowerCase() == q ||
-          alias == e.value)
-        e
+      if (_countryNamesEverywhere(e.value).any((n) => n.startsWith(q))) e
   ];
 }
 
-/// Short forms of a country's name that are no part of its name in any
-/// list ([countryFilter]), folded.
+/// The folded names of country [cc] in every language of the app.
+final _allNames = <String, Set<String>>{};
+Set<String> _countryNamesEverywhere(String cc) => _allNames[cc] ??= {
+      for (final n in worldCountryNames[cc] ?? const <String>[])
+        foldForSearch(n),
+      for (final c in Country.values)
+        if (c != Country.world && codeOf(c) == cc)
+          for (final l in AppLanguage.values)
+            foldForSearch(Strings.of(l).countryName(c)),
+    };
+
+/// Short forms and everyday names of a country that are no part of its
+/// name in any list ([countryFilter]), folded.
 const _countryAliases = {
   'usa': 'US',
+  'u s': 'US',
+  'u s a': 'US',
+  'america': 'US',
+  'amerika': 'US',
   'uk': 'GB',
+  'u k': 'GB',
+  'britain': 'GB',
+  'great britain': 'GB',
+  'groot brittannie': 'GB',
+  'grossbritannien': 'GB',
+  'grande bretagne': 'GB',
+  'gran bretana': 'GB',
+  'gran bretagna': 'GB',
   'england': 'GB',
+  'engeland': 'GB',
+  'angleterre': 'GB',
+  'inglaterra': 'GB',
+  'inghilterra': 'GB',
   'scotland': 'GB',
+  'schotland': 'GB',
+  'schottland': 'GB',
+  'ecosse': 'GB',
   'wales': 'GB',
   'northern ireland': 'GB',
   'holland': 'NL',
+  'eire': 'IE',
+  'uae': 'AE',
+  'u a e': 'AE',
+  'czech republic': 'CZ',
+  'ivory coast': 'CI',
+  'turkey': 'TR',
+  'palestine': 'PS',
 };
 
 /// The English name of the country with code [cc] (as the country list
@@ -360,12 +615,6 @@ class WorldPlacePicker extends PlacePicker {
       : super(country: Country.world);
 }
 
-/// Whether [typed] reads as a postcode, not a town: it starts with a
-/// digit ("3701", "3701 AB", "10115", "SW1A" does not). The town lists
-/// have no postcodes (the app asks for a town, never an address).
-bool looksLikePostcode(String typed) =>
-    RegExp(r'^\s*\d').hasMatch(typed);
-
 /// The towns of [country]'s own list that match [query]: names that start
 /// with it first, then names that contain it; without accents. Nothing
 /// for an empty query. DORP: after the towns of the list its villages
@@ -374,16 +623,45 @@ bool looksLikePostcode(String typed) =>
 /// in another province (masterplan P7).
 List<Place> searchCountryPlaces(Country country, String query,
     {int limit = 8}) {
-  final q0 = foldForSearch(query.trim());
-  if (q0.isEmpty) return const [];
+  final q = foldForSearch(query.trim());
+  if (q.isEmpty) return const [];
+  List<Place> search(String q, int n) => _searchCountry(country, q, n);
+  Iterable<String> areas(Place p) =>
+      switch (p.area ?? listedAreaOf(country, p)) {
+        final a? => {a, areaName(a)},
+        null => const [],
+      };
+  final cityWord = _withoutCityWord(q, limit, search);
+  if (cityWord.isNotEmpty) return cityWord;
+  final hits = searchAllForms(query, limit, search, areas);
+  if (hits.isNotEmpty) return hits;
+  return _lastTries(
+      q,
+      limit,
+      [
+        for (final p in country.places)
+          (
+            p,
+            [
+              foldForSearch(p.name),
+              for (final n in listedOtherNames[p.name] ?? const <String>[])
+                foldForSearch(n),
+            ]
+          ),
+        ..._villageIndex(country).villages,
+      ],
+      areas);
+}
+
+/// The province of a listed town that shares its name with a village
+/// elsewhere, or null.
+String? listedAreaOf(Country country, Place p) =>
+    _villageIndex(country).listedArea[foldForSearch(p.name)];
+
+List<Place> _searchCountry(Country country, String q0, int limit) {
   // update 4 (a50 #27): "St Gallen", "St Etienne": the short form of
   // Saint, Sankt and Sint finds the full name too.
-  final qs = [
-    q0,
-    if (q0.startsWith('st '))
-      for (final w in const ['saint', 'sankt', 'sint', 'sainte'])
-        '$w${q0.substring(2)}',
-  ];
+  final qs = [q0, ...otherForms(q0)];
   bool starts(String k) => qs.any(k.startsWith);
   bool has(String k) => qs.any(k.contains);
   final first = <Place>[], later = <Place>[];
@@ -775,6 +1053,41 @@ List<Place> largeTownsOf(Country country, String? cc) {
   return searchWorldPlaces('', cc: cc, limit: 5);
 }
 
+/// Towns named exactly [typed] in another country than the one searched
+/// in ([country], or [cc] of the world list), with their country's code:
+/// for a second home abroad typed under the phone's own country. The
+/// large ones only (each country's own list, the world's towns).
+List<(String, Place)> placesElsewhere(String typed,
+    {required Country country, String? cc, int limit = 3}) {
+  if (foldForSearch(typed.trim()).length < 3) return const [];
+  return [
+    for (final c in Country.values)
+      if (c != Country.world && c != country)
+        for (final p in c.places)
+          if (isNameOf(typed, p)) (codeOf(c), p),
+    if (placesWorld.isNotEmpty)
+      for (final p in searchWorldPlaces(typed, limit: 30))
+        if (p.cc != null && p.cc != cc && isNameOf(typed, p)) (p.cc!, p),
+  ].take(limit).toList();
+}
+
+/// The town typed in a [PlacePicker], for the screen around it.
+class PlacePickerTyped {
+  _PlacePickerState? _picker;
+
+  /// Whether another town than the chosen one is being typed.
+  bool get open => _picker?._typedOpen ?? false;
+
+  /// Takes the one town the text can be, as the keyboard's search key
+  /// does. False when a typed text is still open.
+  bool settle() {
+    final p = _picker;
+    if (p == null || !p._typedOpen) return true;
+    p._submit();
+    return !p._typedOpen;
+  }
+}
+
 /// The one place picker (review 6, §2.5; it was a drop-down of hundreds
 /// of towns in the ten detailed countries and a search field elsewhere):
 /// a round search field "Typ je plaats", the hits below it, and before
@@ -786,6 +1099,8 @@ List<Place> largeTownsOf(Country country, String? cc) {
 /// with a lock, "Geen GPS: je kiest zelf een plaats". [notFound]: what to
 /// say when nothing matches (default [Strings.geenPlaatsGevonden]).
 class PlacePicker extends StatefulWidget {
+  /// Lets the screen settle a town typed but not tapped.
+  final PlacePickerTyped? typed;
   final Country country;
   final Place? selected;
 
@@ -801,6 +1116,10 @@ class PlacePicker extends StatefulWidget {
   /// (or the line about postcodes) says the same.
   final Widget? help;
 
+  /// A town of another country picked: offered under the hits when one has
+  /// exactly the typed name and no hit has ([placesElsewhere]). Null: not offered.
+  final void Function(String code, Place place)? onElsewhere;
+
   /// Review 7, fix 6: the screen around it can put the cursor in the
   /// search field ("Kies eerst je plaats").
   final FocusNode? focusNode;
@@ -813,7 +1132,9 @@ class PlacePicker extends StatefulWidget {
       this.privacyLine = true,
       this.notFound,
       this.help,
-      this.focusNode});
+      this.focusNode,
+      this.typed,
+      this.onElsewhere});
 
   @override
   State<PlacePicker> createState() => _PlacePickerState();
@@ -825,13 +1146,77 @@ class _PlacePickerState extends State<PlacePicker> {
   // No town chosen (in this country) yet: the large towns at once.
   late bool _searching = _noneHere;
   bool get _world => widget.country == Country.world;
+
+  /// Typed in the Netherlands and still a (part of a) Dutch postcode: that
+  /// one can be searched.
+  bool get _dutchPostcode =>
+      widget.country == Country.nl && RegExp(r'^\s*\d').hasMatch(_ctrl.text);
   String? get _cc => widget.countryCode;
+
+  /// A text in the field that is not (yet) a chosen town.
+  bool get _typedOpen =>
+      _searching &&
+      _ctrl.text.trim().isNotEmpty &&
+      _ctrl.text != widget.selected?.name;
+
+  /// The keyboard's search key: one town left, or the first is the
+  /// only one of that name ([isNameOf]): that is the choice. Else the list
+  /// stays, with the keyboard gone to show it.
+  void _submit() {
+    final typed = foldForSearch(_ctrl.text.trim());
+    if (!_searching || typed.isEmpty) return;
+    final hits = _hits();
+    if (hits.isEmpty) return;
+    bool only(bool Function(Place) exact) =>
+        exact(hits.first) && !hits.skip(1).any(exact);
+    // Not the one town that only has the letters somewhere inside ("Graz"
+    // in Germany: Sigrazhofen).
+    bool inside(Place p) {
+      final name = ' ${foldForSearch(p.name)}';
+      return name.contains(typed) && !name.contains(' $typed');
+    }
+
+    if (hits.length == 1 && !inside(hits.first) ||
+        only((p) => foldForSearch(p.name) == typed) ||
+        only((p) => isNameOf(_ctrl.text, p))) {
+      _pick(hits.first);
+    }
+  }
+
+  /// The towns for the text now in the field.
+  List<Place> _hits() {
+    final postcode =
+        widget.country == Country.nl ? nlPostcodePlace(_ctrl.text) : null;
+    return postcode != null
+        ? [postcode]
+        : _world
+            ? searchWorldPlaces(_ctrl.text, cc: _cc)
+            : searchCountryPlaces(widget.country, _ctrl.text);
+  }
 
   /// Batch UI (P013-1): how many places the list shows now, and a short
   /// wait after the last key before a screen reader hears that number
   /// (the list itself is below the field, out of its focus).
   int _shownCount = 0;
   Timer? _countTimer;
+
+  /// With the keyboard up the field stood just above it, and the towns
+  /// found behind it: from the first letter the field goes to the top of
+  /// the screen. Once per visit to the field, so a scroll by hand stays.
+  bool _raised = false;
+
+  void _hitsInView() {
+    // From the view: inside a scaffold the media query has no keyboard.
+    if (_raised || View.of(context).viewInsets.bottom <= 0) return;
+    _raised = true;
+    final still = MediaQuery.maybeDisableAnimationsOf(context) ?? false;
+    WidgetsBinding.instance.addPostFrameCallback((_) {
+      if (!mounted || Scrollable.maybeOf(context) == null) return;
+      Scrollable.ensureVisible(context,
+          duration: still ? Duration.zero : const Duration(milliseconds: 200),
+          alignment: 0.02);
+    });
+  }
 
   void _sayCountSoon() {
     _countTimer?.cancel();
@@ -850,6 +1235,7 @@ class _PlacePickerState extends State<PlacePicker> {
   void initState() {
     super.initState();
     _VillageMemory.opened();
+    widget.typed?._picker = this;
     _focus.addListener(_onFocus);
     // The town list is read the first time a picker opens.
     if (_world && placesWorld.isEmpty) {
@@ -892,6 +1278,7 @@ class _PlacePickerState extends State<PlacePicker> {
   /// (after a moment, so a tap on a result still counts).
   void _onFocus() {
     if (_focus.hasFocus) {
+      _raised = false;
       // The hint shows.
       setState(() {});
       if (!villagesLoading) _loadVillages();
@@ -918,6 +1305,7 @@ class _PlacePickerState extends State<PlacePicker> {
   @override
   void didUpdateWidget(PlacePicker old) {
     super.didUpdateWidget(old);
+    widget.typed?._picker = this;
     if (widget.countryCode != old.countryCode) _loadWorldVillages();
     if ((widget.countryCode != old.countryCode ||
             widget.country != old.country) &&
@@ -936,6 +1324,7 @@ class _PlacePickerState extends State<PlacePicker> {
   @override
   void dispose() {
     _VillageMemory.closed();
+    if (widget.typed?._picker == this) widget.typed!._picker = null;
     _countTimer?.cancel();
     _focus.removeListener(_onFocus);
     if (widget.focusNode == null) _focus.dispose();
@@ -943,12 +1332,13 @@ class _PlacePickerState extends State<PlacePicker> {
     super.dispose();
   }
 
+  // DORP: only the 0.1° cell is passed on (villages and postcodes come
+  // at 0.01°), so nothing finer is kept or sent.
+  static Place _cell(Place p) => Place(p.name, roundToCell(p.lat),
+      roundToCell(p.lon), p.region, p.cc, p.tz, p.ascii, p.otherNames, p.area);
+
   void _pick(Place picked) {
-    // DORP: only the 0.1° cell is passed on (villages and postcodes come
-    // at 0.01°), so nothing finer is kept or sent.
-    final p = Place(picked.name, roundToCell(picked.lat),
-        roundToCell(picked.lon), picked.region, picked.cc, picked.tz,
-        picked.ascii, picked.otherNames, picked.area);
+    final p = _cell(picked);
     FocusScope.of(context).unfocus();
     _countTimer?.cancel();
     setState(() {
@@ -972,11 +1362,7 @@ class _PlacePickerState extends State<PlacePicker> {
         : null;
     final results = !_searching || typed.isEmpty
         ? const <Place>[]
-        : postcode != null
-            ? [postcode]
-            : _world
-                ? searchWorldPlaces(_ctrl.text, cc: _cc)
-                : searchCountryPlaces(widget.country, _ctrl.text);
+        : _hits();
     // Still reading the town list: no "no town found" yet. In one country
     // one letter is enough; in the whole world two.
     // update 4 (a50 #27): the world's town list not read yet: the bar
@@ -1017,7 +1403,14 @@ class _PlacePickerState extends State<PlacePicker> {
           textCapitalization: TextCapitalization.words,
           decoration: InputDecoration(
             labelText: S.typJePlaats,
-            hintText: S.plaatsTypHint,
+            // Large letters: on two lines and in whole words, not cut. Its
+            // room only while it shows: a field with a place in it stood
+            // twice as high as its one line.
+            maintainHintSize: false,
+            hint: WholeWords(
+                child: Text(S.plaatsTypHint,
+                    style: theme.textTheme.bodyLarge?.copyWith(
+                        color: theme.colorScheme.onSurfaceVariant))),
             border: const OutlineInputBorder(borderRadius: round),
             enabledBorder: OutlineInputBorder(
                 borderRadius: round,
@@ -1061,7 +1454,18 @@ class _PlacePickerState extends State<PlacePicker> {
           onChanged: (_) {
             setState(() => _searching = true);
             _sayCountSoon();
+            _hitsInView();
+            // Not in this country: perhaps abroad ([placesElsewhere]).
+            if (widget.onElsewhere != null &&
+                placesWorld.isEmpty &&
+                !worldPlacesLoading &&
+                !_hits().any((p) => isNameOf(_ctrl.text, p))) {
+              unawaited(loadWorldPlaces().then((_) {
+                if (mounted) setState(() {});
+              }, onError: (Object _) {}));
+            }
           },
+          onSubmitted: (_) => _submit(),
         ),
         // GROUP-Y (angle 243): the towns to tap belong to the field: a
         // touch on them is no touch "next to it" (on iOS that closes the
@@ -1102,14 +1506,13 @@ class _PlacePickerState extends State<PlacePicker> {
         if (showList)
           if (results.isEmpty &&
               reading &&
-              !(looksLikePostcode(_ctrl.text) &&
-                  widget.country != Country.nl))
+              !(looksLikePostcode(_ctrl.text) && !_dutchPostcode))
             Padding(
               key: const ValueKey('plaats_laden'),
               padding: const EdgeInsets.fromLTRB(12, 16, 12, 0),
               child: LinearProgressIndicator(semanticsLabel: S.winkelBezig),
             )
-          else if (results.isEmpty)
+          else if (results.isEmpty) ...[
             // Batch UI (P013-1): "Geen plaats gevonden" is said as it
             // appears.
             Semantics(
@@ -1118,8 +1521,7 @@ class _PlacePickerState extends State<PlacePicker> {
               padding: const EdgeInsets.fromLTRB(12, 12, 12, 0),
               // R5-B (user test): a postcode gives nothing: say why, and
               // what to type instead.
-              child: looksLikePostcode(_ctrl.text) &&
-                      widget.country != Country.nl
+              child: looksLikePostcode(_ctrl.text) && !_dutchPostcode
                   ? Text(S.plaatsGeenPostcode,
                       key: const ValueKey('plaats_geen_postcode'))
                   // update 4 (a50 #27): Corsica is not in the app; the
@@ -1128,8 +1530,8 @@ class _PlacePickerState extends State<PlacePicker> {
                       ? Text(S.plaatsCorsica,
                           key: const ValueKey('plaats_corsica'))
                       : widget.notFound ?? Text(S.geenPlaatsGevonden),
-            ))
-          else
+            )),
+          ] else
             TextFieldTapRegion(child: Card(
               margin: const EdgeInsets.only(top: 8),
               child: Column(
@@ -1164,6 +1566,27 @@ class _PlacePickerState extends State<PlacePicker> {
                 ],
               ),
             )),
+        // A town of exactly this name abroad, where this country has none.
+        if (widget.onElsewhere case final pick?)
+          if (showList &&
+              !reading &&
+              !results.any((p) => isNameOf(_ctrl.text, p)))
+              for (final (i, (code, p)) in placesElsewhere(_ctrl.text,
+                  country: widget.country, cc: _cc).indexed)
+                TextFieldTapRegion(
+                  child: ListTile(
+                    key: ValueKey('plaats_elders_$i'),
+                    contentPadding: const EdgeInsets.symmetric(horizontal: 12),
+                    leading: CountryBadge(code),
+                    title: Text(p.name),
+                    subtitle: Text(worldCountryName(code)),
+                    onTap: () {
+                      FocusScope.of(context).unfocus();
+                      announce(context, S.plaatsGekozen(p.name));
+                      pick(code, _cell(p));
+                    },
+                  ),
+                ),
         if (widget.help != null && !(showList && results.isEmpty))
           Padding(
             padding: const EdgeInsets.only(top: 12),
@@ -1176,11 +1599,11 @@ class _PlacePickerState extends State<PlacePicker> {
             child: Row(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
-                Padding(
-                  padding: const EdgeInsets.only(top: 2),
-                  child: AppIcon(Icons.lock_outline,
-                      size: 16, color: theme.colorScheme.onSurfaceVariant),
-                ),
+                LineIcon(
+                    AppIcon(Icons.lock_outline,
+                        size: scaledIconSize(context, 16),
+                        color: theme.colorScheme.onSurfaceVariant),
+                    theme.textTheme.bodyMedium),
                 const SizedBox(width: 8),
                 Expanded(
                   child: Text(S.geenGpsRegel,

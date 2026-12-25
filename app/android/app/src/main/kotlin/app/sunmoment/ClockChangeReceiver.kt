@@ -60,6 +60,13 @@ class ClockChangeReceiver : BroadcastReceiver() {
         if (intent.action == Intent.ACTION_TIME_CHANGED && !clockJumped(context)) {
             return
         }
+        // The widget, its next switch and the shortcuts at once, from the
+        // texts already there: the clock may have gone past a switch, or
+        // back before one, and the Dart run may have to wait.
+        try {
+            SunMomentWidgetProvider.refreshAll(context)
+        } catch (_: Exception) {
+        }
         enqueueRun(context, DELAY_SECONDS)
     }
 

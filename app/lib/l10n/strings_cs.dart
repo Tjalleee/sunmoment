@@ -363,7 +363,7 @@ class StringsCs extends Strings {
   String get zetNuAan => 'Zapněte teď';
   @override
   String get geenApparaten =>
-      'V Nastavení vyberte, které spotřebiče se mají plánovat.';
+      'V části $instellingen → $grpApparaten vyberte, které spotřebiče se mají plánovat.';
   @override
   String get drogerNaThuiskomst =>
       'Sušičku plánujeme, jen když je někdo doma. Podle vašeho nastavení ale nikdo není doma, když svítí nejvíc slunce.';
@@ -536,7 +536,7 @@ class StringsCs extends Strings {
   String get huisTitel => 'Domácnost';
   @override
   String get huisUitleg =>
-      'Propojte telefony ve vaší domácnosti. Týdenní karta pak započítá cykly všech a uvidíte, co už zapnul někdo jiný. Vše je šifrované, takže to nemůžeme číst.';
+      'Propojte telefony ve vaší domácnosti. Týdenní karta pak započítá cykly všech na vlastní slunce a uvidíte, co už zapnul někdo jiný. Vše je šifrované, takže to nemůžeme číst.';
   @override
   String get huisStart => 'Zobrazit můj kód';
   @override
@@ -817,7 +817,7 @@ class StringsCs extends Strings {
       'Když je někdo doma, je tato spotřeba vyšší: aplikace počítá asi se 400\u00A0watty, jinak s 250\u00A0watty. '
       'Proto aplikace pak plánuje o něco opatrněji.';
   @override
-  String get auto2Vraag => "Nabíjíte doma i druhé elektroauto?";
+  String get auto2Vraag => "Nabíjíte doma i druhý elektromobil?";
   @override
   String get auto2ThuisVraag => "Kdy je druhé auto přes den doma?";
   @override
@@ -853,9 +853,9 @@ class StringsCs extends Strings {
   @override
   String get autoGeen => 'Ne';
   @override
-  String get auto1Fase => 'Ano, běžná přípojka (1\u00A0fáze)';
+  String get auto1Fase => "Ano, jednofázově (1\u00A0fáze)";
   @override
-  String get auto3Fasen => 'Ano, třífázová přípojka (3\u00A0fáze)';
+  String get auto3Fasen => "Ano, třífázově (3\u00A0fáze)";
   @override
   String get ampVraag => "Jakým proudem (A na fázi) se vaše auto nabíjí? Zvolte nižší z hodnot auta a nabíječky.";
   @override
@@ -900,14 +900,14 @@ class StringsCs extends Strings {
   @override
   String get tijdAvondmelding => 'Čas večerního oznámení';
   @override
-  String get tijdAvondmeldingUitleg => clockTexts('Vyberte čas od 16:00. O půlnoci zmizí; plán pak najdete v aplikaci.');
+  String get tijdAvondmeldingUitleg => clockTexts('Vyberte čas od 16:00. Oznámení o půlnoci zmizí; plán pak najdete v aplikaci.');
   @override
   String get avondmelding => 'Večerní oznámení: plán na zítřek';
   @override
   String get privacyBronnen => 'Soukromí a zdroje';
   @override
   String get privacyTekst =>
-      'Nepotřebujete účet. Aplikace nám neposílá žádné údaje o vás, které bychom mohli číst. Číst můžeme jen zpětnou vazbu, kterou sami odešlete.\n\nPředpověď počasí si telefon vyžádá sám (data meteorologických služeb, například německé DWD). Předpověď platí pro vaše vlastní místo a aplikace ji spojí s vašimi vlastními panely, střechou a spotřebiči. V každé zemi nejdřív z našich vlastních souborů počasí u Bunny.net (evropská firma). Aby vaše poloha zůstala soukromá, telefon si tam stáhne počasí pro velkou oblast. Z něj si telefon sám vybere předpověď pro vaše vlastní místo, čtverec asi 10 km. Nikdo tak nedostane vaši přesnou polohu, a předpověď je přesto místní. Když naše soubory počasí selžou, telefon s Androidem se zeptá Bright Sky. Aplikace přitom posílá vaši polohu zaokrouhlenou na oblast asi 10 km. Jako u každého požadavku na internetu vidí dotázaná služba počasí vaši IP adresu.\n\nNa iPhonu nebo iPadu si aplikace bere počasí jen z našich vlastních souborů počasí u Bunny.net, v každé zemi.\n\nBez propojení zůstávají všechna vaše nastavení v telefonu. Když propojíte domácnost, přenášejí se vaše vlastní cykly šifrovaně přes náš malý skript u Bunny.net; nemůžeme je číst. Když propojíte domácnost, přenášejí se šifrovaně také nastavení vašeho domu (třeba místo, střecha, spotřebiče a smlouva), aby je člen domácnosti mohl převzít jedním tlačítkem. Nemůžeme je číst. Dále se přenáší, který spotřebič jste dnes označili jako Už hotovo. To se nikdy nepočítá jako úspora.\n\nS dynamickým tarifem telefon také stahuje z Bunny.net soubor s cenami vaší cenové zóny. V Austrálii (kromě Západní Austrálie a Severního teritoria) je to soubor vašeho regionu trhu NEM. Když si v Dánsku vyberete provozovatele sítě, stáhne i jeho soubor s tarify. Vaše místo se neodesílá. Při každém požadavku, i na Androidu, vidí služba vaši IP adresu, jako u každého webu.';
+      'Nepotřebujete účet. Aplikace nám neposílá žádné údaje o vás, které bychom mohli číst. Číst můžeme jen zpětnou vazbu, kterou sami odešlete.\n\nPředpověď počasí si telefon vyžádá sám (data meteorologických služeb, například německé DWD). Předpověď platí pro vaše vlastní místo a aplikace ji spojí s vašimi vlastními panely, střechou a spotřebiči. V každé zemi si ji aplikace bere nejdřív z našich vlastních souborů počasí u Bunny.net (evropská firma). Aby vaše poloha zůstala soukromá, telefon si tam stáhne počasí pro velkou oblast. Z něj si telefon sám vybere předpověď pro vaše vlastní místo, čtverec asi 10 km. Nikdo tak nedostane vaši přesnou polohu, a předpověď je přesto místní. Když naše soubory počasí selžou, telefon s Androidem se zeptá Bright Sky. Aplikace přitom posílá vaši polohu zaokrouhlenou na oblast asi 10 km. Jako u každého požadavku na internetu vidí dotázaná služba počasí vaši IP adresu.\n\nNa iPhonu nebo iPadu si aplikace bere počasí jen z našich vlastních souborů počasí u Bunny.net, v každé zemi.\n\nBez propojení zůstávají všechna vaše nastavení v telefonu. Když propojíte domácnost, přenášejí se vaše vlastní cykly šifrovaně přes náš malý skript u Bunny.net; nemůžeme je číst. Když propojíte domácnost, přenášejí se šifrovaně také nastavení vašeho domu (třeba místo, střecha, spotřebiče a smlouva), aby je člen domácnosti mohl převzít jedním tlačítkem. Nemůžeme je číst. Dále se přenáší, který spotřebič jste dnes označili jako Už hotovo. To se nikdy nepočítá jako úspora.\n\nS dynamickým tarifem telefon také stahuje z Bunny.net soubor s cenami vaší cenové zóny. V Austrálii (kromě Západní Austrálie a Severního teritoria) je to soubor vašeho regionu trhu NEM. Když si v Dánsku vyberete provozovatele sítě, stáhne i jeho soubor s tarify. Vaše místo se neodesílá. Při každém požadavku, i na Androidu, vidí služba vaši IP adresu, jako u každého webu.';
   @override
   String get privacyTekstKoppelen =>
       "Když propojíte elektroměr, střídač nebo baterii, telefon je čte jen tehdy, když je aplikace otevřená: většinou přímo ve vaší vlastní wifi, u několika značek přes službu výrobce, s klíčem, který si tam sami vytvoříte. Tento klíč jde jen k tomu výrobci, ne k nám. Když propojíte i domácnost, posílá se šifrovaně i adresa zařízení (bez klíče) a jeho naměřené hodnoty.";
@@ -937,7 +937,7 @@ class StringsCs extends Strings {
       : 'Tento týden $n× na vlastní sluneční energii';
   @override
   String get huisVol =>
-      'Tato domácnost je plná: vejde se do ní 8 telefonů. Staré telefony, které nebyly odpojeny, se počítají ještě 90 dní. Klepněte proto na „$huisNieuweCode“ a pošlete nový kód ostatním.';
+      'Tato domácnost je plná: vejde se do ní 8 telefonů. Staré telefony, které nebyly odpojeny, se počítají ještě 90 dní. Nechcete čekat? Klepněte na „$huisNieuweCode“ a pošlete nový kód ostatním.';
   // free1 (kFreeOnRequest)
   @override
   String get gratisVragenKnop =>
@@ -1194,10 +1194,10 @@ class StringsCs extends Strings {
   // u4price (update 4, a50 #19 #28)
   @override
   String prijsNegatiefKaal(String van, String tot, {required bool isToday}) =>
-      "Burzovní cena je ${isToday ? "dnes" : "zítra"} od $van do $tot pod nulou. Přesto je jiná doba levnější, protože poplatky za síť jsou pak vyšší.";
+      "Burzovní cena je ${isToday ? "dnes" : "zítra"} od $van do $tot pod nulou. Přesto je jiná doba levnější, protože poplatky za síť jsou v těchto hodinách vyšší.";
   @override
   String prijsNegatiefNuKaal(String tot) =>
-      "Burzovní cena je teď pod nulou, do $tot. Přesto je jiná doba levnější, protože poplatky za síť jsou pak vyšší.";
+      "Burzovní cena je teď pod nulou, do $tot. Přesto je jiná doba levnější, protože poplatky za síť jsou v těchto hodinách vyšší.";
   @override
   String deNegatief(String uren, {required bool isToday}) =>
       "V Německu je burzovní cena ${isToday ? "dnes" : "zítra"} $uren pod nulou.";
@@ -1210,7 +1210,7 @@ class StringsCs extends Strings {
       "S dynamickou smlouvou v tu dobu raději nedodávejte do sítě. Případně vypněte střídač v jeho aplikaci. Velké spotřebiče pouštějte v těchto hodinách.";
   @override
   String get deAdviesVast =>
-      "S pevnou cenou nebo net meteringem nemusíte nic dělat. Prostě využívejte vlastní solární elektřinu.";
+      "S pevnou cenou nebo se saldováním nemusíte nic dělat. Prostě využívejte vlastní solární elektřinu.";
   @override
   String deGoedkoopst(String uren) =>
       "Podle německé ceny jsou tři nejlevnější hodiny $uren. Většinou jsou nejlevnější i pro vás.";
@@ -1234,10 +1234,10 @@ class StringsCs extends Strings {
       "Novější instalace v těchto hodinách možná nedostanou žádnou platbu za elektřinu dodanou do sítě. Spotřebujte nebo uložte v tu dobu vlastní solární elektřinu.";
   @override
   String get de51Mogelijk =>
-      "Je vaše instalace v provozu od 25. února 2025? Pak v těchto hodinách možná nedostanete žádnou platbu za elektřinu dodanou do sítě. Spotřebujte nebo uložte v tu dobu vlastní solární elektřinu.";
+      "Byla vaše instalace uvedena do provozu 25. února 2025 nebo později? Pak v těchto hodinách možná nedostanete žádnou platbu za elektřinu dodanou do sítě. Spotřebujte nebo uložte v tu dobu vlastní solární elektřinu.";
   @override
   String get deNieuwVraag =>
-      "Instalace v provozu od 25. února 2025";
+      "Instalace uvedená do provozu 25. února 2025 nebo později";
   @override
   String get deNieuwUitleg =>
       "Pak v hodinách s burzovní cenou pod nulou možná nedostanete žádnou platbu za elektřinu dodanou do sítě.";
@@ -1553,7 +1553,7 @@ class StringsCs extends Strings {
   // dontkillmyapp.com/motorola, /realme and /vivo.
   @override
   List<String> get hulpMotorola => const [
-    'Nastavení → Aplikace → SunMoment → Využití baterie aplikací → zvolte „Bez omezení“.',
+    'Nastavení → Aplikace → SunMoment → Využití baterie aplikací → zvolte „Neomezeno“.',
   ];
   @override
   List<String> get hulpRealme => const [
@@ -1825,7 +1825,7 @@ class StringsCs extends Strings {
   // R11B (review 11, 14 November 2026).
   @override
   String get geldDalprijsOnbekend =>
-      "Elektřina je u vás levnější v pevných hodinách. Bez aplikace spotřebič často běží právě v těch levných hodinách. Proto tu není částka. Zadejte v Nastavení ceny za kWh pro své hodiny; pak aplikace částku spočítá.";
+      "Elektřina je u vás levnější v pevných hodinách. Bez aplikace spotřebič často běží právě v těch levných hodinách. Proto tu není částka. Zadejte v části $instellingen → $stroomEnPrijs ceny za kWh pro své hodiny; pak aplikace částku spočítá.";
   @override
   String zinnen(String a, String b) => '$a $b';
   @override
@@ -1871,7 +1871,7 @@ class StringsCs extends Strings {
       "Neodpovídá, přestože vaše druhé zařízení odpovídá. Je zapnuté, nebo mu router přidělil jinou IP adresu?";
   @override
   String tKoppelMetingVan(String tijd) =>
-      "Pozor: podle jeho vlastních hodin je toto měření z $tijd. Dostává zařízení ještě data a jdou jeho hodiny správně?";
+      "Pozor: podle hodin samotného zařízení je toto měření z $tijd. Dostává zařízení ještě data a jdou jeho hodiny správně?";
   @override
   String get koppelPoortDicht =>
       "Zařízení tam je, ale aplikaci nepustí dovnitř. Propojení je asi ještě vypnuté.";
@@ -2057,7 +2057,7 @@ class StringsCs extends Strings {
       "V Home Assistantu vytvořte ve svém profilu → Zabezpečení dlouhodobý přístupový token a vložte ho níže. Zadejte IP adresu svého Home Assistantu (port 8123). Aplikace čte síť, panely a baterii tak, jak je zná váš energetický přehled. Nejlépe si k tomu vytvořte samostatného uživatele bez administrátorských práv.";
   @override
   String get koppelStapYouless =>
-      "Zadejte IP adresu svého YouLess; najdete ji ve svém routeru. Aplikace čte výkon přímo z YouLess, bez cloudu. Má heslo? Pak ho vypněte: aplikace se nepřihlašuje.";
+      "Zadejte IP adresu svého YouLess; najdete ji ve svém routeru. Aplikace čte výkon přímo z YouLess, bez cloudu. Má heslo? Pak ho aplikace nemůže číst, protože se nepřihlašuje. Heslo nechte zapnuté.";
   @override
   String get koppelStapEsphome =>
       "Zadejte IP adresu svého SlimmeLezeru nebo jiné čtečky P1 s ESPHome. Webový server ESPHome musí být zapnutý; u SlimmeLezeru je zapnutý od výroby. Aplikace čte jen výkon.";
@@ -2426,7 +2426,7 @@ class StringsCs extends Strings {
       "Proč?";
   @override
   String get eigenPrijsWaaromTekst =>
-      "Ceny jdou z Tibberu přímo do tohoto telefonu. Není mezi tím žádný náš server. Vaše přihlášení zůstává šifrované v tomto telefonu. Chcete skončit? Klepněte zde na Odpojit: aplikace pak smaže vaše přihlášení i ceny. Když zapnete šifrovanou zálohu klíčů propojení, uloží se do ní i vaše přihlášení, zašifrované vaší heslovou frází. Souhlas úplně odvoláte ve svém účtu Tibber.";
+      "Ceny jdou z Tibberu přímo do tohoto telefonu. Není mezi tím žádný náš server. Vaše přihlašovací údaje zůstávají šifrované v tomto telefonu. Chcete skončit? Klepněte zde na Odpojit: aplikace pak smaže vaše přihlašovací údaje i ceny. Když zapnete šifrovanou zálohu klíčů propojení, uloží se do ní i vaše přihlašovací údaje, zašifrované vaší heslovou frází. Souhlas úplně odvoláte ve svém účtu Tibber.";
   @override
   String get eigenPrijsInloggen =>
       "Přihlásit se k Tibberu";
@@ -2465,7 +2465,7 @@ class StringsCs extends Strings {
       "Vaše vlastní cena je ${isToday ? "dnes" : "zítra"} od $van do $tot pod nulou: za elektřinu, kterou v tu dobu spotřebujete, dostanete zaplaceno. Co stejně musí běžet, zapněte v tu dobu.";
   @override
   String prijsEigenNegatiefNu(String tot) =>
-      "Vaše vlastní cena je teď pod nulou, do $tot: za elektřinu, kterou spotřebujete, dostanete zaplaceno. Co stejně musí běžet: teď.";
+      "Vaše vlastní cena je teď pod nulou, do $tot: za elektřinu, kterou spotřebujete, dostanete zaplaceno. Co stejně musí běžet, zapněte teď.";
   @override
   String eigenPrijsBekendTot(String moment) =>
       "Vaše ceny jsou známé do: $moment.";
@@ -2501,13 +2501,13 @@ class StringsCs extends Strings {
       "Odpojit?";
   @override
   String get eigenPrijsOntkoppelVraag =>
-      "Aplikace smaže vaše přihlášení k Tibberu a vaše ceny v tomto telefonu. Potom zase plánuje bez vaší vlastní ceny.";
+      "Aplikace smaže vaše přihlašovací údaje k Tibberu a vaše ceny v tomto telefonu. Potom zase plánuje bez vaší vlastní ceny.";
   @override
   String get onlineEigenPrijs =>
       "Vaše vlastní cena elektřiny, u Tibberu";
   @override
   String get onlineStuurtEigenAccount =>
-      "Odesláno: vaše vlastní přihlášení k Tibberu. Zpět: vaše vlastní ceny.";
+      "Odesláno: vaše vlastní přihlašovací údaje k Tibberu. Zpět: vaše vlastní ceny.";
   @override
   String get onlineViaInternet =>
       "Zařízení, které jste propojili přes internet vlastním klíčem, v tomto seznamu je.";
@@ -2582,7 +2582,7 @@ class StringsCs extends Strings {
       'Zařízení odpovídá, ale právě ho čtou jiné aplikace. Zkuste to znovu za minutu.';
   @override
   String get amKoppelMeterPin =>
-      'Váš WattWächter zatím nedostává z elektroměru žádný výkon. Je na optickém portu elektroměru? Pokud stále nic nedává, nejdřív odemkněte PIN elektroměru.';
+      'Váš WattWächter zatím nedostává z elektroměru hodnotu výkonu. Je na optickém portu elektroměru? Pokud stále nic nedává, nejdřív odemkněte PIN elektroměru.';
   @override
   String get amKoppelEsphomeNamen =>
       'Vaše čtečka ESPHome nemá senzory s názvy „Power Consumed“ a „Power Produced“. Aplikace čte jen tyto názvy, jak je má SlimmeLezer.';
@@ -2613,7 +2613,7 @@ class StringsCs extends Strings {
       "Pro Bosch, Siemens, Neff, Gaggenau a Constructa. Aplikace vidí, kdy vaše pračka, sušička nebo myčka skončí.";
   @override
   String get hcWaarom =>
-      "Přihlásíte se na stránce Home Connect ve svém prohlížeči. Aplikace vaše heslo nikdy nevidí. Klíč zůstane v tomto telefonu. Jen když zapnete šifrovanou zálohu klíčů propojení, uloží se do zálohy, zašifrovaný vaší heslovou frází. Aplikace něco spustí, jen když klepnete.";
+      "Přihlásíte se na stránce Home Connect ve svém prohlížeči. Aplikace vaše heslo nikdy nevidí. Klíč zůstane v tomto telefonu. Jen když zapnete šifrovanou zálohu klíčů zařízení, uloží se do zálohy, zašifrovaný vaší heslovou frází. Aplikace něco spustí, jen když klepnete.";
   @override
   String get hcKoppel =>
       "Propojit Home Connect";
@@ -2658,13 +2658,13 @@ class StringsCs extends Strings {
       "Start v $tijd (podle vašeho spotřebiče)";
   @override
   String hcNaAdvies(String duur) =>
-      "To je $duur po doporučení.";
+      "To je později, než doporučujeme: o $duur.";
   @override
   String hcVoorAdvies(String duur) =>
-      "To je $duur před doporučením.";
+      "To je dřív, než doporučujeme: o $duur.";
   @override
   String get hcZoalsAdvies =>
-      "To je přesně doporučení.";
+      "Přesně podle doporučení.";
   @override
   String get hcGeenEindtijd =>
       "Váš spotřebič zatím nemá čas ukončení.";
@@ -2804,7 +2804,7 @@ class StringsCs extends Strings {
       "Dům";
   @override
   String get grafiekHuisUitleg =>
-      "Dům je dopočítaný: síť plus slunce plus baterie.";
+      "Spotřeba domu je dopočítaná: síť plus slunce plus baterie.";
   @override
   String get grafiekBesteUren =>
       "Nejlepší hodiny";
@@ -2944,7 +2944,7 @@ class StringsCs extends Strings {
   String meldingenTijdThuis(String plaats) => "Oznámení chodí podle místního času: $plaats.";
   @override
   String ogKrapMorgen({required bool washToday}) =>
-      washToday ? "Od zítřka bude baterie na hraně. Raději perte dnes." : "Od zítřka bude baterie na hraně.";
+      washToday ? "Od zítřka bude v baterii málo energie. Raději perte dnes." : "Od zítřka bude v baterii málo energie.";
   @override
   String actieGeregeld(String apparaat) =>
       // Review 14 #5: one word for "I did it".
@@ -3002,16 +3002,16 @@ class StringsCs extends Strings {
   String get zelfGebruikGeenWinst => "S vaším tarifem vlastní spotřeba nic neušetří. Na čase nezáleží.";
   @override
   String get zonVerkochtPrijsTelt =>
-      "Tady vám solární elektřina vynese víc, když ji pošlete do sítě. Proto jsou vaše spotřebiče v nejlevnějších hodinách, ne na slunci.";
+      "Tady vám solární elektřina vynese víc, když ji pošlete do sítě. Proto aplikace plánuje vaše spotřebiče do nejlevnějších hodin, ne podle slunce.";
   @override
   String get boilerOpPrijs =>
-      "Bojler: nechte ho ohřívat v nejlevnějších hodinách, ne na slunci. Solární elektřina vám vynese víc, když ji pošlete do sítě.";
+      "Bojler: nechte ho ohřívat v nejlevnějších hodinách, ne když svítí slunce. Solární elektřina vám vynese víc, když ji pošlete do sítě.";
   @override
   String get zonGelijkPrijsTelt =>
-      "Tady vám solární elektřina vynese aspoň stejně, když ji pošlete do sítě. Proto jsou vaše spotřebiče v nejlevnějších hodinách, ne na slunci.";
+      "Tady vám solární elektřina vynese aspoň stejně, když ji pošlete do sítě. Proto aplikace plánuje vaše spotřebiče do nejlevnějších hodin, ne podle slunce.";
   @override
   String get boilerOpPrijsGelijk =>
-      "Bojler: nechte ho ohřívat v nejlevnějších hodinách, ne na slunci. Solární elektřina vám vynese aspoň stejně, když ji pošlete do sítě.";
+      "Bojler: nechte ho ohřívat v nejlevnějších hodinách, ne když svítí slunce. Solární elektřina vám vynese aspoň stejně, když ji pošlete do sítě.";
   @override
   String get zonAllesVerkocht =>
       "Veškerá vaše solární elektřina se prodává. Co doma spotřebujete, jde ze sítě. Na čase pro váš účet nezáleží.";
@@ -3028,12 +3028,12 @@ class StringsCs extends Strings {
   @override
   String get kleineApparatenVraag => "Co rádi nabíjíte ze sluneční energie?";
   @override
-  String get kleineApparatenUitleg => "Dnes vám pak řekne, kdy vaše panely dávají dost. Výkon každé nabíječky je odhad.";
+  String get kleineApparatenUitleg => "Obrazovka Dnes vám pak ukáže, kdy vaše panely dávají dost. Výkon každé nabíječky je odhad.";
   @override
-  String kleinApparaatWatt(int lo, int hi) => approx('$lo–${watt(hi)}');
+  String kleinApparaatWatt(int lo, int hi) => approx('$lo\u2060–\u2060${watt(hi)}');
   @override
   String kleineApparatenMoment(String van, String tot, List<String> namen) =>
-      "Od $van do $tot dávají vaše panely dost pro: ${namen.join(', ')}.";
+      "Od $van do $tot dávají vaše panely dost pro tato zařízení: ${namen.join(', ')}.";
   @override
   String get balkonsetKnop => "Balkonová sada";
   @override
@@ -3368,7 +3368,7 @@ class StringsCs extends Strings {
       "Pevná částka za měsíc nebo pásmo";
   @override
   String get tariefKostenVastUitleg =>
-      "Pevnou částku aplikace nepočítá na jeden cyklus: jedno praní na slunci ji nezmění. Když dodáte méně, můžete se ale dostat do nižšího pásma.";
+      "Pevnou částku aplikace nepočítá na jeden cyklus: jedno praní na vlastní elektřinu ze slunce ji nezmění. Když dodáte méně, můžete se ale dostat do nižšího pásma.";
   @override
   String autoRest(String kwh, {String? from, String? to}) =>
       from == null || to == null ? "Zbytek (${approxKwh(kwh)}) bude ze sítě." : "Zbytek (${approxKwh(kwh)}): od $from do $to.";
@@ -3670,13 +3670,13 @@ class StringsCs extends Strings {
       "Z toho, co jde do olověné baterie, se vrátí asi ${percent(pct)}. Údaj pochází ze studie pro ministerstvo energetiky USA (PNNL, 2020).";
   @override
   String accuAannames(String avondKw, String nachtKw, String? warmtepompKw) =>
-      "Zvoleno aplikací: bez slunce dům spotřebuje večer $avondKw\u00A0kW a v noci $nachtKw\u00A0kW.${warmtepompKw == null ? '' : " Vaše tepelné čerpadlo se počítá i po slunci: asi $warmtepompKw\u00A0kW."}";
+      "Zvoleno aplikací: bez slunce dům spotřebuje večer $avondKw\u00A0kW a v noci $nachtKw\u00A0kW.${warmtepompKw == null ? '' : " Vaše tepelné čerpadlo se počítá i po západu slunce: asi $warmtepompKw\u00A0kW."}";
   @override
   String accuBesparing(String van, String tot) =>
       "S domácí baterií se jako úspora počítá to, o kolik méně si dům vezme ze sítě než při cyklu v běžnou dobu (start mezi $van a $tot). Aplikace to počítá po půlhodinách, i s baterií.";
   @override
   String get geldBatterijOnbekend =>
-      "Máte domácí baterii, ale aplikace nezná její velikost. Proto tu není částka. Zadejte velikost v Nastavení; pak bude aplikace počítat s vaší baterií.";
+      "Máte domácí baterii, ale aplikace nezná její velikost. Proto tu není částka. Zadejte velikost v části $instellingen → $grpPlaatsPanelen → $grpDak; pak bude aplikace počítat s vaší baterií.";
   // R6-D2 (review 6, §3.3, §3.5, §1.9)
   @override
   String get nietNodig =>
@@ -3870,7 +3870,7 @@ class StringsCs extends Strings {
       "V Dánsku aplikace sama přičte síťový tarif vašeho provozovatele sítě za každou hodinu. Sem ho nezadávejte.";
   @override
   String get allInNettariefKies =>
-      "V Dánsku aplikace přičte síťový tarif vašeho provozovatele sítě za každou hodinu. Nejdřív si vyberte provozovatele sítě v části $stroomEnPrijs. Do té doby neuvidíte žádné částky.";
+      "V Dánsku aplikace přičte síťový tarif vašeho provozovatele sítě za každou hodinu. Nejdřív si vyberte provozovatele sítě v části $instellingen → $stroomEnPrijs. Do té doby neuvidíte žádné částky.";
   @override
   String get meldingOplossen =>
       "Opravit";
@@ -3894,7 +3894,7 @@ class StringsCs extends Strings {
       "Klepněte na dny, kdy je přes den někdo doma.";
   @override
   String get thuisWisseltMeer =>
-      "Vlastní čas pro každý den vyberete zde: $instellingen → $grpMeldingenThuis.";
+      "Vlastní čas pro každý den vyberete zde: $instellingen → $grpMeldingenThuis → $grpThuisWeg.";
   @override
   String get hintNacht =>
       "Raději ne v noci?";
@@ -4225,7 +4225,7 @@ class StringsCs extends Strings {
       "Deník jako tabulka (CSV)";
   @override
   String get fooiUitleg =>
-      "Spropitné pomáhá platit servery pro počasí, ceny elektřiny a sdílení se spolubydlícími a náklady na samotný vývoj, například GitHub. Díky tomu zůstává SunMoment bez reklam a bez účtu a zdarma pro ty, kdo platit nemohou. Spropitné je dobrovolné: nic navíc za ně nedostanete.";
+      "Spropitné pomáhá platit servery pro počasí, ceny elektřiny a sdílení v domácnosti a náklady na samotný vývoj, například GitHub. Díky tomu zůstává SunMoment bez reklam a bez účtu a zdarma pro ty, kdo platit nemohou. Spropitné je dobrovolné: nic navíc za ně nedostanete.";
   @override
   String fooiKnop(String prijs) =>
       "Spropitné $prijs";
@@ -4250,7 +4250,7 @@ class StringsCs extends Strings {
       "Vaše vlastní cena za kWh";
   @override
   String get allInUitleg =>
-      "S hodinovými cenami platíte víc než burzovní cenu. Zadejte, co se k ceně za kWh přičítá, jak to stojí na vyúčtování nebo ve smlouvě: daně a poplatky a přirážku dodavatele, obojí bez DPH. Pak uvidíte, kolik stojí každý cyklus, v centech. Bez těchto čísel vidíte jen levně a draho. Chcete-li cenu smazat, vyprázdněte pole.";
+      "S hodinovými cenami platíte víc než burzovní cenu. Zadejte, co se k ceně za kWh přičítá, jak to stojí na vyúčtování nebo ve smlouvě: daně a poplatky a přirážku dodavatele, obojí bez DPH. Pak uvidíte, kolik peněz stojí každý cyklus. Bez těchto čísel vidíte jen levně a draho. Chcete-li cenu smazat, vyprázdněte pole.";
   @override
   String get allInBelasting =>
       "Daně a poplatky za kWh (bez DPH)";
@@ -4292,7 +4292,7 @@ class StringsCs extends Strings {
       "Kolik by dalo $watt W na mém balkoně?";
   @override
   String get balkonUitleg =>
-      "Jen zkouška: vaše nastavení se nemění. Aplikace počítá se 2 běžnými solárními panely (dohromady 860\u00A0Wp). Níže vyberte, jak silná je vaše sada.";
+      "Jen zkouška: vaše nastavení se nemění. Aplikace počítá s běžnými solárními panely, každý má 430\u00A0Wp. Níže vyberte, jak silná je vaše sada.";
   @override
   String get balkonRechtop =>
       "Svisle (na zábradlí balkonu)";
@@ -4364,7 +4364,7 @@ class StringsCs extends Strings {
   // Finding 25 (kShareSettingsChoice, off): the switch for the above.
   @override
   String get huisInstellingenDelenAan =>
-      "Sdílet moje nastavení se spolubydlícími";
+      "Sdílet moje nastavení s domácností";
   @override
   String wegVanTot(String van, String tot) =>
       "Pryč od $van do $tot včetně";
@@ -4514,7 +4514,7 @@ class StringsCs extends Strings {
       "Nejdřív zadejte svou cenu za kWh. Pak může aplikace porovnat.";
   @override
   String get vergelijkEenAltijd =>
-      "S těmito cenami je vaše cena vždy levnější.";
+      "S těmito cenami je vaše cena vždy nižší.";
   @override
   String get vergelijkUrenAltijd =>
       "S těmito cenami je smlouva s levnými hodinami vždy levnější. I její cena v drahých hodinách je nižší než vaše cena.";
@@ -4639,7 +4639,7 @@ class StringsCs extends Strings {
   String runKeuzes(String naam) =>
       '$andersMenu, $naam: dnes ne nebo už hotovo';
   @override
-  String drogerMorgen(String tijd) => 'Zítra v $tijd se sušička do slunce vejde.';
+  String drogerMorgen(String tijd) => 'Zítra v $tijd se sušička do slunných hodin vejde.';
   // r4-a2 (review 4, nr. 4, 6, 9, 18, 25)
   @override
   String get meldingWinterSub =>
@@ -4785,6 +4785,9 @@ class StringsCs extends Strings {
           ? 'Auto: nabíjejte od $from do $to. Tehdy je elektřina nejlevnější.'
           : 'Auto: nabíjejte od $from do $to ($kwh\u00A0kWh). Tehdy je elektřina nejlevnější.';
   @override
+  String autoGoedkoopHeleTijd(String to) =>
+      'Auto: do $to je elektřina každou hodinu stejně levná. Nabíjejte, kdy se vám to hodí.';
+  @override
   String autoGoedkoopTeKort(String from, String to, String kwh) =>
       'Auto: nabíjejte od $from do $to ($kwh\u00A0kWh). Jen v levných hodinách se to nestihne.';
   @override
@@ -4820,10 +4823,10 @@ class StringsCs extends Strings {
       'Počasí: DWD (CC BY 4.0).';
   @override
   String ogKrapVanaf(int weekday) =>
-      'Baterie bude napjatá od: ${weekdagLang(weekday)}.';
+      'V baterii bude málo energie od: ${weekdagLang(weekday)}.';
   @override
   String ogWachtNietDag(int weekday, int dag) =>
-      'Baterie bude napjatá od: ${weekdagLang(weekday)}. Nejlepší den na praní před tím: ${weekdagLang(dag)}.';
+      'V baterii bude málo energie od: ${weekdagLang(weekday)}. Nejlepší den na praní před tím: ${weekdagLang(dag)}.';
   @override
   String somNietGoedkoper(String at, String normal) =>
       '1 kWh pak stojí $at, v běžnou dobu $normal. To není levnější, takže aplikace tu nepočítá žádnou úsporu.';
@@ -4898,7 +4901,7 @@ class StringsCs extends Strings {
       'Odesláno: nic o vás';
   @override
   String get onlineStuurtHuis =>
-      'Odesláno: číslo vaší domácnosti a tohoto telefonu a kontrolní číslo. Zbytek je šifrovaný.';
+      'Odesláno: náhodný kód vaší domácnosti a tohoto telefonu (ne vaše telefonní číslo) a kontrolní číslo. Zbytek je šifrovaný.';
   @override
   String get onlineGelukt =>
       'Hotovo';
@@ -4921,20 +4924,20 @@ class StringsCs extends Strings {
       'To je víc než vaše cena elektřiny. Myslíte $amount?';
   @override
   String tariefSaldeertKosten(String cost) =>
-      'Dokud máte saldování, každá kWh spotřebovaná sami ušetří poplatek za přetoky: asi $cost.';
+      'Dokud máte saldování, každá kWh, kterou spotřebujete sami, ušetří poplatek za přetoky: asi $cost.';
   @override
   String get tariefSaldeertVraag =>
       'Dokud máte saldování, načasování ušetří málo. Platíte poplatek za přetoky? Zadejte ho v části „Vaše cena elektřiny“.';
   @override
   String besparingEigenKosten(String now, String later, int fromYear) =>
-      'S vaším tarifem každá kWh spotřebovaná sami ušetří teď $now (poplatek za přetoky) a od roku $fromYear $later.';
+      'S vaším tarifem každá kWh, kterou spotřebujete sami, ušetří teď $now (poplatek za přetoky) a od roku $fromYear $later.';
   @override
   String somEigenTariefKosten(
           String prijs, String terug, String kosten, String verschil) =>
-      'S vaším tarifem: nákup elektřiny stojí $prijs za kWh, přetok do sítě přinese $terug a stojí $kosten. Každá kWh spotřebovaná sami tedy ušetří $verschil.';
+      'S vaším tarifem: nákup elektřiny stojí $prijs za kWh, přetok do sítě přinese $terug a stojí $kosten. Každá kWh, kterou spotřebujete sami, tedy ušetří $verschil.';
   @override
   String somSalderenKosten(String kosten) =>
-      'Dokud máte saldování, co dodáte do sítě, se odečte od toho, co odeberete. Poplatek za přetoky ale platíte ze všeho, co dodáte. Každá kWh spotřebovaná sami tedy ušetří $kosten.';
+      'Dokud máte saldování, co dodáte do sítě, se odečte od toho, co odeberete. Poplatek za přetoky ale platíte ze všeho, co dodáte. Každá kWh, kterou spotřebujete sami, tedy ušetří $kosten.';
   @override
   String get bronTerugleverkosten =>
       'Poplatek za přetoky: částka, kterou jste sami zadali, z ročního vyúčtování nebo ceníku.';
@@ -4963,7 +4966,7 @@ class StringsCs extends Strings {
       'V běžnou dobu (start mezi $van a $tot) je to v průměru ${approxKwh(kwh)} (${approxPercent(pct)}).';
   @override
   String get regelBesteStart =>
-      'Aplikace zkouší každou půlhodinu a volí start, kdy slunce pokryje cykly nejlépe.';
+      'Aplikace porovnává časy startu po půlhodinách a vybere ten, při kterém slunce pokryje cykly nejlépe.';
   @override
   String get regelNaWas =>
       'Sušička se spustí až po dokončení pračky.';
@@ -5001,7 +5004,7 @@ class StringsCs extends Strings {
       "$dag může praní dostat ${approxKwh(kwhDag)} vlastního slunce, ${isToday ? 'dnes' : 'zítra'} ${approxKwh(kwhNu)}. Aplikace řekne „nechte praní“, jen když pozdější den dá aspoň o $grens\u00A0kWh víc.";
   @override
   String somEigenTarief(String prijs, String terug, String verschil) =>
-      'S vaším tarifem: nákup elektřiny stojí $prijs za kWh, přetok do sítě přinese $terug. Každá kWh spotřebovaná sami tedy ušetří $verschil.';
+      'S vaším tarifem: nákup elektřiny stojí $prijs za kWh, přetok do sítě přinese $terug. Každá kWh, kterou spotřebujete sami, tedy ušetří $verschil.';
   @override
   String somSchatting(String bereik, String laag) =>
       'Nezadali jste vlastní tarif. Aplikace počítá s odhadem pro vaši zemi: kWh spotřebovaná sami ušetří $bereik. Bereme spodní hranici: $laag.';
@@ -5037,7 +5040,7 @@ class StringsCs extends Strings {
       "${isToday ? "Dnes" : "Zítra"} od $van do $tot může být cena záporná. Je to odhad, takže to není jisté. Co stejně musí běžet, zapněte v tu dobu.";
   @override
   String prijsKansNegatiefNu(String tot) =>
-      "Cena teď může být záporná, do $tot. Je to odhad, takže to není jisté. Co stejně musí běžet: teď.";
+      "Cena teď může být záporná, do $tot. Je to odhad, takže to není jisté. Co stejně musí běžet, zapněte teď.";
   @override
   String prijsKansNegatiefZon(String van, String tot) =>
       "Mezi $van a $tot může být cena záporná: dodávka do sítě vás pak může stát peníze. Spotřebujte v tu dobu co nejvíc sami.";
@@ -5083,7 +5086,7 @@ class StringsCs extends Strings {
       'Baterie: ${approxKwh(begin)} na začátku dne, ${approxKwh(eind)} na konci.';
   @override
   String ogSomKrap(String reserve) =>
-      'Těsné znamená: baterie má na konci dne méně než ${approxKwh(reserve)}, nebo se vybije. Tolik si aplikace sama nechává jako rezervu.';
+      '„Málo energie“ znamená: baterie má na konci dne méně než ${approxKwh(reserve)}, nebo se vybije. Tolik si aplikace sama nechává jako rezervu.';
   @override
   String get taalLandWijzig => 'Změnit';
   @override
@@ -5152,6 +5155,11 @@ class StringsCs extends Strings {
   @override
   String get zonVergelijk =>
       clockTexts('Ve srovnání s běžnou dobou mezi 07:00 a 22:00: jako úspora se počítá jen elektřina z vlastního slunce navíc.');
+  @override
+  String get checkMeldingKlaar => 'Další oznámení je naplánované';
+  @override
+  String get checkMeldingGeen =>
+      'Teď není naplánované žádné oznámení. To je normální, když se neblíží vhodná chvíle, nebo když to není váš den pro oznámení.';
   @override
   String get checkGeplandGeenPanelen =>
       'Ranní oznámení není naplánované. To je normální, když už dnes nepřijde levná chvíle, nebo když dnes není váš den pro oznámení.';
@@ -5274,7 +5282,7 @@ class StringsCs extends Strings {
         'Občas SunMoment otevřete. Aplikace pak připraví oznámení na další dny.',
         'Zkontrolujte, že jsou oznámení zapnutá: Nastavení → Oznámení → SunMoment.',
         // u2msg (low of D10): Low Power Mode stops the background refresh.
-        'Zapněte Aktualizace na pozadí: Nastavení → Obecné → Aktualizace na pozadí → SunMoment. Úsporný režim je pozastaví.',
+        'Zapněte Aktualizace na pozadí: Nastavení → Obecné → Aktualizace na pozadí → SunMoment. Režim nízké spotřeby je pozastaví.',
       ];
   @override
   String get widgetPinUitlegIos =>
@@ -5296,7 +5304,7 @@ class StringsCs extends Strings {
       'Ještě ${approx(beurten)} ${_plural(beurten, one: 'cyklus', few: 'cykly', other: 'cyklů')} a $prijs se vám vrátí.';
   @override
   String proefAlTerug(String prijs) =>
-      'To je už víc než $prijs, které SunMoment stojí.';
+      'To je podle odhadu už víc než $prijs, které SunMoment stojí.';
   @override
   String get terugverdiendTitel =>
       'SunMoment se vám už vrátil (odhad)';
@@ -5440,7 +5448,7 @@ class StringsCs extends Strings {
       'Tip';
   @override
   String get tipWas30 =>
-      'Perte na 30 °C místo 40 °C. Je to 2× až 3× levnější.';
+      'Perte na 30 °C místo 40 °C. Pračka pak spotřebuje jen třetinu až polovinu elektřiny.';
   @override
   String get tipWasEco =>
       'Zvolte program eco 40-60. Spotřebuje v průměru o 25\u00A0% méně elektřiny než program bavlna.';
@@ -5525,7 +5533,7 @@ class StringsCs extends Strings {
         DayNote.noGoodMoment => 'Bez oznámení: žádná dobrá chvíle se sluncem.',
         DayNote.rhythm => 'Bez oznámení: nebyl to jeden z vašich nejslunečnějších dnů.',
         // u2msg (D70): the steady sun, not the rhythm.
-        DayNote.steady => 'Bez oznámení: stejné slunce jako v předchozích dnech, které už oznámení dostaly.',
+        DayNote.steady => 'Bez oznámení: stejně slunečno jako v předchozích dnech, a na ty už oznámení přišlo.',
         DayNote.notRun => 'Bez oznámení: aplikace nemohla plánovat.',
       };
   @override
@@ -5565,7 +5573,7 @@ class StringsCs extends Strings {
   String get voorwaarden => 'Podmínky';
   @override
   String get koopGeldTerug =>
-      "Nejste spokojeni? Do 14 dnů dostanete peníze zpět.";
+      "Nejste spokojeni? Do 14 dnů od nákupu můžete žádat o vrácení peněz.";
   @override
   String get ogVraag =>
       "Bez připojení k elektrické síti (dům, chata, loď, obytné auto)";
@@ -5628,7 +5636,7 @@ class StringsCs extends Strings {
       'Je to na typovém štítku. Pokud nevíte, nechte prázdné.';
   @override
   String get ogWaarschuw =>
-      'Upozornit mě večer před napjatým dnem';
+      'Upozornit mě večer předem, když bude málo elektřiny';
   @override
   String get ogKaartTitel =>
       'Vaše baterie';
@@ -5649,7 +5657,7 @@ class StringsCs extends Strings {
       isToday ? 'Dnes nedostatek: šetřete, nebo naplánujte generátor.' : 'Zítra nedostatek: šetřete, nebo naplánujte generátor.';
   @override
   String ogGrijsVanaf(int weekday) =>
-      'Napjato od: ${weekdagLang(weekday)}. Perte raději dřív.';
+      'Málo elektřiny od: ${weekdagLang(weekday)}. Perte raději dřív.';
   @override
   String get ogGeschat =>
       'Odhad: aplikace neví, jak je vaše baterie nabitá.';
@@ -5670,7 +5678,7 @@ class StringsCs extends Strings {
       'Příliš silné pro váš střídač: $names.';
   @override
   String get ogMeldingTitel =>
-      'Zítra to bude na hraně';
+      'Zítra bude málo elektřiny';
   @override
   String ogMeldingLeegOm(String tijd) =>
       'Vaše baterie se zítra kolem $tijd nejspíš vybije. Šetřete, nebo počítejte s generátorem.';
@@ -5691,7 +5699,7 @@ class StringsCs extends Strings {
       "Burzovní cena je ${isToday ? "dnes" : "zítra"} od $van do $tot pod nulou. Elektřina je v tu dobu nejlevnější za celý den. Co stejně musí běžet, zapněte v tu dobu.";
   @override
   String prijsNegatiefNu(String tot) =>
-      "Burzovní cena je teď pod nulou, do $tot. Elektřina je teď nejlevnější za celý den. Co stejně musí běžet: teď.";
+      "Burzovní cena je teď pod nulou, do $tot. Elektřina je teď nejlevnější za celý den. Co stejně musí běžet, zapněte teď.";
   @override
   String get prijsBron =>
       'Burzovní ceny (dynamický tarif): Energinet (www.energidataservice.dk), CC BY 4.0. Aplikace je řadí po dnech.';
@@ -5798,7 +5806,7 @@ class StringsCs extends Strings {
       "Očekávaná velkoobchodní cena je ${isToday ? "dnes" : "zítra"} od $van do $tot pod nulou. Elektřina je v tu dobu nejspíš nejlevnější za celý den. Co stejně musí běžet, zapněte v tu dobu.";
   @override
   String prijsNegatiefNuVerwacht(String tot) =>
-      "Očekávaná velkoobchodní cena je teď pod nulou, do $tot. Elektřina je teď nejspíš nejlevnější za celý den. Co stejně musí běžet: teď.";
+      "Očekávaná velkoobchodní cena je teď pod nulou, do $tot. Elektřina je teď nejspíš nejlevnější za celý den. Co stejně musí běžet, zapněte teď.";
   @override
   String beursBeurtVerwacht(
           String prijs, String gewoon, String van, String tot) =>
@@ -6224,7 +6232,7 @@ class StringsCs extends Strings {
   @override
   String checkGepland(bool ok) => ok
       ? 'Další ranní oznámení je naplánované'
-      : 'Ranní oznámení není naplánované. Při malém slunci je to normální, nebo když nejde o jeden z vašich nejslunečnějších dnů.';
+      : 'Ranní oznámení není naplánované. Je to normální, když je málo slunce nebo když nejde o jeden z vašich nejslunečnějších dnů.';
   @override
   String checkAchtergrond(String? tijd) => tijd == null
       ? 'Aplikace se zatím sama neaktualizovala. Stane se to do jednoho dne.'
@@ -6456,7 +6464,7 @@ class StringsCs extends Strings {
             ),
             (
               'V zimě mnohem méně slunce',
-              'V červnu a červenci dopadne v průměru přes 160\u00A0kWh slunečního světla na každý metr čtvereční, v prosinci méně než 20\u00A0kWh. Vaše panely v zimě vyrobí mnohem méně.',
+              'V červnu a červenci dopadne v průměru přes 160\u00A0kWh slunečního světla měsíčně na každý metr čtvereční, v prosinci méně než 20\u00A0kWh. Vaše panely v zimě vyrobí mnohem méně.',
             ),
             (
               'Chladné slunečné dny jsou pro panely dobré',
@@ -6863,7 +6871,7 @@ class StringsCs extends Strings {
             ),
             (
               'DPH 5,5\u00A0% na malé solární systémy',
-              'Panely do 9 kW na bydlení mají DPH 5,5\u00A0% místo 20\u00A0%. Montážník musí mít certifikaci a elektřina se musí spotřebovat na místě. Domácí baterie se do toho nepočítá.',
+              'Panely do 9 kW na obytném domě mají DPH 5,5\u00A0% místo 20\u00A0%. Montážník musí mít certifikaci a elektřina se musí spotřebovat na místě. Domácí baterie se do toho nepočítá.',
             ),
             (
               'Do 3 kWp: žádná daň z prodané elektřiny',
@@ -6879,7 +6887,7 @@ class StringsCs extends Strings {
             ),
             (
               'V noci vždy aspoň 5 levných hodin',
-              'I s levnými hodinami odpoledne vám v noci zůstane aspoň 5 levných hodin za sebou, mezi 23:00 a 7:00.',
+              'I s levnými hodinami odpoledne vám v noci zůstane aspoň 5 levných hodin za sebou, mezi 23:00 a 07:00.',
             ),
             (
               'Bojler na časovači? Přenastavte ho sami',
@@ -7074,7 +7082,7 @@ class StringsCs extends Strings {
   @override
   List<String> get hulpAlleStappen => const [
         'Občas SunMoment otevřete – pro Android tak aplikace zůstane „aktivní“.',
-        'Nastavení → Aplikace → SunMoment → Baterie → zvolte „Neomezeno“, nebo vypněte „Pozastavit aktivitu aplikace, pokud se nepoužívá“.',
+        'Nastavení → Aplikace → SunMoment → Baterie → zvolte „Neomezeno“, nebo vypněte „Pozastavit aktivitu při nepoužívání“.',
         'Zkontrolujte, že jsou oznámení zapnutá: Nastavení → Aplikace → SunMoment → Oznámení.',
       ];
   @override
@@ -7141,7 +7149,118 @@ class StringsCs extends Strings {
       '${isToday ? 'Dnes' : 'Zítra'} už není slunečné okno pro: $names.';
   @override
   String get timerStapVraag =>
-      'Jde váš časovač po půlhodinách, nebo po celých hodinách?';
+      "Po jakých krocích jde váš časovač?";
+  @override
+  String timerStapHint(String uur) =>
+      "Nejdřív po půlhodinách a pak po celých hodinách? Zvolte „$uur“.";
+  @override
+  String timerMerkStapEerstHalf(String grens, String uur) =>
+      "Nad $grens jde tento spotřebič po celých hodinách. U kroků zvolte „$uur“.";
+  @override
+  String timerMerkStapVan(String uren) =>
+      "Krok tohoto spotřebiče je $uren.";
+  @override
+  String get timerMerkMaxVerschilt =>
+      "Maximum se liší podle modelu.";
+  @override
+  String get timerLetOpKop =>
+      "Dělá spotřebič něco jiného?";
+  @override
+  String get timerLetOpStart =>
+      "Neodpočítává? Zkontrolujte, zda jsou dvířka dobře zavřená a zda jste stiskli start.";
+  @override
+  String get timerLetOpMeteen =>
+      "Spustí se hned? Zvolená doba je kratší než program. Zvolte delší.";
+  @override
+  String get timerLetOpUit =>
+      "Vypnuli jste ho, nebo vypadl proud? Nastavení časovače se často ztratí. Nastavte ho znovu.";
+  @override
+  String get timerLetOpSlot =>
+      "Tlačítka nereagují? Možná je zapnutý dětský zámek. Často se vypne, když pár sekund podržíte tlačítko se zámkem.";
+  @override
+  String get timerLetOpWasmiddel =>
+      "Má prádlo dlouho čekat? Lepší je prášek než tekutý prací prostředek.";
+  @override
+  String get accuVeilig =>
+      "Baterii kola, koloběžky nebo skútru nabíjejte, jen když jste doma a vzhůru. Až bude plná, odpojte ji ze zásuvky.";
+  @override
+  String get voorbeeldAirco =>
+      "Mobilní klimatizace";
+  @override
+  String get voorbeeldBroodbakmachine =>
+      "Domácí pekárna";
+  @override
+  String get voorbeeldStep =>
+      "E-koloběžka";
+  @override
+  String get voorbeeldScooter =>
+      "Elektrický skútr";
+  @override
+  String get voorbeeldSlowcooker =>
+      "Pomalý hrnec";
+  @override
+  String get voorbeeldWasDroog =>
+      "Pračka se sušičkou";
+  @override
+  String get timerMerkStopUit =>
+      "Chcete zrušit? Vypněte spotřebič.";
+  @override
+  String get timerMerkStopNul =>
+      "Chcete zrušit? Tiskněte tlačítko časovače, dokud čas nezmizí.";
+  @override
+  String get timerMerkStopPauze =>
+      "Chcete zrušit? Stiskněte nejprve start/pauza a pak nastavte čas na nulu.";
+  @override
+  String get timerMerkStopStart =>
+      "Chcete zrušit? Podržte tlačítko start několik sekund.";
+  @override
+  String get timerMerkStopTimer =>
+      "Chcete zrušit? Podržte tlačítko časovače několik sekund.";
+  @override
+  String get timerMerkStopProgramma =>
+      "Chcete zrušit? Zvolte jiný program.";
+  @override
+  String get timerMerkStopMeteen =>
+      "Když pak tlačítko časovače stisknete ještě jednou, program začne hned.";
+  @override
+  String get timerMerkStroomWeg =>
+      "Vypadl proud, nebo byla vytažená zástrčka? Nastavení časovače je pryč. Nastavte ho znovu.";
+  @override
+  String get timerMerkStroomKlok =>
+      "Vypadl proud? Nastavte znovu hodiny i časovač.";
+  @override
+  String get timerMerkStroomBlijft =>
+      "Hodiny jdou dál i při výpadku proudu.";
+  @override
+  String get timerMerkGeenSchakelaar =>
+      "Nedávejte mezi zásuvku a tento spotřebič spínací hodiny ani jiný vypínač. Návod to zakazuje.";
+  @override
+  String get timerMerkTeKort =>
+      "Je čas kratší než program? Pak spotřebič začne hned.";
+  @override
+  String get timerMerkVenster =>
+      "Na hodinách zvolíte čas začátku a konce. Převezměte je z aplikace.";
+  @override
+  String get timerLetOpSchakelklok =>
+      "Nepřipojujte pračku, sušičku ani myčku ke spínacím hodinám ani k chytré zásuvce. Mnoho výrobců to zakazuje. Použijte časovač přímo na spotřebiči.";
+  @override
+  String timerMerkFout(String modellen) =>
+      "Máte $modellen, vyrobenou od srpna do listopadu 2024? Kvůli závadě může začít hned. Výrobce ji opraví zdarma.";
+  @override
+  String get timerMerkStap10 =>
+      "Tento spotřebič se nastavuje po deseti minutách.";
+  @override
+  String get timerMerkEenSchema =>
+      "Má plán i vaše nabíječka? Zapněte jen jeden, jinak se auto možná nenabije.";
+  @override
+  String get apparaatRijstkoker =>
+      "Rýžovar";
+  @override
+  String get apparaatAirco =>
+      "Klimatizace";
+  @override
+  String get timerMerkAlle =>
+      "Vše";
   @override
   String halveUren(int minutes) {
     final halves = (minutes + 15) ~/ 30;
@@ -7343,6 +7462,122 @@ class StringsCs extends Strings {
   String get regelFeitExportVast =>
       "Zákazníci PG&E a SCE, kteří požádají o připojení nových panelů do konce roku 2027, dostávají devět let o něco vyšší kredit za elektřinu dodanou do sítě.";
 
+  // Facts of more countries (regels/facts.json, 25 December 2026).
+  @override
+  String get regelFeitHulpTitel =>
+      "Problém s dodavatelem?";
+  @override
+  String regelFeitHulp(String naam) =>
+      "Nejdřív podejte reklamaci u firmy. Nevyřešilo se to? $naam vám zdarma pomůže.";
+  @override
+  String get regelFeitAccusubsidieTitel =>
+      "Příspěvek na domácí baterii klesá";
+  @override
+  String get regelFeitAccusubsidie =>
+      "Státní příspěvek na domácí baterii klesá po krocích. Rozhoduje den, kdy se baterie nainstaluje, ne den objednávky.";
+  @override
+  String get regelFeitBelastingvrijTitel =>
+      "Žádná daň z dodané elektřiny";
+  @override
+  String get regelFeitBelastingvrij =>
+      "Z toho, co dostanete za elektřinu dodanou z domu do sítě, neplatíte daň z příjmů, a to do ročního limitu.";
+  @override
+  String get regelFeitKortingWegTitel =>
+      "Konec slevy na dani za dodanou elektřinu";
+  @override
+  String get regelFeitKortingWeg =>
+      "Za elektřinu dodanou do sítě od roku 2026 už slevu na dani nedostanete. Proto se vyplatí spotřebovat vlastní solární elektřinu víc než dřív.";
+  @override
+  String get regelFeitTienJaarPrijsTitel =>
+      "Pevná cena končí po 10 letech";
+  @override
+  String get regelFeitTienJaarPrijs =>
+      "Za svou solární elektřinu dostáváte 10 let pevnou cenu. Potom si vyberte nového odběratele, nebo víc spotřebujte sami. Bez nové smlouvy za ni nedostanete nic.";
+  @override
+  String get regelFeitTienJaarOudTitel =>
+      "Starý režim trvá 10 let";
+  @override
+  String get regelFeitTienJaarOud =>
+      "Máte ještě starý režim, kdy se dodaná elektřina odečítá od spotřeby? Končí 10 let po spuštění vašich panelů. Zjistěte si to datum. Potom je lepší spotřebovat solární elektřinu doma.";
+  @override
+  String get regelFeitSubsidiePanelenTitel =>
+      "Příspěvek na solární panely";
+  @override
+  String get regelFeitSubsidiePanelen =>
+      "Na solární panely na svém domě můžete dostat státní příspěvek. Požádejte na oficiálním webu PM Surya Ghar.";
+  @override
+  String get regelFeitGeenBtwTitel =>
+      "Teď bez DPH na panely a baterie";
+  @override
+  String get regelFeitGeenBtw =>
+      "Necháváte si nainstalovat solární panely nebo domácí baterii? Teď neplatíte DPH. Potom to bude 5\u00A0%. Když je koupíte bez instalace, DPH platíte.";
+  @override
+  String get regelFeitPiekVergoedingTitel =>
+      "Něco navíc za dodávku ve špičce";
+  @override
+  String get regelFeitPiekVergoeding =>
+      "Provozovatelé sítí musí platit za elektřinu, kterou domácnosti dodají ve špičce. Zeptejte se dodavatele, které hodiny to jsou a kolik dostanete.";
+  @override
+  String get regelFeitUurprijsTitel =>
+      "Volba hodinových cen";
+  @override
+  String get regelFeitUurprijs =>
+      "Dostáváte za dodanou elektřinu ještě měsíční cenu? Můžete dodavatele požádat o hodinové ceny. Pak vám může vyplatit větší část zbylého kreditu. K měsíční ceně se už vrátit nedá.";
+  @override
+  String get regelFeitAftrekTitel =>
+      "Odpočet z daně za panely z roku 2026";
+  @override
+  String get regelFeitAftrek =>
+      "Nechali jste si doma v roce 2026 nainstalovat panely a zaplatili je? Část můžete odečíst z daně z příjmů. Uveďte to v přiznání za rok 2026 a účty si schovejte.";
+  @override
+  String get regelFeitDelenTitel =>
+      "Sdílení solární elektřiny";
+  @override
+  String get regelFeitDelen =>
+      "Solární elektřinu, kterou nespotřebujete, můžete přes síť sdílet s jinými adresami, třeba s rodinou nebo sousedy. Nejdřív je nutná registrace. Pravidla najdete ve zdroji.";
+  @override
+  String get regelFeitVerlooptTitel =>
+      "Váš kredit propadne";
+  @override
+  String regelFeitVerloopt(int maanden) =>
+      "Kredit za dodanou elektřinu platí $maanden měsíců. Potom už se z účtu neodečítá. Využijte ho včas.";
+  @override
+  String get regelFeitAnderHuisTitel =>
+      "Kredit pro jiný dům";
+  @override
+  String get regelFeitAnderHuis =>
+      "Zbývá vám kredit za dodanou elektřinu? Můžete ho použít i pro jiný dům na vaše jméno u stejného provozovatele sítě nebo dodavatele. Zeptejte se na to.";
+  @override
+  String get regelFeitPerMaandTitel =>
+      "Započítává se po měsících";
+  @override
+  String get regelFeitPerMaand =>
+      "Dodaná elektřina se započítává jen proti elektřině, kterou odeberete ze sítě ve stejném měsíci. Ve slunečných měsících proto co nejvíc spotřebujte sami.";
+  @override
+  String get regelFeitAanmeldenTitel =>
+      "Zaregistrujte své panely";
+  @override
+  String get regelFeitAanmelden =>
+      "Solární panely připojené k síti musíte zaregistrovat u společnosti Eskom nebo u své obce. Máte elektřinu přímo od Eskomu? Pak je registrace systémů do 50 kVA zatím zdarma.";
+  @override
+  String get regelFeitContractTitel =>
+      "Chcete za elektřinu peníze? Uzavřete smlouvu";
+  @override
+  String get regelFeitContract =>
+      "Peníze za dodanou elektřinu dostanete, jen když máte smlouvu s odběratelem. Bez smlouvy jde vaše elektřina do sítě zadarmo.";
+  @override
+  String get regelFeitHelftTitel =>
+      "Prodejte až polovinu";
+  @override
+  String get regelFeitHelft =>
+      "Běžně můžete do sítě prodat až polovinu elektřiny ze své střechy. Jako domácnost kvůli tomu nemusíte zakládat firmu.";
+  @override
+  String get regelFeitKortingOverTitel =>
+      "Zbyla vám sleva na dani z dřívějška?";
+  @override
+  String get regelFeitKortingOver =>
+      "Na panely nainstalované po roce 2025 už federální sleva na dani není. Zbyla vám část dřívější slevy? Můžete ji převést do dalšího přiznání.";
+
   // V7 simple1: "Eenvoudige weergave" (ui/today/simple_view.dart).
   @override
   String get eenvoudigeWeergave =>
@@ -7376,7 +7611,7 @@ class StringsCs extends Strings {
   // UK, slow car charging with a capacity tariff, Tempo in France.
   @override
   String get contractOnbekend =>
-      'Zatím jste nevybrali, jak za elektřinu platíte. Proto aplikace zatím neukazuje čas. Podívejte se na vyúčtování: jsou-li na něm dvě sazby, máte levnější hodiny.';
+      'Zatím jste nevybrali, jak za elektřinu platíte. Proto aplikace zatím neukazuje čas. Podívejte se na vyúčtování: jsou-li na něm dvě různé ceny za kWh, máte levnější hodiny.';
   @override
   String ogBatterijCheck(String ah, int volt, String kwh) =>
       'Je to správně? Na baterii bývá uvedeno Ah. $ah\u00A0Ah při $volt\u00A0V je $kwh\u00A0kWh.';
@@ -7388,7 +7623,7 @@ class StringsCs extends Strings {
       'Auto: nabíjejte od $from do $to proudem $amps\u00A0A na fázi. Pomalé nabíjení udrží vaši nejvyšší měsíční špičku nízkou.';
   @override
   String get ampMinVraag =>
-      'Od jakého proudu se vaše auto nabíjí?';
+      "Jaký je nejnižší nabíjecí proud vašeho auta?";
   @override
   String get autoTraagVerlies =>
       'Pomalé nabíjení ztrácí v nabíječce auta o něco víc elektřiny.';
@@ -7517,7 +7752,7 @@ class StringsCs extends Strings {
   // ordinary one of the time of year (core/season_normal.dart).
   @override
   String get seizoenGoedeDag =>
-      'Na toto roční období je to dobrý den.';
+      'Na toto roční období je to příznivý den.';
   @override
   String get maandZonMinder =>
       'Slunce bylo méně než obvykle v tomto ročním období. Bylo to počasím, ne vámi.';
@@ -7643,7 +7878,7 @@ class StringsCs extends Strings {
       'Nová cena od data';
   @override
   String get prijsVanafUitleg =>
-      'Například nová smlouva od 1. ledna. Do toho dne aplikace počítá s vaší současnou cenou, potom s novou. Co jste ušetřili v dřívějších letech, se dál počítá se starou cenou. I to, co jste v tom roce ušetřili před tím dnem, se počítá s novou cenou.';
+      'Například nová smlouva od 1. ledna. Do toho dne aplikace počítá s vaší současnou cenou, potom s novou. Co jste ušetřili v dřívějších letech, se dál počítá se starou cenou. Ale to, co jste v tom roce ušetřili před tím dnem, se pak počítá s novou cenou.';
   @override
   String get prijsVanafDag =>
       'Od';
@@ -7671,10 +7906,10 @@ class StringsCs extends Strings {
       "Prázdné = bez omezení. Ví to váš provozovatel sítě nebo instalační firma. Aplikace to používá jen pro čas nabíjení baterie.";
   @override
   String accuLaadPas(String tijd) =>
-      "Nechte baterii dnes nabíjet až zhruba od $tijd. Pak bude mít ještě místo, až vaše slunce překročí váš limit. Ne každá aplikace baterie umí nastavit čas začátku.";
+      "Nechte baterii dnes nabíjet až zhruba od $tijd. Pak bude mít ještě místo, až budete mít víc solární elektřiny, než smíte dodat do sítě. Ne každá aplikace baterie umí nastavit čas začátku.";
   @override
   String accuLaadPasMorgen(String tijd) =>
-      "Nechte baterii zítra nabíjet až zhruba od $tijd. Pak bude mít ještě místo, až vaše slunce překročí váš limit. Ne každá aplikace baterie umí nastavit čas začátku.";
+      "Nechte baterii zítra nabíjet až zhruba od $tijd. Pak bude mít ještě místo, až budete mít víc solární elektřiny, než smíte dodat do sítě. Ne každá aplikace baterie umí nastavit čas začátku.";
   @override
   String accuLaadPasWinst(String kwh, String watt) =>
       "Pokud slunce přijde podle očekávání, ponecháte si tak zhruba $kwh\u00A0kWh slunce, které by jinak přišlo nazmar nad vaším limitem dodávky do sítě $watt\u00A0W.";
@@ -7879,7 +8114,7 @@ class StringsCs extends Strings {
       "Je to správně? Na baterii bývá uvedeno Ah. $ah\u00A0Ah je ${withKwh(kwh12)} při 12\u00A0V, ${withKwh(kwh24)} při 24\u00A0V nebo ${withKwh(kwh48)} při 48\u00A0V.";
   @override
   String get ogOnderweg =>
-      "Jste na cestě? Pak v $instellingen → $grpPlaats zvolte, kde teď jste. Zkontrolujte také, zda směr vašich panelů stále sedí.";
+      "Jste na cestě? Pak v $instellingen → $grpPlaatsPanelen → $grpPlaats zvolte, kde teď jste. Zkontrolujte také, zda směr vašich panelů stále sedí.";
   @override
   String ogPerDag(String kwh) =>
       "${withKwh(kwh)} za den";
@@ -7888,7 +8123,7 @@ class StringsCs extends Strings {
       "Stálá spotřeba za den, bez velkých spotřebičů: ${withKwh(kwh)}.";
   @override
   String aannameOgReserve(int pct) =>
-      "Klesne vaše baterie pod ${percent(pct)} využitelné části? Pak aplikace označí den jako těsný. To je vaše rezerva pro případ, že předpověď počasí nevyjde.";
+      "Klesne vaše baterie pod ${percent(pct)} využitelné části? Pak aplikace hlásí, že je ten den málo elektřiny. To je vaše rezerva pro případ, že předpověď počasí nevyjde.";
   @override
   String get aannameOgStart =>
       "Aplikace neví, jak plná je vaše baterie? Pak počítá, jako by využitelná část byla z poloviny plná.";
@@ -7926,7 +8161,7 @@ class StringsCs extends Strings {
   // A-17, A-20).
   @override
   String get terugleverGrensUitlegPlan =>
-      "Prázdné = bez limitu. Váš provozovatel sítě nebo instalační firma ho zná. Aplikace pak raději dá náročné spotřebiče do hodin, kdy vaše slunce ten limit překročí.";
+      "Prázdné = bez limitu. Váš provozovatel sítě nebo instalační firma ho zná. Aplikace pak raději dá náročné spotřebiče do hodin, kdy vaše panely dávají víc, než je tento limit.";
   @override
   String get eigenGrens =>
       "Maximální příkon vaší přípojky";
@@ -7966,7 +8201,7 @@ class StringsCs extends Strings {
       "$naam (čas konce $tijd): asi o $kwh méně vlastního slunce než v nejlepší chvíli.";
   @override
   String klaarVoorPastNiet(String naam, String tijd) =>
-      "$naam (čas konce $tijd): dnes se to do vašeho slunce nevejde.";
+      "$naam (čas konce $tijd): dnes na to slunce nestačí.";
   @override
   String accuNetLaden(String van, String tot, String lo, String hi) =>
       "Zítra slunce vaši baterii nenabije doplna. Chcete ji v noci nabít v levných hodinách ($van–$tot)? Pak stačí asi $lo až $hi\u00A0kWh. Jen odhad: aplikace není propojená s vaší baterií, nezná skutečný stav a nic neřídí.";
@@ -8378,7 +8613,7 @@ class StringsCs extends Strings {
       "Vrátit klíče zařízení";
   @override
   String get huisMetingenDelenAan =>
-      "Sdílet moje měření se spolubydlícími";
+      "Sdílet moje měření s domácností";
   @override
   String get uitnodigingGastMislukt =>
       "Tento telefon nemohl propojení uložit. Požádejte o nový kód.";
@@ -8422,7 +8657,7 @@ class StringsCs extends Strings {
       "$apparaat: pokud je to nutné, nejlépe v $tijd";
   @override
   String get lVoorDeZon =>
-      "Před sluncem, aby sušička dostala slunce.";
+      "Před slunečnými hodinami, aby slunce zbylo na sušičku.";
   @override
   String get sJaarBedragFout =>
       "Zadejte částku za rok, s čárkou nebo tečkou.";
@@ -8432,7 +8667,7 @@ class StringsCs extends Strings {
   // Group Z (round 5): the evening use the user filled in, not the app's.
   @override
   String zAccuAannamesEigen(String avondKw, String nachtKw, String? warmtepompKw) =>
-      "Bez slunce dům spotřebuje večer $avondKw\u00A0kW (vaše vlastní číslo) a v noci $nachtKw\u00A0kW (zvoleno aplikací).${warmtepompKw == null ? '' : " Vaše tepelné čerpadlo se počítá i po slunci: asi $warmtepompKw\u00A0kW."}";
+      "Bez slunce dům spotřebuje večer $avondKw\u00A0kW (vaše vlastní číslo) a v noci $nachtKw\u00A0kW (zvoleno aplikací).${warmtepompKw == null ? '' : " Vaše tepelné čerpadlo se počítá i po západu slunce: asi $warmtepompKw\u00A0kW."}";
   // Group Z (round 5): the home battery's own round trip.
   @override
   String zAccuRendementEigen(int pct) =>
@@ -8490,7 +8725,7 @@ class StringsCs extends Strings {
       "Aplikace jednou vytvoří ve vaší bráně přístupový klíč a jiná nastavení neposílá. Odpojení tento klíč z brány neodstraní. V případě pochybností se podívejte do svých záručních podmínek.";
   @override
   String get koppelGarantieKostal =>
-      "KOSTAL píše, že jakékoli zneužití ukončuje záruku.";
+      "KOSTAL píše, že jakékoli nesprávné použití ukončuje záruku.";
   @override
   String get koppelGarantieAnker =>
       "Anker píše, že nesprávné použití může ovlivnit záruku nebo poškodit zařízení.";
@@ -8509,6 +8744,90 @@ class StringsCs extends Strings {
   @override
   String get koppelGarantieOpenDtu =>
       "OpenDTU píše, že toto rozhraní používáte na vlastní riziko a že se může změnit.";
+  @override
+  String get vKoppelDruk =>
+      "Zařízení odpovídá, ale teď nedává žádná data. Možná se právě spouští. Zkuste to znovu za minutu.";
+  @override
+  String vKoppelCloudDruk(String merk) =>
+      "Server $merk žádá aplikaci, aby počkala. Zkuste to znovu za čtvrt hodiny.";
+  @override
+  String vKoppelCloudStoring(String merk) =>
+      "Server $merk teď hlásí chybu. S tím sami nic neuděláte. Zkuste to znovu později.";
+  @override
+  String get vKoppelKaartOnbekend =>
+      "Zařízení dává odpověď, kterou aplikace nezná. Klepnutím sem ho vyzkoušíte znovu.";
+  @override
+  String get vKoppelEcoflowHoofd =>
+      "Tohle není hlavní jednotka vašeho systému EcoFlow. Zadejte IP adresu hlavní jednotky.";
+  @override
+  String get vKoppelFritzGeenMeter =>
+      "Váš FRITZ!Box odpovídá, ale teď nevidí žádné FRITZ!Smart Energy 250. Je zapnuté a přihlášené k vašemu FRITZ!Boxu?";
+  @override
+  String get vKoppelGeenVerseMeting =>
+      "Zařízení odpovídá, ale teď nemá čerstvé měření. Podívejte se v aplikaci zařízení, jestli ještě měří.";
+  @override
+  String vWaakhondTeller(int n, int van) =>
+      "Započítané dny: $n z $van.";
+  @override
+  String vWaakhondHoog(int pct) =>
+      "Vaše panely dodávají asi ${percent(pct)} toho, co aplikace čeká. To je nápadně hodně. Souhlasí počet panelů a výkon jednoho panelu?";
+  @override
+  String get vWaakhondGrens =>
+      "Máte zadaný limit pro dodávku do sítě. Ve slunečných dnech může tento limit vaše panely brzdit. Nižší výroba je pak normální.";
+  @override
+  String get vCsvLeeg =>
+      "Ve vašem deníku zatím nejsou žádná spuštění. Zatím tedy není co sdílet.";
+  @override
+  String maandMetJaar(int month, int year) =>
+      '${maandNaam(month)} $year';
+  @override
+  String get perMaand =>
+      'Po měsících';
+  @override
+  String get perMaandTelefoon =>
+      'Toto jsou cykly z tohoto telefonu.';
+  @override
+  String perMaandEerder(String sinds) =>
+      'U starších cyklů už aplikace nezná měsíc. Počítají se v části „$sinds“.';
+  @override
+  String eersteBeurt(String maand) =>
+      'První cyklus: $maand';
+  @override
+  String get balkonOvernemen =>
+      'Mám tuto sadu';
+  @override
+  String get balkonOvernemenUitleg =>
+      'Aplikace pak naplánuje vaše spotřebiče podle slunce na této sadě.';
+  @override
+  String klokVerzetOp(String datum) =>
+      '$datum se posouvají hodiny o hodinu. Pak se sem podívejte znovu: čas může být jiný.';
+  @override
+  String meldTijdTip(String tijd) =>
+      'Spotřebiče obvykle zapínáte kolem $tijd. Oznámení může přijít těsně předtím.';
+  @override
+  String meldTijdZet(String tijd) =>
+      'Nastavit oznámení na $tijd';
+  @override
+  String get nachtMeten =>
+      'Spočítat podle elektroměru';
+  @override
+  String get nachtMetenUitleg =>
+      'Odečtěte elektroměr, když jdete spát a když vstanete, i s číslicemi za čárkou. V těch hodinách nezapínejte pračku ani myčku a nenabíjejte auto. Ukazuje dvě hodnoty? Sečtěte je.';
+  @override
+  String get nachtStandAvond =>
+      'Stav před spaním';
+  @override
+  String get nachtStandOchtend =>
+      'Stav ráno';
+  @override
+  String get nachtUren =>
+      'Hodin mezi tím';
+  @override
+  String nachtUitkomst(String watt) =>
+      'Vaše domácnost pak spotřebuje asi $watt.';
+  @override
+  String get nachtKanNiet =>
+      'To nemůže být správně. Zkontrolujte hodnoty a hodiny.';
   @override
   String liveOverGenoeg(String kw, String namen) =>
       "Teď je $kw\u00A0kW navíc, dost pro: $namen.";

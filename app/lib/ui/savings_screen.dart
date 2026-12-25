@@ -43,11 +43,13 @@ import 'setup_fields.dart'
         priceUnitOf,
         unitLtr;
 import 'kwh_info.dart';
+import 'whole_words.dart';
 import 'why_sheet.dart';
 import 'why_text.dart';
 import 'today/extras.dart' show enterYesterdayYield;
 import 'today/tariff_day.dart' show trivialMoney; // u1price (S5)
 import 'latin_digits.dart';
+import 'month_history_screen.dart';
 import 'app_icon.dart';
 import 'battery_check_card.dart';
 import 'today/today_model.dart' show DayData;
@@ -173,7 +175,8 @@ class _SavingsScreenState extends State<SavingsScreen> {
 
   /// "Goedkope uren en tips": this week, this month, since the start; one
   /// figure each (money only when every entry has it).
-  List<Widget> _shiftPart(ShiftLog log, ThemeData theme, TextStyle? muted) {
+  List<Widget> _shiftPart(ShiftLog log, ThemeData theme, TextStyle? muted,
+      {bool sunMonths = false}) {
     final s = widget.settings;
     final today = placeNow();
     final cur = s.currency;
@@ -272,6 +275,15 @@ class _SavingsScreenState extends State<SavingsScreen> {
       if (!month.isEmpty)
         period(const ValueKey('dal_maand'), S.dezeMaand, month),
       period(const ValueKey('dal_begin'), S.sindsBegin, life, life: true),
+      // Without panels only: with them the button in the own-sun part
+      // opens the same screen, unless that part has no two months.
+      if (log.monthHistory() case final cheap
+          when cheap.months.length > 1 && !sunMonths)
+        _fillButton(const ValueKey('dal_per_maand'),
+            Icons.calendar_month_outlined, S.perMaand, () async {
+          await Navigator.of(context).push<void>(MaterialPageRoute(
+              builder: (_) => MonthHistoryScreen(cheap: cheap)));
+        }),
       if (contractCheck(s, log, today) case final ContractCheck c)
         _contractCard(c, theme, muted)
       // Not enough runs yet: say how many, so the card's absence is not
@@ -476,6 +488,12 @@ class _SavingsScreenState extends State<SavingsScreen> {
         log.entries, log.own, today.year, today.month, kwhOf,
         usedOf: usedOf);
     final total = log.lifetimeKwhOr(kwhOf);
+    // The own runs per month, for "Per maand" and the first run's month.
+    final sunMonths = log.monthHistory(kwhOf);
+    final firstMonth = sunMonths.complete && sunMonths.months.isNotEmpty
+        ? S.eersteBeurt(S.maandMetJaar(
+            sunMonths.months.last.month, sunMonths.months.last.year))
+        : null;
     // The money counts only what the runs saved over an ordinary moment
     // ([SunLog.savedOf]); the lines keep the own-sun kWh.
     // Core batch (P040-0): the same first day as the runs' week
@@ -657,11 +675,11 @@ class _SavingsScreenState extends State<SavingsScreen> {
                     // the first line, not the smallest text on the card.
                     // Fixer 47 (review 124): only the amount bold; the
                     // "worth from …" line under it reads as plain text.
-                    child: Text(m.split('\n').first,
+                    child: WholeWords(child: Text(m.split('\n').first,
                         style: plain
                             ? theme.textTheme.bodyMedium
                             : theme.textTheme.titleMedium
-                                ?.copyWith(fontWeight: FontWeight.w600)),
+                                ?.copyWith(fontWeight: FontWeight.w600))),
                   ),
                   // How it is counted (design §0b).
                   SumInfoButton(
@@ -914,6 +932,7 @@ class _SavingsScreenState extends State<SavingsScreen> {
                   // while every own run is still in the log.
                   ?lifeRuns,
                   usedKwhText(total),
+                  ?firstMonth,
                   ...extraLine(total, totalSaved),
                   if (netted != null)
                     S.gesaldeerdTelt(netted.year, kosten: netted.costs),
@@ -921,6 +940,13 @@ class _SavingsScreenState extends State<SavingsScreen> {
                 totalSaved,
                 after: true,
                 firstStrong: lifeRuns != null),
+          if (sunMonths.months.length > 1)
+            _fillButton(const ValueKey('overzicht_per_maand'),
+                Icons.calendar_month_outlined, S.perMaand, () async {
+              await Navigator.of(context).push<void>(MaterialPageRoute(
+                  builder: (_) => MonthHistoryScreen(
+                      sun: sunMonths, cheap: snap.data?.monthHistory())));
+            }),
           // Masterplan batch 8 (P3): what a linked meter measured, next to
           // the estimate above; off in 1.0 (config.dart).
           if (measuredSavingsEnabled &&
@@ -998,7 +1024,8 @@ class _SavingsScreenState extends State<SavingsScreen> {
           // it there is no amount, and [why] says so (NoMoney.battery).
           ],
           if (snap.data case final ShiftLog shift)
-            ..._shiftPart(shift, theme, muted),
+            ..._shiftPart(shift, theme, muted,
+                sunMonths: s.hasPanels && sunMonths.months.length > 1),
           // r4-m3 (review 4, #51): what a balcony set would give, as a
           // trial that changes no settings.
           // Not where a plug-in set may not use a plug (review 16, DK).
@@ -1333,10 +1360,8 @@ class _ContractCompareCardState extends State<ContractCompareCard> {
                     ? S.tariefBedoelJe(S.perKwhInput(meant, cur))
                     : S.tariefFout)
                 : null,
-            errorMaxLines: 3,
             helperText:
                 pence == null ? null : S.geteldAls(S.perKwhInput(pence, cur)),
-            helperMaxLines: 3,
           ),
           onChanged: (_) => _changed(),
         ),
@@ -1370,7 +1395,6 @@ class _ContractCompareCardState extends State<ContractCompareCard> {
             // Group S (round 4): an amount a year, not "per kWh" (it
             // said the price fields' sentence).
             errorText: bad ? S.sJaarBedragFout : null,
-            errorMaxLines: 3,
           ),
           onChanged: (_) => _changed(),
         ),
@@ -1756,8 +1780,7 @@ class _PricesChangedCardState extends State<PricesChangedCard> {
               ),
               const SizedBox(height: 8),
               Text(S.prijzenVeranderdTekst, style: theme.textTheme.bodyMedium),
-              Wrap(
-                alignment: WrapAlignment.end,
+              EndButtons(
                 children: [
                   TextButton(
                       key: const ValueKey('prijzen_klopt'),

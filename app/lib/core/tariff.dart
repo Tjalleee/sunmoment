@@ -535,13 +535,18 @@ const _enexisZuidAreas = {'North Brabant', 'Limburg'};
 /// The preset chosen at once when "Goedkoper op vaste uren" is picked:
 /// only where one set of hours holds for everyone there (not a proposal,
 /// not one of several plans, not a tariff of one company:
-/// [TariffWhere.auto]).
+/// [TariffWhere.auto]). A plan that must be asked for (Wallonia's Impact)
+/// stands in the list too, but does not take that choice away.
 TouPreset? defaultPresetFor(TariffPlace p, {DateTime? now}) {
-  final l = presetsFor(p, now: now);
-  if (l.length != 1 || l.first.proposal) return null;
-  final w = l.first.rule
-      ?.whereFor(p.iso, p.adm, p.region, p.placeName, area: p.area);
-  return w != null && w.auto ? l.first : null;
+  final l = [
+    for (final t in presetsFor(p, now: now))
+      if (t.rule
+              ?.whereFor(p.iso, p.adm, p.region, p.placeName, area: p.area)
+              ?.auto ??
+          false)
+        t,
+  ];
+  return l.length == 1 && !l.first.proposal ? l.first : null;
 }
 
 /// Fixer 64 (review 170): Danish VAT (moms) is 25 % (momsloven § 33,
@@ -1057,7 +1062,8 @@ class TariffDay {
   /// the time does not matter any more today. No runs then.
   final bool restFlat;
 
-  /// With [restFlat]: the first cheap stretch of the next day, if any.
+  /// The first cheap stretch of the next day, if any: with [restFlat],
+  /// and for an appliance that has no moment left today.
   final Span? nextCheap;
 
   /// A-15: what the own end times do on the price
@@ -1186,6 +1192,18 @@ TariffDay planTariffDay(
     return null;
   }
 
+  Span? cheapNext() {
+    Span? cheap;
+    for (final h in next) {
+      if (h.rank != PriceRank.cheap) {
+        if (cheap != null) break;
+        continue;
+      }
+      cheap = (fromUtc: cheap?.fromUtc ?? h.startUtc, toUtc: h.endUtc);
+    }
+    return cheap;
+  }
+
   // u2price (D1): only when that one price is NOT a cheap band. A cheap
   // block that runs past midnight (22:00–06:00, 23:00–07:00) is "one
   // price" from its start to midnight too; there the planned runs (the
@@ -1195,18 +1213,11 @@ TariffDay planTariffDay(
       !Band.values[restMean.toInt()].cheap &&
       advice.cheapest.isNotEmpty &&
       advice.cheapest.every((r) => meanAt(r.startUtc) == restMean)) {
-    Span? cheap;
-    for (final h in next) {
-      if (h.rank != PriceRank.cheap) {
-        if (cheap != null) break;
-        continue;
-      }
-      cheap = (fromUtc: cheap?.fromUtc ?? h.startUtc, toUtc: h.endUtc);
-    }
-    return TariffDay(restFlat: true, nextCheap: cheap);
+    return TariffDay(restFlat: true, nextCheap: cheapNext());
   }
   return TariffDay(
       runs: advice.cheapest,
       expensive: advice.expensive,
+      nextCheap: nextDayOk ? cheapNext() : null,
       readyBy: advice.readyBy);
 }

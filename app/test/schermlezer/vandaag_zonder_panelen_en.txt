@@ -3,7 +3,7 @@
 [tekst] Monday 14 June
 [knop; gekozen] Today
 [knop] Tomorrow
-[tekst] About 1.6 kWh in the cheap hours / Rather not at night?
+[tekst] About 1.6 kWh in the cheap hours / Prefer not to run it at night?
 [tekst] Cheap tonight: from 23:00 to 07:00
 [knop] Share with your household
 [kop] Dishwasher: set the timer from 14:00.

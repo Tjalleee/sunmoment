@@ -31,6 +31,9 @@ class HomeWizardV1Reader implements DeviceReader, DeviceInfoSource {
     final (status, json) = await getLanJson(
         lanUri('http', host, port, '/api/v1/data'),
         timeout: timeout);
+    // [P] api-documentation.homewizard.com/docs/v1/error-handling (read 25
+    // Dec 2026): 403 with error 202 "API not enabled".
+    if (status == 403) throw const DeviceException(DeviceFault.apiOff);
     if (status != 200 || json is! Map) {
       throw DeviceException(DeviceFault.unknownAnswer, 'status $status');
     }

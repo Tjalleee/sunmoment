@@ -12,6 +12,7 @@ import '../devices/lan_input.dart' show normalizeLanInput;
 import '../devices/smart_plug.dart';
 import '../l10n/strings.dart';
 import 'content_width.dart';
+import 'whole_words.dart';
 
 class SmartPlugScreen extends StatefulWidget {
   const SmartPlugScreen({super.key, required this.appliances});
@@ -96,7 +97,7 @@ class _SmartPlugScreenState extends State<SmartPlugScreen> {
         padding: EdgeInsets.fromLTRB(
             16, 16, 16, 16 + MediaQuery.viewPaddingOf(context).bottom),
         children: [
-          Text(S.stekkerUitleg, style: theme.textTheme.bodyLarge),
+          WholeWords(child: Text(S.stekkerUitleg, style: theme.textTheme.bodyLarge)),
           const SizedBox(height: 16),
           for (final a in allowed) ...[
             TextField(

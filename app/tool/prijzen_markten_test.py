@@ -354,6 +354,34 @@ class PrijzenMarktTest(unittest.TestCase):
             self.assertIn("Japan (JEPX)", err.getvalue())
             self.assertEqual(got, ["prijs/v1/ON/2026-12-22.json"])
 
+    def test_a_slow_source_does_not_hold_up_the_others(self):
+        import time
+
+        import prijzen
+
+        def slow(out, _made):
+            os.makedirs(os.path.join(out, "prijs", "v1", "NZNI"))
+            for _ in range(3):  # as _get: waits and asks again
+                try:
+                    time.sleep(20)
+                except Exception:  # noqa: BLE001
+                    pass
+            return ["prijs/v1/NZNI/2026-12-22.json"]
+
+        with tempfile.TemporaryDirectory() as out:
+            err = io.StringIO()
+            t = time.monotonic()
+            with contextlib.redirect_stderr(err), \
+                    mock.patch.object(prijzen, "MARKET_SECONDS", 0.2), \
+                    mock.patch.object(prijzen_nz, "run", side_effect=slow), \
+                    mock.patch.object(prijzen_ieso, "run",
+                                      return_value=["prijs/v1/ON/2026-12-22.json"]):
+                got = prijzen.run_markets(["nz", "ieso"], out, MADE)
+            self.assertLess(time.monotonic() - t, 10)
+            self.assertEqual(got, ["prijs/v1/ON/2026-12-22.json"])
+            self.assertIn("TooSlow", err.getvalue())
+            self.assertFalse(os.path.exists(os.path.join(out, "prijs", "v1", "NZNI")))
+
 
 if __name__ == "__main__":
     unittest.main()

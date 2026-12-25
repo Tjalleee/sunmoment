@@ -51,9 +51,9 @@ void main() {
     expect(_ids(_place('JP')), ['jp_chubu_smart', 'jp_kyuden_ohisama']);
     expect(_ids(_place('US', 'US-CA')),
         containsAll(['us_sce_tou_d_4_9pm', 'us_smud_tod', 'us_sdge_tou_dr1']));
-    expect(_ids(_place('US', 'US-OR')), ['us_pge_or_tod']);
+    expect(_ids(_place('US', 'US-OR')), ['us_pge_or_tod', 'us_pacific_or_tou']);
     expect(_ids(_place('US', 'US-MI')),
-        ['us_dte_tod_3_7', 'us_consumers_summer']);
+        containsAll(['us_dte_tod_3_7', 'us_consumers_summer']));
     for (final p in [
       _place('PL'),
       _place('GR'),

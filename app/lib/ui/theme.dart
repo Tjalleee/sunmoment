@@ -513,6 +513,10 @@ ThemeData buildTheme(Brightness brightness,
       border: OutlineInputBorder(
           borderRadius: BorderRadius.all(Radius.circular(SunRadii.m))),
       alignLabelWithHint: true,
+      // The line under a field in full: what is wrong with a number was
+      // cut off after one or three lines with large text on a small phone.
+      helperMaxLines: 40,
+      errorMaxLines: 20,
     ),
     // Review 6, §1.29 (R6-D2): a menu's field with the same corners as
     // every other text field (without this a DropdownMenu drew its own

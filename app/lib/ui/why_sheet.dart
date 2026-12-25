@@ -1,12 +1,16 @@
+import 'dart:async' show unawaited;
+
 import 'package:flutter/material.dart';
 
 import '../config.dart' show rekenregelsScopedEnabled, rekenregelsUrl;
+import '../data/settings.dart' show Settings;
 import '../l10n/strings.dart';
 import 'icon_scale.dart';
 import 'info_screens.dart' show PrivacyScreen;
 import 'app_icon.dart';
 import 'modal_motion.dart';
 import 'open_link.dart';
+import 'settings_screen.dart' show SettingsSpot, openSettingsAt;
 
 // "Waarom dit moment?" and "Zo rekenen we" (internal notes
 // iedereen-besparen.md §0b): behind one tap, so Today stays calm. The
@@ -35,15 +39,22 @@ class WhyLine {
 
   /// For a line a test looks up (the plan's figure, 'plan_kwh').
   final Key? key;
-  const WhyLine(this.text, {this.sum = false, this.strong = false, this.key})
+
+  /// The line tells an assumption of the app: "Aanpassen" under it opens
+  /// the place in Settings where it can be put right.
+  final ({Settings settings, SettingsSpot spot})? fix;
+  const WhyLine(this.text,
+      {this.sum = false, this.strong = false, this.key, this.fix})
       : heading = false;
   const WhyLine.sum(this.text, {this.strong = false})
       : sum = true,
         heading = false,
+        fix = null,
         key = null;
   const WhyLine.heading(this.text, {this.key})
       : sum = false,
         strong = false,
+        fix = null,
         heading = true;
 }
 
@@ -109,6 +120,31 @@ class WhySheet extends StatelessWidget {
       final style = l.strong
           ? body?.copyWith(fontWeight: FontWeight.w600)
           : body;
+      if (l.fix case final fix?) {
+        return Padding(
+          padding: const EdgeInsets.only(bottom: 4),
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              Text(l.text, key: l.key, style: style),
+              TextButton.icon(
+                key: ValueKey('waarom_aanpassen_${fix.spot.name}'),
+                style: TextButton.styleFrom(padding: EdgeInsets.zero),
+                icon: AppIcon(Icons.settings_outlined,
+                    size: scaledIconSize(context, 18)),
+                label: Text(S.voorstelAanpassen),
+                onPressed: () {
+                  // The sheet's figures are of before the change: it goes.
+                  final navigator = Navigator.of(context);
+                  navigator.pop();
+                  unawaited(openSettingsAt(
+                      navigator.context, fix.settings, fix.spot));
+                },
+              ),
+            ],
+          ),
+        );
+      }
       return Padding(
         padding: const EdgeInsets.only(bottom: 12),
         child: l.sum

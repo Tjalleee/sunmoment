@@ -167,6 +167,23 @@ void main() {
         ('CA-BC-Kelowna', TariffPlace(Country.world, cc: 'CA', adm: 'CA-BC', placeName: 'Kelowna')),
         ('SI', TariffPlace(Country.world, cc: 'SI')),
         ('TR', TariffPlace(Country.world, cc: 'TR')),
+        // Rule book, 25 December 2026: more grid companies and utilities.
+        ('BR-SP', TariffPlace(Country.world, cc: 'BR', adm: 'BR-SP')),
+        ('BR-PA', TariffPlace(Country.world, cc: 'BR', adm: 'BR-PA')),
+        ('CH-Winterthur', TariffPlace(Country.ch, placeName: 'Winterthur')),
+        ('CH-Bern', TariffPlace(Country.ch, placeName: 'Bern')),
+        ('SE', TariffPlace(Country.world, cc: 'SE')),
+        ('FI', TariffPlace(Country.world, cc: 'FI')),
+        ('NO', TariffPlace(Country.world, cc: 'NO')),
+        ('UA', TariffPlace(Country.world, cc: 'UA')),
+        ('US-WA-Seattle', TariffPlace(Country.world, cc: 'US', adm: 'US-WA', placeName: 'Seattle')),
+        ('US-WA-Olympia', TariffPlace(Country.world, cc: 'US', adm: 'US-WA', placeName: 'Olympia')),
+        ('US-AZ', TariffPlace(Country.world, cc: 'US', adm: 'US-AZ')),
+        ('US-GA', TariffPlace(Country.world, cc: 'US', adm: 'US-GA')),
+        ('US-OK', TariffPlace(Country.world, cc: 'US', adm: 'US-OK')),
+        ('US-MO', TariffPlace(Country.world, cc: 'US', adm: 'US-MO')),
+        ('BG', TariffPlace(Country.world, cc: 'BG')),
+        ('US-VA', TariffPlace(Country.world, cc: 'US', adm: 'US-VA')),
       ];
       for (final (name, p) in places) {
         out.writeln('presets $name: '

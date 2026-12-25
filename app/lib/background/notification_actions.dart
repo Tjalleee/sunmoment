@@ -629,8 +629,15 @@ Future<ActionOutcome> handleRunAction(MessagePayload payload, String id,
     await loadTypicalYears();
   }
   final fromWidget = payload.kind == MessagePayload.widget;
-  final outcome = await logRunFromMessage(settings, payload.day, id,
-      source: fromWidget ? RunSource.widget : RunSource.message);
+  final ActionOutcome outcome;
+  try {
+    outcome = await logRunFromMessage(settings, payload.day, id,
+        source: fromWidget ? RunSource.widget : RunSource.message);
+  } catch (_) {
+    // Not stored: the message says so (the widget gets its button back).
+    if (!fromWidget) await Notifications.showNotSavedNotice(payload);
+    rethrow;
+  }
   // A run left alone today: nothing logged, nothing to sync; the message
   // says "Genoteerd" with one button less, the widget shows what it had.
   final skipped = outcome == ActionOutcome.skipped;
@@ -819,6 +826,7 @@ Future<List<String>> handleSkipAction(MessagePayload payload) async {
     return const [];
   }
   final skipped = <String>[];
+  var failed = false;
   try {
     final had = await DaySkips.load(today);
     final shift = onPricePlan(settings);
@@ -841,6 +849,7 @@ Future<List<String>> handleSkipAction(MessagePayload payload) async {
       }
     }
   } catch (e) {
+    failed = true;
     await logError('notif.skip', e);
   }
   // a25fix4 (widget-2): only the start message of a run left alone; a
@@ -851,6 +860,10 @@ Future<List<String>> handleSkipAction(MessagePayload payload) async {
     } catch (_) {
       // None planned, or no notification plugin here: nothing to cancel.
     }
+  }
+  if (failed && skipped.isEmpty) {
+    await Notifications.showNotSavedNotice(payload);
+    return skipped;
   }
   await Notifications.confirmSkip(payload.withRuns(skipped));
   return skipped;

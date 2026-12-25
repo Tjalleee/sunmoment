@@ -55,7 +55,8 @@ import '../core/battery_grid_advice.dart';
 import '../data/run_log.dart';
 import '../data/settings.dart';
 import 'safe_start_card.dart' show carSettingsPath;
-import 'save_or_say.dart' show saveOrSay;
+import 'save_or_say.dart' show keepOrSay, saveOrSay;
+import 'retry_button.dart';
 import '../data/shift_log.dart';
 import '../data/sun_log.dart';
 import '../feedback/error_log.dart';
@@ -78,6 +79,7 @@ import 'announce.dart';
 import 'away_sheet.dart';
 import 'special_window_sheet.dart';
 import 'icon_scale.dart';
+import 'whole_words.dart';
 import 'top10_cards.dart';
 import '../core/grid_peak.dart' show gridPeakFor;
 import '../core/power_limit.dart' show StackedPeak, overPowerLimit;
@@ -261,6 +263,13 @@ class _TodayScreenState extends State<TodayScreen>
   }
   int _tabFor(TodayData loaded, DateTime nowUtc) => c.tabFor(loaded, nowUtc);
   void _refresh({bool force = false}) => c.refresh(force: force);
+
+  /// "Opnieuw": done when the new plan is in, or trying failed.
+  Future<void> _retry() {
+    _refresh(force: true);
+    return _future.then((_) {}, onError: (_) {});
+  }
+
   void _recompute({bool keepTab = false}) => c.recompute(keepTab: keepTab);
 
   /// u2today (D64): what a run logged from Today saves ([loggedSavedKwh]).
@@ -307,7 +316,9 @@ class _TodayScreenState extends State<TodayScreen>
       ..autoTomorrow = widget.autoTomorrow;
     LiveService.instance.start(widget.settings.devices,
         batteryKwh: widget.settings.homeBatterySpec?.capacityKwh,
-        panelKwp: widget.settings.totalKwp);
+        panelKwp: widget.settings.totalKwp,
+        place: (widget.settings.lat, widget.settings.lon),
+        exportLimitW: widget.settings.exportLimitW);
   }
 
   Timer? _tick;
@@ -353,7 +364,9 @@ class _TodayScreenState extends State<TodayScreen>
     if (state == AppLifecycleState.resumed) {
       _startTick();
       LiveService.instance.start(s.devices,
-          batteryKwh: s.homeBatterySpec?.capacityKwh, panelKwp: s.totalKwp);
+          batteryKwh: s.homeBatterySpec?.capacityKwh, panelKwp: s.totalKwp,
+        place: (s.lat, s.lon),
+        exportLimitW: s.exportLimitW);
       // Back from the phone's settings: messages allowed or not.
       unawaited(checkPhoneBlocksMessages());
       // R11B (review 11, #6): a rating once enough runs are done, also
@@ -627,7 +640,9 @@ class _TodayScreenState extends State<TodayScreen>
     };
     LiveService.instance.start(widget.settings.devices,
         batteryKwh: widget.settings.homeBatterySpec?.capacityKwh,
-        panelKwp: widget.settings.totalKwp);
+        panelKwp: widget.settings.totalKwp,
+        place: (widget.settings.lat, widget.settings.lon),
+        exportLimitW: widget.settings.exportLimitW);
     LiveService.instance.reading.addListener(_onLiveBattery);
     // Grafieken ([kCharts]): what was measured before, so "Meer" knows
     // whether there is something to chart (only where linking exists).
@@ -774,11 +789,11 @@ class _TodayScreenState extends State<TodayScreen>
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
                   note,
-                  TextButton(
+                  RetryButton(
                       style: startEdgeLink(),
-                      key: const ValueKey('uurprijzen_opnieuw'),
-                      onPressed: () => _refresh(force: true),
-                      child: Text(S.opnieuw)),
+                      buttonKey: const ValueKey('uurprijzen_opnieuw'),
+                      onPressed: _retry,
+                      label: S.opnieuw),
                 ],
               ),
       );
@@ -1055,6 +1070,15 @@ class _TodayScreenState extends State<TodayScreen>
             '${S.zinTussen}${S.autoTraagVerlies}';
       }
     }
+    // Cheap all day at one price: no window that ends before it starts on
+    // the clock.
+    if (kwh == null &&
+        evCheapAllAlong(slots, a, nowUtc: nowUtc, readyByUtc: readyBy)) {
+      final free = S.autoGoedkoopHeleTijd(to);
+      return evOverlapsRuns(a, _priceRunsToday(loaded, nowUtc))
+          ? '$free${S.zinTussen}${S.autoNaApparaten}'
+          : free;
+    }
     // Fixed cheap hours shorter than the charge: "then it is cheapest"
     // would be about dear hours too.
     final line = kwh != null && !s.dynamicContract && evPartDear(slots, a)
@@ -1214,7 +1238,7 @@ class _TodayScreenState extends State<TodayScreen>
       firstWeek: firstWeekOfUse(loaded.access, utcNow()),
       onOpenPrices: () => _openSettings(tariff: true),
       onChooseAppliances: _openSettings,
-      onRetryPrices: _tab == 0 ? () => _refresh(force: true) : null,
+      onRetryPrices: _tab == 0 ? _retry : null,
       // SLOT-LOGICA-2 (group W, open): without panels the day's head has
       // "Deel met huisgenoot" too, with the text "Plan delen" on the app
       // icon hands over ([_shareTextFor]); not after the trial, nor when
@@ -1292,7 +1316,7 @@ class _TodayScreenState extends State<TodayScreen>
         onPressed: () {
           if (!mounted) return;
           setState(() => s.openAsks.add(Settings.askAssumptions));
-          unawaited(s.save());
+          unawaited(keepOrSay(context, s, 'ask.save'));
         },
       ),
     ));
@@ -2111,11 +2135,11 @@ class _TodayScreenState extends State<TodayScreen>
               children: [
                 Text(S.geenWeerberichtTekst,
                     key: const ValueKey('geen_weerbericht')),
-                TextButton(
+                RetryButton(
                     style: startEdgeLink(),
-                    key: const ValueKey('geen_weerbericht_opnieuw'),
-                    onPressed: () => _refresh(force: true),
-                    child: Text(S.opnieuw)),
+                    buttonKey: const ValueKey('geen_weerbericht_opnieuw'),
+                    onPressed: _retry,
+                    label: S.opnieuw),
               ],
             )
           // u2today (D35): netting said, or timing saves nothing: no
@@ -2667,7 +2691,7 @@ class _TodayScreenState extends State<TodayScreen>
             key: const ValueKey('gewone_dag'),
             icon: Icons.cloud_off,
             action: S.opnieuw,
-            onAction: () => _refresh(force: true),
+            onAction: _retry,
             // update 4 (u4infra, a50 #43): and how to try again.
             // Round 3: after 72 h without a new forecast, first why the
             // kept one is gone.
@@ -2682,7 +2706,7 @@ class _TodayScreenState extends State<TodayScreen>
         StaleBanner(
             since: loaded.forecast.staleSinceUtc!,
             online: loaded.forecast.staleOnline,
-            onRetry: () => _refresh(force: true)),
+            onRetry: _retry),
         const SizedBox(height: 12),
       ],
       // Notifications stop while the phone is in another zone
@@ -2800,8 +2824,9 @@ class _TodayScreenState extends State<TodayScreen>
                         .outlineVariant)),
       ),
       segments: [
-        ButtonSegment(value: 0, label: Text(S.vandaag)),
-        ButtonSegment(value: 1, label: Text(S.morgen)),
+        // Large letters on a small phone: whole words, never "Vandaa/g".
+        ButtonSegment(value: 0, label: WholeWords(child: Text(S.vandaag))),
+        ButtonSegment(value: 1, label: WholeWords(child: Text(S.morgen))),
       ],
       selected: {_tab},
       onSelectionChanged: (v) {
@@ -4221,7 +4246,7 @@ class _TodayScreenState extends State<TodayScreen>
           // dishes): the least bad moment, as one line.
           if (mustToday case final w? when !leastDear && !cheapIsPlan)
             TextSpan(
-                text: '\n${S.moetHetVandaag(windowText(w.$1, w.$2), isToday: _tab == 0)}'),
+                text: '\n${keepRanges(S.moetHetVandaag(windowText(w.$1, w.$2), isToday: _tab == 0))}'),
           // Group L (L5): the best start per appliance that must run
           // anyway, with the share the sun covers ([DayPlan.greyRuns]).
           if (!leastDear && !cheapIsPlan)
@@ -4505,6 +4530,7 @@ class _TodayScreenState extends State<TodayScreen>
                   savedKwh: _savedKwh(day.plan, id, logStart));
             } catch (e) {
               await logError('hc.log', e, typeOnly: true);
+              _notSaved();
               return;
             }
             unawaited(runMorningPipeline()
@@ -4520,7 +4546,7 @@ class _TodayScreenState extends State<TodayScreen>
                     s: s,
                     edit: (change) {
                       change();
-                      unawaited(s.save());
+                      unawaited(keepOrSay(context, s, 'hc.save'));
                     })))),
         button: (v, close) {
       final logStart = v.shownStartUtc;
@@ -4672,13 +4698,14 @@ class _TodayScreenState extends State<TodayScreen>
     // (and only where the timer setting is not itself a clock time).
     final Widget action = switch (row.action) {
       PlanRowAction.skipped => Row(
+          crossAxisAlignment: CrossAxisAlignment.start,
           children: [
-            AppIcon(
+            LineIcon(AppIcon(
                 row.skip == SkipKind.notToday
                     ? Icons.do_not_disturb_on_outlined
                     : Icons.check,
-                size: 18,
-                color: muted),
+                size: scaledIconSize(context, 18),
+                color: muted), theme.textTheme.bodyMedium),
             const SizedBox(width: 8),
             Flexible(
               child: Text(
@@ -4691,14 +4718,15 @@ class _TodayScreenState extends State<TodayScreen>
           ],
         ),
       PlanRowAction.logged => Row(
+          crossAxisAlignment: CrossAxisAlignment.start,
           children: [
-            PopIn(
+            LineIcon(PopIn(
               once: 'aangezet_${isoDay(day.day)}_${id}_${row.loggedAt}',
               child: AppIcon(Icons.check_circle,
-                  size: 18,
+                  size: scaledIconSize(context, 18),
                   // Decorative: the line beside it says the same.
                   color: SunColors.of(context).good),
-            ),
+            ), theme.textTheme.bodyMedium),
             const SizedBox(width: 8),
             Flexible(
               child: Text(
@@ -4752,10 +4780,10 @@ class _TodayScreenState extends State<TodayScreen>
                   color: theme.colorScheme.onSurface)),
       // Bold only when there is something to do; in the text colour, not
       // the blue of buttons (it is not a link).
-      PlanRowAction.instruction => Text(row.line,
+      PlanRowAction.instruction => WholeWords(child: Text(row.line,
           style: theme.textTheme.titleMedium?.copyWith(
               fontWeight: FontWeight.w600,
-              color: theme.colorScheme.onSurface)),
+              color: theme.colorScheme.onSurface))),
       // Beyond the timer's reach: the reason plain, only the act ("Stel
       // hem in vanaf 13:00") bold (review 4, #24).
       PlanRowAction.beyondRange => Column(
@@ -4854,8 +4882,13 @@ class _TodayScreenState extends State<TodayScreen>
                   SkipMenu(
                       key: ValueKey('keuzes_$id'),
                       // Alignment round (30 Nov 2026): first on its line.
-                      atStart: aangezet == null &&
-                          !(row.logged && _tab == 0 && !byMate),
+                      // On a small phone always: the 12 dp it leaves often
+                      // lets it stay beside "Timer gezet", and on a line
+                      // of its own it stands at the text edge.
+                      atStart: MediaQuery.sizeOf(context).width < 360 ||
+                          MediaQuery.textScalerOf(context).scale(1) > 1.3 ||
+                          aangezet == null &&
+                              !(row.logged && _tab == 0 && !byMate),
                       applianceId: id,
                       onPick: (kind) => _skip(day.day, id, kind),
                       // R5-B (user test): done at another (sunny) moment.
@@ -4929,6 +4962,7 @@ class _TodayScreenState extends State<TodayScreen>
       // 14 Dec 2026: "Bij de machine" sits by the (?) in the row's head;
       // at the end of the buttons it stood alone on a line of its own in
       // every language with longer button words than Dutch.
+      trailingWidth: machine != null && row.why ? 96 : 48,
       trailing: _rowTrailing(machine, row.why
           ? WhyIcon(
               key: ValueKey('waarom_$id'),
@@ -5216,14 +5250,19 @@ class _TodayScreenState extends State<TodayScreen>
       child: Wrap(
         crossAxisAlignment: WrapCrossAlignment.center,
         children: [
-          AppIcon(Icons.ac_unit,
-              size: 18, color: theme.colorScheme.onSurfaceVariant),
-          const SizedBox(width: 8),
-          // u2today (low, dim 91): no " · " before the button: on a narrow
-          // screen with big text the button wraps and left a lone dot.
-          Text(S.sneeuwKeuze,
-              style: theme.textTheme.bodyMedium
-                  ?.copyWith(color: theme.colorScheme.onSurfaceVariant)),
+          // The icon and its line stay together: with large letters the
+          // snowflake stood alone above them.
+          IconLine(
+            size: 18,
+            icon: (size) => AppIcon(Icons.ac_unit,
+                size: size, color: theme.colorScheme.onSurfaceVariant),
+            style: theme.textTheme.bodyMedium,
+            // u2today (low, dim 91): no " · " before the button: on a narrow
+            // screen with big text the button wraps and left a lone dot.
+            child: Text(S.sneeuwKeuze,
+                style: theme.textTheme.bodyMedium
+                    ?.copyWith(color: theme.colorScheme.onSurfaceVariant)),
+          ),
           TextButton(
               key: const ValueKey('sneeuw_ongedaan'),
               onPressed: () => _snow(day, false),
@@ -5377,6 +5416,7 @@ class _TodayScreenState extends State<TodayScreen>
           } catch (e) {
             if (unlogged) await _relog(d, id, startUtc, kwhOf, day.plan);
             await logError('today.logAt', e, typeOnly: true);
+            _notSaved();
             return;
           }
           if (!mounted) return;

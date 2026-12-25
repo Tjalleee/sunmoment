@@ -20,6 +20,7 @@ import 'app_icon.dart';
 import 'content_width.dart';
 import 'modal_motion.dart';
 import 'open_link.dart';
+import 'whole_words.dart';
 
 /// The words for a failed login ([TibberException.fault]): a wrong
 /// address, a "no" at Tibber and no answer each in their own words;
@@ -292,7 +293,7 @@ class _OwnPriceScreenState extends State<OwnPriceScreen> {
       builder: (c) => AlertDialog(
         scrollable: true,
         key: const ValueKey('eigen_prijs_ontkoppel_vraag'),
-        title: Text(S.eigenPrijsOntkoppelTitel),
+        title: WholeWords(child: Text(S.eigenPrijsOntkoppelTitel)),
         content: Text(S.eigenPrijsOntkoppelVraag),
         actions: [
           TextButton(

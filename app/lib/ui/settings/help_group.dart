@@ -110,7 +110,8 @@ class HelpGroup extends StatelessWidget {
           title: WholeWordsText(S.aannamesTitel),
           trailing: const AppIcon(Icons.chevron_right),
           onTap: () => Navigator.of(context).push(MaterialPageRoute(
-              builder: (_) => AssumptionsScreen(settings: s))),
+              builder: (_) =>
+                  AssumptionsScreen(settings: s, onChanged: onChanged))),
         ),
         // Review 6, §15.2 (R3-E): the words of the trade, each in one
         // sentence.
@@ -248,9 +249,9 @@ class GlossaryScreen extends StatelessWidget {
                       // screen reader jumps from word to word (it read
                       // word and meaning as one long block).
                       SectionHeading(
-                          child: Text(word, style: theme.textTheme.titleMedium)),
+                          child: WholeWords(child: Text(word, style: theme.textTheme.titleMedium))),
                       const SizedBox(height: 2),
-                      Text(meaning, style: theme.textTheme.bodyLarge),
+                      WholeWords(child: Text(meaning, style: theme.textTheme.bodyLarge)),
                     ],
                   ),
                 ),

@@ -332,6 +332,10 @@ object SystemChannel {
         true
     } catch (e: ActivityNotFoundException) {
         false
+    } catch (e: SecurityException) {
+        // A page or app of the phone's maker that this app may not open:
+        // as when there is none, so the caller tries its next way.
+        false
     }
 
     private fun appInfo(activity: Activity): Map<String, Any> {

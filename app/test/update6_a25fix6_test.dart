@@ -335,7 +335,9 @@ void main() {
   test('settings-4: an older backup: this text is kept before the rescue',
       () async {
     final good = Settings(placeName: 'Utrecht', lat: 52.09, lon: 5.12);
-    final j = good.toJson()..['applianceIds'] = ['washer', 7];
+    // A list with an odd entry is read without it; a slope that is a
+    // text still breaks its field.
+    final j = good.toJson()..['tiltDeg'] = 'x7';
     final raw = jsonEncode(j);
     SharedPreferences.setMockInitialValues({
       'settings_v1': raw,

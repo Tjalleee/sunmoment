@@ -102,7 +102,19 @@ class YoulessReader implements DeviceReader {
     }
     final pwr = _w(first['pwr']);
     final ps0 = s0IsSolar ? _w(first['ps0']) : null;
-    final pv = ps0 != null && ps0 >= 0 ? ps0 : null;
+    // Group V: the S0 input has a time of its own, "ts0 : Unix time UTC
+    // timestamp for S0 input reading" [P: the same specification, read
+    // again 25 Dec 2026]: the main meter's can be of now while the last
+    // pulse from the panels is hours old.
+    final ts0 = numOrNull(first['ts0']);
+    final s0Old = ts0 != null &&
+        ts0.isFinite &&
+        ts0 > 1577836800 &&
+        ts0 < 1e11 &&
+        atUtc.millisecondsSinceEpoch / 1000 - ts0 >
+            kYoulessStaleAfter.inSeconds;
+    final pv =
+        ps0 != null && ps0 >= 0 && !(s0Old && ps0 > 0) ? ps0 : null;
     if (pwr == null && pv == null) {
       throw const DeviceException(DeviceFault.unknownAnswer, 'no power');
     }

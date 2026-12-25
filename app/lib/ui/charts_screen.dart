@@ -2391,12 +2391,12 @@ class _PowerChart extends StatelessWidget {
             : null;
     // Round 3: beside the sun's kWh the share used at home, not fed in
     // (HomeWizard's self-sufficiency graph, SolarEdge's energy balance);
-    // only when the sun and the grid were both measured that day.
-    final selfUse = d != null && d.hasSun && d.hasGrid && d.sun >= 0.1
-        ? S.grafiekZelfGebruikt(
-            S.percent((((d.sun - d.gridOut) / d.sun).clamp(0.0, 1.0) * 100)
-                .round()))
-        : null;
+    // only over the hours in which the sun and the grid were both
+    // measured (Group V, [selfUsedShare]).
+    final share = selfUsedShare(bins);
+    final selfUse = share == null
+        ? null
+        : S.grafiekZelfGebruikt(S.percent((share * 100).round()));
     _Tip? tip(int i) {
       final h = hours[i];
       final start = from.add(Duration(hours: i));

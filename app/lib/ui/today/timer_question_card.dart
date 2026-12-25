@@ -13,6 +13,7 @@ import '../setup_fields.dart';
 import '../timer_help.dart';
 import '../icon_scale.dart';
 import '../app_icon.dart';
+import '../whole_words.dart';
 import 'ask_cards.dart' show noteTimersAnswered;
 import '../choice_mark.dart';
 import '../save_or_say.dart';
@@ -226,7 +227,7 @@ class _TimerQuestionCardState extends State<TimerQuestionCard> {
               // Alignment round (30 Nov 2026): the box at the end, as the
               // machines' boxes above it, so the words start at the
               // card's text edge (the box in front put them 56 dp in).
-              title: Text(S.zelfdeTimerVaatwasser),
+              title: WholeWords(child: Text(S.zelfdeTimerVaatwasser)),
               value: _dishSame,
               onChanged: (v) => setState(() => _dishSame = v ?? false),
             ),

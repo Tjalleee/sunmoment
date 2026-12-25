@@ -62,6 +62,57 @@ class TextScaledIcons extends StatelessWidget {
   }
 }
 
+/// An icon beside a text that may wrap: centred on the text's first line
+/// at any text size (put it in a row that starts at the top). [style] is
+/// the text's own.
+class LineIcon extends StatelessWidget {
+  final Widget icon;
+  final TextStyle? style;
+  const LineIcon(this.icon, this.style, {super.key});
+
+  @override
+  Widget build(BuildContext context) {
+    final st = DefaultTextStyle.of(context).style.merge(style);
+    final line = MediaQuery.textScalerOf(context).scale(st.fontSize ?? 14) *
+        (st.height ?? 1.2);
+    // The icon can be higher than the line: then it stays at the top.
+    return ConstrainedBox(
+        constraints: BoxConstraints(minHeight: line),
+        child: Center(widthFactor: 1, heightFactor: 1, child: icon));
+  }
+}
+
+/// An icon and a text beside it: the icon on the text's first line and
+/// grown with it, also when the text wraps (a check mark halfway down
+/// three lines of text belongs to none of them). [fill]: the text takes
+/// the whole width; false: only what it needs. [style] is the text's own.
+class IconLine extends StatelessWidget {
+  final Widget Function(double size) icon;
+  final double size;
+  final double gap;
+  final TextStyle? style;
+  final bool fill;
+  final Widget child;
+  const IconLine(
+      {super.key,
+      required this.icon,
+      required this.child,
+      this.size = 20,
+      this.gap = 8,
+      this.style,
+      this.fill = false});
+
+  @override
+  Widget build(BuildContext context) => Row(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          LineIcon(icon(scaledIconSize(context, size)), style),
+          SizedBox(width: gap),
+          Flexible(fit: fill ? FlexFit.tight : FlexFit.loose, child: child),
+        ],
+      );
+}
+
 /// A menu's width of [base] at the normal text size, grown with the
 /// text (at 200% "07:00" and "Schatten bis etwa" were cut off in a fixed
 /// 150 or 200), but never wider than the screen less the settings'

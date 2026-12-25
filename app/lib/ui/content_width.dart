@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'whole_words.dart';
 
 /// The widest the content of a screen gets: on a tablet (iPad) lines of a
 /// whole screen wide are hard to read and cards look stretched. The app
@@ -53,7 +54,7 @@ double contentWidthFor(double width,
 /// [twoColumns] (Today only): from [twoColumnMinWidth] on the content
 /// gets up to [maxTwoColumnWidth], and [ContentWidth.twoColumnsOf] tells
 /// the screen to lay it out in two columns.
-class ContentWidth extends StatelessWidget {
+class ContentWidth extends StatefulWidget {
   final Widget child;
   final bool twoColumns;
 
@@ -69,6 +70,17 @@ class ContentWidth extends StatelessWidget {
   static bool twoColumnsOf(BuildContext context) =>
       context.dependOnInheritedWidgetOfExactType<_TwoColumns>()?.on ?? false;
 
+  @override
+  State<ContentWidth> createState() => _ContentWidthState();
+}
+
+class _ContentWidthState extends State<ContentWidth> {
+  /// The content keeps its state when the column around it comes or goes:
+  /// opening a foldable phone (or turning a small tablet) started every
+  /// screen afresh, with its groups closed, its list at the top and a
+  /// half typed field empty.
+  final _content = GlobalKey();
+
   // Android 15 edge to edge: held sideways, the three navigation buttons
   // or the camera's notch stand at a side of the screen. The content keeps
   // out from under them (left and right only: the app bar and the lists'
@@ -79,10 +91,17 @@ class ContentWidth extends StatelessWidget {
       bottom: false,
       child: LayoutBuilder(builder: (context, c) {
         final scale = MediaQuery.textScalerOf(context).scale(16) / 16;
+        final twoColumns = widget.twoColumns;
         final wide = twoColumns && twoColumnsFit(c.maxWidth, scale);
         final width = contentWidthFor(c.maxWidth,
-            twoColumns: twoColumns, readable: readable, textScale: scale);
-        final inner = twoColumns ? _TwoColumns(on: wide, child: child) : child;
+            twoColumns: twoColumns,
+            readable: widget.readable,
+            textScale: scale);
+        final inner = KeyedSubtree(
+            key: _content,
+            child: twoColumns
+                ? _TwoColumns(on: wide, child: widget.child)
+                : widget.child);
         return c.maxWidth <= width
             ? inner
             : Align(
@@ -107,8 +126,34 @@ class _TwoColumns extends InheritedWidget {
 /// lines, so large text does not cut it to "Waar rekent de app me…".
 /// The bar grows with the text ([TextScaledIcons]). Three lines since
 /// Dec 2026: long fr/de/lt titles at 200% lost their second half.
-Widget appBarTitle(String text) => Text(text,
-    maxLines: 3, softWrap: true, overflow: TextOverflow.ellipsis);
+/// Lines that together fill the bar's whole height (two at the normal
+/// size, on a small phone) are drawn smaller, so the title does not touch
+/// the bar's top and bottom.
+Widget appBarTitle(String text) => LayoutBuilder(builder: (context, box) {
+      final style = DefaultTextStyle.of(context).style;
+      final words = TextPainter(
+        text: TextSpan(text: text, style: style),
+        textDirection: Directionality.of(context),
+        textScaler: MediaQuery.textScalerOf(context),
+      )..layout(maxWidth: box.maxWidth);
+      final lines = words.computeLineMetrics().length;
+      final tight = lines > 1 &&
+          words.height >
+              (Theme.of(context).appBarTheme.toolbarHeight ??
+                      kToolbarHeight) -
+                  8;
+      words.dispose();
+      return WholeWords(
+        child: Text(text,
+            maxLines: 3,
+            softWrap: true,
+            overflow: TextOverflow.ellipsis,
+            style: tight
+                ? TextStyle(
+                    fontSize: (style.fontSize ?? 22) * 0.82, height: 1.2)
+                : null),
+      );
+    });
 
 /// The app bar of a screen whose content stands in [ContentWidth]: on a
 /// tablet its title and actions stand in the same 720 dp column as the
@@ -150,4 +195,24 @@ class ContentAppBar extends StatelessWidget implements PreferredSizeWidget {
                 ),
               );
       });
+}
+
+/// The buttons under a card's text: at its end side, below each other
+/// when the words are too long for one row. Over the whole width: in a
+/// column that starts at the left, a bare [Wrap] is only as wide as its
+/// buttons and so stood at the left, or half way.
+class EndButtons extends StatelessWidget {
+  final double spacing;
+  final List<Widget> children;
+  const EndButtons({super.key, this.spacing = 0, required this.children});
+
+  @override
+  Widget build(BuildContext context) => SizedBox(
+        width: double.infinity,
+        child: Wrap(
+          alignment: WrapAlignment.end,
+          spacing: spacing,
+          children: children,
+        ),
+      );
 }

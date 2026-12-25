@@ -373,13 +373,13 @@ void main() {
             reason: b.name);
       }
       expect(t(DeviceBrand.neurio, DeviceFault.unknownAnswer, 'stale'),
-          isNull);
+          S.vKoppelGeenVerseMeting);
       expect(t(DeviceBrand.homeAssistant, DeviceFault.unknownAnswer,
               'no power sensors'),
           S.amKoppelHaGeenSensoren);
       expect(t(DeviceBrand.homeAssistant, DeviceFault.unknownAnswer,
               'no values'),
-          isNull);
+          S.vKoppelGeenVerseMeting);
       expect(t(DeviceBrand.iotawatt, DeviceFault.unknownAnswer,
               'no Grid or Solar'),
           S.koppelStapIotawatt);

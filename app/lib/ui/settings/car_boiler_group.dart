@@ -27,6 +27,7 @@ import '../../data/settings.dart';
 import 'settings_group.dart';
 import '../choice_mark.dart';
 import '../safe_start_card.dart' show carSettingsPath;
+import '../modal_motion.dart' show FoldInView;
 
 /// The title of the car group in Settings, as [CarBoilerGroup] shows it:
 /// texts elsewhere point to it by this name.
@@ -151,6 +152,8 @@ class CarBoilerGroup extends StatelessWidget {
           ],
           selected: s.evSelf ? -1 : s.evPhases,
           onSelected: (phases) => edit(() {
+            // Answered here: Today does not ask it again.
+            s.openAsks.remove(Settings.askBigUsers);
             s.evSelf = phases < 0;
             s.evPhases = phases < 0 ? 0 : phases;
           }),
@@ -181,7 +184,7 @@ class CarBoilerGroup extends StatelessWidget {
                     // P005-5: the limits chargers and cables are often set to
                     // (granny cables, small main fuses), within the 6–48 A that
                     // Settings accepts ([evAmpChoices]).
-                    for (final a in evAmpChoices(s.placeCc))
+                    for (final a in _ampChoices(s.evMaxAmps))
                       ChoiceChip(
                         label: Text(unitText('$a\u00A0A'),
                             semanticsLabel: S.ampSpoken(a)),
@@ -298,7 +301,7 @@ class CarBoilerGroup extends StatelessWidget {
                     spacing: 8,
                     runSpacing: 8,
                     children: [
-                      for (final a in evAmpChoices(s.placeCc))
+                      for (final a in _ampChoices(s.ev2MaxAmps))
                         ChoiceChip(
                           key: ValueKey('auto2_amp_$a'),
                           label: Text(unitText('$a\u00A0A'),
@@ -355,11 +358,8 @@ class CarBoilerGroup extends StatelessWidget {
           onSelected: (kind) {
             final was = (s.boiler, s.boilerKw, s.boilerHours);
             edit(() {
-              if (kind != s.boiler) {
-                s.boilerKw = null;
-                s.boilerHours = null;
-              }
-              s.boiler = kind;
+              s.openAsks.remove(Settings.askBigUsers);
+              s.chooseBoiler(kind);
             });
             // Review-100 #20: the own kW and hours went with the old kind;
             // one tap puts all three back.
@@ -385,7 +385,9 @@ class CarBoilerGroup extends StatelessWidget {
                 ? const SizedBox(width: double.infinity)
                 : Theme(
                   data: Theme.of(context).copyWith(dividerColor: Colors.transparent),
-                  child: ExpansionTile(
+                  child: FoldInView(
+              builder: (opened) => ExpansionTile(
+                onExpansionChanged: opened,
                     key: const ValueKey('boiler_details'),
                     tilePadding: EdgeInsets.zero,
                     childrenPadding: EdgeInsets.zero,
@@ -419,7 +421,7 @@ class CarBoilerGroup extends StatelessWidget {
                       ),
                       const SizedBox(height: 12),
                     ],
-                  ),
+                  )),
                 )),
         ],
         // r4-m2 (review 4, #35): a heat pump takes sun in winter. r5-a
@@ -458,6 +460,11 @@ class CarBoilerGroup extends StatelessWidget {
         ],
       ],
     );
+
+  /// The limits to choose from here, and the one in use when it comes from
+  /// elsewhere (40 A from before a move): it counted without a chip.
+  List<int> _ampChoices(int now) =>
+      {...evAmpChoices(s.placeCc), now}.toList()..sort();
 
   /// The heat pump is asked with panels on the grid: the plans take it
   /// off the sun (off-grid the battery plans).

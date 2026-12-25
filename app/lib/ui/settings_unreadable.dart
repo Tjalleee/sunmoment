@@ -16,6 +16,7 @@ import 'app_icon.dart';
 import 'content_width.dart';
 import 'section_heading.dart';
 import 'move_and_shade.dart' show openPhoneMoveFile;
+import 'whole_words.dart';
 
 /// Set at the start (main.dart, home.dart) when settings are stored but
 /// could not be read: the home screen shows [SettingsUnreadableScreen]
@@ -102,8 +103,8 @@ class _SettingsUnreadableScreenState extends State<SettingsUnreadableScreen> {
             key: const ValueKey('instellingen_onleesbaar'),
             padding: const EdgeInsets.all(24),
             children: [
-              SectionHeading(child: Text(S.instellingenOnleesbaarTitel,
-                  style: theme.textTheme.headlineSmall)),
+              SectionHeading(child: WholeWords(child: Text(S.instellingenOnleesbaarTitel,
+                  style: theme.textTheme.headlineSmall))),
               const SizedBox(height: 12),
               Text(S.instellingenOnleesbaarTekst,
                   style: theme.textTheme.bodyLarge),

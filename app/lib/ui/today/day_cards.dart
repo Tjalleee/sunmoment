@@ -316,11 +316,11 @@ class DayHero extends StatelessWidget {
                             // Review 6, §3.1 (R6-D2): the title is the
                             // weather, the act is what to do: the title
                             // smaller and muted, so the act wins.
-                            child: Text(label,
+                            child: WholeWords(child: Text(label,
                                 key: const ValueKey('hero_title'),
                                 style: theme.textTheme.titleMedium?.copyWith(
                                     fontWeight: FontWeight.w600,
-                                    color: muted)),
+                                    color: muted))),
                           ),
                           // Kernflow §7.1: on at launch ([kDayShare]).
                           if (onShare != null && dayShareEnabled)

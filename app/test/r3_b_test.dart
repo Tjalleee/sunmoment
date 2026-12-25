@@ -16,6 +16,7 @@ import 'package:sunmoment/core/off_grid.dart';
 import 'package:sunmoment/core/place_clock.dart';
 import 'package:sunmoment/core/pv_system.dart';
 import 'package:sunmoment/core/small_surplus.dart';
+import 'package:sunmoment/core/quiet_hours.dart';
 import 'package:sunmoment/core/sun_gain.dart';
 import 'package:sunmoment/data/settings.dart';
 import 'package:sunmoment/l10n/strings.dart';
@@ -46,7 +47,8 @@ DateTime _at(int hour, [int minute = 0]) =>
 
 /// A sunny day of [kw] (10:00-16:00) with the washing machine at
 /// [washAt]:00.
-BatteryDayInput _input(double kw, {int washAt = 11, bool anchored = false}) {
+BatteryDayInput _input(double kw,
+    {int washAt = 11, bool anchored = false, QuietHours? quiet}) {
   final (steps, ac) = _steps(_d, kw);
   final sun = SunPower(steps, ac, baseLoadKw(someoneHome: true));
   final run = PlannedRun(appliance: Appliance.washer, startUtc: _at(washAt));
@@ -61,6 +63,7 @@ BatteryDayInput _input(double kw, {int washAt = 11, bool anchored = false}) {
       maxSurplusKw: kw,
       runs: [run],
       anchoredRun: anchored ? run : null,
+      quiet: quiet,
       gain: SunGain(sun, _d, [Appliance.washer]),
     ),
     someoneHome: true, homeEvening: true,
@@ -219,6 +222,17 @@ void main() {
           stay.gain!.savedKwh('wasmachine', d.plan.runs.single.startUtc);
       final after = moved.gain!.savedKwh('wasmachine', run.startUtc);
       expect(after, greaterThanOrEqualTo(before + kBatteryMoveMinKwh));
+    });
+
+    test('never into the hours the plan keeps free', () {
+      batterySplitEfficiencyEnabled = false;
+      addTearDown(() => batterySplitEfficiencyEnabled = kBatterySplitEfficiency);
+      const b = Battery(capacityKwh: 1.5, usablePct: 100, powerKw: 2.5);
+      final moved = planHomeBattery(b, [
+        _input(0.9, washAt: 10, quiet: QuietHours(13, 16)),
+      ], moveAfterFull: true)
+          .single!;
+      expect(moved.movedAfterFull, isFalse);
     });
 
     test('with the loss split it fills later; past the window it stays', () {

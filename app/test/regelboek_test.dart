@@ -603,7 +603,9 @@ void main() {
       final now = _d('2026-11-13');
       // Cluster kappa (A-19, 29 November 2026): Queensland has its own
       // rule since, with the QCA's evening peak.
-      expect(presetsFor(qld, now: now).single.id, 'au_sharer_qld');
+      // Regional Queensland's Tariff 12E beside it (25 December 2026).
+      expect(presetsFor(qld, now: now).map((p) => p.id),
+          ['au_sharer_qld', 'au_qld_tou']);
       // u1price (C19): opt-in ("Opt-in, advanced digital meter"), as
       // Victoria's: never chosen at once.
       expect(defaultPresetFor(qld, now: now), isNull);
@@ -623,7 +625,8 @@ void main() {
       const ca = TariffPlace(Country.world, cc: 'US', adm: 'US-CA');
       expect(presetsFor(ca, now: now).map((p) => p.id),
           ['us_pge_etouc', 'us_sce_tou_d_4_9pm', 'us_smud_tod',
-            'us_sdge_tou_dr1']);
+            'us_sdge_tou_dr1', 'us_sce_tou_d_5_8pm', 'us_pge_eelec',
+            'us_ladwp_r1b']);
       expect(defaultPresetFor(ca, now: now), isNull);
     });
 

@@ -31,6 +31,7 @@ import 'app_icon.dart';
 import 'choice_mark.dart';
 import 'modal_motion.dart';
 import 'settings/backup_secrets_tile.dart' show afterMoveDeviceKeys;
+import 'whole_words.dart';
 
 // Top 10 (internal notes §4.5, §4.7, §4.8): the move
 // to a new phone, shade on the roof, and the car's questions for charging
@@ -89,9 +90,15 @@ Future<void> shareRunsCsv(BuildContext context) async {
   try {
     final settings = await Settings.load();
     if (settings == null) return;
+    final csv = await buildRunsCsv(settings, nameOf: S.applianceName);
+    // Group V: an empty log gave a file with column names only.
+    if (csv.trimRight().split('\r\n').length < 2) {
+      showSaidBar(messenger, S.vCsvLeeg);
+      return;
+    }
     final ok = await SystemChannel.shareFile(
         name: runsCsvFileName(utcNow()),
-        text: await buildRunsCsv(settings, nameOf: S.applianceName),
+        text: csv,
         subject: S.csvKnop,
         mime: 'text/csv');
     if (!ok) showSaidBar(messenger, S.verhuisGeenDeelscherm);
@@ -184,6 +191,14 @@ Future<void> openPhoneMoveFile(BuildContext context,
         // so the user sees it is the right one before it replaces this.
         if (backupReadBackEnabled)
           S.verhuisInhoud(data.sunLog?.own.length ?? 0),
+        // Group V: and whose home it is: two files of one day differ in
+        // the place and the panels, not in the number of runs.
+        if (backupReadBackEnabled) ...[
+          if (data.settings.placeName.trim().isNotEmpty)
+            '${S.veld(S.grpPlaats, '\u2068${data.settings.placeName.trim()}\u2069')}${S.zinPunt}',
+          if (data.settings.hasPanels)
+            '${S.veld(S.aantalPanelen, '${data.settings.totalPanels}')}${S.zinPunt}',
+        ],
         ...houseLines,
         if (linked) S.verhuisHuisgenoten,
         // Back-up koppelsleutels: the passphrase is asked right after;
@@ -590,7 +605,7 @@ class _EvKwhDialogState extends State<_EvKwhDialog> {
   @override
   Widget build(BuildContext context) => AlertDialog(
         scrollable: true,
-        title: Text(S.autoKwhVraag),
+        title: WholeWords(child: Text(S.autoKwhVraag)),
         content: TextField(
           textInputAction: TextInputAction.done,
           // The number pad has no return key on iOS, and Flutter does not
@@ -608,14 +623,13 @@ class _EvKwhDialogState extends State<_EvKwhDialog> {
           decoration: InputDecoration(
               labelText: S.autoKwhVraag,
               suffixText: 'kWh',
-              errorText: _error,
-              errorMaxLines: 3),
+              errorText: _error),
         ),
         actions: [
           TextButton(
               onPressed: () => Navigator.pop(context),
               child: Text(S.annuleren)),
-          TextButton(
+          FilledButton(
               key: const ValueKey('auto_kwh_opslaan'),
               onPressed: _save,
               child: Text(S.opslaan)),
@@ -673,11 +687,10 @@ class _EvKmDialogState extends State<_EvKmDialog> {
         InputDecoration(
             labelText: label,
             suffixText: unit,
-            errorText: error,
-            errorMaxLines: 3);
+            errorText: error);
     return AlertDialog(
       scrollable: true,
-      title: Text(S.autoKwhVraag),
+      title: WholeWords(child: Text(S.autoKwhVraag)),
       content: Column(mainAxisSize: MainAxisSize.min, children: [
         TextField(
           key: const ValueKey('auto_km_veld'),
@@ -715,7 +728,7 @@ class _EvKmDialogState extends State<_EvKmDialog> {
         TextButton(
             onPressed: () => Navigator.pop(context),
             child: Text(S.annuleren)),
-        TextButton(
+        FilledButton(
             key: const ValueKey('auto_km_opslaan'),
             onPressed: _save,
             child: Text(S.opslaan)),

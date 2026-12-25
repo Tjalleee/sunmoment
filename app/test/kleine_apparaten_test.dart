@@ -130,7 +130,7 @@ void main() {
     await t.pumpAndSettle();
     expect(find.text(S.kleineApparatenVraag), findsOneWidget);
     expect(find.text(S.kleinApparaatWatt(100, 250)), findsOneWidget);
-    expect(S.kleinApparaatWatt(100, 250), contains('100–250'));
+    expect(S.kleinApparaatWatt(100, 250), contains('100\u2060–\u2060250'));
     await t.tap(find.byKey(const ValueKey('klein_ebike')));
     await t.pumpAndSettle();
     expect(s.smallDevices, {'ebike'});

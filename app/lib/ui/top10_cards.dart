@@ -33,6 +33,7 @@ import '../sync/household.dart' show Household;
 import '../sync/phone_name.dart' show MovedNotice;
 import 'contract_fields.dart' show showsUurZonWintNl; // c5pkg4
 import 'household_screen.dart' show HousemateChangedCard, HouseholdMovedCard;
+import 'content_width.dart' show EndButtons;
 import 'icon_scale.dart';
 import 'new_phone_todo.dart';
 import 'info_screens.dart' show MeldingHulpScreen;
@@ -168,8 +169,12 @@ class _WinterCardState extends State<WinterCard> {
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
               Row(
+                crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
-                  const AppIcon(Icons.ac_unit),
+                  LineIcon(
+                      AppIcon(Icons.ac_unit,
+                          size: scaledIconSize(context, 24)),
+                      theme.textTheme.titleSmall),
                   const SizedBox(width: 8),
                   Expanded(
                     child: Semantics(
@@ -468,8 +473,7 @@ class BatteryAdviceCard extends StatelessWidget {
                   ),
                 ],
               ),
-              Wrap(
-                alignment: WrapAlignment.end,
+              EndButtons(
                 spacing: 8,
                 children: [
                   TextButton(
@@ -563,8 +567,7 @@ class _MissedMorningCardState extends State<MissedMorningCard> {
                   ),
                 ],
               ),
-              Wrap(
-                alignment: WrapAlignment.end,
+              EndButtons(
                 spacing: 8,
                 children: [
                   TextButton(
@@ -834,8 +837,7 @@ class _TrialSoonCardState extends State<TrialSoonCard> {
                   key: const ValueKey('proef_bijna_niets_doen'),
                   style: theme.textTheme.bodyMedium?.copyWith(
                       color: theme.colorScheme.onSurfaceVariant)),
-              Wrap(
-                alignment: WrapAlignment.end,
+              EndButtons(
                 children: [
                   TextButton(
                       key: const ValueKey('proef_bijna_ok'),

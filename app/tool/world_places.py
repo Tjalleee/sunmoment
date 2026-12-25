@@ -3,7 +3,7 @@
   assets/places_world.tsv       places with country code and time zone
   lib/data/world_countries.dart country names in every app language
   lib/data/world_regions.dart   state/province of the towns in US, CA, AU,
-                                IN, AE, MY
+                                IN, AE, MY, BR
 
 Inputs (download into one folder, pass it as the first argument):
   ne_10m_populated_places.geojson  Natural Earth, public domain
@@ -27,6 +27,8 @@ timezone-boundary-builder, ODbL), each place gets the zone of the polygon it
 lies in, when that zone belongs to its country. Otherwise the rule above.
 
 Run from app/:  python3 -I tool/world_places.py <folder> [zoneinfo dir]
+Afterwards run tool/places_build.py --world: it adds the towns' names in
+the languages of their country (GeoNames) and the villages.
 """
 import collections
 import unicodedata
@@ -271,6 +273,23 @@ REGIONS = {
         'Sabah': '12', 'Sarawak': '13', 'Kuala Lumpur': '14', 'Labuan': '15',
         'Putrajaya': '16',
     },
+    # Rule book, 25 December 2026: the hours of Brazil's Tarifa Branca
+    # differ per distributor, so per state (ISO 3166-2). Natural Earth cuts
+    # some names short at the accent ("Goi", "Maranh", "Rondinia"); its
+    # four towns under "Par" are all in Pará (checked against the nearest
+    # GeoNames villages).
+    'BR': {
+        'Acre': 'AC', 'Alagoas': 'AL', 'Amapá': 'AP', 'Amapi': 'AP',
+        'Amazonas': 'AM', 'Bahia': 'BA', 'Ceará': 'CE',
+        'Distrito Federal': 'DF', 'Espírito Santo': 'ES', 'Goiás': 'GO',
+        'Goi': 'GO', 'Maranhão': 'MA', 'Maranh': 'MA', 'Mato Grosso': 'MT',
+        'Mato Grosso do Sul': 'MS', 'Minas Gerais': 'MG', 'Pará': 'PA',
+        'Par': 'PA', 'Paraíba': 'PB', 'Paraná': 'PR', 'Pernambuco': 'PE',
+        'Piauí': 'PI', 'Rio de Janeiro': 'RJ', 'Rio Grande do Norte': 'RN',
+        'Rio Grande do Sul': 'RS', 'Rondônia': 'RO', 'Rondinia': 'RO',
+        'Roraima': 'RR', 'Santa Catarina': 'SC', 'São Paulo': 'SP',
+        'Sergipe': 'SE', 'Tocantins': 'TO',
+    },
 }
 
 
@@ -301,6 +320,44 @@ ADM_FIX = {
 TZ_FIX = {
     ('AU', 'Kaltukatjara'): 'Australia/Darwin',
 }
+# 25 December 2026: Natural Earth slips in where a town lies, checked
+# against GeoNames (the same name and country, 26 to 150 km away):
+# (country, name) -> (country, lat, lon, zone or None to keep it).
+PLACE_FIX = {
+    ('AR', 'Yacuíba'): ('BO', -22.0, -63.7, 'America/La_Paz'),
+    ('MW', 'Mbamba Bay'): ('TZ', -11.3, 34.8, 'Africa/Dar_es_Salaam'),
+    ('CL', '28 de Noviembre'): ('AR', -51.6, -72.2,
+                                'America/Argentina/Rio_Gallegos'),
+    ('NO', 'Bærum'): ('NO', 59.9, 10.5, None),
+    ('AZ', 'Agdam'): ('AZ', 40.0, 46.9, None),
+    ('CN', 'Maoming'): ('CN', 21.7, 110.9, None),
+    ('CN', 'Hebi'): ('CN', 35.7, 114.3, None),
+    ('CN', 'Shizuishan'): ('CN', 39.0, 106.4, None),
+    ('ID', 'Langsa'): ('ID', 4.5, 98.0, None),
+    ('SL', 'Koidu'): ('SL', 8.6, -11.0, None),
+    ('MN', 'Darkhan'): ('MN', 49.5, 105.9, None),
+    ('MZ', 'Mocuba'): ('MZ', -16.8, 37.0, None),
+    ('AF', 'Bamian'): ('AF', 34.8, 67.8, None),
+    ('RU', 'Kogalym'): ('RU', 62.3, 74.5, None),
+    ('MZ', 'Moatize'): ('MZ', -16.1, 33.7, None),
+    ('MN', 'Altai'): ('MN', 46.4, 96.3, None),
+    ('ID', 'Timika'): ('ID', -4.6, 136.7, None),
+    ('CN', 'Jyekundo'): ('CN', 33.0, 97.0, None),
+    ('MX', 'Papasquiaro'): ('MX', 25.0, -105.4, None),
+    ('AF', 'Zareh Sharan'): ('AF', 33.1, 68.8, None),
+    ('AU', 'Derby'): ('AU', -17.3, 123.6, None),
+    ('PE', 'Nauta'): ('PE', -4.5, -73.6, None),
+    ('MW', 'Machinga'): ('MW', -15.2, 35.3, None),
+    ('BR', 'Juina'): ('BR', -11.4, -58.8, None),
+    ('AU', 'Wyndham'): ('AU', -15.5, 128.1, None),
+    ('AR', 'Las Plumas'): ('AR', -43.7, -67.3, None),
+    ('EH', 'Bir Lehlou'): ('EH', 26.3, -9.6, None),
+    ('AO', 'Luiana'): ('AO', -17.5, 22.7, None),
+    ('CN', 'Dulan'): ('CN', 36.4, 98.0, None),
+    ('MX', 'Sierra Mojada'): ('MX', 27.3, -103.7, 'America/Monterrey'),
+    ('MR', 'Magta Lajar'): ('MR', 17.5, -13.1, None),
+    ('BR', 'Uruará'): ('BR', -3.7, -53.7, None),
+}
 # Core batch (P064-1): a misspelt name in Natural Earth: (country, name)
 # -> (the town's own name, its ASCII form). Vänersborg has one n.
 NAME_FIX = {
@@ -325,9 +382,9 @@ def write_regions(out):
         "// ne_10m_populated_places (ADM1NAME; public domain).",
         "",
         "/// The state, province or territory (ISO 3166-2) of the towns in",
-        "/// placesWorld, for the countries where the savings per kWh differ",
-        "/// per region (US, CA, AU, IN, AE, MY). Names exactly as in",
-        "/// placesWorld.",
+        "/// placesWorld, for the countries where the savings per kWh or the",
+        "/// cheap hours differ per region (US, CA, AU, IN, AE, MY, BR). Names",
+        "/// exactly as in placesWorld.",
         "const worldPlaceRegions = <String, List<String>>{",
     ]
     for code in sorted(by):
@@ -397,6 +454,10 @@ def main(folder, zoneinfo='/usr/share/zoneinfo'):
                                          (p.get('ADM1NAME') or '').strip()),
                          ascii=ascii_fix or (p.get('NAMEASCII') or '').strip(),
                          other=other))
+        move = PLACE_FIX.get((cc, name))
+        if move:
+            rows[-1].update(cc=move[0], lat=move[1], lon=move[2],
+                            tz=move[3] or rows[-1]['tz'])
     from_ne = {r['cc'] for r in rows}
     for cc, name, lat, lon, tz in EXTRA:
         if cc in from_ne:

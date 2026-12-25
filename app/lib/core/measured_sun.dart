@@ -15,10 +15,16 @@ const kMeasureMaxGap = Duration(minutes: 2);
 /// [LiveReading]: grid + taken, − fed in; battery + discharging,
 /// − charging. Charging the grid pays for is not sun, and what a
 /// discharging battery feeds in is not lost sun. Null where the panels
-/// or the grid were not measured: then nothing is known.
+/// or the grid were not measured: then nothing is known. Group V: also
+/// where there is a battery (its charge is known) but not what it takes
+/// or gives: the sun that charges it would count as used at home.
 double? ownSunW(LiveReading r) {
   final pv = r.pvW, grid = r.gridW;
   if (pv == null || grid == null) return null;
+  if (r.batteryW == null &&
+      (r.batterySocPct != null || r.batterySocs != null)) {
+    return null;
+  }
   final battery = r.batteryW ?? 0;
   final import = grid > 0 ? grid : 0.0;
   final discharge = battery > 0 ? battery : 0.0;

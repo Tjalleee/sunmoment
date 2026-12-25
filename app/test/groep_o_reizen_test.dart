@@ -123,7 +123,10 @@ void main() {
       SharedPreferencesAsyncPlatform.instance =
           InMemorySharedPreferencesAsync.empty();
       await Access.startTrialIfNeeded();
-      final s = _home()..readyBy = {'wasmachine': 540, 'vaatwasser': 660};
+      // The dryer too: with only the washing machine's end time it dries
+      // in the sun after it.
+      final s = _home()
+        ..readyBy = {'wasmachine': 540, 'vaatwasser': 660, 'wasdroger': 600};
       final steps = await FakeWeatherSource(
         firstDayUtc: DateTime.utc(2027, 6, 14),
         cloudFactorPerDay: List.filled(5, 1.0),
@@ -136,6 +139,21 @@ void main() {
       );
       expect(p.get('zn_tomorrow_note'), isNot(contains('niemand thuis')));
     });
+  });
+
+  testWidgets('no moment left today: the line names tomorrow\'s cheap hours',
+      (t) async {
+    final s = _home()
+      ..hasPanels = false
+      ..contract = const Contract(
+        kind: ContractKind.timeOfUse,
+        blocks: [HourBlock(11 * 60, 14 * 60)],
+      );
+    final late = await _today(t, s, DateTime(2027, 1, 13), 15);
+    expect(late, contains(S.prijsNietDuur(S.applianceName('wasmachine'))));
+    expect(late, contains(S.prijsMorgenGoedkoop('11:00–14:00')));
+    final morning = await _today(t, s, DateTime(2027, 1, 13), 9);
+    expect(morning, isNot(contains(S.prijsMorgenGoedkoop('11:00–14:00'))));
   });
 
   group('the car on fixed cheap hours', () {
@@ -153,6 +171,19 @@ void main() {
       expect(text, contains(S.autoGoedkoopTeKort('18:45', '07:00', '40')));
       expect(text, isNot(contains('goedkoopst. ')));
       expect(text, isNot(contains(S.autoGoedkoop('18:45', '07:00', kwh: '40'))));
+    });
+
+    testWidgets('a weekend cheap all day: no "from 09:00 to 07:00"', (t) async {
+      final s = car(20)
+        ..evKwh = null
+        ..contract = const Contract(
+          kind: ContractKind.timeOfUse,
+          blocks: [HourBlock(22 * 60, 7 * 60)],
+          weekendCheap: true,
+        );
+      final sunday = await _today(t, s, DateTime(2027, 1, 17), 9);
+      expect(sunday, contains(S.autoGoedkoopHeleTijd('07:00')));
+      expect(sunday, isNot(contains(S.autoGoedkoop('09:00', '07:00'))));
     });
 
     testWidgets('a charge that fits keeps it', (t) async {

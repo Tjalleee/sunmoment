@@ -544,19 +544,18 @@ class Houses {
     for (final k in houseKeys) {
       final v = values[k.key];
       if (k.legacy) {
-        if (v == null) {
-          await legacy.remove(k.key);
-        } else if (v is String) {
-          await legacy.setString(k.key, v);
-        } else if (v is bool) {
-          await legacy.setBool(k.key, v);
-        } else if (v is int) {
-          await legacy.setInt(k.key, v);
-        } else if (v is double) {
-          await legacy.setDouble(k.key, v);
-        } else if (v is List) {
-          await legacy.setStringList(k.key, v.cast<String>());
-        }
+        // This store answers false on a failed write (a full phone): stop,
+        // the marker and the copy stay to finish the switch later.
+        final kept = switch (v) {
+          null => await legacy.remove(k.key),
+          String() => await legacy.setString(k.key, v),
+          bool() => await legacy.setBool(k.key, v),
+          int() => await legacy.setInt(k.key, v),
+          double() => await legacy.setDouble(k.key, v),
+          List() => await legacy.setStringList(k.key, v.cast<String>()),
+          _ => true,
+        };
+        if (!kept) throw StateError('house value not kept');
       } else {
         if (v == null) {
           await prefs.remove(k.key);

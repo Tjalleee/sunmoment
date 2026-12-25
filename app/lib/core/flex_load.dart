@@ -147,8 +147,16 @@ double evVoltsPerPhase(String iso) => switch (iso.toUpperCase()) {
 void useEvGridOf(String iso) => _evVoltsPerPhase =
     gridVoltsByCountryEnabled ? evVoltsPerPhase(iso) : 230;
 
+/// [evAdvice]: a shorter window at a higher current replaces the longest
+/// one only when it gives the car clearly more own sun: a tenth more and at
+/// least half a kWh. OWN CHOICE, not from a source: below it the longer
+/// window at a low current is as good and easier on the house's connection.
+const kEvShorterGain = 0.10;
+const kEvShorterMinKwh = 0.5;
+
 /// The car: the longest stretch where at least the minimum charging power
-/// (6 A) is left. The current is set so that most of that
+/// (6 A) is left, or a shorter one at a higher current when that gives
+/// clearly more own sun ([kEvShorterGain]). The current is set so that most of that
 /// stretch (the lowest quarter excepted) is covered by the sun. With
 /// [nowUtc] (today) only the hours still to come count.
 ///
@@ -213,6 +221,55 @@ FlexAdvice? evAdvice({
   }
   final stepH = steps.first.duration.inMinutes / 60;
   if (bestStart < 0 || bestLen * stepH < 1) return null;
+  // The current for a stretch: the highest its sun covers in all but the
+  // lowest quarter of the steps.
+  int ampsFor(List<double> sorted) {
+    final p25 = sorted[(sorted.length - 1) ~/ 4];
+    var amps = minAmps;
+    for (var a = minAmps + 1; a <= maxAmps; a++) {
+      if (a * kwPerAmp(a) <= p25 + 1e-9) amps = a;
+    }
+    return amps;
+  }
+
+  double sunKwh(int start, int len) {
+    final amps = ampsFor(residual.sublist(start, start + len)..sort());
+    final kw = amps * kwPerAmp(amps);
+    var kwh = 0.0;
+    for (var i = start; i < start + len; i++) {
+      kwh += min(residual[i], kw) * stepH;
+    }
+    return kwh;
+  }
+
+  // One current holds for the whole window, so a long weak start or end
+  // keeps it low while the middle of the day sends most of the sun away.
+  // A shorter window at a higher current then gives the car more own sun
+  // ([kEvShorterGain], [kEvShorterMinKwh]).
+  {
+    final whole = sunKwh(bestStart, bestLen);
+    var most = max(whole * (1 + kEvShorterGain), whole + kEvShorterMinKwh);
+    (int, int)? shorter;
+    for (var i = 0; i < residual.length; i++) {
+      for (var j = i; j < residual.length && residual[j] >= minKw; j++) {
+        final len = j - i + 1;
+        if (len * stepH < 1) continue;
+        final kwh = sunKwh(i, len);
+        if (kwh > most + 1e-9) {
+          most = kwh;
+          shorter = (i, len);
+        }
+      }
+    }
+    if (shorter case (final start, final len)?) {
+      bestStart = start;
+      bestLen = len;
+      bestSum = 0;
+      for (var i = start; i < start + len; i++) {
+        bestSum += residual[i];
+      }
+    }
+  }
   // Ronde 6, groep AC (V13): the window advised before ([keep]) stays
   // while every step in it still gives the car its minimum (within
   // [kStickyWindowSlack], the noise of a forecast update) and it holds at
@@ -241,19 +298,17 @@ FlexAdvice? evAdvice({
     if (ok &&
         first >= 0 &&
         (kf != freshFrom || keep.toUtc != freshTo) &&
-        sum >= (1 - kStickyWindowSlack) * bestSum) {
+        sum >= (1 - kStickyWindowSlack) * bestSum &&
+        sunKwh(first, last - first + 1) >=
+            (1 - kStickyWindowSlack) * sunKwh(bestStart, bestLen)) {
       bestStart = first;
       bestLen = last - first + 1;
       keptFrom = kf;
       keptTo = keep.toUtc;
     }
   }
-  final window = residual.sublist(bestStart, bestStart + bestLen)..sort();
-  final p25 = window[(window.length - 1) ~/ 4];
-  var amps = minAmps;
-  for (var a = minAmps + 1; a <= maxAmps; a++) {
-    if (a * kwPerAmp(a) <= p25 + 1e-9) amps = a;
-  }
+  final amps =
+      ampsFor(residual.sublist(bestStart, bestStart + bestLen)..sort());
   final kw = amps * kwPerAmp(amps);
   final from = keptFrom ??
       _notBefore(roundToHalfHour(steps[bestStart].startUtc, up: true), nowUtc);

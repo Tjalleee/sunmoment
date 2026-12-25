@@ -109,23 +109,35 @@ DateTime? _pick(Iterable<(DateTime, double)> candidates, DateTime best) {
 
 /// The washing machine before the dryer (the dryer needs the laundry,
 /// [planPriority]): a second moment for one may not cross the other's
-/// planned run on [plan].
+/// planned run on [plan], nor leave the laundry wet for longer than the
+/// plan itself lets it wait ([kMaxWetLaundryWait]).
 bool _keepsLaundryOrder(Appliance a, DateTime t, List<PlannedRun> others) {
-  final end = t.add(a.programDuration);
   for (final o in others) {
-    if (a.id == Appliance.washer.id &&
-        o.appliance.id == Appliance.dryer.id &&
-        end.isAfter(o.startUtc)) {
-      return false;
-    }
-    if (a.id == Appliance.dryer.id &&
-        o.appliance.id == Appliance.washer.id &&
-        t.isBefore(o.endUtc)) {
+    final (wash, dry) = switch ((a.id, o.appliance.id)) {
+      ('wasmachine', 'wasdroger') => (
+        PlannedRun(appliance: a, startUtc: t),
+        o.startUtc
+      ),
+      ('wasdroger', 'wasmachine') => (o, t),
+      _ => (null, t),
+    };
+    if (wash == null) continue;
+    if (wash.endUtc.isAfter(dry) ||
+        dry.isAfter(washerDoneAt(wash).add(kMaxWetLaundryWait))) {
       return false;
     }
   }
   return true;
 }
+
+/// Whether [a] may start at [t] beside the plan's [others]: not in the
+/// quiet hours, done by its own end time ([Appliance.readyBy], as the
+/// plan's own runs) and with the laundry in order.
+bool _mayStart(
+        DayPlan plan, Appliance a, DateTime t, List<PlannedRun> others) =>
+    !runTouchesQuiet(plan.quiet, a, t) &&
+    !pastReadyBy(a, t) &&
+    _keepsLaundryOrder(a, t, others);
 
 /// Sun: a second good start for the run [main] of [plan], or null when
 /// there is none. The second moment is on the same day, from [notBeforeUtc]
@@ -160,8 +172,7 @@ AlsoGood? alsoGoodOnSun(
         endByEvening: a.needsSomeoneHome))
       if (_apart(t, main.startUtc) &&
           _apart(t, aroundUtc ?? main.startUtc) &&
-          !runTouchesQuiet(plan.quiet, a, t) &&
-          _keepsLaundryOrder(a, t, others))
+          _mayStart(plan, a, t, others))
         if (share(t) case final s
             when s >= kAlsoGoodMinSunShare && s >= best - kAlsoGoodSunMargin)
           (t, s),
@@ -196,23 +207,31 @@ double? _runCost(
 /// second moment is on the same day, from [notBeforeUtc] on, not in the
 /// [quiet] hours, at least [kAlsoGoodMinApart] from [bestUtc], wholly in
 /// cheap hours, and on average at most [kAlsoGoodPriceMargin] dearer than
-/// the best start.
+/// the best start. Done by the appliance's own end time, and with the
+/// laundry of the plan's other runs ([others]) in order.
 AlsoGood? alsoGoodOnPrice(
   List<PriceHour> hours,
   Appliance a,
   DateTime bestUtc, {
   required DateTime notBeforeUtc,
   QuietHours? quiet,
+  List<PlannedRun> others = const [],
 }) {
   if (hours.isEmpty) return null;
   final best = _runCost(hours, bestUtc, a.programDuration);
   if (best == null) return null;
+  final margin = kAlsoGoodPriceMargin * hours.first.spreadScale;
+  final by = readyByDeadline(a, notBeforeUtc);
   final found = _pick([
     for (final t in _halfHours(notBeforeUtc, bestUtc, a.programDuration,
         endByEvening: a.needsSomeoneHome))
-      if (_apart(t, bestUtc) && !runTouchesQuiet(quiet, a, t))
+      if (_apart(t, bestUtc) &&
+          !runTouchesQuiet(quiet, a, t) &&
+          (by == null ||
+              !t.add(a.programDuration + timerSlackOf(a)).isAfter(by)) &&
+          _keepsLaundryOrder(a, t, others))
         if (_runCost(hours, t, a.programDuration, cheapOnly: true) case final c?
-            when c <= best + kAlsoGoodPriceMargin)
+            when c <= best + margin)
           // Cheaper is better: the score is the price, negated.
           (t, -c),
   ], bestUtc);
@@ -287,9 +306,7 @@ const kWideSunMinSpan = Duration(hours: 4);
 
   for (final t in _halfHours(notBeforeUtc, main.startUtc, a.programDuration,
       endByEvening: a.needsSomeoneHome)) {
-    if (!runTouchesQuiet(plan.quiet, a, t) &&
-        _keepsLaundryOrder(a, t, others) &&
-        full(t)) {
+    if (_mayStart(plan, a, t, others) && full(t)) {
       from ??= t;
       last = t;
     } else {
@@ -409,8 +426,7 @@ QuickAnswers? quickAnswersOnSun(
   // "Waarom?" count it: one number for one start.
   double share(DateTime t) =>
       countedSunShare(gain, a, t, earlierRuns(plan.runs, a.id, t));
-  bool allowed(DateTime t) =>
-      !runTouchesQuiet(plan.quiet, a, t) && _keepsLaundryOrder(a, t, others);
+  bool allowed(DateTime t) => _mayStart(plan, a, t, others);
   final planned = share(main.startUtc);
   final day = placeFields(main.startUtc);
   final from = notBeforeUtc.isAfter(nowUtc) ? notBeforeUtc : nowUtc;

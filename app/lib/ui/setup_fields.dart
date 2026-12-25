@@ -1,4 +1,5 @@
 import 'dart:async';
+import 'dart:math' as math;
 
 import 'package:flutter/gestures.dart' show kLongPressTimeout, kTouchSlop;
 import 'package:flutter/material.dart';
@@ -32,6 +33,7 @@ import 'stepped_slider.dart';
 import 'choice_mark.dart';
 import 'modal_motion.dart';
 import 'timer_help.dart' show openTimerHelp;
+import 'while_typing.dart';
 
 /// Controls shared by onboarding and settings, so both always offer the
 /// same choices.
@@ -84,7 +86,8 @@ class ChipText extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) =>
-      Text(text, textAlign: TextAlign.center, softWrap: true);
+      WholeWords(
+          child: Text(text, textAlign: TextAlign.center, softWrap: true));
 }
 
 /// Review 6, §1.46 and §16.6 (R3-E): the answers to one question. Short
@@ -274,12 +277,19 @@ class TimerFields extends StatelessWidget {
         // Only a timer that counts from now goes in steps.
         if (details &&
             onStep != null &&
-            (kind == TimerKind.readyIn || kind == TimerKind.startIn))
+            (kind == TimerKind.readyIn || kind == TimerKind.startIn)) ...[
           ..._chipRow(
               S.timerStapVraag,
               [for (final m in Settings.timerStepChoices) (S.halveUren(m), m)],
               stepMinutes,
               onStep!),
+          // Many timers go in half hours for the first hours only: whole
+          // hours can always be set on those.
+          const SizedBox(height: 4),
+          Text(S.timerStapHint(S.halveUren(60)),
+              key: const ValueKey('timer_stap_hint'),
+              style: Theme.of(context).textTheme.bodySmall),
+        ],
         // Without a timer the reach does not matter.
         if (details && kind != TimerKind.none) ...[
           const SizedBox(height: 16),
@@ -299,7 +309,9 @@ class TimerFields extends StatelessWidget {
               // a25fix6 (appliances-3): 18 and 20 too, for the timers
               // of 19 and 20 hours (data/timer_brands.dart); never one
               // chosen for the user by brand (decision 15 Nov).
-              for (final h in [3, 6, 9, 12, 18, 20, 24])
+              // 8 and 10 too: timers that stop there would otherwise get
+              // 9 or 12, more than they can take.
+              for (final h in [3, 6, 8, 9, 10, 12, 18, 20, 24])
                 ChoiceChip(
                   label: Text(
                     S.urenKort(h),
@@ -561,7 +573,7 @@ class ApplianceBox extends StatelessWidget {
         contentPadding: EdgeInsets.zero,
         // Review 6, §14.3 (R3-E): the box grows with large text.
         checkboxScaleFactor: ScaledControl.scaleOf(context),
-        title: Text(S.applianceName(id)),
+        title: WholeWords(child: Text(S.applianceName(id))),
         value: value,
         onChanged: (v) => onChanged(v!),
       );
@@ -697,7 +709,7 @@ class ApplianceTimerFields extends StatelessWidget {
           key: ValueKey('alleen_thuis_${a.id}'),
           contentPadding: EdgeInsets.zero,
           title: Text(S.thuisAlleenTitel),
-          subtitle: Text(on ? S.thuisAlleenAan : S.thuisAlleenUit),
+          subtitle: WholeWords(child: Text(on ? S.thuisAlleenAan : S.thuisAlleenUit)),
           value: on,
           onChanged: (v) => set(a.id, v),
         ),
@@ -945,7 +957,9 @@ class MoreDetailsTile extends StatelessWidget {
   @override
   Widget build(BuildContext context) => Theme(
         data: Theme.of(context).copyWith(dividerColor: Colors.transparent),
-        child: ExpansionTile(
+        child: FoldInView(
+              builder: (opened) => ExpansionTile(
+                onExpansionChanged: opened,
           tilePadding: EdgeInsets.zero,
           childrenPadding: EdgeInsets.zero,
           expandedCrossAxisAlignment: CrossAxisAlignment.stretch,
@@ -953,7 +967,7 @@ class MoreDetailsTile extends StatelessWidget {
               style: Theme.of(context).textTheme.titleSmall),
           subtitle: subtitle == null ? null : Text(subtitle!),
           children: children,
-        ),
+        )),
       );
 }
 
@@ -1107,9 +1121,10 @@ class LabelAbove extends StatelessWidget {
             // question above it (it stood 4 dp in, on no line).
             padding: const EdgeInsetsDirectional.only(bottom: 4),
             child: ExcludeSemantics(
-              child: Text(label,
-                  style: theme.textTheme.labelLarge
-                      ?.copyWith(color: theme.colorScheme.onSurfaceVariant)),
+              child: WholeWords(
+                  child: Text(label,
+                      style: theme.textTheme.labelLarge?.copyWith(
+                          color: theme.colorScheme.onSurfaceVariant))),
             ),
           ),
           child,
@@ -1127,17 +1142,58 @@ class LabelAbove extends StatelessWidget {
 class LabelAboveWhenLarge extends StatelessWidget {
   final String label;
   final Widget Function(String? labelText) builder;
+
+  /// What the page or the dialog keeps free beside the field, both sides
+  /// together.
+  final double margins;
   const LabelAboveWhenLarge(
-      {super.key, required this.label, required this.builder});
+      {super.key,
+      required this.label,
+      required this.builder,
+      this.margins = 32});
 
   @override
   Widget build(BuildContext context) {
-    if (MediaQuery.textScalerOf(context).scale(1) <= 1.3) {
+    if (MediaQuery.textScalerOf(context).scale(1) <= 1.3 && _fits(context)) {
       return builder(label);
     }
     return LabelAbove(label: label, child: builder(null));
   }
+
+  /// Whether [label] fits on the field's one line: the screen (or the
+  /// column, at most 640) less the margins of the page and the field and
+  /// some room for a unit. A long question on a small phone was cut off
+  /// at the normal text size too.
+  bool _fits(BuildContext context) {
+    final room = math.min(MediaQuery.sizeOf(context).width, 640.0) - margins - 56;
+    final words = TextPainter(
+      text: TextSpan(
+          text: label,
+          style: asShown(
+              context,
+              DefaultTextStyle.of(context)
+                  .style
+                  .merge(Theme.of(context).textTheme.bodyLarge))),
+      maxLines: 1,
+      textDirection: Directionality.of(context),
+      textScaler: MediaQuery.textScalerOf(context),
+    )..layout();
+    final width = words.width;
+    words.dispose();
+    return width <= room;
+  }
 }
+
+/// The line under a field, in whole words: under a field that shares its
+/// row with an (i), a long word broke at 200 % ("Löytyy vuosil/laskustasi").
+Widget? _fieldHelp(BuildContext context, String? text) => text == null
+    ? null
+    : WholeWords(
+        child: Text(text,
+            maxLines: 8,
+            overflow: TextOverflow.ellipsis,
+            style: Theme.of(context).textTheme.bodySmall?.copyWith(
+                color: Theme.of(context).colorScheme.onSurfaceVariant)));
 
 /// A unit at the end of a text field, always in view (a suffixText shows
 /// only once something is typed): "kWh", "€/kWh". Use it as the field's
@@ -1194,12 +1250,12 @@ class ActionText extends StatelessWidget {
   Widget build(BuildContext context) {
     final at = actStart(text);
     if (at == 0) return Text(text, style: actStyle);
-    return Text.rich(
+    return WholeWords(child: Text.rich(
       TextSpan(children: [
         TextSpan(text: text.substring(0, at), style: style),
         TextSpan(text: text.substring(at), style: actStyle),
       ]),
-    );
+    ));
   }
 }
 
@@ -1224,8 +1280,8 @@ class ApplianceHeading extends StatelessWidget {
                 color: SunColors.of(context).sunText),
             const SizedBox(width: 8),
             Expanded(
-              child: Text(S.applianceName(id),
-                  style: theme.textTheme.titleMedium),
+              child: WholeWords(child: Text(S.applianceName(id),
+                  style: theme.textTheme.titleMedium)),
             ),
           ],
         ),
@@ -1803,7 +1859,7 @@ class BatteryChips extends StatelessWidget {
                   BatteryKind.of(home: v, plug: battery.hasPlug)),
             ),
             FilterChip(
-              label: Text(S.batterijStekker),
+              label: WholeWords(child: Text(S.batterijStekker)),
               avatar: ChoiceMark(selected: battery.hasPlug, multi: true),
               selected: battery.hasPlug,
               onSelected: (v) => onChanged(
@@ -1826,7 +1882,7 @@ class BatteryChips extends StatelessWidget {
 /// r5-a (review 5, §6.3): three answers, "Weet ik niet" first and the
 /// default ([kw] null, [none] false); "Nee" ([none]); "Ja" with the kW.
 /// "Weet ik niet" and "Nee" both plan without one.
-class HeatPumpFields extends StatelessWidget {
+class HeatPumpFields extends StatefulWidget {
   final double? kw;
   final bool none;
   final void Function(double? kw, {required bool none}) onChanged;
@@ -1837,8 +1893,25 @@ class HeatPumpFields extends StatelessWidget {
   static const startKw = 1.0, stepKw = 0.5;
 
   @override
+  State<HeatPumpFields> createState() => _HeatPumpFieldsState();
+}
+
+class _HeatPumpFieldsState extends State<HeatPumpFields> {
+  static const startKw = HeatPumpFields.startKw,
+      stepKw = HeatPumpFields.stepKw;
+
+  bool get none => widget.none;
+  void Function(double? kw, {required bool none}) get onChanged =>
+      widget.onChanged;
+
+  /// The power before "Nee" or "Weet ik niet" was tapped: "Ja" again
+  /// brings it back, not [startKw].
+  double? _before;
+
+  @override
   Widget build(BuildContext context) {
-    final v = kw;
+    final v = widget.kw;
+    if (v != null) _before = v;
     final step = '${S.decimalShort(stepKw)}\u00A0kW';
     Widget chip(String key, String label, bool selected, VoidCallback on) =>
         ChoiceChip(
@@ -1872,7 +1945,7 @@ class HeatPumpFields extends StatelessWidget {
               chip('nee', S.nee, v == null && none,
                   () => onChanged(null, none: true)),
             chip('ja', S.ja, v != null,
-                () => onChanged(v ?? startKw, none: false)),
+                () => onChanged(v ?? _before ?? startKw, none: false)),
             if (newLookEnabled) ...[
               chip('nee', S.nee, v == null && none,
                   () => onChanged(null, none: true)),
@@ -1919,7 +1992,7 @@ class QuestionWithInfo extends StatelessWidget {
     return Row(
       children: [
         // Group Y (round 5): a heading, as [QuestionText].
-        Expanded(child: SectionHeading(child: Text(question, style: style))),
+        Expanded(child: SectionHeading(child: WholeWords(child: Text(question, style: style)))),
         InfoButton(title: infoTitle, body: info),
       ],
     );
@@ -1949,7 +2022,7 @@ class InfoButton extends StatelessWidget {
         animationStyle: stillDialogStyle(context),
         builder: (context) => AlertDialog.adaptive(
           scrollable: true,
-          title: Text(title),
+          title: WholeWords(child: Text(title)),
           content: FirstThenMore(body),
           actions: [
             TextButton(
@@ -1982,7 +2055,9 @@ class FirstThenMore extends StatelessWidget {
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
         Text(text.substring(0, cut)),
-        ExpansionTile(
+        FoldInView(
+              builder: (opened) => ExpansionTile(
+                onExpansionChanged: opened,
           key: const ValueKey('uitleg_meer'),
           tilePadding: EdgeInsets.zero,
           childrenPadding: const EdgeInsets.only(bottom: 8),
@@ -1991,7 +2066,7 @@ class FirstThenMore extends StatelessWidget {
           expandedAlignment: AlignmentDirectional.centerStart,
           title: Text(S.zoRekenenWe),
           children: [Text(text.substring(cut + 2))],
-        ),
+        )),
       ],
     );
   }
@@ -2133,11 +2208,15 @@ class YearlyYieldField extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return ValueListenableBuilder<TextEditingValue>(
+    return WhileTyping(
+        builder: (context, typing) => ValueListenableBuilder<TextEditingValue>(
       valueListenable: controller,
       builder: (context, value, _) {
-        final error = yearlyKwhError(value.text);
-        final bad = error != null;
+        final number = yearlyKwhNumber(value.text);
+        final error = typing && number != null && number < 100
+            ? null
+            : yearlyKwhError(value.text);
+        final bad = yearlyKwhError(value.text) != null;
         final odd = !bad && yearlyKwhLooksOff(parseYearlyKwh(value.text), kwp);
         // The name above the box and the unit always in view (review 5,
         // §3.2, r5-f), as the price fields.
@@ -2162,9 +2241,7 @@ class YearlyYieldField extends StatelessWidget {
                       : S.jaarOpbrengstAnderePanelen
                   : S.jaarOpbrengst,
               // Enough for the whole question at the largest system font.
-              helperMaxLines: 8,
               errorText: error,
-              errorMaxLines: 4,
               suffixIcon: UnitSuffix('kWh'),
               suffixIconConstraints:
                   const BoxConstraints(minWidth: 0, minHeight: 0),
@@ -2172,7 +2249,7 @@ class YearlyYieldField extends StatelessWidget {
           ),
         );
       },
-    );
+    ));
   }
 }
 
@@ -2247,7 +2324,8 @@ class TariffFields extends StatelessWidget {
               child: Row(
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
-                Expanded(child: TextField(
+                Expanded(child: WhileTyping(
+                    builder: (context, typing) => TextField(
               textInputAction: TextInputAction.done,
               // The number pad has no return key on iOS, and Flutter does not
               // close the keyboard on a tap beside a field on phones: do so here.
@@ -2261,14 +2339,15 @@ class TariffFields extends StatelessWidget {
               decoration: InputDecoration(
                 // Group S (round 4): pence typed without the "p" ("24.5"
                 // from a UK bill) count, and the field says how.
-                helperText: read.pence && read.value != null
-                    ? S.geteldAls(S.perKwhInput(read.value!, currency))
-                    : info == null
-                        ? help
-                        : S.tariefStaatOp,
-                helperMaxLines: 8,
+                helper: _fieldHelp(
+                    context,
+                    read.pence && read.value != null
+                        ? S.geteldAls(S.perKwhInput(read.value!, currency))
+                        : info == null
+                            ? help
+                            : S.tariefStaatOp),
                 isDense: compact,
-                errorText: !bad
+                errorText: !bad || typing && priceBegun(c.text)
                     ? null
                     : meant != null
                         ? (c == exportCost &&
@@ -2280,7 +2359,6 @@ class TariffFields extends StatelessWidget {
                                 S.perKwhInput(meant, currency))
                             : S.tariefBedoelJe(S.perKwhInput(meant, currency)))
                         : S.tariefFout,
-                errorMaxLines: 3,
                 // Always in view (a suffixText shows only once typed in).
                 // Said with the name ([LabelAbove.unit]), not after the
                 // help line.
@@ -2297,7 +2375,7 @@ class TariffFields extends StatelessWidget {
                 suffixIconConstraints:
                     const BoxConstraints(minWidth: 0, minHeight: 0),
               ),
-            )),
+            ))),
                 if (info != null)
                   InfoButton(
                       key: ValueKey('${(key as ValueKey).value}_info'),
@@ -2373,7 +2451,7 @@ typedef OwnTariffAmount = ({
 
 /// Group S (round 4): one reading of an own-tariff field for the field's
 /// error and for what is saved. Where bills print pence or cents per kWh
-/// ([centsOnBill]: GBP, AUD) a number too high for whole pounds counts as
+/// ([centsOnBill]) a number too high for whole pounds counts as
 /// pence ("24.5" is £0.245, "4.1" export next to it £0.041), as the
 /// contract's price fields and the savings card already read it; before,
 /// the own tariff refused it with "Bedoel je …?" and saved nothing.
@@ -2700,14 +2778,19 @@ class _ValueStepperState extends State<ValueStepper> {
         Expanded(
           child: Column(
             children: [
-              Text(widget.text,
-                  semanticsLabel: widget.spokenText,
-                  textAlign: TextAlign.center,
-                  style: (widget.large
-                          ? theme.textTheme.headlineMedium
-                          : theme.textTheme.titleLarge)
-                      ?.copyWith(
-                          fontFeatures: const [FontFeature.tabularFigures()])),
+              // "10 panelen" between the two round buttons: smaller with
+              // large letters instead of "10 pa" and "nelen".
+              WholeWords(
+                child: Text(widget.text,
+                    semanticsLabel: widget.spokenText,
+                    textAlign: TextAlign.center,
+                    style: (widget.large
+                            ? theme.textTheme.headlineMedium
+                            : theme.textTheme.titleLarge)
+                        ?.copyWith(fontFeatures: const [
+                      FontFeature.tabularFigures()
+                    ])),
+              ),
               if (widget.hint != null)
                 Text(widget.hint!,
                     textAlign: TextAlign.center,

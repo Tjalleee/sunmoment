@@ -450,7 +450,7 @@ void main() {
         '${isoDay(_day(today, -2))}|vaatwasser',
       ]);
       final result = t.widget<Text>(find.byKey(const ValueKey('proef_resultaat')));
-      expect(result.data, startsWith('In je proef: 2 beurten, ongeveer\u00A0'));
+      expect(result.data, startsWith('In je proef: 2\u00A0beurten, ongeveer\u00A0'));
       expect(result.data, contains('€'));
       final toGo = t.widget<Text>(find.byKey(const ValueKey('proef_terug')));
       expect(toGo.data, contains('€\u00A02,99'));

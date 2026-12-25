@@ -7,6 +7,7 @@ import '../feedback/system.dart';
 import '../l10n/strings.dart';
 import 'place_picker.dart' show foldForSearch;
 import 'app_icon.dart';
+import 'theme.dart' show SunRadii;
 import 'modal_motion.dart';
 
 /// The languages in the order of the list: the phone's own language first,
@@ -174,7 +175,9 @@ class LanguagePicker extends StatelessWidget {
       child: Material(
         color: Colors.transparent,
         shape: RoundedRectangleBorder(
-          borderRadius: BorderRadius.circular(4),
+          // The corners of the country field under it and of every other
+          // field (this one had 4 dp).
+          borderRadius: BorderRadius.circular(SunRadii.m),
           side: BorderSide(color: theme.colorScheme.outline),
         ),
         clipBehavior: Clip.antiAlias,

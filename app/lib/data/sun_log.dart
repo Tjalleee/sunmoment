@@ -3,7 +3,9 @@ import 'dart:math';
 
 import 'package:shared_preferences/shared_preferences.dart';
 
+import '../core/month_sums.dart';
 import '../core/place_clock.dart' show isoDay, utcNow, weekStartOf;
+import 'brightsky.dart' show logPruneNow;
 import 'json_store.dart';
 
 /// Where "Aangezet" was tapped: in the app, or on the button in the
@@ -106,6 +108,11 @@ class SunLog {
   /// the dryer here waits for the washer the housemate really started
   /// later ([shownStart]).
   final Map<String, Map<String, String>> mateStarts = {};
+
+  /// Runs and kWh per month ('yyyy-mm') of the own runs that are older
+  /// than [_keepDays] and left the log. With the runs still in it:
+  /// [monthHistory]. Stays on this phone; goes along in the move file.
+  final Map<String, MonthSum> months = {};
 
   SunLog(List<String> own,
       [Map<String, String>? starts,
@@ -261,6 +268,7 @@ class SunLog {
         log.used[e.key] = e.value;
       }
     }
+    log.months.addAll(MonthSums.fromJson(j['months']));
     for (final d in (j['mateSaved'] as Map? ?? const {}).entries) {
       final m = _numbers(d.value);
       if (m.isNotEmpty) log.mateSaved['${d.key}'] = m;
@@ -334,6 +342,7 @@ class SunLog {
           'savedYears': {
             for (final e in savedByYear.entries) '${e.key}': e.value
           },
+        if (months.isNotEmpty) 'months': MonthSums.toJson(months),
         if (mateSaved.isNotEmpty) 'mateSaved': mateSaved,
         'foreign': foreignKwh,
         'mates': mates,
@@ -397,6 +406,9 @@ class SunLog {
     used
       ..clear()
       ..addAll(o.used);
+    months
+      ..clear()
+      ..addAll(o.months);
     mateSaved
       ..clear()
       ..addAll(o.mateSaved);
@@ -496,7 +508,7 @@ class SunLog {
               '${via.name} ${(tapUtc ?? utcNow()).toUtc().toIso8601String()}';
         }
         s.lifetimeRuns = runs;
-        s._prune(localDay);
+        s._prune(logPruneNow(localDay), kwhOf);
         _take(s);
         return runs;
       });
@@ -616,7 +628,7 @@ class SunLog {
             s.foreignKwh[k.key] = k.value;
           }
         }
-        s._pruneMates(localToday);
+        s._pruneMates(logPruneNow(localToday));
         final now = s.entries.toSet();
         final added = now.where((e) => !shown.contains(e)).length;
         final removed = shown.where((e) => !now.contains(e)).length;
@@ -727,6 +739,17 @@ class SunLog {
     return (utc: t.toUtc(), via: via);
   }
 
+  /// The moments of this phone's own taps in the app itself (UTC), not
+  /// those on the button of a message.
+  Iterable<DateTime> get appTaps sync* {
+    for (final raw in taps.values) {
+      final i = raw.indexOf(' ');
+      if (i < 0 || raw.substring(0, i) != TapVia.app.name) continue;
+      final t = DateTime.tryParse(raw.substring(i + 1));
+      if (t != null) yield t.toUtc();
+    }
+  }
+
   bool isLogged(DateTime localDay, String applianceId) =>
       entries.contains('${dayKey(localDay)}|$applianceId');
 
@@ -777,9 +800,16 @@ class SunLog {
     return d == null || d.isBefore(cutoff);
   }
 
-  void _prune(DateTime now) {
+  void _prune(DateTime now, double Function(String id)? kwhOf) {
     final cutoff = DateTime(now.year, now.month, now.day - _keepDays);
-    own.removeWhere((e) => _old(e, cutoff));
+    own.removeWhere((e) {
+      if (!_old(e, cutoff)) return false;
+      // The run goes, its month keeps the sum ([months]).
+      final kwh = used[e] ?? kwhOf?.call(e.split('|').last) ?? 0;
+      MonthSums.add(months, e, _runKwhOk(kwh) ? kwh : 0);
+      return true;
+    });
+    MonthSums.trim(months);
     // GROUP-V: a set (a list made this a product of two lengths).
     final left = own.toSet();
     starts.removeWhere((e, _) => !left.contains(e));
@@ -811,6 +841,16 @@ class SunLog {
     // Forget the appliances of housemates that no run uses any more.
     final all = entries;
     foreignKwh.removeWhere((id, _) => !all.any((e) => e.endsWith('|$id')));
+  }
+
+  /// This phone's own runs per month: the sums kept ([months]) and the
+  /// runs still in the log.
+  MonthHistory monthHistory(double Function(String id) kwhOf) {
+    final all = {...months};
+    for (final e in own) {
+      MonthSums.add(all, e, usedOf(e, kwhOf));
+    }
+    return MonthHistory.of(all, lifeRuns: lifetimeRuns ?? own.length);
   }
 
   /// Own runs within the [_keepDays] days before [localToday], each once:

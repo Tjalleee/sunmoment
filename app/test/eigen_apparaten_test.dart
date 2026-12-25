@@ -71,8 +71,12 @@ void main() {
             id: 'eigen_1', name: 'Airco', watt: 3000, minutes: 240)
       ];
     final p = await plan(s);
-    expect(p.runs.map((r) => r.appliance.id),
-        ['wasmachine', 'vaatwasser', 'eigen_1']);
+    // The two machines in the order that gives the most sun; the own one
+    // never before them.
+    expect(p.runs.map((r) => r.appliance.id).take(2),
+        unorderedEquals(['wasmachine', 'vaatwasser']));
+    expect(p.runs.last.appliance.id, 'eigen_1');
+    expect(p.runs, hasLength(3));
     // The active settings name their own appliances (Settings.load, save,
     // Today); planning alone no longer does (review 5, §8.2).
     s.useOwnNames();

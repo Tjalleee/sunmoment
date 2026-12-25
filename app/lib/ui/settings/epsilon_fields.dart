@@ -65,7 +65,7 @@ class OptionalDateRow extends StatelessWidget {
       contentPadding: EdgeInsets.zero,
       leading: AppIcon(icon),
       title: WholeWordsText(title),
-      subtitle: Text(v == null ? (empty ?? S.nietIngevuld) : S.datumMetJaar(v)),
+      subtitle: WholeWords(child: Text(v == null ? (empty ?? S.nietIngevuld) : S.datumMetJaar(v))),
       // 14 Dec 2026: empty, the row shows it can be tapped, as the text
       // rows beside it (installer, notes) with their pencil.
       trailing: v == null
@@ -132,7 +132,7 @@ Future<String?> askTextLine(BuildContext context,
     animationStyle: stillDialogStyle(context),
     builder: (context) => AlertDialog(
       scrollable: true,
-      title: Text(title),
+      title: WholeWords(child: Text(title)),
       content: Column(
         mainAxisSize: MainAxisSize.min,
         crossAxisAlignment: CrossAxisAlignment.start,
@@ -155,7 +155,7 @@ Future<String?> askTextLine(BuildContext context,
         TextButton(
             onPressed: () => Navigator.pop(context),
             child: Text(S.annuleren)),
-        TextButton(
+        FilledButton(
             key: const ValueKey('tekst_regel_opslaan'),
             onPressed: () => Navigator.pop(context, ctrl.text),
             child: Text(S.opslaan)),
@@ -194,7 +194,7 @@ class MachineNotesSection extends StatelessWidget {
             contentPadding: EdgeInsets.zero,
             leading: const AppIcon(Icons.sticky_note_2_outlined),
             title: WholeWordsText(name(id)),
-            subtitle: Text(_own(context, s.machineNotes[id]) ?? S.nietIngevuld),
+            subtitle: WholeWords(child: Text(_own(context, s.machineNotes[id]) ?? S.nietIngevuld)),
             trailing: const AppIcon(Icons.edit_outlined),
             onTap: () async {
               final t = await askTextLine(context,
@@ -248,7 +248,7 @@ class YourSystemSection extends StatelessWidget {
           contentPadding: EdgeInsets.zero,
           leading: const AppIcon(Icons.handyman_outlined),
           title: WholeWordsText(S.systeemInstallateur),
-          subtitle: Text(_own(context, y.installer) ?? S.nietIngevuld),
+          subtitle: WholeWords(child: Text(_own(context, y.installer) ?? S.nietIngevuld)),
           trailing: const AppIcon(Icons.edit_outlined),
           onTap: () async {
             final t = await askTextLine(context,

@@ -242,10 +242,10 @@ Future<void> planMessages(Settings settings,
 Future<void> _withdrawAll(DateTime now) async {
   await Notifications.withdrawMorning();
   await Notifications.withdrawEvening();
-  await Notifications.cancelWeekly();
+  await Notifications.withdrawWeekly();
   await _withdrawCheapNow();
   await _withdrawStartNudge();
-  await Notifications.cancelFlagMessages();
+  await withdrawFlagMessages();
   // Update 2 (u2msg, low of D5): the start messages set ahead that were
   // just taken away leave no record that says they came.
   await dropFutureStartsAhead();
@@ -257,7 +257,7 @@ Future<void> _withdrawAll(DateTime now) async {
 /// came. A shown one, and its record, stay.
 Future<void> _withdrawCheapNow() async {
   if (await Notifications.withdrawCheapNow()) {
-    await _forgetFuture(cheapNowAtKey);
+    await forgetFutureRecord(cheapNowAtKey);
   }
 }
 
@@ -266,22 +266,8 @@ Future<void> _withdrawCheapNow() async {
 Future<void> _withdrawStartNudge() async {
   if (await Notifications.pendingStartNudgeRun() != null) {
     await Notifications.cancelStartNudge();
-    await _forgetFuture(startNudgeAtKey);
+    await forgetFutureRecord(startNudgeAtKey);
   }
-}
-
-/// Removes the 'yyyy-mm-dd|UTC' record under [key] when its moment is
-/// still ahead (it never came).
-Future<void> _forgetFuture(String key) async {
-  final prefs = SharedPreferencesAsync();
-  final at = _storedAt(await prefs.getString(key));
-  if (at != null && at.isAfter(utcNow())) await prefs.remove(key);
-}
-
-/// The moment of a 'yyyy-mm-dd|UTC' record, or null.
-DateTime? _storedAt(String? v) {
-  final parts = v?.split('|');
-  return parts != null && parts.length == 2 ? DateTime.tryParse(parts[1]) : null;
 }
 
 /// Update 1 (u1msg, C8, C9): whether the message recorded under [key]
@@ -289,7 +275,7 @@ DateTime? _storedAt(String? v) {
 @visibleForTesting
 Future<bool> cameOn(String key, DateTime day) async {
   final v = await SharedPreferencesAsync().getString(key);
-  final at = _storedAt(v);
+  final at = dayRecordAt(v);
   return at != null &&
       v!.split('|').first == isoDay(day) &&
       !at.isAfter(utcNow());
@@ -367,7 +353,13 @@ Future<void> _scheduleStartNudge(Settings settings,
           forecastTooOldAt(msg0.atUtc, fetchedUtc: fetchedUtc, runUtc: runUtc)
       ? null
       : msg0;
-  if (msg == null) {
+  // "Herinner me" was tapped for this run at this same moment: that
+  // reminder says it already, so not two messages at once.
+  final reminded = msg != null &&
+      (await Notifications.timerReminders()).any((r) =>
+          r.run == msg.run &&
+          r.atUtc.difference(msg.atUtc).inMinutes.abs() < 1);
+  if (msg == null || reminded) {
     // One that already shows stays until its own end; only a waiting
     // one is taken away (the same id), and its record with it.
     await _withdrawStartNudge();
@@ -378,9 +370,13 @@ Future<void> _scheduleStartNudge(Settings settings,
   // a message that never comes (it read as came: no other start message
   // that day, and an untapped message toward "Vanzelf stil"), and an
   // older one that still waits goes.
+  // "Op het moment zelf": this is the day's one message, so it also says
+  // when it is the last before the messages go quiet by themselves.
   if (!await Notifications.scheduleStartNudge(
       title: msg.title,
-      body: msg.body,
+      body: settings.notifyWhen == NotifyWhen.moment
+          ? await withLastBeforeQuiet(msg.body)
+          : msg.body,
       atUtc: msg.atUtc,
       run: msg.run,
       expiresUtc: msg.untilUtc)) {
@@ -388,17 +384,13 @@ Future<void> _scheduleStartNudge(Settings settings,
     return;
   }
   final prefs = SharedPreferencesAsync();
-  await prefs.setString(startNudgeAtKey,
-      '${isoDay(today)}|${msg.atUtc.toUtc().toIso8601String()}');
+  await onRecord(() => prefs.setString(startNudgeAtKey,
+      '${isoDay(today)}|${msg.atUtc.toUtc().toIso8601String()}'));
   if (aheadDay) {
     await NudgeLog.mark(today, nudged: true);
     await NudgeLog.plannedAt(today, placeTime(msg.atUtc));
   }
 }
-
-/// The day and moment of the last planned start-moment message
-/// ('yyyy-mm-dd|UTC'), for "at most one a day".
-const startNudgeAtKey = 'start_nudge_at_v1';
 
 /// Ronde 6, groep AE (AE2): the messages kept as 'yyyy-mm-dd|UTC', with
 /// their ids, for [Notifications.plannedButGone] (the app start after a
@@ -425,7 +417,7 @@ const startNudgeStays = Duration(hours: 1);
 /// - after the trial ([lockAtUtc]);
 /// - no run without a timer still ahead (already started or left alone:
 ///   [started]; over; its start has passed).
-/// At most one a day: the first such run only. Also set ahead (ahead.dart,
+/// At most one a day: the first such run still to start only. Also set ahead (ahead.dart,
 /// update 1, u1msg, C9).
 ({String title, String body, DateTime atUtc, DateTime untilUtc, String run})?
     startNudgeFor(Settings settings, DayPlan plan, DateTime day,
@@ -465,10 +457,11 @@ const startNudgeStays = Duration(hours: 1);
     }
     final at = v.run.startUtc;
     if (!moment && !at.isAfter(morningUtc)) continue;
+    // Its start has passed: the next run may still get its message.
     if (!at.isAfter(nowUtc.add(const Duration(minutes: 1))) ||
         !sameDate(placeTime(at), day) ||
         !beforeLock(lockAtUtc, at)) {
-      return null;
+      continue;
     }
     // Kernflow B1: the title is the act, the text when it is done and
     // the one reason.
@@ -624,8 +617,8 @@ Future<void> _scheduleCheapNow(
     await _withdrawCheapNow();
     return;
   }
-  await SharedPreferencesAsync().setString(cheapNowAtKey,
-      '${isoDay(today)}|${msg.atUtc.toUtc().toIso8601String()}');
+  await onRecord(() => SharedPreferencesAsync().setString(cheapNowAtKey,
+      '${isoDay(today)}|${msg.atUtc.toUtc().toIso8601String()}'));
 }
 
 /// The "Nu goedkoop" message for [day] (today), or null: switched off
@@ -1515,7 +1508,7 @@ Future<bool> _firstWeekMorning(Settings settings, WeekOutlook week,
   if (await Notifications.morningEverSent(placeToUtc(now))) return false;
   // Update 1 (u1msg): "Op het moment zelf" sends the start message, not a
   // morning one: one that came counts as well.
-  final startAt = _storedAt(
+  final startAt = dayRecordAt(
       await SharedPreferencesAsync().getString(startNudgeAtKey));
   if (startAt != null && !startAt.isAfter(utcNow())) return false;
   var msg = regular;
@@ -1899,7 +1892,12 @@ Future<bool> _schedulePriceEvening(Settings settings, DateTime now,
   }
   // Review 64: not planned (the phone's night abroad): as no message.
   if (!await Notifications.scheduleEvening(
-      title: msg.title, body: msg.body, hour: h, minute: m, day: delivery)) {
+      title: msg.title,
+      body: msg.body,
+      hour: h,
+      minute: m,
+      day: delivery,
+      aboutTonight: true)) {
     return none();
   }
   await NudgeLog.plannedAt(

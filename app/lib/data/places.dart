@@ -73,8 +73,11 @@ void debugSetPlacesWorld(List<Place> places) => _placesWorld = places;
 
 /// One village per line: name, lat, lon (0.01°), country code, time zone,
 /// plain-letters name (empty when not needed), province; tab-separated.
-/// Per country, largest first. In the US, Canada and Australia the name
-/// ends in a comma and the state ("Ansonia, CT"; worldRegionOf reads it).
+/// Some lines have an eighth field: names in the languages of the country
+/// joined by "|", only for searching ([worldVillageKeysByCc]).
+/// Per country, largest first, small city districts last. In the US,
+/// Canada and Australia the name ends in a comma and the state
+/// ("Ansonia, CT"; worldRegionOf reads it).
 const worldVillagesAsset = 'assets/places_world_villages.tsv';
 
 /// The world villages per country code, with their folded search names
@@ -148,8 +151,10 @@ bool countryFieldIs(String line, String cc) {
     // passed over before it is split.
     if (!countryFieldIs(line, cc)) continue;
     final parts = line.split('\t');
-    if (parts.length != 7) throw FormatException('Bad village line', line);
-    final [name, lat, lon, c, tz, ascii, area] = parts;
+    if (parts.length != 7 && parts.length != 8) {
+      throw FormatException('Bad village line', line);
+    }
+    final [name, lat, lon, c, tz, ascii, area, ...] = parts;
     if (c != cc) continue;
     out.add(Place(
         name,
@@ -164,6 +169,8 @@ bool countryFieldIs(String line, String cc) {
     keys.add([
       foldForSearch(name),
       if (ascii.isNotEmpty) foldForSearch(ascii),
+      if (parts.length == 8)
+        for (final n in parts[7].split('|')) foldForSearch(n),
     ]);
   }
   return (villages: List.unmodifiable(out), keys: keys);
@@ -195,8 +202,9 @@ void debugSetWorldVillages(Map<String, List<Place>> villages) {
 /// One village per line: name, lat, lon (0.01°), country code (NL, BE, …),
 /// province or state, region (a [Region] name or empty), plain-letters
 /// name (empty when not needed), and (since update 2) the district, only
-/// when a namesake lies in the same province; tab-separated. Largest
-/// first.
+/// when a namesake lies in the same province; tab-separated. Some lines
+/// have a ninth field: other names joined by "|", only for searching
+/// ([villageKeysByCc]). Largest first, city districts last.
 const villagesAsset = 'assets/places_villages.tsv';
 
 /// One Dutch postcode per line: 4 digits, lat, lon (0.01°) and (since
@@ -345,12 +353,12 @@ Map<String, List<Place>> parseVillages(String tsv) =>
     // Area 26: only [cc]'s lines are split and folded.
     if (cc != null && !countryFieldIs(line, cc)) continue;
     final parts = line.split('\t');
-    if (parts.length != 7 && parts.length != 8) {
+    if (parts.length < 7 || parts.length > 9) {
       throw FormatException('Bad village line', line);
     }
     final [name, lat, lon, c, area, region, ascii, ...] = parts;
     if (cc != null && c != cc) continue;
-    final district = parts.length == 8 && parts[7].isNotEmpty ? parts[7] : null;
+    final district = parts.length > 7 && parts[7].isNotEmpty ? parts[7] : null;
     (out[c] ??= []).add(Place(
         name,
         double.parse(lat),
@@ -365,6 +373,8 @@ Map<String, List<Place>> parseVillages(String tsv) =>
     (keys[c] ??= []).add([
       foldForSearch(name),
       if (ascii.isNotEmpty) foldForSearch(ascii),
+      if (parts.length == 9)
+        for (final n in parts[8].split('|')) foldForSearch(n),
     ]);
   }
   return (
@@ -397,52 +407,79 @@ Map<String, (double, double)> parsePostcodesNl(String tsv) =>
   return (at: out, names: names);
 }
 
-const _from = 'àáâãäåāăąçćčďèéêëēėęěġìíîïīįıłñńňòóôõöøōőřśšşșţțùúûüūůűųýÿźżž'
-    // Greek without its accents, and the final sigma.
-    'άέήίόύώϊϋΐΰς'
-    'ßæœ';
-// Same position as in _from (ß, æ and œ are handled apart).
-const _to = 'aaaaaaaaacccdeeeeeeeegiiiiiiilnnnoooooooorssssttuuuuuuuuyyzzz'
-    'αεηιουωιυιυσ'
-    'sao';
+// Letters that count as another one in a search: Latin and Greek letters
+// without their marks (also those of Vietnamese and of the transliterated
+// Arabic and Indian names), the Arabic letters people write in more than
+// one way, and a few twins. Same position in both; ß, æ, œ and þ are
+// handled apart. Vowel points and other loose marks are left out.
+const _from =
+    'àáâãäåçèéêëìíîïñòóôõöùúûüýÿāăąćĉċčďēĕėęěĝğġģĥĩīĭįĵķĺļľńņňōŏő'
+    'ŕŗřśŝşšţťũūŭůűųŵŷźżžơưǎǐǒǔǖǘǚǜǟǡǣǧǩǫǭǯǰǵǹǻǽǿȁȃȅȇȉȋȍȏȑȓȕȗșțȟȧ'
+    'ȩȫȭȯȱȳḁḃḅḇḉḋḍḏḑḓḕḗḙḛḝḟḡḣḥḧḩḫḭḯḱḳḵḷḹḻḽḿṁṃṅṇṉṋṍṏṑṓṕṗṙṛṝṟṡṣṥṧṩṫ'
+    'ṭṯṱṳṵṷṹṻṽṿẁẃẅẇẉẋẍẏẑẓẕẖẗẘẙẛạảấầẩẫậắằẳẵặẹẻẽếềểễệỉịọỏốồổỗộớờởỡợ'
+    'ụủứừửữựỳỵỷỹʹΐάέήίΰϊϋόύώϓϔἀἁἂἃἄἅἆἇἐἑἒἓἔἕἠἡἢἣἤἥἦἧἰἱἲἳἴἵἶἷὀὁὂὃὄ'
+    'ὅὐὑὒὓὔὕὖὗὠὡὢὣὤὥὦὧὰάὲέὴήὶίὸόὺύὼώᾀᾁᾂᾃᾄᾅᾆᾇᾐᾑᾒᾓᾔᾕᾖᾗᾠᾡᾢᾣᾤᾥᾦᾧᾰᾱᾲᾳᾴ'
+    'ᾶᾷιῂῃῄῆῇῐῑῒΐῖῗῠῡῢΰῤῥῦῧῲῳῴῶῷđøłħıŋŧəǝðƙɓɗƴĸɛɔʉɨأإآٱةىیکؤئھہёヶ'
+    'ヵ臺ς';
+const _to =
+    'aaaaaaceeeeiiiinooooouuuuyyaaaccccdeeeeegggghiiiijklllnnnooo'
+    'rrrssssttuuuuuuwyzzzouaiouuuuuaaægkooʒjgnaæoaaeeiioorruustha'
+    'eooooyabbbcdddddeeeeefghhhhhiikkkllllmmmnnnnoooopprrrrssssst'
+    'tttuuuuuvvwwwwwxxyzzzhtwyſaaaaaaaaaaaaeeeeeeeeiioooooooooooo'
+    'uuuuuuuyyyyʹιαεηιυιυουωϒϒααααααααεεεεεεηηηηηηηηιιιιιιιιοοοοο'
+    'ουυυυυυυυωωωωωωωωααεεηηιιοουυωωααααααααηηηηηηηηωωωωωωωωααααα'
+    'ααιηηηηηιιιιιιυυυυρρυυωωωωωdolhinteedkbdykeouiااااهييكويههеケ'
+    'カ台σ';
+final _letters = <int, int>{
+  for (var i = 0; i < _from.length; i++) _from.codeUnitAt(i): _to.codeUnitAt(i),
+};
+
+/// Whether [c] is a loose mark a search passes over: accents, Arabic
+/// vowel points and stretching, Hebrew points.
+bool _looseMark(int c) =>
+    (c >= 0x300 && c <= 0x36f) ||
+    (c >= 0x64b && c <= 0x65f) ||
+    c == 0x640 ||
+    c == 0x670 ||
+    (c >= 0x591 && c <= 0x5c7 && c != 0x5be);
 
 /// Lower case without accents (here, not in the picker, so the village
-/// file is folded on its own isolate: update 2, audit D80), so "sao paulo" finds "São Paulo" and
-/// "αθηνα" finds "Αθήνα". Hiragana becomes katakana and the middle dot
-/// goes, so "さんぱうろ" and "サンパウロ" find "サン・パウロ" alike.
+/// file is folded on its own isolate: update 2, audit D80), so "sao
+/// paulo" finds "São Paulo" and "αθηνα" finds "Αθήνα". Hiragana becomes
+/// katakana and the middle dot goes, so "さんぱうろ" and "サンパウロ" find "サン・パウロ" alike.
 ///
 /// update 4 (a50 #27): hyphens, apostrophes, brackets, dots and slashes
-/// count as a space (and spaces once), so "Saint Etienne" finds
-/// "Saint-Étienne" and "Stoke on Trent" "Stoke-on-Trent".
+/// count as a space (and spaces once), and so do commas, so "Saint
+/// Etienne" finds "Saint-Étienne", "paris tx" "Paris, TX" and "Stoke on
+/// Trent" "Stoke-on-Trent".
 String foldForSearch(String s) {
   final folded = _foldLetters(s);
   if (!folded.contains(_marks)) return folded;
   return folded.replaceAll(_marks, ' ').replaceAll(_spaces, ' ').trim();
 }
 
-final _marks = RegExp(r"[-‐–—'’‘‛ʼ`´()./]");
+final _marks = RegExp(r"[-‐–—'’‘‛ʼʻ`´′״׳־()./,،、]");
 final _spaces = RegExp(r' {2,}');
 
 String _foldLetters(String s) {
   final out = StringBuffer();
-  for (final ch in s.toLowerCase().split('')) {
-    final c = ch.codeUnitAt(0);
-    if (ch.length == 1 && c >= 0x3041 && c <= 0x3096) {
-      out.writeCharCode(c + 0x60);
+  for (final c in s.toLowerCase().codeUnits) {
+    if (c < 0x80) {
+      out.writeCharCode(c);
+    } else if (c >= 0x3041 && c <= 0x3096) {
+      out.writeCharCode(_letters[c + 0x60] ?? c + 0x60);
+    } else if (c == 0x30fb || c == 0xff65 || _looseMark(c)) {
       continue;
-    }
-    if (ch == '・' || ch == '･') continue;
-    final i = _from.indexOf(ch);
-    if (i < 0) {
-      out.write(ch);
-    } else if (ch == 'ß') {
+    } else if (c == 0xdf) {
       out.write('ss');
-    } else if (ch == 'æ') {
+    } else if (c == 0xe6) {
       out.write('ae');
-    } else if (ch == 'œ') {
+    } else if (c == 0x153) {
       out.write('oe');
+    } else if (c == 0xfe) {
+      out.write('th');
     } else {
-      out.write(_to[i]);
+      out.writeCharCode(_letters[c] ?? c);
     }
   }
   return out.toString();
@@ -877,6 +914,24 @@ const listedOtherNames = <String, List<String>>{
   'Leuven': ['Louvain'],
   'Mechelen': ['Malines'],
   'Kortrijk': ['Courtrai'],
+  // Names in the other languages of the country (GeoNames, CC BY 4.0).
+  'Aalst': ['Alost'],
+  'Dendermonde': ['Termonde'],
+  'Ieper': ['Ypres', 'Ypern'],
+  'Oostende': ['Ostende', 'Ostend'],
+  'Roeselare': ['Roulers'],
+  'Sint-Niklaas': ['Saint-Nicolas'],
+  'Tongeren': ['Tongres'],
+  'Leeuwarden': ['Ljouwert'],
+  'Heerenveen': ['It Hearrenfean'],
+  'Hull': ['Kingston upon Hull'],
+  'Cardiff': ['Caerdydd'],
+  'Swansea': ['Abertawe'],
+  'Wrexham': ['Wrecsam'],
+  'Inverness': ['Inbhir Nis'],
+  'Stornoway': ['Steòrnabhagh'],
+  'Glasgow': ['Glaschu'],
+  'Edinburgh': ['Dùn Èideann'],
   'Brussel / Bruxelles': ['Brussels', 'Brüssel'],
   'Luik / Liège': ['Lüttich'],
   'München': ['Munich'],
@@ -901,6 +956,14 @@ const listedOtherNames = <String, List<String>>{
   'Schaffhausen': ['Schaffhouse', 'Sciaffusa'],
   'Chur': ['Coire', 'Coira'],
   'Bellinzona': ['Bellinzone'],
+  'Brig': ['Brigue', 'Briga'],
+  'Davos': ['Tavau'],
+  'Glarus': ['Glaris', 'Glarona', 'Glaruna'],
+  'Lausanne': ['Losanna'],
+  'Schwyz': ['Schwytz', 'Svitto'],
+  'Thun': ['Thoune'],
+  'Winterthur': ['Winterthour'],
+  'Zug': ['Zoug', 'Zugo'],
   'Luxembourg': ['Luxemburg', 'Lëtzebuerg'],
   // P026-3: the German and Luxembourgish names of the listed towns
   // (de.wikipedia.org, Liste der Gemeinden in Luxemburg; lb.wikipedia.org,
@@ -921,6 +984,30 @@ const listedOtherNames = <String, List<String>>{
   'Wiltz': ['Wolz'],
   'København': ['Copenhagen', 'Kopenhagen', 'Copenhague'],
 };
+
+/// Earlier and local names of towns in [placesWorld] and its villages that
+/// the lists do not have: country code, that name, the listed name
+/// (en.wikipedia.org, the article of each town, read 25 December 2026).
+const worldTownAliases = <(String, String, String)>[
+  ('IN', 'Bombay', 'Mumbai'),
+  ('IN', 'Bangalore', 'Bengaluru'),
+  ('IN', 'Calcutta', 'Kolkata'),
+  ('IN', 'Madras', 'Chennai'),
+  ('IN', 'Cochin', 'Kochi'),
+  ('IN', 'Baroda', 'Vadodara'),
+  ('IN', 'Poona', 'Pune'),
+  ('VN', 'Saigon', 'Ho Chi Minh City'),
+  ('RS', 'Beograd', 'Belgrade'),
+  ('MX', 'Ciudad de México', 'Mexico City'),
+  ('ZA', 'Kaapstad', 'Cape Town'),
+  ('MA', 'Marrakech', 'Marrakesh'),
+  ('MA', 'Tanger', 'Tangier'),
+  ('CY', 'Lefkosia', 'Nicosia'),
+  ('FI', 'Åbo', 'Turku'),
+  ('FI', 'Tammerfors', 'Tampere'),
+  ('FI', 'Esbo', 'Espoo'),
+  ('FI', 'Vanda', 'Vantaa'),
+];
 
 const placesFr = <Place>[
   Place('Amiens', 49.9, 2.3),

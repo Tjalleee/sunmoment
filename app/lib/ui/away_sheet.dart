@@ -6,6 +6,7 @@ import '../l10n/strings.dart';
 import 'adaptive.dart';
 import 'app_icon.dart';
 import 'modal_motion.dart';
+import 'save_or_say.dart';
 import 'section_heading.dart';
 
 /// Review 6, §12.7 (R3-E): "Ik ben een paar dagen weg…" from a plan row's
@@ -107,6 +108,10 @@ Future<bool> pickAway(BuildContext context, Settings s) async {
     ..quietUntil = pause != null && pause.isAfter(last) ? s.quietUntil : null
     ..awayFrom = isoDay(today)
     ..awayUntil = isoDay(last);
-  await s.save();
+  if (context.mounted) {
+    await keepOrSay(context, s, 'today.away');
+  } else {
+    await s.save();
+  }
   return true;
 }

@@ -622,10 +622,10 @@ void main() {
       }
       useLanguage(AppLanguage.nl);
       expect(awayText(DateTime(2026, 6, 20), offGrid: false),
-          'Je bent weg t/m za 20 jun. Geen plan en geen meldingen tot dan.');
+          'Je bent weg t/\u2060m za 20 jun. Geen plan en geen meldingen tot dan.');
       // May has no full stop of its own: the sentence keeps its own.
       expect(awayText(DateTime(2026, 5, 20), offGrid: false),
-          'Je bent weg t/m wo 20 mei. Geen plan en geen meldingen tot dan.');
+          'Je bent weg t/\u2060m wo 20 mei. Geen plan en geen meldingen tot dan.');
     });
 
     testWidgets('(fix) no "Deel met huisgenoot" for a plan that is not there',

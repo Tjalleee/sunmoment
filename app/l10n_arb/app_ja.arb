@@ -281,7 +281,12 @@
   },
   "momentVoorbij": "太陽光で1回まるごと運転するには遅すぎます。",
   "zetNuAan": "今すぐスタート",
-  "geenApparaten": "プランに入れる家電を設定で選んでください。",
+  "geenApparaten": "",
+  "@geenApparaten": {
+    "x-dart-only": true,
+    "x-dart-reason": "$instellingen is not a simple parameter",
+    "x-dart": "String get geenApparaten => 'プランに入れる家電を「$instellingen → $grpApparaten」で選んでください。';"
+  },
   "drogerNaThuiskomst": "衣類乾燥機は誰かが在宅のときだけプランに入れます。設定では、いちばん日が差す時間帯は誰も在宅していません。",
   "alleenAlsThuis": "これらの家電は誰かが在宅のときだけプランに入れます。設定では、いちばん日が差す時間帯は誰も在宅していません。",
   "timerVanaf": "",
@@ -475,7 +480,7 @@
   "winkelWeg": "現在Playストアに接続できません。Playストアを開いてログインしているか確かめ、もう一度お試しください。",
   "geenAankoop": "このGoogleアカウントで購入が見つかりませんでした。別のアカウントで購入しましたか？Playストアでそのアカウントを選んで、もう一度タップしてください。",
   "huisTitel": "家族",
-  "huisUitleg": "家族のスマートフォンをつなげると、週のカードに全員の運転回数がまとめて表示され、ほかの人がすでにスタートした家電もわかります。すべて暗号化されており、私たちには読めません。",
+  "huisUitleg": "家族のスマートフォンをつなげると、週のカードに太陽光で運転した全員の回数がまとめて表示され、ほかの人がすでにスタートした家電もわかります。すべて暗号化されており、私たちには読めません。",
   "huisStart": "自分のコードを表示",
   "huisCodeUitleg": "このコードをもう1台のスマートフォンに送り、そちらで「設定」→「アプリ」→「家族」→「コードを持っている」から入力してください。ほかの人には教えないでください。コードを知っている人は誰でも、場所や設定を見たり、共有している内容を変更したりできます。",
   "huisCodeDelen": "コードを共有",
@@ -678,8 +683,8 @@
   "boilerVoet": "冬にお湯が足りませんか？夜にもう1つ時間帯を追加してください。温水器は60°C未満に設定しないでください。",
   "autoVraag": "自宅で電気自動車を充電していますか？",
   "autoGeen": "いいえ",
-  "auto1Fase": "はい、標準の電源（単相）",
-  "auto3Fasen": "はい、三相電源（動力）",
+  "auto1Fase": "はい、単相で充電",
+  "auto3Fasen": "はい、三相で充電（動力）",
   "ampVraag": "車は1相あたり何アンペアで充電しますか？車と充電器のうち低いほうを選んでください。",
   "boilerVraag": "タイムスイッチ付きの温水器、または貯湯タンク付きのヒートポンプはありますか？",
   "boilerGeen": "いいえ、またはわからない",
@@ -716,7 +721,7 @@
   },
   "avondmelding": "夜の通知：明日のプラン",
   "privacyBronnen": "プライバシーと出典",
-  "privacyTekst": "アカウントは不要で、アプリから私たちが読めるデータが送られることはありません。私たちに届くのは、ご自身で送ったフィードバックだけです。\n\n天気については、スマートフォン自身が予報を取得します（ドイツ気象局DWDなどの気象機関のデータ）。予報はご自分の場所に合わせたもので、アプリはそれをご自宅の太陽光パネル、屋根、家電と組み合わせます。どの国でも、まずBunny.net（欧州の企業）上の独自の気象ファイルから取得します。お住まいの場所を守るため、スマートフォンはそこから広い地域の天気をまとめてダウンロードします。その中から、スマートフォン自身がご自分の場所（約10km四方のマス）の予報を選びます。そのため、誰にもお住まいの場所を知られることはなく、予報もその土地に合ったものになります。独自の気象ファイルから取得できない場合は、AndroidのスマートフォンがBright Skyに問い合わせます。その際アプリは、約10kmの範囲に丸めた位置を送ります。インターネット上のあらゆる通信と同じく、問い合わせ先の気象サービスにはIPアドレスが見えます。\n\niPhoneやiPadでは、どの国でも、アプリはBunny.net上の独自の気象ファイルにだけ天気を問い合わせます。\n\n家族とつながない限り、設定はすべてスマートフォン内に保存されます。家族とつなげた場合、ご自身の運転記録は暗号化されて、Bunny.net上の小さなスクリプトを通ります。私たちには読めません。家族とつなげると、家の設定（場所、屋根、家電、契約など）も暗号化されて送られ、家族がボタン一つで引き継げます。私たちには読めません。今日「もう済んだ」にした家電も一緒に送られます。これが節約として数えられることはありません。\n\nダイナミック料金の場合、スマートフォンはBunny.netからお住まいの価格エリアの価格ファイルも取得します。オーストラリア（西オーストラリア州と北部準州を除く）では、お住まいのNEM地域のファイルです。デンマークで送配電会社を選ぶと、その料金ファイルも取得します。お住まいの場所は送られません。Androidを含め、どの通信でも、ほかのウェブサイトと同じく、サービスにはIPアドレスが見えます。",
+  "privacyTekst": "アカウントは不要で、アプリから私たちが読めるデータが送られることはありません。私たちに届くのは、ご自身で送ったフィードバックだけです。\n\n天気については、スマートフォン自身が予報を取得します（ドイツ気象局DWDなどの気象機関のデータ）。予報はご自分の場所に合わせたもので、アプリはそれをご自宅の太陽光パネル、屋根、家電と組み合わせます。どの国でも、まずBunny.net（欧州の企業）上の独自の気象ファイルから取得します。お住まいの場所を守るため、スマートフォンはそこから広い地域の天気をまとめてダウンロードします。その中から、スマートフォン自身がご自分の場所（約10km四方のマス）の予報を選びます。そのため、誰にもお住まいの場所を知られることはなく、予報もその土地に合ったものになります。独自の気象ファイルから取得できない場合は、AndroidのスマートフォンがBright Skyに問い合わせます。その際アプリは、約10kmの範囲に丸めた位置を送ります。インターネット上のあらゆる通信と同じく、問い合わせ先の気象サービスにはIPアドレスが見えます。\n\niPhoneやiPadでは、どの国でも、アプリはBunny.net上の独自の気象ファイルにだけ天気を問い合わせます。\n\n家族とつながない限り、設定はすべてスマートフォン内に保存されます。家族とつなげた場合、ご自身の運転記録は暗号化されて、Bunny.net上の小さなスクリプトを通ります。私たちには読めません。家族とつなげると、家の設定（場所、屋根、家電、契約など）も暗号化されて送られ、家族がボタン一つで引き継げます。私たちには読めません。今日「もう済んだ」にした家電も一緒に送られます。これが節約として数えられることはありません。\n\n市場連動型の料金の場合、スマートフォンはBunny.netからお住まいの価格エリアの価格ファイルも取得します。オーストラリア（西オーストラリア州と北部準州を除く）では、お住まいのNEM地域のファイルです。デンマークで送配電会社を選ぶと、その料金ファイルも取得します。お住まいの場所は送られません。Androidを含め、どの通信でも、ほかのウェブサイトと同じく、サービスにはIPアドレスが見えます。",
   "privacyTekstKoppelen": "メーター、パワコン、蓄電池をつなぐと、スマートフォンはアプリを開いている間だけそれを読み取ります。たいていはご自宅のWi-Fiで直接、一部のメーカーではご自身がそこで作ったキーを使ってメーカーのサービス経由です。そのキーはそのメーカーにだけ送られ、私たちには送られません。家族ともつないでいる場合、機器のアドレス（キーなし）と測定値は暗号化されて送られます。",
   "privacyVerklaring": "プライバシーポリシー全文",
   "ossLicenties": "オープンソースライセンス",
@@ -746,7 +751,7 @@
   "@huisVol": {
     "x-dart-only": true,
     "x-dart-reason": "$huisNieuweCode is not a simple parameter",
-    "x-dart": "String get huisVol =>\n      'この家族は満員です（スマートフォン8台まで）。解除していない古いスマートフォンは90日間数えられます。「$huisNieuweCode」をタップして、新しいコードを家族に送ってください。';"
+    "x-dart": "String get huisVol =>\n      'この家族は満員です（スマートフォン8台まで）。解除していない古いスマートフォンは90日間数えられます。待たずに済ませるには、「$huisNieuweCode」をタップして、新しいコードを家族に送ってください。';"
   },
   "gratisVragenKnop": "支払いが難しいですか？無料で使えます",
   "gratisVragenTitel": "SunMomentを無料で使う",
@@ -849,7 +854,7 @@
   "@accuStekkerBesparing": {
     "x-dart-only": true,
     "x-dart-reason": "$totの開始 is not a simple parameter",
-    "x-dart": "String accuStekkerBesparing(String van, String tot) =>\n      \"プラグイン型蓄電池がある場合、節約として数えるのは、ふつうの時間（$van〜$totの開始）に運転した場合とくらべて、電力網から買う電気が減った分です。蓄電池も含めて30分ごとに計算します。\";"
+    "x-dart": "String accuStekkerBesparing(String van, String tot) =>\n      \"プラグイン型蓄電池がある場合、節約として数えるのは、ふつうの時間（$van〜$totの開始）に運転した場合とくらべて、電力網から買う電気が減った分です。蓄電池も含めて30分単位で計算します。\";"
   },
   "uurZonWintNl": "晴れた日は、自宅の太陽光が使える時間と安い時間帯が、たいてい昼頃に重なります。そのため、このプランは市場連動型の契約でも役に立ちます。",
   "voorproefGeld": "",
@@ -914,13 +919,13 @@
   "@prijsNegatiefKaal": {
     "x-dart-only": true,
     "x-dart-reason": "parameter isToday (bool)",
-    "x-dart": "String prijsNegatiefKaal(String van, String tot, {required bool isToday}) =>\n      \"${isToday ? \"今日\" : \"明日\"}の$van〜$totは市場価格がマイナスです。それでも、その時間は送配電の料金が高いため、ほかの時間のほうが安くなります。\";"
+    "x-dart": "String prijsNegatiefKaal(String van, String tot, {required bool isToday}) =>\n      \"${isToday ? \"今日\" : \"明日\"}の$van〜$totは市場価格がマイナスです。それでも、その時間は託送料金が高いため、ほかの時間のほうが安くなります。\";"
   },
   "prijsNegatiefNuKaal": "",
   "@prijsNegatiefNuKaal": {
     "x-dart-only": true,
     "x-dart-reason": "$totまで is not a simple parameter",
-    "x-dart": "String prijsNegatiefNuKaal(String tot) =>\n      \"市場価格は今マイナスです（$totまで）。それでも、その時間は送配電の料金が高いため、ほかの時間のほうが安くなります。\";"
+    "x-dart": "String prijsNegatiefNuKaal(String tot) =>\n      \"市場価格は今マイナスです（$totまで）。それでも、その時間は託送料金が高いため、ほかの時間のほうが安くなります。\";"
   },
   "deNegatief": "",
   "@deNegatief": {
@@ -949,7 +954,7 @@
   "deNieuwUitleg": "その場合、市場価格がマイナスの時間帯は送電した電気の対価を受け取れないことがあります。",
   "de60Voorstel": "提案：出力の60%、{watt}。スマートメーターのない新しい設備は、多くの場合これ以上送電できません。異なる場合は変更してください。",
   "netUrenTitel": "託送料金が安い時間帯（§ 14a、モジュール3）",
-  "netUrenUitleg": "ヒートポンプ、EV充電器、家庭用蓄電池向けに、送配電会社の時間帯別ネットワーク料金がありますか？送配電会社の料金表にある安い時間帯を入力してください。事業者ごとに異なり、アプリでは把握していません。",
+  "netUrenUitleg": "ヒートポンプ、EV充電器、家庭用蓄電池向けに、送配電会社の時間帯別の託送料金がありますか？送配電会社の料金表にある安い時間帯を入力してください。事業者ごとに異なり、アプリでは把握していません。",
   "netUrenToevoegen": "時間帯を追加",
   "netUrenGeen": "未入力",
   "deAdviesEigenApp": "ご自身の価格アプリを確認してください。そこでマイナスなら、売電しないほうがよいでしょう。",
@@ -1327,7 +1332,12 @@
   "koppelVerslagVraag": "つながりました。ご協力いただけますか？短いテストレポートを送ってください。住所やシリアル番号は含まれません。",
   "verdictGeschat": "{oordeel}（推定）",
   "heleDagUren": "一日中",
-  "geldDalprijsOnbekend": "電気が決まった時間帯に安くなる契約です。アプリがなくても、家電はその安い時間帯に動くことが多いです。そのため、ここには金額を出していません。設定で時間帯ごとの1kWhの料金を入力すると、アプリが金額を計算します。",
+  "geldDalprijsOnbekend": "",
+  "@geldDalprijsOnbekend": {
+    "x-dart-only": true,
+    "x-dart-reason": "$instellingen is not a simple parameter",
+    "x-dart": "String get geldDalprijsOnbekend =>\n      \"電気が決まった時間帯に安くなる契約です。アプリがなくても、家電はその安い時間帯に動くことが多いです。そのため、ここには金額を出していません。「$instellingen → $stroomEnPrijs」で時間帯ごとの1kWhの料金を入力すると、アプリが金額を計算します。\";"
+  },
   "zinnen": "{a}{b}",
   "sneeuwKeuze": "パネルが雪に覆われている",
   "sneeuwUitleg": "今日は太陽光を当てにしません。パネルの発電量を学ぶとき、アプリはこの日を使いません。",
@@ -1363,7 +1373,7 @@
   "koppelStapKostal": "KOSTALパワコンのModbus/SunSpec (TCP)をオンにするよう施工業者に頼んでください。ここにIPアドレスを入力します。",
   "meerOverKopen": "購入について詳しく",
   "liveMinderZon": "いまはパネルの発電が予想より少なめです。",
-  "liveOmvormerStoring": "パワーコンディショナーが故障を知らせています。専用アプリを確認するか、施工業者に連絡してください。",
+  "liveOmvormerStoring": "パワコンが故障を知らせています。専用アプリを確認するか、施工業者に連絡してください。",
   "batterijCheckVraag": "家庭用蓄電池があったら？",
   "batterijCheckUitkomst": "",
   "@batterijCheckUitkomst": {
@@ -1447,7 +1457,7 @@
   "koppelGeluktTerug": "成功：メーターによると、いま{kw}kWを売電しています。",
   "koppelGeluktAf": "成功：メーターによると、いま{kw}kWを買電しています。",
   "koppelStapHomeAssistant": "Home Assistantのプロフィール → セキュリティで長期アクセストークンを作成し、下に貼り付けてください。Home AssistantのIPアドレスを入力してください（ポート8123）。アプリは、エネルギーダッシュボードと同じように電力網、太陽光パネル、蓄電池を読み取ります。できれば管理者権限のない専用ユーザーを作ってください。",
-  "koppelStapYouless": "YouLessのIPアドレスを入力してください。ルーターで確認できます。アプリはクラウドを使わず、YouLess本体から電力を読み取ります。パスワードを設定していますか？その場合はオフにしてください。アプリはログインしません。",
+  "koppelStapYouless": "YouLessのIPアドレスを入力してください。ルーターで確認できます。アプリはクラウドを使わず、YouLess本体から電力を読み取ります。パスワードを設定していますか？その場合、アプリはログインしないため読み取れません。パスワードはオンのままにしてください。",
   "koppelStapEsphome": "SlimmeLezerなど、ESPHomeのP1リーダーのIPアドレスを入力してください。ESPHomeのWebサーバーをオンにしておく必要があります。SlimmeLezerでは最初からオンです。アプリは電力だけを読み取ります。",
   "koppelStapPowerfox": "poweroptiのIPアドレスを入力し、その下にラベルの機器IDを入力してください。ローカル接続は、有料のpowerfox PROサービスとファームウェアv2.02.07以降でのみ使えます。",
   "koppelStapWattwaechter": "WattWächterのIPアドレスを入力してください。APIセキュリティをオンにしていますか？その場合は、Einstellungen → API-Sicherheitの読み取りトークンを下に貼り付けてください。電力が表示されないときは、先にメーターのPINロックを解除してください。",
@@ -1599,9 +1609,9 @@
   "onlineStuurtSleutel": "送信：そのメーカー用の自分のキー。受信：機器の測定値。",
   "eigenPrijsTitel": "自分の電気料金",
   "eigenPrijsNiet": "自分のTibberアカウントで",
-  "eigenPrijsUitleg": "Tibberのダイナミック契約をお持ちですか？それなら自分のTibberアカウントでログインしてください。アプリは15分ごとの自分の料金（すべて込み）で計画します。これはベータ版で、テスト版のみです。",
+  "eigenPrijsUitleg": "Tibberの市場連動型の契約をお持ちですか？それなら自分のTibberアカウントでログインしてください。アプリは15分ごとの自分の料金（すべて込み）で計画します。これはベータ版で、テスト版のみです。",
   "eigenPrijsWaarom": "なぜ？",
-  "eigenPrijsWaaromTekst": "料金はTibberからこのスマートフォンに直接届きます。間に私たちのサーバーはありません。ログイン情報はこのスマートフォンに暗号化して保存されます。やめたいときは、ここで「接続を解除」をタップしてください。アプリがログイン情報と料金を削除します。連携キーの暗号化バックアップをオンにすると、ログイン情報もあなたのパスフレーズで暗号化してバックアップに含めます。許可を完全に取り消すには、Tibberのアカウントで行ってください。",
+  "eigenPrijsWaaromTekst": "料金はTibberからこのスマートフォンに直接届きます。間に私たちのサーバーはありません。ログイン情報はこのスマートフォンに暗号化して保存されます。やめたいときは、ここで「接続を解除」をタップしてください。アプリがログイン情報と料金を削除します。機器のキーの暗号化バックアップをオンにすると、ログイン情報もあなたのパスフレーズで暗号化してバックアップに含めます。許可を完全に取り消すには、Tibberのアカウントで行ってください。",
   "eigenPrijsInloggen": "Tibberにログイン",
   "eigenPrijsPlakUitleg": "ログイン後、SunMomentのページが開きます。そのページのアドレスをコピーして、ここに貼り付けてください。",
   "eigenPrijsPlakVeld": "ログイン後のアドレス",
@@ -1686,7 +1696,7 @@
   "koppelGeenThuisAdres": "これは自宅のWi-Fiのアドレスではありません。アプリはそこに何も送りません。",
   "hcTitel": "Home Connectで家電を連携（ベータ版）",
   "hcUitleg": "Bosch、Siemens、Neff、Gaggenau、Constructa向け。洗濯機・乾燥機・食器洗い機がいつ終わるかをアプリが確認します。",
-  "hcWaarom": "ブラウザでHome Connect自身のページにログインします。アプリがパスワードを見ることはありません。キーはこのスマートフォンに残ります。連携キーの暗号化バックアップをオンにした場合だけ、あなたのパスフレーズで暗号化してバックアップに含めます。アプリが何かを始めるのは、あなたがタップしたときだけです。",
+  "hcWaarom": "ブラウザでHome Connect自身のページにログインします。アプリがパスワードを見ることはありません。キーはこのスマートフォンに残ります。機器のキーの暗号化バックアップをオンにした場合だけ、あなたのパスフレーズで暗号化してバックアップに含めます。アプリが何かを始めるのは、あなたがタップしたときだけです。",
   "hcKoppel": "Home Connectと連携",
   "hcCodeUitleg": "Home Connectのページでログインしてください。コードを求められたら、このコードを入力してください：",
   "hcOpenPagina": "ページを開く",
@@ -1813,7 +1823,7 @@
   "grafiek7Dagen": "7日間",
   "grafiek30Dagen": "30日間",
   "grafiekAlleenOpen": "アプリを開いている間に計測しました。",
-  "grafiekGeenMeting": "メーター、パワーコンディショナー、蓄電池を連携すると計測グラフが表示されます。",
+  "grafiekGeenMeting": "メーター、パワコン、蓄電池を連携すると計測グラフが表示されます。",
   "grafiekNogNiets": "まだ表示するものがありません。",
   "grafiekSemZon": "太陽光：最大{kw}（{tijd}）。",
   "grafiekSemNet": "電力網から{vanNet}、電力網へ{naarNet}。",
@@ -1873,7 +1883,7 @@
   "@ogKrapMorgen": {
     "x-dart-only": true,
     "x-dart-reason": "parameter washToday (bool)",
-    "x-dart": "String ogKrapMorgen({required bool washToday}) =>\n      washToday ? \"明日からバッテリーが足りなくなります。洗濯は今日のほうがいいです。\" : \"明日からバッテリーが足りなくなります。\";"
+    "x-dart": "String ogKrapMorgen({required bool washToday}) =>\n      washToday ? \"明日からバッテリーに余裕がなくなります。洗濯は今日のほうがいいです。\" : \"明日からバッテリーに余裕がなくなります。\";"
   },
   "actieGeregeld": "",
   "@actieGeregeld": {
@@ -1962,7 +1972,7 @@
   "@kleinApparaatWatt": {
     "x-dart-only": true,
     "x-dart-reason": "call to approx",
-    "x-dart": "String kleinApparaatWatt(int lo, int hi) => approx('$lo–${watt(hi)}');"
+    "x-dart": "String kleinApparaatWatt(int lo, int hi) => approx('$lo\\u2060–\\u2060${watt(hi)}');"
   },
   "kleineApparatenMoment": "",
   "@kleineApparatenMoment": {
@@ -2500,9 +2510,14 @@
   "@accuBesparing": {
     "x-dart-only": true,
     "x-dart-reason": "$totの開始 is not a simple parameter",
-    "x-dart": "String accuBesparing(String van, String tot) =>\n      \"家庭用蓄電池がある場合、節約として数えるのは、ふつうの時間（$van〜$totの開始）に運転した場合とくらべて、電力網から買う電気が減った分です。蓄電池も含めて30分ごとに計算します。\";"
+    "x-dart": "String accuBesparing(String van, String tot) =>\n      \"家庭用蓄電池がある場合、節約として数えるのは、ふつうの時間（$van〜$totの開始）に運転した場合とくらべて、電力網から買う電気が減った分です。蓄電池も含めて30分単位で計算します。\";"
   },
-  "geldBatterijOnbekend": "家庭用蓄電池がありますが、アプリはその容量を知りません。そのため、ここには金額を表示しません。設定で容量を入力すると、蓄電池を含めて計算します。",
+  "geldBatterijOnbekend": "",
+  "@geldBatterijOnbekend": {
+    "x-dart-only": true,
+    "x-dart-reason": "$instellingen is not a simple parameter",
+    "x-dart": "String get geldBatterijOnbekend =>\n      \"家庭用蓄電池がありますが、アプリはその容量を知りません。そのため、ここには金額を表示しません。「$instellingen → $grpPlaatsPanelen → $grpDak」で容量を入力すると、蓄電池を含めて計算します。\";"
+  },
   "nietNodig": "不要です",
   "timerZetVanaf": "",
   "@timerZetVanaf": {
@@ -2618,8 +2633,8 @@
   "wegKort": "",
   "@wegKort": {
     "x-dart-only": true,
-    "x-dart-reason": "$datumまで外出中 is not a simple parameter",
-    "x-dart": "String wegKort(String datum) =>\n      \"$datumまで外出中\";"
+    "x-dart-reason": "$datumまで不在 is not a simple parameter",
+    "x-dart": "String wegKort(String datum) =>\n      \"$datumまで不在\";"
   },
   "tariefKortKaal": "購入{paid}・売電{back}",
   "tariefKortKaalKosten": "購入{paid}・売電{back}・手数料{cost}",
@@ -2628,8 +2643,8 @@
   "allInNettariefKies": "",
   "@allInNettariefKies": {
     "x-dart-only": true,
-    "x-dart-reason": "$stroomEnPrijs is not a simple parameter",
-    "x-dart": "String get allInNettariefKies =>\n      \"デンマークでは、アプリが託送料金を1時間ごとに加えます。まず「$stroomEnPrijs」で送配電会社を選んでください。それまでは金額は表示されません。\";"
+    "x-dart-reason": "$instellingen is not a simple parameter",
+    "x-dart": "String get allInNettariefKies =>\n      \"デンマークでは、アプリが託送料金を1時間ごとに加えます。まず「$instellingen → $stroomEnPrijs」で送配電会社を選んでください。それまでは金額は表示されません。\";"
   },
   "meldingOplossen": "解決する",
   "batterijVooraf": "お使いのスマートフォンがこのアプリの電池使用を制限しています。そのため通知が遅れたり届かなかったりすることがあります。アプリの電池使用を「制限なし」にしてください。",
@@ -2652,7 +2667,7 @@
   "@thuisWisseltMeer": {
     "x-dart-only": true,
     "x-dart-reason": "$instellingen is not a simple parameter",
-    "x-dart": "String get thuisWisseltMeer =>\n      \"曜日ごとの時刻は「$instellingen → $grpMeldingenThuis」で選べます。\";"
+    "x-dart": "String get thuisWisseltMeer =>\n      \"曜日ごとの時刻は「$instellingen → $grpMeldingenThuis → $grpThuisWeg」で選べます。\";"
   },
   "hintNacht": "夜は避けたいですか？",
   "nieuwKoppelenZon": "新機能：メーター、パワコン、家庭用蓄電池を、たいていは自宅のWi-Fiでつなげます。パネルがいま実際に発電している量と、余っている量をアプリが表示します。",
@@ -2703,7 +2718,7 @@
   "@accuUitleg": {
     "x-dart-only": true,
     "x-dart-reason": "call to percent",
-    "x-dart": "String accuUitleg(int rt, String avondKw, String nachtKw) =>\n      \"アプリは30分ごとに計算します。\\n\\n蓄電池は、家と予定した家電が使わない太陽の電気だけで、設定した速さまで充電されます。日が出ていないときは家に電気を送ります：夜は${avondKw}kW、深夜は${nachtKw}kW（アプリが決めた値）。入れた電気のうち約${percent(rt)}が戻ります。この数値は1社のものです（Tesla Powerwall 3、2023年のデータシート）。お使いの蓄電池では違うことがあります。残量がわからないときは前日の見積もり、それもなければ「深夜0時に空」とします。すべて見積もりです。\";"
+    "x-dart": "String accuUitleg(int rt, String avondKw, String nachtKw) =>\n      \"アプリは30分単位で計算します。\\n\\n蓄電池は、家と予定した家電が使わない太陽の電気だけで、設定した速さまで充電されます。日が出ていないときは家に電気を送ります：夜は${avondKw}kW、深夜は${nachtKw}kW（アプリが決めた値）。入れた電気のうち約${percent(rt)}が戻ります。この数値は1社のものです（Tesla Powerwall 3、2023年のデータシート）。お使いの蓄電池では違うことがあります。残量がわからないときは前日の見積もり、それもなければ「深夜0時に空」とします。すべて見積もりです。\";"
   },
   "accuTot": "",
   "@accuTot": {
@@ -2900,7 +2915,7 @@
   "fooiAantal": "チップの数",
   "fooiAantalInPlay": "2つ以上贈る場合は、Google Playの支払い画面で数量を選べます。",
   "allInTitel": "1kWhあたりのご自身の料金",
-  "allInUitleg": "市場連動型の料金では、市場価格より多く支払います。請求書や契約書に書かれているとおり、1kWhあたりに上乗せされる額を入力してください：税金・賦課金と電力会社のマージン（どちらも付加価値税抜き）。すると、1回ごとの費用がセント単位で表示されます。これらの数字がなければ、安い・高いだけが表示されます。料金を消すには欄を空にしてください。",
+  "allInUitleg": "市場連動型の料金では、市場価格より多く支払います。請求書や契約書に書かれているとおり、1kWhあたりに上乗せされる額を入力してください：税金・賦課金と電力会社のマージン（どちらも付加価値税抜き）。すると、1回ごとの費用が金額で表示されます。これらの数字がなければ、安い・高いだけが表示されます。料金を消すには欄を空にしてください。",
   "allInBelasting": "1kWhあたりの税金・賦課金（付加価値税抜き）",
   "allInOpslag": "1kWhあたりの電力会社のマージン（付加価値税抜き）",
   "allInBtw": "付加価値税",
@@ -2934,7 +2949,7 @@
   },
   "voorproefStaffels": "一部の電力会社は、売電手数料を段階的に請求します：一定のkWhを超えると高い額を支払います。ご自身の場合どうなるかは、契約中の電力会社にご確認ください。",
   "balkonTitel": "ベランダで{watt}Wだとどれくらいですか？",
-  "balkonUitleg": "お試しです：設定は変わりません。ふつうの太陽光パネル2枚（合計860Wp）で計算します。下でセットの出力を選んでください。",
+  "balkonUitleg": "お試しです：設定は変わりません。1枚430Wpのふつうの太陽光パネルで計算します。下でセットの出力を選んでください。",
   "balkonRechtop": "垂直（ベランダの手すり）",
   "balkonSchuin": "傾斜（地面や平らな屋根）",
   "balkonJaar": "",
@@ -3007,7 +3022,7 @@
   "@privacyPuntenVerstuurt": {
     "x-dart-only": true,
     "x-dart-reason": "returns List<String>",
-    "x-dart": "List<String> get privacyPuntenVerstuurt => const [\n        \"アカウントは不要です。アプリから私たちが読めるデータが送られることはありません。\",\n        \"私たちに届くのは、ご自身で送ったフィードバックだけです。\",\n        \"家族とつながない限り、設定はすべてスマートフォンの中に残ります。ダイナミック料金の場合、スマートフォンはBunny.netからお住まいの価格エリアの価格ファイルも取得します。\",\n      ];"
+    "x-dart": "List<String> get privacyPuntenVerstuurt => const [\n        \"アカウントは不要です。アプリから私たちが読めるデータが送られることはありません。\",\n        \"私たちに届くのは、ご自身で送ったフィードバックだけです。\",\n        \"家族とつながない限り、設定はすべてスマートフォンの中に残ります。市場連動型の料金の場合、スマートフォンはBunny.netからお住まいの価格エリアの価格ファイルも取得します。\",\n      ];"
   },
   "privacyPuntenWeer": "",
   "@privacyPuntenWeer": {
@@ -3111,7 +3126,7 @@
   "@vergelijkDrempel": {
     "x-dart-only": true,
     "x-dart-reason": "call to percent",
-    "x-dart": "String vergelijkDrempel(int procent) =>\n      \"安い時間帯のある契約が得になるのは、電気の${percent(procent)}以上を安い時間帯に使う場合だけです。\";"
+    "x-dart": "String vergelijkDrempel(int procent) =>\n      \"安い時間帯のある契約が得になるのは、電気の${percent(procent)}を超える量を安い時間帯に使う場合だけです。\";"
   },
   "vergelijkUurUitleg": "1時間ごとに料金が変わる契約です。平均で支払った料金を、一つの固定料金と比べてみましょう。",
   "vergelijkGemiddeld": "1kWhあたりの平均支払額（すべて込み、請求書から）",
@@ -3307,6 +3322,12 @@
     "x-dart-reason": "parameter kwh (String?)",
     "x-dart": "String autoGoedkoop(String from, String to, {String? kwh}) =>\n      kwh == null\n          ? '車：$from〜$toに充電してください。電気がいちばん安い時間です。'\n          : '車：$from〜$toに充電してください（${kwh}kWh）。電気がいちばん安い時間です。';"
   },
+  "autoGoedkoopHeleTijd": "",
+  "@autoGoedkoopHeleTijd": {
+    "x-dart-only": true,
+    "x-dart-reason": "$toまでは is not a simple parameter",
+    "x-dart": "String autoGoedkoopHeleTijd(String to) =>\n      '車：$toまでは、どの時間も電気が同じように安いです。都合のよいときに充電してください。';"
+  },
   "autoGoedkoopTeKort": "",
   "@autoGoedkoopTeKort": {
     "x-dart-only": true,
@@ -3396,7 +3417,7 @@
   "onlineStuurtZone": "送信：価格エリアと日付",
   "onlineStuurtNetbedrijf": "送信：送配電会社",
   "onlineStuurtNiets": "送信：あなたに関する情報はなし",
-  "onlineStuurtHuis": "送信：家族の番号、このスマートフォンの番号、確認用の番号（ほかは暗号化）",
+  "onlineStuurtHuis": "送信：家族とこのスマートフォンを表すランダムな番号（電話番号ではありません）、確認用の番号（ほかは暗号化）",
   "onlineGelukt": "成功",
   "onlineNietNieuw": "成功（新しい情報なし）",
   "onlineMislukt": "失敗",
@@ -3442,7 +3463,7 @@
     "x-dart-reason": "$totに開始 is not a simple parameter",
     "x-dart": "String waaromGewoon(String kwh, int pct, String van, String tot) =>\n      'ふつうの時間（$van〜$totに開始）なら平均で約${kwh}kWh（約${percent(pct)}）です。';"
   },
-  "regelBesteStart": "アプリは30分ごとに試し、太陽が運転をいちばん多くまかなえる開始時刻を選びます。",
+  "regelBesteStart": "アプリは開始時刻を30分刻みで比べ、太陽が運転をいちばん多くまかなえる開始時刻を選びます。",
   "regelNaWas": "乾燥機は洗濯機が終わってから始まります。",
   "regelNaVenster": "",
   "@regelNaVenster": {
@@ -3556,7 +3577,7 @@
   "somGoedkoopTips": "安い時間帯とヒント：{geld}",
   "ogSom": "太陽：約{zon}kWh。決まった消費：約{vast}kWh。予定の運転：約{beurten}kWh。",
   "ogSomBatterij": "バッテリー：一日の始めに約{begin}kWh、終わりに約{eind}kWh。",
-  "ogSomKrap": "「きびしい」とは、1日の終わりにバッテリーが約{reserve}kWhを下回るか、空になることです。この量はアプリ自身が予備として残します。",
+  "ogSomKrap": "「余裕がない」とは、1日の終わりにバッテリーが約{reserve}kWhを下回るか、空になることです。この量はアプリ自身が予備として残します。",
   "taalLandWijzig": "変更",
   "beveiligingMail": "セキュリティの問題がありますか？メールでお知らせください。",
   "meldingAanzetten": "オンにする",
@@ -3610,6 +3631,8 @@
     "x-dart-reason": "call to clockTexts",
     "x-dart": "String get zonVergelijk =>\n      clockTexts('07:00〜22:00のふだんの時間と比べて、自宅の太陽光で増えた分だけを節約として数えています。');"
   },
+  "checkMeldingKlaar": "次の通知は予定されています",
+  "checkMeldingGeen": "今は予定されている通知がありません。よい時間が近くにないときや、通知の日でないときは正常です。",
   "checkGeplandGeenPanelen": "朝の通知は予定されていません。今日はもう安い時間がないときや、今日が通知の日でないときは正常です。",
   "proefStartKort": "",
   "@proefStartKort": {
@@ -3713,7 +3736,7 @@
   "@hulpStappenIos": {
     "x-dart-only": true,
     "x-dart-reason": "returns List<String>",
-    "x-dart": "List<String> get hulpStappenIos => const [\n        'ときどきSunMomentを開いてください。そのときに、この先数日分の通知を準備します。',\n        '通知がオンか確認します：設定 → 通知 → SunMoment。',\n        // u2msg (low of D10): Low Power Mode stops the background refresh.\n        'Appのバックグラウンド更新をオンにします：設定 → 一般 → Appのバックグラウンド更新 → SunMoment。低電力モードでは止まります。',\n      ];"
+    "x-dart": "List<String> get hulpStappenIos => const [\n        'ときどきSunMomentを開いてください。そのときに、この先数日分の通知を準備します。',\n        '通知がオンか確認します：設定 → 通知 → SunMoment。',\n        // u2msg (low of D10): Low Power Mode stops the background refresh.\n        'アプリのバックグラウンド更新をオンにします：設定 → 一般 → アプリのバックグラウンド更新 → SunMoment。低電力モードでは止まります。',\n      ];"
   },
   "widgetPinUitlegIos": "ホーム画面の空いている場所を長押しして、SunMomentのウィジェットを追加してください。",
   "vooruitTitel": "今日は晴れるかもしれません",
@@ -3765,7 +3788,7 @@
     "x-dart-reason": "$beurten回で is not a simple parameter",
     "x-dart": "String terugverdienNog(int beurten, String prijs) =>\n      'あと約$beurten回で、$prijs分を取り戻せます。';"
   },
-  "proefAlTerug": "すでにSunMomentの価格（{prijs}）を上回っています。",
+  "proefAlTerug": "推定で、すでにSunMomentの価格（{prijs}）を上回っています。",
   "terugverdiendTitel": "SunMomentの元が取れました（推定）",
   "terugverdiendTekst": "",
   "@terugverdiendTekst": {
@@ -3807,7 +3830,7 @@
   "contractVraag": "電気料金はどう払っていますか？",
   "contractEen": "一日中同じ料金",
   "contractVast": "決まった時間帯が安い",
-  "contractUur": "1時間ごとに料金が変わる",
+  "contractUur": "1時間または15分ごとに料金が変わる",
   "contractHint": "請求書を見てください。1kWhあたりの料金が2つ以上あり、金額が違えば、決まった時間帯が安い契約です。料金が1つ、または同じ金額が2回なら、一日中同じ料金です。",
   "contractHintLand": "請求書での名前：{naam}",
   "contractDk": "",
@@ -3872,7 +3895,7 @@
     "x-dart": "String get goedkoopUitleg =>\n      clockTexts('その日の07:00〜22:00の平均料金と比べています。');"
   },
   "tipKop": "ヒント",
-  "tipWas30": "40°Cではなく30°Cで洗いましょう。電気代が半分から3分の1になります。",
+  "tipWas30": "40°Cではなく30°Cで洗いましょう。使う電気が半分から3分の1になります。",
   "tipWasEco": "eco 40-60コースを選びましょう。綿コースより平均25%電気が少なくて済みます。",
   "tipWasVol": "洗濯はいつも満杯にして回しましょう。",
   "tipVaatEco": "食器洗い機をエココースにしましょう。電気を25%以上節約できます。",
@@ -3943,7 +3966,7 @@
   },
   "overzichtSamen": "今週と今月は家族全員の分です。開始からはあなたの分だけです。",
   "voorwaarden": "利用規約",
-  "koopGeldTerug": "ご満足いただけませんでしたか？14日以内であれば返金いたします。",
+  "koopGeldTerug": "ご満足いただけませんでしたか？購入から14日以内であれば返金いたします。",
   "ogVraag": "電力網につながっていない（住宅、小屋、船、キャンピングカー）",
   "ogVraagUitleg": "パネルとバッテリーだけの小屋、船、キャンピングカー、家向け。アプリはお金ではなく、kWhとバッテリーで計算します。",
   "ogTitel": "オフグリッドとバッテリー",
@@ -4027,7 +4050,7 @@
     "x-dart-reason": "parameter isToday (bool)",
     "x-dart": "String ogPastNiet(String names, {required bool isToday}) =>\n      isToday ? '今日はバッテリーに収まりません：$names。' : '明日はバッテリーに収まりません：$names。';"
   },
-  "ogTeZwaar": "インバーターには重すぎます：{names}。",
+  "ogTeZwaar": "インバーターの出力を超えます：{names}。",
   "ogMeldingTitel": "明日は電気がぎりぎりです",
   "ogMeldingTekst": "",
   "@ogMeldingTekst": {
@@ -4041,7 +4064,7 @@
     "x-dart-reason": "$tijd頃バッテリーが空になりそうです is not a simple parameter",
     "x-dart": "String ogMeldingLeegOm(String tijd) =>\n      '明日は$tijd頃バッテリーが空になりそうです。節電するか、発電機を用意してください。';"
   },
-  "prijsKop": "ダイナミック料金",
+  "prijsKop": "市場連動型の料金",
   "prijsGoedkoopst": "",
   "@prijsGoedkoopst": {
     "x-dart-only": true,
@@ -4066,8 +4089,8 @@
     "x-dart-reason": "$totまで is not a simple parameter",
     "x-dart": "String prijsNegatiefNu(String tot) =>\n      \"市場価格は今マイナスです（$totまで）。今が1日でいちばん電気が安い時間です。どうせ動かすものは、今のうちに。\";"
   },
-  "prijsBron": "市場価格（ダイナミック料金）：Energinet（www.energidataservice.dk）、CC BY 4.0。アプリが日ごとに順位付けしています。",
-  "prijsBronAemo": "オーストラリアの市場価格（ダイナミック料金）。出典：AEMO。アプリが日ごとに順位付けしています。",
+  "prijsBron": "市場価格（市場連動型の料金）：Energinet（www.energidataservice.dk）、CC BY 4.0。アプリが日ごとに順位付けしています。",
+  "prijsBronAemo": "オーストラリアの市場価格（市場連動型の料金）。出典：AEMO。アプリが日ごとに順位付けしています。",
   "prijsSchattingBron": "推定時間別価格：取引所の価格ではなく、私たち独自の推定です。近隣国の取引所価格（出典：Energinet、www.energidataservice.dk）とドイツの予測（出典：Bundesnetzagentur | SMARD.de）から作成、CC BY 4.0、加工済み。実際の価格とは異なる場合があります。",
   "schattingLabel": "推定",
   "schattingLabelUitleg": "推定です。取引所の価格ではありません。タップすると説明が表示されます。",
@@ -4625,7 +4648,7 @@
   "@hulpAlleStappen": {
     "x-dart-only": true,
     "x-dart-reason": "returns List<String>",
-    "x-dart": "List<String> get hulpAlleStappen => const [\n    'ときどきSunMomentを開いてください。Androidにとってアプリが「使用中」のままになります。',\n    '設定 → アプリ → SunMoment → バッテリー →「制限なし」を選ぶか、「使用されていない場合にアプリのアクティビティを一時停止」をオフにします。',\n    '通知がオンか確認します：設定 → アプリ → SunMoment → 通知。',\n  ];"
+    "x-dart": "List<String> get hulpAlleStappen => const [\n    'ときどきSunMomentを開いてください。Androidにとってアプリが「使用中」のままになります。',\n    '設定 → アプリ → SunMoment → バッテリー →「制限なし」を選ぶか、「使用していない時はアプリを一時停止する」をオフにします。',\n    '通知がオンか確認します：設定 → アプリ → SunMoment → 通知。',\n  ];"
   },
   "hulpSamsung": "",
   "@hulpSamsung": {
@@ -4681,7 +4704,59 @@
     "x-dart-reason": "parameter isToday (bool)",
     "x-dart": "String pastNietInZon(String names, {required bool isToday}) =>\n      '${isToday ? '今日' : '明日'}は日差しの時間が残っていません：${_lijst(names)}。';"
   },
-  "timerStapVraag": "タイマーは30分単位ですか、1時間単位ですか？",
+  "timerStapVraag": "タイマーは何時間刻みですか？",
+  "timerStapHint": "最初は30分刻みで、途中から1時間刻みですか？その場合は「{uur}」を選んでください。",
+  "timerMerkStapEerstHalf": "",
+  "@timerMerkStapEerstHalf": {
+    "x-dart-only": true,
+    "x-dart-reason": "$grensを超えると1時間刻みです is not a simple parameter",
+    "x-dart": "String timerMerkStapEerstHalf(String grens, String uur) =>\n      \"この機種は$grensを超えると1時間刻みです。刻みは「$uur」を選んでください。\";"
+  },
+  "timerMerkStapVan": "",
+  "@timerMerkStapVan": {
+    "x-dart-only": true,
+    "x-dart-reason": "$uren刻みで設定します is not a simple parameter",
+    "x-dart": "String timerMerkStapVan(String uren) =>\n      \"この機種は$uren刻みで設定します。\";"
+  },
+  "timerMerkMaxVerschilt": "設定できる最長時間は機種によって違います。",
+  "timerLetOpKop": "思ったとおりに動かないときは",
+  "timerLetOpStart": "カウントダウンが始まりませんか？ドアがきちんと閉まっているか、スタートを押したかを確認してください。",
+  "timerLetOpMeteen": "すぐに始まりますか？選んだ時間がコースの時間より短いためです。もっと長い時間を選んでください。",
+  "timerLetOpUit": "電源を切ったり、停電したりしましたか？タイマーは消えていることがよくあります。もう一度設定してください。",
+  "timerLetOpSlot": "ボタンが反応しませんか？チャイルドロックがかかっているかもしれません。多くの機種では、ロックマークのボタンを数秒長押しすると解除できます。",
+  "timerLetOpWasmiddel": "洗濯物を長く待たせますか？液体洗剤より粉末洗剤が向いています。",
+  "accuVeilig": "自転車やキックボード、バイクのバッテリーは、家にいて起きているときだけ充電してください。満充電になったらプラグを抜いてください。",
+  "voorbeeldAirco": "スポットクーラー",
+  "voorbeeldBroodbakmachine": "ホームベーカリー",
+  "voorbeeldStep": "電動キックボード",
+  "voorbeeldScooter": "電動バイク",
+  "voorbeeldSlowcooker": "スロークッカー",
+  "voorbeeldWasDroog": "洗濯乾燥機",
+  "timerMerkStopUit": "取り消すときは、本体の電源を切ります。",
+  "timerMerkStopNul": "取り消すときは、時間の表示が消えるまでタイマーボタンを押します。",
+  "timerMerkStopPauze": "取り消すときは、先にスタート/一時停止を押し、時間をゼロにします。",
+  "timerMerkStopStart": "取り消すときは、スタートボタンを数秒押し続けます。",
+  "timerMerkStopTimer": "取り消すときは、タイマーボタンを数秒押し続けます。",
+  "timerMerkStopProgramma": "取り消すときは、別のコースを選びます。",
+  "timerMerkStopMeteen": "そのあとタイマーボタンをもう一度押すと、すぐに運転が始まります。",
+  "timerMerkStroomWeg": "停電したり、プラグが抜けたりしましたか？予約は消えています。もう一度設定してください。",
+  "timerMerkStroomKlok": "停電しましたか？時計とタイマーを設定し直してください。",
+  "timerMerkStroomBlijft": "停電しても時計は動き続けます。",
+  "timerMerkGeenSchakelaar": "コンセントとこの機械の間に、タイマーコンセントなどのスイッチを入れないでください。取扱説明書で禁止されています。",
+  "timerMerkTeKort": "時間がコースより短いと、すぐに運転が始まります。",
+  "timerMerkVenster": "時計で開始時刻と終了時刻を選びます。アプリの時刻をそのまま入れてください。",
+  "timerLetOpSchakelklok": "洗濯機、衣類乾燥機、食器洗い機をタイマーコンセントやスマートプラグにつながないでください。多くのメーカーが禁止しています。本体のタイマーを使ってください。",
+  "timerMerkFout": "",
+  "@timerMerkFout": {
+    "x-dart-only": true,
+    "x-dart-reason": "$modellenをお使いですか is not a simple parameter",
+    "x-dart": "String timerMerkFout(String modellen) =>\n      \"2024年8月から11月に作られた$modellenをお使いですか？不具合で、すぐに運転が始まることがあります。メーカーが無料で修理します。\";"
+  },
+  "timerMerkStap10": "この機種は10分単位で設定します。",
+  "timerMerkEenSchema": "充電器にもスケジュールがありますか？どちらか一方だけをオンにしてください。両方オンだと充電されないことがあります。",
+  "apparaatRijstkoker": "炊飯器",
+  "apparaatAirco": "エアコン",
+  "timerMerkAlle": "すべて",
   "halveUren": "",
   "@halveUren": {
     "x-dart-only": true,
@@ -4781,7 +4856,7 @@
   "regelFeitTijdTitel": "時間帯で価格が変わるプラン",
   "regelFeitTijd": "スマートメーターがあれば、大手の電力会社は時間帯によって価格が変わるプランを提供しなければなりません。電力会社に問い合わせてください。",
   "regelFeitOverschotTitel": "余剰電力は毎月精算",
-  "regelFeitOverschot": "簡易補償では、系統に送った電力は毎月精算され、その月に系統から買った電力の価値を超えることはありません。残った分は失われます。",
+  "regelFeitOverschot": "簡易補償では、電力網に送った電力は毎月精算され、その月に電力網から買った電力の価値を超えることはありません。残った分は失われます。",
   "regelFeitNegatiefTitel": "価格がマイナスのときは売電収入なし",
   "regelFeitNegatief": "新しい太陽光パネルでは、市場価格がマイナスの間、売電の支払いを受けられない場合があります。その時間帯は自家発電の電気を使いましょう。たとえば洗濯機に。",
   "regelFeitExportgrensTitel": "売電は出力の60%まで",
@@ -4790,6 +4865,54 @@
   "regelFeitNettariefTijd": "送配電会社が制御できるヒートポンプ、充電器、家庭用蓄電池（§ 14a）とスマートメーターがあれば、時間帯で変わる託送料金を選べます。時間帯は送配電会社が毎年決めます。",
   "regelFeitExportVastTitel": "9年間、売電の単価が少し高い",
   "regelFeitExportVast": "2027年末までに新しいパネルの接続を申し込んだPG&EとSCEのお客様は、9年間、売電分のクレジットが少し高くなります。",
+  "regelFeitHulpTitel": "電力会社とのトラブルは？",
+  "regelFeitHulp": "",
+  "@regelFeitHulp": {
+    "x-dart-only": true,
+    "x-dart-reason": "$naamが無料で助けてくれます is not a simple parameter",
+    "x-dart": "String regelFeitHulp(String naam) =>\n      \"まず会社に苦情を伝えてください。解決しないときは、$naamが無料で助けてくれます。\";"
+  },
+  "regelFeitAccusubsidieTitel": "家庭用蓄電池の補助金は減っていきます",
+  "regelFeitAccusubsidie": "家庭用蓄電池への国の補助金は段階的に減ります。注文した日ではなく、設置した日で決まります。",
+  "regelFeitBelastingvrijTitel": "売った電気に税金はかかりません",
+  "regelFeitBelastingvrij": "自宅から売った電気の収入には、年間の上限まで所得税がかかりません。",
+  "regelFeitKortingWegTitel": "売電の税額控除は終わりました",
+  "regelFeitKortingWeg": "2026年以降に売った電気には、税額控除がありません。そのため、太陽光の電気は自分で使うほうが前よりお得です。",
+  "regelFeitTienJaarPrijsTitel": "固定価格は10年で終わります",
+  "regelFeitTienJaarPrijs": "太陽光の電気を固定価格で売れるのは10年間です。その後は新しい売り先を選ぶか、自宅でもっと使いましょう。新しい契約がないと、お金は受け取れません。",
+  "regelFeitTienJaarOudTitel": "以前の制度は10年間です",
+  "regelFeitTienJaarOud": "売った電気を使用量から差し引く以前の制度をまだ使っていますか？太陽光パネルの運転開始から10年で終わります。その日付を確認してください。その後は自宅で使うほうがお得です。",
+  "regelFeitSubsidiePanelenTitel": "自宅の太陽光パネルに補助金",
+  "regelFeitSubsidiePanelen": "自宅の太陽光パネルに国の補助金を受けられます。公式サイト「PM Surya Ghar」から申し込んでください。",
+  "regelFeitGeenBtwTitel": "今はパネルと蓄電池に消費税がかかりません",
+  "regelFeitGeenBtw": "太陽光パネルや家庭用蓄電池を設置しますか？今は付加価値税がかかりません。その後は5%になります。設置なしで買う場合は税がかかります。",
+  "regelFeitPiekVergoedingTitel": "混み合う時間の売電には上乗せ",
+  "regelFeitPiekVergoeding": "送配電会社は、混み合う時間に家庭が送った電気にお金を払う決まりです。どの時間か、いくらもらえるかを電力会社に聞いてください。",
+  "regelFeitUurprijsTitel": "1時間ごとの価格を選ぶ",
+  "regelFeitUurprijs": "売った電気の価格はまだ月ごとですか？電力会社に1時間ごとの価格を頼めます。残った金額のうち、より多くを払い戻してもらえるようになります。月ごとの価格には戻せません。",
+  "regelFeitAftrekTitel": "2026年の太陽光パネルの税額控除",
+  "regelFeitAftrek": "2026年に自宅へ太陽光パネルを設置し、支払いも済ませましたか？費用の一部を所得税から引けます。2026年分の申告に書き、請求書を保管してください。",
+  "regelFeitDelenTitel": "太陽光の電気を分け合う",
+  "regelFeitDelen": "使わない太陽光の電気は、電線を通じて家族や近所など別の住所と分け合えます。先に登録が必要です。決まりは出典で確認できます。",
+  "regelFeitVerlooptTitel": "クレジットには期限があります",
+  "regelFeitVerloopt": "",
+  "@regelFeitVerloopt": {
+    "x-dart-only": true,
+    "x-dart-reason": "$maandenか月有効です is not a simple parameter",
+    "x-dart": "String regelFeitVerloopt(int maanden) =>\n      \"売った電気のクレジットは$maandenか月有効です。その後は料金から引かれません。早めに使いましょう。\";"
+  },
+  "regelFeitAnderHuisTitel": "クレジットを別の家で使う",
+  "regelFeitAnderHuis": "売った電気のクレジットが残っていますか？同じ送配電会社や電力会社なら、あなた名義の別の家にも使えます。問い合わせてみてください。",
+  "regelFeitPerMaandTitel": "月ごとに差し引き",
+  "regelFeitPerMaand": "送った電気は、同じ月に電線から使った電気とだけ差し引きされます。晴れの多い月は、できるだけ自宅で使いましょう。",
+  "regelFeitAanmeldenTitel": "太陽光パネルを登録しましょう",
+  "regelFeitAanmelden": "電線につないだ太陽光パネルは、Eskomか自治体への登録が必要です。Eskomから直接電気を買っていますか？50 kVAまでの設備は、今のところ登録が無料です。",
+  "regelFeitContractTitel": "電気を売るには契約が必要です",
+  "regelFeitContract": "売電のお金を受け取れるのは、買い手と契約があるときだけです。契約がないと、電気は無料で電線に流れます。",
+  "regelFeitHelftTitel": "半分まで売れます",
+  "regelFeitHelft": "屋根で作った電気は、通常は半分まで売れます。家庭なら、そのために事業を登録する必要はありません。",
+  "regelFeitKortingOverTitel": "以前の税額控除が残っていませんか？",
+  "regelFeitKortingOver": "2025年より後に設置した太陽光パネルには、連邦の税額控除がありません。以前の控除が残っていれば、次の申告に繰り越せます。",
   "eenvoudigeWeergave": "シンプル表示",
   "eenvoudigeWeergaveUitleg": "次にすることだけを大きな文字で表示します。",
   "meerContrast": "コントラストを上げる",
@@ -4807,7 +4930,7 @@
     "x-dart-reason": "parameter d (DateTime)",
     "x-dart": "String datumLang(DateTime d) =>\n      '${datumKort(d)}（${weekdagLang(d.weekday)}）';"
   },
-  "contractOnbekend": "電気料金の払い方がまだ分かっていません。そのため、アプリはまだ時間を出しません。請求書を見てください。料金が2つ書いてあれば、安い時間帯があります。",
+  "contractOnbekend": "電気料金の払い方がまだ分かっていません。そのため、アプリはまだ時間を出しません。請求書を見てください。1kWhあたりの料金が2つあり、金額が違えば、安い時間帯があります。",
   "ogBatterijCheck": "合っていますか？バッテリーにはAhと書かれていることが多いです。{ah}Ah（{volt}V）は{kwh}kWhです。",
   "hintNachtGb": "コーンウォールの消防は、洗濯機や衣類乾燥機を夜間に動かさないよう勧めています。夜は避けたいですか？",
   "autoGoedkoopTraag": "",
@@ -4816,7 +4939,7 @@
     "x-dart-reason": "$toに1相あたり is not a simple parameter",
     "x-dart": "String autoGoedkoopTraag(String from, String to, int amps) =>\n      '車：$from〜$toに1相あたり${amps}Aで充電してください。ゆっくり充電すると、月の最大ピークが低く保てます。';"
   },
-  "ampMinVraag": "車は何アンペアから充電しますか？",
+  "ampMinVraag": "車の充電電流は最低何アンペアですか？",
   "autoTraagVerlies": "ゆっくり充電すると、車の充電器での損失が少し増えます。",
   "frTempoNoot": "Tempo：アプリはまだその日の色を知りません。毎日を青の日として計算します。赤の日は高い時間帯の料金がずっと高くなります。",
   "kiesEerstJaNee": "先に答えを選んでください。",
@@ -4927,7 +5050,7 @@
   "aannameChipWatt": "1枚あたり{watt}",
   "aannameChipsKlopt": "合っています",
   "aannameChipsHint": "タップすると設定で変更できます。",
-  "snelVragen": "今でも、後でもいい？",
+  "snelVragen": "今スタート？それとも後で？",
   "snelVragenUitleg": "別の時間にスタートしたときの太陽光の量です。",
   "snelGepland": "",
   "@snelGepland": {
@@ -4980,7 +5103,7 @@
     "x-dart": "String specialWaarom(bool avoid, String from, String to) => avoid\n      ? '今日の$from〜$toは電気を使わないように頼まれています。その時間には何も計画しません。'\n      : '今日の$from〜$toは電気が無料または特に安いと入力されています。できるだけその時間を選びます。';"
   },
   "prijsVanafKnop": "日付を決めて新しい料金",
-  "prijsVanafUitleg": "たとえば1月1日からの新しい契約です。その日までは今の料金で、その後は新しい料金で計算します。前の年に節約した分は古い料金のまま数えます。その年のその日より前に節約した分も、新しい料金で数えます。",
+  "prijsVanafUitleg": "たとえば1月1日からの新しい契約です。その日までは今の料金で、その後は新しい料金で計算します。前の年に節約した分は古い料金のまま数えます。ただし、その同じ年のその日より前に節約した分は、その日から新しい料金で数えます。",
   "prijsVanafDag": "開始日",
   "prijsVanafRegel": "",
   "@prijsVanafRegel": {
@@ -4991,31 +5114,31 @@
   "margeRand": "",
   "@margeRand": {
     "x-dart-only": true,
-    "x-dart-reason": "$min分離して計画します is not a simple parameter",
-    "x-dart": "String margeRand(int min) =>\n      'コースが収まるときは、安い時間帯の始まりと終わりから$min分離して計画します。メーターの時計は少しずれていることがあります。この$min分はアプリが独自に決めたものです。';"
+    "x-dart-reason": "$min分あけて計画します is not a simple parameter",
+    "x-dart": "String margeRand(int min) =>\n      'コースが収まるときは、安い時間帯の始まりと終わりから$min分あけて計画します。メーターの時計は少しずれていることがあります。この$min分はアプリが独自に決めたものです。';"
   },
   "margeRandPastNiet": "",
   "@margeRandPastNiet": {
     "x-dart-only": true,
-    "x-dart-reason": "$min分離すと is not a simple parameter",
-    "x-dart": "String margeRandPastNiet(int min) =>\n      '安い時間帯の始まりや終わりから$min分離すと、このコースは収まりません。そのため境目の近くになっています。この時刻を正確に守ってください。';"
+    "x-dart-reason": "$min分あけると is not a simple parameter",
+    "x-dart": "String margeRandPastNiet(int min) =>\n      '安い時間帯の始まりや終わりから$min分あけると、このコースは収まりません。そのため境目の近くになっています。この時刻を正確に守ってください。';"
   },
   "schaduwUitlegSeizoen": "太陽の前に木や家がありますか？パネルが何時頃まで、または何時頃から影になるかを選んでください。その時間は、太陽そのものではなく空からの光だけで計算します。アプリは、これを選んだ日を覚えておきます。ほかの月は太陽の位置が違うので、アプリが時刻を自動で計算し直します。葉を落とす木には、この計算は合いません。",
   "terugleverGrens": "パワコンが電力網へ送れる上限",
-  "terugleverGrensUitleg": "空欄＝上限なし。電力会社か施工業者がわかります。アプリは蓄電池の充電時刻にだけ使います。",
+  "terugleverGrensUitleg": "空欄＝上限なし。送配電会社か施工業者がわかります。アプリは蓄電池の充電時刻にだけ使います。",
   "accuLaadPas": "",
   "@accuLaadPas": {
     "x-dart-only": true,
     "x-dart-reason": "$tijd頃から始めてください is not a simple parameter",
-    "x-dart": "String accuLaadPas(String tijd) =>\n      \"今日は蓄電池の充電を$tijd頃から始めてください。そうすれば、太陽光が上限を超えたときにまだ空きがあります。開始時刻を設定できない蓄電池アプリもあります。\";"
+    "x-dart": "String accuLaadPas(String tijd) =>\n      \"今日は蓄電池の充電を$tijd頃から始めてください。そうすれば、太陽光の発電が売電の上限を超えたときにまだ空きがあります。開始時刻を設定できない蓄電池アプリもあります。\";"
   },
   "accuLaadPasMorgen": "",
   "@accuLaadPasMorgen": {
     "x-dart-only": true,
     "x-dart-reason": "$tijd頃から始めてください is not a simple parameter",
-    "x-dart": "String accuLaadPasMorgen(String tijd) =>\n      \"明日は蓄電池の充電を$tijd頃から始めてください。そうすれば、太陽光が上限を超えたときにまだ空きがあります。開始時刻を設定できない蓄電池アプリもあります。\";"
+    "x-dart": "String accuLaadPasMorgen(String tijd) =>\n      \"明日は蓄電池の充電を$tijd頃から始めてください。そうすれば、太陽光の発電が売電の上限を超えたときにまだ空きがあります。開始時刻を設定できない蓄電池アプリもあります。\";"
   },
-  "accuLaadPasWinst": "太陽が予報どおりなら、これで、系統への売電上限{watt}Wを超えて失われるはずの約{kwh}kWhの太陽光を残せます。",
+  "accuLaadPasWinst": "太陽が予報どおりなら、これで、電力網への売電上限{watt}Wを超えて失われるはずの約{kwh}kWhの太陽光を残せます。",
   "huisCameraUit": "SunMomentはまだカメラを使えません。スマートフォンの設定でカメラを許可してください。または、コードを貼り付けるか入力してください。",
   "allInNetzentgelt": "",
   "@allInNetzentgelt": {
@@ -5136,7 +5259,7 @@
   "@ogOnderweg": {
     "x-dart-only": true,
     "x-dart-reason": "$instellingen is not a simple parameter",
-    "x-dart": "String get ogOnderweg =>\n      \"移動中ですか？それなら「$instellingen → $grpPlaats」で今いる場所を選んでください。パネルの向きが今も合っているかも確かめてください。\";"
+    "x-dart": "String get ogOnderweg =>\n      \"移動中ですか？それなら「$instellingen → $grpPlaatsPanelen → $grpPlaats」で今いる場所を選んでください。パネルの向きが今も合っているかも確かめてください。\";"
   },
   "ogPerDag": "1日{kwh}kWh",
   "aannameOgVerbruik": "大きな家電を除いた1日の決まった使用量：{kwh}kWh。",
@@ -5144,7 +5267,7 @@
   "@aannameOgReserve": {
     "x-dart-only": true,
     "x-dart-reason": "call to percent",
-    "x-dart": "String aannameOgReserve(int pct) =>\n      \"バッテリーが使える部分の${percent(pct)}を下回ると、アプリはその日を「きびしい」とします。これは天気予報が外れたときのための予備です。\";"
+    "x-dart": "String aannameOgReserve(int pct) =>\n      \"バッテリーが使える部分の${percent(pct)}を下回ると、アプリはその日を「余裕がない」とします。これは天気予報が外れたときのための予備です。\";"
   },
   "aannameOgStart": "バッテリーがどれくらい充電されているかアプリが知らない場合は、使える部分が半分あるものとして計算します。",
   "aannameOgWeg": "留守のときは、1日{kwh}kWhで計算します。何も入れなければ、決まった使用量の4分の1です。",
@@ -5153,7 +5276,7 @@
   "gratisVoorJouProefAl": "太陽光パネルがなく、1日中同じ電気料金です。この場合、ロックを解除するものはなく、アプリはすべて無料のままです。パネル、安い時間帯、1時間ごとに変わる料金が加わっても、新しい無料体験は始まりません。以前の無料体験がそのまま適用されます。",
   "verhuisFoutTeGroot": "このファイルは大きすぎます。SunMomentのファイルはずっと小さいものです。前のスマートフォンで作ったファイルを選んでください。",
   "bronnenData": "地名：GeoNames（CC BY 4.0）。家電の消費電力の推移：REFIT、University of Strathclyde（CC BY 4.0）。地点ごとの日射の年間データ：PVGIS、© 欧州連合。アプリがこれらのデータを加工しています。",
-  "terugleverGrensUitlegPlan": "空欄＝上限なし。電力会社または施工業者が知っています。アプリは重い家電を、太陽光がその上限を超える時間帯になるべく入れます。",
+  "terugleverGrensUitlegPlan": "空欄＝上限なし。送配電会社または施工業者が知っています。アプリは消費電力の大きい家電を、太陽光の発電がその上限を超える時間帯になるべく入れます。",
   "eigenGrens": "契約の最大電力",
   "eigenGrensUitleg": "空欄＝上限なし。たとえば主ブレーカーや契約アンペア（契約電力）。プランの合計が上限を超えるとアプリが知らせます。アプリが自分で何かを動かすことはありません。kWでは：契約40Aはおよそ4kW、60Aはおよそ6kW。",
   "eigenGrensNotitie": "",
@@ -5191,9 +5314,9 @@
   "accuNetNiet": "明日は太陽光で蓄電池が満タンになります。今夜は電力網からの充電は不要です。推定のみ：アプリは蓄電池と連携しておらず、実際の残量を知らず、何も操作しません。",
   "accuNetLadenGemeten": "明日は太陽光で蓄電池が満タンになりません。今夜の安い時間帯（{van}〜{tot}）に充電しますか？約{lo}〜{hi}kWhで足ります。連携した蓄電池の今の残量からの推定です。アプリは何も操作しません。",
   "accuNetNietGemeten": "明日は太陽光で蓄電池が満タンになります。今夜は電力網からの充電は不要です。連携した蓄電池の今の残量からの推定です。アプリは何も操作しません。",
-  "accuZonderPanelen": "パネルがない場合、バッテリーは電力網からだけ充電されます。",
+  "accuZonderPanelen": "パネルがない場合、蓄電池は電力網からだけ充電されます。",
   "accuNetDynamisch": "電気料金が1時間ごとに変わる契約では、今夜電力網から蓄電池を充電するかの助言は出しません。固定の安い時間帯が必要です。",
-  "accuNetPct": "これはバッテリーの約{lo}〜{hi}%です。",
+  "accuNetPct": "これは蓄電池の約{lo}〜{hi}%です。",
   "accuNetPiek": "フルパワーではなく、その時間帯に分けてゆっくり充電してください。そうすれば充電で月間ピークが更新されません。",
   "accuNetGrens": "その時間帯に分けて、フル出力ではなくゆっくり充電しましょう。そうすれば、車や他の機器と合わせても自分の上限を超えにくくなります。",
   "eigenGrensIt": "イタリアでは多くの家庭が3kWで、メーターは少なくとも10%多く使えるため、約3.3kWです。",
@@ -5271,7 +5394,7 @@
   "@ogGeneratorNietNodig": {
     "x-dart-only": true,
     "x-dart-reason": "parameter isToday (bool)",
-    "x-dart": "String ogGeneratorNietNodig({required bool isToday}) =>\n      \"発電機：${isToday ? '今日' : '明日'}は不要です。太陽光だけで蓄電池が満充電になります。\";"
+    "x-dart": "String ogGeneratorNietNodig({required bool isToday}) =>\n      \"発電機：${isToday ? '今日' : '明日'}は不要です。太陽光だけでバッテリーが満充電になります。\";"
   },
   "ogWeerVoor": "天気は「{plaats}」のものです。別の場所にいるときは、設定で場所を選んでください。",
   "panelenMeerDan": "",
@@ -5281,7 +5404,7 @@
     "x-dart": "String panelenMeerDan(int max, String pad) =>\n      \"$max枚より多いですか？$max枚を選んでください。残りは「$pad」で2つ目の屋根面として追加できます。\";"
   },
   "aannamePanelenGeschat": "パネルの枚数は推定です。設定時にはまだ分からなかったためです。",
-  "accuStandHuisUitleg": "蓄電池またはインバータのアプリを見て、表示されている割合を入力してください。",
+  "accuStandHuisUitleg": "蓄電池またはパワコンのアプリを見て、表示されている割合を入力してください。",
   "allInZonderNettarief": "これに送配電会社の託送料金が加わります。アプリはそれも計算に入れています。",
   "frAchtUren": "",
   "@frAchtUren": {
@@ -5454,5 +5577,78 @@
   "koppelGarantieSunStrong": "SunStrongは、このインターフェースの利用は自己責任で、SunStrongは責任を負わないとしています。",
   "koppelGarantieHomevolt": "Tibberは、このような独自の連携について安定性、サポート、互換性を保証しないとしています。",
   "koppelGarantieOpenDtu": "OpenDTUは、このインターフェースの利用は自己責任で、変更されることがあるとしています。",
-  "liveOverGenoeg": "いま{kw}kW余っていて、これに足ります：{namen}。"
+  "vKoppelDruk": "機器は応答していますが、今はデータを出していません。起動中かもしれません。1分後にもう一度お試しください。",
+  "vKoppelCloudDruk": "",
+  "@vKoppelCloudDruk": {
+    "x-dart-only": true,
+    "x-dart-reason": "$merkのサーバーがアプリに待つよう求めています is not a simple parameter",
+    "x-dart": "String vKoppelCloudDruk(String merk) =>\n      \"$merkのサーバーがアプリに待つよう求めています。15分後にもう一度お試しください。\";"
+  },
+  "vKoppelCloudStoring": "",
+  "@vKoppelCloudStoring": {
+    "x-dart-only": true,
+    "x-dart-reason": "$merkのサーバーが今エラーを返しています is not a simple parameter",
+    "x-dart": "String vKoppelCloudStoring(String merk) =>\n      \"$merkのサーバーが今エラーを返しています。ご自身でできることはありません。あとでもう一度お試しください。\";"
+  },
+  "vKoppelKaartOnbekend": "機器の応答がアプリの知らない形式です。ここをタップして、もう一度テストしてください。",
+  "vKoppelEcoflowHoofd": "これはEcoFlowシステムのメインユニットではありません。メインユニットのIPアドレスを入力してください。",
+  "vKoppelFritzGeenMeter": "FRITZ!Boxは応答していますが、今はFRITZ!Smart Energy 250が見つかりません。電源が入っていて、FRITZ!Boxに登録されていますか？",
+  "vKoppelGeenVerseMeting": "機器は応答していますが、今は新しい測定値がありません。まだ測定しているか、機器のアプリで確認してください。",
+  "vWaakhondTeller": "",
+  "@vWaakhondTeller": {
+    "x-dart-only": true,
+    "x-dart-reason": "$van日中 is not a simple parameter",
+    "x-dart": "String vWaakhondTeller(int n, int van) =>\n      \"数えた日数：$van日中$n日。\";"
+  },
+  "vWaakhondHoog": "",
+  "@vWaakhondHoog": {
+    "x-dart-only": true,
+    "x-dart-reason": "call to percent",
+    "x-dart": "String vWaakhondHoog(int pct) =>\n      \"パネルの発電量はアプリの予想の約${percent(pct)}です。かなり多めです。パネルの枚数と1枚あたりの出力は合っていますか？\";"
+  },
+  "vWaakhondGrens": "電力網へ流せる量の上限が入力されています。晴れた日はこの上限でパネルの発電が抑えられることがあります。その場合、発電量が少なめでも正常です。",
+  "vCsvLeeg": "まだ記録に運転がありません。そのため、共有するものはまだありません。",
+  "liveOverGenoeg": "いま{kw}kW余っていて、これに足ります：{namen}。",
+  "klokVerzetOp": "",
+  "@klokVerzetOp": {
+    "x-dart-only": true,
+    "x-dart-reason": "$datumに時計が1時間変わります is not a simple parameter",
+    "x-dart": "String klokVerzetOp(String datum) =>\n      '$datumに時計が1時間変わります。その日にもう一度ここを見てください。時間が変わることがあります。';"
+  },
+  "meldTijdTip": "",
+  "@meldTijdTip": {
+    "x-dart-only": true,
+    "x-dart-reason": "$tijd頃にスタートしています is not a simple parameter",
+    "x-dart": "String meldTijdTip(String tijd) =>\n      '家電はたいてい$tijd頃にスタートしています。通知をその少し前にできます。';"
+  },
+  "meldTijdZet": "",
+  "@meldTijdZet": {
+    "x-dart-only": true,
+    "x-dart-reason": "$tijdにする is not a simple parameter",
+    "x-dart": "String meldTijdZet(String tijd) =>\n      '通知を$tijdにする';"
+  },
+  "nachtMeten": "電力メーターで計算する",
+  "nachtMetenUitleg": "寝るときと起きたときに、小数点以下までメーターを読んでください。その間は洗濯機や食器洗い機を動かさず、車も充電しないでください。数字が2つあるときは足してください。",
+  "nachtStandAvond": "寝るときの数字",
+  "nachtStandOchtend": "起きたときの数字",
+  "nachtUren": "間の時間数",
+  "nachtUitkomst": "",
+  "@nachtUitkomst": {
+    "x-dart-only": true,
+    "x-dart-reason": "$wattを使っています is not a simple parameter",
+    "x-dart": "String nachtUitkomst(String watt) =>\n      '家はそのとき約$wattを使っています。';"
+  },
+  "nachtKanNiet": "この数字は正しくないようです。メーターの数字と時間数をもう一度確認してください。",
+  "balkonOvernemen": "このセットを持っています",
+  "balkonOvernemenUitleg": "このセットの太陽光に合わせて、家電の時間を計画します。",
+  "maandMetJaar": "",
+  "@maandMetJaar": {
+    "x-dart-only": true,
+    "x-dart-reason": "$year年 is not a simple parameter",
+    "x-dart": "String maandMetJaar(int month, int year) =>\n      '$year年$month月';"
+  },
+  "perMaand": "月ごと",
+  "perMaandTelefoon": "このスマホで記録した運転です。",
+  "perMaandEerder": "これより古い運転は、何月だったかをアプリが覚えていません。「{sinds}」には含まれています。",
+  "eersteBeurt": "最初の運転：{maand}"
 }

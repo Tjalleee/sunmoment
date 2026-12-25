@@ -229,6 +229,15 @@ object FolderBackup {
     private fun write(context: Context, tree: Uri, name: String, text: String): String {
         if (!NAME.matches(name) && !BEFORE_IMPORT.matches(name)) return "failed"
         val files = list(context, tree) ?: return "access"
+        // A file made here that could not be filled goes again: an empty or
+        // half file would stand there as today's back-up.
+        var made: Uri? = null
+        fun dropMade() {
+            try {
+                made?.let { DocumentsContract.deleteDocument(context.contentResolver, it) }
+            } catch (_: Exception) {
+            }
+        }
         return try {
             val existing = files.firstOrNull { it.first == name }?.second
             val doc = if (existing != null) {
@@ -238,18 +247,24 @@ object FolderBackup {
                     tree, DocumentsContract.getTreeDocumentId(tree))
                 DocumentsContract.createDocument(
                     context.contentResolver, parent, "application/json", name,
-                ) ?: return "failed"
+                )?.also { made = it } ?: return "failed"
             }
             // "wt": the whole file is replaced.
             context.contentResolver.openOutputStream(doc, "wt")?.use {
                 it.write(text.toByteArray(Charsets.UTF_8))
-            } ?: return "failed"
+            } ?: run {
+                dropMade()
+                return "failed"
+            }
             "ok"
         } catch (_: SecurityException) {
+            dropMade()
             "access"
         } catch (_: java.io.FileNotFoundException) {
+            dropMade()
             "access"
         } catch (_: Exception) {
+            dropMade()
             "failed"
         }
     }

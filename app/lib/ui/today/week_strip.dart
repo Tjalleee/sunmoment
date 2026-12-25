@@ -235,8 +235,8 @@ class WeekStrip extends StatelessWidget {
     // words: one row per day instead.
     // R3-D (review 6, §3.11): from about 118% already (was 143%): the
     // words under the days stay readable instead of touching.
-    final rows = MediaQuery.textScalerOf(context).scale(14) >= 16.5;
-    Widget cell(DayOutlook d) {
+    final largeText = MediaQuery.textScalerOf(context).scale(14) >= 16.5;
+    Widget cell(DayOutlook d, bool rows) {
       final here = tab == 1 && d.index == 1;
       final child = rows
           ? _dayRow(context, d, d == bestMark, here, d == topMark, most)
@@ -308,15 +308,19 @@ class WeekStrip extends StatelessWidget {
                           coming.last.day.weekday),
                   style: theme.textTheme.bodyLarge),
             ),
-          if (rows)
-            for (final d in coming) cell(d)
-          else
-            Row(
-              crossAxisAlignment: CrossAxisAlignment.start,
-              children: [
-                for (final d in coming) Expanded(child: cell(d)),
-              ],
-            ),
+          // On a small phone a long word ("wisselend", "vaihtelevaa") was
+          // drawn at 7 or 8 points to fit its narrow tile: rows there too.
+          LayoutBuilder(
+            builder: (context, box) => largeText ||
+                    !_wordsFit(context, coming, box.maxWidth / coming.length)
+                ? Column(children: [for (final d in coming) cell(d, true)])
+                : Row(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: [
+                      for (final d in coming) Expanded(child: cell(d, false)),
+                    ],
+                  ),
+          ),
           // R3-D (review 6, §3.14): not in a week without one usable
           // day (today counts too): counts per week say nothing then.
           if (proposal != null &&
@@ -544,6 +548,32 @@ class WeekStrip extends StatelessWidget {
   TextStyle? _wordStyle(BuildContext context, DayOutlook d) =>
       Theme.of(context).textTheme.labelMedium;
 
+  /// What a tile takes off its column at the sides: 2 dp between the
+  /// tiles, its edge of 2 and its padding of 1 on both sides.
+  static const _tileSides = 2 * (2.0 + 2.0 + 1.0);
+
+  /// The smallest a tile's word may get before the days become rows.
+  static const _smallestWord = 10.5;
+
+  /// Whether every day's word fits a tile [column] wide without getting
+  /// smaller than [_smallestWord].
+  bool _wordsFit(
+      BuildContext context, List<DayOutlook> days, double column) {
+    for (final d in days) {
+      final style = asShown(
+          context,
+          DefaultTextStyle.of(context)
+              .style
+              .merge(_wordStyle(context, d)));
+      final size = wholeWordsFontSize(
+          S.dagKortTegel(d.verdict), style, column - _tileSides,
+          scaler: MediaQuery.textScalerOf(context),
+          direction: Directionality.of(context));
+      if ((size ?? 12) < _smallestWord) return false;
+    }
+    return true;
+  }
+
   Widget _semantics(BuildContext context, DayOutlook d, bool isBest,
       bool here, Widget child, {bool isTop = false}) {
     final picks = _picks(d);
@@ -584,7 +614,10 @@ class WeekStrip extends StatelessWidget {
           children: [
             // One word ("Tomorrow"): smaller rather than cut off, and
             // never against the tile's edge (UX review 3, idea 11).
-            Padding(
+            // The same height on every day: a shrunk "Morgen" pulled its
+            // sky and bar 2 dp above the others.
+            Container(
+              height: textScaler.scale(20),
               padding: const EdgeInsets.symmetric(horizontal: 2),
               child: FittedBox(
                 fit: BoxFit.scaleDown,
@@ -622,7 +655,10 @@ class WeekStrip extends StatelessWidget {
               // §3.11). Review 9 #6/#15 (R9B): no soft hyphens (Flutter
               // draws no hyphen there); a short word per language
               // ([Strings.dagKortTegel]).
-              child: S.dagKortTegel(d.verdict).contains(' ')
+              child: S.dagKortTegel(d.verdict).contains(' ') ||
+                      // Japanese on two lines; on one line "partly sunny"
+                      // shrank to 6 points.
+                      breaksAnywhere(S.dagKortTegel(d.verdict))
                   ? Padding(
                       padding: const EdgeInsets.symmetric(horizontal: 3),
                       child: Text(S.dagKortTegel(d.verdict),
@@ -631,7 +667,7 @@ class WeekStrip extends StatelessWidget {
                       textAlign: TextAlign.center,
                       style: _wordStyle(context, d)))
                   : Padding(
-                      padding: const EdgeInsets.symmetric(horizontal: 4),
+                      padding: EdgeInsets.zero,
                       child: Align(
                       alignment: Alignment.topCenter,
                       child: FittedBox(

@@ -14,6 +14,7 @@ import '../sync/sync.dart';
 import 'announce.dart' show announce, keepBarOf;
 import 'theme.dart' show kExpandCurve, kExpandDuration;
 import 'bar_action.dart';
+import 'modal_motion.dart' show FoldInView;
 
 /// One run that counted: the day, the appliance and its kWh, and how to
 /// take it out of the totals and put it back exactly as it was.
@@ -192,7 +193,9 @@ class CountedList extends StatelessWidget {
           ? const SizedBox(width: double.infinity)
           : Padding(
       padding: const EdgeInsets.only(bottom: 12),
-      child: ExpansionTile(
+      child: FoldInView(
+              builder: (opened) => ExpansionTile(
+                onExpansionChanged: opened,
         // A PageStorageKey: the list keeps open or closed when the last
         // run goes and "Ongedaan maken" brings it back.
         key: PageStorageKey<String>(keyName),
@@ -246,7 +249,7 @@ class CountedList extends StatelessWidget {
             ),
           ),
         ],
-      ),
+      )),
     ),
     );
   }

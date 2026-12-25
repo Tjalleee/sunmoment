@@ -275,7 +275,7 @@ void main() {
       final text =
           await _today(t, _utrecht(), DateTime(2026, 11, 18, 10), _grey);
       expect(text, contains(no));
-      expect(text, contains('Moet het vandaag? 11:00–13:00.'));
+      expect(text, contains('Moet het vandaag? 11:00\u2060–\u206013:00.'));
       expect(text, isNot(contains('goedkoop:')));
     });
 

@@ -4,6 +4,7 @@ import 'package:shared_preferences/shared_preferences.dart';
 
 import '../core/dk_grid.dart';
 import '../core/place_clock.dart';
+import '../feedback/error_log.dart';
 import 'day_prices.dart';
 import 'settings.dart';
 import 'tibber_prices.dart' show tibberActive;
@@ -130,8 +131,20 @@ class DkGridStore {
     final c = netLogged(
         priceHttpClient(), NetService.gridTariff, NetSent.gridCompany);
     // P032-3: only a value that looks like a content validator.
+    // And only next to a copy that reads: "not changed" is no answer to a
+    // damaged one.
     final tag = kept?['etag'];
-    final sentTag = same && tag is String ? contentValidator(tag) : null;
+    final sentTag =
+        same && tag is String && copy() != null ? contentValidator(tag) : null;
+    // A full phone cannot keep the file; the tariff is used all the same.
+    Future<void> keep(Map<Object?, Object?> file) async {
+      try {
+        await write(jsonEncode(file));
+      } catch (e) {
+        await logError('keep.dkgrid', e, typeOnly: true);
+      }
+    }
+
     try {
       final res = await getWithTimeout(c, Uri.parse(url),
           headers: {
@@ -143,7 +156,7 @@ class DkGridStore {
         // Checked now: the next ask waits [refreshFor]'s maxAge again
         // (without this, every open asked once the last change was 12
         // hours old).
-        await write(jsonEncode({...kept, 'at': utcNow().toIso8601String()}));
+        await keep({...kept, 'at': utcNow().toIso8601String()});
         _failed = null;
         return copy();
       }
@@ -159,12 +172,12 @@ class DkGridStore {
         return same ? copy() : null;
       }
       _failed = null;
-      await write(jsonEncode({
+      await keep({
         'url': url,
         'body': body,
         'etag': ?res.headers['etag'],
         'at': utcNow().toIso8601String(),
-      }));
+      });
       return t;
     } catch (_) {
       failed();

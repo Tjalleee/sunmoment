@@ -8,6 +8,7 @@ import 'package:flutter/services.dart';
 
 import '../l10n/strings.dart';
 import 'latin_digits.dart';
+import 'while_typing.dart';
 
 /// [v] with at most two decimals and no zeros at the end: "350", "3,6",
 /// "0,25" (the user's own numbers, to the watt).
@@ -81,6 +82,10 @@ class _DetailNumberFieldState extends State<DetailNumberField> {
     _sent = widget.value;
   }
 
+  /// Under the minimum: perhaps still being typed ([WhileTyping]).
+  bool get _tooSmall =>
+      (DetailNumberField.parse(_ctrl.text) ?? widget.min) < widget.min;
+
   bool _outside(String t) {
     if (t.trim().isEmpty) return false;
     final v = DetailNumberField.parse(t);
@@ -139,7 +144,8 @@ class _DetailNumberFieldState extends State<DetailNumberField> {
         );
       });
 
-  Widget _field(BuildContext context, bool labelAbove) => TextField(
+  Widget _field(BuildContext context, bool labelAbove) => WhileTyping(
+      builder: (context, typing) => TextField(
         controller: _ctrl,
         keyboardType:
             TextInputType.numberWithOptions(decimal: !widget.whole),
@@ -158,22 +164,21 @@ class _DetailNumberFieldState extends State<DetailNumberField> {
               ? null
               : Text(widget.label, maxLines: 3, softWrap: true),
           helperText: widget.helper,
-          helperMaxLines: 12,
           suffixText: widget.suffix,
-          errorText: _out
+          errorText: _out && !(typing && _tooSmall)
               ? S.detailBereik(DetailNumberField.boundText(widget.min),
                   DetailNumberField.boundText(widget.max), widget.suffix)
               : null,
-          errorMaxLines: 3,
         ),
         onChanged: (t) {
           final out = _outside(t);
-          if (out != _out) setState(() => _out = out);
+          // Also from too little to too much: that is said at once.
+          if (out || _out) setState(() => _out = out);
           if (t.trim().isEmpty || out) {
             widget.onChanged(_sent = null);
             return;
           }
           widget.onChanged(_sent = DetailNumberField.parse(t));
         },
-      );
+      ));
 }

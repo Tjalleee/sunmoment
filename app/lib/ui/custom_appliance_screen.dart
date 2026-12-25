@@ -1,6 +1,7 @@
 import 'dart:convert';
 
 import 'package:flutter/material.dart';
+import 'package:material_symbols_icons/symbols.dart';
 
 import '../config.dart' show customHeavyMinutesEnabled, newLookEnabled;
 import '../core/day_plan.dart' show TimerKind;
@@ -8,6 +9,7 @@ import '../data/settings.dart';
 import '../l10n/strings.dart';
 import 'setup_fields.dart';
 import 'theme.dart';
+import 'whole_words.dart';
 import 'content_width.dart';
 import 'adaptive.dart';
 import 'app_icon.dart';
@@ -38,6 +40,12 @@ class _CustomApplianceScreenState extends State<CustomApplianceScreen> {
   /// Ready-made examples ([customApplianceExamples]).
   List<(String, CustomAppliance)> get _examples =>
       customApplianceExamples(_a.id);
+
+  /// The user wrote a name: not empty, and not an example's.
+  bool get _nameTyped {
+    final n = CustomAppliance.cleanName(_name.text);
+    return n.isNotEmpty && !_examples.any((e) => e.$2.name == n);
+  }
 
   bool get _valid => CustomAppliance.cleanName(_name.text).isNotEmpty;
 
@@ -130,10 +138,14 @@ class _CustomApplianceScreenState extends State<CustomApplianceScreen> {
               children: [
                 for (final (label, example) in _examples)
                   ActionChip(
+                    avatar: ExcludeSemantics(
+                        child: AppIcon(exampleIcon(label), size: 18)),
                     label: ChipText(label),
                     onPressed: () => setState(() {
                       _a = example;
-                      _name.text = example.name;
+                      // An own name ("Fiets van Sam") stays; the example
+                      // gives the watts and hours.
+                      if (!_nameTyped) _name.text = example.name;
                     }),
                   ),
               ],
@@ -152,7 +164,15 @@ class _CustomApplianceScreenState extends State<CustomApplianceScreen> {
             // it does not keep covering the watts and hours below.
             onTapOutside: (_) => FocusScope.of(context).unfocus(),
             decoration: InputDecoration(
-              hintText: S.eigenNaamHint,
+              // In whole words: cut with large letters, an example says
+              // nothing.
+              hint: WholeWords(
+                  child: Text(S.eigenNaamHint,
+                      style: Theme.of(context).textTheme.bodyLarge?.copyWith(
+                          color: Theme.of(context)
+                              .colorScheme
+                              .onSurfaceVariant))),
+              maintainHintSize: false,
             ),
             onChanged: (_) => setState(() {}),
           ),
@@ -285,6 +305,10 @@ class _CustomApplianceScreenState extends State<CustomApplianceScreen> {
           const SizedBox(height: 4),
           Text(S.brandveilig, style: small),
           const SizedBox(height: 12),
+          // London Fire Brigade's charging advice.
+          Text(S.accuVeilig,
+              key: const ValueKey('eigen_accu_veilig'), style: small),
+          const SizedBox(height: 12),
           Text(S.eigenNietVoor, style: small),
           // Removing: apart from saving, in the colour of a loss.
           if (!widget.isNew) ...[
@@ -371,10 +395,6 @@ List<(String, CustomAppliance)> customApplianceExamples(String id) => [
               maxAheadHours: 24,
               mayRunAway: true),
         ),
-        // Fixer 15 (review 41): the bread maker (700 W, 3 h) and the airco
-        // (1,000 W, 4 h) had no source and both heat or cool in bursts,
-        // so watts times the whole run counted far too much. Removed, as
-        // internal notes advised.
         (
           // Compressor dehumidifier: 150 W (10-12 l), 220 W (20 l), 270 W
           // (25 l) as the most to look for; laundry mode stops after six
@@ -391,4 +411,97 @@ List<(String, CustomAppliance)> customApplianceExamples(String id) => [
               // "Nee" it fell out of the plan of a home nobody is in.
               mayRunAway: true),
         ),
+        (
+          // 0.35 kWh for a 750 g loaf (Krups KX7000 manual); 0.3246 kWh in
+          // 3.5 h measured with a meter (sustainablecommunitiessa.org.au).
+          // It heats in bursts: 100 W is the average, not the rating.
+          // The timer counts to the end, up to 13 h (Panasonic SD-YD250).
+          S.voorbeeldBroodbakmachine,
+          CustomAppliance(
+              id: id,
+              name: S.voorbeeldBroodbakmachine,
+              watt: 100,
+              minutes: 210,
+              heavyAtStart: false,
+              timerKind: TimerKind.readyIn,
+              timerStepMinutes: 30,
+              mayRunAway: false),
+        ),
+        (
+          // 1.17 kWh in 8 h measured with a meter
+          // (https://rvelectricity.substack.com/p/slow-cooker-energy-usage).
+          S.voorbeeldSlowcooker,
+          CustomAppliance(
+              id: id,
+              name: S.voorbeeldSlowcooker,
+              watt: 150,
+              minutes: 480,
+              heavyAtStart: false,
+              mayRunAway: false),
+        ),
+        (
+          // Rated input 930 to 950 W (De'Longhi PACAN112 and PACEL98).
+          // It can use less when the room is cool, never more. 4 hours is
+          // an own choice: a warm afternoon.
+          S.voorbeeldAirco,
+          CustomAppliance(
+              id: id,
+              name: S.voorbeeldAirco,
+              watt: 950,
+              minutes: 240,
+              heavyAtStart: false,
+              mayRunAway: false),
+        ),
+        (
+          // EU label, washing and drying together at the rated load, eight
+          // models: 2.06 to 3.64 kWh, the middle 3.06 kWh in about 7:35 h
+          // (EPREL 1875622, 1304892, 1538300, 1564956, 1647497, 333467).
+          S.voorbeeldWasDroog,
+          CustomAppliance(
+              id: id,
+              name: S.voorbeeldWasDroog,
+              watt: 400,
+              minutes: 450,
+              heavyAtStart: false,
+              mayRunAway: false),
+        ),
+        (
+          // 275 Wh battery full in about 5 h (Xiaomi Electric Scooter 4,
+          // https://www.mi.com/global/product/xiaomi-electric-scooter-4/specs/).
+          S.voorbeeldStep,
+          CustomAppliance(
+              id: id,
+              name: S.voorbeeldStep,
+              watt: 50,
+              minutes: 330,
+              heavyAtStart: false,
+              mayRunAway: false),
+        ),
+        (
+          // 3.6 kWh from the socket for a full 3.5 kWh battery with a 650 W
+          // charger (TVS iQube,
+          // https://www.tvsmotor.com/electric-scooters/tvs-iqube/faq).
+          S.voorbeeldScooter,
+          CustomAppliance(
+              id: id,
+              name: S.voorbeeldScooter,
+              watt: 650,
+              minutes: 330,
+              heavyAtStart: false,
+              mayRunAway: false),
+        ),
       ];
+
+/// The icon of the example named [label], next to its name on the chip.
+IconData exampleIcon(String label) => {
+      S.voorbeeldEbike: Symbols.electric_bike,
+      S.voorbeeldZwembadpomp: Symbols.pool,
+      S.voorbeeldOntvochtiger: Symbols.humidity_percentage,
+      S.voorbeeldBroodbakmachine: Symbols.bakery_dining,
+      S.voorbeeldSlowcooker: Symbols.skillet,
+      S.voorbeeldAirco: Symbols.mode_cool,
+      S.voorbeeldWasDroog: Symbols.local_laundry_service,
+      S.voorbeeldStep: Symbols.electric_scooter,
+      S.voorbeeldScooter: Symbols.electric_moped,
+    }[label] ??
+    Symbols.power;

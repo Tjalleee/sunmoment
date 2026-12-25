@@ -20,6 +20,7 @@ import 'pv_model.dart';
 import 'pv_system.dart';
 import 'plan_context.dart';
 import 'quiet_hours.dart' show QuietHours;
+import 'sun_hours.dart' show sunShareOfDay;
 import 'tariff.dart' show SpecialWindow;
 import 'week_ahead.dart';
 
@@ -284,6 +285,7 @@ DayInputs _planDay(
       // The yardstick without calibration (as [PvSystem.ratedAcKw]).
       labelCapacityKw:
           clearSkyPeakKw(pv.withCalibration(1.0), steps, s.lat, s.lon),
+      sunShare: sunShareOfDay(steps, s.lat, s.lon),
       honest: honestSunPlan(s),
       shareCaps: context.sunShares,
       afterSun: s.offGrid == null,

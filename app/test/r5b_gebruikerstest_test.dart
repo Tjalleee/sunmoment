@@ -232,10 +232,10 @@ void main() {
   });
 
   test('a postcode is recognised, a town is not', () {
-    for (final t in ['3701', '3701 AB', ' 10115', '1234ab']) {
+    for (final t in ['3701', '3701 AB', ' 10115', '1234ab', 'SW1A']) {
       expect(looksLikePostcode(t), isTrue, reason: t);
     }
-    for (final t in ['Zeist', "'s-Hertogenbosch", 'SW1A', '']) {
+    for (final t in ['Zeist', "'s-Hertogenbosch", '']) {
       expect(looksLikePostcode(t), isFalse, reason: t);
     }
   });
