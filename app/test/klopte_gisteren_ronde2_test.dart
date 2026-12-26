@@ -88,6 +88,11 @@ Future<String> _enter(WidgetTester t, Settings s, YieldLog log,
   await _settle(t);
   await t.enterText(find.byType(TextField), kwh);
   await t.tap(find.text(S.opslaan));
+  await t.pump();
+  // Far from what was expected: asked once first.
+  if (find.byKey(const ValueKey('opbrengst_klopt')).evaluate().isNotEmpty) {
+    await t.tap(find.text(S.opslaan));
+  }
   await _settle(t);
   final bar = t.widget<SnackBar>(find.byType(SnackBar));
   return (bar.content as Text).data!;

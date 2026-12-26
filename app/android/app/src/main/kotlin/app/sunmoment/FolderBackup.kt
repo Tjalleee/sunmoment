@@ -238,6 +238,20 @@ object FolderBackup {
             } catch (_: Exception) {
             }
         }
+        // A second copy on one day replaces that day's file. "wt" empties it
+        // first: when the new text then does not fit (a full phone), the
+        // earlier one is put back, or the good copy would be gone.
+        val before = read(context, tree, name)
+        fun putBack() {
+            if (before == null) return
+            try {
+                val id = files.firstOrNull { it.first == name }?.second ?: return
+                context.contentResolver.openOutputStream(
+                    DocumentsContract.buildDocumentUriUsingTree(tree, id), "wt",
+                )?.use { it.write(before.toByteArray(Charsets.UTF_8)) }
+            } catch (_: Exception) {
+            }
+        }
         return try {
             val existing = files.firstOrNull { it.first == name }?.second
             val doc = if (existing != null) {
@@ -265,6 +279,7 @@ object FolderBackup {
             "access"
         } catch (_: Exception) {
             dropMade()
+            putBack()
             "failed"
         }
     }

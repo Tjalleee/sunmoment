@@ -7,7 +7,7 @@ import '../data/auto_backup.dart' show AutoBackup;
 import '../data/settings.dart';
 import '../feedback/error_log.dart';
 import 'notifications.dart';
-import 'nudge_log.dart' show AheadLog, NudgeLog;
+import 'nudge_log.dart' show AheadLog, NudgeLog, messagesWereBlocked;
 import 'scheduler/pipeline.dart';
 import 'scheduler/common.dart' show hourlyOffered;
 import 'scheduler/message_policy.dart' show dayMessageRecords;
@@ -116,6 +116,7 @@ Future<void> replanFromApp(Settings? s) async {
   // once Today had its data, so a run that got there first still saw
   // untapped messages and left the messages quiet, now with the app open.
   final wasNear = await _noteOpened();
+  final allowedAgain = await _allowedAgain();
   try {
     await Notifications.clearExpired();
     // M9 (verbeteringen ronde 3): a message on record that the phone no
@@ -123,13 +124,14 @@ Future<void> replanFromApp(Settings? s) async {
     // within the hour. The ten minutes below still hold, so a run that
     // cannot plan it (offline) is not repeated on every resume.
     if (!wasNear &&
+        !allowedAgain &&
         await pipelineRanRecently(s) &&
         !await Notifications.plannedButGone(dayRecords: dayMessageRecords)) {
       return;
     }
     // Offline, a failing API or tomorrow's prices not in yet: the run
     // does not count as through, but is not tried again on every resume.
-    if (await pipelineTriedRecently(s)) return;
+    if (!allowedAgain && await pipelineTriedRecently(s)) return;
     await markPipelineTried(s);
     // Update 1 (u1msg): planning the messages does not hang on the
     // background tasks: a failing registration is logged on its own.
@@ -143,6 +145,15 @@ Future<void> replanFromApp(Settings? s) async {
     await logError('fg.pipeline', e);
   }
 }
+
+/// Whether the phone lets SunMoment show messages again, while the last plan
+/// was made with them blocked: back from the phone's settings. iOS held
+/// none of that plan's messages, so waiting for the next hour could mean no
+/// message at all.
+Future<bool> _allowedAgain() async =>
+    await messagesWereBlocked() &&
+    await Notifications.areEnabled() != false &&
+    await Notifications.isMorningChannelOn() != false;
 
 /// Notes that the app is open ([NudgeLog.opened]). First whether the
 /// messages were quiet by themselves, for Today's card about it. True

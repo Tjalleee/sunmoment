@@ -20,7 +20,8 @@ const kRecordMinStoredDays = 14;
 const kRecordMargin = 1.02;
 
 /// A record day: today beats every stored day since [since], the oldest
-/// day in the log. [sinceStart]: the log goes back to the first day of
+/// day in the log without a stretch the app was not used
+/// ([unseenStretch]). [sinceStart]: the log goes back to the first day of
 /// use (then "sinds je begon"; else "sinds [since]", for example after a
 /// new roof cleared the log, or after 400 days).
 class RecordDay {
@@ -57,6 +58,7 @@ RecordDay? recordDay(
   }
   final todayKey = isoDay(today);
   DateTime? oldest;
+  final days = <DateTime>[];
   var best = 0.0;
   var stored = 0;
   for (final e in log.expected.entries) {
@@ -64,13 +66,27 @@ RecordDay? recordDay(
     final d = DateTime.tryParse(e.key);
     if (d == null) continue;
     stored++;
+    days.add(d);
     if (e.value > best) best = e.value;
     if (oldest == null || d.isBefore(oldest)) oldest = d;
   }
   if (oldest == null || stored < kRecordMinStoredDays) return null;
   if (todayKwh <= best * kRecordMargin) return null;
+  // Weeks the app was not used may have had a sunnier day: the claim goes
+  // back to the day it was used again.
+  days.sort((a, b) => b.compareTo(a));
+  final seen = <DateTime>[];
+  var next = today;
+  for (final d in days) {
+    if (unseenStretch([d], next)) break;
+    seen.add(d);
+    next = d;
+  }
+  if (seen.length < kRecordMinStoredDays) return null;
+  final since = seen.last;
   final start = startedOn;
-  final sinceStart = start != null &&
+  final sinceStart = since == oldest &&
+      start != null &&
       ageOf(oldest) >= ageOf(DateTime(start.year, start.month, start.day)) - 1;
-  return RecordDay(oldest, sinceStart: sinceStart);
+  return RecordDay(since, sinceStart: sinceStart);
 }

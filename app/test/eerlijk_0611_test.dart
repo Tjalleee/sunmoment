@@ -356,7 +356,8 @@ void main() {
       expect(p.tooLittleSun, isTrue);
       expect(p.windowStartUtc, isNull);
       expect(p.runs, isEmpty);
-      expect(p.verdict, DayVerdict.weinigZon);
+      // The label is the sky's; the line under it is about the panels.
+      expect(p.sky, DayVerdict.wisselend);
       // No "best chance" for it either.
       final o = dayOutlook(
           day: DateTime(2026, 3, 15),

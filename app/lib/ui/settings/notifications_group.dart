@@ -7,6 +7,7 @@ import 'dart:async';
 
 import 'package:flutter/material.dart';
 
+import '../announce.dart' show barTime;
 import '../../background/scheduler.dart'
     show
         cheapNowOn,
@@ -17,6 +18,7 @@ import '../../background/scheduler.dart'
         quietKeepsNightFree;
 import '../../config.dart' show priceAlertEnabled, weekMessageEnabled;
 import '../../core/nudge_budget.dart';
+import '../../core/price_advice.dart' show allInCurrencies;
 import '../../core/place_clock.dart';
 import '../../core/price_plan.dart' show priceTimeMatters;
 import '../../core/usual_start.dart';
@@ -26,6 +28,7 @@ import '../../data/sun_log.dart' show SunLog;
 import '../../data/tibber_prices.dart' show tibberActive;
 import '../../l10n/strings.dart';
 import '../info_screens.dart';
+import '../safe_start_card.dart' show settingsPath;
 import '../setup_fields.dart';
 import '../test_message.dart';
 import '../today/messages_off_line.dart'
@@ -33,6 +36,7 @@ import '../today/messages_off_line.dart'
 import '../today/ask_cards.dart' show notifyAnswered;
 import 'settings_group.dart';
 import '../whole_words.dart';
+import '../theme.dart' show startEdgeLink;
 import '../icon_scale.dart';
 import '../app_icon.dart';
 import '../choice_mark.dart';
@@ -131,6 +135,17 @@ class NotificationsGroup extends SettingsGroup {
                   color: Theme.of(context).colorScheme.onSurfaceVariant),
               child: Text(S.meldingenVolledig),
             ),
+            // The way to it: the same button as Today's line after the
+            // trial.
+            Align(
+              alignment: AlignmentDirectional.centerStart,
+              child: TextButton(
+                key: const ValueKey('meldingen_volledig_open'),
+                style: startEdgeLink(),
+                onPressed: host.openFullGroup,
+                child: Text(S.volledigTitel),
+              ),
+            ),
             const SizedBox(height: 4),
           ],
           // Kernflow B4 (§4): with panels one switch and one question,
@@ -180,6 +195,8 @@ class NotificationsGroup extends SettingsGroup {
           ),
           if (morningOn && s.notifyWhen != NotifyWhen.moment)
           ListTile(
+            // Each its own row: one that goes is not taken for the other.
+            key: const ValueKey('rij_tijd_ochtend'),
             contentPadding: EdgeInsets.zero,
             leading: const AppIcon(Icons.schedule),
             title: WholeWordsText(S.tijdOchtendmelding),
@@ -216,6 +233,7 @@ class NotificationsGroup extends SettingsGroup {
           // time too, also with only the morning message on.
           if (eveningOn || (!silent && offGridWarns(s)))
             ListTile(
+              key: const ValueKey('rij_tijd_avond'),
               contentPadding: EdgeInsets.zero,
               leading: const AppIcon(Icons.schedule),
               title: WholeWordsText(S.tijdAvondmelding),
@@ -239,8 +257,8 @@ class NotificationsGroup extends SettingsGroup {
                       // ignore: use_build_context_synchronously
                       ScaffoldMessenger.of(context),
                       SnackBar(
-                          content: Text(S.avondVroegst(settingsClock(
-                              Settings.eveningEarliestHour, 0)))));
+            duration: barTime(S.avondVroegst(settingsClock( Settings.eveningEarliestHour, 0))),
+            content: Text(S.avondVroegst(settingsClock( Settings.eveningEarliestHour, 0)))));
                 }
                 setState(() {
                   s.eveningHour =
@@ -531,9 +549,11 @@ class NotificationsGroup extends SettingsGroup {
           padding: const EdgeInsets.only(bottom: 8),
           // P062-1: the language's own full stop and space (Japanese:
           // 。 and none), not a Latin '. '.
+          // A limit of one's own exists only where the app has the field
+          // for the own price ([allInCurrencies]); there the field's name.
           child: Text(
-              '${S.prijsMeldingNegatief}${S.zinPunt}${S.zinTussen}'
-              '${S.prijsMeldingEigenPrijs}',
+              '${S.prijsMeldingNegatief}${S.zinPunt}'
+              '${allInCurrencies.contains(cur) ? '${S.zinTussen}${S.prijsMeldingEigenPrijs} (${settingsPath(S.stroomEnPrijs, S.allInTitel)})' : ''}',
               style: Theme.of(context).textTheme.bodySmall),
         ),
     ];
@@ -563,17 +583,44 @@ class NotificationsGroup extends SettingsGroup {
         title: WholeWordsText(title, maxWidth: dialogTitleWidth(context)),
         children: [
           for (final t in options)
-            ListTile(
+            _StartInView(
+              when: t == current,
+              child: ListTile(
               key: ValueKey('${keyPrefix}_${t.hour}_${t.minute}'),
               title: Text(settingsClock(t.hour, t.minute)),
               trailing: t == current ? const AppIcon(Icons.check) : null,
               selected: t == current,
               onTap: () => Navigator.pop(context, t),
-            ),
+            )),
         ],
       ),
     );
   }
+}
+
+/// A row of a long list in a window: the chosen one ([when]) is in view
+/// from the first frame, not somewhere under the edge.
+class _StartInView extends StatefulWidget {
+  final bool when;
+  final Widget child;
+  const _StartInView({required this.when, required this.child});
+
+  @override
+  State<_StartInView> createState() => _StartInViewState();
+}
+
+class _StartInViewState extends State<_StartInView> {
+  @override
+  void initState() {
+    super.initState();
+    if (!widget.when) return;
+    WidgetsBinding.instance.addPostFrameCallback((_) {
+      if (mounted) Scrollable.ensureVisible(context, alignment: 0.5);
+    });
+  }
+
+  @override
+  Widget build(BuildContext context) => widget.child;
 }
 
 /// The times the morning message can be set to (review 4, nr. 25, r4-a2):

@@ -53,6 +53,15 @@ def strip_keys(app):
             f.write(text)
 
 
+# The brands the app finds by the name they announce in the home wifi.
+SERVICES = [
+    "_shelly._tcp", "_energydongle._tcp", "_chargee_p1._tcp",
+    "_ecoflow._tcp", "_esphomelib._tcp", "_everhome._tcp",
+    "_home-assistant._tcp", "_iometer._tcp", "_nrgkick._tcp",
+    "_openevse._tcp", "_stromleser._tcp", "_wattwaechter._tcp",
+]
+
+
 class ShopBuild(unittest.TestCase):
     def test_the_real_files_follow_the_switch(self):
         # K9: lib/config.dart kDeviceLinkForAll decides (off: no keys).
@@ -70,8 +79,7 @@ class ShopBuild(unittest.TestCase):
         self.assertEqual(set(data["translations"]), set(k.langs(k.APP)))
         self.assertEqual(data["usage_description"], data["translations"]["en"])
         self.assertEqual(data["bonjour_services"],
-                         ["_shelly._tcp", "_energydongle._tcp",
-                          "_chargee_p1._tcp"])
+                         SERVICES)
 
     def test_the_switch_is_read_from_config_dart(self):
         tmp = tempfile.mkdtemp()
@@ -117,8 +125,7 @@ class Apply(unittest.TestCase):
             plist = plistlib.load(f)
         self.assertEqual(plist[k.KEY], k.load(self.app)["usage_description"])
         self.assertEqual(plist[k.BONJOUR],
-                         ["_shelly._tcp", "_energydongle._tcp",
-                          "_chargee_p1._tcp"])
+                         SERVICES)
         # The keys that were there stay.
         self.assertIn("NSCameraUsageDescription", plist)
         self.assertIn("UIApplicationSceneManifest", plist)

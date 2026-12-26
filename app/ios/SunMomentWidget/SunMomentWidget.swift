@@ -53,6 +53,11 @@ struct WidgetContent {
   /// What VoiceOver says before the "+2" of runs that did not fit.
   var moreRuns = ""
 
+  /// The day a tap opens in the app, as the Android widget (QuickTileText.kt):
+  /// the day shown, or without a plan the day the app picks itself.
+  var action = "beste"
+  var tapURL: URL? { URL(string: "sunmoment://\(action)") }
+
   /// "Wasmachine: Aangezet" for a ticked row; nil for a row with a time.
   func spoken(_ run: (name: String, time: String)) -> String? {
     let mark = run.time == "✓" ? markDone : run.time == "–" ? markSkipped : ""
@@ -74,6 +79,7 @@ struct WidgetContent {
         (onDay ? get("zn_\(day)_\(key)_on_day") : nil) ?? get("zn_\(day)_\(key)")
       }
       var c = WidgetContent()
+      c.action = onDay ? "vandaag" : "morgen"
       if let head = pick("head") {
         c.label = pick("label") ?? ""
         c.head = head
@@ -202,6 +208,17 @@ struct WidgetContent {
 struct SunEntry: TimelineEntry {
   let date: Date
   let content: WidgetContent
+
+  /// For a Smart Stack: a day with something left to start goes above a
+  /// day with only a window, and that above no plan, an old plan or a grey
+  /// day, so the stack turns to this widget when there is something to do.
+  var relevance: TimelineEntryRelevance? {
+    if content.message != nil || content.old || content.isTitleDay {
+      return TimelineEntryRelevance(score: 0)
+    }
+    let open = content.runs.contains { $0.time != "✓" && $0.time != "–" }
+    return TimelineEntryRelevance(score: open ? 2 : 1)
+  }
 }
 
 struct Provider: TimelineProvider {
@@ -452,6 +469,14 @@ struct SunMomentWidgetView: View {
     return false
   }
 
+  /// The one line above the clock on the Lock Screen (iOS 16+).
+  private var inlineLine: Bool {
+    if #available(iOS 16.0, *) {
+      return family == .accessoryInline
+    }
+    return false
+  }
+
   /// As on Android: "light" or "dark" chosen in the app wins; else the
   /// phone's own.
   private var dark: Bool {
@@ -474,11 +499,25 @@ struct SunMomentWidgetView: View {
 
   @ViewBuilder
   private var widgetBody: some View {
-    if lockScreen {
-      lockView.lockBackground()
-    } else {
-      homeView
+    Group {
+      if inlineLine {
+        inlineView.lockBackground()
+      } else if lockScreen {
+        lockView.lockBackground()
+      } else {
+        homeView
+      }
     }
+    // A tap opens the day shown (AppDelegate.swift, dayAction).
+    .widgetURL(entry.content.tapURL)
+  }
+
+  /// "Wasmachine · start 10:30" next to the date. An old plan says its
+  /// age instead of a time that may be wrong: there is no room for both.
+  private var inlineView: some View {
+    let c = entry.content
+    let line = c.message ?? (c.old && !c.updated.isEmpty ? c.updated : c.lockLine)
+    return Text(line.isEmpty ? "SunMoment" : line)
   }
 
   /// "Vandaag zonnig" over "Wasmachine · start 10:30", in the Lock
@@ -644,11 +683,13 @@ private struct BackgroundReader: View {
 
 @main
 struct SunMomentWidget: Widget {
-  /// The Home Screen sizes, and from iOS 16 the Lock Screen line.
+  /// The Home Screen sizes, and from iOS 16 the Lock Screen: the block
+  /// under the clock and the line above it.
   private static var families: [WidgetFamily] {
     var f: [WidgetFamily] = [.systemSmall, .systemMedium, .systemLarge]
     if #available(iOS 16.0, *) {
       f.append(.accessoryRectangular)
+      f.append(.accessoryInline)
     }
     return f
   }

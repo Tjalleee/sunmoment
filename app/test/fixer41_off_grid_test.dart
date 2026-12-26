@@ -119,7 +119,7 @@ void main() {
           of: find.byKey(const ValueKey('offgrid_waarschuw')),
           matching: find.byType(ListTile)));
       expect(tile.enabled, isFalse);
-      expect(find.text(S.meldingenVolledig), findsOneWidget);
+      expect(find.textContaining(S.meldingenVolledig), findsOneWidget);
     });
   });
 }

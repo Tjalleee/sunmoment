@@ -22,6 +22,15 @@
 // total for them, and a second clamp may sit on the other leg of the house
 // (120/240 V) or on the panels: only the owner knows. So the app reads
 // channel 0, and adds them all up only when asked ([kShellyAllChannels]).
+// 25 December 2026: the first generation, Shelly EM and Shelly 3EM, which
+// has no /rpc [P shelly-api-docs.shelly.cloud/gen1, "Shelly EM: /status" and
+// "Shelly 3EM: /status", read that day]: GET /status →
+//   emeters  one entry per clamp: power "Instantaneous power, Watts",
+//            is_valid "Whether … result is valid"
+//   total_power  "Sum of the power of the three channels, Watts" (3EM only,
+//            firmware 1.11.0 and later)
+// A 3EM is the sum of its three phases; the two clamps of an EM are two
+// circuits, as with EM1 above. Basic login when switched on: 401 as above.
 library;
 
 import 'package:clock/clock.dart';
@@ -103,9 +112,7 @@ class ShellyEmReader implements DeviceReader {
     // Group AM (round 7): neither EM nor EM1 exists (404): a Shelly
     // without an energy meter this app reads (a switch, a plug, a Gen1
     // device), not an answer it does not know.
-    if (status == 404) {
-      throw const DeviceException(DeviceFault.unknownAnswer, 'no EM');
-    }
+    if (_noChannel(status, json)) return _gen1(timeout);
     if (status != 200 || json is! Map) {
       throw DeviceException(DeviceFault.unknownAnswer, 'status $status');
     }
@@ -121,6 +128,39 @@ class ShellyEmReader implements DeviceReader {
       }
     }
     return first;
+  }
+
+  /// A Shelly without /rpc: the first generation's /status.
+  Future<LiveReading> _gen1(Duration timeout) async {
+    final (status, json) = await getLanJson(
+        lanUri('http', host, port, '/status'),
+        timeout: timeout);
+    if (status == 401) throw const DeviceException(DeviceFault.apiOff, 'login');
+    final meters = json is Map ? json['emeters'] : null;
+    if (status != 200 || meters is! List || meters.isEmpty) {
+      throw const DeviceException(DeviceFault.unknownAnswer, 'no EM');
+    }
+    if (meters.length == 2) moreChannels = true;
+    return parseGen1(meters, now().toUtc(),
+        flip: flip, allChannels: allChannels);
+  }
+
+  /// [emeters] of a first-generation /status.
+  static LiveReading parseGen1(List emeters, DateTime atUtc,
+      {bool flip = false, bool allChannels = false}) {
+    final all = allChannels || emeters.length >= 3;
+    var sum = 0.0;
+    for (final m in all ? emeters : emeters.take(1)) {
+      if (m is! Map || m['is_valid'] == false) {
+        throw const DeviceException(DeviceFault.unknownAnswer, 'meter fault');
+      }
+      final p = numOrNull(m['power']);
+      if (p == null || !p.isFinite || p.abs() > kLiveMaxW) {
+        throw const DeviceException(DeviceFault.unknownAnswer, 'no power');
+      }
+      sum += p;
+    }
+    return LiveReading(at: atUtc, source: 'Shelly', gridW: flip ? -sum : sum);
   }
 
   /// Whether the Shelly says itself that its power is no measurement [P:

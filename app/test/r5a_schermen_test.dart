@@ -53,7 +53,7 @@ void main() {
     await t.pumpWidget(_app(const OneNoticeCard()));
     await _settle(t);
     expect(find.byKey(const ValueKey('proef_begonnen')), findsOneWidget);
-    expect(find.text(S.proefBegonnenTekst(21, 3)), findsOneWidget);
+    expect(find.text(S.proefBegonnenTekst(21, 3, S.instellingen)), findsOneWidget);
     await t.tap(find.byKey(const ValueKey('proef_begonnen_ok')));
     await _settle(t);
     expect(find.byKey(const ValueKey('proef_begonnen')), findsNothing);

@@ -281,7 +281,7 @@ void main() {
       expect(plan.batteryRunOf('wasdroger')!.fromBattery, isTrue);
       expect(plan.batteryRunOf('wasmachine'), isNull);
       expect(batteryRowText(plan, 'wasdroger'),
-          'Wasdroger: vanavond uit je batterij, vanaf ${clockAt(b.runs.single.startUtc)}');
+          'Wasdroger: vandaag uit je batterij, vanaf ${clockAt(b.runs.single.startUtc)}');
       expect(BatteryEveningLine.textOf(plan), startsWith('Schatting'));
       expect(loggedSavedKwh(_home(), plan, 'wasdroger', null), 0.0);
       expect(loggedBatteryKwh(plan, 'wasdroger'), closeTo(2.0, 1e-6));

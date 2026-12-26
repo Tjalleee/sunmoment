@@ -10,7 +10,10 @@
 // that was read; never a brand on its own.
 library;
 
+import 'dart:math' show min;
+
 import '../core/day_plan.dart' show TimerKind;
+import 'places.dart' show foldForSearch;
 
 /// The kinds of machine in the list, in the order of their chips on the
 /// help screen. Wider than ApplianceId (core/appliance_spec.dart): the
@@ -23,6 +26,7 @@ enum TimerMachine {
   waterHeater,
   airco,
   car,
+  charger,
   poolPump,
   dehumidifier,
   riceCooker,
@@ -37,6 +41,7 @@ enum TimerCancel {
   pauseThenZero,
   holdStart,
   holdTimer,
+  pressTimer,
   otherProgramme,
 }
 
@@ -60,12 +65,16 @@ class TimerBrandEntry {
     this.maxHours,
     this.maxVaries = false,
     this.clockWindow = false,
+    this.startClock = false,
+    this.startPlusHours = false,
     this.cancel,
     this.extraPressStarts = false,
     this.powerCut,
     this.noTimerPlug = false,
     this.shortStartsNow = false,
     this.oneScheduleOnly = false,
+    this.unlockFirst = false,
+    this.flapButton = false,
     this.faultModels,
   });
 
@@ -120,6 +129,14 @@ class TimerBrandEntry {
   /// is [TimerKind.none]: the app gives the times, not a number of hours.
   final bool clockWindow;
 
+  /// True for a timer with only a start time on the clock. Its [kind] is
+  /// [TimerKind.none], as with [clockWindow].
+  final bool startClock;
+
+  /// True for a timer with a start time on the clock and a number of
+  /// hours. Its [kind] is [TimerKind.none], as with [clockWindow].
+  final bool startPlusHours;
+
   /// How to cancel, when the manual says so.
   final TimerCancel? cancel;
 
@@ -141,11 +158,19 @@ class TimerBrandEntry {
   /// each other.
   final bool oneScheduleOnly;
 
+  /// True when a locked charger does not start its schedule.
+  final bool unlockFirst;
+
+  /// True when the car waits only after a press on the button in its
+  /// charging flap, within a minute of locking it.
+  final bool flapButton;
+
   /// Models with a timer fault the maker announced ([sourceUrl]).
   final String? faultModels;
 }
 
-/// The models read, by brand in alphabetical order (checked by
+/// The models read, by brand in alphabetical order whatever the case
+/// ("go-e" between GE and Gorenje; checked by
 /// test/update5_c5pkg7_test.dart).
 const timerBrandEntries = <TimerBrandEntry>[
   TimerBrandEntry(
@@ -189,6 +214,86 @@ const timerBrandEntries = <TimerBrandEntry>[
         '-programmes-on-your-aeg-dishwasher',
   ),
   TimerBrandEntry(
+    brand: 'Amica',
+    appliance: TimerMachine.dishwasher,
+    model: 'ZWV624W, ZWV624I',
+    kind: TimerKind.startIn,
+    manualLanguage: 'pl',
+    buttonName: 'czas opóźnienia uruchomienia programu',
+    minHours: 1,
+    maxHours: 24,
+    sourceUrl:
+        'https://file.amica.pl/b/e/9/e/be9e912b6a0a18f9b1842b324015cdf7'
+        'f1dcb3d8_SER_0002707_ART.pdf',
+  ),
+  TimerBrandEntry(
+    brand: 'Amica',
+    appliance: TimerMachine.dishwasher,
+    model: 'ZIM 416',
+    kind: TimerKind.startIn,
+    manualLanguage: 'pl',
+    buttonName: 'Przycisk opóźnienia startu',
+    stepMinutes: 180,
+    maxHours: 12,
+    sourceUrl:
+        'https://file.amica.pl/e/2/f/e/e2fe301c91a9f4da910b7a4f06ff2c5b'
+        '82dd697b_SER_0002588_ART.pdf',
+  ),
+  TimerBrandEntry(
+    brand: 'AQUA',
+    appliance: TimerMachine.washer,
+    model: 'AQW-S7E2',
+    kind: TimerKind.readyIn,
+    manualLanguage: 'ja',
+    buttonName: '予約',
+    maxHours: 12,
+    powerCut: TimerPowerCut.timerLost,
+    sourceUrl:
+        'https://aqua-has.com/wp-content/uploads/2023/02/AQW-S7E2_manua'
+        'l_20220616.pdf',
+  ),
+  TimerBrandEntry(
+    brand: 'AQUA',
+    appliance: TimerMachine.washer,
+    model: 'AQW-KS6E',
+    kind: TimerKind.readyIn,
+    manualLanguage: 'ja',
+    buttonName: '予約',
+    stepMinutes: 60,
+    maxHours: 12,
+    cancel: TimerCancel.switchOff,
+    powerCut: TimerPowerCut.timerLost,
+    sourceUrl:
+        'https://aqua-has.com/wp-content/uploads/2021/11/torisetsu_3312'
+        '0170913094214.pdf',
+  ),
+  TimerBrandEntry(
+    brand: 'Ariston',
+    appliance: TimerMachine.waterHeater,
+    model: 'Nuos Plus S2',
+    kind: TimerKind.none,
+    manualLanguage: 'en',
+    buttonName: 'PRGTIME',
+    clockWindow: true,
+    sourceUrl:
+        'https://qualityheating.co.uk/cdn/shop/files/Ariston_Nuos_P'
+        'lus_S2_Manual.pdf',
+    sourceIsCopy: true,
+  ),
+  TimerBrandEntry(
+    brand: 'Aroma',
+    appliance: TimerMachine.riceCooker,
+    model: 'MTC-8010',
+    kind: TimerKind.readyIn,
+    manualLanguage: 'en',
+    buttonName: 'Delay Timer',
+    minHours: 1,
+    maxHours: 15,
+    sourceUrl:
+        'https://www.aromaco.com/wp-content/uploads/2021/08/MTC-8010_ma'
+        'nual.pdf',
+  ),
+  TimerBrandEntry(
     brand: 'Asko',
     appliance: TimerMachine.washer,
     model: 'WM86L',
@@ -216,6 +321,77 @@ const timerBrandEntries = <TimerBrandEntry>[
     sourceIsCopy: true,
   ),
   TimerBrandEntry(
+    brand: 'Balay',
+    appliance: TimerMachine.washer,
+    model: null,
+    kind: TimerKind.readyIn,
+    manualLanguage: 'es',
+    buttonName: 'terminado en',
+    stepMinutes: 60,
+    maxHours: 24,
+    sourceUrl: 'https://media3.bsh-group.com/Documents/9001085360_C.pdf',
+  ),
+  TimerBrandEntry(
+    brand: 'Balay',
+    appliance: TimerMachine.dishwasher,
+    model: '3VF5012NP',
+    kind: TimerKind.startIn,
+    manualLanguage: 'es',
+    buttonName: 'Programación diferida',
+    stepMinutes: 180,
+    maxHours: 9,
+    cancel: TimerCancel.pressToZero,
+    noTimerPlug: true,
+    sourceUrl: 'https://media3.bsh-group.com/Documents/9001831803_D.pdf',
+  ),
+  TimerBrandEntry(
+    brand: 'Balay',
+    appliance: TimerMachine.dishwasher,
+    model: '3VT4031NA',
+    kind: TimerKind.startIn,
+    manualLanguage: 'es',
+    buttonName: 'Programación diferida',
+    stepMinutes: 180,
+    maxHours: 9,
+    cancel: TimerCancel.pressToZero,
+    sourceUrl: 'https://media3.bsh-group.com/Documents/9001839872_A.pdf',
+  ),
+  TimerBrandEntry(
+    brand: 'Balay',
+    appliance: TimerMachine.dishwasher,
+    model: '3VF6360SA',
+    kind: TimerKind.startIn,
+    manualLanguage: 'es',
+    buttonName: 'Programación diferida',
+    cancel: TimerCancel.pressToZero,
+    sourceUrl: 'https://media3.bsh-group.com/Documents/9001955028_B.pdf',
+  ),
+  TimerBrandEntry(
+    brand: 'Bauknecht',
+    appliance: TimerMachine.washer,
+    model: 'B W 9A30 BS',
+    kind: TimerKind.readyIn,
+    manualLanguage: 'de',
+    buttonName: 'Endzeit',
+    maxHours: 24,
+    sourceUrl: 'https://manuals.coolblue.de/28/bauknecht-b-w-9a30-bs.pdf',
+    sourceIsCopy: true,
+  ),
+  TimerBrandEntry(
+    brand: 'Bauknecht',
+    appliance: TimerMachine.washer,
+    model: 'WAPC 86560',
+    kind: TimerKind.startIn,
+    manualLanguage: 'de',
+    buttonName: 'Startvorwahl',
+    cancel: TimerCancel.switchOff,
+    noTimerPlug: true,
+    sourceUrl:
+        'https://cdn.migros.ch/mservice-documents/58e6a02ade75c272cede1'
+        '24b2a7fd7e801760daa/bedienungsanleitung.pdf',
+    sourceIsCopy: true,
+  ),
+  TimerBrandEntry(
     brand: 'Beko',
     appliance: TimerMachine.washer,
     model: null,
@@ -227,6 +403,32 @@ const timerBrandEntries = <TimerBrandEntry>[
     sourceUrl:
         'https://www.beko.co.uk/support/how-to-guides/washing-machines/'
         'how-to-use-the-delay-function-on-your-washing-machine',
+  ),
+  TimerBrandEntry(
+    brand: 'Beko',
+    appliance: TimerMachine.washer,
+    model: 'WTL72051W',
+    kind: TimerKind.startIn,
+    manualLanguage: 'en',
+    buttonName: 'Delayed Start',
+    stepMinutes: 180,
+    maxHours: 9,
+    cancel: TimerCancel.pressToZero,
+    sourceUrl:
+        'https://www.appliancesdirect.co.uk/PDFs/WTL72051W_UserManual1.'
+        'PDF?v=1',
+    sourceIsCopy: true,
+  ),
+  TimerBrandEntry(
+    brand: 'Beko',
+    appliance: TimerMachine.washer,
+    model: 'WTG641M1',
+    kind: TimerKind.startIn,
+    manualLanguage: 'en',
+    buttonName: 'Delayed Start',
+    stepMinutes: 60,
+    maxHours: 19,
+    sourceUrl: 'https://storage.beko.co.uk/bekoupload/manuals/WTG641M1.pdf',
   ),
   TimerBrandEntry(
     brand: 'Beko',
@@ -351,6 +553,19 @@ const timerBrandEntries = <TimerBrandEntry>[
         'oucas-brastemp-10-servicos/',
   ),
   TimerBrandEntry(
+    brand: 'BYD',
+    appliance: TimerMachine.car,
+    model: 'Atto 3',
+    kind: TimerKind.none,
+    manualLanguage: 'en',
+    buttonName: 'Scheduled Charging',
+    startClock: true,
+    sourceUrl:
+        'https://www.byd.com/material/byd-site/eu/support/service/manua'
+        'l/20250812/BYD%20ATTO%203%202024%20Owner%27s%20Manual-Left-han'
+        'd%20Drive-EN.pdf',
+  ),
+  TimerBrandEntry(
     brand: 'Candy',
     appliance: TimerMachine.washer,
     model: 'Aqua 100',
@@ -362,6 +577,51 @@ const timerBrandEntries = <TimerBrandEntry>[
     sourceUrl:
         'https://www.ruka.fi/sites/ruka/files/inline-files/AR55%20Candy'
         '%20Aqua%20100%20washing%20machine%20ENG.pdf',
+    sourceIsCopy: true,
+  ),
+  TimerBrandEntry(
+    brand: 'ChargePoint',
+    appliance: TimerMachine.charger,
+    model: 'Home Flex',
+    kind: TimerKind.none,
+    manualLanguage: 'en',
+    buttonName: 'Schedule',
+    clockWindow: true,
+    sourceUrl: 'https://www.chargepoint.com/drivers/home/settings/flex/',
+  ),
+  TimerBrandEntry(
+    brand: 'Chevrolet',
+    appliance: TimerMachine.car,
+    model: null,
+    kind: TimerKind.endTime,
+    manualLanguage: 'en',
+    buttonName: 'Departure schedule',
+    sourceUrl:
+        'https://www.chevrolet.com/support/vehicle/ev-charging/battery/'
+        'energy-app',
+  ),
+  TimerBrandEntry(
+    brand: 'Constructa',
+    appliance: TimerMachine.dishwasher,
+    model: 'CG5SW01HTD',
+    kind: TimerKind.startIn,
+    manualLanguage: 'de',
+    buttonName: 'Zeitvorwahl',
+    maxHours: 24,
+    cancel: TimerCancel.pressToZero,
+    noTimerPlug: true,
+    sourceUrl: 'https://media3.bsh-group.com/Documents/9002086362_A.pdf',
+  ),
+  TimerBrandEntry(
+    brand: 'Crock-Pot',
+    appliance: TimerMachine.slowCooker,
+    model: 'Express CSC051X',
+    kind: TimerKind.startIn,
+    manualLanguage: 'en',
+    buttonName: 'Delay Timer',
+    sourceUrl:
+        'https://www.clasohlson.com/medias/sys_master/h26/he1/175506027'
+        '97086.pdf',
     sourceIsCopy: true,
   ),
   TimerBrandEntry(
@@ -390,6 +650,32 @@ const timerBrandEntries = <TimerBrandEntry>[
     sourceUrl:
         'https://cdn.shopify.com/s/files/1/0589/3344/4782/files/CRP'
         '-HY1083F_User_Manual.pdf',
+  ),
+  TimerBrandEntry(
+    brand: 'Cuisinart',
+    appliance: TimerMachine.breadMaker,
+    model: 'CBK-110',
+    kind: TimerKind.readyIn,
+    manualLanguage: 'en',
+    buttonName: 'Delay Start Timer',
+    stepMinutes: 10,
+    maxHours: 13,
+    cancel: TimerCancel.holdStart,
+    sourceUrl:
+        'https://www.williams-sonoma.com/netstorage/pdf/Cuisinart-2lb-B'
+        'read-Model-CBK-110-UserManual.pdf',
+    sourceIsCopy: true,
+  ),
+  TimerBrandEntry(
+    brand: 'Cupra',
+    appliance: TimerMachine.car,
+    model: null,
+    kind: TimerKind.endTime,
+    manualLanguage: 'en',
+    buttonName: 'Departure Times',
+    sourceUrl:
+        'https://www.cupraofficial.com/owners/cupra-connect/service-ava'
+        'ilability/service-details.connect-services.service-029',
   ),
   TimerBrandEntry(
     brand: 'Daikin',
@@ -421,6 +707,50 @@ const timerBrandEntries = <TimerBrandEntry>[
         'df',
   ),
   TimerBrandEntry(
+    brand: 'Defy',
+    appliance: TimerMachine.washer,
+    model: 'DAW369, DAW370',
+    kind: TimerKind.startIn,
+    manualLanguage: 'en',
+    buttonName: 'Delayed Start',
+    stepMinutes: 30,
+    maxHours: 24,
+    cancel: TimerCancel.pauseThenZero,
+    sourceUrl:
+        'https://archive.org/download/manualsonline-id-a26d1a5d-ab0'
+        '2-4fe5-9210-0f2e84ec0258/a26d1a5d-ab02-4fe5-9210-0f2e84ec0'
+        '258.pdf',
+    sourceIsCopy: true,
+  ),
+  TimerBrandEntry(
+    brand: 'Drean',
+    appliance: TimerMachine.washer,
+    model: 'Next ECO',
+    kind: TimerKind.startIn,
+    manualLanguage: 'es',
+    buttonName: 'Inicio Diferido',
+    stepMinutes: 60,
+    maxHours: 24,
+    cancel: TimerCancel.holdTimer,
+    powerCut: TimerPowerCut.clockKeeps,
+    sourceUrl:
+        'https://blog.drean.com.ar/wp-content/uploads/2022/04/Manua'
+        'l-Drean-Next-ECO.pdf',
+  ),
+  TimerBrandEntry(
+    brand: 'Drean',
+    appliance: TimerMachine.washerDryer,
+    model: 'LSCDR1106I',
+    kind: TimerKind.readyIn,
+    manualLanguage: 'es',
+    buttonName: 'Retardar',
+    stepMinutes: 30,
+    maxHours: 24,
+    sourceUrl:
+        'https://blog.drean.com.ar/wp-content/uploads/2022/05/Manua'
+        'l-de-Lavasecarropas-Drean-LSCDR1106I.pdf',
+  ),
+  TimerBrandEntry(
     brand: 'Dux',
     appliance: TimerMachine.waterHeater,
     model: 'Ecosmart',
@@ -445,6 +775,18 @@ const timerBrandEntries = <TimerBrandEntry>[
     sourceUrl:
         'https://electrolux.bynder.com/asset/aa2ca5fc-116f-47b6-ab62-1a'
         '948ba9b729/240514QA4O-pdf.pdf',
+  ),
+  TimerBrandEntry(
+    brand: 'Electrolux',
+    appliance: TimerMachine.washer,
+    model: 'LFE14',
+    kind: TimerKind.startIn,
+    manualLanguage: 'pt',
+    buttonName: 'Adiar Início',
+    sourceUrl:
+        'https://images.colombo.com.br/produtos/781061/781061_14649'
+        '77162672.pdf',
+    sourceIsCopy: true,
   ),
   TimerBrandEntry(
     brand: 'Electrolux',
@@ -506,6 +848,19 @@ const timerBrandEntries = <TimerBrandEntry>[
   ),
   TimerBrandEntry(
     brand: 'Frigidaire',
+    appliance: TimerMachine.washer,
+    model: 'Front Load',
+    kind: TimerKind.startIn,
+    manualLanguage: 'en',
+    buttonName: 'Delay Start',
+    maxHours: 6,
+    cancel: TimerCancel.switchOff,
+    sourceUrl:
+        'https://frigidaire.bynder.com/asset/0460c286-efb6-4f8c-a980-44'
+        '2f1281dce7/A33032801-en-pdf.pdf',
+  ),
+  TimerBrandEntry(
+    brand: 'Frigidaire',
     appliance: TimerMachine.dishwasher,
     model: null,
     kind: TimerKind.startIn,
@@ -545,6 +900,30 @@ const timerBrandEntries = <TimerBrandEntry>[
   ),
   TimerBrandEntry(
     brand: 'GE',
+    appliance: TimerMachine.washer,
+    model: 'GFW148SSMWW',
+    kind: TimerKind.startIn,
+    manualLanguage: 'en',
+    buttonName: 'Delay Wash',
+    stepMinutes: 60,
+    maxHours: 24,
+    sourceUrl: 'https://static.pcrichard.com/docs/GFW148SSMWW_Owners-Manual_01.pdf',
+    sourceIsCopy: true,
+  ),
+  TimerBrandEntry(
+    brand: 'GE',
+    appliance: TimerMachine.washerDryer,
+    model: 'Profile UltraFast Combo',
+    kind: TimerKind.startIn,
+    manualLanguage: 'en',
+    buttonName: 'Time Delay',
+    maxHours: 24,
+    sourceUrl:
+        'https://products.geappliances.com/appliance/gea-support-search'
+        '-content?contentId=000063924',
+  ),
+  TimerBrandEntry(
+    brand: 'GE',
     appliance: TimerMachine.dishwasher,
     model: null,
     kind: TimerKind.startIn,
@@ -556,6 +935,16 @@ const timerBrandEntries = <TimerBrandEntry>[
     sourceUrl:
         'https://products.geappliances.com/appliance/gea-support-search'
         '-content?contentId=17913',
+  ),
+  TimerBrandEntry(
+    brand: 'go-e',
+    appliance: TimerMachine.charger,
+    model: 'go-e Charger',
+    kind: TimerKind.none,
+    manualLanguage: 'en',
+    buttonName: 'Scheduler',
+    clockWindow: true,
+    sourceUrl: 'https://go-e.com/en/magazine/go-e-charger-app-features-settings',
   ),
   TimerBrandEntry(
     brand: 'Gorenje',
@@ -570,6 +959,36 @@ const timerBrandEntries = <TimerBrandEntry>[
     noTimerPlug: true,
     sourceUrl:
         'https://partners.gorenje.com/fts/htmlNavodila/856532en.html',
+  ),
+  TimerBrandEntry(
+    brand: 'Gorenje',
+    appliance: TimerMachine.dishwasher,
+    model: 'GV67261XXLCUS',
+    kind: TimerKind.startIn,
+    manualLanguage: 'en',
+    buttonName: 'Delayed start',
+    stepMinutes: 60,
+    minHours: 1,
+    maxHours: 24,
+    cancel: TimerCancel.switchOff,
+    sourceUrl:
+        'https://www.canadianappliance.ca/pdf/gorenje/built-in-dish'
+        'washer/GV67261XXLCUS-instructions-for-use-canada.pdf',
+    sourceIsCopy: true,
+  ),
+  TimerBrandEntry(
+    brand: 'Gree',
+    appliance: TimerMachine.airco,
+    model: 'Vireo',
+    kind: TimerKind.startIn,
+    manualLanguage: 'en',
+    buttonName: 'Timer On',
+    stepMinutes: 30,
+    maxHours: 24,
+    cancel: TimerCancel.pressTimer,
+    sourceUrl:
+        'https://greecomfort.com/assets/our-products/vireo-r32/document'
+        's/vireo-r32-installation-owner-s-manual-a.pdf',
   ),
   TimerBrandEntry(
     brand: 'Grundig',
@@ -630,6 +1049,64 @@ const timerBrandEntries = <TimerBrandEntry>[
     sourceIsCopy: true,
   ),
   TimerBrandEntry(
+    brand: 'Haier',
+    appliance: TimerMachine.airco,
+    model: 'Pinnacle',
+    kind: TimerKind.startIn,
+    manualLanguage: 'en',
+    buttonName: 'Timer On',
+    halfHoursUpTo: 720,
+    maxHours: 24,
+    powerCut: TimerPowerCut.timerLost,
+    sourceUrl:
+        'https://www.haier.com.au/on/demandware.static/-/Sites-haier-ma'
+        'ster-catalog/default/dwf51172e0/GeneralFiles-HaierAU/pinnacle-'
+        'aircon-user-guide.pdf',
+  ),
+  TimerBrandEntry(
+    brand: 'Hayward',
+    appliance: TimerMachine.poolPump,
+    model: 'TriStar VS 950',
+    kind: TimerKind.none,
+    manualLanguage: 'en',
+    buttonName: 'Timer Menu',
+    clockWindow: true,
+    sourceUrl:
+        'https://cdn.shopify.com/s/files/1/2473/3280/files/TriStarVS-IS'
+        '32950VSP.pdf',
+    sourceIsCopy: true,
+  ),
+  TimerBrandEntry(
+    brand: 'Hisense',
+    appliance: TimerMachine.washer,
+    model: 'WFGA9014V',
+    kind: TimerKind.startIn,
+    manualLanguage: 'en',
+    buttonName: 'Delay Start',
+    halfHoursUpTo: 360,
+    maxHours: 24,
+    cancel: TimerCancel.holdTimer,
+    noTimerPlug: true,
+    sourceUrl: 'https://www.appliancesdirect.co.uk/PDFs/A1WFGA9014V_1_Original.pdf',
+    sourceIsCopy: true,
+  ),
+  TimerBrandEntry(
+    brand: 'Hisense',
+    appliance: TimerMachine.washer,
+    model: 'HWGA9014',
+    kind: TimerKind.startIn,
+    manualLanguage: 'en',
+    buttonName: 'Start Delay',
+    halfHoursUpTo: 360,
+    maxHours: 24,
+    cancel: TimerCancel.holdTimer,
+    noTimerPlug: true,
+    sourceUrl:
+        'https://www.winnings.com.au/manuals/ak/1/3/5/0/1350c716cd413a5'
+        'deaa6f537c093fa568634e471_HWGA9014_Hisense_User_Manual.pdf',
+    sourceIsCopy: true,
+  ),
+  TimerBrandEntry(
     brand: 'Hitachi',
     appliance: TimerMachine.washer,
     model: 'BD-STX130P',
@@ -662,6 +1139,42 @@ const timerBrandEntries = <TimerBrandEntry>[
         '700_e.pdf',
   ),
   TimerBrandEntry(
+    brand: 'Hitachi',
+    appliance: TimerMachine.riceCooker,
+    model: 'RZ-V100HM',
+    kind: TimerKind.endTime,
+    manualLanguage: 'ja',
+    buttonName: '予約',
+    shortStartsNow: true,
+    sourceUrl:
+        'https://kadenfan.hitachi.co.jp/support/kitchen/item/docs/rz-v1'
+        '00hm_M_c.pdf',
+  ),
+  TimerBrandEntry(
+    brand: 'Hoover',
+    appliance: TimerMachine.washer,
+    model: 'DXOA 67LW3',
+    kind: TimerKind.startIn,
+    manualLanguage: 'en',
+    buttonName: 'Delay Start',
+    stepMinutes: 60,
+    maxHours: 24,
+    cancel: TimerCancel.pressToZero,
+    sourceUrl:
+        'https://service.hoover.co.uk/media/h0heg2a0/dxoa-67lw3-1-80-pd'
+        'f.pdf',
+  ),
+  TimerBrandEntry(
+    brand: 'Hoover',
+    appliance: TimerMachine.washer,
+    model: 'DWFT 411AH7',
+    kind: TimerKind.startIn,
+    manualLanguage: 'en',
+    buttonName: 'Delay Start',
+    cancel: TimerCancel.switchOff,
+    sourceUrl: 'https://service.hoover.co.uk/media/btef1adl/dwft-411ah7-80-pdf.pdf',
+  ),
+  TimerBrandEntry(
     brand: 'Hotpoint',
     appliance: TimerMachine.dishwasher,
     model: 'HSIC 3M19 C UK N',
@@ -687,6 +1200,20 @@ const timerBrandEntries = <TimerBrandEntry>[
     sourceUrl:
         'https://ownersmanual.hyundai.com/full_webhelp/CE1/2025/en_'
         'US/topic_mv5_3nj_t5b.html',
+  ),
+  TimerBrandEntry(
+    brand: 'IFB',
+    appliance: TimerMachine.washer,
+    model: 'AW60-9021',
+    kind: TimerKind.startIn,
+    manualLanguage: 'en',
+    buttonName: 'Delay',
+    maxHours: 48,
+    cancel: TimerCancel.switchOff,
+    sourceUrl:
+        'https://www.manualsdir.com/manuals/127051/ifb-appliances-a'
+        'w60-9021.html?page=8',
+    sourceIsCopy: true,
   ),
   TimerBrandEntry(
     brand: 'IKEA',
@@ -738,6 +1265,29 @@ const timerBrandEntries = <TimerBrandEntry>[
         'https://www.williams-sonoma.com/netstorage/pdf/116080-1160'
         '81-Instant-Pot-Duo-Plus-8qt-6qt-and-3qt-Manual.pdf',
     sourceIsCopy: true,
+  ),
+  TimerBrandEntry(
+    brand: 'Jandy',
+    appliance: TimerMachine.poolPump,
+    model: 'JEP-R',
+    kind: TimerKind.none,
+    manualLanguage: 'en',
+    buttonName: 'Timer Program',
+    clockWindow: true,
+    sourceUrl: 'https://images.inyopools.com/cloud/documents/jandy-jepr-manual.pdf',
+    sourceIsCopy: true,
+  ),
+  TimerBrandEntry(
+    brand: 'Kia',
+    appliance: TimerMachine.car,
+    model: 'EV6',
+    kind: TimerKind.none,
+    manualLanguage: 'en',
+    buttonName: 'Scheduled Charging',
+    clockWindow: true,
+    sourceUrl:
+        'https://www.kia.com/content/dam/kia2/in/en/content/ev6-manual/'
+        'topics/chapter1_3_3.html',
   ),
   TimerBrandEntry(
     brand: 'KitchenAid',
@@ -802,6 +1352,46 @@ const timerBrandEntries = <TimerBrandEntry>[
         'RYwnJOH5lkwCNw',
   ),
   TimerBrandEntry(
+    brand: 'LG',
+    appliance: TimerMachine.airco,
+    model: 'S18EQ',
+    kind: TimerKind.none,
+    manualLanguage: 'en',
+    buttonName: 'On Timer',
+    startClock: true,
+    sourceUrl:
+        'https://www.appliancesdirect.co.uk/files/pdf/LG-S18EQ%20MFL697'
+        '80804_180131_downsized-English.pdf',
+    sourceIsCopy: true,
+  ),
+  TimerBrandEntry(
+    brand: 'LG',
+    appliance: TimerMachine.dishwasher,
+    model: null,
+    kind: TimerKind.startIn,
+    manualLanguage: 'ko',
+    buttonName: '예약',
+    stepMinutes: 60,
+    maxHours: 24,
+    maxVaries: true,
+    cancel: TimerCancel.switchOff,
+    sourceUrl:
+        'https://www.lge.co.kr/support/solutions-20151034519635',
+  ),
+  TimerBrandEntry(
+    brand: 'Madimack',
+    appliance: TimerMachine.poolPump,
+    model: 'InverPro',
+    kind: TimerKind.none,
+    manualLanguage: 'en',
+    buttonName: 'Timer Mode',
+    clockWindow: true,
+    sourceUrl:
+        'https://thepoolshoppe.ca/wp-content/uploads/2024/03/InverPro-S'
+        'etup-Guide.pdf',
+    sourceIsCopy: true,
+  ),
+  TimerBrandEntry(
     brand: 'Maytag',
     appliance: TimerMachine.washer,
     model: 'Front Load',
@@ -829,6 +1419,19 @@ const timerBrandEntries = <TimerBrandEntry>[
     sourceUrl:
         'https://producthelp.maytag.com/Dishwashers/Product_Info/Dishwa'
         'sher_Product_Assistance/How_to_Set_and_Cancel_a_Delay_Start',
+  ),
+  TimerBrandEntry(
+    brand: 'Mazda',
+    appliance: TimerMachine.car,
+    model: 'CX-90 PHEV',
+    kind: TimerKind.none,
+    manualLanguage: 'en',
+    buttonName: 'Charging timer',
+    stepMinutes: 10,
+    clockWindow: true,
+    sourceUrl:
+        'https://www.mazdausa.com/static/manuals/2025/cx-90-phev/conten'
+        'ts/65290400.html',
   ),
   TimerBrandEntry(
     brand: 'Midea',
@@ -983,6 +1586,30 @@ const timerBrandEntries = <TimerBrandEntry>[
         '022/02/MSZ-AP60-80VGD2_OM_VG79Y683H03.pdf',
   ),
   TimerBrandEntry(
+    brand: 'myenergi',
+    appliance: TimerMachine.charger,
+    model: 'zappi v2.1',
+    kind: TimerKind.none,
+    manualLanguage: 'en',
+    buttonName: 'Boost Timer',
+    startPlusHours: true,
+    sourceUrl:
+        'https://www.myenergi.com/wp-content/uploads/2022/07/zappi-v2.1'
+        '-User-Manual-Rev-2.1.5-June-2022.pdf',
+  ),
+  TimerBrandEntry(
+    brand: 'Neff',
+    appliance: TimerMachine.dishwasher,
+    model: 'S299YB801E',
+    kind: TimerKind.startIn,
+    manualLanguage: 'de',
+    buttonName: 'Zeitvorwahl',
+    maxHours: 24,
+    cancel: TimerCancel.holdTimer,
+    noTimerPlug: true,
+    sourceUrl: 'https://media3.neff-international.com/Documents/9001779106_A.pdf',
+  ),
+  TimerBrandEntry(
     brand: 'Nissan',
     appliance: TimerMachine.car,
     model: 'Leaf',
@@ -995,6 +1622,15 @@ const timerBrandEntries = <TimerBrandEntry>[
         'https://www.nissan.com.cy/ownership/car-owner-manual/manua'
         'ls/iom/leaf/0ze2/e0/2025/operating-tips-for-charge-schedul'
         'e-1.shtml',
+  ),
+  TimerBrandEntry(
+    brand: 'Ohme',
+    appliance: TimerMachine.charger,
+    model: null,
+    kind: TimerKind.endTime,
+    manualLanguage: 'en',
+    buttonName: 'Ready by',
+    sourceUrl: 'https://ohme-ev.com/support/how-do-i-schedule-my-charge',
   ),
   TimerBrandEntry(
     brand: 'Omni-X',
@@ -1073,6 +1709,19 @@ const timerBrandEntries = <TimerBrandEntry>[
     sourceIsCopy: true,
   ),
   TimerBrandEntry(
+    brand: 'Peugeot',
+    appliance: TimerMachine.car,
+    model: 'e-208',
+    kind: TimerKind.none,
+    manualLanguage: 'en',
+    buttonName: 'Deferred charging',
+    startClock: true,
+    flapButton: true,
+    sourceUrl:
+        'https://public.servicebox.peugeot.com/APddb/modeles/208.p2/eGu'
+        'ide_p21_ed01-23/pdfs/9999_9999_494_en-GB.pdf',
+  ),
+  TimerBrandEntry(
     brand: 'Philco',
     appliance: TimerMachine.washer,
     model: 'PLR12A',
@@ -1097,6 +1746,38 @@ const timerBrandEntries = <TimerBrandEntry>[
     sourceUrl:
         'https://suporte.britania.com.br/hc/pt-br/article_attachmen'
         'ts/45656126919444',
+  ),
+  TimerBrandEntry(
+    brand: 'Pod Point',
+    appliance: TimerMachine.charger,
+    model: 'Solo',
+    kind: TimerKind.none,
+    manualLanguage: 'en',
+    buttonName: 'Manage Schedule',
+    startPlusHours: true,
+    sourceUrl: 'https://cdn-www.pod-point.com/App-User-Guide-PP-D-MK0019-8.pdf',
+  ),
+  TimerBrandEntry(
+    brand: 'Polestar',
+    appliance: TimerMachine.car,
+    model: 'Polestar 2',
+    kind: TimerKind.none,
+    manualLanguage: 'en',
+    buttonName: 'Set timer',
+    clockWindow: true,
+    sourceUrl:
+        'https://www.polestar.com/au/manual/polestar-2/2026/article/b47'
+        'de6d5e2965e30c0a80151789389d2/',
+  ),
+  TimerBrandEntry(
+    brand: 'Renault',
+    appliance: TimerMachine.car,
+    model: null,
+    kind: TimerKind.none,
+    manualLanguage: 'en',
+    buttonName: 'Delayed charge',
+    startClock: true,
+    sourceUrl: 'https://www.user-manual.renault.com/sr/node/12988',
   ),
   TimerBrandEntry(
     brand: 'Rinnai',
@@ -1160,6 +1841,32 @@ const timerBrandEntries = <TimerBrandEntry>[
         'delay-start-on-your-samsung-dishwasher/',
   ),
   TimerBrandEntry(
+    brand: 'Samsung',
+    appliance: TimerMachine.airco,
+    model: null,
+    kind: TimerKind.startIn,
+    manualLanguage: 'en',
+    buttonName: 'Timer',
+    maxHours: 24,
+    cancel: TimerCancel.pressToZero,
+    sourceUrl:
+        'https://www.samsung.com/au/support/home-appliances/air-conditi'
+        'oner-remote-how-to-use',
+  ),
+  TimerBrandEntry(
+    brand: 'Schneider Electric',
+    appliance: TimerMachine.charger,
+    model: 'EVlink Home Smart',
+    kind: TimerKind.none,
+    manualLanguage: 'en',
+    buttonName: 'Customized Schedule',
+    clockWindow: true,
+    sourceUrl:
+        'https://www.productinfo.schneider-electric.com/wiser_home/evli'
+        'nk-home-smart_device-user-guide_wiser_home/English/EVlink%20Ho'
+        'me%20Smart_Wiser%20Home_Device%20user%20guide_0000940186.pdf',
+  ),
+  TimerBrandEntry(
     brand: 'Sharp',
     appliance: TimerMachine.washer,
     model: 'ES-GE7F',
@@ -1174,6 +1881,30 @@ const timerBrandEntries = <TimerBrandEntry>[
   ),
   TimerBrandEntry(
     brand: 'Sharp',
+    appliance: TimerMachine.washerDryer,
+    model: 'ES-W114',
+    kind: TimerKind.endTime,
+    manualLanguage: 'ja',
+    buttonName: '予約',
+    stepMinutes: 10,
+    cancel: TimerCancel.switchOff,
+    sourceUrl: 'https://jp.sharp/support/washer/doc/esw114_mn.pdf',
+  ),
+  TimerBrandEntry(
+    brand: 'Sharp',
+    appliance: TimerMachine.washerDryer,
+    model: 'ES-S7G',
+    kind: TimerKind.readyIn,
+    manualLanguage: 'ja',
+    buttonName: '予約',
+    stepMinutes: 60,
+    minHours: 2,
+    maxHours: 24,
+    shortStartsNow: true,
+    sourceUrl: 'https://jp.sharp/support/washer/doc/ess7g_mn.pdf',
+  ),
+  TimerBrandEntry(
+    brand: 'Sharp',
     appliance: TimerMachine.riceCooker,
     model: 'KS-CF05B',
     kind: TimerKind.endTime,
@@ -1184,6 +1915,19 @@ const timerBrandEntries = <TimerBrandEntry>[
     powerCut: TimerPowerCut.setClock,
     sourceUrl:
         'https://jp.sharp/support/ricecooker/doc/kscf05b.pdf',
+  ),
+  TimerBrandEntry(
+    brand: 'Sharp',
+    appliance: TimerMachine.riceCooker,
+    model: 'KS-CS05J',
+    kind: TimerKind.endTime,
+    manualLanguage: 'ja',
+    buttonName: '予約',
+    stepMinutes: 10,
+    shortStartsNow: true,
+    sourceUrl:
+        'https://jp.sharp/restricted/support/manual/ricecooker/kscs05j_'
+        'mn.pdf',
   ),
   TimerBrandEntry(
     brand: 'Siemens',
@@ -1243,6 +1987,70 @@ const timerBrandEntries = <TimerBrandEntry>[
         'https://solahart.com.au/sites/default/files/2026-07/instal'
         'l%20instruct%20-%20Solahart%20heat%20pump%20280HER%20WiFi%'
         '20-%20121933%20Rev-01%20-%202026%20May.pdf',
+  ),
+  TimerBrandEntry(
+    brand: 'SolarEdge',
+    appliance: TimerMachine.charger,
+    model: 'EV Charger',
+    kind: TimerKind.none,
+    manualLanguage: 'en',
+    buttonName: 'Schedule',
+    clockWindow: true,
+    sourceUrl:
+        'https://portal.segen.co.uk/reseller/docs/se-ev-charger-homeown'
+        'ers-features-guide-eu.pdf',
+    sourceIsCopy: true,
+  ),
+  TimerBrandEntry(
+    brand: 'Speed Queen',
+    appliance: TimerMachine.washer,
+    model: 'Top Load',
+    kind: TimerKind.startIn,
+    manualLanguage: 'en',
+    buttonName: 'Delay Start',
+    stepMinutes: 60,
+    maxHours: 24,
+    powerCut: TimerPowerCut.timerLost,
+    sourceUrl: 'https://docs.alliancelaundry.com/tech_pdf/Production/205711en.pdf',
+  ),
+  TimerBrandEntry(
+    brand: 'Teka',
+    appliance: TimerMachine.dishwasher,
+    model: 'DFI 46700, DFI 46900',
+    kind: TimerKind.startIn,
+    manualLanguage: 'es',
+    buttonName: 'Inicio retardado',
+    halfHoursUpTo: 360,
+    maxHours: 24,
+    sourceUrl:
+        'https://www.cemevisa.com/files/importar/ficherosArticulos/MU/M'
+        'U0003271E.pdf',
+    sourceIsCopy: true,
+  ),
+  TimerBrandEntry(
+    brand: 'Tiger',
+    appliance: TimerMachine.riceCooker,
+    model: 'JBA-A, JBA-T',
+    kind: TimerKind.endTime,
+    manualLanguage: 'en',
+    buttonName: 'Timer',
+    stepMinutes: 10,
+    maxHours: 12,
+    powerCut: TimerPowerCut.clockKeeps,
+    sourceUrl:
+        'https://archive.org/download/manualsonline-id-6827b460-c46f-40'
+        '10-a839-2d97b115ff3e/6827b460-c46f-4010-a839-2d97b115ff3e.pdf',
+    sourceIsCopy: true,
+  ),
+  TimerBrandEntry(
+    brand: 'Tiger',
+    appliance: TimerMachine.riceCooker,
+    model: 'JKT-BK10, JKT-BK18',
+    kind: TimerKind.endTime,
+    manualLanguage: 'ja',
+    buttonName: '予約',
+    powerCut: TimerPowerCut.clockKeeps,
+    sourceUrl: 'https://www.tiger.jp/product/uploads/pdf/jkt_bk10_bk18.pdf',
   ),
   TimerBrandEntry(
     brand: 'Toshiba',
@@ -1329,6 +2137,42 @@ const timerBrandEntries = <TimerBrandEntry>[
         'pdf',
   ),
   TimerBrandEntry(
+    brand: 'Toshiba',
+    appliance: TimerMachine.riceCooker,
+    model: 'RC-5ZXT',
+    kind: TimerKind.endTime,
+    manualLanguage: 'ja',
+    buttonName: '予約',
+    powerCut: TimerPowerCut.setClock,
+    shortStartsNow: true,
+    sourceUrl: 'https://m.media-amazon.com/images/I/C1eZ7%2BVt9CL.pdf',
+    sourceIsCopy: true,
+  ),
+  TimerBrandEntry(
+    brand: 'Toyota',
+    appliance: TimerMachine.car,
+    model: 'bZ4X Touring',
+    kind: TimerKind.none,
+    manualLanguage: 'en',
+    buttonName: 'Charging schedule',
+    clockWindow: true,
+    sourceUrl:
+        'https://www.toyota.ca/content/dam/toyota/documents/manuals/en/'
+        'OM42K09U/OM42K09U.pdf',
+  ),
+  TimerBrandEntry(
+    brand: 'V-ZUG',
+    appliance: TimerMachine.washer,
+    model: 'AdoraWaschen V6000',
+    kind: TimerKind.endTime,
+    manualLanguage: 'de',
+    buttonName: 'Startaufschub',
+    sourceUrl:
+        'https://img.moebelplus.de/pdf/vzug_adora_waschen_aw6t11043_bed'
+        'ien.pdf',
+    sourceIsCopy: true,
+  ),
+  TimerBrandEntry(
     brand: 'Vestel',
     appliance: TimerMachine.washer,
     model: 'EKO 7710 CL',
@@ -1353,6 +2197,30 @@ const timerBrandEntries = <TimerBrandEntry>[
     cancel: TimerCancel.pauseThenZero,
     sourceUrl:
         'https://statik.vestel.com.tr/webfiles/20350392_k.pdf',
+  ),
+  TimerBrandEntry(
+    brand: 'Volkswagen',
+    appliance: TimerMachine.car,
+    model: 'ID.4',
+    kind: TimerKind.endTime,
+    manualLanguage: 'en',
+    buttonName: 'Departure',
+    sourceUrl:
+        'https://www.vw.com/en/owners-and-services/about-my-vehicle/qui'
+        'ck-start-guides.html/__app/2025/id-4-pro/Charging.app',
+  ),
+  TimerBrandEntry(
+    brand: 'Wallbox',
+    appliance: TimerMachine.charger,
+    model: null,
+    kind: TimerKind.none,
+    manualLanguage: 'en',
+    buttonName: 'Add schedule',
+    clockWindow: true,
+    unlockFirst: true,
+    sourceUrl:
+        'https://support.wallbox.com/en/knowledge-base/how-to-create-an'
+        'd-manage-scheduled-charging-sessions-with-the-mywallbox-app',
   ),
   TimerBrandEntry(
     brand: 'Westinghouse',
@@ -1425,6 +2293,32 @@ const timerBrandEntries = <TimerBrandEntry>[
         'ual1.PDF',
     sourceIsCopy: true,
   ),
+  TimerBrandEntry(
+    brand: 'Zojirushi',
+    appliance: TimerMachine.riceCooker,
+    model: 'NW-YNC',
+    kind: TimerKind.endTime,
+    manualLanguage: 'en',
+    buttonName: 'Timer',
+    shortStartsNow: true,
+    sourceUrl:
+        'https://www.williams-sonoma.com/netstorage/pdf/Zojirushi_Press'
+        'ure_Induction_Heating_Rice_Cooker_and_Warmer_NW-YNC_Manual.pdf',
+    sourceIsCopy: true,
+  ),
+  TimerBrandEntry(
+    brand: 'Zojirushi',
+    appliance: TimerMachine.riceCooker,
+    model: 'NW-JEC18',
+    kind: TimerKind.endTime,
+    manualLanguage: 'en',
+    buttonName: 'Timer',
+    shortStartsNow: true,
+    sourceUrl:
+        'https://content.abt.com/documents/176024/zojirushi-rice-cooker'
+        '-NWJEC18-owners-manual.pdf',
+    sourceIsCopy: true,
+  ),
 ];
 
 /// The brands in [timerBrandEntries], each once, in their order.
@@ -1452,3 +2346,75 @@ List<TimerBrandEntry> timerBrandModels(String brand) => [
       for (final e in timerBrandEntries)
         if (e.brand == brand) e,
     ];
+
+/// Other spellings people type for a brand: its short name, or its name in
+/// a script of the app's languages.
+const _brandAliases = <String, List<String>>{
+  'AQUA': ['アクア'],
+  'Bosch': ['بوش', 'בוש'],
+  'Daikin': ['ダイキン'],
+  'Fujitsu': ['富士通'],
+  'Hitachi': ['日立'],
+  'LG': ['엘지'],
+  'Mazda': ['マツダ'],
+  'Mitsubishi Electric': ['三菱電機'],
+  'myenergi': ['my energy'],
+  'Nissan': ['日産'],
+  'Panasonic': ['パナソニック'],
+  'Samsung': ['سامسونج', 'סמסונג', '삼성'],
+  'Sharp': ['シャープ'],
+  'Siemens': ['سيمنس', 'סימנס'],
+  'Tiger': ['タイガー'],
+  'Toshiba': ['東芝', 'توشيبا'],
+  'Toyota': ['トヨタ', 'טויוטה'],
+  'Volkswagen': ['VW'],
+  'Zojirushi': ['象印'],
+};
+
+String _searchKey(String s) => foldForSearch(s)
+    .replaceAll(RegExp(r"[\s\-_.,/&']"), '');
+
+/// The brands of [timerBrands] that [query] finds: by name, by another
+/// spelling or by a model number, whatever the case, accents, spaces and
+/// hyphens. Without any such brand, a name one typing mistake away (two in
+/// a long name). An empty query finds all.
+List<String> timerBrandsFor(String query) {
+  final q = _searchKey(query);
+  if (q.isEmpty) return timerBrands;
+  bool byName(String b) => [b, ...?_brandAliases[b]].map(_searchKey).any(
+      (k) => q.length == 1 ? k.startsWith(q) : k.contains(q));
+  bool byModel(String b) =>
+      q.length >= 3 &&
+      timerBrandModels(b)
+          .any((e) => e.model != null && _searchKey(e.model!).contains(q));
+  final found = [
+    for (final b in timerBrands)
+      if (byName(b) || byModel(b)) b,
+  ];
+  if (found.isNotEmpty || q.length < 4) return found;
+  final slips = q.length < 8 ? 1 : 2;
+  return [
+    for (final b in timerBrands)
+      if (_slips(q, _searchKey(b)) <= slips) b,
+  ];
+}
+
+/// Letters missing, extra, wrong or swapped with the next between [a] and
+/// [b].
+int _slips(String a, String b) {
+  final d = [
+    for (var i = 0; i <= a.length; i++)
+      [for (var j = 0; j <= b.length; j++) i == 0 ? j : (j == 0 ? i : 0)],
+  ];
+  for (var i = 1; i <= a.length; i++) {
+    for (var j = 1; j <= b.length; j++) {
+      final same = a[i - 1] == b[j - 1];
+      d[i][j] = min(min(d[i - 1][j], d[i][j - 1]) + 1,
+          d[i - 1][j - 1] + (same ? 0 : 1));
+      if (i > 1 && j > 1 && a[i - 1] == b[j - 2] && a[i - 2] == b[j - 1]) {
+        d[i][j] = min(d[i][j], d[i - 2][j - 2] + 1);
+      }
+    }
+  }
+  return d[a.length][b.length];
+}

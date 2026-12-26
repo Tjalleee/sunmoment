@@ -107,6 +107,16 @@ enum DeviceProtocol {
   solarAssistant('solar_assistant', DeviceKind.battery, 'SolarAssistant'),
   sunStrongPvs('sunstrong_pvs', DeviceKind.inverter, 'SunStrong'),
   boschK40('bosch_k40', DeviceKind.heatPump, 'Bosch'),
+  // 25 December 2026: eight more documented local interfaces
+  // (sources in each reader).
+  iometer('iometer', DeviceKind.p1, 'IOmeter'),
+  stromleser('stromleser', DeviceKind.p1, 'stromleser.one'),
+  smartstuffP1('smartstuff_p1', DeviceKind.p1, 'Smartstuff'),
+  dsmrLogger('dsmr_logger', DeviceKind.p1, 'DSMR-logger'),
+  cozifyHan('cozify_han', DeviceKind.p1, 'Cozify'),
+  goEController('go_e_controller', DeviceKind.p1, 'go-e Controller'),
+  openEvse('open_evse', DeviceKind.charger, 'OpenEVSE'),
+  smartEvse('smart_evse', DeviceKind.charger, 'SmartEVSE'),
   // KOPPEL-CLOUD (21 December 2026, internal notes,
   // onderzoek-2026-12-21/J-cloud-sleutels.md §2–4): read through the
   // maker's own server with a key the user makes in their own account
@@ -148,6 +158,8 @@ enum DeviceProtocol {
     solarAssistant,
     sunStrongPvs,
     boschK40,
+    smartstuffP1,
+    openEvse,
     foxEssCloud,
     senecConnect,
     victronVrm,

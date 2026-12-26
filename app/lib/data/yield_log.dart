@@ -188,14 +188,26 @@ WatchdogStatus watchdogStatus(
           DateTime(today.year, today.month, today.day - watchdogDays));
   final floor =
       ratedKw == null ? minExpectedKwh : minComparableDayKwh(ratedKw);
-  final ratios = <double>[];
+  final days = <(String, double)>[];
   for (final e in log.expected.entries) {
     final act = log.actual[e.key];
     if (act == null || e.value < floor) continue;
     if (skipDays.contains(e.key)) continue;
     if (from != null && e.key.compareTo(from) < 0) continue;
-    ratios.add(act / e.value);
+    days.add((e.key, act / e.value));
   }
+  // The newest days only, so a new fault, and its repair, shows after days
+  // and not after weeks of entries.
+  days.sort((a, b) => b.$1.compareTo(a.$1));
+  final newest = [for (final d in days.take(watchdogRecentDays)) d.$2];
+  // One number typed ten times too high must not lift the mean for weeks;
+  // when most days are that high the panels are entered wrong, and it stays.
+  final sorted = [...newest]..sort();
+  final middle = sorted.isEmpty ? 1.0 : sorted[sorted.length ~/ 2];
+  final ratios = [
+    for (final r in newest)
+      if (r <= 2 * max(1.0, middle)) r
+  ];
   if (ratios.length < minSamples) {
     return WatchdogStatus(WatchdogState.unknown, null, ratios.length);
   }
@@ -210,6 +222,9 @@ WatchdogStatus watchdogStatus(
 
 /// How many comparable days the watchdog needs before it says anything.
 const watchdogMinSamples = 5;
+
+/// The most days the watchdog averages: the newest within [watchdogDays].
+const watchdogRecentDays = 20;
 
 /// Group V: from this share of the expected yield on (%) the watchdog
 /// asks whether the panels are entered right, instead of calling it healthy.
@@ -227,6 +242,15 @@ double minComparableDayKwh(double ratedKw) =>
     max(_minComparableKwh, _minComparableKwhPerKw * ratedKw);
 const _minComparableKwh = 0.5;
 const _minComparableKwhPerKw = 0.35;
+
+/// Whether an entered yield is so far from what was expected that it
+/// teaches nothing ([usableYieldDays]): often a typing slip, the wrong day
+/// or snow, so the field asks once.
+bool unlikelyYield(double kwh, double expectedKwh) =>
+    expectedKwh > 0 &&
+    (kwh / expectedKwh < _minUsableRatio || kwh / expectedKwh > _maxUsableRatio);
+const _minUsableRatio = 0.3;
+const _maxUsableRatio = 2.0;
 
 /// The fewest usable days [learnedYieldFactor] needs.
 const kLearnMinDays = 3;
@@ -257,7 +281,7 @@ List<({int age, double ratio})> usableYieldDays(
     final age = t.difference(DateTime.utc(d.year, d.month, d.day)).inDays;
     if (age < 0 || age > windowDays) continue;
     final r = act / e.value;
-    if (r < 0.3 || r > 2.0) continue;
+    if (r < _minUsableRatio || r > _maxUsableRatio) continue;
     out.add((age: age, ratio: r));
   }
   return out;
@@ -301,7 +325,7 @@ const kMarginMinDays = 10;
     final age = t.difference(DateTime.utc(d.year, d.month, d.day)).inDays;
     if (age < 0 || age > windowDays) continue;
     final r = act / e.value;
-    if (r < 0.3 || r > 2.0) continue;
+    if (r < _minUsableRatio || r > _maxUsableRatio) continue;
     off.add((r - 1).abs());
   }
   if (off.length < kMarginMinDays) return null;
@@ -449,6 +473,22 @@ const sunBackLogDays = 60;
 /// Not again within this many days after the line was shown.
 const sunBackQuietDays = 30;
 
+/// More days than this in a row without a stored expectation: the app was
+/// not used then, so it cannot say that no day in between was as sunny.
+const kUnseenDays = 14;
+
+/// Whether the stored days [newestFirst] and [today] leave a stretch of
+/// more than [kUnseenDays] days without any: nothing is known of it.
+bool unseenStretch(Iterable<DateTime> newestFirst, DateTime today) {
+  var next = DateTime.utc(today.year, today.month, today.day);
+  for (final day in newestFirst) {
+    final d = DateTime.utc(day.year, day.month, day.day);
+    if (next.difference(d).inDays > kUnseenDays + 1) return true;
+    next = d;
+  }
+  return false;
+}
+
 /// Whether today is worth "De zon is terug", from the model's own
 /// expectations in [log] (made with the frozen yardstick, so the days
 /// compare fairly). [todayKwh] is today's expected kWh as stored in the
@@ -488,11 +528,14 @@ SunBack? sunBackSince(
     if (age < sunBackLogDays || days.length < sunBackMinStoredDays) {
       return null;
     }
+    // Months the app was not opened may have had such a day.
+    if (unseenStretch(days.map((d) => d.$1), today)) return null;
     return SunBack(oldest, beyondLog: true, months: age ~/ 30);
   }
   final (since, _) = days[i];
   if (ageOf(since) < sunBackMinGapDays) return null;
   // Days stored after that day, before today.
   if (i < sunBackMinStoredDays) return null;
+  if (unseenStretch(days.take(i + 1).map((d) => d.$1), today)) return null;
   return SunBack(since);
 }

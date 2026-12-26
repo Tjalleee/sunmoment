@@ -3,7 +3,7 @@
 [tekst] maandag 14 juni
 [knop; gekozen] Vandaag
 [knop] Morgen
-[tekst] Zonnige dag / Zon op je panelen / van 09:00 tot 18:00 / Vanaf morgen: wisselend tot en met zaterdag.
+[tekst] Zonnige dag / Zon op je panelen / van 09:00 tot 18:00
 [knop] Deel met huisgenoot
 [kop] Wasmachine: zet hem nu aan. Klaar rond 11:30.
 [kop] Je plan voor vandaag
@@ -16,14 +16,14 @@
 [knop] Vaatwasser: waarom dit moment?
 [knop] Timer gezet, Vaatwasser
 [knop; dicht] Andere tijd, Vaatwasser: vandaag niet of al gedaan
-[tekst] Wasdroger / Zet de timer op 6 uur / Klaar rond 15:40. Hij start zelf rond 13:10.
-[knop] Wasdroger: Bij de machine
+[tekst] 13:00 / Wasdroger / Straks / Start om 13:00
 [knop] Wasdroger: waarom dit moment?
-[knop] Timer gezet, Wasdroger
+[knop] Herinner me om 13:00
 [knop; dicht] Andere tijd, Wasdroger: vandaag niet of al gedaan
 [knop] Meer details
 [knop] Klopt de schatting? Vul in wat je panelen gisteren leverden
 [knop] Niet voor mij
+[tekst] Vanaf morgen: wisselend tot en met zaterdag.
 [kop] Komende dagen
 [knop] Wat betekenen de balkjes?
 [knop] Morgen, dinsdag: Wisselend

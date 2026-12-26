@@ -66,6 +66,10 @@ final class StringsDeCh extends StringsDe {
   @override
   String get stekkerRegelsOnbekend => _ss(super.stekkerRegelsOnbekend);
   @override
+  String get aqKoppelStapSmartEvse => _ss(super.aqKoppelStapSmartEvse);
+  @override
+  String aqKoppelMenu(String pad) => _ss(super.aqKoppelMenu(pad));
+  @override
   String get koppelStapZendure => _ss(super.koppelStapZendure);
   @override
   String gelijkeDagen(String woord, int weekday) => _ss(super.gelijkeDagen(woord, weekday));
@@ -144,6 +148,8 @@ final class StringsDeCh extends StringsDe {
   @override
   String ogSomKrap(String reserve) => _ss(super.ogSomKrap(reserve));
   @override
+  String urenVerlopen(String naam) => _ss(super.urenVerlopen(naam));
+  @override
   String get tipLijn => _ss(super.tipLijn);
   @override
   String contractHintLand(String naam) => _ss(super.contractHintLand(naam));
@@ -184,7 +190,11 @@ final class StringsDeCh extends StringsDe {
   @override
   List<(String, String)> weetjes(Country c) => [for (final (a, b) in super.weetjes(c)) (_ss(a), _ss(b))];
   @override
+  String get timerMerkLaadklep => _ss(super.timerMerkLaadklep);
+  @override
   String get timerLetOpSchakelklok => _ss(super.timerLetOpSchakelklok);
+  @override
+  String nogEenWas(String van, String tot) => _ss(super.nogEenWas(van, tot));
   @override
   String regelTotEnMet(String datum) => _ss(super.regelTotEnMet(datum));
   @override
@@ -200,6 +210,10 @@ final class StringsDeCh extends StringsDe {
   @override
   String get regelFeitContractTitel => _ss(super.regelFeitContractTitel);
   @override
+  String get regelFeitKleinBelastingvrij => _ss(super.regelFeitKleinBelastingvrij);
+  @override
+  String get regelFeitOpAfstand => _ss(super.regelFeitOpAfstand);
+  @override
   String get eenvoudigeWeergaveUitleg => _ss(super.eenvoudigeWeergaveUitleg);
   @override
   String get contractOnbekend => _ss(super.contractOnbekend);
@@ -208,7 +222,7 @@ final class StringsDeCh extends StringsDe {
   @override
   String get terugleverGrensUitleg => _ss(super.terugleverGrensUitleg);
   @override
-  String get autoFaseUitleg => _ss(super.autoFaseUitleg);
+  String autoFaseUitleg({bool noordAmerika = false}) => _ss(super.autoFaseUitleg(noordAmerika: noordAmerika));
   @override
   String aannameOgVerbruik(String kwh) => _ss(super.aannameOgVerbruik(kwh));
   @override
@@ -225,4 +239,8 @@ final class StringsDeCh extends StringsDe {
   String kaartSluitenVan(String titel) => _ss(super.kaartSluitenVan(titel));
   @override
   String iRichtingGeschat(String richting) => _ss(super.iRichtingGeschat(richting));
+  @override
+  String opbrengstKlopt(String verwacht, String knop) => _ss(super.opbrengstKlopt(verwacht, knop));
+  @override
+  String get tipLijnLijst => _ss(super.tipLijnLijst);
 }

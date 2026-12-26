@@ -13,8 +13,9 @@ class PricePlan {
   final List<CheapRun> runs;
 
   /// The cheap stretch the first run starts in ("Goedkoop: 13:00–15:00"):
-  /// the cheap hours around it, merged. Null when that run does not start
-  /// in a cheap hour (then it is only the least dear moment left).
+  /// the cheap hours around it, merged; on fixed hours also the stretch a
+  /// run that begins before it runs into ([cheapMomentOf]). Null when no
+  /// run is in one (then it is only the least dear moment left).
   final Span? cheapWindow;
 
   /// The time does not matter: one price all day, a whole cheap day, or
@@ -113,6 +114,7 @@ PricePlan? pricePlan(
       // tomorrow's daytime is then also open to appliances started by
       // hand and the dryer.
       nextDayHome: s.homeOn(DateTime(day.year, day.month, day.day + 1)),
+      oneAtATime: s.oneMachineAtATime,
       started: isToday ? started : const {},
       lastNight: isToday ? lastNight : const {},
       quiet: s.quietRange,
@@ -162,6 +164,7 @@ PricePlan? pricePlan(
         timers: false,
         quiet: s.quietRange,
         // u2price (D53): tomorrow's daytime when it is cheap all day.
+        oneAtATime: s.oneMachineAtATime,
         nextDayOk: s.planIntoNextDay(day),
         tomorrowHome:
             s.homeOn(DateTime(day.year, day.month, day.day + 1)),
@@ -183,7 +186,9 @@ PricePlan? pricePlan(
             .reduce((a, b) => a.isBefore(b) ? a : b);
     final band = firstStart == null
         ? null
-        : schedule.bandAt(placeFields(firstStart));
+        : schedule.bandAt(placeFields(cheapMomentOf(
+            [...runs]..sort((a, b) => a.startUtc.compareTo(b.startUtc)),
+            (u) => schedule.bandAt(placeFields(u)).cheap)));
     cheapAt = (u) {
       final b = schedule.bandAt(placeFields(u));
       return b.cheap && b == band;
@@ -193,7 +198,62 @@ PricePlan? pricePlan(
   final sorted = [...runs]..sort((a, b) => a.startUtc.compareTo(b.startUtc));
   return PricePlan(
       runs: sorted,
-      cheapWindow: _cheapStretch(sorted.first.startUtc, day, cheapAt));
+      cheapWindow: _cheapStretch(
+          hours.isEmpty
+              ? cheapMomentOf(sorted, cheapAt)
+              : sorted.first.startUtc,
+          day,
+          cheapAt));
+}
+
+/// How long a cheap stretch must be before it names a plan whose first
+/// run begins before it ([cheapMomentOf]). Own choice, no source.
+const kNamedCheapStretch = Duration(hours: 1);
+
+/// The moment whose cheap stretch names the plan of [runs] (in time order,
+/// fixed hours): the first run's start; or, when a short cheap stretch
+/// (two or three hours at night) cannot hold every run and the first one
+/// begins before it, the first cheap quarter inside a run. A stretch
+/// shorter than [kNamedCheapStretch] names nothing.
+DateTime cheapMomentOf(
+    List<CheapRun> runs, bool Function(DateTime utc) cheapAt) {
+  final start = runs.first.startUtc;
+  if (cheapAt(start)) return start;
+  const step = Duration(minutes: 15);
+  for (final r in runs) {
+    for (var u = floorQuarterUtc(r.startUtc);
+        u.isBefore(r.endUtc);
+        u = u.add(step)) {
+      if (!cheapAt(u)) continue;
+      var end = u;
+      while (cheapAt(end) && end.difference(u) < kNamedCheapStretch) {
+        end = end.add(step);
+      }
+      if (end.difference(u) >= kNamedCheapStretch) return u;
+      break;
+    }
+  }
+  return start;
+}
+
+/// Whether the cheap stretch [span] that names the plan is tonight's
+/// ("Vannacht goedkoop"): the [first] run goes after midnight, or the
+/// stretch begins from [kAwakeUntilHour] or after the coming midnight.
+bool cheapSpanAtNight(CheapRun first, Span span) {
+  if (first.overnight) return true;
+  final from = placeFields(span.fromUtc);
+  final start = placeFields(first.startUtc);
+  return from.hour >= kAwakeUntilHour ||
+      (from.hour < kAwakeFromHour &&
+          DateTime(from.year, from.month, from.day)
+              .isAfter(DateTime(start.year, start.month, start.day)));
+}
+
+/// The quarter of an hour [t] lies in, from its start.
+DateTime floorQuarterUtc(DateTime t) {
+  final q = const Duration(minutes: 15).inMilliseconds;
+  final ms = t.millisecondsSinceEpoch;
+  return DateTime.fromMillisecondsSinceEpoch(ms - ms % q, isUtc: true);
 }
 
 const _greyDay = DayPlan(
@@ -247,7 +307,7 @@ DayPlan pricePlanAsDay(PricePlan p, Settings s) {
     for (final r in p.runs)
       for (final id in r.applianceIds)
         if (byId[id] case final Appliance a)
-          PlannedRun(appliance: a, startUtc: r.startUtc),
+          r.runOf(a),
   ];
   var end = p.cheapWindow?.toUtc;
   for (final r in runs) {
@@ -260,5 +320,6 @@ DayPlan pricePlanAsDay(PricePlan p, Settings s) {
     windowEndUtc: end,
     maxSurplusKw: 0,
     runs: runs,
+    onPrice: true,
   );
 }

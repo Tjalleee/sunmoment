@@ -4,12 +4,13 @@ import 'package:flutter/material.dart';
 
 import '../background/scheduler.dart' show runMorningPipeline;
 import '../billing/shop.dart';
+import 'calm_column.dart';
 import '../config.dart' show freeOnRequestEnabled;
 import '../core/flex_load.dart' show BoilerKind;
 import '../core/place_clock.dart';
 import '../core/price_advice.dart' show PriceHour, PriceRank;
 import '../core/season.dart' show sunBackMonthFor;
-import '../core/tariff.dart' show TariffSchedule;
+import '../core/tariff.dart' show ContractKind, TariffSchedule;
 import '../data/access.dart';
 import '../data/earn_back.dart';
 import '../data/savings.dart' show worthOf;
@@ -45,7 +46,7 @@ import 'open_link.dart';
 /// [S.geldTerugIos] only names where to ask Apple.
 String moneyBackLine() => usesAppleTrial
     ? S.geldTerugIos
-    : '${S.koopGeldTerug} ${S.geldTerugAndroid}';
+    : '${S.koopGeldTerug}${S.zinTussen}${S.geldTerugAndroid}';
 
 /// 18.4.1: the clock time the trial ends, when that is later today
 /// ([S.proefEindigtOm]) or tomorrow early, within 24 hours
@@ -112,18 +113,20 @@ String purchaseAccountLine() =>
 /// Group I (angle 85): also said a few days before the trial ends
 /// (TrialSoonCard), not only on the purchase card.
 String? freeAfterTrialLine(Settings s) {
-  // 18.12.1: no sunniest moment when the plan follows the price only, or
-  // when the timing advice is switched off (timingQuiet).
-  if ((s.hasPanels || s.offGrid != null) &&
-      !s.planOnPriceOnly &&
-      !s.timingQuiet) {
-    return S.koopGratis;
-  }
+  if (sunStaysFree(s)) return S.koopGratis;
   // Fixer 5 (review r13): hourly prices keep tomorrow's cheap hours free
   // too ([FreeCheapLine] on the Morgen tab), so the line says so.
   if (freeHourlyCheapHours(s)) return S.koopGratisDalUur;
   return freeCheapSchedule(s) != null ? S.koopGratisDal : null;
 }
+
+/// Today's sunniest moment stays free after the trial here. 18.12.1: not
+/// when the plan follows the price only, or when the timing advice is
+/// switched off (timingQuiet).
+bool sunStaysFree(Settings s) =>
+    (s.hasPanels || s.offGrid != null) &&
+    !s.planOnPriceOnly &&
+    !s.timingQuiet;
 
 /// 18.13.1: whether a trial that counted nothing must not blame the sun:
 /// a home without panels, or more than half of the trial's days [span]
@@ -206,6 +209,12 @@ class _PaywallCardState extends State<PaywallCard> {
         if (_smallLine) S.koopPuntKlein,
       ];
 
+  /// Today's sunniest moment stays free here ([sunStaysFree]).
+  bool get _sunFree {
+    final s = widget.settings;
+    return s == null || sunStaysFree(s);
+  }
+
   bool get _smallLine {
     final s = widget.settings;
     if (s == null || s.offGrid != null) return false;
@@ -219,6 +228,11 @@ class _PaywallCardState extends State<PaywallCard> {
       ? [
           ...S.koopPunten.take(S.koopPunten.length - 1),
           if ((widget.settings?.evPhases ?? 0) > 0) S.koopPuntAuto,
+          // The boiler in the cheap hours also without panels
+          // ([Settings.boilerOnPriceNoPanels], today.dart _flexShown).
+          if ((widget.settings?.boilerOnPriceNoPanels ?? false) &&
+              widget.settings!.boiler != BoilerKind.none)
+            S.autoBoilerTitel(car: false, boiler: true),
         ]
       : widget.settings == null
       ? S.koopPunten
@@ -238,14 +252,6 @@ class _PaywallCardState extends State<PaywallCard> {
   bool get _nothingToLock {
     final s = widget.settings;
     return s != null && Access.nothingToLockFor(s);
-  }
-
-  /// Fixed cheap hours without panels: after the trial "Vandaag goedkoop:
-  /// 23:00–07:00" stays free (review 6, §25.1; [FreeCheapLine]).
-  bool get _cheapHoursFree {
-    final s = widget.settings;
-    return s != null &&
-        (freeCheapSchedule(s) != null || freeHourlyCheapHours(s));
   }
 
   /// What stays free after the trial ([freeAfterTrialLine]).
@@ -388,7 +394,7 @@ class _PaywallCardState extends State<PaywallCard> {
         crossAxisAlignment: CrossAxisAlignment.stretch,
         children: [
           // Alignment round (30 Nov 2026): at the card's text edge.
-          Text('${S.betalingNogVerwerkt} ${S.betalingNogVerwerktVervolg}',
+          Text('${S.betalingNogVerwerkt}${S.zinTussen}${S.betalingNogVerwerktVervolg}',
               textAlign: TextAlign.start, style: theme.textTheme.bodyLarge),
           const SizedBox(height: 12),
           OutlinedButton(
@@ -1003,8 +1009,7 @@ class _PaywallCardState extends State<PaywallCard> {
         ? _trialOffer(theme, colors, buyButton)
         : Padding(
       padding: const EdgeInsets.fromLTRB(16, 16, 16, 12),
-      child: Column(
-        crossAxisAlignment: CrossAxisAlignment.stretch,
+      child: CalmColumn(
         children: [
           if (!widget.supportOnly) ..._trialPart(theme),
           // Without panels only fixed cheap hours stay free after the
@@ -1175,8 +1180,7 @@ class _PaywallCardState extends State<PaywallCard> {
     return Card(
       color: widget.showTitle ? theme.colorScheme.surfaceContainerLow : warm,
       clipBehavior: Clip.antiAlias,
-      child: Column(
-        crossAxisAlignment: CrossAxisAlignment.stretch,
+      child: CalmColumn(
         children: [
           if (widget.showTitle)
             // The morning sky of a sunny day, with the title in it.
@@ -1211,17 +1215,11 @@ class _PaywallCardState extends State<PaywallCard> {
             ),
           // Fixer 51 (r133): the body fills in as the store, the trial
           // and the offer answer; its height follows softly instead of
-          // jumping (at once when the phone asks for less motion; no
-          // AnimatedSize then: a zero duration asserts).
-          if (MediaQuery.maybeDisableAnimationsOf(context) ?? false)
-            body
-          else
-            AnimatedSize(
-              duration: SunMotion.short,
-              curve: SunMotion.move,
-              alignment: Alignment.topCenter,
-              child: body,
-            ),
+          // jumping ([CalmColumn]; at once when the phone asks for less motion).
+          // A row of its own per kind of body: "Meer over kopen" inside it
+          // opens in one movement, not in two on top of each other.
+          KeyedSubtree(
+              key: ValueKey(('koop_inhoud', free, _offerTrial)), child: body),
         ],
       ),
     );
@@ -1280,7 +1278,11 @@ class _PaywallCardState extends State<PaywallCard> {
         // Update 4 (u4money, a50 #24): on iPhone the trial never starts
         // by itself; the person starts it here.
         child: Text(
-            _trialStarted
+            // "Elk uur een andere prijs" where the app has no prices.
+            widget.settings?.contract?.kind == ContractKind.dynamic &&
+                    !(widget.settings?.hasPanels ?? false)
+                ? S.gratisVoorJouUurGeen
+                : _trialStarted
                 ? S.gratisVoorJouProefAl
                 : S.gratisVoorJou(Access.trialDays, zelf: usesAppleTrial),
             style: theme.textTheme.bodyLarge),
@@ -1314,32 +1316,31 @@ class _PaywallCardState extends State<PaywallCard> {
     return Padding(
       key: const ValueKey('proef_aanbod'),
       padding: const EdgeInsets.fromLTRB(16, 16, 16, 12),
-      child: Column(
-        crossAxisAlignment: CrossAxisAlignment.stretch,
+      child: CalmColumn(
         children: [
-          // Without panels nothing stays free after the trial, and car
-          // and boiler follow the sun (as the card after the trial).
+          // What stays free is the same as on the card after the trial
+          // ([freeAfterTrialLine]): the sunniest moment, the cheap hours
+          // (§25.1; also with panels and the plan on the price alone), or
+          // nothing.
           Text(
-              _noPanels
-                  ? S.proefStartKort(Access.trialDays)
-                  : S.proefStartUitleg(Access.trialDays),
+              _sunFree
+                  ? S.proefStartUitleg(Access.trialDays)
+                  : S.proefStartKort(Access.trialDays),
               style: theme.textTheme.bodyLarge),
-          // §25.1: with fixed cheap hours those stay free after it.
-          if (_noPanels && _cheapHoursFree) ...[
-            const SizedBox(height: 8),
-            Text(
-                freeHourlyCheapHours(widget.settings!)
-                    ? S.koopGratisDalUur
-                    : S.koopGratisDal,
-                style: theme.textTheme.bodyLarge),
-          ],
+          if (!_sunFree)
+            if (_freeLine case final free?) ...[
+              const SizedBox(height: 8),
+              Text(free,
+                  key: const ValueKey('proef_gratis_blijft'),
+                  style: theme.textTheme.bodyLarge),
+            ],
           // Review 5, §4.5 (r5-e): in the months with little sun on this
           // roof, starting later is fine (the trial counts calendar days
           // on iOS). Length, what closes and the price stay as they are
           // (App Review Guidelines 3.1.1).
           if (_lowSunNow) ...[
             const SizedBox(height: 8),
-            Text(S.proefLaterStarten,
+            Text(S.proefLaterStarten(zon: _sunFree),
                 key: const ValueKey('proef_later'),
                 style: theme.textTheme.bodyMedium),
           ],

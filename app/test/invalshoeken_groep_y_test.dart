@@ -409,12 +409,12 @@ void main() {
     test('a dialog with one field opens with the keyboard up', () {
       for (final (path, key) in [
         ('lib/ui/houses_fields.dart', "ValueKey('huis_naam')"),
-        ('lib/ui/today/extras.dart', 'labelText: S.opbrengstVeld'),
+        ('lib/ui/today/extras.dart', 'labelText: back == 0 ? S.opbrengstVeld'),
       ]) {
         final s = File(path).readAsStringSync();
         final at = s.indexOf(key);
         expect(at, greaterThan(0), reason: path);
-        final around = s.substring(at - 400, at + 400);
+        final around = s.substring(at - 700, at + 400);
         expect(around, contains('autofocus: true'), reason: path);
       }
     });

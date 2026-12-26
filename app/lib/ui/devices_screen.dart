@@ -68,7 +68,7 @@ import 'smart_plug_screen.dart';
 import 'home_connect_screen.dart' show HomeConnectCard;
 import '../devices/smart_plug.dart' show smartPlugAvailable;
 import 'modal_motion.dart';
-import 'announce.dart' show announce, showSaidBar;
+import 'announce.dart' show announce, barTime, showSaidBar;
 
 /// KOPPEL-2: the brands in the list ("Of kies je merk"). Several brands
 /// share one protocol (SunSpec); [label] is what is stored and names the
@@ -141,6 +141,16 @@ enum DeviceBrand {
   solarAssistant(DeviceProtocol.solarAssistant, 'SolarAssistant'),
   sunStrong(DeviceProtocol.sunStrongPvs, 'SunStrong PVS'),
   boschK40(DeviceProtocol.boschK40, 'Bosch K 40 RF'),
+  // 25 December 2026: eight more documented local interfaces
+  // (sources in each reader).
+  iometer(DeviceProtocol.iometer, 'IOmeter'),
+  stromleser(DeviceProtocol.stromleser, 'stromleser.one'),
+  smartstuff(DeviceProtocol.smartstuffP1, 'Smartstuff'),
+  dsmrLogger(DeviceProtocol.dsmrLogger, 'DSMR-logger'),
+  cozifyHan(DeviceProtocol.cozifyHan, 'Cozify'),
+  goEController(DeviceProtocol.goEController, 'go-e Controller'),
+  openEvse(DeviceProtocol.openEvse, 'OpenEVSE'),
+  smartEvse(DeviceProtocol.smartEvse, 'SmartEVSE'),
   // KOPPEL-CLOUD (21 December 2026): via the maker's server with the
   // user's own key (devices/cloud_http.dart); their own group in the list.
   foxEssCloud(DeviceProtocol.foxEssCloud, 'Fox ESS'),
@@ -160,7 +170,7 @@ enum DeviceBrand {
   String get title => switch (this) {
         sunspec => S.koppelAndereSunSpec,
         homewizardV2 => 'HomeWizard P1 · API v2',
-        shelly => 'Shelly Pro 3EM / Pro EM / EM Gen3',
+        shelly => 'Shelly Pro 3EM / Pro EM / EM Gen3 / 3EM / EM',
         huawei => 'Huawei SUN2000 / LUNA2000',
         sungrow => 'Sungrow SH / SG',
         openDtu => 'OpenDTU (Hoymiles)',
@@ -208,6 +218,10 @@ enum DeviceBrand {
         solarAssistant => 'SolarAssistant',
         sunStrong => 'SunPower / SunStrong PVS5 / PVS6',
         boschK40 => 'Bosch / Buderus / IVT K 40 RF (MX400)',
+        smartstuff => 'Smartstuff P1 Dongle',
+        dsmrLogger => 'DSMR-logger (DSMRloggerAPI)',
+        cozifyHan => 'Cozify HAN',
+        smartEvse => 'SmartEVSE v3',
         foxEssCloud => 'Fox ESS (Fox ESS Cloud)',
         senecConnect => 'SENEC (SENEC.Connect)',
         victronVrm => 'Victron VRM',
@@ -219,6 +233,9 @@ enum DeviceBrand {
   /// from community sources, not the maker).
   bool get canFlip =>
       this == shelly ||
+      // The sign of its grid meter is not in the maker's note.
+      this == solarEdge ||
+      this == goEController ||
       this == huawei ||
       this == marstek ||
       this == iammeter ||
@@ -254,7 +271,8 @@ enum DeviceBrand {
         powerfox => DeviceSecretKind.deviceId,
         wattwaechter || tasmota => DeviceSecretKind.optionalPassword,
         fritz => DeviceSecretKind.login,
-        nrgkick || cfos => DeviceSecretKind.optionalLogin,
+        nrgkick || cfos || smartstuff || openEvse =>
+          DeviceSecretKind.optionalLogin,
         _ => DeviceSecretKind.none,
       };
 
@@ -384,6 +402,7 @@ bool deviceProtocolModbus(DeviceProtocol? p) => const {
 /// - go-e: "For that the HTTP API (v2) has to be enabled from the app",
 ///   and its keys "can be read and written via the HTTP Api"
 ///   (D-laden-warmte.md §1, github.com/goecharger/go-eCharger-API-v2);
+///   the go-e Controller says the same (go-eController-API, http-en.md);
 /// - NRGkick: "Each API can be enabled within the NRGkick App" and "If an
 ///   authentication is desired, BasicAuth can be enabled", /control
 ///   writes (D-laden-warmte.md §3);
@@ -397,6 +416,7 @@ bool deviceProtocolOpen(DeviceProtocol? p) => const {
       DeviceProtocol.kebaUdp,
       DeviceProtocol.youless,
       DeviceProtocol.goE,
+      DeviceProtocol.goEController,
       DeviceProtocol.nrgkick,
       DeviceProtocol.indevolt,
       DeviceProtocol.sunEnergyXt,
@@ -479,7 +499,11 @@ const kDeviceOwnNoticeKey = 'device_own_notice_seen_v1';
 bool get deviceLinkSearchesWifi =>
     _searchesHomeWizard ||
     deviceLinkBrands.contains(DeviceBrand.homey.key) ||
-    deviceLinkBrands.contains(DeviceBrand.sparky.key);
+    deviceLinkBrands.contains(DeviceBrand.sparky.key) ||
+    kWifiKinds.any((k) => _offersProtocol(k.protocol));
+
+bool _offersProtocol(DeviceProtocol p) =>
+    DeviceBrand.offered.any((b) => b.protocol == p);
 
 bool get _searchesHomeWizard =>
     deviceLinkBrands.contains(DeviceBrand.homewizard.key) ||
@@ -495,15 +519,19 @@ Future<List<FoundDevice>> discoverOffered() async {
     discoverP1Dongles(
         homey: deviceLinkBrands.contains(DeviceBrand.homey.key),
         sparky: deviceLinkBrands.contains(DeviceBrand.sparky.key)),
+    discoverWifiKinds(_offersProtocol),
   ]);
-  return [...got[0], ...got[1]];
+  return [for (final g in got) ...g];
 }
 
 /// The brand of a found device.
 DeviceBrand foundBrand(FoundDevice f) => switch (f.protocol) {
       DeviceProtocol.homeyDongle => DeviceBrand.homey,
       DeviceProtocol.sparkyLocal => DeviceBrand.sparky,
-      _ => DeviceBrand.homewizard,
+      _ => DeviceBrand.offered
+              .where((b) => b.protocol == f.protocol)
+              .firstOrNull ??
+          DeviceBrand.homewizard,
     };
 
 /// KOPPEL-3: the group headings, in this order.
@@ -552,6 +580,47 @@ const _searchAlias = {
   DeviceBrand.smartGateways: ['Connectix'],
   DeviceBrand.esphome: ['Zuidwijk'],
   DeviceBrand.tasmota: ['Hichi', 'bitShake'],
+  DeviceBrand.stromleser: ['energieleser'],
+  DeviceBrand.dsmrLogger: ['Aandewiel', 'DSMR logger'],
+};
+
+/// 25 December 2026: where the owner (or the installer) turns the local
+/// interface on, in the words of the maker's own menu, as the pages below
+/// give them (read that day, SolarEdge's on 20 December). Not translated: these are the words on
+/// the screen.
+/// - Anker: README of anker-charging/ha-anker-solix-official;
+/// - Sungrow: support.gridx.de, article 634311 (iSolarCloud);
+/// - go-e, go-e Controller: the screenshots of http-en.md in the maker's
+///   go-eCharger-API-v2 and go-eController-API repositories;
+/// - KOSTAL: documents.kostal.com, PLENTICORE G3, "Modbus/SunSpec (TCP)";
+/// - SMA: SMA-Modbus-general-TI-en-10, §4.1;
+/// - SolarEdge: SunSpec implementation technical note v3.3;
+/// - EcoFlow: README of ha-ecoflow-official, question 3;
+/// - INDEVOLT: docs.indevolt.com, open-data/http ("Local API", mode HTTP);
+/// - NRGkick, BLUETTI: Home Assistant's pages for them;
+/// - KEBA P40: docs.evcc.io/en/chargers/keba-kecontact-p40;
+/// - MENNEKES: support.gridx.de, article 645380 (AMTRON 4You series).
+const kDeviceMenuPaths = {
+  DeviceBrand.anker: 'Three-Party Control Settings → Modbus TCP',
+  DeviceBrand.sungrow: 'iSolarCloud → Settings → Device → Settings → '
+      'Common parameters → Modbus TCP 502 port on/off',
+  DeviceBrand.goE:
+      'Internet → Erweiterte Einstellungen → Aktiviere lokale HTTP API v2',
+  DeviceBrand.goEController:
+      'Internet → Erweiterte Einstellungen → Lokale HTTP API v2 erlauben',
+  DeviceBrand.kostal: 'Settings → Modbus/SunSpec (TCP) → Activate Modbus',
+  DeviceBrand.sma: 'External Communication → Modbus → TCP Server → '
+      'Activated: Yes',
+  DeviceBrand.solarEdge: 'Commissioning → Site Communication → Modbus TCP → '
+      'Enable',
+  DeviceBrand.ecoflow: 'EcoFlow App → Modbus TCP',
+  DeviceBrand.nrgkick: 'Extended → Local API → JSON API',
+  DeviceBrand.bluetti: 'Settings → Modbus TCP → Enable, Port 502',
+  DeviceBrand.bluettiMeter: 'Settings → Modbus TCP → Enable, Port 502',
+  DeviceBrand.indevolt: 'Local API → HTTP',
+  DeviceBrand.kebaP40: 'Modbus → Enable',
+  DeviceBrand.mennekes:
+      'Settings → Network → External energy management → Modbus TCP',
 };
 
 /// Verbeteringen G (G3): whether the brand search [query] is about a
@@ -776,8 +845,13 @@ String? deviceFaultText(DeviceBrand b, DeviceException e) {
             (b == DeviceBrand.amsReader && detail == 'meter link') ||
             ((b == DeviceBrand.youless ||
                     b == DeviceBrand.wattwaechter ||
-                    b == DeviceBrand.ecoTracker) &&
-                detail == 'stale'):
+                    b == DeviceBrand.ecoTracker ||
+                    b == DeviceBrand.iometer ||
+                    b == DeviceBrand.stromleser ||
+                    b == DeviceBrand.cozifyHan ||
+                    b == DeviceBrand.powerfox) &&
+                detail == 'stale') ||
+            detail == 'no meter data':
       return S.amKoppelGeenMeterData;
     // Group V: a device that answers without a value of now: BLUETTI's
     // meter register says "offline", a Neurio sample is minutes old, Home
@@ -798,6 +872,9 @@ String? deviceFaultText(DeviceBrand b, DeviceException e) {
         when b == DeviceBrand.warp &&
             (detail == 'meter 404' || detail == 'no power'):
       return S.koppelStapWarp;
+    case DeviceFault.unknownAnswer
+        when b == DeviceBrand.smartEvse && detail == 'no ev meter':
+      return S.aqKoppelStapSmartEvse;
     // Home Assistant without grid, panels or battery in its Energy
     // dashboard.
     case DeviceFault.unknownAnswer
@@ -1934,7 +2011,7 @@ class _DevicesScreenState extends State<DevicesScreen> {
       // interface that is off; its steps say the app cannot log in and
       // the password stays on.
       DeviceFault.apiOff => b == DeviceBrand.shelly && e.detail == 'login'
-          ? _steps(b)
+          ? S.koppelStapShelly
           : '${S.koppelApiUit}${S.zinTussen}${_steps(b)}',
       // Verbeteringen B7: a stored password or token the device refuses;
       // "press the button again" is HomeWizard's way only.
@@ -1957,7 +2034,9 @@ class _DevicesScreenState extends State<DevicesScreen> {
         DeviceBrand.sunspec => S.koppelStapSunSpec,
         DeviceBrand.victron => S.koppelStapVictron,
         DeviceBrand.zendure => S.koppelStapZendure,
-        DeviceBrand.shelly => S.koppelStapShelly,
+        // First what to do; that a password stays on is only half of it.
+        DeviceBrand.shelly =>
+          '${S.aqKoppelStapAdres}${S.zinTussen}${S.koppelStapShelly}',
         DeviceBrand.huawei => S.koppelStapHuawei,
         DeviceBrand.sungrow => S.koppelStapSungrow,
         DeviceBrand.openDtu => S.koppelStapOpenDtu,
@@ -2005,6 +2084,14 @@ class _DevicesScreenState extends State<DevicesScreen> {
         DeviceBrand.solarAssistant => S.koppelStapSolarAssistant,
         DeviceBrand.sunStrong => S.koppelStapSunStrong,
         DeviceBrand.boschK40 => S.koppelStapBosch,
+        DeviceBrand.iometer => S.aqKoppelStapAdres,
+        DeviceBrand.stromleser => S.aqKoppelStapAdres,
+        DeviceBrand.smartstuff => S.aqKoppelStapAdres,
+        DeviceBrand.dsmrLogger => S.aqKoppelStapAdres,
+        DeviceBrand.cozifyHan => S.aqKoppelStapAdres,
+        DeviceBrand.goEController => S.aqKoppelStapGoEController,
+        DeviceBrand.openEvse => S.aqKoppelStapAdres,
+        DeviceBrand.smartEvse => S.aqKoppelStapSmartEvse,
         DeviceBrand.foxEssCloud => S.koppelStapFoxEss,
         DeviceBrand.senecConnect => S.koppelStapSenec,
         DeviceBrand.victronVrm => S.koppelStapVictronVrm,
@@ -2281,11 +2368,13 @@ class _DevicesScreenState extends State<DevicesScreen> {
     announce(context, S.koppelGekoppeld(d.label), alsoShown: true);
     messenger.showSnackBar(SnackBar(
         key: const ValueKey('koppel_gekoppeld'),
+        duration: barTime(S.koppelGekoppeld(d.label)),
         content: Text(S.koppelGekoppeld(d.label))));
     if (deviceLinkWarningsEnabled && gone.any((o) => deviceProtocolModbus(o.protocol))) {
       announce(context, S.koppelModbusUit, alsoShown: true);
       messenger.showSnackBar(SnackBar(
           key: const ValueKey('koppel_modbus_uit'),
+          duration: barTime(S.koppelModbusUit),
           content: Text(S.koppelModbusUit)));
     } else if (deviceLinkWarningsEnabled &&
         gone.any((o) => deviceProtocolOpen(o.protocol))) {
@@ -2293,6 +2382,7 @@ class _DevicesScreenState extends State<DevicesScreen> {
       announce(context, S.koppelOpenUit, alsoShown: true);
       messenger.showSnackBar(SnackBar(
           key: const ValueKey('koppel_open_uit'),
+          duration: barTime(S.koppelOpenUit),
           content: Text(S.koppelOpenUit)));
     }
     if (_scroll.hasClients) {
@@ -2445,6 +2535,7 @@ class _DevicesScreenState extends State<DevicesScreen> {
       announce(context, S.koppelModbusUit, alsoShown: true);
       ScaffoldMessenger.of(context).showSnackBar(SnackBar(
           key: const ValueKey('koppel_modbus_uit'),
+          duration: barTime(S.koppelModbusUit),
           content: Text(S.koppelModbusUit)));
     }
     // K9 (advice step 5.4): nor an interface without a password.
@@ -2452,6 +2543,7 @@ class _DevicesScreenState extends State<DevicesScreen> {
       announce(context, S.koppelOpenUit, alsoShown: true);
       ScaffoldMessenger.of(context).showSnackBar(SnackBar(
           key: const ValueKey('koppel_open_uit'),
+          duration: barTime(S.koppelOpenUit),
           content: Text(S.koppelOpenUit)));
     }
     // Verbeteringen A21: the key still works in the user's account.
@@ -2460,6 +2552,7 @@ class _DevicesScreenState extends State<DevicesScreen> {
           alsoShown: true);
       ScaffoldMessenger.of(context).showSnackBar(SnackBar(
           key: const ValueKey('koppel_cloud_intrekken'),
+          duration: barTime(S.koppelCloudSleutelIntrekken(deviceMakerName(d))),
           content: Text(S.koppelCloudSleutelIntrekken(deviceMakerName(d)))));
     }
   }
@@ -2767,7 +2860,8 @@ class _DevicesScreenState extends State<DevicesScreen> {
                 Semantics(
                   liveRegion: i == 0,
                   child: ListTile(
-                  key: ValueKey('gevonden_${f.host}'),
+                  key: ValueKey('gevonden_${f.host}'
+                      '${_found.any((o) => !identical(o, f) && o.host == f.host) ? '_${f.protocol.code}' : ''}'),
                   contentPadding: EdgeInsets.zero,
                   enabled: f.apiEnabled,
                   leading: const AppIcon(Icons.wifi),
@@ -2786,7 +2880,7 @@ class _DevicesScreenState extends State<DevicesScreen> {
                           '${S.koppelApiUit}${S.zinTussen}${_steps(foundBrand(f))}'),
                   // Verbeteringen A28: the steps come into sight.
                   onTap: () => _choose(foundBrand(f),
-                      host: f.host, serial: f.serial, scroll: true),
+                      host: foundAddress(f), serial: f.serial, scroll: true),
                   ),
                 ),
               if (_found.isEmpty)
@@ -2961,6 +3055,13 @@ class _DevicesScreenState extends State<DevicesScreen> {
               if (_brand == p) ...[
                 const SizedBox(height: 8),
                 Text(_steps(p), style: theme.textTheme.bodyMedium),
+                if (kDeviceMenuPaths[p] case final path?)
+                  Padding(
+                    padding: const EdgeInsets.only(top: 8),
+                    child: Text(S.aqKoppelMenu(path),
+                        key: const ValueKey('koppel_menu'),
+                        style: theme.textTheme.bodyMedium),
+                  ),
                 // K9: what "Nieuw" means, for the brand the user tapped.
                 if (deviceBrandTrial(p.key))
                   Padding(

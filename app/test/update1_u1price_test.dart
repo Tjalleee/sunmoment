@@ -220,8 +220,11 @@ void main() {
     test('Solar Sharer is opt-in: never chosen at once', () {
       for (final adm in ['AU-NSW', 'AU-QLD', 'AU-SA']) {
         final p = TariffPlace(Country.world, cc: 'AU', adm: adm);
-        // Queensland has the regional Tariff 12E beside it.
-        expect(presetsFor(p).length, adm == 'AU-QLD' ? 2 : 1, reason: adm);
+        // Beside it: Queensland's regional Tariff 12E and the hours of
+        // two grid companies in New South Wales and two in South Australia.
+        expect(presetsFor(p).length,
+            const {'AU-QLD': 2, 'AU-NSW': 3, 'AU-SA': 3}[adm],
+            reason: adm);
         expect(defaultPresetFor(p), isNull, reason: adm);
       }
     });

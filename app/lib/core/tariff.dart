@@ -7,6 +7,7 @@ import '../data/regelboek_gen.dart';
 import '../data/savings.dart' show maxPerKwh;
 import 'day_plan.dart';
 import 'dk_grid.dart';
+import 'grid_areas.dart';
 import 'holidays.dart';
 import 'place_clock.dart';
 import 'price_advice.dart';
@@ -312,6 +313,8 @@ class Contract {
 /// 29 November 2026 (au_sharer_qld; before, au_sharer_nsw held there).
 const kPresetMoved = <String, Map<String, String>>{
   'au_sharer_nsw': {'AU-QLD': 'au_sharer_qld'},
+  // Its own holidays since 25 December 2026.
+  'us_unitil_tou': {'US-MA': 'us_unitil_ma'},
 };
 
 /// [c] with its preset moved for the state [adm] ([kPresetMoved]).
@@ -335,8 +338,23 @@ class TariffPlace {
   /// Location facts (5 December 2026): the place's GeoNames admin-1 name
   /// ([Place.area]: "Madeira", "North Brabant"), or null.
   final String? area;
+
+  /// Where the home is, for its grid company; null when not known.
+  final double? lat, lon;
   const TariffPlace(this.country,
-      {this.cc, this.adm, this.region, this.placeName = '', this.area});
+      {this.cc,
+      this.adm,
+      this.region,
+      this.placeName = '',
+      this.area,
+      this.lat,
+      this.lon});
+
+  /// The names of the grid companies around the home
+  /// ([gridCompaniesAt]), or null when the app cannot know them.
+  List<String>? get gridAreas => lat == null || lon == null
+      ? null
+      : [for (final c in gridCompaniesAt(iso, lat, lon)) c.name];
 
   /// The ISO country code, also for the ten countries the app knows.
   String get iso =>
@@ -432,6 +450,12 @@ class TouPreset {
 
   /// Whether the hours hold on [now] and were reviewed in time.
   bool shownOn(DateTime? now) => rule?.meta.shown(ruleDay(now)) ?? true;
+
+  /// Whether the hours start on a later day than [now].
+  bool startsAfter(DateTime now) {
+    final from = rule?.meta.validFrom;
+    return from != null && ruleDay(now).compareTo(from) < 0;
+  }
 }
 
 /// u2price (D26): the countries where the weekend is Friday and Saturday
@@ -489,6 +513,80 @@ final tariffPresets = <TouPreset>[
     if (r.listed) TouPreset.fromRule(r),
 ];
 
+/// The grid fees per time of day of the rule book ([TariffRule.gridFee]:
+/// Germany, § 14a EnWG Modul 3, one per grid company), by their name.
+final gridFeePresets = <TouPreset>[
+  for (final r in tariffRules)
+    if (r.gridFee) TouPreset.fromRule(r),
+]..sort((a, b) => a.source.toLowerCase().compareTo(b.source.toLowerCase()));
+
+/// How long before its first day a grid fee can be picked: the companies
+/// publish the hours of a year in the last months of the year before.
+const kGridFeeAheadDays = 45;
+
+/// The [gridFeePresets] that hold in the country of [p] on [now] or start
+/// within [kGridFeeAheadDays]: the companies around the home first
+/// ([gridCompaniesAt]), then those of the town, then by name. Which one
+/// counts is never guessed: the user picks the grid company.
+List<TouPreset> gridFeesFor(TariffPlace p, {DateTime? now}) {
+  final d = now ?? placeNow();
+  final ahead = DateTime(d.year, d.month, d.day + kGridFeeAheadDays);
+  final here = [
+    for (final t in gridFeePresets)
+      if ((t.shownOn(d) || (t.startsAfter(d) && t.shownOn(ahead))) &&
+          t.rule!.where.any((w) => w.cc == p.iso))
+        t,
+  ];
+  final near = [for (final c in gridCompaniesAt(p.iso, p.lat, p.lon)) c.ruleId];
+  int rank(TouPreset t) {
+    final i = near.indexOf(t.id);
+    if (i >= 0) return i;
+    return t.rule!.where.any((w) => w.towns.contains(p.placeName))
+        ? near.length
+        : near.length + 1;
+  }
+
+  // Sorted by rank; within a rank the order by name stays.
+  return [
+    for (var r = 0; r <= near.length + 1; r++) ...here.where((t) => rank(t) == r),
+  ];
+}
+
+/// Whether some hour of [day] or the day after differs from the others in
+/// [t]: a grid fee may be the same all day in some quarters of the year.
+bool gridFeeVaries(TouPreset t, DateTime day) {
+  final first = t.bandAt(DateTime(day.year, day.month, day.day), false);
+  for (var q = 0; q < 2 * 96; q++) {
+    final w = DateTime(day.year, day.month, day.day, 0, q * 15);
+    if (t.bandAt(w, false) != first) return true;
+  }
+  return false;
+}
+
+/// The first day after [day] on which the hours of [t] differ, for a grid
+/// fee that is the same all day on [day] (a quarter of the year without
+/// hours, or a fee picked before it begins). Null when [day] itself
+/// differs by the hour, or when no such day comes in the fee's dates.
+DateTime? gridFeeVariesFrom(TouPreset t, DateTime day) {
+  bool varies(DateTime d) {
+    final first = t.bandAt(DateTime.utc(d.year, d.month, d.day), false);
+    for (var q = 1; q < 96; q++) {
+      if (t.bandAt(DateTime.utc(d.year, d.month, d.day, 0, q * 15), false) !=
+          first) {
+        return true;
+      }
+    }
+    return false;
+  }
+
+  if (varies(day)) return null;
+  for (var i = 1; i <= 366; i++) {
+    final d = DateTime(day.year, day.month, day.day + i);
+    if (varies(d)) return d;
+  }
+  return null;
+}
+
 /// Denmark's grid tariff (not a contract the user picks): almost every
 /// grid company charges per hour, highest 17–21, lowest 0–6. Also for a
 /// fixed supplier price, so this is what "Weet ik niet" means there.
@@ -511,10 +609,11 @@ Band _dkGrid(DateTime w, bool holiday) =>
 /// was reviewed in time (core/regelboek.dart). Elsewhere, and after a
 /// rule's shelf life: own hours.
 List<TouPreset> presetsFor(TariffPlace p, {DateTime? now}) {
+  final gridAreas = p.gridAreas;
   final out = [
     for (final t in tariffPresets)
       if (t.rule?.whereFor(p.iso, p.adm, p.region, p.placeName,
-                  area: p.area) !=
+                  area: p.area, gridAreas: gridAreas) !=
               null &&
           t.shownOn(now))
         t,
@@ -541,7 +640,8 @@ TouPreset? defaultPresetFor(TariffPlace p, {DateTime? now}) {
   final l = [
     for (final t in presetsFor(p, now: now))
       if (t.rule
-              ?.whereFor(p.iso, p.adm, p.region, p.placeName, area: p.area)
+              ?.whereFor(p.iso, p.adm, p.region, p.placeName,
+                  area: p.area, gridAreas: p.gridAreas)
               ?.auto ??
           false)
         t,
@@ -728,6 +828,12 @@ class TariffSchedule {
     // than the real one, so a run moved out of the evening never saves
     // more in the sum than it does on the bill.
     if (b != Band.low && ownPrice != null) return ownPrice;
+    // A tariff that got its cheapest period later: whoever typed prices
+    // before had no field for it. The off-peak price holds until then; the
+    // real one is lower, so no sum says too much.
+    if (b == Band.low && _lowAddedLater.contains(p?.id)) {
+      return ownPrices[Band.offPeak];
+    }
     return null;
   }
 
@@ -747,6 +853,9 @@ class TariffSchedule {
     return known.isEmpty ? null : known.reduce((a, b) => a < b ? a : b);
   }
 }
+
+/// Presets of 1.0.34 that had no [Band.low] there and have one now.
+const _lowAddedLater = {'us_aps_tou_4_7'};
 
 /// Cluster kappa (A-19, 29 November 2026): the most a Solar Sharer
 /// household uses free per day in the free hours (AER, Energy Made Easy:
@@ -986,6 +1095,29 @@ bool Function(PriceHour) cheapIn(List<PriceHour> day) {
   return (q) => q.mean == lo;
 }
 
+/// The cheap stretch of [t] that a run from [startUtc] for [length] runs
+/// into, when it begins outside the cheap hours; else null.
+Span? cheapPartOf(TariffSchedule t, DateTime startUtc, Duration length) {
+  const q = Duration(minutes: 15);
+  bool cheap(DateTime u) => t.bandAt(placeFields(u)).cheap;
+  if (cheap(startUtc)) return null;
+  final ms = startUtc.millisecondsSinceEpoch;
+  final end = startUtc.add(length);
+  for (var u = DateTime.fromMillisecondsSinceEpoch(
+              ms - ms % q.inMilliseconds, isUtc: true)
+          .add(q);
+      u.isBefore(end);
+      u = u.add(q)) {
+    if (!cheap(u)) continue;
+    var to = u;
+    for (var n = 0; n < 96 && cheap(to); n++) {
+      to = to.add(q);
+    }
+    return (fromUtc: u, toUtc: to);
+  }
+  return null;
+}
+
 /// Hand-started runs and the price of "a normal moment": the mean price
 /// over 07:00–22:00 of that day (design §5), or over the hours of the
 /// user's own [habit]. Null when a price in those hours is unknown.
@@ -1100,6 +1232,7 @@ TariffDay planTariffDay(
   QuietHours? quiet,
   bool nextDayOk = true,
   bool? tomorrowHome,
+  bool oneAtATime = false,
   bool? edgeMargin,
   bool Function(DateTime utc)? sunCost,
 }) {
@@ -1132,9 +1265,17 @@ TariffDay planTariffDay(
   // update 4 (a50 #20): one price all day is "the time does not matter",
   // unless that price is not cheap and tomorrow's daytime is (own hours
   // with only a cheap weekend, on a Friday): then the plan waits for it.
+  // The last day of a season with one price, before one with a cheap
+  // night (a grid fee per quarter of the year): the coming night is
+  // already cheaper, so a run may wait for it as on any other evening.
+  final nextNight = bands.length == 1 &&
+      next.any((h) =>
+          h.rank == PriceRank.cheap &&
+          h.startUtc.isBefore(placeDateUtc(tomorrow.year, tomorrow.month,
+              tomorrow.day, kAwakeFromHour)));
   if (bands.length == 1) {
     final band = Band.values[bands.first.toInt()];
-    if (band.cheap || !nextDaytime) {
+    if (band.cheap || !(nextDaytime || nextNight)) {
       return TariffDay(flat: true, flatBand: band);
     }
   }
@@ -1167,6 +1308,7 @@ TariffDay planTariffDay(
     quiet: quiet,
     nextDaytime: nextDaytime,
     nextDayHome: tomorrowHome ?? someoneHome,
+    oneAtATime: oneAtATime,
     // update 4 (a50 #19): band numbers, no exchange prices.
     exchange: false,
     // 10 December 2026: a net feed-in above the price
@@ -1174,7 +1316,11 @@ TariffDay planTariffDay(
     sunCost: sunCost,
   );
   // update 4 (a50 #20): nothing to wait for after all: one price today.
-  if (bands.length == 1 && advice.cheapest.isEmpty) {
+  if (bands.length == 1 &&
+      (advice.cheapest.isEmpty ||
+          (!nextDaytime &&
+              advice.cheapest.every((r) =>
+                  r.endUtc.isBefore(next.first.startUtc))))) {
     return TariffDay(flat: true, flatBand: Band.values[bands.first.toInt()]);
   }
   // R8 #4: the rest of the day has one price, and every run stays in it

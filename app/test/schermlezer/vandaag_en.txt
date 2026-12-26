@@ -3,7 +3,7 @@
 [tekst] Monday 14 June
 [knop; gekozen] Today
 [knop] Tomorrow
-[tekst] Sunny day / Sun on your panels / from 09:00 to 18:00 / From tomorrow: partly sunny up to and including Saturday.
+[tekst] Sunny day / Sun on your panels / from 09:00 to 18:00
 [knop] Share with your household
 [kop] Washing machine: switch it on now. Done around 11:30.
 [kop] Your plan for today
@@ -16,14 +16,14 @@
 [knop] Dishwasher: why this moment?
 [knop] Timer set, Dishwasher
 [knop; dicht] Another time, Dishwasher: not today or already done
-[tekst] Tumble dryer / Set the timer to 6 hours / Done around 15:40. It starts by itself around 13:10.
-[knop] Tumble dryer: At the machine
+[tekst] 13:00 / Tumble dryer / Later / Start at 13:00
 [knop] Tumble dryer: why this moment?
-[knop] Timer set, Tumble dryer
+[knop] Remind me at 13:00
 [knop; dicht] Another time, Tumble dryer: not today or already done
 [knop] More details
 [knop] Is the estimate right? Enter how much your panels made yesterday
 [knop] Not for me
+[tekst] From tomorrow: partly sunny up to and including Saturday.
 [kop] Next few days
 [knop] What do the bars mean?
 [knop] Tomorrow, Tuesday: Partly sunny

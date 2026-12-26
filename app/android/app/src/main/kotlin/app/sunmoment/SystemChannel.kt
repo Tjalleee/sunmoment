@@ -1,6 +1,7 @@
 package app.sunmoment
 
 import android.app.Activity
+import android.app.PendingIntent
 import android.content.ActivityNotFoundException
 import android.content.ClipData
 import android.content.Intent
@@ -10,6 +11,7 @@ import android.os.Build
 import android.os.PowerManager
 import android.provider.CalendarContract
 import android.provider.Settings
+import com.dexterous.flutterlocalnotifications.ScheduledNotificationReceiver
 import com.google.android.play.core.review.ReviewManagerFactory
 import io.flutter.plugin.common.BinaryMessenger
 import io.flutter.plugin.common.MethodChannel
@@ -111,6 +113,25 @@ object SystemChannel {
                     } catch (e: Exception) {
                         result.success(false)
                     }
+                }
+                // Which of these messages Android still holds. The
+                // notification plugin answers from its own list, which
+                // survives a forced stop while the alarms do not; the
+                // alarm's PendingIntent goes with it (as WorkManager's
+                // ForceStopRunnable checks). The same intent as the
+                // plugin's: its receiver, the message's id, no action.
+                "heldMessages" -> {
+                    val app = activity.applicationContext
+                    result.success(
+                        (call.argument<List<Int>>("ids") ?: emptyList()).filter { id ->
+                            PendingIntent.getBroadcast(
+                                app,
+                                id,
+                                Intent(app, ScheduledNotificationReceiver::class.java),
+                                PendingIntent.FLAG_NO_CREATE or PendingIntent.FLAG_IMMUTABLE,
+                            ) != null
+                        },
+                    )
                 }
                 "takeLaunchAction" -> {
                     result.success(MainActivity.pendingAction)

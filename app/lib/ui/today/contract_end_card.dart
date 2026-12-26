@@ -19,7 +19,11 @@ import '../../core/place_clock.dart' show isoDay, placeNow;
 import '../../data/day_prices.dart' show offersDynamicPrices;
 import '../../data/settings.dart';
 import '../../l10n/strings.dart';
+import '../../data/prices_reminder.dart' show confirmPrices;
+import '../content_width.dart' show EndButtons;
 import '../savings_screen.dart' show ContractCompareScreen;
+import '../settings/price_change.dart' show canTakeNewPrice, takeNewPrice;
+import '../settings_screen.dart' show SettingsScreen, settingsReplanned;
 
 /// How long before the end the card comes: about six weeks.
 const kContractEndAhead = Duration(days: 42);
@@ -109,10 +113,42 @@ class ContractEndCard extends StatefulWidget {
 class _ContractEndCardState extends State<ContractEndCard> {
   bool _closed = false;
 
+  Future<void> _close({required bool past}) async {
+    if (mounted) setState(() => _closed = true);
+    // After the end the card asks whether the prices still hold: answered,
+    // so "Zijn je prijzen veranderd?" does not ask it again.
+    if (past) await confirmPrices(widget.settings);
+    try {
+      final prefs = SharedPreferencesAsync();
+      await prefs.setString(
+          contractEndSeenKey,
+          contractEndSeenWith(
+              await prefs.getString(contractEndSeenKey), widget.end));
+    } catch (_) {
+      // Not kept: the card comes once more.
+    }
+  }
+
+  Future<void> _look() async {
+    await Navigator.of(context).push<void>(MaterialPageRoute(
+        builder: (_) => SettingsScreen(
+            settings: widget.settings,
+            openContract: !widget.settings.hasPanels,
+            openTariff: widget.settings.hasPanels)));
+    await _close(past: true);
+  }
+
+  Future<void> _newPrice() async {
+    if (!await takeNewPrice(context, widget.settings)) return;
+    settingsReplanned.value++;
+    await _close(past: true);
+  }
+
   @override
   Widget build(BuildContext context) {
     if (_closed) return const SizedBox.shrink();
     final theme = Theme.of(context);
+    final past = contractEndPast(widget.end, placeNow());
     return Card(
       key: const ValueKey('contract_einde_kaart'),
       // Spacing standard (21 Nov 2026): 12 below, as every card.
@@ -128,7 +164,7 @@ class _ContractEndCardState extends State<ContractEndCard> {
             Padding(
               padding: const EdgeInsetsDirectional.only(end: 8),
               child: Text(
-                  contractEndPast(widget.end, placeNow())
+                  past
                       ? S.contractLiepKop(S.datumMetJaar(widget.end))
                       : S.contractEindeKop(S.datumMetJaar(widget.end)),
                   style: theme.textTheme.bodyLarge),
@@ -161,22 +197,28 @@ class _ContractEndCardState extends State<ContractEndCard> {
                   child: Text(S.contractKijkTerugOpen),
                 ),
               ),
-            Align(
-              alignment: AlignmentDirectional.centerEnd,
-              child: TextButton(
-                key: const ValueKey('contract_einde_begrepen'),
-                onPressed: () {
-                  setState(() => _closed = true);
-                  final prefs = SharedPreferencesAsync();
-                  prefs
-                      .getString(contractEndSeenKey)
-                      .then((raw) => prefs.setString(contractEndSeenKey,
-                          contractEndSeenWith(raw, widget.end)))
-                      .catchError((Object _) {});
-                },
-                child: Text(S.begrepen),
+            if (past && canTakeNewPrice(widget.settings))
+              Align(
+                alignment: AlignmentDirectional.centerStart,
+                child: TextButton(
+                  key: const ValueKey('contract_einde_nieuwe_prijs'),
+                  onPressed: _newPrice,
+                  child: Text(S.prijsVanafKnop),
+                ),
               ),
-            ),
+            EndButtons(children: [
+              TextButton(
+                key: const ValueKey('contract_einde_begrepen'),
+                onPressed: () => _close(past: past),
+                child: Text(past ? S.prijzenKloppen : S.begrepen),
+              ),
+              if (past)
+                TextButton(
+                  key: const ValueKey('contract_einde_nakijken'),
+                  onPressed: _look,
+                  child: Text(S.prijzenNakijken),
+                ),
+            ]),
           ],
         ),
       ),

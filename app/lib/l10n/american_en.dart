@@ -1,11 +1,12 @@
-import 'strings_en.dart';
+import 'american_en_words.dart';
 
-/// English in the United States: a date starts with the month ("Dec 25",
-/// "Friday, December 25"), so "3 Dec" is not taken for another day.
+/// English in the United States: American spelling ([StringsEnUsWords]) and
+/// a date that starts with the month ("Dec 25", "Friday, December 25"), so
+/// "3 Dec" is not taken for another day.
 /// Source: Unicode CLDR, en availableFormats (MMMd, MMMEd, MMMMEd,
 /// yMMMd), checked 25 Dec 2026:
 /// https://github.com/unicode-org/cldr-json/blob/main/cldr-json/cldr-dates-full/main/en/ca-gregorian.json
-class StringsEnUs extends StringsEn {
+class StringsEnUs extends StringsEnUsWords {
   const StringsEnUs();
 
   @override

@@ -77,7 +77,7 @@ void main() {
       legalChangeNoticeEnabled = false;
       for (final s in [_panels(), _onePrice()]) {
         final items = whatsNewItems(s);
-        expect(items.length, inInclusiveRange(2, 3));
+        expect(items.length, inInclusiveRange(2, 5));
         expect(items.map((i) => i.text), isNot(contains(S.nieuwJuridisch)));
       }
     });
@@ -91,11 +91,10 @@ void main() {
         final items = whatsNewItems(s);
         expect(items.first.text, S.nieuwJuridisch);
         expect(items.first.go, WhatsNewGo.none);
-        // The news of the version itself stays, in the same order.
-        expect(items.skip(1).map((i) => i.text).toList(),
-            before.map((i) => i.text).toList());
-        expect(items.skip(1).map((i) => i.go).toList(),
-            before.map((i) => i.go).toList());
+        // The news of the version itself stays, in the same order; the card
+        // holds five lines.
+        expect(items.skip(1).toList(), before.take(items.length - 1).toList());
+        expect(items.length, before.length < 5 ? before.length + 1 : 5);
       }
     });
 

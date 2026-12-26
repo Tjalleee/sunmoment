@@ -68,7 +68,7 @@ void main() {
       for (final MapEntry(key: l, value: list) in faqByLanguage.entries) {
         final text = _norm(list[i].$2.join('\n'));
         for (final name in names) {
-          expect(text, contains(_bare(name(Strings.of(l)))),
+          expect(text, contains(_bare(name(Strings.of(l))).trimRight()),
               reason: '${l.name}: $question');
         }
       }

@@ -157,7 +157,7 @@ class WeekStrip extends StatelessWidget {
   /// A day's word, "(geschat)" when estimated from the clouds: the same
   /// in the dialog's title as on the tile and in the spoken label.
   String _verdictText(DayOutlook d) {
-    final w = verdictLabel(d.verdict);
+    final w = verdictLabel(d.sky);
     return d.estimated ? S.verdictGeschat(w) : w;
   }
 
@@ -230,7 +230,7 @@ class WeekStrip extends StatelessWidget {
         bestMark == null &&
         topMark == null &&
         coming.every((d) =>
-            d.verdict == coming.first.verdict && _picks(d).isEmpty);
+            d.sky == coming.first.sky && _picks(d).isEmpty);
     // With the largest system fonts seven narrow columns cannot hold the
     // words: one row per day instead.
     // R3-D (review 6, §3.11): from about 118% already (was 143%): the
@@ -304,7 +304,7 @@ class WeekStrip extends StatelessWidget {
                   coming.every((d) => isPolarNight(d.day, settings.lat))
                       ? S.zonKomtNietOpRegel(
                           goedkoop: settings.priceVariesInDay)
-                      : S.gelijkeDagen(S.dagKort(coming.first.verdict),
+                      : S.gelijkeDagen(S.dagKort(coming.first.sky),
                           coming.last.day.weekday),
                   style: theme.textTheme.bodyLarge),
             ),
@@ -566,7 +566,7 @@ class WeekStrip extends StatelessWidget {
               .style
               .merge(_wordStyle(context, d)));
       final size = wholeWordsFontSize(
-          S.dagKortTegel(d.verdict), style, column - _tileSides,
+          S.dagKortTegel(d.sky), style, column - _tileSides,
           scaler: MediaQuery.textScalerOf(context),
           direction: Directionality.of(context));
       if ((size ?? 12) < _smallestWord) return false;
@@ -580,12 +580,12 @@ class WeekStrip extends StatelessWidget {
     return Semantics(
       // Fixer 77 (r202): tomorrow's spoken name holds the shown word
       // "Morgen" (WCAG 2.5.3, label in name), then the weekday.
-      label: '${d.index == 1 ? '${S.morgen}, ' : ''}'
+      label: '${d.index == 1 ? '${S.morgen}${S.listSeparator}' : ''}'
           '${S.veld(S.weekdagLang(d.day.weekday), _verdictText(d))}'
-          '${isBest ? ', ${S.besteLabel}' : ''}'
-          '${isTop ? ', ${S.meesteZon}' : ''}'
-          '${_temp(d) == null ? '' : ', ${S.tempTot(_temp(d)!, fahrenheit: usesFahrenheit(settings.placeCc))}'}'
-          '${picks.isEmpty ? '' : ', ${S.voorstelLabel(S.joinNames(picks.map(S.applianceName)))}'}',
+          '${isBest ? '${S.listSeparator}${S.besteLabel}' : ''}'
+          '${isTop ? '${S.listSeparator}${S.meesteZon}' : ''}'
+          '${_temp(d) == null ? '' : '${S.listSeparator}${S.tempTot(_temp(d)!, fahrenheit: usesFahrenheit(settings.placeCc))}'}'
+          '${picks.isEmpty ? '' : '${S.listSeparator}${S.voorstelLabel(S.joinNames(picks.map(S.applianceName)))}'}',
       // Tomorrow opens its plan; on the Morgen tab it is the day shown.
       button: !here && (d.index == 1 || !weatherOnly),
       selected: here,
@@ -644,7 +644,7 @@ class WeekStrip extends StatelessWidget {
             ),
             // Aesthetic round (16 Nov): the sky grows with large text.
             SkyArt(
-                mood: moodOf(d.verdict),
+                mood: moodOf(d.sky),
                 size: scaledIconSize(context, 34),
                 onCard: true),
             // Two lines for every day, so the icons stay in one row.
@@ -655,13 +655,13 @@ class WeekStrip extends StatelessWidget {
               // §3.11). Review 9 #6/#15 (R9B): no soft hyphens (Flutter
               // draws no hyphen there); a short word per language
               // ([Strings.dagKortTegel]).
-              child: S.dagKortTegel(d.verdict).contains(' ') ||
+              child: S.dagKortTegel(d.sky).contains(' ') ||
                       // Japanese on two lines; on one line "partly sunny"
                       // shrank to 6 points.
-                      breaksAnywhere(S.dagKortTegel(d.verdict))
+                      breaksAnywhere(S.dagKortTegel(d.sky))
                   ? Padding(
                       padding: const EdgeInsets.symmetric(horizontal: 3),
-                      child: Text(S.dagKortTegel(d.verdict),
+                      child: Text(S.dagKortTegel(d.sky),
                       maxLines: 2,
                       overflow: TextOverflow.ellipsis,
                       textAlign: TextAlign.center,
@@ -672,7 +672,7 @@ class WeekStrip extends StatelessWidget {
                       alignment: Alignment.topCenter,
                       child: FittedBox(
                         fit: BoxFit.scaleDown,
-                        child: Text(S.dagKortTegel(d.verdict),
+                        child: Text(S.dagKortTegel(d.sky),
                             maxLines: 1,
                             style: _wordStyle(context, d)),
                       ),
@@ -682,7 +682,7 @@ class WeekStrip extends StatelessWidget {
               Padding(
                 padding: const EdgeInsets.fromLTRB(8, 2, 8, 4),
                 child: _SunBar(
-                    fraction: sunBarFraction(d.verdict, d.blockKwh, most)),
+                    fraction: dayBarFraction(d, most)),
               ),
             if (_temp(d) case final t?)
               Padding(
@@ -748,7 +748,7 @@ class WeekStrip extends StatelessWidget {
           children: [
             // Aesthetic round (16 Nov): the sky grows with large text.
             SkyArt(
-                mood: moodOf(d.verdict),
+                mood: moodOf(d.sky),
                 size: scaledIconSize(context, 34),
                 onCard: true),
             const SizedBox(width: 12),
@@ -766,8 +766,8 @@ class WeekStrip extends StatelessWidget {
                   Text(
                   [
                     d.estimated
-                        ? S.verdictGeschat(S.dagKort(d.verdict))
-                        : S.dagKort(d.verdict),
+                        ? S.verdictGeschat(S.dagKort(d.sky))
+                        : S.dagKort(d.sky),
                     ?mark,
                     if (_temp(d) case final t?) '\u2066$t°\u2069',
                   ].join(' · '),
@@ -784,7 +784,7 @@ class WeekStrip extends StatelessWidget {
                       child: ConstrainedBox(
                           constraints: const BoxConstraints(maxWidth: 160),
                           child: _SunBar(
-                    fraction: sunBarFraction(d.verdict, d.blockKwh, most))),
+                    fraction: dayBarFraction(d, most))),
                     ),
                 ],
               ),
@@ -830,6 +830,14 @@ double sunBarFraction(DayVerdict verdict, double blockKwh, double most) {
   };
   return from + (to - from) * rel;
 }
+
+/// [sunBarFraction] of [d]. A sunny day on a set too small for the
+/// appliances has no block of its own ([DayOutlook.skyVerdict]): the
+/// shortest bar of its word, never an empty one under "zonnig".
+double dayBarFraction(DayOutlook d, double most) =>
+    d.skyVerdict != null && d.blockKwh <= 0 && most > 0
+        ? sunBarFraction(d.sky, most * 1e-9, most)
+        : sunBarFraction(d.sky, d.blockKwh, most);
 
 /// How much sun a day has ([sunBarFraction]): a filled part on a track.
 /// The length tells it, not the colour (colour-blind safe); the words and

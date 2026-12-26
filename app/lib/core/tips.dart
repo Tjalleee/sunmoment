@@ -75,7 +75,12 @@ const dutchTipSource = _mc;
 
 /// [dryerKwh]: one dryer run as the app counts it. [eco4060]: washing
 /// machines here have the programme "eco 40-60" (Europe).
-List<Tip> allTips({required double dryerKwh, bool eco4060 = true}) => [
+/// [heatPumpDryer]: the dryer at home is one already: no tip to buy it.
+List<Tip> allTips(
+        {required double dryerKwh,
+        bool eco4060 = true,
+        bool heatPumpDryer = false}) =>
+    [
       const Tip(TipId.wash30, ApplianceId.washer, _mc, null),
       if (eco4060) const Tip(TipId.washEco, ApplianceId.washer, _mc, 0.16),
       const Tip(TipId.washFull, ApplianceId.washer, _mc, null),
@@ -83,11 +88,15 @@ List<Tip> allTips({required double dryerKwh, bool eco4060 = true}) => [
       const Tip(TipId.dishFull, ApplianceId.dishwasher, _mc, 0.18),
       const Tip(TipId.noPrerinse, ApplianceId.dishwasher, _mc, null),
       Tip(TipId.lineDry, ApplianceId.dryer, '', dryerKwh),
-      const Tip(TipId.heatPumpDryer, ApplianceId.dryer, 'ENERGY STAR', null),
+      if (!heatPumpDryer)
+        const Tip(TipId.heatPumpDryer, ApplianceId.dryer, 'ENERGY STAR', null),
     ];
 
 /// How long a tip rests after "Doe ik" before it may come back.
 const kTipRestDays = 7;
+
+/// "Doe ik" on something to buy is not asked again every week.
+const kPurchaseTipRestDays = 365;
 
 /// What the user did with the tips (kept in the preferences).
 class TipState {
@@ -156,9 +165,11 @@ Tip? tipFor({
   required double dryerKwh,
   bool onlyLineDry = false,
   bool eco4060 = true,
+  bool heatPumpDryer = false,
 }) {
   final tips = [
-    for (final t in allTips(dryerKwh: dryerKwh, eco4060: eco4060))
+    for (final t in allTips(
+        dryerKwh: dryerKwh, eco4060: eco4060, heatPumpDryer: heatPumpDryer))
       if (appliances.contains(t.appliance) &&
           !state.never.contains(t.id) &&
           (t.id != TipId.lineDry || sunny) &&
@@ -171,7 +182,9 @@ Tip? tipFor({
   }
   bool resting(Tip t) {
     final d = state.done[t.id];
-    return d != null && _daysBetween(d, today) < kTipRestDays;
+    return d != null &&
+        _daysBetween(d, today) <
+            (t.id == TipId.heatPumpDryer ? kPurchaseTipRestDays : kTipRestDays);
   }
 
   // A sunny day: the line first, it saves the most.

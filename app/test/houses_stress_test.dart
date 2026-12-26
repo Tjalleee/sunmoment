@@ -64,6 +64,7 @@ const _appWide = <String, String>{
   'trial_soon_notice_v1': 'purchase and trial',
   'device_trial_notice_seen_v1': 'purchase and trial',
   'device_own_notice_seen_v1': 'the hint before linking, per phone',
+  'log_damage_seen_v1': 'the note about a damaged log, as its copy per phone',
   // The app itself.
   'app_migrations_v1': 'the app\'s own migrations',
   'whats_new_seen_v1': 'the app version seen',
@@ -107,6 +108,8 @@ const _appWide = <String, String>{
   'steady_quiet_days_v1': 'messages',
   'auto_quiet_v1': 'messages',
   'ahead_set_v1': 'messages',
+  'missed_messages_v1': 'messages',
+  'messages_blocked_v1': 'messages',
   'start_ahead_v1': 'messages',
   'cheap_now_at_v1': 'messages',
   'price_alert_v1': 'messages',
@@ -163,12 +166,6 @@ const _appWide = <String, String>{
   'measure_bins_corrupt_backup': 'a broken copy kept once, never read back',
   'measure_days_corrupt_backup': 'a broken copy kept once, never read back',
   'measure_mates_corrupt_backup': 'a broken copy kept once, never read back',
-  // Grafieken (21 Dec 2026): what the linked devices measured, read only
-  // while Today is open; the housemates' from the household link. One
-  // history for the phone (kHouses is off for 1.0).
-  'measure_bins_v1': 'the charts\' measurements of this phone',
-  'measure_days_v1': 'the charts\' measurements of this phone',
-  'measure_mates_v1': 'household link',
   // Cards and notices the person closed. Those tied to a date (the end of
   // a contract or of net metering) keep that date: another house with
   // another date still gets its own card.

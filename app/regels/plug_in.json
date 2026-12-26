@@ -10,7 +10,7 @@
         "official": true,
         "name": "ESTI, Mitteilung Plug & Play PV (Bulletin 7/2014)",
         "doc": "internal notes",
-        "checked": "2026-12-04",
+        "checked": "2026-12-25",
         "url": "https://www.esti.admin.ch/inhalte/pdf/MUB/Deutsch/Mitteilungen/2014_2013/2014-07_plug-play_d.pdf"
       },
       "review_by": "2027-11-01",
@@ -222,7 +222,7 @@
         "name": "Electricity Authority, Plug-in generation",
         "url": "https://www.ea.govt.nz/your-power/plug-in-generation/",
         "doc": "internal notes",
-        "checked": "2026-12-03"
+        "checked": "2026-12-25"
       },
       "review_by": "2027-05-01",
       "plug": false,
@@ -442,7 +442,7 @@
         "name": "Code of Virginia § 56-596.8 (2026, cc. 998, 1052)",
         "url": "https://law.lis.virginia.gov/vacode/title56/chapter23/section56-596.8/",
         "doc": "internal notes",
-        "checked": "2026-12-03"
+        "checked": "2026-12-25"
       },
       "review_by": "2027-11-01",
       "note": "\"maximum power output of not more than 1,200 watts per customer or, in the case of multi-family housing, per residential building unit\". The customer \"shall notify the electric service provider by submitting the form established by the Commission ... prior to the installation\"; the provider has 15 days. Effective 1 January 2027."
@@ -491,6 +491,20 @@
       "review_by": "2027-03-01",
       "note": "KQED: \"The balcony solar systems must not generate more than 1,200 watts per home\"; \"The legislation goes into effect in 2027, and sunsets Jan. 1, 2030\"; registration is \"free, straightforward, and immediate\". Assembly committee analysis (June 2026, https://autl.assembly.ca.gov/system/files/2026-06/sb-868-wiener_0.pdf): \"Has a maximum aggregated AC output of 1,200 watts per dwelling\"; a utility may require registration \"via a simple online registration form\". pv magazine (2 October 2026) says the same. leginfo (final law text) refuses our reader: open it when it can be reached.",
       "valid_until": "2029-12-31"
+    },
+    {
+      "id": "plug-hu",
+      "where": "HU",
+      "watts": 800,
+      "plug": false,
+      "source": {
+        "official": true,
+        "name": "280/2024. (IX. 30.) Korm. rendelet (TÉKA) 43. § (3)",
+        "url": "https://njt.jog.gov.hu/jogszabaly/2024-280-20-22",
+        "checked": "2026-12-25"
+      },
+      "review_by": "2027-06-01",
+      "note": "\"Erkélyen napelem nem helyezhető el sem önálló tartószerkezeten, sem az erkély szerkezetébe beépített módon\": no panels on a balcony at all. The watts are not a limit of Hungary; they are the usual size the field needs."
     }
   ]
 }

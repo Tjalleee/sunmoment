@@ -1,13 +1,16 @@
 // KOPPEL-2 (internal notes §2.3, §2.4): any inverter or
 // battery that speaks SunSpec over Modbus TCP (SMA, SolarEdge, others).
 // Finds "SunS" (40000, then 0 and 50000), walks the model chain and reads
-// models 1, 101–103, 201–204, 124 and 802 (sunspec_map.dart). Only
+// models 1, 101–103, 111–113, 160, 201–204, 211–214, 124, 701, 713, 714
+// and 802 (sunspec_map.dart). Only
 // function 0x03; the connection is closed after every round (§4: many
 // inverters allow one client, so Home Assistant or a HEMS is not blocked).
 //
 // Ports and unit ids: Modbus TCP's port is 502. SolarEdge [S]: 1502 on
 // newer firmware, 502 on older (their technical note was not readable
-// here), so both are tried. SMA [P] (SunSpec Modbus TI, "SunSpecModbus-
+// here), so both are tried. Read on 25 December 2026 in their "SunSpec
+// Implementation Technical Note" v3.3: 1502, or 502 on an inverter with an
+// LCD. SMA [P] (SunSpec Modbus TI, "SunSpecModbus-
 // TI-en-11"): the SunSpec unit id is preset to 126. Others: unit 1. The
 // combination that answered is kept ([found]) so the saved link uses it.
 library;
@@ -41,12 +44,16 @@ class SunSpecReader implements DeviceReader, DeviceInfoSource {
   /// The brand for "Gemeten door je …"; null: the Common model's
   /// manufacturer.
   final String? brand;
+
+  /// The user turned the sign of the grid meter around.
+  final bool flip;
   final DateTime Function() now;
 
   SunSpecReader(this.host,
       {this.ports = const [kModbusPort, kSolarEdgePort],
       this.unitIds = const [1, kSmaSunSpecUnit],
       this.brand,
+      this.flip = false,
       DateTime Function()? now})
       : now = now ?? clock.now;
 
@@ -98,7 +105,7 @@ class SunSpecReader implements DeviceReader, DeviceInfoSource {
           throw const DeviceException(DeviceFault.unreachable, 'timeout');
         });
         last = v;
-        return toReading(v, now().toUtc(), brand);
+        return toReading(v, now().toUtc(), brand, flip: flip);
       } on DeviceException catch (e) {
         lastError = e;
         // No such unit or no SunSpec there: try the next combination.
@@ -118,6 +125,8 @@ class SunSpecReader implements DeviceReader, DeviceInfoSource {
       }
       final models = await walkChain(c, unit, base);
       final v = SunSpecValues()..models = [for (final m in models) m.id];
+      var read = 0;
+      ModbusException? refused;
       for (final m in models) {
         final need = sunSpecNeeded(m.id);
         if (need == 0) continue;
@@ -127,8 +136,15 @@ class SunSpecReader implements DeviceReader, DeviceInfoSource {
         // ArgumentError, not a DeviceException).
         if (m.start + n > 0x10000) n = 0x10000 - m.start;
         if (n < 2) continue;
-        readSunSpecModel(m, await c.readMany(unit, m.start, n), v);
+        try {
+          readSunSpecModel(m, await c.readMany(unit, m.start, n), v);
+          read++;
+        } on ModbusException catch (e) {
+          // One model the device lists but does not give: the others count.
+          refused = e;
+        }
       }
+      if (read == 0 && refused != null) throw refused;
       found = (port: port, unit: unit, base: base);
       return v;
     } finally {
@@ -170,20 +186,38 @@ class SunSpecReader implements DeviceReader, DeviceInfoSource {
 
   /// [v] in LiveReading's signs. The AC power is the panels' only when no
   /// storage model is in the chain (a hybrid's AC power includes the
-  /// battery). The meter's sign is not verified: no grid value.
-  /// AM25: an inverter that says OFF or STANDBY and gives no W value
-  /// produces nothing: 0 W rather than no value (at night).
-  static LiveReading toReading(SunSpecValues v, DateTime atUtc, String? brand) {
-    final idle = v.inverterState == kSunSpecStOff ||
-        v.inverterState == kSunSpecStStandby;
+  /// battery), else the PV ports' or trackers' power.
+  /// AM25: an inverter that says OFF, SLEEPING or STANDBY and gives no W
+  /// value produces nothing: 0 W rather than no value (at night).
+  static LiveReading toReading(SunSpecValues v, DateTime atUtc, String? brand,
+      {bool flip = false}) {
+    final idle = kSunSpecIdleStates.contains(v.inverterState);
     final w = v.inverterW ?? (idle ? 0.0 : null);
+    final maker = (brand ?? v.manufacturer ?? '').toLowerCase();
+    // Fronius GEN24 (operating manual, "Modbus", read 25 December 2026):
+    // with a battery model 160 has two blocks more, the last but one for
+    // charging and the last for discharging; the blocks before are panels.
+    double? pv = v.pvPortsW, battery = v.batteryW;
+    final t = v.trackersW;
+    if (v.hasStorage && maker.startsWith('fronius') && t.length == 4) {
+      if ((t[0], t[1]) case (final a?, final b?)) pv ??= a + b;
+      if ((t[2], t[3]) case (final charge?, final discharge?)) {
+        battery ??= discharge - charge;
+      }
+    }
+    // SolarEdge's meter counts feeding in as plus; evcc's template for the
+    // same registers turns it around too (scale -1, MIT, read 25 December
+    // 2026). The maker's note does not say it in words, so the user can
+    // turn it around ([flip]). Other makers' signs are not known: no value.
+    final grid = maker.startsWith('solaredge') ? v.gridMeterW : null;
     return LiveReading(
       at: atUtc,
       source: brand ?? v.manufacturer ?? 'SunSpec',
+      gridW: grid == null || grid == 0 ? grid : (flip ? grid : -grid),
       // SM-011: a negative value goes to LiveReading as it is: a small
       // minus becomes 0 there, a large one no value (E32).
-      pvW: v.hasStorage ? null : w,
-      batteryW: v.batteryW,
+      pvW: v.hasStorage ? pv : w,
+      batteryW: battery,
       batterySocPct: v.socPct,
       inverterFault: v.inverterState == null
           ? null

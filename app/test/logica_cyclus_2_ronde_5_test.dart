@@ -127,8 +127,9 @@ void main() {
       var batteryRuns = 0;
       // u1plan: 600 houses (was 400): with the planner fixes of u1plan
       // (C11-C13) more runs fit in the sun or none is made without a
-      // surplus, so fewer go to the battery; 400 left exactly 10.
-      for (var k = 0; k < 600; k++) {
+      // surplus, so fewer go to the battery; 400 left exactly 10. 900 since
+      // these runs wait for the homecoming and the laundry too.
+      for (var k = 0; k < 900; k++) {
         final s = _batteryHome(r);
         final day = DateTime(2027, 4 + r.nextInt(6), 1 + r.nextInt(28));
         final steps = _clearDay(day, s.lat, s.lon,

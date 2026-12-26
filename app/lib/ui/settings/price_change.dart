@@ -7,17 +7,51 @@ library;
 
 import 'package:flutter/material.dart';
 
+import '../../config.dart' show priceChangeEnabled;
 import '../../core/place_clock.dart';
 import '../../data/savings.dart';
+import '../../data/settings.dart';
 import '../../l10n/strings.dart';
 import '../app_icon.dart';
+import '../save_or_say.dart';
 import '../setup_fields.dart';
 import '../modal_motion.dart';
 import '../theme.dart';
 
-/// The day a new price most often starts: the coming 1 January after
-/// [today] (a local date).
-DateTime nextNewYear(DateTime today) => DateTime(today.year + 1, 1, 1);
+DateTime _today() {
+  final now = placeNow();
+  return DateTime(now.year, now.month, now.day);
+}
+
+/// Whether a new price from a date on can be entered for [s] outside
+/// Settings (a card on Today): as Settings offers it, and not while one
+/// is planned already.
+bool canTakeNewPrice(Settings s) {
+  final own = s.ownTariff, c = s.priceChangeHere;
+  return priceChangeEnabled &&
+      s.hasPanels &&
+      s.offGrid == null &&
+      own?.price != null &&
+      own!.currency == s.currency &&
+      s.otherwiseBandPrice == null &&
+      (c == null || c.done);
+}
+
+/// Asks the new price and its first day, and stores it in [s]. True when
+/// a price was taken.
+Future<bool> takeNewPrice(BuildContext context, Settings s) async {
+  final own = s.ownTariff;
+  if (own == null) return false;
+  final c = await pickPriceChange(context, own, settings: s);
+  if (c == null) return false;
+  s.takePriceChange(c, _today());
+  if (context.mounted) {
+    await keepOrSay(context, s, 'price.change');
+  } else {
+    await s.save();
+  }
+  return true;
+}
 
 /// The planned change as one line: "Vanaf 1 jan. 2027: € 0,30/kWh ·
 /// terug € 0,05/kWh".
@@ -42,8 +76,12 @@ class PriceChangeRow extends StatelessWidget {
   /// The planned change still to come, or null.
   final PriceChange? pending;
   final ValueChanged<PriceChange?> onChanged;
+
+  /// For the days a new price can start on.
+  final Settings settings;
   const PriceChangeRow(
       {super.key,
+      required this.settings,
       required this.own,
       required this.pending,
       required this.onChanged});
@@ -63,11 +101,12 @@ class PriceChangeRow extends StatelessWidget {
           TextButton(
             key: const ValueKey('prijs_vanaf_wijzig'),
             onPressed: () async {
-              final picked = await pickPriceChange(context, own, current: c);
+              final picked = await pickPriceChange(context, own,
+                  settings: settings, current: c);
               if (picked != null) onChanged(picked);
             },
             child: Text(S.taalLandWijzig,
-                semanticsLabel: '${S.taalLandWijzig}: ${S.prijsVanafKnop}'),
+                semanticsLabel: S.veld(S.taalLandWijzig, S.prijsVanafKnop)),
           ),
           TextButton(
             key: const ValueKey('prijs_vanaf_weg'),
@@ -85,7 +124,8 @@ class PriceChangeRow extends StatelessWidget {
         icon: const AppIcon(Icons.event_outlined),
         label: Text(S.prijsVanafKnop),
         onPressed: () async {
-          final picked = await pickPriceChange(context, own);
+          final picked =
+              await pickPriceChange(context, own, settings: settings);
           if (picked != null) onChanged(picked);
         },
       ),
@@ -93,24 +133,28 @@ class PriceChangeRow extends StatelessWidget {
   }
 }
 
-/// The sheet that plans a new price: the day (the coming 1 January
-/// first) and the new amounts, checked as the own tariff's fields. With
-/// [current], a change planned before: its day and amounts to start from.
+/// The sheet for a new price: the day ([Settings.likelyPriceChangeDay]
+/// first; also a day already past) and the new amounts, checked as the
+/// own tariff's fields. With [current], a change planned before: its day
+/// and amounts to start from.
 Future<PriceChange?> pickPriceChange(BuildContext context, OwnTariff own,
-        {PriceChange? current}) =>
+        {required Settings settings, PriceChange? current}) =>
     showModalBottomSheet<PriceChange>(
       context: context,
       sheetAnimationStyle: stillSheetStyle(context),
       showDragHandle: true,
       isScrollControlled: true,
       useSafeArea: true,
-      builder: (context) => _PriceChangeSheet(own: own, current: current),
+      builder: (context) => _PriceChangeSheet(
+          own: own, settings: settings, current: current),
     );
 
 class _PriceChangeSheet extends StatefulWidget {
   final OwnTariff own;
+  final Settings settings;
   final PriceChange? current;
-  const _PriceChangeSheet({required this.own, this.current});
+  const _PriceChangeSheet(
+      {required this.own, required this.settings, this.current});
 
   @override
   State<_PriceChangeSheet> createState() => _PriceChangeSheetState();
@@ -124,8 +168,7 @@ class _PriceChangeSheetState extends State<_PriceChangeSheet> {
   @override
   void initState() {
     super.initState();
-    final now = placeNow();
-    _from = nextNewYear(DateTime(now.year, now.month, now.day));
+    _from = widget.settings.likelyPriceChangeDay(_today());
     if (widget.current case final c?) {
       _from = c.from;
       String text(double? v) =>
@@ -156,12 +199,11 @@ class _PriceChangeSheetState extends State<_PriceChangeSheet> {
   }
 
   Future<void> _pickDay() async {
-    final now = placeNow();
-    final today = DateTime(now.year, now.month, now.day);
+    final today = _today();
     final d = await showStillDatePicker(
       context: context,
       initialDate: _from,
-      firstDate: DateTime(today.year, today.month, today.day + 1),
+      firstDate: widget.settings.firstPriceChangeDay(today),
       lastDate: DateTime(today.year + 2, 12, 31),
     );
     if (d != null && mounted) {

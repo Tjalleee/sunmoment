@@ -59,6 +59,7 @@ import 'price_estimate_info.dart' show EstimateBadge;
 import '../data/day_prices.dart' show priceZoneFor;
 import 'section_heading.dart';
 import 'theme.dart';
+import 'today/live_line.dart' show expectedKwAt;
 import 'today/today_model.dart' show DayData;
 
 /// "3,2 kW" for [w] watts.
@@ -647,14 +648,24 @@ class _Segmented extends StatelessWidget {
                       : const Color(0x00000000),
                   elevation: i == selected && !dark ? 1 : 0,
                   shadowColor: scheme.shadow.withValues(alpha: 0.3),
-                  borderRadius: BorderRadius.circular(SunRadii.xs + 1),
+                  // The chosen one has an edge: the fill alone differs
+                  // 1.2:1 from the pill, too little to see for many.
+                  shape: RoundedRectangleBorder(
+                      borderRadius: BorderRadius.circular(SunRadii.xs + 1),
+                      side: i == selected
+                          ? BorderSide(color: scheme.outline)
+                          : BorderSide.none),
                   child: InkWell(
                     borderRadius: BorderRadius.circular(SunRadii.xs + 1),
-                    onTap: i == selected ? null : () => onChanged(i),
+                    // Never switched off: a keyboard's focus would leave
+                    // the choice that was just made.
+                    onTap: () {
+                      if (i != selected) onChanged(i);
+                    },
                     child: ConstrainedBox(
-                      // Round 8: 42 + the pill's 3 on each side = 48 dp, the
-                      // smallest touch target (it was 46).
-                      constraints: const BoxConstraints(minHeight: 42),
+                      // The button itself 48 dp: the pill's edge around
+                      // it takes no touch.
+                      constraints: const BoxConstraints(minHeight: 48),
                       child: Padding(
                         padding: const EdgeInsets.symmetric(
                             horizontal: SunSpace.m, vertical: SunSpace.xs),
@@ -1434,6 +1445,9 @@ class _ChartState extends State<_Chart> {
         width: width,
         child: GestureDetector(
           behavior: HitTestBehavior.opaque,
+          // For fingers and a mouse: a screen reader has the chart's
+          // sentence and its table, and met a stop without words here.
+          excludeFromSemantics: true,
           onTapDown: (d) => _pick(d.localPosition.dx, plot, toggle: true),
           onHorizontalDragStart: (d) =>
               _pick(d.localPosition.dx, plot, toggle: false),
@@ -2324,6 +2338,17 @@ class _PowerChart extends StatelessWidget {
           ]
         : const <(DateTime, double, double)>[];
     final forecastKwh = forecast.fold(0.0, (a, f) => a + f.$3);
+    // What was expected in the measured minutes only: the measured kWh are
+    // those while the app was open, and beside the whole day's forecast
+    // they looked like panels that fail.
+    var expectedMeasured = 0.0;
+    if (p != null && p.hasForecast) {
+      for (final b in bins) {
+        if (b.mean(MeasureSeries.pv) == null) continue;
+        final kw = expectedKwAt(p.steps, p.acKw, b.startUtc) ?? 0;
+        expectedMeasured += kw * kMeasureBin.inMinutes / 60;
+      }
+    }
     // The dotted line only where the sun is expected (and one step of
     // zero on either side), not along the night.
     final lit = [
@@ -2481,6 +2506,11 @@ class _PowerChart extends StatelessWidget {
             ],
           ),
         ),
+        if (hero?.$1 == S.grafiekZon && expectedMeasured >= 0.05) ...[
+          const SizedBox(height: SunSpace.xs),
+          Text(S.grafiekVerwachtGemeten(chartKwh(expectedMeasured)),
+              key: const ValueKey('grafiek_verwacht_gemeten'), style: muted),
+        ],
         const SizedBox(height: SunSpace.s),
         Semantics(
           container: true,

@@ -62,27 +62,81 @@ const _expected = <String, Set<String>>{
     'gap-nl', 'national-netting-nl', 'nl-netting-ends', //
     'nl-feed-in-minimum', 'nl-feed-in-costs', 'nl-battery-tax', //
     'grid-peak-nl', 'plug-nl',
+    // Free help, registering, tax, sharing and support (facts.json).
+    'nl-register-before',
+    'nl-no-vat-home',
   },
   // Review of 4 December 2026: plug-be is Flanders only.
-  'be': {'gap-be'},
-  'be flanders': {'gap-be-vlg', 'net-billing-be-vlg', 'capacity-be-vlg', 'plug-be'},
-  'be wallonia': {'gap-be-wal', 'old-be-wal', 'plug-be-wal'},
-  'be brussels': {'gap-be-bru', 'plug-be-bru'},
+  'be': {'gap-be',
+    // Free help, registering, tax, sharing and support (facts.json).
+    'be-complaint-help',
+  },
+  'be flanders': {'gap-be-vlg', 'net-billing-be-vlg', 'capacity-be-vlg', 'plug-be',
+    // Free help, registering, tax, sharing and support (facts.json).
+    'be-complaint-help',
+    'be-vlg-share-surplus',
+  },
+  'be wallonia': {'gap-be-wal', 'old-be-wal', 'plug-be-wal',
+    // Free help, registering, tax, sharing and support (facts.json).
+    'be-complaint-help',
+  },
+  'be brussels': {'gap-be-bru', 'plug-be-bru',
+    // Free help, registering, tax, sharing and support (facts.json).
+    'be-complaint-help',
+    'be-bru-share-surplus',
+    'be-bru-register-after',
+  },
   // Rule book gaps of 5 December 2026: EEG § 9 Abs. 2 and § 14a EnWG.
   'de': {
     'gap-de', 'de-negative-price-no-payment', 'plug-de', //
     'de-export-cap-60', 'de-14a-time-variable-grid',
     // Persona audit F4: the old EEG payment above the price.
     'old-de-eeg-fixed',
+    // Free help, registering, tax, sharing and support (facts.json).
+    'de-complaint-help',
+    'de-share-surplus',
+    'de-register-after',
+    'de-small-solar-tax-free',
+    'de-feed-in-twenty-years',
   },
-  'at': {'gap-at', 'capacity-at', 'plug-at'},
-  'ch': {'gap-ch', 'plug-ch'},
+  'at': {'gap-at', 'capacity-at', 'plug-at',
+    // Free help, registering, tax, sharing and support (facts.json).
+    'at-complaint-help',
+    'at-feed-in-tax-free',
+    'at-share-surplus',
+  },
+  'ch': {'gap-ch', 'plug-ch',
+    // Free help, registering, tax, sharing and support (facts.json).
+    'ch-share-surplus',
+    'ch-feed-in-market-hour',
+  },
   // capacity-li: decided, from 1 January 2027 (shown with its date).
   'li': {'gap-li', 'plug-li', 'capacity-li'},
-  'lu': {'gap-lu', 'capacity-lu', 'plug-lu'},
-  'gb greatBritain': {'gap-gb', 'gb-no-vat', 'plug-gb'},
-  'gb northernIreland': {'gap-gb', 'gb-no-vat', 'plug-gb-nir'},
-  'fr': {'gap-fr', 'plug-fr'},
+  'lu': {'gap-lu', 'capacity-lu', 'plug-lu',
+    // Free help, registering, tax, sharing and support (facts.json).
+    'lu-complaint-help',
+    'lu-panel-support',
+  },
+  'gb greatBritain': {'gap-gb', 'gb-no-vat', 'plug-gb',
+    // Free help, registering, tax, sharing and support (facts.json).
+    'gb-complaint-help',
+    'gb-register-after',
+    'gb-small-solar-tax-free',
+  },
+  'gb northernIreland': {'gap-gb', 'gb-no-vat', 'plug-gb-nir',
+    // Free help, registering, tax, sharing and support (facts.json).
+    'gb-nir-complaint-help',
+    'gb-nir-register-after',
+    'gb-small-solar-tax-free',
+  },
+  'fr': {'gap-fr', 'plug-fr',
+    // Free help, registering, tax, sharing and support (facts.json).
+    'fr-complaint-help',
+    'fr-share-surplus',
+    'fr-register-before',
+    'fr-small-solar-tax-free',
+    'fr-feed-in-twenty-years',
+  },
   'dk': {'gap-dk', 'plug-dk'},
 };
 
@@ -176,7 +230,15 @@ void main() {
             expect(ruleSourceText(m), S.regelAlleenOnderzoek, reason: why);
           } else {
             expect(m.sourceUrl, startsWith('https://'), reason: why);
-            expect(ruleSourceText(m), m.sourceName, reason: why);
+            // Without the rulebook's own English note about the sum.
+            expect(ruleSourceText(m), isNot(contains('calculation')),
+                reason: why);
+            expect(ruleSourceText(m), isNot(contains('()')), reason: why);
+            expect(m.sourceName, startsWith(ruleSourceText(m).split(' (').first),
+                reason: why);
+            if (!m.sourceName.contains('the range is')) {
+              expect(ruleSourceText(m), m.sourceName, reason: why);
+            }
             expect(m.sourceName, isNot(startsWith('Research')), reason: why);
           }
           expect(DateTime.tryParse(m.checked), isNotNull, reason: why);

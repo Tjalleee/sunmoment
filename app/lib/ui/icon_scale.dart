@@ -123,6 +123,16 @@ double scaledMenuWidth(BuildContext context, double base) {
   return room < base ? (room > 0 ? room : base) : (grown < room ? grown : room);
 }
 
+/// A [DropdownMenu] ([menu]) that is [width] wide. The menu itself gets
+/// `expandedInsets: EdgeInsets.zero`: without that Flutter builds and lays
+/// out every row of the closed list (96 for quarter hours) only to find a
+/// width that is known already.
+Widget sizedMenu({required double width, required Widget menu}) => Align(
+    alignment: AlignmentDirectional.topStart,
+    widthFactor: 1,
+    heightFactor: 1,
+    child: SizedBox(width: width, child: menu));
+
 /// A menu's height of [base] at the normal text size, grown with the
 /// text like [scaledMenuWidth], but never more than 60% of the screen's
 /// height (so the menu still fits above or below its field).

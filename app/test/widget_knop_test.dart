@@ -193,7 +193,12 @@ void main() {
             .add(ShiftEntry('2027-11-03', first, 1.0));
         await syncWidgetForTest(s, byDay, wall(10));
         final p = await widgetPrefs();
-        expect(actionsIn(p).map((a) => a['id']), isNot(contains(first)));
+        // Tomorrow it is open again (its own button, from midnight on).
+        expect(
+            actionsIn(p)
+                .where((a) => a['day'] == '2027-11-03')
+                .map((a) => a['id']),
+            isNot(contains(first)));
         expect(p['zn_done_flat'], contains('2027-11-03|$first'));
       });
     });

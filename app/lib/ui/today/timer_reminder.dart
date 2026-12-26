@@ -169,15 +169,26 @@ class _TimerReminderButtonState extends State<TimerReminderButton> {
     // time with the old text. It goes; the button asks again for the new
     // moment. Cancelled, not moved: two rows of one appliance with other
     // moments must not keep moving it back and forth.
-    if (set &&
-        r.atUtc.millisecondsSinceEpoch ~/ 60000 !=
-            widget.settableFromUtc.millisecondsSinceEpoch ~/ 60000) {
+    if (set && !_sameMinute(r.atUtc, widget.settableFromUtc)) {
       set = false;
       dropped = r.atUtc;
       try {
         await Notifications.cancelTimerReminder(forRun: _id);
       } catch (_) {
         // No notification plugin here (tests): nothing to cancel.
+      }
+    }
+    // The run is back where it was (an undo): so is its reminder.
+    if (!set &&
+        dropped == null &&
+        _dropped != null &&
+        !_busy &&
+        _sameMinute(_dropped!, widget.settableFromUtc)) {
+      _dropped = null;
+      try {
+        set = await _schedule();
+      } catch (_) {
+        // No notification plugin here (tests): the button asks again.
       }
     }
     var covered = false;
@@ -197,6 +208,22 @@ class _TimerReminderButtonState extends State<TimerReminderButton> {
     }
   }
 
+  static bool _sameMinute(DateTime a, DateTime b) =>
+      a.millisecondsSinceEpoch ~/ 60000 == b.millisecondsSinceEpoch ~/ 60000;
+
+  Future<bool> _schedule() {
+    final text = TimerReminderButton.textFor(
+        widget.run, widget.settableFromUtc,
+        noTimer: widget.noTimer);
+    return Notifications.scheduleTimerReminder(
+        title: text.title,
+        body: text.body,
+        atUtc: widget.settableFromUtc,
+        run: _id,
+        expiresUtc: widget.run.startUtc,
+        timer: !_noTimer);
+  }
+
   Future<void> _ask() async {
     final messenger = ScaffoldMessenger.maybeOf(context);
     setState(() => _busy = true);
@@ -206,21 +233,14 @@ class _TimerReminderButtonState extends State<TimerReminderButton> {
       // The phone's own question, only now the user asks for a message.
       if (await Notifications.requestPermission()) {
         allowed = true;
-        final text = TimerReminderButton.textFor(
-            widget.run, widget.settableFromUtc,
-            noTimer: widget.noTimer);
-        ok = await Notifications.scheduleTimerReminder(
-            title: text.title,
-            body: text.body,
-            atUtc: widget.settableFromUtc,
-            run: _id,
-            expiresUtc: widget.run.startUtc,
-            timer: !_noTimer);
+        ok = await _schedule();
       } else {
         // u2a11y: said on iOS too (VoiceOver skips a SnackBar).
         if (mounted) announce(context, S.meldingenGeweigerd, alsoShown: true);
         messenger?.showSnackBar(
-            SnackBar(content: Text(S.meldingenGeweigerd)));
+            SnackBar(
+                duration: barTime(S.meldingenGeweigerd),
+                content: Text(S.meldingenGeweigerd)));
       }
     } catch (e) {
       await logError('notif.reminder', e, typeOnly: true);
@@ -230,7 +250,9 @@ class _TimerReminderButtonState extends State<TimerReminderButton> {
     // stood there as if the tap did nothing (verbeteringen ronde 3, M14).
     if (allowed && !ok && mounted) {
       announce(context, S.pHerinneringMislukt, alsoShown: true);
-      messenger?.showSnackBar(SnackBar(content: Text(S.pHerinneringMislukt)));
+      messenger?.showSnackBar(SnackBar(
+          duration: barTime(S.pHerinneringMislukt),
+          content: Text(S.pHerinneringMislukt)));
     }
     if (mounted) {
       setState(() {
@@ -238,11 +260,24 @@ class _TimerReminderButtonState extends State<TimerReminderButton> {
         _set = ok;
         if (ok) _dropped = null;
       });
+      // The button makes way for "Herinnering gezet": said, or a screen
+      // reader hears nothing.
+      if (ok) announce(context, _setText);
     }
+  }
+
+  /// "Herinnering gezet om 13:00", with "morgen" when it is.
+  String get _setText {
+    final at = widget.settableFromUtc;
+    final time = clockAt(at);
+    return sameDate(placeTime(at), placeTime(utcNow()))
+        ? S.herinneringGezet(time)
+        : S.fHerinneringMorgen(time);
   }
 
   Future<void> _cancel() async {
     setState(() => _set = false);
+    announce(context, S.ongedaanGemaakt);
     try {
       await Notifications.cancelTimerReminder(forRun: _id);
     } catch (_) {
@@ -259,8 +294,7 @@ class _TimerReminderButtonState extends State<TimerReminderButton> {
     final time = clockAt(at);
     // F11: a moment tomorrow says so.
     final tomorrow = !sameDate(placeTime(at), placeTime(now));
-    final gezet =
-        tomorrow ? S.fHerinneringMorgen(time) : S.herinneringGezet(time);
+    final gezet = _setText;
     final ask = tomorrow ? S.fHerinnerMeMorgen(time) : S.herinnerMeOm(time);
     if (_covered) {
       return Padding(

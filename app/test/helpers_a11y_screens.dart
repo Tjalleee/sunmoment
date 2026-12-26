@@ -27,6 +27,7 @@ import 'package:sunmoment/ui/contract_fields.dart';
 import 'package:sunmoment/ui/devices_screen.dart';
 import 'package:sunmoment/ui/example_day_screen.dart';
 import 'package:sunmoment/ui/faq_screen.dart';
+import 'package:sunmoment/ui/focus_ring.dart';
 import 'package:sunmoment/ui/grid_company_screen.dart';
 import 'package:sunmoment/ui/home_connect_screen.dart';
 import 'package:sunmoment/ui/houses_fields.dart';
@@ -198,7 +199,8 @@ final a11yCases = <A11yCase>[
       height: 1400),
   a11yDialog('price_change',
       (c) => pickPriceChange(c,
-          const OwnTariff(price: 0.25, export: 0.05, currency: 'EUR')),
+          const OwnTariff(price: 0.25, export: 0.05, currency: 'EUR'),
+          settings: a11ySettings()),
       height: 1400),
   a11yDialog('new_backup_passphrase', (c) => askNewBackupPassphrase(c)),
 ];
@@ -231,7 +233,9 @@ Widget a11yApp(AppLanguage l, Widget home,
                     data: MediaQuery.of(context).copyWith(
                         disableAnimations: still,
                         textScaler: TextScaler.linear(a11yTextScale.value)),
-                    child: child!),
+                    // As in the app (main.dart): the ring, and the
+                    // keyboard's place after a press.
+                    child: KeyboardFocusRing(child: child!)),
                 navigatorObservers: observers,
                 home: home,
               )),

@@ -120,7 +120,8 @@ _Year _runYear(Settings Function() home, _Price price,
             verdict: plan.verdict,
             phases: s.evPhases,
             maxAmps: s.evMaxAmps,
-            busy: carBusyFor(s, plan, day))
+            busy: carWaitFor(s, plan, day),
+            room: carRoomFor(s, plan, day, steps: d.steps, acKw: d.acKw))
         : null;
     final carKw = ev == null ? 0.0 : ev.amps! * kEvKwPerAmpPhase * s.evPhases;
     for (var j = 0; j < d.steps.length; j++) {

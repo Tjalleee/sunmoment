@@ -40,6 +40,7 @@ import '../../data/tibber_prices.dart' show tibberActive;
 import '../../data/dk_grid_store.dart';
 import '../../data/earn_back.dart' show noteHourlyGap, noteTrialResult;
 import '../../data/forecast_cache.dart';
+import '../../data/hour_prices.dart';
 import '../../data/price_history.dart';
 import '../../data/forecast_fetch.dart';
 // The network check lives with the HTTP client: this screen does not
@@ -137,6 +138,13 @@ bool todayRefreshDue(DateTime now, DateTime loadedAt) {
   return newDay || now.difference(loadedAt).abs() > kTodayRefreshEvery;
 }
 
+/// How long Today, on the screen without a connection, waits before it
+/// tries by itself again, after [tries] tries that failed: 1, 2, 4, 8 and
+/// then every 15 minutes. Few enough for the battery (each is one refused
+/// request), soon enough for who comes out of a tunnel.
+Duration offlineRetryWait(int tries) =>
+    Duration(minutes: tries < 0 ? 1 : tries > 3 ? 15 : 1 << tries);
+
 /// Today's data and the day shown: loading ([start], [refresh]), a new
 /// plan from the forecast already here ([recompute]), the tab
 /// ([chooseTab], [tabFor]) and what one build works from ([viewOf]).
@@ -192,6 +200,7 @@ class TodayController extends ChangeNotifier {
   @override
   void dispose() {
     _disposed = true;
+    refreshing.dispose();
     super.dispose();
   }
 
@@ -327,6 +336,9 @@ class TodayController extends ChangeNotifier {
   /// must not jump to tomorrow).
   TodayData? _tabPickedFor;
 
+  /// Whether someone touched the screen just now (the screen sets it).
+  bool Function()? inUse;
+
   DateTime loadedAt = placeNow();
 
   /// u2today (D64): the plan shown is the typical day (no forecast and
@@ -339,6 +351,10 @@ class TodayController extends ChangeNotifier {
   /// The forecast shown counts as made at this moment ([forecastShownAt]):
   /// "Waarom?" says how old it is.
   DateTime? forecastAt;
+
+  /// The day ('yyyy-mm-dd') of the plan last read: null or another day,
+  /// and the screen shows grey bars while a load runs.
+  String? _shownDay;
 
   /// The last forecast fetched, for a new plan without a new fetch.
   ({
@@ -365,10 +381,12 @@ class TodayController extends ChangeNotifier {
   Future<TodayData> _load(
       {bool fetch = true, bool keepTab = false, bool force = false}) async {
     final gen = fetch ? ++_fetchGen : _fetchGen;
+    if (fetch) refreshing.value = false;
     try {
       final (data, shown) =
           await _read(fetch: fetch, keepTab: keepTab, force: force, gen: gen);
       if (gen == _fetchGen) await _recordShown(shown);
+      _shownDay = isoDay(shown.day);
       return data;
     } catch (e, st) {
       // u2today (D43): the screen's FutureBuilder takes this error, so
@@ -402,7 +420,8 @@ class TodayController extends ChangeNotifier {
     // ([recompute], every tap): that waited for the network (up to 8 s
     // on a hanging connection) whenever the kept file was 12 hours old.
     final grid = fetch
-        ? DkGridStore.refreshFor(s).catchError((Object _) {})
+        ? DkGridStore.refreshFor(s, wait: kPriceCopyWait)
+            .catchError((Object _) {})
         : Future<void>.value();
     // The day's price files next to the forecast, not after it: one
     // network wait instead of two (ranked once the grid tariff is in).
@@ -456,8 +475,24 @@ class TodayController extends ChangeNotifier {
       final pending =
           fetchForecast(s, source: weather, force: force);
       FetchedForecast got;
+      // Nothing on the screen yet and a slow network: the plan from the
+      // forecast of a few hours ago, instead of grey bars for up to
+      // [kSlowForecast] seconds.
+      final early = !force && _shownDay != isoDay(dateOf(placeNow()))
+          ? await _earlyForecast(pending, lat, lon)
+          : null;
       try {
-        got = await pending.timeout(kSlowForecast);
+        if (early != null) {
+          got = early;
+          refreshing.value = true;
+          pending.whenComplete(() {
+            if (!_disposed && gen == _fetchGen) refreshing.value = false;
+          }).ignore();
+          _lateForecast(pending, lat, lon, gen);
+          _sayWhenSlow(pending, lat, lon, gen);
+        } else {
+          got = await pending.timeout(kSlowForecast);
+        }
       } on TimeoutException {
         // A slow network (one bar, a hanging hotel Wi-Fi): both sources
         // may take their full time-out. A usable cache shows now, marked
@@ -584,6 +619,15 @@ class TodayController extends ChangeNotifier {
     } else {
       await PlanAnchorStore.load();
     }
+    // Past midnight while the forecast came: the new day's files.
+    await grid;
+    final priceDayFiles = await (sameDate(priceDay, today)
+        ? priceFiles
+        : _priceFiles(today));
+    _lastPrices = (key: _priceKey(today), files: priceDayFiles);
+    final prices = _rank(priceDayFiles);
+    // The starts of a sunny day are chosen on the sun and these prices.
+    setKnownHourPrices(s, today, prices);
     final planned = await planDaysInBackground(s, byDay, today);
     final days = <DayData>[];
     for (var d = 0; d < 2; d++) {
@@ -612,6 +656,9 @@ class TodayController extends ChangeNotifier {
           surplusSeries(p.acKw,
               someoneHome: s.homeOn(p.day), heatingKw: p.plan.heatingKw),
           p.plan);
+      final back = s.anchorEndUtcFor(p.day);
+      final kept =
+          sticksToAdvice(s) ? keptPlanAnchors[isoDay(p.day)]?.car : null;
       final ev = evAdvice(
           steps: p.steps,
           residual: residual,
@@ -623,14 +670,35 @@ class TodayController extends ChangeNotifier {
           nowUtc: d == 0 ? utcNow() : null,
           minAmps: s.evMinAmpsUsed,
           cc: s.placeCc,
-          busy: carBusyFor(s, p.plan, p.day, steps: p.steps, acKw: p.acKw),
+          sunShare: s.evSunShareOn(p.day),
+          needKwh: s.evWindowKwhOn(p.day),
+          busy: carWaitFor(s, p.plan, p.day),
+          room: carRoomFor(s, p.plan, p.day, steps: p.steps, acKw: p.acKw),
           // Ronde 6, groep AC (V13): the car's window advised before.
-          keep: sticksToAdvice(s)
-              ? keptPlanAnchors[isoDay(p.day)]?.car
-              : null);
+          keep: back == null ? kept : null);
+      final evHome = back == null
+          ? null
+          : evAdvice(
+              steps: p.steps,
+              residual: residual,
+              verdict: p.plan.verdict,
+              phases: s.carHomeOn(p.day) ? s.evPhases : 0,
+              maxAmps: s.evMaxAmps,
+              nowUtc: carHomeFromUtc(s, p.day, d == 0 ? utcNow() : null),
+              minAmps: s.evMinAmpsUsed,
+              cc: s.placeCc,
+              sunShare: s.evSunShareOn(p.day),
+              needKwh: s.evWindowKwhOn(p.day),
+              busy: carWaitFor(s, p.plan, p.day),
+              room:
+                  carRoomFor(s, p.plan, p.day, steps: p.steps, acKw: p.acKw),
+              keep: kept);
       // r5-b (review 5, §2.19): 3 phases without a window: would 1 phase
-      // fit, if the charger or the car can do that?
-      final evOnePhase = ev == null && s.evPhases == 3 && s.carHomeOn(p.day)
+      // fit, if the charger or the car can do that? Also when 3 phases take
+      // a part from the grid: 1 phase may give the car more own sun.
+      final evOnePhase = (ev == null || ev.partGrid) &&
+              s.evPhases == 3 &&
+              s.carHomeOn(p.day)
           ? evAdvice(
               steps: p.steps,
               residual: residual,
@@ -640,7 +708,25 @@ class TodayController extends ChangeNotifier {
               nowUtc: d == 0 ? utcNow() : null,
               minAmps: s.evMinAmpsUsed,
               cc: s.placeCc,
-              busy: carBusyFor(s, p.plan, p.day, steps: p.steps, acKw: p.acKw))
+              sunShare: s.evSunShareOn(p.day),
+              needKwh: s.evWindowKwhOn(p.day),
+              busy: carWaitFor(s, p.plan, p.day),
+              room: carRoomFor(s, p.plan, p.day, steps: p.steps, acKw: p.acKw))
+          : null;
+      final evLittle = ev == null && s.evAnySunOn(p.day)
+          ? evAdvice(
+              steps: p.steps,
+              residual: residual,
+              verdict: p.plan.verdict,
+              phases: s.carHomeOn(p.day) ? s.evPhases : 0,
+              maxAmps: s.evMaxAmps,
+              nowUtc: d == 0 ? utcNow() : null,
+              minAmps: s.evMinAmpsUsed,
+              cc: s.placeCc,
+              sunShare: Settings.kEvLittleSunShare,
+              needKwh: s.evWindowKwhOn(p.day),
+              busy: carWaitFor(s, p.plan, p.day),
+              room: carRoomFor(s, p.plan, p.day, steps: p.steps, acKw: p.acKw))
           : null;
       // kSecondCar: the second car on what the first leaves, on its own
       // days at home.
@@ -655,7 +741,10 @@ class TodayController extends ChangeNotifier {
               maxAmps: s.ev2MaxAmps,
               nowUtc: d == 0 ? utcNow() : null,
               cc: s.placeCc,
-              busy: carBusyFor(s, p.plan, p.day, steps: p.steps, acKw: p.acKw))
+              sunShare: s.evSunShareOn(p.day, second: true),
+              busy: carWaitFor(s, p.plan, p.day),
+              room: carRoomFor(s, p.plan, p.day,
+                  steps: p.steps, acKw: p.acKw, first: ev))
           : null;
       days.add(DayData(p.day, p.steps, p.acKw, p.plan,
           says
@@ -665,6 +754,8 @@ class TodayController extends ChangeNotifier {
           hasForecast: p.hasForecast,
           ev: ev,
           evOnePhase: evOnePhase,
+          evLittle: evLittle,
+          evHome: evHome,
           ev2: ev2,
           explanationIsHeat: says && kind == ExplanationKind.heat));
     }
@@ -673,7 +764,7 @@ class TodayController extends ChangeNotifier {
     // messages and the widget stick to it unless it gets clearly worse.
     if (!typical && s.hasPanels) {
       await PlanAnchorStore.remember(s, planned.take(2).toList(), cars: {
-        for (final d in days) d.day: d.ev,
+        for (final d in days) d.day: d.evHome ?? d.ev,
       });
     }
     // V3: an old forecast (offline on the cache, a missed pack) makes
@@ -694,6 +785,13 @@ class TodayController extends ChangeNotifier {
     for (final id in done.keys) {
       final slot = sun.mateOf(today, id);
       if (slot != null) byMate[id] = await PhoneNames.otherIn(slot);
+    }
+    final shift = await shiftLoad;
+    for (final e in shift.runsFor(today, utcNow())) {
+      final slot = shift.mateOf(e.day, e.id);
+      if (slot != null && !done.containsKey(e.id)) {
+        byMate[e.id] = await PhoneNames.otherIn(slot);
+      }
     }
     Household? household;
     try {
@@ -818,13 +916,6 @@ class TodayController extends ChangeNotifier {
     } catch (e) {
       await logError('today.extras', e);
     }
-    await grid;
-    // Past midnight while the forecast came: the new day's files.
-    final priceDayFiles = await (sameDate(priceDay, today)
-        ? priceFiles
-        : _priceFiles(today));
-    _lastPrices = (key: _priceKey(today), files: priceDayFiles);
-    final prices = _rank(priceDayFiles);
     // R3-C (review 6, §1.11): paid per hour for what goes back: today's
     // gap from the hours of the sun window (core/price_advice.dart).
     final formula = s.allInHere;
@@ -866,7 +957,6 @@ class TodayController extends ChangeNotifier {
     s.hourlyGapDay = s.hourlyGap == null ? null : isoDay(today);
     // Update 1, C22 (u1money): keep the day's gap in its year.
     await noteHourlyGap(s);
-    final shift = await shiftLoad;
     // 18.16.1: the trial's result kept while it runs (the logs forget).
     unawaited(noteTrialResult(s, access, sun, shift));
     final shown = _Shown(
@@ -959,6 +1049,75 @@ class TodayController extends ChangeNotifier {
     return lateFetchedAt.isAfter(lastFetchedAt);
   }
 
+  /// The kept forecast is on the screen while the new one is fetched
+  /// ([_earlyForecast]): Today shows a thin line until it is in.
+  final refreshing = ValueNotifier<bool>(false);
+
+  /// The kept forecast when [pending] takes longer than [kQuickForecast]
+  /// and one is young enough ([keptMeanwhile]); null otherwise, also when
+  /// [pending] failed (the caller sees that itself).
+  Future<FetchedForecast?> _earlyForecast(
+      Future<FetchedForecast> pending, double lat, double lon) async {
+    try {
+      await pending.timeout(kQuickForecast);
+      return null;
+    } on TimeoutException {
+      return keptMeanwhile(lat, lon);
+    } catch (_) {
+      return null;
+    }
+  }
+
+  /// After [_earlyForecast]: still nothing from the network after
+  /// [kSlowForecast]: the screen says so, as it does for any kept
+  /// forecast ("no new forecast yet").
+  void _sayWhenSlow(
+      Future<FetchedForecast> pending, double lat, double lon, int gen) {
+    var answered = false;
+    pending.whenComplete(() => answered = true).ignore();
+    unawaited(pending.timeout(kSlowForecast - kQuickForecast).then((_) {},
+        onError: (Object _) {
+      if (answered) return;
+      unawaited(_keptIsOld(lat, lon, gen,
+          online: true, still: () => !answered));
+    }));
+  }
+
+  /// The forecast on the screen gets its "from [time]" note: [online]
+  /// "no new forecast yet", else "no connection".
+  Future<void> _keptIsOld(double lat, double lon, int gen,
+      {required bool online, bool Function()? still}) async {
+    try {
+      await future;
+    } catch (_) {
+      // That load's own error is the screen's to show.
+    }
+    final last = _lastFetch;
+    if (_disposed ||
+        !(still?.call() ?? true) ||
+        gen != _fetchGen ||
+        last == null ||
+        last.typical ||
+        last.lat != lat ||
+        last.lon != lon ||
+        last.staleSince != null && last.staleOnline == online) {
+      return;
+    }
+    _lastFetch = (
+      steps: last.steps,
+      staleSince: last.staleSince ?? last.shownAt ?? last.fetchedAt,
+      staleOnline: online,
+      lat: last.lat,
+      lon: last.lon,
+      fetchedAt: last.fetchedAt,
+      typical: false,
+      typicalAfterOld: last.typicalAfterOld,
+      models: last.models,
+      shownAt: last.shownAt
+    );
+    recompute(keepTab: true);
+  }
+
   /// A forecast that came after [kSlowForecast] (the cache shows
   /// meanwhile): used for a new plan when the town is still the same.
   void _lateForecast(
@@ -1003,40 +1162,13 @@ class TodayController extends ChangeNotifier {
       // want of a connection, that was not true: the note becomes "no
       // connection, pull down" (and a return to the app tries again),
       // instead of promising a forecast that will not come by itself.
-      try {
-        await future;
-      } catch (_) {
-        // That load's own error is the screen's to show.
+      // Also for the forecast shown early ([_earlyForecast]).
+      if (isNetworkFailure(e)) {
+        await _keptIsOld(lat, lon, gen, online: false);
+      } else {
+        // The source answered with nothing usable: "no new forecast yet".
+        await _keptIsOld(lat, lon, gen, online: true);
       }
-      if (_disposed ||
-          !isNetworkFailure(e) ||
-          s.lat != lat ||
-          s.lon != lon ||
-          gen != _fetchGen) {
-        return;
-      }
-      final last = _lastFetch;
-      if (last == null ||
-          last.typical ||
-          !last.staleOnline ||
-          last.staleSince == null ||
-          last.lat != lat ||
-          last.lon != lon) {
-        return;
-      }
-      _lastFetch = (
-        steps: last.steps,
-        staleSince: last.staleSince,
-        staleOnline: false,
-        lat: last.lat,
-        lon: last.lon,
-        fetchedAt: last.fetchedAt,
-        typical: last.typical,
-        typicalAfterOld: last.typicalAfterOld,
-        models: last.models,
-        shownAt: last.shownAt
-      );
-      recompute(keepTab: true);
     }));
   }
 
@@ -1174,7 +1306,15 @@ class TodayController extends ChangeNotifier {
     forecastAt = loaded.forecast.shownUtc ?? loaded.forecast.fetchedUtc;
     final nowUtc = utcNow();
     if (!identical(loaded, _tabPickedFor)) {
-      if (!loaded.keepTab) tab = tabFor(loaded, nowUtc);
+      final before = _tabPickedFor;
+      // Someone reads or taps here right now: a new forecast that comes in
+      // meanwhile does not put another day under their finger. The next one
+      // (or the next time the app opens) picks the day again.
+      final reading = before != null &&
+          before.days.first.day == loaded.days.first.day &&
+          loaded.days.length > tab &&
+          (inUse?.call() ?? false);
+      if (!loaded.keepTab && !reading) tab = tabFor(loaded, nowUtc);
       _tabPickedFor = loaded;
     }
     return _viewFor(loaded, tab, nowUtc, heroAct);
@@ -1230,6 +1370,7 @@ class TodayController extends ChangeNotifier {
             : nextAsk(s,
                 timeMatters: true,
                 greyDay: lowSun,
+                sunnyMessages: !setTooSmallAhead(loaded),
                 firstWeek: firstWeekOfUse(loaded.access, nowUtc),
                 anyDone: anyDone,
                 // SCEN #8: the country question after the first

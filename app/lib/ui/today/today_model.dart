@@ -36,6 +36,14 @@ class DayData {
   /// it would get on 1 phase, if any (null otherwise).
   final FlexAdvice? evOnePhase;
 
+  /// Without a window for the car ([ev]) and at one price all day: the
+  /// hours in which it still gets the most own sun, for who must charge.
+  final FlexAdvice? evLittle;
+
+  /// On a day everyone is out until a known hour: the car's window from
+  /// that hour on ([ev] is the one of the whole day, for a car that stays).
+  final FlexAdvice? evHome;
+
   /// The second car (kSecondCar) on the sun the first car leaves
   /// ([secondEvAdvice]); null without a second car or a window.
   final FlexAdvice? ev2;
@@ -47,6 +55,8 @@ class DayData {
       {this.hasForecast = true,
       this.ev,
       this.evOnePhase,
+      this.evLittle,
+      this.evHome,
       this.ev2,
       this.explanationIsHeat = false});
 }
@@ -99,6 +109,17 @@ class TodayData {
       this.prices = const [[], []],
       this.keepTab = false});
 }
+
+/// The panels are too small for the appliances on a day that is not grey
+/// ([DayPlan.tooLittleSun]) and no day of the forecast has a sunny window:
+/// nothing to plan on the sun this week, however blue the sky.
+bool setTooSmallAhead(TodayData loaded) =>
+    loaded.days.any((d) =>
+        d.hasForecast &&
+        d.plan.tooLittleSun &&
+        !d.plan.heatingTookTheSun &&
+        d.plan.sky != DayVerdict.weinigZon) &&
+    !loaded.week.days.any((d) => d.hasForecast && d.windowed);
 
 /// How old the forecast shown is.
 class ForecastAge {
@@ -171,7 +192,9 @@ class DayMarks {
   /// R5-B (user test, pairing): today's runs that a housemate's phone
   /// marked (not this one): the appliance, with the name that phone gave
   /// itself ('' without a name). Such a run says who did it, and has no
-  /// "Ongedaan maken" here (only that phone can take it back).
+  /// "Ongedaan maken" here (only that phone can take it back). With the
+  /// runs a housemate started in the cheap hours ([ShiftLog.mates]), also
+  /// the one of last night still on today's card.
   final Map<String, String> byMate;
 
   const DayMarks(
@@ -191,8 +214,14 @@ class DayMarks {
   ///
   /// SLOT-LOGICA-2: with the runs marked yesterday for today's daytime
   /// ([ShiftLog.startedFor]).
-  Map<String, DateTime?> priceStarted(String today) =>
-      {...?shift?.startedFor(DateTime.parse(today)), ...settled};
+  ///
+  /// A [skipped] run that was also marked in the cheap hours (by another
+  /// phone of the household) keeps the start it was marked with.
+  Map<String, DateTime?> priceStarted(String today) => {
+        for (final id in skipped.keys) id: null,
+        ...?shift?.startedFor(DateTime.parse(today)),
+        ...doneToday,
+      };
 
   /// SLOT-LOGICA-3: the runs of last evening and night, for the plan on
   /// the price ([ShiftLog.lastNightFor]): no new start of that appliance

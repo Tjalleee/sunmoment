@@ -72,12 +72,16 @@ class AssumptionChips extends StatelessWidget {
             runSpacing: 8,
             children: [
               for (final (i, text) in assumptionChipTexts(settings).indexed)
-                Semantics(
-                  hint: S.aannameChipsHint,
-                  child: ActionChip(
-                    key: ValueKey('aanname_knopje_$i'),
-                    label: ChipText(text),
-                    onPressed: onChange,
+                // One node with the chip: the hint apart went to the text
+                // around it, once for every chip.
+                MergeSemantics(
+                  child: Semantics(
+                    hint: S.aannameChipsHint,
+                    child: ActionChip(
+                      key: ValueKey('aanname_knopje_$i'),
+                      label: ChipText(text),
+                      onPressed: onChange,
+                    ),
                   ),
                 ),
               ActionChip(

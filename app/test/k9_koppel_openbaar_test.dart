@@ -33,7 +33,7 @@ const _advanced = {
   'kebaP40', 'ecoflow', 'bluetti', 'bluettiMeter', 'kostalKsem', 'solakon',
   'mennekes',
   // Another interface without a password.
-  'kebaP30', 'youless', 'goE', 'nrgkick', 'indevolt', 'sunEnergyXt',
+  'kebaP30', 'youless', 'goE', 'goEController', 'nrgkick', 'indevolt', 'sunEnergyXt',
 };
 
 void main() {

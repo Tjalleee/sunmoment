@@ -1,7 +1,11 @@
 import 'package:flutter/material.dart';
 
-import '../../core/place_clock.dart' show hhmm, rangeText;
-import '../../core/tariff.dart' show HourBlock;
+import '../../core/grid_areas.dart';
+import '../../core/place_clock.dart' show hhmm, placeNow, rangeText;
+import '../../core/regelboek.dart' show TariffPeriod;
+import '../../core/tariff.dart' show Band, HourBlock, TariffPlace, TouPreset, gridFeePresets, gridFeeVariesFrom, gridFeesFor;
+import '../../data/countries.dart' show Country;
+import '../../data/places.dart' show Place, foldForSearch, loadVillages;
 import '../../data/settings.dart';
 import '../../l10n/strings.dart';
 import '../app_icon.dart';
@@ -9,17 +13,36 @@ import '../content_width.dart';
 import '../contract_fields.dart' show kOwnBlockStepMinutes;
 import '../announce.dart' show showSaidBar;
 import '../modal_motion.dart';
+import '../place_picker.dart' show areaName, searchCountryPlaces;
 
 /// Persona audit F3 (6 December 2026; § 14a EnWG Modul 3, facts.json
 /// de-14a-time-variable-grid): Germany, the grid operator's cheap hours
 /// for a heat pump, wallbox or home battery, typed next to a fixed price
-/// ([Settings.gridCheapBlocks]). No default hours: they differ per grid
-/// area and no central list exists.
-String gridHoursSummary(Settings s) => s.gridCheapBlocks.isEmpty
-    ? S.netUrenGeen
+/// ([Settings.gridCheapBlocks]), or the hours of the grid company the user
+/// picks ([Settings.gridFeeId]). No default hours: they differ per company.
+/// With a picked grid company ([Settings.gridFee]): its name.
+String gridHoursSummary(Settings s) => s.gridFee != null
+    ? s.gridFee!.source
+    : s.gridCheapBlocks.isEmpty
+    ? gridFeeGone(s) ?? S.netUrenGeen
     : s.gridCheapBlocks
         .map((b) => rangeText(_hm(b.fromMin), _hm(b.toMin)))
         .join(S.listSeparator);
+
+/// The picked grid company's hours no longer hold (they are set per year)
+/// and nothing took their place: says so, or null.
+String? gridFeeGone(Settings s) {
+  if (s.gridFeeId == null ||
+      !s.gridHoursOffered ||
+      s.gridFee != null ||
+      s.gridCheapBlocks.isNotEmpty) {
+    return null;
+  }
+  final was = gridFeePresets.where((t) => t.id == s.gridFeeId).firstOrNull;
+  return was == null || was.shownOn(placeNow())
+      ? null
+      : S.urenVerlopen(was.source);
+}
 
 String _hm(int m) => hhmm(DateTime(2000, 1, 1, m ~/ 60 % 24, m % 60));
 
@@ -43,6 +66,209 @@ HourBlock? gridBlockFrom(int from, int to) {
 bool gridBlockRounded(int from, int to, HourBlock kept) =>
     kept.fromMin != from % 1440 || kept.toMin % 1440 != to % 1440;
 
+/// The hours of [fee] as lines: per stretch of dates with other hours the
+/// cheap and the expensive ones ("1 jan. – 31 mrt.: Goedkope uren …").
+/// Stretches with one fee all day are left out.
+List<String> gridFeeLines(TouPreset fee) {
+  String at(TariffPeriod p, Band b) {
+    final hours = [
+      for (final h in p.rows.first.hours)
+        if (h.band == b) h
+    ];
+    // Midnight: "22:00–24:00" and "00:00–06:00" are one night.
+    final late = hours.where((h) => h.toMin == 1440 && h.fromMin > 0);
+    final early = hours.where((h) => h.fromMin == 0 && h.toMin < 1440);
+    final night = late.isNotEmpty && early.isNotEmpty;
+    return [
+      for (final h in hours)
+        if (!night || h != early.first)
+          rangeText(_hm(h.fromMin),
+              _hm(night && h == late.first ? early.first.toMin : h.toMin)),
+    ].join(S.listSeparator);
+  }
+
+  // Picked before its first day: also an all-year fee names its dates.
+  final meta = fee.rule!.meta;
+  final soon = fee.startsAfter(placeNow());
+  return [
+    for (final p in fee.rule!.periods)
+      if (p.rows.first.hours.isNotEmpty) ...[
+        if ((p.from ?? (soon ? meta.validFrom : null)) case final from?)
+          if ((p.until ?? meta.validUntil) case final until?)
+            rangeText(S.datumKort(DateTime.parse(from)),
+                S.datumKort(DateTime.parse(until))),
+        S.veld(S.bandDal, at(p, Band.offPeak)),
+        S.veld(S.bandPiek, at(p, Band.peak)),
+      ],
+  ];
+}
+
+/// "Je netbeheerder": the grid companies whose hours the rule book has,
+/// with a search field for a name or a town. The companies around the home
+/// ([place]) come first, also those without hours, so the user sees that
+/// the app knows the company. Pops the id, or "" for "Weet ik niet".
+class GridFeeCompanyScreen extends StatefulWidget {
+  final List<TouPreset> fees;
+  final String? current;
+  final TariffPlace? place;
+  const GridFeeCompanyScreen(
+      {super.key, required this.fees, this.current, this.place});
+
+  @override
+  State<GridFeeCompanyScreen> createState() => _GridFeeCompanyScreenState();
+}
+
+class _GridFeeCompanyScreenState extends State<GridFeeCompanyScreen> {
+  final _query = TextEditingController();
+
+  @override
+  void initState() {
+    super.initState();
+    // The villages, for a search by town; the larger towns are there.
+    loadVillages('DE').then((_) {
+      if (mounted) setState(() {});
+    });
+  }
+
+  @override
+  void dispose() {
+    _query.dispose();
+    super.dispose();
+  }
+
+  /// The towns that fit the typed text, each with its grid companies
+  /// that are not in the list of names ([shown]).
+  List<(Place, List<GridAreaCompany>)> _towns(
+          String typed, Set<String> shown) =>
+      typed.length < 3
+      ? const []
+      : [
+          for (final p in searchCountryPlaces(Country.de, typed, limit: 3))
+            if ([
+              for (final c in gridCompaniesAt('DE', p.lat, p.lon))
+                // Not twice: a company found by its name is in the list.
+                if (!shown.contains(c.ruleId)) c,
+            ]
+                case final l when l.isNotEmpty)
+              (p, l),
+        ];
+
+  TouPreset? _feeOf(GridAreaCompany c) =>
+      widget.fees.where((f) => f.id == c.ruleId).firstOrNull;
+
+  Widget _fee(TouPreset f, {String key = ''}) => ListTile(
+        key: ValueKey('net_modul3_$key${f.id}'),
+        contentPadding: EdgeInsets.zero,
+        title: Text(f.source),
+        trailing:
+            f.id == widget.current ? const AppIcon(Icons.check) : null,
+        selected: f.id == widget.current,
+        onTap: () => Navigator.of(context).pop(f.id),
+      );
+
+  /// [companies] in their order: with hours to pick, without hours as text.
+  List<Widget> _near(List<GridAreaCompany> companies, String key) => [
+        for (final c in companies)
+          if (_feeOf(c) case final f?)
+            _fee(f, key: key)
+          else
+            ListTile(
+              key: ValueKey('net_modul3_$key${c.name}'),
+              contentPadding: EdgeInsets.zero,
+              title: Text(c.name),
+              subtitle: Text(S.netUrenZelf),
+            ),
+      ];
+
+  Widget _heading(String text) => Padding(
+        padding: const EdgeInsets.only(top: 16, bottom: 4),
+        child: Semantics(
+          header: true,
+          child: Text(text, style: Theme.of(context).textTheme.titleSmall),
+        ),
+      );
+
+  @override
+  Widget build(BuildContext context) {
+    final typed = _query.text.trim();
+    final q = foldForSearch(typed);
+    final p = widget.place;
+    final near = q.isNotEmpty || p == null
+        ? const <GridAreaCompany>[]
+        : gridCompaniesAt(p.iso, p.lat, p.lon);
+    final nearIds = {for (final c in near) c.ruleId};
+    final shown = [
+      for (final f in widget.fees)
+        if (foldForSearch(f.source).contains(q) && !nearIds.contains(f.id)) f
+    ];
+    final towns = _towns(typed, {for (final f in shown) f.id});
+    return Scaffold(
+      appBar: ContentAppBar(AppBar(title: appBarTitle(S.netbedrijfVraag))),
+      body: ContentWidth(
+        child: ListView(
+          padding: EdgeInsets.fromLTRB(
+              16, 12, 16, 16 + MediaQuery.viewPaddingOf(context).bottom),
+          children: [
+            Text(S.netUrenOpRekening),
+            ListTile(
+              key: const ValueKey('net_modul3_weet_niet'),
+              contentPadding: EdgeInsets.zero,
+              title: Text(S.tariefWeetNiet),
+              trailing:
+                  widget.current == null ? const AppIcon(Icons.check) : null,
+              selected: widget.current == null,
+              onTap: () => Navigator.of(context).pop(''),
+            ),
+            const Divider(),
+            TextField(
+              key: const ValueKey('net_modul3_zoek'),
+              controller: _query,
+              textInputAction: TextInputAction.search,
+              autocorrect: false,
+              textCapitalization: TextCapitalization.words,
+              decoration: InputDecoration(
+                labelText: S.netUrenZoek,
+                prefixIcon: const AppIcon(Icons.search),
+                suffixIcon: _query.text.isEmpty
+                    ? null
+                    : IconButton(
+                        key: const ValueKey('net_modul3_wis'),
+                        tooltip: S.tariefWissen,
+                        icon: const AppIcon(Icons.close),
+                        onPressed: () => setState(_query.clear),
+                      ),
+              ),
+              onChanged: (_) => setState(() {}),
+            ),
+            if (near.isNotEmpty) ...[
+              _heading(S.netUrenOmgeving),
+              ..._near(near, ''),
+              _heading(S.netUrenAlle),
+            ],
+            if (shown.isEmpty && towns.isEmpty)
+              Padding(
+                padding: const EdgeInsets.symmetric(vertical: 12),
+                child: Semantics(
+                    liveRegion: true, child: Text(S.netbedrijfGeen)),
+              ),
+            for (final f in shown) _fee(f),
+            for (final (i, (town, companies)) in towns.indexed) ...[
+              _heading(town.area == null
+                  ? town.name
+                  : '${town.name}, ${areaName(town.area!)}'),
+              ..._near(companies, 'plaats${i}_'),
+            ],
+            const SizedBox(height: 12),
+            Text(
+                S.bronBewerkt(kGridAreaSources['DE']!),
+                style: Theme.of(context).textTheme.bodySmall),
+          ],
+        ),
+      ),
+    );
+  }
+}
+
 class GridHoursScreen extends StatefulWidget {
   final Settings settings;
   final Future<void> Function() save;
@@ -55,6 +281,18 @@ class GridHoursScreen extends StatefulWidget {
 
 class _GridHoursScreenState extends State<GridHoursScreen> {
   Settings get s => widget.settings;
+
+  Future<void> _pickCompany(List<TouPreset> fees) async {
+    final id = await Navigator.of(context).push<String>(MaterialPageRoute(
+        builder: (_) =>
+            GridFeeCompanyScreen(
+                fees: fees,
+                current: s.gridFee?.id,
+                place: s.tariffPlace)));
+    if (id == null || !mounted) return;
+    setState(() => s.gridFeeId = id.isEmpty ? null : id);
+    await widget.save();
+  }
 
   Future<void> _add() async {
     // Review 3-5: each clock says what it asks (begin, end), the end
@@ -111,7 +349,13 @@ class _GridHoursScreenState extends State<GridHoursScreen> {
 
   @override
   Widget build(BuildContext context) {
-    final blocks = s.gridCheapBlocks;
+    final fees = gridFeesFor(s.tariffPlace);
+    final fee = s.gridFee;
+    // The company's own hours count: no typed ones next to them, except
+    // those that still hold until the fee begins.
+    final blocks = fee == null || s.gridFeeAhead
+        ? s.gridCheapBlocks
+        : const <HourBlock>[];
     return Scaffold(
       // Group AL (round 7): as every other screen of Settings, the bar and
       // the list in the readable width on a tablet, the title never broken
@@ -126,6 +370,36 @@ class _GridHoursScreenState extends State<GridHoursScreen> {
         children: [
           Text(S.netUrenUitleg),
           const SizedBox(height: 12),
+          if (fees.isNotEmpty)
+            ListTile(
+              key: const ValueKey('net_modul3'),
+              contentPadding: EdgeInsets.zero,
+              title: Text(S.netbedrijfVraag),
+              subtitle: Text(fee?.source ?? S.tariefWeetNiet),
+              trailing: const AppIcon(Icons.chevron_right),
+              onTap: () => _pickCompany(fees),
+            ),
+          if (gridFeeGone(s) case final gone?)
+            Padding(
+              padding: const EdgeInsets.only(top: 4, bottom: 8),
+              child: Text(gone, key: const ValueKey('net_uren_verlopen')),
+            ),
+          if (fee != null) ...[
+            for (final line in gridFeeLines(fee))
+              Padding(
+                padding: const EdgeInsets.only(top: 4),
+                child: Text(line),
+              ),
+            if (gridFeeVariesFrom(fee, placeNow()) case final from?)
+              Padding(
+                padding: const EdgeInsets.only(top: 8),
+                child: Text(S.netUrenVanafDag(S.datumKort(from)),
+                    key: const ValueKey('net_uren_vanaf')),
+              ),
+            const SizedBox(height: 8),
+            Text(S.bron(fee.rule!.meta.sourceName),
+                style: Theme.of(context).textTheme.bodySmall),
+          ],
           for (var i = 0; i < blocks.length; i++)
             ListTile(
               key: ValueKey('net_uren_$i'),
@@ -135,13 +409,13 @@ class _GridHoursScreenState extends State<GridHoursScreen> {
                   _hm(blocks[i].fromMin), _hm(blocks[i].toMin))),
               trailing: IconButton(
                 // Which block, not three times the same "Verwijderen".
-                tooltip: '${S.weghalen}: ${rangeText(
-                    _hm(blocks[i].fromMin), _hm(blocks[i].toMin))}',
+                tooltip: S.veld(S.weghalen, rangeText(
+                    _hm(blocks[i].fromMin), _hm(blocks[i].toMin))),
                 icon: const AppIcon(Icons.delete_outline),
                 onPressed: () => _remove(i),
               ),
             ),
-          if (blocks.length < Settings.kMaxGridBlocks)
+          if (fee == null && blocks.length < Settings.kMaxGridBlocks)
             Align(
               alignment: AlignmentDirectional.centerStart,
               child: TextButton.icon(

@@ -30,7 +30,7 @@ import 'modal_motion.dart';
 import 'open_link.dart';
 import 'settings/settings_group.dart' show SettingsEdit;
 import 'whole_words.dart';
-import 'announce.dart' show announce;
+import 'announce.dart' show announce, barTime;
 
 /// How often the panel reads the machine again while it is on screen
 /// (Home Connect: "Polling … shall be limited to a minimum").
@@ -402,7 +402,9 @@ class _HomeConnectScreenState extends State<HomeConnectScreen> {
                           alsoShown: true);
                     }
                     messenger.showSnackBar(
-                        SnackBar(content: Text(S.codeGekopieerd)));
+                        SnackBar(
+            duration: barTime(S.codeGekopieerd),
+            content: Text(S.codeGekopieerd)));
                   },
                   child: Text(S.hcKopieerCode),
                 ),

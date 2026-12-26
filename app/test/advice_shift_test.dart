@@ -133,6 +133,26 @@ void main() {
     expect(settingsPrint(a.toJson()), isNot(settingsPrint(b.toJson())));
   });
 
+  test('after an app update a moved start is not blamed on the forecast', () {
+    final json = Settings(placeName: 'Utrecht', lat: 52.1, lon: 5.1).toJson();
+    AdviceMark on(String inputs, int start, int fetched) => AdviceMark(
+        day: '2027-04-10',
+        applianceId: 'washer',
+        startMs: start,
+        fetchedMs: fetched,
+        inputs: inputs);
+    // As 1.0.34 kept it: the settings alone.
+    final old = on(settingsPrint(json), _t0, 1);
+    final build95 = adviceInputs(json, build: '95');
+    final first = on(build95, _t0 + 3 * _hour, 2);
+    expect(nextAdviceMark(old, first).shiftedFrom(first), isNull);
+    // The next update as well; within one version the line still comes.
+    final next = on(adviceInputs(json, build: '96'), _t0, 3);
+    expect(nextAdviceMark(first, next).shiftedFrom(next), isNull);
+    final moved = on(build95, _t0, 3);
+    expect(nextAdviceMark(first, moved).shiftedFrom(moved), isNotNull);
+  });
+
   group('shiftLead', () {
     final now = DateTime.utc(2027, 4, 10, 8);
     PlannedRun run(Appliance a, int hour) =>

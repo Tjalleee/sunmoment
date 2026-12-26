@@ -90,7 +90,8 @@ const kHaPort = 8123;
 /// The WebSocket path (WebSocket page).
 const kHaPath = '/api/websocket';
 
-/// Home Assistant's mDNS type (instance discovery; page not read).
+/// Home Assistant's mDNS type (its own source, components/zeroconf/const.py,
+/// ZEROCONF_TYPE, read 25 December 2026).
 const kHaMdnsType = '_home-assistant._tcp';
 
 /// The most this reader reads in one round: get_states sends every entity

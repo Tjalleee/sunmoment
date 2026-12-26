@@ -388,6 +388,8 @@ void main() {
           verdict: d.plan.verdict,
           phases: s.evLoadPhases,
           maxAmps: s.evLoadAmps,
+          sunShare: s.evSunShareOn(day),
+          needKwh: s.evNeedKwh,
           nowUtc: notifyUtc);
       expect(ev, isNotNull, reason: 'a sunny June day has a car window');
       expect(line,

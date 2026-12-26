@@ -391,7 +391,7 @@ void main() {
       S = const StringsEn();
       await pumpHero(
         t,
-        also: S.ookGoedVoor(S.applianceName('washer'), '15:30'),
+        also: S.ookGoed('15:30'),
         scale: 2.0,
       );
       expect(find.byKey(const ValueKey('ook_goed')), findsOneWidget);
@@ -407,12 +407,8 @@ void main() {
     test('Dutch and English', () {
       useLanguage(AppLanguage.nl);
       expect(S.ookGoed('11:00'), 'Ook goed: starten om 11:00');
-      expect(S.ookGoedVoor('Wasmachine', '11:00'),
-          'Wasmachine: ook goed om 11:00 te starten');
       useLanguage(AppLanguage.en);
       expect(S.ookGoed('11:00'), 'Also good: start at 11:00');
-      expect(S.ookGoedVoor('Washing machine', '11:00'),
-          'Washing machine: also good to start at 11:00');
     });
 
     test('every language: the time and the appliance, short, no full stop',
@@ -421,13 +417,9 @@ void main() {
       for (final l in AppLanguage.values) {
         useLanguage(l);
         final one = S.ookGoed('11:00');
-        final two = S.ookGoedVoor('X', '11:00');
         expect(one, contains('11:00'), reason: l.name);
-        expect(two, contains('11:00'), reason: l.name);
-        expect(two, contains('X'), reason: l.name);
         expect(one.length, lessThan(45), reason: '${l.name}: $one');
         expect(one.endsWith('.'), isFalse, reason: l.name);
-        expect(two.endsWith('.'), isFalse, reason: l.name);
         // More than the bare time after the colon: a word for "start".
         expect(one.split(RegExp(r'[:：]')).last.trim(), isNot('11:00'),
             reason: l.name);

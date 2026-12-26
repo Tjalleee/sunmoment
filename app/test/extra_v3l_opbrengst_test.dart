@@ -10,6 +10,7 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:sunmoment/core/day_inputs.dart';
 import 'package:sunmoment/core/day_plan.dart';
 import 'package:sunmoment/core/flex_load.dart';
+import 'package:sunmoment/core/money_starts.dart';
 import 'package:sunmoment/core/place_clock.dart';
 import 'package:sunmoment/core/price_advice.dart' show PriceHour, PriceRank;
 import 'package:sunmoment/core/pv_system.dart';
@@ -126,6 +127,7 @@ void main() {
     debugPlanOrderOnly = false;
     debugNoWashBeforeSun = false;
     debugNoGreyRuns = false;
+    debugNoMoneyStarts = false;
   });
 
   _evGroup();
@@ -198,6 +200,8 @@ void main() {
 
   test('L1: a made-up year in Utrecht: more own sun, never a worse day',
       () {
+    // The planner's own orders alone, before the choice by money.
+    debugNoMoneyStarts = true;
     const lat = 52.1, lon = 5.1;
     var old = 0.0, now = 0.0, better = 0;
     for (var i = 0; i < 365; i += 4) {
@@ -376,6 +380,8 @@ void _washFirstGroup() {
 
   test('L6: a made-up year with a dryer: more own sun, never a worse day',
       () {
+    // The planner's own orders alone, before the choice by money.
+    debugNoMoneyStarts = true;
     const lat = 52.1, lon = 5.1;
     var old = 0.0, now = 0.0, better = 0;
     for (var i = 0; i < 365; i += 4) {

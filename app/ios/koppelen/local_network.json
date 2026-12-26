@@ -4,7 +4,16 @@
   "bonjour_services": [
     "_shelly._tcp",
     "_energydongle._tcp",
-    "_chargee_p1._tcp"
+    "_chargee_p1._tcp",
+    "_ecoflow._tcp",
+    "_esphomelib._tcp",
+    "_everhome._tcp",
+    "_home-assistant._tcp",
+    "_iometer._tcp",
+    "_nrgkick._tcp",
+    "_openevse._tcp",
+    "_stromleser._tcp",
+    "_wattwaechter._tcp"
   ],
   "translations": {
     "ar": "يقرأ SunMoment عدّادك أو العاكس أو بطارية المنزل أو الشاحن في شبكة الواي فاي الخاصة بك، فقط إذا ربطت الجهاز.",

@@ -103,7 +103,7 @@
   "@weekTitel": {
     "x-dart-only": true,
     "x-dart-reason": "call to weekdagLang",
-    "x-dart": "String weekTitel(int weekday) =>\n      'Best laundry day this week: ${weekdagLang(weekday)}';"
+    "x-dart": "String weekTitel(int weekday) =>\n      'Best laundry day: ${weekdagLang(weekday)}';"
   },
   "weekTekst": "Most sun around {venster}. Still uncertain: check the app that morning.",
   "weerdata": "Weather data: Deutscher Wetterdienst (DWD), ICON world model, licence CC BY 4.0, turned by SunMoment into its own weather files (Bunny.net). On Android sometimes as a backup via Bright Sky. For some places also DMI (HARMONIE DINI) and ECMWF (IFS open data), licence CC BY 4.0, and in the United States NOAA (HRRR). Converted to solar power by SunMoment. Typical solar year per place: PVGIS, © European Union.",
@@ -187,11 +187,16 @@
   "besparingKop": "About {amount} a year",
   "besparingModelKort": "From 2027, if the washing machine, dishwasher and dryer run on your own solar power (average household).",
   "besparingModelExtra": "With an electric water heater or electric car it can be €40⁠–⁠370 a year.",
-  "besparingAlgemeenKort": "The washing machine, dishwasher and dryer can together move about 50⁠–⁠220 kWh a year into the sunny hours. A kWh you use yourself is worth about {gap} more than one you export.",
+  "besparingAlgemeenKort": "The washing machine, dishwasher and dryer can together move about {kwh} kWh a year into the sunny hours. A kWh you use yourself is worth about {gap} more than one you export.",
   "besparingAlgemeenExtra": "With an electric water heater or electric car it can be much more.",
   "wattPerPaneelKort": "Watts per panel (on your quote, e.g. 430)",
   "codeGekopieerd": "Code copied.",
   "meldingenVolledig": "Notifications are part of the full version.",
+  "widgetVolledig": "The widget is part of the full version.",
+  "autoBoilerVolledig": "Car and water heater are part of the full version.",
+  "beurtenVolledig": "Keeping track of your runs is part of the full version.",
+  "proefEinde": "End of your trial: {dag}, {tijd}",
+  "proefDaarnaStil": "{einde}. After that, the notifications stop.",
   "panelenNaar": "",
   "@panelenNaar": {
     "x-dart-only": true,
@@ -647,7 +652,12 @@
   "gratisVragenKnop": "Can't pay for it right now? Use SunMoment for free.",
   "gratisVragenTitel": "Use SunMoment for free",
   "gratisVragenUitleg": "Everyone deserves to make smart use of their own sun or cheap hours, even when money is tight for a while. Every kWh of your own solar power that you use yourself is one you do not take from the grid. That's why you can also use SunMoment for free. You get everything on this phone, no questions asked.",
-  "gratisVragenUitleg2": "If things get better later, you can still buy it or leave a tip. That way you also help others who can't afford it.",
+  "gratisVragenUitleg2": "",
+  "@gratisVragenUitleg2": {
+    "x-dart-only": true,
+    "x-dart-reason": "$instellingen is not a simple parameter",
+    "x-dart": "String get gratisVragenUitleg2 =>\n      \"If things get better later, you can still buy it or leave a tip ($instellingen → $volledigTitel). That way you also help others who can't afford it.\";"
+  },
   "gratisVragenJa": "Use for free",
   "gratisGekozen": "You're using SunMoment for free. Glad you're part of it.",
   "gratisGekozenKort": "You're using SunMoment for free.",
@@ -659,6 +669,7 @@
   "weerKortKnmi": "Weather: KNMI",
   "weerKortKnmiDwd": "Weather: KNMI and German Weather Service (DWD)",
   "knmiBron": "Source: KNMI, CC BY 4.0, modified",
+  "bronBewerkt": "Source: {bron}, modified",
   "weerKortVan": "Weather: {namen}",
   "dmiBron": "Source: DMI, CC BY 4.0, modified",
   "ecmwfBron": "This service is based on data and products of the European Centre for Medium-Range Weather Forecasts (ECMWF). Source: www.ecmwf.int, licence CC BY 4.0, modified by SunMoment. ECMWF does not accept any liability whatsoever for any error or omission in the data, their availability, or for any loss or damage arising from their use.",
@@ -691,6 +702,15 @@
     "x-dart-reason": "parameter isToday (bool)",
     "x-dart": "String nietThuisOpDag(String names, {required bool isToday}) => isToday\n      ? \"$names: nobody is home in the daytime today.\"\n      : \"$names: nobody is home in the daytime tomorrow.\";"
   },
+  "voorVertrek": "",
+  "@voorVertrek": {
+    "x-dart-only": true,
+    "x-dart-reason": "call to approxPercent",
+    "x-dart": "String voorVertrek(String name, int pct, int later) =>\n      \"$name: switch on just before you leave. Sun: ${approxPercent(pct)} (after you come home ${approxPercent(later)}). Only do this if it is safe for this appliance.\";"
+  },
+  "zodraThuis": "{name}: switch on as soon as you come home. Every hour later there is less sun.",
+  "avondMaaktNietUit": "When you come home, the sun is almost gone. Then it does not matter what time you switch something on.",
+  "eerderWegHint": "Do you leave earlier? Then let the notification come earlier.",
   "thuisMetZon": "",
   "@thuisMetZon": {
     "x-dart-only": true,
@@ -764,7 +784,7 @@
   "opnieuwInstellen": "Set up again",
   "plaatsCorsica": "Corsica is not covered yet. Its rules for electricity you export differ from those of mainland France.",
   "tariefBandUitleg": "The app works out your savings with your price for the cheap hours above, not with this price.",
-  "tariefBandLeeg": "Fill in your price for the cheap and the expensive hours above. Then the app works out your savings.",
+  "tariefBandLeeg": "Fill in your price for the cheap and the expensive hours above.",
   "tariefUurUitleg": "What you pay per kWh on average, including tax and VAT. So not just the part added on top of the wholesale price.",
   "gesaldeerdTelt": "",
   "@gesaldeerdTelt": {
@@ -805,7 +825,13 @@
   "deNieuwUitleg": "Then you may get no payment for exported power in hours with a wholesale price below zero.",
   "de60Voorstel": "Suggested: 60% of the system's power, {watt}. New systems without a smart meter often may not feed in more. Change it if yours is different.",
   "netUrenTitel": "Cheap grid hours (§ 14a, module 3)",
-  "netUrenUitleg": "Do you have a grid fee that changes with the time of day for your heat pump, EV charger or home battery? Enter the cheap hours from your grid company's price sheet. They differ per grid company; the app does not know them itself.",
+  "netUrenUitleg": "Do you have a grid fee that changes with the time of day for your heat pump, EV charger or home battery? Choose your grid company. If it is not in the list, enter the cheap hours from its price sheet.",
+  "netUrenOpRekening": "On your electricity bill, look for “Netzbetreiber”. It can be a different company than your supplier.",
+  "netUrenZoek": "Search by name or place",
+  "netUrenOmgeving": "In your area",
+  "netUrenAlle": "All grid companies",
+  "netUrenVanafDag": "From {datum} your grid fee depends on the time of day. The app then plans in the cheaper hours.",
+  "netUrenZelf": "The app does not have this company's hours. Enter them yourself from the price sheet.",
   "netUrenToevoegen": "Add hours",
   "netUrenGeen": "Not filled in",
   "deAdviesEigenApp": "Check your own price app; if the price there is negative, better not to export.",
@@ -818,7 +844,12 @@
   "boilerBalkonEenPrijs": "Water heater: your balcony panel is too small for the water heater. The time makes no difference to your bill.",
   "boilerBalkonNacht": "Water heater: your balcony panel is too small for the water heater. Let it heat up at night.",
   "uurEenheid": "h",
-  "ogMeldingSchatting": "This is an estimate: the app does not know how full your battery is. Check how full it is and enter it in the app.",
+  "ogMeldingSchatting": "",
+  "@ogMeldingSchatting": {
+    "x-dart-only": true,
+    "x-dart-reason": "$vandaag is not a simple parameter",
+    "x-dart": "String get ogMeldingSchatting =>\n      \"This is an estimate: the app does not know how full your battery is. Check how full it is and enter it in the app ($vandaag → $ogStandKnop).\";"
+  },
   "ogOverApparaten": "",
   "@ogOverApparaten": {
     "x-dart-only": true,
@@ -835,9 +866,14 @@
     "x-dart": "String get contractHintUur =>\n      \"Does your contract say “dynamic”, or does your supplier's app show a price per hour, per half hour or per quarter hour? Then choose “$contractUur”.\";"
   },
   "contractUurWel": "The app fetches the hourly prices for your area every day and tells you when your appliances run cheapest.",
-  "telefoonKlokFout": "The clock on your phone is not right. Set it to automatic so the times in the app are right.",
+  "telefoonKlokFout": "The clock on your phone is not right. Set the time to automatic in your phone's settings, so the times in the app are right.",
   "meldingAvondGemist": "Your evening notification failed to arrive {n, plural, one{once} other{{n} times}} in the last few days. Phones often stop apps to save battery.",
-  "ogWaarschuwAlsMeldingenAan": "Works when notifications are on.",
+  "ogWaarschuwAlsMeldingenAan": "",
+  "@ogWaarschuwAlsMeldingenAan": {
+    "x-dart-only": true,
+    "x-dart-reason": "$grpMeldingenThuis is not a simple parameter",
+    "x-dart": "String get ogWaarschuwAlsMeldingenAan =>\n      'Works when notifications are on ($grpMeldingenThuis).';"
+  },
   "tijdNaKlokwissel": "{tijd} (machine clock not changed yet? Then {oud})",
   "infoOver": "Explanation: {onderwerp}",
   "jaarOpbrengstAnderePlek": "This number is for your previous place and does not count here. Once you know what your panels made here in a year, fill that in.",
@@ -936,7 +972,7 @@
   "@weekTitelApparaten": {
     "x-dart-only": true,
     "x-dart-reason": "call to weekdagLang",
-    "x-dart": "String weekTitelApparaten(int weekday) =>\n      'Best day this week: ${weekdagLang(weekday)}';"
+    "x-dart": "String weekTitelApparaten(int weekday) =>\n      'Best day for your appliances: ${weekdagLang(weekday)}';"
   },
   "bewarenMislukt": "Saving didn't work. Is your phone full? Free up some space and try again.",
   "tijdVanTot": "from {van} to {tot}",
@@ -1058,6 +1094,10 @@
   "koppelStapSparky": "The local API is on from firmware 95 (Flint: 105). You can check it in the Chargee app: Profile → My House → Local API. The app only reads a meter without encryption, as in the Netherlands and Belgium.",
   "koppelStapSmartGateways": "Connect the gateway to your wifi as the Smart Gateways manual says. Type the gateway's IP address here; you can find it in your router. The app reads port 82.",
   "koppelStapEcoTracker": "Type your EcoTracker's IP address here; you can find it in your router. No connection? Check in the everHome app that Lokaler HTTP-Server is on.",
+  "aqKoppelStapAdres": "Type this device's IP address here; you can find it in your router. The app only reads.",
+  "aqKoppelStapGoEController": "In the go-e app, turn on your Controller's local HTTP API v2. Type the Controller's IP address here. The app only reads the grid and the panels.",
+  "aqKoppelStapSmartEvse": "Type your SmartEVSE's IP address. The app reads the meter its menu calls EV METER; if that is Disabled, there is no power to read.",
+  "aqKoppelMenu": "In the maker's menu: {pad}. In another language it may be called something else.",
   "koppelStapEvcc": "Type the IP address of the device that runs evcc here; you can find it in your router. The app reads your home battery, your panels and what your charger is charging now from evcc, port 7070. It never controls anything. If evcc has a grid meter, the app also reads what it measures.",
   "koppelStapIammeter": "Connect your IAMMETER to your wifi. Type its IP address here; you can find it in your router. The app only reads the power, without the IAMMETER cloud.",
   "koppelStapIotawatt": "In IoTaWatt, name the series for your grid connection Grid and the one for your panels Solar. Turn on “Allow negative values” for Grid, so the app sees when you feed in. Is there a password on your IoTaWatt? Then the app cannot read it for now. Keep the password on.",
@@ -1092,9 +1132,23 @@
   "uitnodigingBericht": "",
   "@uitnodigingBericht": {
     "x-dart-only": true,
-    "x-dart-reason": "$uitnodigingGeldig is not a simple parameter",
-    "x-dart": "String uitnodigingBericht(String code) =>\n      '$uitnodigingGeldig ${huisBericht(code)}';",
+    "x-dart-reason": "parameter appSite (String?)",
+    "x-dart": "String uitnodigingBericht(String code, {String? appSite}) => [\n        '$uitnodigingGeldig ${huisBericht('')}'.trimRight(),\n        appSite == null\n            ? uitnodigingNieuweApp\n            : '$uitnodigingNieuweApp\\n$appSite',\n        code,\n      ].join('\\n\\n');",
     "x-inherited": true
+  },
+  "uitnodigingNieuweApp": "",
+  "@uitnodigingNieuweApp": {
+    "x-dart-only": true,
+    "x-dart-reason": "$alElders is not a simple parameter",
+    "x-dart": "String get uitnodigingNieuweApp =>\n      \"No SunMoment on your phone yet? Install the app, tap “$alElders” on the first screen and paste the code.\";"
+  },
+  "uitnodigingEerstApp": "Does the other phone not have SunMoment yet? Install the app there first. The code works for only 10 minutes.",
+  "huisUitlegPrijs": "Link the phones in your home. Then you see what someone else already started. Everything is encrypted; we cannot read it.",
+  "huisAlleenZonPrijs": "",
+  "@huisAlleenZonPrijs": {
+    "x-dart-only": true,
+    "x-dart-reason": "$alGedaan is not a simple parameter",
+    "x-dart": "String get huisAlleenZonPrijs =>\n      \"Your housemates see what you started today or yesterday and when, also “$alGedaan”. What you save counts only on your own phone. “$vandaagNiet” stays yours.\";"
   },
   "koppelShellyKanalen": "Add up all channels",
   "koppelShellyKanalenHulp": "Your Shelly has more than one channel. Do they measure the whole house together? Turn this on. Does a channel measure only your panels or one appliance? Leave it off.",
@@ -1142,7 +1196,12 @@
   "liveMinderZon": "Your panels are producing less than expected right now.",
   "liveOmvormerStoring": "Your inverter is reporting a fault. Check its own app or call your installer.",
   "batterijCheckVraag": "What would a home battery do?",
-  "batterijCheckUitkomst": "With a {size} kWh battery: about {low}–{high} kWh a day from the battery for your home, over the next {n} days.",
+  "batterijCheckUitkomst": "",
+  "@batterijCheckUitkomst": {
+    "x-dart-only": true,
+    "x-dart-reason": "call to oneOrRange",
+    "x-dart": "String batterijCheckUitkomst(String size, String low, String high, int n) =>\n      \"With a $size\\u00A0kWh battery: about ${oneOrRange(low, high)}\\u00A0kWh a day from the battery for your home, over the next $n days.\";"
+  },
   "batterijCheckGeen": "In the coming days too little sun is left over to charge a battery.",
   "batterijCheckUitleg": "An estimate from the weather forecast and the power use the app expects. You can use 90% of the battery, and 89% of what goes in comes back out. Not advice to buy, and nothing about payback time.",
   "autoKmKnop": "From kilometres",
@@ -1373,10 +1432,10 @@
   "amKoppelWachtwoordGevraagd": "This device asks for a password. The app does not log in, so it cannot read it for now.",
   "amKoppelWachtwoordInvullen": "This device asks for a password or token. Fill it in below and tap Test again.",
   "amKoppelBezet": "The device answers, but other apps are reading it right now. Try again in a minute.",
-  "amKoppelMeterPin": "Your WattWächter is not getting any power from your meter yet. Is it on the meter's optical port? If it still gives nothing, first unlock your meter's PIN.",
+  "amKoppelMeterPin": "Your WattWächter is not getting a power reading from your meter yet. Is it on the meter's optical port? If it still gives nothing, first unlock your meter's PIN.",
   "amKoppelEsphomeNamen": "Your ESPHome reader has no sensors named “Power Consumed” and “Power Produced”. The app only reads those names, as the SlimmeLezer has them.",
   "amKoppelLocalNaam": "Doesn't the name work? Then type the IP address; you can find it in your router.",
-  "amKoppelShellyGeenEm": "This Shelly has no energy meter the app reads. The app reads a Shelly Pro 3EM, Pro EM or EM Gen3.",
+  "amKoppelShellyGeenEm": "This Shelly has no energy meter the app reads. The app reads a Shelly EM, 3EM, Pro 3EM, Pro EM or EM Gen3.",
   "amKoppelGeenMeterData": "The device answers, but is not getting data from your meter right now. Is it properly on the meter's port? Try again in a minute.",
   "amKoppelHaGeenSensoren": "Home Assistant answers, but your Energy dashboard does not know a grid, panels or battery yet. Set them up there and tap Test again.",
   "amKoppelTasmotaPad": "The app cannot find that value in your Tasmota device. It does give: {paden}. Type one of them under Value.",
@@ -1398,7 +1457,7 @@
   "hcOntkoppelVraag": "The Home Connect key leaves this phone. Your machines notice nothing. The permission you gave stays at Home Connect until you withdraw it there.",
   "hcKlaarOm": "Done at {tijd} (says your machine)",
   "hcStartOm": "Starts at {tijd} (says your machine)",
-  "hcNaAdvies": "That is {duur} after the advice.",
+  "hcNaAdvies": "That is {duur} later than we suggest.",
   "hcVoorAdvies": "That is {duur} before the advice.",
   "hcZoalsAdvies": "That is exactly the advice.",
   "hcGeenEindtijd": "Your machine has no end time yet.",
@@ -1557,6 +1616,9 @@
   },
   "proefEenRegel": "{dagen} days free, then pay once if you want to.",
   "kiesEerstPlaats": "Choose your town first.",
+  "kiesPlaatsUitLijst": "Tap your town in the list.",
+  "zonVoorbijVandaag": "Today's sun is over.",
+  "zonnigsteUrenVoorbij": "Today's sunniest hours are over.",
   "nogGratis": "{days, plural, one{Free for {days} more day} other{Free for {days} more days}}",
   "weerKort": "Weather: German Weather Service (DWD)",
   "prijsRedenMinstDuur": "The least expensive time that fits.",
@@ -1659,7 +1721,12 @@
   "maandBlokken": "Here your price depends on how much power you use per month, not on the hour.",
   "terugleverenLevertNiets": "Here you get nothing for power you export. Every kWh you use yourself saves the full price of power.",
   "terugleverenMinder": "Here you get less for exported power than power from the grid costs. So using it yourself pays.",
-  "terugkoopEigen": "Here the buyback rate is part of your own contract with your provider. Enter it with your prices, and the app shows what using your own power is worth.",
+  "terugkoopEigen": "",
+  "@terugkoopEigen": {
+    "x-dart-only": true,
+    "x-dart-reason": "$instellingen is not a simple parameter",
+    "x-dart": "String get terugkoopEigen =>\n      \"Here the buyback rate is part of your own contract with your provider. Enter it with your prices ($instellingen → $stroomEnPrijs), and the app shows what using your own power is worth.\";"
+  },
   "regelPiekNetbedrijf": "Part of your grid fee depends on how much power you use at once. Your grid company decides how that is measured. Many large appliances at once usually make it higher.",
   "regelPiekBlokken": "Part of your grid fee depends on your agreed power per time block. It is the average of your five highest quarter hours per time block, measured from October to September. Above it, you pay extra for the excess. Many large appliances at once make it higher. You can ask your grid company to change your agreed power.",
   "piekNotitieAlgemeen": "One after another, not at once: that keeps your highest use low, and with it part of your grid fee.",
@@ -1816,6 +1883,14 @@
     "x-dart-reason": "parameter from (String?), to (String?)",
     "x-dart": "String autoRest(String kwh, {String? from, String? to}) =>\n      from == null || to == null ? \"The rest (${approxKwh(kwh)}) comes from the grid.\" : \"The rest (${approxKwh(kwh)}): from $from to $to.\";"
   },
+  "autoOp1FaseMeer": "On 1 phase, more of it comes from your roof.",
+  "autoWeinigZon": "",
+  "@autoWeinigZon": {
+    "x-dart-only": true,
+    "x-dart-reason": "parameter today (bool)",
+    "x-dart": "String autoWeinigZon(String from, String to, {required bool today}) =>\n      \"Car: little sun left over ${today ? 'today' : 'tomorrow'}. Need to charge anyway? It is sunniest from $from to $to.\";"
+  },
+  "ampMinUitleg": "Can't set the charging current lower? Then choose the same as above.",
   "autoDeelsNet": "Part of it comes from the grid.",
   "autoZelf": "Yes, my charger handles it itself",
   "warmtepompProgramma": "Water heater: set your heat pump's hot-water programme to {from}⁠–⁠{to}.",
@@ -2045,8 +2120,8 @@
   "tipEigenDroger": "",
   "@tipEigenDroger": {
     "x-dart-only": true,
-    "x-dart-reason": "$grpApparaten is not a simple parameter",
-    "x-dart": "String get tipEigenDroger =>\n      \"Worked out for your own dryer (see $grpApparaten).\";"
+    "x-dart-reason": "$instellingen is not a simple parameter",
+    "x-dart": "String get tipEigenDroger =>\n      \"Worked out for your own dryer (see $instellingen → $grpApparaten).\";"
   },
   "uurGeenZon": "With panels the app plans on your own sun: in sunny hours your own power is cheapest. On grey days, look in your supplier's app.",
   "uurGeenLeverancier": "For the cheap hours, look in your supplier's app.",
@@ -2126,7 +2201,12 @@
   },
   "meldingOplossen": "Fix it",
   "batterijVooraf": "Your phone limits this app's battery use. A notification can then come late or not at all. Set the app's battery use to “Unrestricted”.",
-  "proefLaterStarten": "You can also start the trial later, when the sun is back. Until then today's sunniest moment stays free.",
+  "proefLaterStarten": "",
+  "@proefLaterStarten": {
+    "x-dart-only": true,
+    "x-dart-reason": "parameter zon (bool)",
+    "x-dart": "String proefLaterStarten({required bool zon}) =>\n      \"You can also start the trial later, when the sun is back.${zon ? ' Until then today\\'s sunniest moment stays free.' : ''}\";"
+  },
   "proefNietsGemeten": "No run or tip followed has been counted yet in your {dagen}-day trial: there was little sun.",
   "proefNietsGeteld": "No run or tip followed has been counted yet in your {dagen}-day trial.",
   "thuisWisselt": "Varies by day",
@@ -2138,6 +2218,11 @@
     "x-dart": "String get thuisWisseltMeer =>\n      \"You can choose a time for each day in $instellingen → $grpMeldingenThuis → $grpThuisWeg.\";"
   },
   "hintNacht": "Prefer not to run it at night?",
+  "nieuwTijden": "The app now chooses your start times more precisely. They can differ from what you are used to.",
+  "nieuwOverdagWeg": "Nobody home during the day? The app now says what to do before you leave and what to do when you come home.",
+  "nieuwAutoZon": "Your car now gets a charging time on your own solar power more often.",
+  "nieuwLangApparaat": "A pool pump, or anything else that runs for hours, now gets the sunniest hours.",
+  "nieuwTimerStap": "Does your timer move in steps of 2 or 3 hours? You can now enter that with your appliances. Then the advice fits your timer.",
   "nieuwKoppelenZon": "New: link your meter, inverter or home battery, usually on your own wifi. Then the app shows what your panels really deliver right now and what is left over.",
   "nieuwKoppelenAccu": "New: link your inverter or battery, usually on your own wifi. Then the app shows how full your battery really is right now and what your panels deliver.",
   "nieuwKoppelenMeter": "New: link your smart meter on your own wifi. Then the app shows what your home is taking from the grid right now. Read only, only at home.",
@@ -2243,7 +2328,7 @@
     "x-dart": "String eersteWeekBedrag(String kop) =>\n      '$kop is what it can save. What it saves for you shows under $overzichtTitel after a few weeks.';"
   },
   "proefBegonnenTitel": "Your trial has started",
-  "proefBegonnenTekst": "The app can really help you now, so your free {dagen}-day trial runs from today. Just trying it out? Change your settings back within {proberen, plural, one{{proberen} day} other{{proberen} days}} and this trial will not count. You can only do this once.",
+  "proefBegonnenTekst": "The app can really help you now, so your free {dagen}-day trial runs from today. Just trying it out? Change your settings ({pad}) back within {proberen, plural, one{{proberen} day} other{{proberen} days}} and this trial will not count. You can only do this once.",
   "avondNachtStil": "“Don't plan while you sleep” is on ({van} to {tot}). So you will not get this notification: the app plans nothing at night then.",
   "avondNachtBuitenStil": "“Don't plan while you sleep” is on ({van} to {tot}). You only get this notification for a cheap night outside those hours.",
   "stilleUrenAuto": "Does not apply to the car: it charges quietly.",
@@ -2277,7 +2362,12 @@
   "huisNaamNieuw": "Name of the new home",
   "huisNaamThuis": "Home",
   "huisNaamVakantie": "Holiday home",
-  "huisNieuwStart": "The new home starts with the same settings, without a log. Then choose that home's place and panels in Settings.",
+  "huisNieuwStart": "",
+  "@huisNieuwStart": {
+    "x-dart-only": true,
+    "x-dart-reason": "$grpPlaatsPanelen is not a simple parameter",
+    "x-dart": "String get huisNieuwStart =>\n      \"The new home starts with the same settings, without a log. Then choose that home's place and panels in Settings ($grpPlaatsPanelen).\";"
+  },
   "huisWisselMislukt": "Switching didn't work. You stay in {name}. Please try again later.",
   "huisWisselVraag": "Switch to {name}? The app starts again with that home's settings and log.",
   "huisWisselen": "Switch",
@@ -2698,7 +2788,7 @@
   "@winterTekst": {
     "x-dart-only": true,
     "x-dart-reason": "parameter balkon (bool)",
-    "x-dart": "String winterTekst(int maand, {bool balkon = false}) => balkon\n      ? 'Your balcony kit gets little sun until about ${maandNaam(maand)}. On a sunny day you still see the best moment here.'\n      : 'Your roof gets little sun until about ${maandNaam(maand)}. On a sunny day you still see the best moment here.';"
+    "x-dart": "String winterTekst(int maand, {bool balkon = false}) => balkon\n      ? 'Your balcony kit gets little sun until about ${maandNaam(maand)}. On a sunny day you still see the best moment here.'\n      : 'Your panels get little sun until about ${maandNaam(maand)}. On a sunny day you still see the best moment here.';"
   },
   "netTip": "Kind to the grid: between {van} and {tot}, use as little electricity as you can. Lights, TV and laptop are no problem.",
   "netTipBron": "Source: Dutch government (Rijksoverheid)",
@@ -2730,7 +2820,7 @@
   "onlineStuurtZone": "Sent: your price zone and the date",
   "onlineStuurtNetbedrijf": "Sent: your grid company",
   "onlineStuurtNiets": "Sent: nothing about you",
-  "onlineStuurtHuis": "Sent: the number of your household and of this phone, and a check number. The rest is encrypted.",
+  "onlineStuurtHuis": "Sent: a random code for your household and for this phone (not your phone number), and a check number. The rest is encrypted.",
   "onlineGelukt": "Done",
   "onlineNietNieuw": "Done, nothing new",
   "onlineMislukt": "Failed",
@@ -2756,7 +2846,7 @@
     "x-dart-reason": "call to approxKwh",
     "x-dart": "String waaromGewoon(String kwh, int pct, String van, String tot) =>\n      'At an ordinary moment (a start between $van and $tot) that is ${approxKwh(kwh)} on average (${approxPercent(pct)}).';"
   },
-  "regelBesteStart": "The app tries every half hour and picks the start where the sun covers the runs best.",
+  "regelBesteStart": "The app compares start times half an hour apart and picks the start where the sun covers the runs best.",
   "regelNaWas": "The dryer only starts once the washing machine is done.",
   "regelNaVenster": "",
   "@regelNaVenster": {
@@ -2850,6 +2940,7 @@
   "beveiligingMail": "Security problem? Email us.",
   "meldingAanzetten": "Turn on",
   "urenOntbreken": "Choose which hours are cheaper. Until then the app uses one price.",
+  "urenVerlopen": "The app is not sure that your hours ({naam}) are still right. Update the app, or enter your cheap hours yourself. Until then the app uses one price.",
   "urenKiezen": "Choose your cheap hours",
   "uurprijzenNogNiet": "The hourly prices for this day are not in yet. Tomorrow's usually come during the afternoon or evening.",
   "dektMetZon": "",
@@ -3083,6 +3174,7 @@
   "bandLaag": "Free or very cheap",
   "bandDal": "Cheap hours",
   "bandMidden": "Normal hours",
+  "waaromDeelsGoedkoop": "Part of the programme runs in the cheap hours ({tijd}).",
   "bandPiek": "Expensive hours",
   "bandNaam": "",
   "@bandNaam": {
@@ -3147,7 +3239,7 @@
   "@meldingDag": {
     "x-dart-only": true,
     "x-dart-reason": "parameter n (DayNote)",
-    "x-dart": "String meldingDag(DayNote n, String tijd) => switch (n) {\n        DayNote.planned => 'Notification scheduled for $tijd.',\n        DayNote.sent => 'Notification sent at $tijd.',\n        DayNote.heldBack => 'The $tijd notification has not arrived yet: Android is holding it back.',\n        DayNote.off => 'No notification: the morning notification is off.',\n        DayNote.quiet => 'No notification: notifications are paused.',\n        DayNote.noForecast => 'No notification: there was no forecast yet.',\n        DayNote.trialOver => 'No notification: the trial has ended.',\n        DayNote.trialNotStarted => 'No notification: the trial has not started yet.',\n        DayNote.otherZone => 'No notification: your phone was in another time zone.',\n        DayNote.noGoodMoment => 'No notification: no good sunny moment.',\n        DayNote.rhythm => 'No notification: not one of your sunniest days.',\n        // u2msg (D70): the steady sun, not the rhythm.\n        DayNote.steady => 'No notification: the same sun as the previous days, which already had one.',\n        DayNote.notRun => 'No notification: the app did not get a chance to plan.',\n      };"
+    "x-dart": "String meldingDag(DayNote n, String tijd) => switch (n) {\n        DayNote.planned => 'Notification scheduled for $tijd.',\n        DayNote.sent => 'Notification sent at $tijd.',\n        DayNote.heldBack => 'The $tijd notification has not arrived yet: Android is holding it back.',\n        DayNote.off => 'No notification: the morning notification is off.',\n        DayNote.quiet => 'No notification: notifications are paused.',\n        DayNote.noForecast => 'No notification: there was no forecast yet.',\n        DayNote.trialOver => 'No notification: the trial has ended.',\n        DayNote.trialNotStarted => 'No notification: the trial has not started yet.',\n        DayNote.otherZone => 'No notification: your phone was in another time zone.',\n        DayNote.noGoodMoment => 'No notification: no good sunny moment.',\n        DayNote.rhythm => 'No notification: not one of your sunniest days.',\n        // u2msg (D70): the steady sun, not the rhythm.\n        DayNote.steady => 'No notification: the same sun as the days before, when you already got one.',\n        DayNote.notRun => 'No notification: the app did not get a chance to plan.',\n      };"
   },
   "meldingPerDag": "Per day",
   "checkAllesGoed": "On this phone, everything is set for the notification.",
@@ -3264,6 +3356,7 @@
     "x-dart": "String ogPastNiet(String names, {required bool isToday}) =>\n      isToday ? 'Does not fit in your battery today: $names.' : 'Does not fit in your battery tomorrow: $names.';"
   },
   "ogTeZwaar": "Too heavy for your inverter: {names}.",
+  "ogKoudeWas": "A cold wash doesn't heat the water and needs much less power.",
   "ogMeldingTitel": "Power will be tight tomorrow",
   "ogMeldingTekst": "",
   "@ogMeldingTekst": {
@@ -3578,7 +3671,7 @@
   "opbrengstVraag": "How many kWh did your inverter app show for yesterday?",
   "opbrengstVeld": "Made by your panels yesterday",
   "waakhondUitlegTitel": "What does the watchdog do?",
-  "waakhondUitleg": "Every day the app works out how much power your panels should make.\n\nNow and then, enter what your inverter app shows. The watchdog then compares those two numbers. Only days with enough sun count.\n\nOnce you have entered at least 5 such days, the watchdog puts the average of your entered days of the last 4 months next to what was expected. You see the result here on the Today screen. If it is clearly too low, something may be wrong: an inverter that keeps dropping out, a broken panel, dirt or new shade.\n\nThe app also uses what you enter to adjust the forecast. Recent days count most.\n\nIf you enter nothing, the watchdog does nothing.",
+  "waakhondUitleg": "Every day the app works out how much power your panels should make.\n\nNow and then, enter what your inverter app shows. The watchdog then compares those two numbers. Only days with enough sun count.\n\nOnce you have entered at least 5 such days, the watchdog puts the average of the latest days you entered (at most 20) next to what was expected. You see the result here on the Today screen. If it is clearly too low, something may be wrong: an inverter that keeps dropping out, a broken panel, dirt or new shade.\n\nThe app also uses what you enter to adjust the forecast. Recent days count most.\n\nIf you enter nothing, the watchdog does nothing.",
   "begrepen": "Got it",
   "opslaan": "Save",
   "annuleren": "Cancel",
@@ -3627,6 +3720,7 @@
   "widgetPinKnop": "Add widget",
   "nietNu": "Not now",
   "feedbackTitel": "Feedback & help",
+  "feedbackRij": "Send us a message",
   "feedbackUitleg": "Something not right, or an idea? Your message goes through your own mail or messaging app. Write in any language you like.",
   "feedbackNaar": "Our email address: {email}",
   "feedbackSoort": "",
@@ -3747,10 +3841,10 @@
     "x-dart-reason": "parameter isToday (bool)",
     "x-dart": "String pastNietInZon(String names, {required bool isToday}) =>\n      'No sunny slot left ${isToday ? 'today' : 'tomorrow'} for: $names.';"
   },
-  "timerStapVraag": "What steps does your timer go in?",
+  "timerStapVraag": "What steps does your timer move in?",
   "timerStapHint": "Half hours at first and whole hours later? Then choose “{uur}”.",
-  "timerMerkStapEerstHalf": "Above {grens} this machine goes in whole hours. For the steps, choose “{uur}”.",
-  "timerMerkStapVan": "This machine goes in steps of {uren}.",
+  "timerMerkStapEerstHalf": "Above {grens} this machine's timer moves in whole hours. For the steps, choose “{uur}”.",
+  "timerMerkStapVan": "This machine's timer moves in steps of {uren}.",
   "timerMerkMaxVerschilt": "How far ahead it goes differs per model.",
   "timerLetOpKop": "Is the machine doing something else?",
   "timerLetOpStart": "Not counting down? Check that the door is properly closed and that you pressed start.",
@@ -3778,9 +3872,15 @@
   "timerMerkGeenSchakelaar": "Do not put a time switch or any other switch between the socket and this machine. The manual forbids it.",
   "timerMerkTeKort": "Is the time shorter than the programme? Then it starts right away.",
   "timerMerkVenster": "You choose a start time and an end time on the clock. Copy them from the app.",
+  "timerStapZelfAan": "{naam}: does not fit in the sun with timer steps of {stap}. You can switch it on yourself at {tijd}.",
+  "timerMerkVensterStart": "You choose only a start time on the clock. Copy it from the app.",
+  "timerMerkVensterUren": "You choose a start time on the clock and then a number of hours. Count the hours from the start time to the end time in the app.",
+  "timerMerkStopKnop": "Want to cancel? Press the timer button once more.",
+  "timerMerkSlotOpen": "Is the charger locked? Then charging does not start. Unlock it first.",
+  "timerMerkLaadklep": "Connect the cable and lock the car. Then press the button in the charging flap within a minute. Only then does the car wait.",
   "timerLetOpSchakelklok": "Do not connect a washing machine, dryer or dishwasher to a time switch or smart plug. Many makers forbid it. Use the timer on the machine itself.",
   "timerMerkFout": "Do you have the {modellen}, made from August to November 2024? A fault can make it start right away. The maker repairs it for free.",
-  "timerMerkStap10": "This machine goes in steps of ten minutes.",
+  "timerMerkStap10": "This machine's timer moves in steps of ten minutes.",
   "timerMerkEenSchema": "Does your charger have a schedule too? Then switch on only one of them, or the car may not charge.",
   "apparaatRijstkoker": "Rice cooker",
   "apparaatAirco": "Air conditioner",
@@ -3835,8 +3935,20 @@
     "x-dart": "String get backupTerugzetten =>\n      'To restore, tap “$verhuisOpenen” and choose the newest file in that folder.';"
   },
   "backupIphone": "On your iPhone or iPad, your data is in the device's own backup (iCloud or your computer), if you have that turned on.",
+  "tochThuis": "",
+  "@tochThuis": {
+    "x-dart-only": true,
+    "x-dart-reason": "parameter isToday (bool)",
+    "x-dart": "String tochThuis({required bool isToday}) => isToday\n      ? \"Someone is home today after all\"\n      : \"Someone is home tomorrow after all\";"
+  },
+  "nogEenWas": "Got another wash? Start it between {van} and {tot} and it runs mostly on sun too.",
+  "nogTeKomen": "",
+  "@nogTeKomen": {
+    "x-dart-only": true,
+    "x-dart-reason": "call to approxKwh",
+    "x-dart": "String nogTeKomen(String kwh) => \"Still to come: ${approxKwh(kwh)}.\";"
+  },
   "ookGoed": "Also good: start at {tijd}",
-  "ookGoedVoor": "{apparaat}: also good to start at {tijd}",
   "betereVertalingLink": "Better translation? Let us know",
   "regelWaardeBesparing": "A kWh you use yourself is worth about {bedrag} more than a kWh you feed into the grid.",
   "regelWaardeSchatting": "This is a careful estimate. We worked it out ourselves with the source below.",
@@ -3885,7 +3997,7 @@
   "regelFeitGeenBtwTitel": "No VAT on solar panels and batteries now",
   "regelFeitGeenBtw": "Having solar panels or a home battery installed? You pay no VAT now. After that it will be 5%. If you buy them without installation, you do pay VAT.",
   "regelFeitPiekVergoedingTitel": "Extra for feeding in at busy times",
-  "regelFeitPiekVergoeding": "Grid companies must pay a rebate for power homes feed in at busy times. Ask your retailer which hours those are and what you get.",
+  "regelFeitPiekVergoeding": "Grid companies must pay a rebate for the power that homes feed in at busy times. Ask your retailer which hours those are and what you get.",
   "regelFeitUurprijsTitel": "Choosing prices by the hour",
   "regelFeitUurprijs": "Do you still get one price per month for power you feed in? You can ask your supplier for prices by the hour. A larger part of your leftover credit can then be paid out. You cannot go back to a monthly price.",
   "regelFeitAftrekTitel": "Tax deduction for solar panels from 2026",
@@ -3906,6 +4018,26 @@
   "regelFeitHelft": "You can normally sell up to half of the power from your roof to the grid. As a household you do not need to register a business for that.",
   "regelFeitKortingOverTitel": "Tax credit left from earlier years?",
   "regelFeitKortingOver": "There is no federal tax credit for solar panels installed after 2025. Do you have part of an earlier credit left? You can carry it over to your next tax return.",
+  "regelFeitOudeDatumTitel": "Old scheme ends on a fixed day",
+  "regelFeitOudeDatum": "Do you still have the old scheme, where power you feed in is taken off what you use? It ends for everyone on the date shown here. After it, using your solar power yourself is the smarter choice.",
+  "regelFeitMeldNaTitel": "New solar panels? Register them",
+  "regelFeitMeldNa": "Register new solar panels: {naam}. Do it within four weeks of the start and you are on time.",
+  "regelFeitMeldVoorTitel": "Register first, then switch on",
+  "regelFeitMeldVoor": "Register solar panels before they start making power: {naam}. Your installer often does this. Ask about it.",
+  "regelFeitNulBtwTitel": "No VAT on solar panels at home",
+  "regelFeitNulBtw": "Having solar panels installed on your home? You pay no VAT on the panels and the installation.",
+  "regelFeitKleinBelastingvrijTitel": "Small system? No income tax",
+  "regelFeitKleinBelastingvrij": "Do you sell power from solar panels on your own home? With a small system you pay no income tax on that. The source tells you up to what size.",
+  "regelFeitTwintigJaarTitel": "Payment lasts 20 years",
+  "regelFeitTwintigJaar": "The legal payment for power you feed in lasts 20 years. Look up when yours ends, so you can choose something new in time.",
+  "regelFeitUurMarktTitel": "Payment follows the price of the moment",
+  "regelFeitUurMarkt": "No other agreement with your grid company? Then the payment for power you feed in follows the market price of that moment. It can be low in sunny hours. Small systems keep a minimum payment.",
+  "regelFeitOpAfstandTitel": "Solar turned down remotely in an emergency",
+  "regelFeitOpAfstand": "It must be possible to turn new solar panels down or off remotely. This only happens in an emergency on the grid, as a last resort. Sometimes it only applies from a certain size.",
+  "regelFeitStopcontactTitel": "Solar power when the power goes out",
+  "regelFeitStopcontact": "Is the power out? Many solar panels have an emergency mode with its own socket. Find out now where that socket is and how to switch the emergency mode on.",
+  "regelFeitSteunTitel": "Support for solar panels at home",
+  "regelFeitSteun": "There is support for solar panels on your home: {naam}. Check at the source whether you can get it. Do that before you order anything.",
   "eenvoudigeWeergave": "Simple view",
   "eenvoudigeWeergaveUitleg": "Shows only what to do next, in large letters.",
   "meerContrast": "More contrast",
@@ -4051,7 +4183,7 @@
     "x-dart": "String specialWaarom(bool avoid, String from, String to) => avoid\n      ? 'You asked to use no power today from $from to $to. The app plans nothing then.'\n      : 'You said power is free or extra cheap today from $from to $to. The app picks those hours when it can.';"
   },
   "prijsVanafKnop": "New price from a date",
-  "prijsVanafUitleg": "For example, a new contract from 1 January. Until that day the app uses your current price, and after that the new one. What you saved in earlier years keeps the old price. But what you saved earlier in that same year is then counted at the new price.",
+  "prijsVanafUitleg": "For example, a new contract from 1 January. The day may also be in the past. Until that day the app uses your current price, and after that the new one. What you saved in earlier years keeps the old price. But what you saved earlier in that same year is then counted at the new price.",
   "prijsVanafDag": "From",
   "prijsVanafRegel": "From {datum}: {bedragen}",
   "margeRand": "The app stays {min} minutes away from the start and end of the cheap hours, if the programme still fits. The clock of your meter can be a little off. These {min} minutes are the app's own choice.",
@@ -4091,11 +4223,13 @@
   "alNetUrenAlEr": "These hours are already in the list.",
   "alNetUrenAfgerond": "Rounded to whole quarter hours: {uren}.",
   "blokHalf": "Choose both a start and an end time. Otherwise this block does not count.",
-  "prijsAndereOok": "Fill in the other price too, then we can work out your savings.",
+  "prijsAndereOok": "Fill in the other price too.",
   "contractLiepKop": "Your contract ran until {datum}. Are your cheap hours and price still right?",
   "vergelijkUurGoedkoperSchatting": "With the hourly prices the app knows now, you would pay about {verschil} per kWh less than this fixed price. One or two days say little about a whole year.",
   "vergelijkVastGoedkoperSchatting": "With the hourly prices the app knows now, this fixed price would be about {verschil} per kWh lower. One or two days say little about a whole year.",
+  "gisterenAlGezet": "Did you set the timer last night? Leave it as it is.",
   "meldingLaterKlaar": "Setting it later? Pick the setting that has it done around {tijd}.",
+  "meldingLaterApp": "Setting it later? The app then shows the right setting.",
   "avondLaatRond": "{name}: have it start tomorrow around {tijd}.",
   "prijsVanafKosten": "Do your feed-in costs change too? Change them yourself on that day.",
   "widgetTijdWeinigUit": "The time of day changes little on your bill",
@@ -4116,7 +4250,14 @@
     "x-dart-reason": "parameter isToday (bool)",
     "x-dart": "String waaromWachtZonniger(String dag, String kwhDag, String kwhNu,\n          {required bool isToday}) =>\n      '$dag one appliance run can get ${approxKwh(kwhDag)} of your own solar power, ${isToday ? 'today' : 'tomorrow'} ${approxKwh(kwhNu)}. ${isToday ? 'Today' : 'Tomorrow'} has no good sunny moment for your appliances; that day probably does.';"
   },
-  "zelfdePanelenUitleg": "Same panels? Then the app clears the shade and what it learned about your panels. Your panels and your battery stay.",
+  "zelfdePanelenUitleg": "",
+  "@zelfdePanelenUitleg": {
+    "x-dart-only": true,
+    "x-dart-reason": "parameter batterij (bool)",
+    "x-dart": "String zelfdePanelenUitleg({required bool batterij}) =>\n      \"Same panels? Then the app clears the shade and what it learned about your panels. Your panels${batterij ? ' and your battery' : ''} stay.\";"
+  },
+  "verhuisOokGewist": "Also cleared: {namen}.",
+  "verhuisDakOokGewist": "With “{ja}” also cleared: {namen}.",
   "detailBereik": "Choose a number from {van} to {tot} {eenheid}.",
   "verhuisPrijzenWeg": "Your own electricity prices and your answers about your contract go too.",
   "timerReiktTeKort": "This timer does not reach beyond the length of the programme. The app then gives a time to switch it on yourself.",
@@ -4134,7 +4275,12 @@
   "regelPiekReferentie": "Grid charge above your reference power",
   "regelUiterlijkVanaf": "Applies from {datum} at the latest. Earlier in some grid areas.",
   "netbedrijfVerhuisd": "You moved. Your grid company may be different now.",
-  "autoFaseUitleg": "This is about how your car charges, not about your home's connection. Not sure? Choose 1 phase. In the US and Canada a home charger, at 120 or 240 V, is always 1 phase.",
+  "autoFaseUitleg": "",
+  "@autoFaseUitleg": {
+    "x-dart-only": true,
+    "x-dart-reason": "parameter noordAmerika (bool)",
+    "x-dart": "String autoFaseUitleg({bool noordAmerika = false}) =>\n      \"This is about how your car charges, not about your home's connection. Not sure? Choose 1 phase.${noordAmerika ? ' In the US and Canada a home charger, at 120 or 240 V, is always 1 phase.' : ''}\";"
+  },
   "ampUitleg": "You will find this in the app or on the label of your charger. If your car itself charges at a lower current, choose what the car can take.",
   "autoGemeten": "Measured by your EV charger: {kw} kW.",
   "autoGemetenOvernemen": "Use this",
@@ -4187,17 +4333,18 @@
   "vergelijkGoedkoopHoger": "The price in the cheap hours is higher than in the expensive hours. Is that right?",
   "somTipDoeIk": "A tip counts as soon as you tap “{doeIk}”.",
   "gratisVoorJouProefAl": "You have no solar panels and pay the same price all day. Then there is nothing to unlock: everything in the app stays free. If you add panels, cheap hours or hourly prices, no new free trial starts. Your earlier trial still applies.",
+  "gratisVoorJouUurGeen": "You have no solar panels, and the app cannot show your hourly prices. As long as that is so, everything in the app stays free.",
   "verhuisFoutTeGroot": "This file is too large. A SunMoment file is much smaller. Choose the file your old phone made.",
   "bronnenData": "Places: GeoNames (CC BY 4.0). Appliance power curves: REFIT, University of Strathclyde (CC BY 4.0). Solar year per place: PVGIS, © European Union. The app has modified these data.",
   "terugleverGrensUitlegPlan": "Empty = no limit. Your grid company or installer knows it. The app then prefers to put heavy appliances in the hours when your sun goes above that limit.",
   "eigenGrens": "Maximum power of your connection",
-  "eigenGrensUitleg": "Empty = no limit. For example your main fuse or the power in your contract. The app warns when your plan goes above it all together. It moves nothing by itself. In kW: 3 × 25 A is about 17 kW, 1 × 40 A about 9 kW.",
+  "eigenGrensUitleg": "Empty = no limit. For example your main fuse or the power in your contract. The app warns when your plan goes above it all together. Only the car then gets another time or a lower charging current; the rest stays. In kW: 3 × 25 A is about 17 kW, 1 × 40 A about 9 kW.",
   "eigenGrensNotitie": "One after another, not at once: that helps you stay below your limit of {kw}.",
   "eigenGrensBoven": "Around {tijd} your plan draws about {kw} all together. That is more than your limit of {grens}. Start one appliance later.",
   "eigenGrensTegelijk": "At once: {lijst}. The app adds an estimate of what the rest of your home uses.",
   "eigenGrensDeAuto": "the car",
   "eigenGrensDeBoiler": "the water heater",
-  "eigenGrensAuto": "Is the car charging then? Choose a lower charging current or charge later.",
+  "eigenGrensAuto": "Is the car charging then? Choose a lower charging current ({pad}) or charge later.",
   "klaarVoor": "Ready by",
   "klaarVoorUitleg": "Must it be done in time? Then the app picks the best moment that ends before it.",
   "klaarVoorGeen": "No fixed time",
@@ -4274,7 +4421,12 @@
     "x-dart-reason": "parameter isToday (bool)",
     "x-dart": "String ogGeneratorNietNodig({required bool isToday}) =>\n      \"Generator: not needed ${isToday ? 'today' : 'tomorrow'}. The sun fills the battery anyway.\";"
   },
-  "ogWeerVoor": "The weather is for {plaats}. Somewhere else? Choose the place in Settings.",
+  "ogWeerVoor": "",
+  "@ogWeerVoor": {
+    "x-dart-only": true,
+    "x-dart-reason": "$instellingen is not a simple parameter",
+    "x-dart": "String ogWeerVoor(String plaats) =>\n      \"The weather is for $plaats. Somewhere else? Choose the place ($instellingen → $grpPlaatsPanelen → $grpPlaats).\";"
+  },
   "panelenMeerDan": "More than {max}? Choose {max}. Under {pad} you add the rest as a second roof part.",
   "aannamePanelenGeschat": "The number of panels is an estimate: you did not know it yet at the setup.",
   "accuStandHuisUitleg": "Look in the app of your battery or inverter. Enter the percentage it shows.",
@@ -4356,7 +4508,7 @@
   },
   "uitnodigingBlijvenProberen": "No connection. We keep trying.",
   "iKwpSamen": "About {totaal} kWp in total ({wp} per panel)",
-  "iOntkoppelenMislukt": "Disconnecting did not work. Try again.",
+  "iOntkoppelenMislukt": "Unlinking did not work. Try again.",
   "iOostEnWest": "East and west",
   "iRichtingGeschat": "Until you know, the app uses the sunniest side: {richting}.",
   "iKwpWeetIk": "I know my total power (kWp)",
@@ -4365,6 +4517,7 @@
   "iKwpEenheid": "kWp",
   "lGrijsBeste": "{apparaat}: if it must run, best at {tijd}",
   "lVoorDeZon": "Before the sun, so the dryer gets the sun.",
+  "bwZonEnPrijs": "Chosen for the sun and the electricity price together.",
   "sJaarBedragFout": "Enter an amount per year, with a comma or a point.",
   "sGetalGroterDanNul": "Enter a number above 0.",
   "zAccuAannamesEigen": "",
@@ -4416,6 +4569,21 @@
   },
   "vWaakhondGrens": "You entered a limit for what you may feed into the grid. On sunny days that limit can hold your panels back. Then it is normal that they make less power.",
   "vCsvLeeg": "There are no runs in your log yet, so there is nothing to share.",
+  "aiStapGevolg": "That is why it starts around {echt} and not at the best moment, around {best}.",
+  "aiStapPrecies": "Set the timer at {tijd} and it does start at the best moment.",
+  "aiMorgenAan": "Switch it on tomorrow at {tijd}.",
+  "aiStilSamen": "",
+  "@aiStilSamen": {
+    "x-dart-only": true,
+    "x-dart-reason": "parameter isToday (bool)",
+    "x-dart": "String aiStilSamen(String namen, String van, String tot,\n          {required bool isToday}) =>\n      '${isToday ? 'No moment today for: $namen.' : 'No moment tomorrow for: $namen.'} You don\\'t want anything planned between $van and $tot.';"
+  },
+  "aiAccuRijDag": "",
+  "@aiAccuRijDag": {
+    "x-dart-only": true,
+    "x-dart-reason": "parameter isToday (bool)",
+    "x-dart": "String aiAccuRijDag(String name, String tijd, {required bool isToday}) =>\n      isToday ? \"$name: today from your battery, from $tijd\" : \"$name: tomorrow from your battery, from $tijd\";"
+  },
   "liveOverGenoeg": "{kw} kW to spare now, enough for: {namen}.",
   "klokVerzetOp": "On {datum} the clocks change by an hour. Look here again then: the time may be different.",
   "meldTijdTip": "You usually start your appliances around {tijd}. The notification can come just before that.",
@@ -4438,5 +4606,21 @@
   "perMaand": "Month by month",
   "perMaandTelefoon": "These are the runs of this phone.",
   "perMaandEerder": "The app no longer knows the month of older runs. They do count in “{sinds}”.",
-  "eersteBeurt": "First run: {maand}"
+  "eersteBeurt": "First run: {maand}",
+  "prijsVerwachtingOud": "The hourly prices here are a forecast from {tijd}. There is no newer one right now, so prices may turn out different.",
+  "backupLogBestand": "Are older entries missing? Then choose “{bestand}”. It is from before the log was damaged.",
+  "logBeschadigd": "Part of your log was damaged and could not be read. That is why older entries may be missing here. From now on the app keeps counting as usual.",
+  "opbrengstTitelDag": "Enter how much your panels made",
+  "opbrengstVraagDag": "How many kWh does your inverter app show for this day?",
+  "opbrengstKlopt": "The app expected {verwacht} that day. That is a big difference. Are the number and the day right? Then tap “{knop}” once more.",
+  "antwoordFactor": "",
+  "@antwoordFactor": {
+    "x-dart-only": true,
+    "x-dart-reason": "parameter lager (bool)",
+    "x-dart": "String antwoordFactor(int pct, String vraag, {required bool lager}) => lager\n      ? \"The app now expects ${percent(pct)} less. That comes from your answers to “$vraag”.\"\n      : \"The app now expects ${percent(pct)} more. That comes from your answers to “$vraag”.\";"
+  },
+  "tipLijnLijst": "On a warm, sunny day, hang the laundry outside instead of using the dryer.",
+  "grafiekVerwachtGemeten": "In the hours that were measured, the app expected {kwh} of sun.",
+  "csvBereik": "The file holds your runs of the last {dagen} days.",
+  "bespaardBekend": "Saved in the runs with a known price: {bedrag}."
 }

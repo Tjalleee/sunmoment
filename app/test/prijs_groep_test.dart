@@ -439,8 +439,11 @@ void main() {
     });
 
     test('the coming 1 January is the first day offered', () {
-      expect(nextNewYear(DateTime(2026, 11, 27)), DateTime(2027, 1, 1));
-      expect(nextNewYear(DateTime(2027, 1, 1)), DateTime(2028, 1, 1));
+      final s = _nl(own: own);
+      expect(s.likelyPriceChangeDay(DateTime(2026, 11, 27)),
+          DateTime(2027, 1, 1));
+      expect(s.likelyPriceChangeDay(DateTime(2027, 3, 1)),
+          DateTime(2028, 1, 1));
     });
 
     testWidgets('Settings: the button under the price; "Wissen" takes the '
@@ -525,6 +528,7 @@ void main() {
         await t.pumpWidget(_app(Scaffold(
             body: StatefulBuilder(
                 builder: (context, setState) => PriceChangeRow(
+                    settings: _nl(own: own),
                     own: own,
                     pending: got,
                     onChanged: (c) => setState(() {
@@ -649,7 +653,10 @@ void main() {
                 size: Size(320, 800), textScaler: TextScaler.linear(2)),
             child: Scaffold(
                 body: PriceChangeRow(
-                    own: own, pending: null, onChanged: (_) {})))));
+                    settings: _nl(own: own),
+                    own: own,
+                    pending: null,
+                    onChanged: (_) {})))));
         await t.tap(find.byKey(const ValueKey('prijs_vanaf_knop')));
         await t.pumpAndSettle();
         expect(t.takeException(), isNull);

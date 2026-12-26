@@ -135,7 +135,7 @@ void main() {
       expect(buildWeekMessage(null), isNull);
       final thursday = o(4, 2.5); // 17 Dec 2026
       expect(buildWeekMessage(thursday)!.title,
-          'Beste wasdag deze week: donderdag');
+          'Beste wasdag: donderdag');
       for (final l in AppLanguage.values) {
         useLanguage(l);
         for (var wd = 1; wd <= 7; wd++) {

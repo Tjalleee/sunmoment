@@ -110,9 +110,8 @@ void main() {
   });
 
   test('the news of 1.0.33 is still told, and it is on in the release', () {
-    // The card of the next version repeats it for a phone that did not see
-    // it (test/whats_new_1034_test.dart).
-    expect(kWhatsNewPrevious, '1.0.33');
+    // Later cards repeat it for a phone that did not see it
+    // (test/whats_new_1035_test.dart).
     expect(kDeviceLinkForAll, isTrue);
     expect(kCharts, isTrue);
     expect(kSafePairForAll, isTrue);
@@ -125,7 +124,7 @@ void main() {
     test('panels: linking, the charts, housemates', () {
       final s = _panels();
       expect(whatsNewKindOf(s), WhatsNewKind.panels);
-      expect(whatsNewItems(s), [
+      expect(whatsNewLinkingItems(s), [
         (text: S.nieuwKoppelenZon, go: _devices),
         (text: S.nieuwGrafieken, go: _none),
         (text: S.nieuwHuisgenoten, go: WhatsNewGo.household),
@@ -135,7 +134,7 @@ void main() {
     test('off-grid: linking the battery, the charts, the keys', () {
       final s = _offGrid();
       expect(whatsNewKindOf(s), WhatsNewKind.offGrid);
-      expect(whatsNewItems(s), [
+      expect(whatsNewLinkingItems(s), [
         (text: S.nieuwKoppelenAccu, go: _devices),
         (text: S.nieuwGrafieken, go: _none),
         (text: S.nieuwSleutels, go: WhatsNewGo.appData),
@@ -145,7 +144,7 @@ void main() {
     test('hourly prices: the price charts first, then the meter', () {
       final s = _hourly();
       expect(whatsNewKindOf(s), WhatsNewKind.cheapHours);
-      expect(whatsNewItems(s), [
+      expect(whatsNewLinkingItems(s), [
         (text: S.nieuwGrafiekenPrijzen, go: _none),
         (text: S.nieuwKoppelenMeter, go: _devices),
         (text: S.nieuwHuisgenoten, go: WhatsNewGo.household),
@@ -155,7 +154,7 @@ void main() {
     test('a fixed cheap-hours schedule: the meter, then the charts', () {
       final s = _cheapHours();
       expect(whatsNewKindOf(s), WhatsNewKind.cheapHours);
-      expect(whatsNewItems(s), [
+      expect(whatsNewLinkingItems(s), [
         (text: S.nieuwKoppelenMeter, go: _devices),
         (text: S.nieuwGrafieken, go: _none),
         (text: S.nieuwHuisgenoten, go: WhatsNewGo.household),
@@ -165,7 +164,7 @@ void main() {
     test('one price all day: the meter, the charts, housemates', () {
       final s = _onePrice();
       expect(whatsNewKindOf(s), WhatsNewKind.onePrice);
-      expect(whatsNewItems(s), [
+      expect(whatsNewLinkingItems(s), [
         (text: S.nieuwKoppelenMeter, go: _devices),
         (text: S.nieuwGrafieken, go: _none),
         (text: S.nieuwHuisgenoten, go: WhatsNewGo.household),
@@ -174,25 +173,25 @@ void main() {
 
     test('Japan: the JEPX prices lead, with the way to the contract', () {
       for (final s in [_tokyo(), _tokyo(hasPanels: false)]) {
-        final items = whatsNewItems(s);
+        final items = whatsNewLinkingItems(s);
         expect(items.first, (text: S.nieuwJapan, go: WhatsNewGo.contract));
         expect(items.length, 3);
         expect(items[1].go, _devices);
       }
       // Not elsewhere, and not with the prices off.
       for (final s in [_panels(), _hourly(), _onePrice()]) {
-        expect(whatsNewItems(s).map((i) => i.text),
+        expect(whatsNewLinkingItems(s).map((i) => i.text),
             isNot(contains(S.nieuwJapan)));
       }
       jepxPricesEnabled = false;
-      expect(whatsNewItems(_tokyo()).map((i) => i.text),
+      expect(whatsNewLinkingItems(_tokyo()).map((i) => i.text),
           isNot(contains(S.nieuwJapan)));
     });
 
     test('without a sync server the keys take the housemates\' place', () {
       debugWhatsNewHousemates = false;
       for (final s in [_panels(), _hourly(), _onePrice()]) {
-        final items = whatsNewItems(s);
+        final items = whatsNewLinkingItems(s);
         expect(items.map((i) => i.text), isNot(contains(S.nieuwHuisgenoten)));
         expect(items.last, (text: S.nieuwSleutels, go: WhatsNewGo.appData));
       }
@@ -208,13 +207,13 @@ void main() {
         _tokyo()
       ];
       for (final s in all) {
-        expect(whatsNewItems(s).length, inInclusiveRange(2, 3),
+        expect(whatsNewLinkingItems(s).length, inInclusiveRange(2, 3),
             reason: whatsNewKindOf(s).name);
       }
       deviceLinkOn = false;
       chartsEnabled = false;
       for (final s in all) {
-        final texts = whatsNewItems(s).map((i) => i.text);
+        final texts = whatsNewLinkingItems(s).map((i) => i.text);
         for (final t in [
           S.nieuwKoppelenZon,
           S.nieuwKoppelenAccu,
@@ -227,7 +226,7 @@ void main() {
       }
       debugWhatsNewHousemates = false;
       backupSecretsOn = false;
-      expect(whatsNewItems(_offGrid()), isEmpty);
+      expect(whatsNewLinkingItems(_offGrid()), isEmpty);
     });
 
     test('the notice of changed terms stays in front', () {
@@ -235,7 +234,7 @@ void main() {
       for (final s in [_panels(), _offGrid(), _hourly(), _onePrice()]) {
         final items = whatsNewItems(s);
         expect(items.first, (text: S.nieuwJuridisch, go: _none));
-        expect(items.length, 4);
+        expect(items.length, inInclusiveRange(4, 5));
       }
     });
   });
@@ -291,6 +290,10 @@ void main() {
             t.element(find.byKey(ValueKey(group))))
         ?.value;
 
+    /// The button of the line [text] on the card of [s].
+    Finder button(Settings s, String text) => find.byKey(ValueKey(
+        'nieuw_${whatsNewItems(s).indexWhere((i) => i.text == text)}_knop'));
+
     Future<void> back(WidgetTester t) async {
       Navigator.of(t.element(find.byType(SettingsScreen))).pop();
       await t.pumpAndSettle();
@@ -302,8 +305,8 @@ void main() {
       expect(find.text(S.nieuwKoppelenZon), findsOneWidget);
       expect(find.text(S.nieuwGrafieken), findsOneWidget);
       // The charts: the line says where ("Meer" on Today).
-      expect(find.byKey(const ValueKey('nieuw_1_knop')), findsNothing);
-      await t.tap(find.byKey(const ValueKey('nieuw_0_knop')));
+      expect(button(_panels(), S.nieuwGrafieken), findsNothing);
+      await t.tap(button(_panels(), S.nieuwKoppelenZon));
       await t.pumpAndSettle();
       expect(find.byType(SettingsScreen), findsOneWidget);
       expect(openGroup(t, 'hoofd1'), const ValueKey('hoofd1'));
@@ -312,7 +315,7 @@ void main() {
       await back(t);
 
       // Housemates: "App" open (the group itself needs a sync server).
-      await t.tap(find.byKey(const ValueKey('nieuw_2_knop')));
+      await t.tap(button(_panels(), S.nieuwHuisgenoten));
       await t.pumpAndSettle();
       expect(openGroup(t, 'hoofd5'), const ValueKey('hoofd5'));
       expect(t.takeException(), isNull);
@@ -331,7 +334,7 @@ void main() {
     testWidgets('Japan: the prices open "Stroom en prijs"', (t) async {
       await card(t, _tokyo());
       expect(find.text(S.nieuwJapan), findsOneWidget);
-      await t.tap(find.byKey(const ValueKey('nieuw_0_knop')));
+      await t.tap(button(_tokyo(), S.nieuwJapan));
       await t.pumpAndSettle();
       expect(openGroup(t, 'hoofd2'), const ValueKey('hoofd2'));
       expect(t.takeException(), isNull);

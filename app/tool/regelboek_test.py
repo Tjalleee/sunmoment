@@ -222,6 +222,13 @@ class RegelboekTest(unittest.TestCase):
             towns=["Vancouver"]))
         self.assertError(self.book(), '"towns" of "not_towns"')
 
+    def test_a_grid_area_must_be_on_the_map(self):
+        def change(rules):
+            w = self.rule(rules, "ch_ebl_double")["where"][0]
+            w["grid_area"] = "Elektra Nirgendwo"
+        self.edit("tariffs.json", change)
+        self.assertError(self.book(), "heeft geen netgebied")
+
     def test_a_town_rule_overlaps_only_where_the_towns_meet(self):
         # BC Hydro's amount without the FortisBC towns, and the FortisBC
         # netting in them: no overlap. A BC Hydro rule for Kelowna too

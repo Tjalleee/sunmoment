@@ -36,6 +36,13 @@ import 'package:sunmoment/devices/readers/cfos.dart';
 import 'package:sunmoment/devices/readers/echonet_lite.dart';
 import 'package:sunmoment/devices/readers/ecoflow_modbus.dart';
 import 'package:sunmoment/devices/readers/ecotracker.dart';
+import 'package:sunmoment/devices/readers/cozify_han.dart';
+import 'package:sunmoment/devices/readers/go_e_controller.dart';
+import 'package:sunmoment/devices/readers/iometer.dart';
+import 'package:sunmoment/devices/readers/open_evse.dart';
+import 'package:sunmoment/devices/readers/p1_http.dart';
+import 'package:sunmoment/devices/readers/smart_evse.dart';
+import 'package:sunmoment/devices/readers/stromleser.dart';
 import 'package:sunmoment/devices/readers/esphome_p1.dart';
 import 'package:sunmoment/devices/readers/evcc.dart';
 import 'package:sunmoment/devices/readers/fenecon.dart';
@@ -236,6 +243,18 @@ final Map<String, (String, _Make)> _http = {
       (p) => SparkyLocalReader('127.0.0.1', port: p)),
   'EcoTracker': ('ecotracker.dart',
       (p) => EcoTrackerReader('127.0.0.1', port: p)),
+  'IOmeter': ('iometer.dart', (p) => IometerReader('127.0.0.1', port: p)),
+  'stromleser.one': ('stromleser.dart',
+      (p) => StromleserReader('127.0.0.1', port: p)),
+  'Smartstuff': ('p1_http.dart', (p) => P1HttpReader('127.0.0.1',
+      path: kSmartstuffPath, source: 'Smartstuff', port: p)),
+  'Cozify HAN': ('cozify_han.dart',
+      (p) => CozifyHanReader('127.0.0.1', port: p)),
+  'go-e Controller': ('go_e_controller.dart',
+      (p) => GoEControllerReader('127.0.0.1', port: p)),
+  'OpenEVSE': ('open_evse.dart', (p) => OpenEvseReader('127.0.0.1', port: p)),
+  'SmartEVSE': ('smart_evse.dart',
+      (p) => SmartEvseReader('127.0.0.1', port: p)),
   'Smart Gateways': ('smart_gateways.dart',
       (p) => SmartGatewaysReader('127.0.0.1', port: p)),
   'evcc': ('evcc.dart', (p) => EvccReader('127.0.0.1', port: p)),
@@ -431,6 +450,18 @@ final Map<String, (String, LiveReading Function(Object?))> _parsers = {
       (j) => SunEnergyXtLocalReader.parse(j is Map ? j : {}, _at)),
   'EcoTracker': ('ecotracker.dart',
       (j) => EcoTrackerReader.parse(j is Map ? j : {}, _at)),
+  'IOmeter': ('iometer.dart',
+      (j) => IometerReader.parse(j is Map ? j : {}, _at)),
+  'stromleser.one': ('stromleser.dart',
+      (j) => StromleserReader.parse(j is Map ? j : {}, _at)),
+  'Cozify HAN': ('cozify_han.dart',
+      (j) => CozifyHanReader.parse(j is Map ? j : {}, _at)),
+  'go-e Controller': ('go_e_controller.dart',
+      (j) => GoEControllerReader.parse(j is Map ? j : {}, _at)),
+  'OpenEVSE': ('open_evse.dart',
+      (j) => OpenEvseReader.parse(j is Map ? j : {}, _at)),
+  'SmartEVSE': ('smart_evse.dart',
+      (j) => SmartEvseReader.parse(j is Map ? j : {}, _at)),
   'Smart Gateways': ('smart_gateways.dart',
       (j) => SmartGatewaysReader.parse(j is Map ? j : {}, _at)),
   'SunStrong': ('sunstrong_pvs.dart',

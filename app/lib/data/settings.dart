@@ -1,6 +1,6 @@
-import '../core/ev_charge.dart' show kEvMaxAmps;
+import '../core/ev_charge.dart' show evChargeEfficiency, kEvMaxAmps;
 import 'dart:convert';
-import 'dart:math' show cos, max, pi, pow;
+import 'dart:math' show cos, max, min, pi, pow;
 
 import 'package:flutter/widgets.dart' show StringCharacters;
 
@@ -622,6 +622,39 @@ class Settings {
     priceChange = c;
   }
 
+  /// The first day a new price can start on: the day after the last change
+  /// that came (the changes stay in order), else 1 January of last year.
+  DateTime firstPriceChangeDay(DateTime today) {
+    final c = priceChange;
+    final last = c != null && c.done ? c : priceHistory.lastOrNull;
+    return last == null
+        ? DateTime(today.year - 1, 1, 1)
+        : DateTime(last.from.year, last.from.month, last.from.day + 1);
+  }
+
+  /// The day a new price most likely starts, seen from [today]: the day
+  /// after the contract's end ([contractEnd]); in January and February the
+  /// 1 January just past; else the coming 1 January. Never before
+  /// [firstPriceChangeDay].
+  DateTime likelyPriceChangeDay(DateTime today) {
+    final first = firstPriceChangeDay(today);
+    final next = DateTime(today.year + 1, 1, 1);
+    if (contractEnd case final end?) {
+      final day = DateTime(end.year, end.month, end.day + 1);
+      if (!day.isBefore(first) && !day.isAfter(next)) return day;
+    }
+    final newYear = DateTime(today.year, 1, 1);
+    return today.month <= 2 && !newYear.isBefore(first) ? newYear : next;
+  }
+
+  /// Takes the new price [c]: planned when its day is still to come, in
+  /// force at once when that day has come (the old price stays for the
+  /// days before it).
+  void takePriceChange(PriceChange c, DateTime today) {
+    planPriceChange(c);
+    applyPriceChange(today);
+  }
+
   // Cluster epsilon (29 Nov 2026): A-25, typed by the user, for later.
 
   /// E19 ([contractEndCardEnabled]): the day the energy contract ends
@@ -736,6 +769,7 @@ class Settings {
     exportHourly = false;
     allInFormula = null;
     gridCheapBlocks = const [];
+    gridFeeId = null;
     deNewSystem = null;
   }
 
@@ -775,6 +809,9 @@ class Settings {
       town: ruleTown);
 
   bool get hasPeakCharge => peakChargeRule != null;
+
+  /// Two machines at once may cost money or trip the supply.
+  bool get oneMachineAtATime => hasPeakCharge || powerLimitKw != null;
 
   /// Kernflow B9 (§3.6): the place is in a region where every household
   /// with panels nets ([worldRegionNets]): the first sentence is the
@@ -1080,7 +1117,9 @@ class Settings {
       adm: placeAdm,
       region: region,
       placeName: placeName,
-      area: placeArea);
+      area: placeArea,
+      lat: lat,
+      lon: lon);
 
   /// What a moment costs here, or null where the hour makes no difference
   /// (one price), for a dynamic contract, and off-grid.
@@ -1116,6 +1155,22 @@ class Settings {
   /// `gridCheapBlocks`, stored only when not empty.
   List<HourBlock> gridCheapBlocks;
 
+  /// The grid company whose hours of § 14a EnWG Modul 3 count: the id of
+  /// a rule with [TariffRule.gridFee], picked by the user in the same
+  /// screen and used instead of [gridCheapBlocks]. Null: not picked. JSON
+  /// `gridFeeId`, only when set.
+  String? gridFeeId;
+
+  /// The picked grid fee ([gridFeeId]) while its rule holds or is about to
+  /// start ([gridFeesFor]), else null.
+  TouPreset? get gridFee => gridFeeId == null || !gridHoursOffered
+      ? null
+      : gridFeesFor(tariffPlace).where((t) => t.id == gridFeeId).firstOrNull;
+
+  /// Whether the picked [gridFee] has not begun yet: until then the typed
+  /// [gridCheapBlocks] count.
+  bool get gridFeeAhead => gridFee?.startsAfter(placeNow()) ?? false;
+
   /// Whether [gridCheapBlocks] can be typed and count here.
   bool get gridHoursOffered =>
       country == Country.de &&
@@ -1125,11 +1180,20 @@ class Settings {
       contract?.kind != ContractKind.dynamic &&
       factInForce('DE', FactKind.timeVariableGridFee);
 
-  TariffSchedule? get _gridHoursSchedule =>
-      gridCheapBlocks.isEmpty || !gridHoursOffered
-          ? null
-          : TariffSchedule(
-              blocks: gridCheapBlocks, currency: currency, restMid: true);
+  TariffSchedule? get _gridHoursSchedule {
+    if (gridFee case final fee?) {
+      if (gridFeeVaries(fee, placeNow())) {
+        return TariffSchedule(preset: fee, currency: currency);
+      }
+      // The same fee all day in this quarter: one price. Not begun yet: the
+      // typed hours still count.
+      if (!gridFeeAhead) return null;
+    }
+    return gridCheapBlocks.isEmpty || !gridHoursOffered
+        ? null
+        : TariffSchedule(
+            blocks: gridCheapBlocks, currency: currency, restMid: true);
+  }
 
   /// E3 (prijs1, [specialWindowEnabled]): the own window the user typed
   /// for one day ("Speciale uren vandaag"), or null. JSON
@@ -1324,6 +1388,16 @@ class Settings {
         plugIn: hasPanels && plugInSolar,
         own: _ownAsCountedOn(now),
         now: now);
+  }
+
+  /// What a kWh from the grid costs more than one fed in on [day]: the own
+  /// tariff's, else the country's range. Null when it is not known, or
+  /// while the household nets.
+  SavingsGap? ownUseGapOn(DateTime day) {
+    final g = _tariffChoice(day).gap;
+    return g == null || g.fromYear != null || g.whileNetting != null
+        ? null
+        : g;
   }
 
   /// R11B (review 11, #1): the price of a kWh in the band a run would
@@ -1650,6 +1724,7 @@ class Settings {
   /// off-grid): no amount, one grey line in "Je besparing".
   bool get plugBatteryNeedsSize =>
       plugBatteryEstimateEnabled &&
+      hasPanels &&
       battery == BatteryKind.plug &&
       offGrid == null &&
       plugBatteryKwh == null;
@@ -1812,15 +1887,6 @@ class Settings {
   /// heat pump this month ([heatingLoadKwOn]) and [houseDeltaKw].
   double extraLoadKwOn(DateTime day) => heatingLoadKwOn(day) + houseDeltaKw;
 
-  /// As [extraLoadKwOn], but with the heat pump by the day's expected
-  /// temperature ([heatingLoadKwFor]) when [steps] has one: the same value
-  /// the day plan uses (core/day_inputs.dart), so the boiler clock counts
-  /// the same surplus as the appliance advice.
-  double extraLoadKwFor(DateTime day, List<WeatherStep> steps) =>
-      heatPumpKw == null
-          ? extraLoadKwOn(day)
-          : heatingLoadKwFor(day, steps) + houseDeltaKw;
-
   /// The house for the home battery's sum (core/battery.dart).
   BatteryHouse get batteryHouse => BatteryHouse(
       eveningKw: eveningLoadW == null ? null : eveningLoadW! / 1000,
@@ -1869,7 +1935,8 @@ class Settings {
   int evMaxAmps;
 
   /// Review (car): the lowest current the car charges at, per phase (6, 8
-  /// or 10 A; some cars start only at 8-10 A). Read through
+  /// or 10 A; some cars start only at 8-10 A; [evMaxAmps] when the current
+  /// cannot be changed). Read through
   /// [evMinAmpsUsed]. JSON `evMinAmps`, stored only when not 6.
   int evMinAmps;
 
@@ -1900,6 +1967,105 @@ class Settings {
   int evReadyHour;
   int? evKwh;
   static const defaultEvReadyHour = 7;
+
+  /// What the car takes from the socket in a usual charge, kWh ([evKwh] is
+  /// what ends up in the battery); null when not said, or when the charger
+  /// picks its own hours.
+  double? get evNeedKwh => evPhases > 0 && evKwh != null
+      ? evKwh! / evChargeEfficiency
+      : null;
+
+  /// Whether the car's window on [day] may count on some power from the
+  /// grid. Where the highest peak costs money ([hasPeakCharge]) a cloud over
+  /// a charging car can cost more than the sun saves. There only where a
+  /// year played back in 10-minute steps never cost more than waiting for
+  /// full sun: a measured monthly peak, a car on one phase whose usual
+  /// charge is known, no home battery, one price all day, and a feed-in of
+  /// at most half that price. Else the sun carries the whole current.
+  bool evPartGridOn(DateTime day) {
+    final rule = peakChargeRule;
+    if (rule == null) return true;
+    final own = ownTariffOn(day);
+    return rule.form == CapacityForm.measuredPeak &&
+        evPhases == 1 &&
+        evKwh != null &&
+        !battery.hasHome &&
+        estimateBattery == null &&
+        !dynamicContract &&
+        tariffSchedule == null &&
+        (own == null ||
+            !own.netMetering &&
+                2 * ((own.export ?? 0) - (own.exportCost ?? 0)) <=
+                    (own.price ?? 0));
+  }
+
+  /// [evNeedKwh] for the car's window on [day] ([evAdvice]'s `needKwh`):
+  /// null where the sun carries the whole current ([evPartGridOn]).
+  double? evWindowKwhOn(DateTime day) =>
+      evPartGridOn(day) ? evNeedKwh : null;
+
+  /// The least part of every extra kWh for the car that must be own sun on
+  /// [day] ([evAdvice]'s `sunShare`). A car has to charge anyway: at one
+  /// price all day every bit of own sun is better than none, so half is
+  /// enough ([kEvLeastSunShare]), or a third when the usual charge is known
+  /// ([kEvKnownSunShare]). With cheaper hours: at least what makes up for
+  /// them, `(dear − cheap) / (dear − feed-in)`, the feed-in as the user
+  /// entered it (else 0); 1 when those prices are not known. A home battery
+  /// changes nothing: on a day with sun for the car it still fills, and a
+  /// year played back takes less from the grid this way. 1 for a charger
+  /// that picks its own hours, and where the highest peak counts unless
+  /// [evPartGridOn]. [second]: for the second car, whose usual charge is not
+  /// asked.
+  double evSunShareOn(DateTime day, {bool second = false}) {
+    if (evPhases <= 0) return 1;
+    // A balcony set alone never gives half of the least current.
+    if (plugInSolar) return 1;
+    if (hasPeakCharge && (second || !evPartGridOn(day))) return 1;
+    final least =
+        evKwh != null && !dynamicContract && !second
+            ? kEvKnownSunShare
+            : kEvLeastSunShare;
+    if (tariffSchedule == null) return least;
+    final price = boilerBandPriceAt;
+    if (price == null) return 1;
+    final all = [
+      for (var h = 0; h < 24; h++)
+        price(DateTime(day.year, day.month, day.day, h, 30))
+    ];
+    if (all.any((p) => p == null || p <= 0)) return 1;
+    final prices = all.cast<double>();
+    final dear = prices.sublist(10, 16).reduce((a, b) => a + b) / 6;
+    final cheap = prices.reduce((a, b) => a < b ? a : b);
+    final own = ownTariffOn(day);
+    final feedIn = own == null || own.netMetering || own.currency != currency
+        ? 0.0
+        : (own.export ?? 0) - (own.exportCost ?? 0);
+    if (feedIn >= cheap) return cheap < dear ? 1 : least;
+    return ((dear - cheap) / (dear - feedIn)).clamp(least, 1.0);
+  }
+
+  /// [evSunShareOn] at one price all day, when the usual charge is not
+  /// known: the car may be full before the sunniest hours are over.
+  static const kEvLeastSunShare = 0.5;
+
+  /// [evSunShareOn] at one price all day with the usual charge known
+  /// ([evKwh]): the window is then no longer than that charge, on the best
+  /// hours, and less sun per kWh still means less from the grid in all.
+  static const kEvKnownSunShare = 1 / 3;
+
+  /// Whether every bit of own sun helps the car on [day]: one price all day
+  /// no home battery and no highest peak that counts ([evSunShareOn]).
+  /// Then a day with little sun still
+  /// has better and worse hours to charge ([kEvLittleSunShare] at least).
+  bool evAnySunOn(DateTime day) =>
+      evPhases > 0 &&
+      !dynamicContract &&
+      tariffSchedule == null &&
+      estimateBattery == null &&
+      !battery.hasHome &&
+      !hasPeakCharge &&
+      !plugInSolar;
+  static const kEvLittleSunShare = 0.2;
 
   /// Minutes past [evReadyHour] (0, 15, 30 or 45; JSON `evReadyMinute`,
   /// only when not 0). Used only with [kEvReadyQuarter] on
@@ -1996,6 +2162,15 @@ class Settings {
           ? boilerClockMemory!.clock
           : null;
 
+  /// Whether the boiler takes any sun it can get: one price all day, so the
+  /// night is no better than a weak sun ([boilerClock]'s `anySun`). Not for
+  /// a balcony set alone, which gives a boiler next to nothing.
+  bool get boilerAnySun =>
+      contract?.kind == ContractKind.single &&
+      !dynamicContract &&
+      tariffSchedule == null &&
+      !plugInSolar;
+
   /// The boiler's block for [today] as the card works it out now (the
   /// remembered block while it still holds, else the new best, or null
   /// at night or in the cheap hours). The sums use this, not the raw
@@ -2012,25 +2187,20 @@ class Settings {
         keep: boilerClockKept,
         heatingKw: heatingKw,
         profile: boilerProfileNow,
+        anySun: boilerAnySun,
         priceAt: boilerBandPriceAt);
   }
 
-  /// Group Q (round 4): the boiler's block on [day] as the boiler card
-  /// shows it on that day's tab (ui/today/flex_card.dart): the time switch
-  /// is set for weeks from today, so today's block on every day, with the
-  /// heat pump by [dayHeatingKw] (the day plan's, by its forecast) on
-  /// today itself and by this month on any other day. Before, the home
-  /// battery's sum counted the boiler in the block of this month's heat
-  /// pump also today, and the car's busy hours, the power limit and the
-  /// peak note used the block of the day itself: with a heat pump in
-  /// Utrecht 23 and 25 of 183 days named another block than the card.
-  BoilerClock? boilerClockOn(DateTime day, double dayHeatingKw) {
+  /// The boiler's block as the boiler card (ui/today/flex_card.dart) and
+  /// the sums show it, on every day's tab: the time switch is set for
+  /// weeks from today, so the heat pump counts by the month
+  /// ([extraLoadKwOn]) and not by one day's temperature. Before, a cold or
+  /// warm today said "too little sun these weeks" while tomorrow's tab
+  /// gave a block for the coming weeks.
+  BoilerClock? get boilerClockShown {
     final now = placeNow();
-    final today = DateTime(now.year, now.month, now.day);
-    final isToday = day.year == today.year &&
-        day.month == today.month &&
-        day.day == today.day;
-    return boilerClockNow(today, isToday ? dayHeatingKw : extraLoadKwOn(now));
+    return boilerClockNow(
+        DateTime(now.year, now.month, now.day), extraLoadKwOn(now));
   }
 
   /// The user's answers for each built-in appliance (review 5, §8.3): its
@@ -2173,6 +2343,10 @@ class Settings {
   /// 1.11 to 1.48 ([kCondenserDryerLabelKwh] for the other kinds).
   static const heatPumpDryerKwh = 1.0;
 
+  /// The dryer's own number is that of a heat-pump dryer: up to what the
+  /// label figures above give for 8 kg in class A++ (1.48 kWh).
+  bool get hasHeatPumpDryer => (dryerRunKwh ?? double.infinity) <= 1.5;
+
   /// r4-m2 (review 4, #35): a heat pump for space heating, as about this
   /// many kW in the daytime in the depth of winter; null: none (default).
   /// An estimate from the user; the planner takes it off the sun, less in
@@ -2303,6 +2477,34 @@ class Settings {
   /// only when not empty; travels with the housemates' settings and the
   /// move to a new phone (data/settings_registry.dart).
   Set<String> attendedOnly;
+
+  /// The appliances without a timer the user said may run while nobody is
+  /// home ("Mag hij aan als er niemand thuis is?", on Today and in
+  /// Settings → Apparaten): only these get "zet aan vlak voor je weggaat"
+  /// (core/when_away.dart). "Nee" is kept in [attendedOnly], which wins;
+  /// in neither: not answered, so no such advice. Only [awayChoices]; an
+  /// own appliance has its own answer ([CustomAppliance.mayRunAway]).
+  /// JSON `awayAllowed`, stored only when not empty; shared like
+  /// [attendedOnly].
+  Set<String> awayAllowed;
+
+  /// The appliances [awayAllowed] can hold: never the dryer, nor the
+  /// washing machine (the laundry would lie wet until the evening).
+  static final awayChoices = {ApplianceId.dishwasher.id};
+
+  /// Whether built-in appliance [id] may run in an empty house without a
+  /// timer, or null while the user has not said.
+  bool? awayAnswer(String id) => attendedOnly.contains(id)
+      ? false
+      : awayAllowed.contains(id)
+          ? true
+          : null;
+
+  /// Keeps the user's answer for [id] ([awayAnswer]); null: no answer.
+  void setAwayAnswer(String id, bool? yes) {
+    yes == false ? attendedOnly.add(id) : attendedOnly.remove(id);
+    yes == true ? awayAllowed.add(id) : awayAllowed.remove(id);
+  }
 
   /// 9 December 2026 (Settings → "Kleine apparaten"): the small things the
   /// user charges on the sun (e-bike, laptop, phone, tool batteries, robot
@@ -2652,9 +2854,20 @@ class Settings {
   double? get activeYieldFactor =>
       yieldFactor != null &&
               yieldFactorFor == baselineFingerprint &&
-              offGrid == null
+              !yieldThrottled
           ? yieldFactor
           : null;
+
+  /// The day's yield says what the house could use, not what the roof can
+  /// give: off-grid, or with a feed-in limit below half of the roof's power
+  /// (own choice; a higher limit cuts little of a day). Such days, and
+  /// answers about them, must not teach the forecast a weaker roof.
+  bool get yieldThrottled {
+    if (offGrid != null) return true;
+    final limit = exportLimitW;
+    return limit != null &&
+        limit < 500 * _pvSystem(calibration: 1.0).ratedAcKw;
+  }
 
   /// How many times a week an appliance runs, as the user set it on the
   /// week card (core/habits.dart). Missing: learned, or the default. 0: no
@@ -2729,6 +2942,7 @@ class Settings {
     this.exportLimitW,
     this.deNewSystem,
     this.gridCheapBlocks = const [],
+    this.gridFeeId,
     this.powerLimitKw,
     this.boilerKw,
     this.boilerHours,
@@ -2773,6 +2987,7 @@ class Settings {
     this.timerReachConfirmed = true,
     Set<String>? timerUnknownIds,
     Set<String>? attendedOnly,
+    Set<String>? awayAllowed,
     Set<String>? smallDevices,
     this.dryerMayRunAway = false,
     Map<String, int>? readyBy,
@@ -2810,6 +3025,10 @@ class Settings {
         runsPerWeek = runsPerWeek ?? {},
         openAsks = openAsks ?? {},
         timerUnknownIds = timerUnknownIds ?? {},
+        awayAllowed = {
+          for (final id in awayAllowed ?? const <String>{})
+            if (awayChoices.contains(id)) id
+        },
         attendedOnly = {
           for (final id in attendedOnly ?? const <String>{})
             if (attendedChoices.contains(id)) id,
@@ -2974,6 +3193,20 @@ class Settings {
     final h = homecomingOn(localDay);
     if (h == null) return null;
     return placeDateUtc(localDay.year, localDay.month, localDay.day, h);
+  }
+
+  /// The latest time of day (minutes) the timers are taken to be set on a
+  /// day nobody is home, and the usual time of leaving.
+  static const kSetByMinute = 8 * 60;
+
+  /// About when the timers of [localDay] are set when nobody is home that
+  /// day: the time of the morning message, 08:00 at the latest. Null with
+  /// someone home: then a timer can be set at any time.
+  DateTime? timersSetUtcFor(DateTime localDay) {
+    if (homeOn(localDay)) return null;
+    final m = min(notifyHour * 60 + notifyMinute, kSetByMinute);
+    return placeDateUtc(
+        localDay.year, localDay.month, localDay.day, m ~/ 60, m % 60);
   }
 
   /// What the forecast model expects of this roof in a typical year, kWh
@@ -3401,6 +3634,7 @@ class Settings {
         if (deNewSystem != null) 'deNewSystem': deNewSystem,
         if (gridCheapBlocks.isNotEmpty)
           'gridCheapBlocks': [for (final b in gridCheapBlocks) b.toJson()],
+        if (gridFeeId != null) 'gridFeeId': gridFeeId,
         if (powerLimitKw != null) 'powerLimitKw': powerLimitKw,
         // Cluster epsilon (E20): only when something is filled in.
         if (yourSystem case final y? when !y.isEmpty)
@@ -3451,6 +3685,7 @@ class Settings {
           'timerUnknown': timerUnknownIds.toList(),
         // c5pkg6: only when not empty (older settings stay byte for byte).
         if (attendedOnly.isNotEmpty) 'attendedOnly': attendedOnly.toList(),
+        if (awayAllowed.isNotEmpty) 'awayAllowed': awayAllowed.toList(),
         // 9 December 2026: only when not empty (older settings stay byte
         // for byte).
         if (smallDevices.isNotEmpty)
@@ -3483,6 +3718,8 @@ class Settings {
         'eveningMinute': eveningMinute,
         'homecomingHour': homecomingHour,
         if (weekHome != null) 'weekHome': weekHome,
+        if (rhythm.homeDays.isNotEmpty)
+          'homeDays': rhythm.homeDays.toList()..sort(),
         if (awayFrom != null && awayUntil != null)
           'away': {'from': awayFrom, 'until': awayUntil},
         'calibration': calibration,
@@ -3838,6 +4075,7 @@ class Settings {
           if (j['gridCheapBlocks'] case final List l)
             for (final b in l.take(Settings.kMaxGridBlocks)) ?HourBlock.fromJson(b),
         ],
+        gridFeeId: j['gridFeeId'] is String ? j['gridFeeId'] as String : null,
         powerLimitKw: _storedDetail(
             j['powerLimitKw'], minPowerLimitKw, maxPowerLimitKw),
         boilerKw: _storedDetail(j['boilerKw'], minBoilerKw, maxBoilerKw),
@@ -3864,7 +4102,10 @@ class Settings {
         evSelf: j['evSelf'] == true &&
             switch (j['evPhases']) { 1 || 3 => false, _ => true },
         evMaxAmps: ((j['evMaxAmps'] as num?)?.toInt() ?? 16).clamp(6, kEvMaxAmps),
-        evMinAmps: switch (j['evMinAmps']) { 8 => 8, 10 => 10, _ => kEvMinAmps },
+        evMinAmps: switch (j['evMinAmps']) {
+          final int a when a >= kEvMinAmps && a <= kEvMaxAmps => a,
+          _ => kEvMinAmps
+        },
         evReadyHour: ((j['evReadyHour'] as num?)?.toInt() ??
                 defaultEvReadyHour)
             .clamp(0, 23),
@@ -3893,6 +4134,10 @@ class Settings {
         // c5pkg6: an unknown id (or the dryer's) is dropped.
         attendedOnly: {
           for (final a in (j['attendedOnly'] as List?) ?? const [])
+            if (a is String) a,
+        },
+        awayAllowed: {
+          for (final a in (j['awayAllowed'] as List?) ?? const [])
             if (a is String) a,
         },
         smallDevices: {
@@ -4448,6 +4693,10 @@ class Settings {
           'dynamicContract': true,
       };
 
+  /// The way of paying at the start of the day it was changed on, with its
+  /// [contractSince]; null when nothing changed since the app started.
+  ({String day, String paying, String? since})? _payingBefore;
+
   Future<void> save() async {
     final prefs = await SharedPreferences.getInstance();
     // SLOT-LOGICA-2: another way of paying than the stored one (never on
@@ -4455,8 +4704,23 @@ class Settings {
     try {
       final before = prefs.getString(_key);
       final old = before == null ? null : jsonDecode(before);
-      if (old is Map && _payingOf(old) != _payingOf(_toStore())) {
-        contractSince = isoDay(placeNow());
+      if (old is Map) {
+        final was = _payingOf(old), now = _payingOf(_toStore());
+        final today = isoDay(placeNow());
+        if (was != now) {
+          final since = old['contractSince'];
+          if (_payingBefore?.day != today) {
+            _payingBefore = (
+              day: today,
+              paying: was,
+              since: since is String ? since : null
+            );
+          }
+          // Back to the way of paying this day began with (an undo, a
+          // try): nothing changed, so neither did its first day.
+          final first = _payingBefore!;
+          contractSince = first.paying == now ? first.since : today;
+        }
       }
     } catch (_) {
       // Unreadable: nothing to compare with.

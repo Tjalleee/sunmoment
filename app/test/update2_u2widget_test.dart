@@ -116,18 +116,30 @@ void main() {
 
   group('D11: the sunny slot ends with the sun; tonight\'s run moves on', () {
     test('today\'s slot is not held until tonight\'s cheap run', () async {
-      // Too few panels for the appliances on a December day: the
-      // dishwasher goes on tonight's cheap hours (23:00).
-      final s = _panels(panels: 2);
-      final p = await _widget(s, DateTime(2026, 12, 18, 9), cloud: 0.9);
+      // Two panels and long programs: the washing machine takes the sun,
+      // the dishwasher goes on tonight's cheap hours (23:00).
+      final s = _panels(panels: 2)
+        ..washerProgramMinutes = 200
+        ..dishwasherProgramMinutes = 240;
+      final p = await _widget(s, DateTime(2026, 11, 18, 9), cloud: 0.9);
       final until = placeTime(_ms(p['zn_today_until']));
       expect('${p['zn_today_extra']}', contains('23:00'));
       // Today's slot ends with the day's sun, not at midnight: C43 held
       // it until the night run (and the small sizes never showed why).
-      expect(until.isBefore(DateTime(2026, 12, 18, 22)), isTrue,
+      expect(until.isBefore(DateTime(2026, 11, 18, 22)), isTrue,
           reason: 'until $until');
       // Tonight's run is on tomorrow's slot the evening before.
       expect(p['zn_tomorrow_extra'], contains(S.vandaagTijd('23:00')));
+    });
+
+    test('too little sun for the appliances: the cheap hours are the line',
+        () async {
+      // As the head of Today: "Vandaag goedkoop: …" (before, "Je panelen
+      // leveren te weinig voor je apparaten." above it).
+      final p = await _widget(
+          _panels(panels: 2), DateTime(2026, 12, 18, 9), cloud: 0.9);
+      expect('${p['zn_today_line']}', contains('23:00'));
+      expect('${p['zn_today_line']}', isNot(contains(S.teWeinigZonKort)));
     });
 
     test('tonight\'s run reads "vandaag" on tomorrow\'s slot', () {

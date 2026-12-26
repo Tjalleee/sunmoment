@@ -2,6 +2,7 @@ import '../core/day_plan.dart';
 import '../core/place_clock.dart' show clockTexts;
 import '../core/nudge_budget.dart';
 import '../core/explanation.dart';
+import '../core/shift_share.dart' show kSchuifKwh;
 import '../data/countries.dart';
 import '../feedback/feedback_kind.dart';
 import '../feedback/morning_why.dart' show DayNote;
@@ -72,7 +73,7 @@ class StringsEl extends Strings {
       "Εδώ παίρνεις για το ρεύμα που στέλνεις στο δίκτυο λιγότερα από όσο κοστίζει το ρεύμα του δικτύου. Η ιδιοκατανάλωση λοιπόν συμφέρει.";
   @override
   String get terugkoopEigen =>
-      "Εδώ η αποζημίωση για το ρεύμα που δίνεις στο δίκτυο ορίζεται στο δικό σου συμβόλαιο με τον προμηθευτή. Συμπλήρωσέ την στις τιμές σου και η εφαρμογή δείχνει πόσο αξίζει να χρησιμοποιείς το δικό σου ρεύμα.";
+      "Εδώ η αποζημίωση για το ρεύμα που δίνεις στο δίκτυο ορίζεται στο δικό σου συμβόλαιο με τον προμηθευτή. Συμπλήρωσέ την στις τιμές σου ($instellingen → $stroomEnPrijs) και η εφαρμογή δείχνει πόσο αξίζει να χρησιμοποιείς το δικό σου ρεύμα.";
   @override
   String get regelPiekNetbedrijf =>
       "Ένα μέρος του τέλους δικτύου σου εξαρτάται από το πόσο ρεύμα χρησιμοποιείς ταυτόχρονα. Ο διαχειριστής του δικτύου σου αποφασίζει πώς μετριέται. Πολλές μεγάλες συσκευές μαζί συνήθως το ανεβάζουν.";
@@ -339,9 +340,10 @@ class StringsEl extends Strings {
       'Με ηλεκτρικό θερμοσίφωνα ή ηλεκτρικό αυτοκίνητο μπορεί να είναι '
       '40⁠–⁠370 € τον χρόνο.';
   @override
-  String besparingAlgemeenKort(String gap) =>
+  String besparingAlgemeenKort(String gap,
+          {String kwh = kSchuifKwh}) =>
       'Το πλυντήριο ρούχων, το πλυντήριο πιάτων και το στεγνωτήριο μπορούν μαζί '
-      'να μεταφέρουν περίπου 50⁠–⁠220 kWh τον χρόνο στις ηλιόλουστες ώρες. '
+      'να μεταφέρουν περίπου $kwh kWh τον χρόνο στις ηλιόλουστες ώρες. '
       'Μια kWh που χρησιμοποιείς εσύ αξίζει περίπου $gap περισσότερο από μια '
       'που στέλνεις στο δίκτυο.';
   @override
@@ -351,6 +353,22 @@ class StringsEl extends Strings {
   String get wattPerPaneelKort => 'Watt ανά πάνελ (στην προσφορά σου, π.χ. 430)';
   @override
   String get codeGekopieerd => 'Ο κωδικός αντιγράφηκε.';
+  // Group BR: the full version, said where a locked part is.
+  @override
+  String get widgetVolledig =>
+      "Το widget ανήκει στην πλήρη έκδοση.";
+  @override
+  String get beurtenVolledig =>
+      "Η καταμέτρηση ανήκει στην πλήρη έκδοση.";
+  @override
+  String get autoBoilerVolledig =>
+      "Αυτοκίνητο και θερμοσίφωνας ανήκουν στην πλήρη έκδοση.";
+  @override
+  String proefEinde(String dag, String tijd) =>
+      "Τέλος της δοκιμής: $dag, $tijd";
+  @override
+  String proefDaarnaStil(String einde) =>
+      "$einde. Μετά σταματούν οι ειδοποιήσεις.";
   @override
   String get meldingenVolledig => 'Οι ειδοποιήσεις είναι μέρος της πλήρους έκδοσης.';
   @override
@@ -966,7 +984,7 @@ class StringsEl extends Strings {
       "Όλοι αξίζουν να αξιοποιούν έξυπνα τον δικό τους ήλιο ή τις φθηνές ώρες, ακόμη κι όταν τα οικονομικά είναι προσωρινά δύσκολα. Κάθε kWh από το δικό σου ηλιακό ρεύμα που χρησιμοποιείς εσύ δεν χρειάζεται να την πάρεις από το δίκτυο. Γι’ αυτό μπορείς να χρησιμοποιείς το SunMoment και δωρεάν. Παίρνεις τα πάντα σε αυτό το τηλέφωνο, χωρίς ερωτήσεις.";
   @override
   String get gratisVragenUitleg2 =>
-      "Αν αργότερα τα πράγματα πάνε καλύτερα, μπορείς πάντα να το αγοράσεις ή να αφήσεις φιλοδώρημα. Έτσι βοηθάς κι άλλους που δεν μπορούν να πληρώσουν.";
+      "Αν αργότερα τα πράγματα πάνε καλύτερα, μπορείς πάντα να το αγοράσεις ή να αφήσεις φιλοδώρημα ($instellingen → $volledigTitel). Έτσι βοηθάς κι άλλους που δεν μπορούν να πληρώσουν.";
   @override
   String get gratisVragenJa =>
       "Δωρεάν χρήση";
@@ -1002,6 +1020,9 @@ class StringsEl extends Strings {
       "Καιρός: KNMI και Γερμανική Μετεωρολογική Υπηρεσία (DWD)";
   @override
   String get knmiBron => "Πηγή: KNMI, CC BY 4.0, με τροποποιήσεις";
+  @override
+  String bronBewerkt(String bron) =>
+      "Πηγή: $bron, με τροποποιήσεις";
   @override
   String weerKortVan(String namen) => 'Καιρός: $namen';
   @override
@@ -1082,6 +1103,18 @@ class StringsEl extends Strings {
   @override
   String get thuisAlleenAan =>
       "Τότε το προγραμματίζουμε μόνο όταν είναι κάποιος στο σπίτι. Μια μέρα που λείπεις, περιμένει μέχρι να γυρίσεις.";
+  @override
+  String voorVertrek(String name, int pct, int later) =>
+      "$name: άναψέ το λίγο πριν φύγεις. Ήλιος: ${approxPercent(pct)} (μετά την επιστροφή ${approxPercent(later)}). Μόνο αν είναι ασφαλές για αυτή τη συσκευή.";
+  @override
+  String zodraThuis(String name) =>
+      "$name: άναψέ το μόλις γυρίσεις σπίτι. Κάθε ώρα αργότερα έχει λιγότερο ήλιο.";
+  @override
+  String get avondMaaktNietUit =>
+      "Όταν γυρνάς σπίτι, ο ήλιος έχει σχεδόν χαθεί. Τότε δεν έχει σημασία τι ώρα θα ανάψεις κάτι.";
+  @override
+  String get eerderWegHint =>
+      "Φεύγεις νωρίτερα; Βάλε την ειδοποίηση να έρχεται νωρίτερα.";
   @override
   String nietThuisOpDag(String names, {required bool isToday}) => isToday
       ? "$names: σήμερα δεν είναι κανείς στο σπίτι τη μέρα."
@@ -1188,7 +1221,7 @@ class StringsEl extends Strings {
       'Η εφαρμογή υπολογίζει την εξοικονόμησή σου με την τιμή σου για τις φθηνές ώρες παραπάνω, όχι με αυτή την τιμή.';
   @override
   String get tariefBandLeeg =>
-      'Συμπλήρωσε παραπάνω την τιμή σου για τις φθηνές και τις ακριβές ώρες. Τότε η εφαρμογή υπολογίζει την εξοικονόμησή σου.';
+      'Συμπλήρωσε παραπάνω την τιμή σου για τις φθηνές και τις ακριβές ώρες.';
   @override
   String get tariefUurUitleg =>
       'Τι πληρώνεις κατά μέσο όρο ανά kWh, με φόρους και ΦΠΑ. Δηλαδή όχι μόνο ό,τι προστίθεται στην τιμή του χρηματιστηρίου.';
@@ -1265,7 +1298,25 @@ class StringsEl extends Strings {
       "Φθηνές ώρες δικτύου (§ 14a, ενότητα 3)";
   @override
   String get netUrenUitleg =>
-      "Έχεις από τον διαχειριστή δικτύου σου χρονικά μεταβλητό τέλος δικτύου για την αντλία θερμότητας, τον φορτιστή ή την μπαταρία του σπιτιού; Συμπλήρωσε τις φθηνές ώρες από τον τιμοκατάλογο του διαχειριστή σου. Διαφέρουν ανά διαχειριστή· η εφαρμογή δεν τις ξέρει μόνη της.";
+      "Έχεις από τον διαχειριστή δικτύου σου χρονικά μεταβλητό τέλος δικτύου για την αντλία θερμότητας, τον φορτιστή ή την μπαταρία του σπιτιού; Διάλεξε τον διαχειριστή δικτύου σου. Αν δεν είναι στη λίστα, συμπλήρωσε τις φθηνές ώρες από τον τιμοκατάλογό του.";
+  @override
+  String get netUrenOpRekening =>
+      'Στον λογαριασμό ρεύματος ψάξε τη λέξη «Netzbetreiber». Μπορεί να είναι άλλη εταιρεία από τον προμηθευτή σου.';
+  @override
+  String get netUrenZoek =>
+      'Αναζήτηση με όνομα ή τόπο';
+  @override
+  String get netUrenOmgeving =>
+      'Στην περιοχή σου';
+  @override
+  String get netUrenAlle =>
+      'Όλοι οι διαχειριστές δικτύου';
+  @override
+  String netUrenVanafDag(String datum) =>
+      "Από ${_lidwoordDatum(datum)} το τέλος δικτύου εξαρτάται από την ώρα. Τότε η εφαρμογή προγραμματίζει στις φθηνότερες ώρες.";
+  @override
+  String get netUrenZelf =>
+      'Η εφαρμογή δεν έχει τις ώρες αυτής της εταιρείας. Συμπλήρωσέ τες από τον τιμοκατάλογό της.';
   @override
   String get netUrenToevoegen =>
       "Προσθήκη ωρών";
@@ -1303,7 +1354,7 @@ class StringsEl extends Strings {
   String get uurEenheid => 'ώρ.';
   @override
   String get ogMeldingSchatting =>
-      "Αυτό είναι εκτίμηση: η εφαρμογή δεν ξέρει πόσο γεμάτη είναι η μπαταρία σου. Δες πόσο γεμάτη είναι και γράψ’ το στην εφαρμογή.";
+      "Αυτό είναι εκτίμηση: η εφαρμογή δεν ξέρει πόσο γεμάτη είναι η μπαταρία σου. Δες πόσο γεμάτη είναι και γράψ’ το στην εφαρμογή ($vandaag → $ogStandKnop).";
   @override
   String ogOverApparaten(String kwh, {required bool isToday}) => isToday
       ? 'Περισσεύει σήμερα: ${approxKwh(kwh)} για μεγάλες συσκευές.'
@@ -1331,7 +1382,7 @@ class StringsEl extends Strings {
   // u3today agent (update 3: the phone's clock is wrong).
   @override
   String get telefoonKlokFout =>
-      "Το ρολόι του τηλεφώνου σου δεν είναι σωστό. Βάλε την ώρα σε αυτόματη, και οι ώρες στην εφαρμογή θα είναι σωστές.";
+      "Το ρολόι του τηλεφώνου σου δεν είναι σωστό. Βάλε την ώρα σε αυτόματη στις ρυθμίσεις του τηλεφώνου, και οι ώρες στην εφαρμογή θα είναι σωστές.";
   // u3msg agent (update 3: missed evening messages, the off-grid warning
   // switch while messages are off, D83 clock-change hint).
   @override
@@ -1339,7 +1390,7 @@ class StringsEl extends Strings {
       'Η βραδινή ειδοποίηση δεν ήρθε ${_plural(n, one: 'μία φορά', other: '$n φορές')} τις τελευταίες μέρες. Συχνά το τηλέφωνο σταματά την εφαρμογή για να εξοικονομήσει μπαταρία.';
   @override
   String get ogWaarschuwAlsMeldingenAan =>
-      'Λειτουργεί όταν οι ειδοποιήσεις είναι ανοιχτές.';
+      'Λειτουργεί όταν οι ειδοποιήσεις είναι ανοιχτές ($grpMeldingenThuis).';
   @override
   String tijdNaKlokwissel(String tijd, String oud) =>
       '$tijd (δεν άλλαξε ακόμα η ώρα στη συσκευή; Τότε $oud)';
@@ -1508,7 +1559,7 @@ class StringsEl extends Strings {
       'Περίμενε μέχρι ${_weekdagMetLidwoord(weekday)}${onzeker ? ' (ακόμη αβέβαιο)' : ''}';
   @override
   String weekTitelApparaten(int weekday) =>
-      'Καλύτερη μέρα της εβδομάδας: ${weekdagLang(weekday)}';
+      'Καλύτερη μέρα για τις συσκευές σου: ${weekdagLang(weekday)}';
   // GROUP-L end
   // GROUP-J agent (cycle 3, systems and extremes 91–100, 17 November 2026,
   // internal notes).
@@ -1784,6 +1835,18 @@ class StringsEl extends Strings {
   String get koppelStapEcoTracker =>
       "Γράψε εδώ τη διεύθυνση IP του EcoTracker σου· τη βρίσκεις στο router σου. Δεν συνδέεται; Δες στην εφαρμογή everHome αν το Lokaler HTTP-Server είναι ενεργό.";
   @override
+  String get aqKoppelStapAdres =>
+      "Γράψε εδώ τη διεύθυνση IP αυτής της συσκευής· τη βρίσκεις στο router σου. Η εφαρμογή μόνο διαβάζει.";
+  @override
+  String get aqKoppelStapGoEController =>
+      "Στην εφαρμογή go-e, ενεργοποίησε το τοπικό HTTP API v2 του Controller σου. Γράψε εδώ τη διεύθυνση IP του Controller. Η εφαρμογή διαβάζει μόνο το δίκτυο και τα πάνελ.";
+  @override
+  String get aqKoppelStapSmartEvse =>
+      "Γράψε τη διεύθυνση IP του SmartEVSE σου. Η εφαρμογή διαβάζει τον μετρητή που στο μενού λέγεται EV METER· αν είναι στο Disabled, δεν υπάρχει ισχύς για ανάγνωση.";
+  @override
+  String aqKoppelMenu(String pad) =>
+      "Στο μενού του κατασκευαστή: $pad. Σε άλλη γλώσσα το όνομα μπορεί να διαφέρει.";
+  @override
   String get koppelStapEvcc =>
       "Γράψε εδώ τη διεύθυνση IP της συσκευής όπου τρέχει το evcc· τη βρίσκεις στο router σου. Η εφαρμογή διαβάζει από το evcc την μπαταρία του σπιτιού σου, τα πάνελ σου και τι φορτίζει τώρα ο φορτιστής σου, θύρα 7070. Δεν ελέγχει τίποτα. Αν το evcc έχει μετρητή δικτύου, η εφαρμογή διαβάζει και ό,τι μετράει αυτός.";
   @override
@@ -1929,7 +1992,7 @@ class StringsEl extends Strings {
       "Τι θα έκανε μια μπαταρία σπιτιού;";
   @override
   String batterijCheckUitkomst(String size, String low, String high, int n) =>
-      "Με μπαταρία $size\u00A0kWh: περίπου $low–$high\u00A0kWh την ημέρα από την μπαταρία για το σπίτι σου, τις επόμενες $n ημέρες.";
+      "Με μπαταρία $size\u00A0kWh: περίπου ${oneOrRange(low, high)}\u00A0kWh την ημέρα από την μπαταρία για το σπίτι σου, τις επόμενες $n ημέρες.";
   @override
   String get batterijCheckGeen =>
       "Τις επόμενες ημέρες περισσεύει πολύ λίγος ήλιος για να φορτίσει μια μπαταρία.";
@@ -2607,7 +2670,7 @@ class StringsEl extends Strings {
       'Δεν δουλεύει με το όνομα; Τότε γράψε τη διεύθυνση IP· θα τη βρεις στο router σου.';
   @override
   String get amKoppelShellyGeenEm =>
-      'Αυτό το Shelly δεν έχει μετρητή ενέργειας που διαβάζει η εφαρμογή. Η εφαρμογή διαβάζει Shelly Pro 3EM, Pro EM ή EM Gen3.';
+      'Αυτό το Shelly δεν έχει μετρητή ενέργειας που διαβάζει η εφαρμογή. Η εφαρμογή διαβάζει Shelly EM, 3EM, Pro 3EM, Pro EM ή EM Gen3.';
   @override
   String get amKoppelGeenMeterData =>
       'Η συσκευή απαντά, αλλά τώρα δεν παίρνει δεδομένα από τον μετρητή σου. Είναι σωστά στη θύρα του μετρητή; Δοκίμασε ξανά σε ένα λεπτό.';
@@ -2984,6 +3047,12 @@ class StringsEl extends Strings {
       "$dagen ημέρες δωρεάν, μετά εφάπαξ πληρωμή, αν θέλεις.";
   @override
   String get kiesEerstPlaats => "Διάλεξε πρώτα τον τόπο σου.";
+  @override
+  String get kiesPlaatsUitLijst => "Πάτησε τον τόπο σου στη λίστα.";
+  @override
+  String get zonVoorbijVandaag => "Ο σημερινός ήλιος τελείωσε.";
+  @override
+  String get zonnigsteUrenVoorbij => "Οι πιο ηλιόλουστες ώρες της ημέρας πέρασαν.";
   @override
   String nogGratis(int days) => _plural(days, one: 'Ακόμα $days ημέρα δωρεάν', other: 'Ακόμα $days ημέρες δωρεάν');
   @override
@@ -3389,6 +3458,15 @@ class StringsEl extends Strings {
   String autoRest(String kwh, {String? from, String? to}) =>
       from == null || to == null ? "Το υπόλοιπο (${approxKwh(kwh)}) έρχεται από το δίκτυο." : "Το υπόλοιπο (${approxKwh(kwh)}): από τις $from έως τις $to.";
   @override
+  String get autoOp1FaseMeer =>
+      "Σε 1 φάση έρχεται περισσότερο ρεύμα από τη στέγη σου.";
+  @override
+  String autoWeinigZon(String from, String to, {required bool today}) =>
+      "Αυτοκίνητο: ${today ? 'σήμερα' : 'αύριο'} περισσεύει λίγος ήλιος. Πρέπει να φορτίσεις ούτως ή άλλως; Ο περισσότερος ήλιος είναι από τις $from έως τις $to.";
+  @override
+  String get ampMinUitleg =>
+      "Δεν μπορείς να χαμηλώσεις το ρεύμα φόρτισης; Τότε διάλεξε το ίδιο με παραπάνω.";
+  @override
   String get autoDeelsNet =>
       "Ένα μέρος έρχεται από το δίκτυο.";
   @override
@@ -3601,13 +3679,21 @@ class StringsEl extends Strings {
         ('Χρέωση έγχυσης',
             'Ό,τι χρεώνει ο προμηθευτής σου για το ρεύμα που δίνεις στο δίκτυο.'),
         ('Wp και kWp',
-            'Βατ αιχμής: το μέγιστο που δίνει ένα πάνελ σε πλήρη ήλιο. 1 kWp είναι 1.000 Wp.'),
+            'Βατ αιχμής: όσο δίνει ένα πάνελ σε τυποποιημένη δοκιμή με δυνατό ήλιο (1.000\u00A0W/m², 25\u00A0°C). Έξω είναι συνήθως λίγο λιγότερο, ενώ μια κρύα και καθαρή μέρα μερικές φορές περισσότερο. 1 kWp είναι 1.000 Wp.'),
         ('Μετατροπέας (inverter)',
             'Η συσκευή που κάνει το ρεύμα των πάνελ κατάλληλο για το σπίτι.'),
         ('Χρέωση ισχύος',
             'Πληρώνεις και για την πιο υψηλή κατανάλωσή σου σε μία στιγμή, όχι μόνο για το σύνολο.'),
         ('Δυναμικό τιμολόγιο',
-            'Η τιμή του ρεύματός σου αλλάζει κάθε ώρα, μαζί με την τιμή της αγοράς.'),
+            'Η τιμή του ρεύματός σου αλλάζει κάθε ώρα ή κάθε τέταρτο, μαζί με την τιμή της αγοράς.'),
+        ('Αποζημίωση',
+            'Όσα παίρνεις για κάθε kWh που στέλνεις στο δίκτυο.'),
+        ('Κύκλος',
+            'Μία φορά που δουλεύει μια συσκευή, για παράδειγμα μία πλύση.'),
+        ('Ο δικός σου ήλιος',
+            'Ρεύμα από τα δικά σου πάνελ που το χρησιμοποιείς αμέσως στο σπίτι.'),
+        ('Τιμή χρηματιστηρίου',
+            'Η τιμή του ρεύματος στο χρηματιστήριο ενέργειας, χωρίς φόρους και χωρίς τις χρεώσεις του προμηθευτή σου.'),
       ];
   // R3-A (review 6 round 3, §5.1, §5.5-5.8, §5.10): notifications.
   @override
@@ -3731,7 +3817,7 @@ class StringsEl extends Strings {
       "Η δική σου τιμή κατά τον κύκλο, με όλα μαζί: κατά μέσο όρο $prijs ανά kWh. Σε μια συνηθισμένη ώρα ($van–$tot) εκείνη τη μέρα: κατά μέσο όρο $gewoon.";
   @override
   String get tipEigenDroger =>
-      "Υπολογισμένο με το δικό σου στεγνωτήριο (δες $grpApparaten).";
+      "Υπολογισμένο με το δικό σου στεγνωτήριο (δες $instellingen → $grpApparaten).";
   @override
   String get uurGeenZon =>
       "Με πάνελ, η εφαρμογή προγραμματίζει με τον δικό σου ήλιο: τις ηλιόλουστες ώρες το δικό σου ρεύμα είναι το φθηνότερο. Τις συννεφιασμένες μέρες κοίτα στην εφαρμογή του προμηθευτή σου.";
@@ -3894,8 +3980,8 @@ class StringsEl extends Strings {
   String get batterijVooraf =>
       "Το τηλέφωνό σου περιορίζει τη χρήση μπαταρίας αυτής της εφαρμογής. Μια ειδοποίηση μπορεί τότε να έρθει αργά ή καθόλου. Όρισε τη χρήση μπαταρίας της εφαρμογής σε «Απεριόριστη».";
   @override
-  String get proefLaterStarten =>
-      "Μπορείς να ξεκινήσεις τη δοκιμή και αργότερα, όταν επιστρέψει ο ήλιος. Ως τότε η πιο ηλιόλουστη στιγμή της ημέρας μένει δωρεάν.";
+  String proefLaterStarten({required bool zon}) =>
+      "Μπορείς να ξεκινήσεις τη δοκιμή και αργότερα, όταν επιστρέψει ο ήλιος.${zon ? ' Ως τότε η πιο ηλιόλουστη στιγμή της ημέρας μένει δωρεάν.' : ''}";
   @override
   String proefNietsGemeten(int dagen) =>
       "Στη δοκιμή σου των $dagen ημερών δεν μετρήθηκε ακόμη κανένας κύκλος ούτε συμβουλή: είχε λίγο ήλιο.";
@@ -3914,6 +4000,21 @@ class StringsEl extends Strings {
   @override
   String get hintNacht =>
       "Καλύτερα όχι τη νύχτα;";
+  @override
+  String get nieuwTijden =>
+      "Η εφαρμογή επιλέγει τώρα τις ώρες έναρξης με μεγαλύτερη ακρίβεια. Γι’ αυτό μπορεί να διαφέρουν από αυτές που συνήθισες.";
+  @override
+  String get nieuwOverdagWeg =>
+      "Δεν είναι κανείς σπίτι την ημέρα; Η εφαρμογή λέει τώρα τι είναι καλύτερο να κάνεις πριν φύγεις και τι όταν γυρίσεις.";
+  @override
+  String get nieuwAutoZon =>
+      "Το αυτοκίνητό σου παίρνει τώρα πιο συχνά ώρα φόρτισης με τον δικό σου ήλιο.";
+  @override
+  String get nieuwLangApparaat =>
+      "Μια αντλία πισίνας ή άλλη συσκευή που δουλεύει για ώρες παίρνει τώρα τις πιο ηλιόλουστες ώρες.";
+  @override
+  String get nieuwTimerStap =>
+      "Ο χρονοδιακόπτης σου πηγαίνει με βήματα 2 ή 3 ωρών; Τώρα μπορείς να το δηλώσεις στις συσκευές σου. Έτσι η συμβουλή ταιριάζει στον χρονοδιακόπτη.";
   @override
   String get nieuwKoppelenZon =>
       "Νέο: σύνδεσε τον μετρητή, τον μετατροπέα ή την μπαταρία σπιτιού, συνήθως στο δικό σου wifi. Τότε η εφαρμογή δείχνει τι δίνουν πραγματικά τώρα τα πάνελ σου και τι περισσεύει.";
@@ -4064,8 +4165,8 @@ class StringsEl extends Strings {
   @override
   String get proefBegonnenTitel => 'Η δοκιμή σου ξεκίνησε';
   @override
-  String proefBegonnenTekst(int dagen, int proberen) =>
-      'Η εφαρμογή μπορεί τώρα να σε βοηθήσει πραγματικά. Γι’ αυτό από σήμερα τρέχει η δωρεάν δοκιμή σου των $dagen ημερών. Ήθελες απλώς να τη δοκιμάσεις; Επανάφερε τις ρυθμίσεις σου μέσα σε ${_dagen(proberen)} και αυτή η δοκιμή δεν θα μετρήσει. Αυτό μπορείς να το κάνεις μία φορά.';
+  String proefBegonnenTekst(int dagen, int proberen, String pad) =>
+      'Η εφαρμογή μπορεί τώρα να σε βοηθήσει πραγματικά. Γι’ αυτό από σήμερα τρέχει η δωρεάν δοκιμή σου των $dagen ημερών. Ήθελες απλώς να τη δοκιμάσεις; Επανάφερε τις ρυθμίσεις σου ($pad) μέσα σε ${_dagen(proberen)} και αυτή η δοκιμή δεν θα μετρήσει. Αυτό μπορείς να το κάνεις μία φορά.';
   @override
   String avondNachtStil(String van, String tot) =>
       'Το «$stilleUrenTitel» είναι ενεργό ($van\u2060–\u2060$tot). Γι’ αυτό αυτή η ειδοποίηση δεν έρχεται: η εφαρμογή δεν προγραμματίζει τότε τίποτα τη νύχτα.';
@@ -4156,7 +4257,7 @@ class StringsEl extends Strings {
       "Εξοχικό";
   @override
   String get huisNieuwStart =>
-      "Το νέο σπίτι ξεκινά με τις ίδιες ρυθμίσεις, χωρίς ημερολόγιο. Μετά διάλεξε στις ρυθμίσεις την τοποθεσία και τα πάνελ του.";
+      "Το νέο σπίτι ξεκινά με τις ίδιες ρυθμίσεις, χωρίς ημερολόγιο. Μετά διάλεξε στις ρυθμίσεις ($grpPlaatsPanelen) την τοποθεσία και τα πάνελ του.";
   @override
   String huisWisselMislukt(String name) =>
       "Η αλλαγή δεν πέτυχε. Μένεις στο $name. Δοκίμασε ξανά αργότερα.";
@@ -4383,7 +4484,7 @@ class StringsEl extends Strings {
       "Κοινοποίηση των ρυθμίσεών μου στο νοικοκυριό";
   @override
   String wegVanTot(String van, String tot) =>
-      "Λείπω από $van έως και $tot";
+      "Απουσία από $van έως και $tot";
   @override
   String wegVandaag(String tot, {required bool offGrid}) =>
       "Λείπεις έως και $tot. Ως τότε χωρίς πλάνο και χωρίς ειδοποιήσεις.${offGrid ? " Η εφαρμογή παρακολουθεί μόνο την μπαταρία." : ""}";
@@ -4854,7 +4955,7 @@ class StringsEl extends Strings {
   @override
   String winterTekst(int maand, {bool balkon = false}) => balkon
       ? 'Το ηλιακό σετ μπαλκονιού σου παίρνει λίγο ήλιο περίπου μέχρι ${const ['τον Ιανουάριο', 'τον Φεβρουάριο', 'τον Μάρτιο', 'τον Απρίλιο', 'τον Μάιο', 'τον Ιούνιο', 'τον Ιούλιο', 'τον Αύγουστο', 'τον Σεπτέμβριο', 'τον Οκτώβριο', 'τον Νοέμβριο', 'τον Δεκέμβριο'][maand - 1]}. Σε μια ηλιόλουστη μέρα βλέπεις όμως εδώ την καλύτερη ώρα.'
-      : 'Η στέγη σου παίρνει λίγο ήλιο περίπου μέχρι ${const ['τον Ιανουάριο', 'τον Φεβρουάριο', 'τον Μάρτιο', 'τον Απρίλιο', 'τον Μάιο', 'τον Ιούνιο', 'τον Ιούλιο', 'τον Αύγουστο', 'τον Σεπτέμβριο', 'τον Οκτώβριο', 'τον Νοέμβριο', 'τον Δεκέμβριο'][maand - 1]}. Σε μια ηλιόλουστη μέρα βλέπεις όμως εδώ την καλύτερη ώρα.';
+      : 'Τα πάνελ σου παίρνουν λίγο ήλιο περίπου μέχρι ${const ['τον Ιανουάριο', 'τον Φεβρουάριο', 'τον Μάρτιο', 'τον Απρίλιο', 'τον Μάιο', 'τον Ιούνιο', 'τον Ιούλιο', 'τον Αύγουστο', 'τον Σεπτέμβριο', 'τον Οκτώβριο', 'τον Νοέμβριο', 'τον Δεκέμβριο'][maand - 1]}. Σε μια ηλιόλουστη μέρα βλέπεις όμως εδώ την καλύτερη ώρα.';
   @override
   String netTip(String van, String tot) =>
       "Καλό για το δίκτυο: από $van έως $tot χρησιμοποίησε όσο λιγότερο ρεύμα μπορείς. Φως, τηλεόραση και λάπτοπ δεν είναι πρόβλημα.";
@@ -5112,6 +5213,9 @@ class StringsEl extends Strings {
   @override
   String get urenOntbreken =>
       'Διάλεξε ποιες ώρες είναι φθηνότερες. Ως τότε η εφαρμογή υπολογίζει με μία τιμή.';
+  @override
+  String urenVerlopen(String naam) =>
+      'Η εφαρμογή δεν είναι σίγουρη ότι οι ώρες σου ($naam) ισχύουν ακόμη. Ενημέρωσε την εφαρμογή ή συμπλήρωσε εσύ τις φθηνές ώρες. Ως τότε η εφαρμογή υπολογίζει με μία τιμή.';
   @override
   String get urenKiezen =>
       'Διάλεξε τις φθηνές ώρες';
@@ -5429,6 +5533,9 @@ class StringsEl extends Strings {
   String get bandDal =>
       'Φθηνές ώρες';
   @override
+  String waaromDeelsGoedkoop(String tijd) =>
+      "Ένα μέρος του προγράμματος τρέχει στις φθηνές ώρες ($tijd).";
+  @override
   String get bandMidden =>
       'Κανονικές ώρες';
   @override
@@ -5548,7 +5655,7 @@ class StringsEl extends Strings {
         DayNote.noGoodMoment => 'Χωρίς ειδοποίηση: καμία καλή στιγμή με ήλιο.',
         DayNote.rhythm => 'Χωρίς ειδοποίηση: δεν είναι από τις πιο ηλιόλουστες μέρες σου.',
         // u2msg (D70): the steady sun, not the rhythm.
-        DayNote.steady => 'Χωρίς ειδοποίηση: ο ίδιος ήλιος με τις προηγούμενες μέρες, που είχαν ήδη ειδοποίηση.',
+        DayNote.steady => 'Χωρίς ειδοποίηση: ο ίδιος ήλιος με τις προηγούμενες μέρες, που πήρες ήδη ειδοποίηση.',
         DayNote.notRun => 'Χωρίς ειδοποίηση: η εφαρμογή δεν μπόρεσε να προγραμματίσει.',
       };
   @override
@@ -5691,6 +5798,9 @@ class StringsEl extends Strings {
   @override
   String ogTeZwaar(String names) =>
       'Πολύ ισχυρό για τον μετατροπέα σου: $names.';
+  @override
+  String get ogKoudeWas =>
+      "Ένα κρύο πλύσιμο δεν ζεσταίνει το νερό και θέλει πολύ λιγότερο ρεύμα.";
   @override
   String get ogMeldingTitel =>
       'Αύριο θα έχεις λίγο ρεύμα';
@@ -6101,7 +6211,7 @@ class StringsEl extends Strings {
   String get waakhondUitlegTitel => 'Τι κάνει ο φύλακας;';
   @override
   String get waakhondUitleg =>
-      'Κάθε μέρα η εφαρμογή υπολογίζει πόσο ρεύμα πρέπει να βγάλουν τα πάνελ σου.\n\nΠού και πού, γράψε τι δείχνει η εφαρμογή του μετατροπέα σου. Ο φύλακας συγκρίνει τότε αυτούς τους δύο αριθμούς. Μετράνε μόνο μέρες με αρκετό ήλιο.\n\nΜόλις γράψεις τουλάχιστον 5 τέτοιες μέρες, ο φύλακας βάζει τον μέσο όρο των ημερών που έγραψες τους τελευταίους 4 μήνες δίπλα σε όσα αναμένονταν. Το αποτέλεσμα το βλέπεις εδώ, στην οθόνη Σήμερα. Αν είναι σαφώς πολύ χαμηλό, μπορεί κάτι να μην πάει καλά: ένας μετατροπέας που κόβει συνέχεια, ένα χαλασμένο πάνελ, βρωμιά ή νέα σκιά.\n\nΗ εφαρμογή χρησιμοποιεί επίσης όσα γράφεις για να προσαρμόσει την πρόγνωση. Οι πρόσφατες μέρες μετράνε περισσότερο.\n\nΑν δεν γράψεις τίποτα, ο φύλακας δεν κάνει τίποτα.';
+      'Κάθε μέρα η εφαρμογή υπολογίζει πόσο ρεύμα πρέπει να βγάλουν τα πάνελ σου.\n\nΠού και πού, γράψε τι δείχνει η εφαρμογή του μετατροπέα σου. Ο φύλακας συγκρίνει τότε αυτούς τους δύο αριθμούς. Μετράνε μόνο μέρες με αρκετό ήλιο.\n\nΜόλις γράψεις τουλάχιστον 5 τέτοιες μέρες, ο φύλακας βάζει τον μέσο όρο των τελευταίων ημερών που έγραψες (το πολύ 20) δίπλα σε όσα αναμένονταν. Το αποτέλεσμα το βλέπεις εδώ, στην οθόνη Σήμερα. Αν είναι σαφώς πολύ χαμηλό, μπορεί κάτι να μην πάει καλά: ένας μετατροπέας που κόβει συνέχεια, ένα χαλασμένο πάνελ, βρωμιά ή νέα σκιά.\n\nΗ εφαρμογή χρησιμοποιεί επίσης όσα γράφεις για να προσαρμόσει την πρόγνωση. Οι πρόσφατες μέρες μετράνε περισσότερο.\n\nΑν δεν γράψεις τίποτα, ο φύλακας δεν κάνει τίποτα.';
   @override
   String get begrepen => 'Κατάλαβα';
   @override
@@ -6182,6 +6292,8 @@ class StringsEl extends Strings {
 
   @override
   String get feedbackTitel => 'Σχόλια και βοήθεια';
+  @override
+  String get feedbackRij => 'Στείλε μας μήνυμα';
   @override
   String feedbackNaar(String email) => 'Η διεύθυνση email μας: $email';
   @override
@@ -7162,10 +7274,10 @@ class StringsEl extends Strings {
       "Πρώτα ανά μισή ώρα και μετά ανά ολόκληρη ώρα; Διάλεξε «$uur».";
   @override
   String timerMerkStapEerstHalf(String grens, String uur) =>
-      "Πάνω από $grens αυτή η συσκευή πηγαίνει ανά ολόκληρη ώρα. Στα βήματα διάλεξε «$uur».";
+      "Πάνω από $grens ο χρονοδιακόπτης αυτής της συσκευής πηγαίνει ανά ολόκληρη ώρα. Στα βήματα διάλεξε «$uur».";
   @override
   String timerMerkStapVan(String uren) =>
-      "Αυτή η συσκευή πηγαίνει με βήματα των $uren.";
+      "Ο χρονοδιακόπτης αυτής της συσκευής πηγαίνει με βήματα των $uren.";
   @override
   String get timerMerkMaxVerschilt =>
       "Το μέγιστο διαφέρει ανάλογα με το μοντέλο.";
@@ -7244,6 +7356,24 @@ class StringsEl extends Strings {
   @override
   String get timerMerkTeKort =>
       "Είναι ο χρόνος μικρότερος από το πρόγραμμα; Τότε ξεκινά αμέσως.";
+  @override
+  String timerStapZelfAan(String naam, String stap, String tijd) =>
+      "$naam: με βήμα χρονοδιακόπτη $stap δεν χωράει στις ώρες με ήλιο. Μπορείς να ανάψεις τη συσκευή με το χέρι στις $tijd.";
+  @override
+  String get timerMerkVensterStart =>
+      "Διαλέγεις στο ρολόι μόνο ώρα έναρξης. Πάρε την από την εφαρμογή.";
+  @override
+  String get timerMerkVensterUren =>
+      "Διαλέγεις στο ρολόι ώρα έναρξης και μετά αριθμό ωρών. Μέτρησε τις ώρες από την έναρξη ως τη λήξη στην εφαρμογή.";
+  @override
+  String get timerMerkStopKnop =>
+      "Θέλεις ακύρωση; Πάτα ακόμη μία φορά το κουμπί του χρονοδιακόπτη.";
+  @override
+  String get timerMerkSlotOpen =>
+      "Είναι κλειδωμένος ο φορτιστής; Τότε η φόρτιση δεν ξεκινά. Ξεκλείδωσέ τον πρώτα.";
+  @override
+  String get timerMerkLaadklep =>
+      "Σύνδεσε το καλώδιο και κλείδωσε το αυτοκίνητο. Μετά πάτα μέσα σε ένα λεπτό το κουμπί στο πορτάκι φόρτισης. Μόνο τότε περιμένει το αυτοκίνητο.";
   @override
   String get timerMerkVenster =>
       "Διαλέγεις στο ρολόι ώρα έναρξης και ώρα λήξης. Πάρε τις ώρες από την εφαρμογή.";
@@ -7368,10 +7498,16 @@ class StringsEl extends Strings {
       'Σε iPhone ή iPad, τα δεδομένα σου είναι στο αντίγραφο ασφαλείας της ίδιας της συσκευής (iCloud ή υπολογιστής), αν το έχεις ενεργό.';
   // alsogood1 (V4, kAlsoGood): a second good start under the day's advice.
   @override
-  String ookGoed(String tijd) => "Επίσης καλά: έναρξη στις $tijd";
+  String tochThuis({required bool isToday}) => isToday
+      ? "Σήμερα τελικά θα είναι κάποιος στο σπίτι"
+      : "Αύριο τελικά θα είναι κάποιος στο σπίτι";
   @override
-  String ookGoedVoor(String apparaat, String tijd) =>
-      "$apparaat: επίσης καλά να ξεκινήσει στις $tijd";
+  String nogEenWas(String van, String tot) =>
+      "Έχεις κι άλλη πλύση; Βάλ’ την μεταξύ $van και $tot και θα δουλέψει κι αυτή κυρίως με ήλιο.";
+  @override
+  String nogTeKomen(String kwh) => "Απομένουν για σήμερα: ${approxKwh(kwh)}.";
+  @override
+  String ookGoed(String tijd) => "Επίσης καλά: έναρξη στις $tijd";
 
   // V5 "Betere vertaling?" (succesvolle-apps-lessen-2026-11.md)
   @override
@@ -7585,6 +7721,66 @@ class StringsEl extends Strings {
   @override
   String get regelFeitKortingOver =>
       "Για φωτοβολταϊκά που μπήκαν μετά το 2025 δεν υπάρχει πια ομοσπονδιακή πίστωση φόρου. Σου έμεινε μέρος από παλιότερη πίστωση; Μπορείς να το μεταφέρεις στην επόμενη δήλωσή σου.";
+  @override
+  String get regelFeitOudeDatumTitel =>
+      "Το παλιό καθεστώς τελειώνει σε σταθερή ημερομηνία";
+  @override
+  String get regelFeitOudeDatum =>
+      "Έχεις ακόμη το παλιό καθεστώς, όπου το ρεύμα που δίνεις αφαιρείται από την κατανάλωσή σου; Τελειώνει για όλους την ημερομηνία που φαίνεται εδώ. Μετά συμφέρει να χρησιμοποιείς εσύ το ηλιακό ρεύμα.";
+  @override
+  String get regelFeitMeldNaTitel =>
+      "Νέα φωτοβολταϊκά; Δήλωσέ τα";
+  @override
+  String regelFeitMeldNa(String naam) =>
+      "Δήλωσε τα νέα φωτοβολταϊκά: $naam. Αν το κάνεις μέσα σε τέσσερις εβδομάδες από την έναρξη, είσαι εντός προθεσμίας.";
+  @override
+  String get regelFeitMeldVoorTitel =>
+      "Πρώτα δήλωση, μετά λειτουργία";
+  @override
+  String regelFeitMeldVoor(String naam) =>
+      "Δήλωσε τα φωτοβολταϊκά πριν αρχίσουν να παράγουν ρεύμα: $naam. Συχνά το κάνει η εταιρεία εγκατάστασης. Ρώτησε γι’ αυτό.";
+  @override
+  String get regelFeitNulBtwTitel =>
+      "Χωρίς ΦΠΑ τα φωτοβολταϊκά στο σπίτι";
+  @override
+  String get regelFeitNulBtw =>
+      "Βάζεις φωτοβολταϊκά στο σπίτι σου; Δεν πληρώνεις ΦΠΑ για τα φωτοβολταϊκά και την εγκατάσταση.";
+  @override
+  String get regelFeitKleinBelastingvrijTitel =>
+      "Μικρό σύστημα; Χωρίς φόρο εισοδήματος";
+  @override
+  String get regelFeitKleinBelastingvrij =>
+      "Πουλάς ρεύμα από τα φωτοβολταϊκά του σπιτιού σου; Με μικρό σύστημα δεν πληρώνεις φόρο εισοδήματος γι’ αυτό. Η πηγή λέει μέχρι ποιο μέγεθος ισχύει.";
+  @override
+  String get regelFeitTwintigJaarTitel =>
+      "Η αμοιβή διαρκεί 20 χρόνια";
+  @override
+  String get regelFeitTwintigJaar =>
+      "Η νόμιμη αμοιβή για το ρεύμα που δίνεις διαρκεί 20 χρόνια. Βρες πότε τελειώνει η δική σου. Έτσι θα διαλέξεις εγκαίρως κάτι νέο.";
+  @override
+  String get regelFeitUurMarktTitel =>
+      "Η αμοιβή ακολουθεί την τιμή της στιγμής";
+  @override
+  String get regelFeitUurMarkt =>
+      "Δεν έχεις άλλη συμφωνία με τον διαχειριστή του δικτύου; Τότε η αμοιβή για το ρεύμα που δίνεις ακολουθεί την τιμή της αγοράς εκείνη τη στιγμή. Τις ηλιόλουστες ώρες μπορεί να είναι χαμηλή. Για μικρά συστήματα μένει μια ελάχιστη αμοιβή.";
+  @override
+  String get regelFeitOpAfstandTitel =>
+      "Μείωση από απόσταση σε έκτακτη ανάγκη";
+  @override
+  String get regelFeitOpAfstand =>
+      "Τα νέα φωτοβολταϊκά πρέπει να μπορούν να μειωθούν ή να σβήσουν από απόσταση. Αυτό γίνεται μόνο σε έκτακτη ανάγκη στο δίκτυο, ως τελευταία λύση. Μερικές φορές ισχύει μόνο από κάποιο μέγεθος και πάνω.";
+  @override
+  String get regelFeitStopcontactTitel =>
+      "Ηλιακό ρεύμα σε διακοπή ρεύματος";
+  @override
+  String get regelFeitStopcontact =>
+      "Κόπηκε το ρεύμα; Πολλά φωτοβολταϊκά έχουν λειτουργία έκτακτης ανάγκης με δική της πρίζα. Βρες από τώρα πού είναι αυτή η πρίζα και πώς ανοίγει αυτή η λειτουργία.";
+  @override
+  String get regelFeitSteunTitel =>
+      "Ενίσχυση για φωτοβολταϊκά στο σπίτι";
+  @override
+  String regelFeitSteun(String naam) =>
+      "Υπάρχει ενίσχυση για φωτοβολταϊκά στο σπίτι σου: $naam. Δες στην πηγή αν μπορείς να την πάρεις. Κάν’ το πριν παραγγείλεις κάτι.";
 
   // V7 simple1: "Eenvoudige weergave" (ui/today/simple_view.dart).
   @override
@@ -7887,7 +8083,7 @@ class StringsEl extends Strings {
       'Νέα τιμή από μια ημερομηνία';
   @override
   String get prijsVanafUitleg =>
-      'Για παράδειγμα, νέο συμβόλαιο από την 1η Ιανουαρίου. Μέχρι εκείνη τη μέρα η εφαρμογή υπολογίζει με την τωρινή σου τιμή, μετά με τη νέα. Ό,τι εξοικονόμησες τα προηγούμενα χρόνια μετράει με την παλιά τιμή. Όμως ό,τι εξοικονόμησες εκείνη τη χρονιά πριν από εκείνη τη μέρα μετράει τότε με τη νέα τιμή.';
+      'Για παράδειγμα, νέο συμβόλαιο από την 1η Ιανουαρίου. Η μέρα μπορεί και να έχει περάσει. Μέχρι εκείνη τη μέρα η εφαρμογή υπολογίζει με την τωρινή σου τιμή, μετά με τη νέα. Ό,τι εξοικονόμησες τα προηγούμενα χρόνια μετράει με την παλιά τιμή. Όμως ό,τι εξοικονόμησες εκείνη τη χρονιά πριν από εκείνη τη μέρα μετράει τότε με τη νέα τιμή.';
   @override
   String get prijsVanafDag =>
       'Από';
@@ -7956,7 +8152,7 @@ class StringsEl extends Strings {
       'Διάλεξε ώρα έναρξης και ώρα λήξης. Αλλιώς αυτό το διάστημα δεν μετράει.';
   @override
   String get prijsAndereOok =>
-      'Συμπλήρωσε και την άλλη τιμή και θα υπολογίσουμε την εξοικονόμησή σου.';
+      'Συμπλήρωσε και την άλλη τιμή.';
   @override
   String contractLiepKop(String datum) =>
       "Το συμβόλαιό σου ίσχυε μέχρι τις $datum. Ισχύουν ακόμα οι φθηνές ώρες και η τιμή σου;";
@@ -7972,6 +8168,12 @@ class StringsEl extends Strings {
   // fixer 22: the later line for a timer that counts to the end, the
   // evening clock time with the timer not known, feed-in costs in the
   // new-price sheet.
+  @override
+  String get meldingLaterApp =>
+      'Θα το ρυθμίσεις αργότερα; Θα δεις τότε τη σωστή ρύθμιση στην εφαρμογή.';
+  @override
+  String get gisterenAlGezet => 'Ρύθμισες τον χρονοδιακόπτη ήδη χθες το βράδυ; Άφησέ τον όπως είναι.';
+
   @override
   String meldingLaterKlaar(String tijd) =>
       'Θα το ρυθμίσεις αργότερα; Διάλεξε τη ρύθμιση με την οποία τελειώνει γύρω στις $tijd.';
@@ -8014,8 +8216,13 @@ class StringsEl extends Strings {
       "$dag ένας κύκλος μιας συσκευής μπορεί να πάρει ${approxKwh(kwhDag)} δικού σου ήλιου, ${isToday ? 'σήμερα' : 'αύριο'} ${approxKwh(kwhNu)}. ${isToday ? 'Σήμερα' : 'Αύριο'} δεν υπάρχει καλή ηλιόλουστη στιγμή για τις συσκευές σου· εκείνη τη μέρα μάλλον υπάρχει.";
   // Fixer 10 (r29): what "Nee, zelfde panelen" clears after a move.
   @override
-  String get zelfdePanelenUitleg =>
-      "Τα ίδια πάνελ; Τότε η εφαρμογή σβήνει τη σκιά και ό,τι έμαθε για τα πάνελ σου. Τα πάνελ και η μπαταρία σου μένουν.";
+  String zelfdePanelenUitleg({required bool batterij}) =>
+      "Τα ίδια πάνελ; Τότε η εφαρμογή σβήνει τη σκιά και ό,τι έμαθε για τα πάνελ σου. Τα πάνελ σου${batterij ? ' και η μπαταρία σου' : ''} μένουν.";
+  @override
+  String verhuisOokGewist(String namen) => 'Σβήνονται επίσης: $namen.';
+  @override
+  String verhuisDakOokGewist(String ja, String namen) =>
+      'Με «$ja» σβήνονται επίσης: $namen.';
   // Fixer 11 (reviews r31, r32, r36): a detail number outside its
   // range; what "Nee, zelfde panelen" clears; what a change of
   // country clears besides the roof.
@@ -8087,7 +8294,7 @@ class StringsEl extends Strings {
       "Μετακόμισες. Ίσως έχεις τώρα άλλον διαχειριστή δικτύου.";
   // Fixer 39: help under the car questions in Settings.
   @override
-  String get autoFaseUitleg =>
+  String autoFaseUitleg({bool noordAmerika = false}) =>
       "Μετράει πώς φορτίζει το αυτοκίνητό σου, όχι η παροχή του σπιτιού. Δεν ξέρεις; Διάλεξε τη μονοφασική.";
   @override
   String get ampUitleg =>
@@ -8153,6 +8360,9 @@ class StringsEl extends Strings {
 
   // fixer 50 (r131): no new trial is promised once one has started.
   @override
+  String get gratisVoorJouUurGeen =>
+      "Δεν έχεις ηλιακά πάνελ και η εφαρμογή δεν μπορεί να δείξει τις ωριαίες τιμές σου. Όσο ισχύει αυτό, όλα στην εφαρμογή μένουν δωρεάν.";
+  @override
   String get gratisVoorJouProefAl =>
       "Δεν έχεις ηλιακά πάνελ και πληρώνεις την ίδια τιμή όλη μέρα. Τότε δεν υπάρχει τίποτα να ξεκλειδωθεί: όλα στην εφαρμογή μένουν δωρεάν. Αν προστεθούν πάνελ, φθηνές ώρες ή ωριαίες τιμές, δεν ξεκινά νέα δωρεάν δοκιμή. Η προηγούμενη δοκιμή σου ισχύει όπως ήταν.";
 
@@ -8176,7 +8386,7 @@ class StringsEl extends Strings {
       "Μέγιστη ισχύς της παροχής σου";
   @override
   String get eigenGrensUitleg =>
-      "Κενό = χωρίς όριο. Για παράδειγμα η κεντρική ασφάλεια ή η ισχύς στο συμβόλαιό σου. Η εφαρμογή σε προειδοποιεί όταν το πλάνο σου συνολικά ξεπερνά το όριο. Δεν μετακινεί τίποτα μόνη της. Σε kW: 3 × 25\u00A0A είναι περίπου 17 kW, 1 × 40\u00A0A περίπου 9 kW.";
+      "Κενό = χωρίς όριο. Για παράδειγμα η κεντρική ασφάλεια ή η ισχύς στο συμβόλαιό σου. Η εφαρμογή σε προειδοποιεί όταν το πλάνο σου συνολικά ξεπερνά το όριο. Μόνο το αυτοκίνητο παίρνει τότε άλλη ώρα ή μικρότερο ρεύμα φόρτισης· τα υπόλοιπα μένουν όπως είναι. Σε kW: 3 × 25\u00A0A είναι περίπου 17 kW, 1 × 40\u00A0A περίπου 9 kW.";
   @override
   String get eigenGrensIt =>
       "Στην Ιταλία τα περισσότερα σπίτια έχουν 3\u00A0kW· ο μετρητής επιτρέπει τουλάχιστον 10% παραπάνω, περίπου 3,3\u00A0kW.";
@@ -8194,8 +8404,8 @@ class StringsEl extends Strings {
   @override
   String get eigenGrensDeBoiler => "ο θερμοσίφωνας";
   @override
-  String get eigenGrensAuto =>
-      "Φορτίζει τότε το αυτοκίνητο; Διάλεξε μικρότερο ρεύμα φόρτισης ή φόρτισε αργότερα.";
+  String eigenGrensAuto(String pad) =>
+      "Φορτίζει τότε το αυτοκίνητο; Διάλεξε μικρότερο ρεύμα φόρτισης ($pad) ή φόρτισε αργότερα.";
   @override
   String get klaarVoor =>
       "Έτοιμο πριν από";
@@ -8374,7 +8584,7 @@ class StringsEl extends Strings {
       "Γεννήτρια: δεν χρειάζεται ${isToday ? 'σήμερα' : 'αύριο'}. Ο ήλιος γεμίζει την μπαταρία έτσι κι αλλιώς.";
   @override
   String ogWeerVoor(String plaats) =>
-      "Ο καιρός είναι για: $plaats. Είσαι κάπου αλλού; Διάλεξε τον τόπο στις Ρυθμίσεις.";
+      "Ο καιρός είναι για: $plaats. Είσαι κάπου αλλού; Διάλεξε τον τόπο ($instellingen → $grpPlaatsPanelen → $grpPlaats).";
   @override
   String panelenMeerDan(int max, String pad) =>
       "Περισσότερα από $max; Διάλεξε $max. Στο $pad βάζεις τα υπόλοιπα ως δεύτερη πλευρά της στέγης.";
@@ -8389,7 +8599,7 @@ class StringsEl extends Strings {
       "Σε αυτό προστίθεται το τέλος δικτύου του διαχειριστή σου. Η εφαρμογή το υπολογίζει.";
   @override
   String frAchtUren(String duur) =>
-      "Στη Γαλλία ένας μετρητής με φθηνές ώρες έχει 8 φθηνές ώρες την ημέρα. Έβαλες $duur. Λείπει κάποιο διάστημα, για παράδειγμα το απόγευμα;";
+      "Στη Γαλλία ένας μετρητής με φθηνές ώρες έχει 8 φθηνές ώρες την ημέρα. Έβαλες ${datumEind(duur)} Λείπει κάποιο διάστημα, για παράδειγμα το απόγευμα;";
   @override
   String totaalBeurten(int runs) =>
       '$runs× με δικό σου ήλιο';
@@ -8401,7 +8611,7 @@ class StringsEl extends Strings {
       "Είναι μια συνηθισμένη χρήση: η εφαρμογή υποθέτει αυτή την κατανάλωση.";
   @override
   String aannameProgramma(String naam, String duur) =>
-      "$naam: για την εφαρμογή ένα πρόγραμμα διαρκεί $duur.";
+      "$naam: για την εφαρμογή ένα πρόγραμμα διαρκεί ${datumEind(duur)}";
   @override
   String get timerAndersKop =>
       "Δεν ταιριάζει ακριβώς;";
@@ -8639,6 +8849,18 @@ class StringsEl extends Strings {
   String get uitnodigingBlijvenProberen =>
       "Δεν υπάρχει σύνδεση. Συνεχίζουμε να προσπαθούμε.";
   @override
+  String get huisUitlegPrijs =>
+      "Σύνδεσε τα τηλέφωνα του σπιτιού σου. Τότε βλέπεις τι έχει ήδη ξεκινήσει κάποιος άλλος. Όλα είναι κρυπτογραφημένα· εμείς δεν μπορούμε να τα διαβάσουμε.";
+  @override
+  String get huisAlleenZonPrijs =>
+      "Το υπόλοιπο νοικοκυριό βλέπει τι έβαλες σήμερα ή χθες και πότε, καθώς και το «$alGedaan». Όσα γλιτώνεις μετράνε μόνο στο δικό σου τηλέφωνο. Το «$vandaagNiet» μένει δικό σου.";
+  @override
+  String get uitnodigingNieuweApp =>
+      "Δεν έχεις ακόμα το SunMoment στο τηλέφωνό σου; Εγκατάστησε την εφαρμογή, πάτησε «$alElders» στην πρώτη οθόνη και επικόλλησε τον κωδικό.";
+  @override
+  String get uitnodigingEerstApp =>
+      "Το άλλο τηλέφωνο δεν έχει ακόμα το SunMoment; Εγκατάστησε πρώτα εκεί την εφαρμογή. Ο κωδικός λειτουργεί μόνο για 10 λεπτά.";
+  @override
   String iKwpSamen(String totaal, String wp) =>
       "Συνολικά περίπου $totaal\u00A0kWp ($wp ανά πάνελ)";
   @override
@@ -8667,6 +8889,9 @@ class StringsEl extends Strings {
   @override
   String get lVoorDeZon =>
       "Πριν από τις ώρες με ήλιο, ώστε ο ήλιος να μείνει για το στεγνωτήριο.";
+  @override
+  String get bwZonEnPrijs =>
+      "Επιλέχθηκε με βάση τον ήλιο και την τιμή του ρεύματος.";
   @override
   String get sJaarBedragFout =>
       "Γράψε ένα ποσό ανά έτος, με κόμμα ή τελεία.";
@@ -8838,6 +9063,56 @@ class StringsEl extends Strings {
   String get nachtKanNiet =>
       'Αυτό δεν μπορεί να είναι σωστό. Έλεγξε ξανά τις ενδείξεις και τις ώρες.';
   @override
+  String aiStapGevolg(String echt, String best) =>
+      "Γι’ αυτό ξεκινά γύρω στις $echt και όχι την καλύτερη στιγμή, γύρω στις $best.";
+  @override
+  String aiStapPrecies(String tijd) =>
+      "Αν ρυθμίσεις τον χρονοδιακόπτη στις $tijd, ξεκινά την καλύτερη στιγμή.";
+  @override
+  String aiMorgenAan(String tijd) =>
+      'Άναψέ το αύριο στις $tijd.';
+  @override
+  String aiStilSamen(String namen, String van, String tot,
+          {required bool isToday}) =>
+      '${isToday ? 'Σήμερα δεν υπάρχει κατάλληλη ώρα για: $namen.' : 'Αύριο δεν υπάρχει κατάλληλη ώρα για: $namen.'} Δεν θέλεις να προγραμματίζεται τίποτα από τις $van έως τις $tot.';
+  @override
+  String aiAccuRijDag(String name, String tijd, {required bool isToday}) =>
+      isToday ? "$name: σήμερα από την μπαταρία σου, από τις $tijd" : "$name: αύριο από την μπαταρία σου, από τις $tijd";
+  @override
   String liveOverGenoeg(String kw, String namen) =>
       "Τώρα περισσεύουν $kw\u00A0kW, αρκετά για: $namen.";
+  @override
+  String prijsVerwachtingOud(String tijd) =>
+      "Οι τιμές ανά ώρα εδώ είναι πρόβλεψη (τελευταία ενημέρωση: $tijd). Δεν υπάρχει νεότερη τώρα, οπότε οι τιμές μπορεί να διαφέρουν.";
+  @override
+  String backupLogBestand(String bestand) =>
+      "Λείπουν παλαιότερες εγγραφές; Τότε διάλεξε «$bestand». Είναι από πριν χαλάσει το ημερολόγιο.";
+  @override
+  String get logBeschadigd =>
+      "Ένα μέρος του ημερολογίου σου ήταν κατεστραμμένο και δεν μπορούσε να διαβαστεί. Γι’ αυτό μπορεί να λείπουν εδώ παλαιότερες εγγραφές. Από εδώ και πέρα η εφαρμογή συνεχίζει να μετρά κανονικά.";
+  @override
+  String get opbrengstTitelDag =>
+      "Γράψε την παραγωγή των πάνελ σου";
+  @override
+  String get opbrengstVraagDag =>
+      "Πόσες kWh δείχνει η εφαρμογή του μετατροπέα σου για αυτή τη μέρα;";
+  @override
+  String opbrengstKlopt(String verwacht, String knop) =>
+      "Η εφαρμογή περίμενε εκείνη τη μέρα $verwacht. Είναι μεγάλη διαφορά. Είναι σωστά ο αριθμός και η μέρα; Τότε πάτησε άλλη μία φορά «$knop».";
+  @override
+  String antwoordFactor(int pct, String vraag, {required bool lager}) => lager
+      ? "Η εφαρμογή περιμένει τώρα ${percent(pct)} λιγότερο. Αυτό οφείλεται στις απαντήσεις σου στο «$vraag»."
+      : "Η εφαρμογή περιμένει τώρα ${percent(pct)} περισσότερο. Αυτό οφείλεται στις απαντήσεις σου στο «$vraag».";
+  @override
+  String get tipLijnLijst =>
+      "Μια ζεστή, ηλιόλουστη μέρα άπλωσε τα ρούχα έξω αντί για το στεγνωτήριο.";
+  @override
+  String grafiekVerwachtGemeten(String kwh) =>
+      "Τις ώρες που μετρήθηκαν, η εφαρμογή περίμενε $kwh ήλιο.";
+  @override
+  String csvBereik(int dagen) =>
+      "Το αρχείο περιέχει τους κύκλους σου των τελευταίων $dagen ημερών.";
+  @override
+  String bespaardBekend(String bedrag) =>
+      "Εξοικονόμηση στους κύκλους με γνωστή τιμή: $bedrag.";
 }

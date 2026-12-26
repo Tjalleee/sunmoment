@@ -20,12 +20,14 @@ import '../../core/pv_model.dart';
 import '../../core/pv_system.dart';
 import '../../core/price_advice.dart';
 import '../../core/tariff.dart' show withSpecialWindow;
+import '../../core/week_ahead.dart' show WeekOutlook;
 import '../../data/access.dart';
 import '../../data/clock_style_store.dart';
 import '../../data/brightsky.dart';
 import '../../data/day_prices.dart';
 import '../../data/dk_grid_store.dart';
 import '../../data/forecast_fetch.dart';
+import '../../data/hour_prices.dart';
 import '../../data/plan_anchor_store.dart';
 import '../../data/profiles.dart';
 import '../../data/rule_revocations.dart';
@@ -212,6 +214,7 @@ Future<void> _runMorningPipeline(
     try {
       if (await pipelineSettingsStored()) {
         await Notifications.cancelAllMessages();
+        await dropWidgetPlan();
       }
     } catch (e) {
       await logError('settings.unreadable', e, typeOnly: true);
@@ -329,6 +332,10 @@ Future<void> _runMorningPipeline(
   // Whether the forecast is new (not the cache after a failed fetch).
   var fresh = false;
   var freshForYield = false;
+  // A normal day instead of a forecast: good for a plan on the price, never
+  // for anything about the roof's own sun.
+  var typical = false;
+  List<List<PriceHour>>? readPrices;
   try {
     // Shared with Today: one fetch when both ask (data/forecast_fetch).
     // In the background the whole fetch (v2 and, when that pack is no
@@ -362,9 +369,23 @@ Future<void> _runMorningPipeline(
     // A home without panels plans on prices only: the weather is not
     // needed, so a missing or old forecast must not stop the run. The
     // typical day stands in (as Today does), with no fixed run time.
-    final pricesOnly = !settings.hasPanels && settings.offGrid == null;
+    // Also panels where exporting pays more ([Settings.planOnPriceOnly]),
+    // while the prices are known.
+    var pricesOnly = !settings.hasPanels && settings.offGrid == null;
     final otherPlace = cache != null &&
         (cache.lat != settings.lat || cache.lon != settings.lon);
+    if (settings.planOnPriceOnly &&
+        (cache == null || otherPlace || !cache.isUsable)) {
+      if (settings.dynamicContract) {
+        final d = placeNow();
+        readPrices = await rankedPrices(
+            settings, DateTime(d.year, d.month, d.day),
+            timeout: clock?.left(timeout) ?? timeout);
+        pricesOnly = readPrices.first.isNotEmpty;
+      } else {
+        pricesOnly = settings.tariffSchedule != null;
+      }
+    }
     if (cache == null && !pricesOnly) {
       // 11.19.1: no forecast yet: one more run once there is a network.
       await catchUpWhenOnline();
@@ -405,6 +426,9 @@ Future<void> _runMorningPipeline(
         await catchUpWhenOnline();
         return;
       }
+      typical = true;
+      // The forecast is still wanted for the roof's own figures.
+      if (settings.hasPanels) await catchUpWhenOnline();
       final from = placeNow();
       steps = typicalDaySteps(settings.lat, settings.lon,
           placeDateUtc(from.year, from.month, from.day));
@@ -434,16 +458,28 @@ Future<void> _runMorningPipeline(
   } catch (e) {
     await logError('bg.yieldFactor', e, typeOnly: true);
   }
-  final byDay = groupByLocalDay(steps);
+  // With panels no weather at all rather than a normal day's: neither the
+  // widget's sky nor a battery line may come from it.
+  final byDay = typical && settings.hasPanels
+      ? const <DateTime, List<WeatherStep>>{}
+      : groupByLocalDay(steps);
   // Ronde 6, groep AC (V13): the window and starts advised before, so the
   // messages and the widget keep them unless this forecast makes others
   // clearly better (data/plan_anchor_store.dart).
   await PlanAnchorStore.load();
+  // The hourly prices this phone has, until the new ones are in below.
+  if (readPrices == null) {
+    await loadKnownHourPrices(settings);
+  } else {
+    setKnownHourPrices(
+        settings, DateTime(now.year, now.month, now.day), readPrices);
+  }
   // Ronde 5, groep V (V3): with the day the forecast was made, so an old
   // one says "nog onzeker" for tomorrow too, as Today does.
-  final week =
-      buildWeekOutlook(settings, byDay, DateTime(now.year, now.month, now.day))
-          .madeOn(dateOf(fetchedLocal), DateTime(now.year, now.month, now.day));
+  WeekOutlook weekNow() => buildWeekOutlook(
+          settings, byDay, DateTime(now.year, now.month, now.day))
+      .madeOn(dateOf(fetchedLocal), DateTime(now.year, now.month, now.day));
+  var week = weekNow();
 
   // Another house in use since the start: its own run follows.
   if (!await sameHouse()) return;
@@ -452,8 +488,10 @@ Future<void> _runMorningPipeline(
   try {
     // A forecast from the cache of an earlier day is not what the app
     // expected today: it neither sets nor fixes today's figures.
-    await recordExpectedYield(settings, byDay, now,
-        fresh: freshForYield || isoDay(fetchedLocal) == isoDay(now));
+    if (!typical) {
+      await recordExpectedYield(settings, byDay, now,
+          fresh: freshForYield || isoDay(fetchedLocal) == isoDay(now));
+    }
   } catch (e) {
     await logError('keep.yield', e, typeOnly: true);
   }
@@ -486,8 +524,13 @@ Future<void> _runMorningPipeline(
     return;
   }
   final today = DateTime(now.year, now.month, now.day);
-  final prices = await rankedPrices(settings, today,
-      timeout: clock?.left(timeout) ?? timeout);
+  final prices = readPrices ??
+      await rankedPrices(settings, today,
+          timeout: clock?.left(timeout) ?? timeout);
+  // The messages and the widget plan with the prices Today has.
+  final pricesBefore = knownHourPrices;
+  setKnownHourPrices(settings, today, prices);
+  if (!identical(knownHourPrices, pricesBefore)) week = weekNow();
   // A day on which the app could help is noted for the trial
   // (Access.markUsableDay), also when the app is not opened: with the
   // hourly prices too, as Today counts it.
@@ -507,7 +550,9 @@ Future<void> _runMorningPipeline(
       await markUsableIfHelped(access,
         day: today,
         sunPlan: () =>
-            settings.hasPanels ? planFor(settings, byDay, today) : null,
+            settings.hasPanels && !typical
+                ? planFor(settings, byDay, today)
+                : null,
         schedule: settings.tariffSchedule,
         prices: prices.first);
     }
@@ -556,7 +601,7 @@ Future<void> _runMorningPipeline(
   // Ronde 6, groep AC (V13): keep what the messages and the widget now
   // advise for today and tomorrow (never with a typical day: that is no
   // forecast).
-  if (settings.hasPanels) {
+  if (settings.hasPanels && !typical) {
     final kept = [
       for (var i = 0; i < PlanAnchorStore.maxDays; i++)
         planDay(settings, byDay,

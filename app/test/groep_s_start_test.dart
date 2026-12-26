@@ -99,7 +99,8 @@ void main() {
     await _settle(t, 2);
     await _next(t);
     expect(_done, isNull);
-    expect(find.text(S.kiesEerstPlaats), findsOneWidget);
+    // Towns starting with those letters are in the list: tap one.
+    expect(find.text(S.kiesPlaatsUitLijst), findsOneWidget);
     // One town left: that is the one.
     await t.enterText(find.byType(TextField).first, 'Roermond');
     await _settle(t, 2);

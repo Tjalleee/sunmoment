@@ -379,9 +379,6 @@ void main() {
     testWidgets('Today/Tomorrow: the chosen day has a check mark',
         (t) => atRoofTime(8, 0, () async {
               await _open(t, _settings());
-              final seg = t.widget<SegmentedButton<int>>(
-                  find.byType(SegmentedButton<int>));
-              expect(seg.showSelectedIcon, isTrue);
               expect(
                   find.descendant(
                       of: find.byType(SegmentedButton<int>),

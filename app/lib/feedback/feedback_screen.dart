@@ -268,8 +268,9 @@ class _FeedbackScreenState extends State<FeedbackScreen> {
                 NotificationCheckCard(
                   diagnostics: d,
                   failed: snap.hasError,
-                  onRecheck: () =>
-                      setState(() => _diagnostics = _collect()),
+                  onRecheck: () => setState(() {
+                    _diagnostics = _collect();
+                  }),
                 ),
               ],
               const SizedBox(height: 12),
@@ -419,6 +420,11 @@ class NotificationCheckCard extends StatelessWidget {
   /// live settings can do that; without it the pause has no button.
   final VoidCallback? onResume;
 
+  /// Opens Settings at the messages, or at "SunMoment volledig". As
+  /// [onResume]: only a screen with the live settings can.
+  final VoidCallback? onOpenMessages;
+  final VoidCallback? onOpenFull;
+
   /// GROUP-Y (angle 242): the check itself failed (the phone's facts
   /// could not be read): one calm sentence instead of a bar that runs
   /// for ever; "Opnieuw proberen" stands next to the title.
@@ -433,6 +439,8 @@ class NotificationCheckCard extends StatelessWidget {
       this.diagnostics,
       this.onRecheck,
       this.onResume,
+      this.onOpenMessages,
+      this.onOpenFull,
       this.failed = false,
       this.showAllChecks = false});
 
@@ -459,6 +467,10 @@ class NotificationCheckCard extends StatelessWidget {
           S.fixBatterij,
           () => SystemChannel.openBatterySettings()
         ),
+      NotificationFix.messages =>
+        onOpenMessages == null ? null : (S.instellingen, onOpenMessages!),
+      NotificationFix.full =>
+        onOpenFull == null ? null : (S.volledigTitel, onOpenFull!),
       null => null,
     };
     final makerUrl = problem?.battery == true && d != null

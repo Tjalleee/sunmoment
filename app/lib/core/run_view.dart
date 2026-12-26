@@ -1,6 +1,6 @@
 import 'day_plan.dart';
 import 'place_clock.dart';
-import 'quiet_hours.dart' show kAwakeFromHour;
+import 'quiet_hours.dart' show kAwakeFromHour, kAwakeUntilHour;
 
 /// One run as every channel shows it: the card on Today, the shared text,
 /// the morning and evening messages and the widget. One source, so the
@@ -136,11 +136,77 @@ DateTime _shownStart(PlannedRun run, TimerInstruction instr,
 /// late runs heated at once). The others keep their end time.
 List<RunView> runViews(DayPlan plan, DateTime nowUtc,
     {Map<String, DateTime?> started = const {}}) {
-  final lates = staggeredRuns(plan, nowUtc, started: started);
+  final lates = _dryerByHand(
+      staggeredRuns(plan, nowUtc, started: started), nowUtc, started);
   final views = [for (final late in lates) runView(late, nowUtc)];
   final i = lateEndTimeStartNow(views, nowUtc, started: started);
-  if (i != null) views[i] = runView(lates[i], nowUtc, endTimeStartNow: true);
+  // On the price a run that starts now, not late: its end time gives the
+  // same start to the minutes, as the rows on Today say.
+  if (i != null &&
+      !(plan.onPrice && !lates[i].run.startUtc.isBefore(nowUtc))) {
+    views[i] = runView(lates[i], nowUtc, endTimeStartNow: true);
+  }
   return views;
+}
+
+/// Whether the dryer's run starting at [dryerStartUtc] waits at [nowUtc] for
+/// the wash that starts at [washStartUtc] and takes [washLength]: the
+/// laundry is not in the dryer yet, so its timer cannot be set. Nothing to
+/// wait for without a known wash, or with one planned after the dryer.
+bool dryerWaitsForWash(
+        {required DateTime dryerStartUtc,
+        required DateTime? washStartUtc,
+        required Duration washLength,
+        required DateTime nowUtc}) =>
+    washStartUtc != null &&
+    !dryerStartUtc.isBefore(washStartUtc) &&
+    washStartUtc.add(washLength).isAfter(nowUtc);
+
+/// [lates] with the dryer as a run started by hand for as long as its wash
+/// is not done: "Start om 14:30" (with a reminder), in every channel.
+/// Before, the screen and the messages asked in the morning to set the
+/// timer of an empty dryer, sometimes as the first thing to do.
+List<LateRun> _dryerByHand(
+    List<LateRun> lates, DateTime nowUtc, Map<String, DateTime?> started) {
+  final i = lates.indexWhere((l) => l.run.appliance.id == Appliance.dryer.id);
+  final wash = lates
+      .where((l) => l.run.appliance.id == Appliance.washer.id)
+      .firstOrNull;
+  if (i < 0 || wash == null) return lates;
+  final marked = started.containsKey(wash.run.appliance.id);
+  if (wash.over && !marked) return lates;
+  final dry = lates[i];
+  if (dry.over ||
+      dry.run.appliance.timerKind == TimerKind.none ||
+      started.containsKey(dry.run.appliance.id) ||
+      !dry.run.startUtc.isAfter(nowUtc)) {
+    return lates;
+  }
+  // Not marked and late: it is still "start now", so it ends after now.
+  final washStart = marked
+      ? started[wash.run.appliance.id]
+      : wash.run.startUtc.isAfter(nowUtc)
+          ? wash.run.startUtc
+          : nowUtc;
+  if (!dryerWaitsForWash(
+      dryerStartUtc: dry.run.startUtc,
+      washStartUtc: washStart,
+      washLength: wash.run.appliance.programDuration,
+      nowUtc: nowUtc)) {
+    return lates;
+  }
+  return [
+    for (final (n, l) in lates.indexed)
+      n != i
+          ? l
+          : LateRun(
+              PlannedRun(
+                  appliance:
+                      dry.run.appliance.copyWith(timerKind: TimerKind.none),
+                  startUtc: dry.run.startUtc,
+                  room: dry.run.room),
+              over: false),
+  ];
 }
 
 /// Ronde 8 (AK17): the index in [views] of the one late end-time run that
@@ -189,6 +255,18 @@ DateTime wakeSettableFrom(DateTime settableFromUtc, DateTime startUtc) {
   return wake.isAfter(startUtc) ? settableFromUtc : wake;
 }
 
+/// A run beyond the timer's reach that starts as people get up tomorrow: by
+/// the time anyone can set the timer ([wakeSettableFrom]) it is time to
+/// start, so it is switched on by hand. "Set the timer tomorrow morning"
+/// with a reminder at the start itself left nothing to set.
+bool handStartInMorning(
+    DateTime settableFromUtc, DateTime startUtc, DateTime nowUtc) {
+  final wake = wakeSettableFrom(settableFromUtc, startUtc);
+  return wake != settableFromUtc &&
+      !sameDate(placeFields(wake), placeFields(nowUtc)) &&
+      startUtc.difference(wake) <= kStartNowEarly;
+}
+
 /// "Set the timer from …" for a run beyond the timer's reach, seen at
 /// [nowUtc]: the clock time on the town's clock, with whether that is
 /// another day than now. A time before 07:00 on another day is true but
@@ -218,3 +296,41 @@ bool asksTapNow(RunView v) =>
     !v.over &&
     !v.instr.beyondTimerRange &&
     (v.instr.startNow || v.instr.kind != TimerKind.none);
+
+/// A timer that goes in steps and misses the planned start by half an hour
+/// or more: the planned start [bestUtc], the start it gives now [realUtc],
+/// and the first later moment today ([setAtUtc]) at which a setting does
+/// give the planned start; null when there is none while people are up.
+typedef TimerStepShift = ({
+  DateTime bestUtc,
+  DateTime realUtc,
+  DateTime? setAtUtc
+});
+
+/// The [TimerStepShift] of [v] at [nowUtc], or null when its timer gives
+/// the planned start (nearly), or there is nothing to set.
+TimerStepShift? timerStepShift(RunView v, DateTime nowUtc) {
+  final a = v.run.appliance;
+  if (v.over ||
+      v.instr.startNow ||
+      v.instr.beyondTimerRange ||
+      v.instr.delay == null ||
+      !v.run.startUtc.isAfter(nowUtc)) {
+    return null;
+  }
+  final best = v.run.startUtc, real = v.shownStartUtc;
+  if (real.difference(best).abs() < const Duration(minutes: 30)) return null;
+  final ready = v.instr.kind == TimerKind.readyIn;
+  final target = ready ? v.run.endUtc : best;
+  final step = a.timerStep;
+  final delay = step * (target.difference(nowUtc).inMinutes ~/ step.inMinutes);
+  final at = target.subtract(delay);
+  final wall = placeFields(at);
+  final fits = delay > Duration.zero &&
+      (!ready || delay >= a.programDuration) &&
+      at.isAfter(nowUtc.add(const Duration(minutes: 5))) &&
+      sameDate(wall, placeFields(nowUtc)) &&
+      wall.hour >= kAwakeFromHour &&
+      wall.hour < kAwakeUntilHour;
+  return (bestUtc: best, realUtc: real, setAtUtc: fits ? at : null);
+}

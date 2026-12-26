@@ -75,6 +75,11 @@ class MainActivity : FlutterActivity() {
 
     private fun takeAction(intent: Intent?) {
         val action = intent?.getStringExtra(ShortcutSync.EXTRA) ?: return
+        // Opened again from the list of recent apps after Back: Android then
+        // gives the task's first intent once more, with its extras. The tap
+        // it was is long done: no second share sheet, no run logged again
+        // (the notification plugin looks at the same flag).
+        if (intent.flags and Intent.FLAG_ACTIVITY_LAUNCHED_FROM_HISTORY != 0) return
         // Logic cycle 2, round 7: only the app's own shortcuts (they carry
         // this install's secret); another app opening this exported
         // activity with the extra only opens the app.

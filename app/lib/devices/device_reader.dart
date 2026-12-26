@@ -67,6 +67,13 @@ import 'readers/sunstrong_pvs.dart';
 import 'readers/fox_ess_cloud.dart';
 import 'readers/senec_connect.dart';
 import 'readers/victron_vrm.dart';
+import 'readers/iometer.dart';
+import 'readers/stromleser.dart';
+import 'readers/p1_http.dart';
+import 'readers/cozify_han.dart';
+import 'readers/go_e_controller.dart';
+import 'readers/open_evse.dart';
+import 'readers/smart_evse.dart';
 import 'device_secrets.dart';
 import 'lan_tls.dart';
 import 'secret_reader.dart';
@@ -159,7 +166,8 @@ DeviceReader? readerFor(DeviceConfig d) => switch (d.protocol) {
                   : d.label == 'KOSTAL'
                       ? const [kKostalUnit]
                       : const [1, kSmaSunSpecUnit],
-          brand: d.label.isEmpty || d.label == 'SunSpec' ? null : d.label),
+          brand: d.label.isEmpty || d.label == 'SunSpec' ? null : d.label,
+          flip: d.flipSign),
       DeviceProtocol.victronModbus =>
         VictronModbusReader(d.host, port: d.port, unit: d.unitId),
       DeviceProtocol.zendureLocal => ZendureLocalReader(d.host, port: d.port),
@@ -361,6 +369,41 @@ DeviceReader? readerFor(DeviceConfig d) => switch (d.protocol) {
           }),
       // KOPPEL-CLOUD (21 December 2026): the maker's own server with the
       // user's own key (devices/cloud_http.dart); never the home network.
+      DeviceProtocol.iometer =>
+        IometerReader(d.host, port: d.port),
+      DeviceProtocol.stromleser =>
+        StromleserReader(d.host, port: d.port),
+      DeviceProtocol.smartstuffP1 =>
+        SecretDeviceReader(
+          source: 'Smartstuff',
+          secretKey: d.secretKey,
+          required: false,
+          build: (k) {
+            final l = deviceLoginFromSecret(k);
+            return P1HttpReader(d.host,
+                path: kSmartstuffPath,
+                source: 'Smartstuff',
+                port: d.port, user: l?.user, password: l?.password);
+          }),
+      DeviceProtocol.dsmrLogger =>
+        P1HttpReader(d.host,
+          path: kDsmrLoggerPath, source: 'DSMR-logger', port: d.port),
+      DeviceProtocol.cozifyHan =>
+        CozifyHanReader(d.host, port: d.port),
+      DeviceProtocol.goEController =>
+        GoEControllerReader(d.host, port: d.port, flip: d.flipSign),
+      DeviceProtocol.openEvse =>
+        SecretDeviceReader(
+          source: 'OpenEVSE',
+          secretKey: d.secretKey,
+          required: false,
+          build: (k) {
+            final l = deviceLoginFromSecret(k);
+            return OpenEvseReader(d.host,
+                port: d.port, user: l?.user, password: l?.password);
+          }),
+      DeviceProtocol.smartEvse =>
+        SmartEvseReader(d.host, port: d.port),
       DeviceProtocol.foxEssCloud => SecretDeviceReader(
           source: 'Fox ESS',
           secretKey: d.secretKey,

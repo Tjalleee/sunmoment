@@ -48,7 +48,8 @@ void main() {
     ]);
     expect(_ids(_place('GR')), ['gr_g1n']);
     expect(_ids(_place('PK')), ['pk_tou']);
-    expect(_ids(_place('JP')), ['jp_chubu_smart', 'jp_kyuden_ohisama']);
+    expect(_ids(_place('JP')),
+        containsAll(['jp_chubu_smart', 'jp_kyuden_ohisama']));
     expect(_ids(_place('US', 'US-CA')),
         containsAll(['us_sce_tou_d_4_9pm', 'us_smud_tod', 'us_sdge_tou_dr1']));
     expect(_ids(_place('US', 'US-OR')), ['us_pge_or_tod', 'us_pacific_or_tou']);

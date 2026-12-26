@@ -5,6 +5,7 @@ import '../data/settings.dart';
 import '../data/settings_registry.dart';
 import '../l10n/strings.dart';
 import 'app_icon.dart';
+import 'settings/car_boiler_group.dart' show carBoilerTitle;
 
 /// The group in Settings where the setting under the key [field] of
 /// `settings_v1` lives, as its name in the app; null when it is no
@@ -18,20 +19,27 @@ import 'app_icon.dart';
 String? resetGroupName(String field, {Settings? settings}) =>
     switch (settingsKeyInfo[field]?.group ?? ResetGroup.none) {
       ResetGroup.place => S.grpPlaats,
-      ResetGroup.roof => S.grpDak,
+      // Without panels the group is called "Zonnepanelen: geen".
+      ResetGroup.roof => settings?.hasPanels ?? true
+          ? S.grpDak
+          : S.zonnepanelenGeen,
       ResetGroup.offGrid => S.ogTitel,
-      ResetGroup.price => S.stroomEnPrijs,
+      // Off-grid there are no prices.
+      ResetGroup.price =>
+        settings?.offGrid != null ? null : S.stroomEnPrijs,
       ResetGroup.appliances => S.grpApparaten,
       // Review 5, §7 (r5-f): who is home, the pause, the quiet hours.
       ResetGroup.home => S.grpThuisWeg,
-      ResetGroup.carBoiler => switch (settings) {
-          final s? when s.hasPanels && s.offGrid == null =>
-            S.autoBoilerWarmtepompTitel,
-          final s? => S.autoBoilerTitel(car: true, boiler: s.hasPanels),
-          null => S.autoBoilerTitel(car: true, boiler: true),
-        },
       // r5-a (review 5, §6.3): the heat pump moved to the car and boiler.
-      ResetGroup.heatPump => S.autoBoilerWarmtepompTitel,
+      ResetGroup.carBoiler || ResetGroup.heatPump => switch (settings) {
+          // Off-grid there is no car and boiler group.
+          final s? when s.offGrid != null => null,
+          // The title as Settings shows it for this home.
+          final s? => carBoilerTitle(s),
+          null => settingsKeyInfo[field]?.group == ResetGroup.heatPump
+              ? S.autoBoilerWarmtepompTitel
+              : S.autoBoilerTitel(car: true, boiler: true),
+        },
       ResetGroup.messages => S.meldingen,
       ResetGroup.language => S.taalEnWeergave,
       ResetGroup.none => null,
@@ -58,7 +66,8 @@ String? resetGroupPath(String field, {Settings? settings}) {
 /// → Apparaten → Auto, boiler en warmtepomp"), with the group's title as
 /// Settings shows it for [settings]: for texts that say "change it".
 String carSettingsPath([Settings? settings]) => settingsPath(
-    S.instellingen, resetGroupPath('evMaxAmps', settings: settings)!);
+    S.instellingen,
+    resetGroupPath('evMaxAmps', settings: settings) ?? S.grpApparaten);
 
 /// "A → B" (Arabic and Hebrew: "A ← B"), as the texts write a path.
 String settingsPath(String main, String part) =>

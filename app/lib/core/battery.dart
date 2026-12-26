@@ -1060,6 +1060,7 @@ BatteryDay simulateBatteryDay(
   BatteryStart? midnightFrom,
   DateTime? nowUtc,
   bool levelMeasured = false,
+  DateTime? homeFromUtc,
 }) {
   final first =
       _simulate(b, d, startKwh, level: level, loads: loads, house: house);
@@ -1082,16 +1083,57 @@ BatteryDay simulateBatteryDay(
       final fromNow = _upToSlot(nowUtc, day);
       if (fromNow.isAfter(next)) next = fromNow;
     }
-    for (final id in batteryCandidates(d.plan)) {
+    // The washing machine first, then the dryer: wet laundry waits at most
+    // [kMaxWetLaundryWait].
+    int rank(String id) => switch (id) {
+          'wasmachine' => 0,
+          'wasdroger' => 1,
+          _ => 2,
+        };
+    final ids = batteryCandidates(d.plan);
+    final order = [
+      for (var k = 0; k < 3; k++)
+        for (final id in ids)
+          if (rank(id) == k) id,
+    ];
+    for (final id in order) {
       final a = appliances[id];
       if (a == null) continue;
       final kwh = planRunKwh(a);
-      if (!(kwh > 0) || next.isAfter(latest)) continue;
-      final run =
-          PlannedRun(appliance: a, startUtc: next, fromBattery: true);
+      if (!(kwh > 0)) continue;
+      var at = next;
+      // Started by hand, or only with someone at home: from the homecoming.
+      if (homeFromUtc != null &&
+          (a.needsSomeoneHome || a.timerKind == TimerKind.none) &&
+          homeFromUtc.isAfter(at)) {
+        at = _upToSlot(homeFromUtc, day);
+      }
+      RunRoom? room;
+      if (a.id == Appliance.dryer.id) {
+        final wash = [...d.plan.runs, ...runs]
+            .where((r) => r.appliance.id == Appliance.washer.id)
+            .firstOrNull;
+        if (wash == null) {
+          // No wash today, though it was asked for: nothing to dry.
+          if (ids.contains(Appliance.washer.id)) continue;
+        } else {
+          final ready = washerDoneAt(wash);
+          if (ready.isAfter(at)) at = ready;
+          if (at.isAfter(ready.add(kMaxWetLaundryWait))) continue;
+          room = (fromUtc: at, untilUtc: at, notBeforeUtc: ready);
+        }
+      }
+      if (at.isAfter(latest)) continue;
+      final run = PlannedRun(
+          appliance: a, startUtc: at, fromBattery: true, room: room);
       // Not in them: this appliance gets no run "uit je batterij" (a
-      // shorter one after it may still fit before them).
-      if (quiet != null && quiet.touches(run.startUtc, run.endUtc)) continue;
+      // shorter one after it may still fit before them). Its timer's step
+      // and its own end time count, as in the sun.
+      if (runTouchesQuiet(quiet, a, at) ||
+          runTouchesQuiet(d.plan.quiet, a, at) ||
+          pastReadyBy(a, at)) {
+        continue;
+      }
       // P057-0 (honderd perspectieven): a run that needs someone awake
       // (the dryer) ends by 22:00 on the town's clock, as in the price
       // plan ([kAwakeUntilHour]) and the FAQ ("tussen 07:00 en 22:00").
@@ -1285,7 +1327,17 @@ BatteryDayInput? _movedAfterFull(BatteryDayInput d, BatteryDay est) {
   if (shift <= Duration.zero) return null;
   final runs = [
     for (final r in plan.runs)
-      PlannedRun(appliance: r.appliance, startUtc: r.startUtc.add(shift)),
+      () {
+        final at = r.startUtc.add(shift);
+        final wet = r.room?.notBeforeUtc;
+        // The dryer still waits for its laundry, moved by the same time.
+        return PlannedRun(
+            appliance: r.appliance,
+            startUtc: at,
+            room: wet == null
+                ? null
+                : (fromUtc: at, untilUtc: at, notBeforeUtc: wet.add(shift)));
+      }(),
   ];
   if (runs.any((r) => r.endUtc.isAfter(doneBy))) return null;
   // A-15 (kReadyBy): never past an appliance's own end time.
@@ -1355,6 +1407,7 @@ List<BatteryDay?> planHomeBattery(
   QuietHours? quiet,
   DateTime? nowUtc,
   bool levelMeasured = false,
+  DateTime? Function(BatteryDayInput day)? homeFromOf,
 }) {
   final out = <BatteryDay?>[];
   if (days.isEmpty) return out;
@@ -1441,6 +1494,7 @@ List<BatteryDay?> planHomeBattery(
         quiet: quiet,
         midnightFrom: i == 0 ? midnightFrom : null,
         nowUtc: nowOn(d),
+        homeFromUtc: homeFromOf?.call(d),
         levelMeasured: i == 0 && levelMeasured);
     // R3-B (review 6, §6.5): on a day the battery fills, the best moment
     // is after it is full. The plan's runs move there when that saves
@@ -1457,6 +1511,7 @@ List<BatteryDay?> planHomeBattery(
           quiet: quiet,
           midnightFrom: i == 0 ? midnightFrom : null,
           nowUtc: nowOn(moved),
+          homeFromUtc: homeFromOf?.call(moved),
           levelMeasured: i == 0 && levelMeasured);
       if (_planSaved(m, moved.plan) >=
           _planSaved(day, d.plan) + kBatteryMoveMinKwh) {

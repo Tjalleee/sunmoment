@@ -5,7 +5,7 @@ import 'battery.dart';
 import 'day_plan.dart';
 import 'place_clock.dart';
 import 'pv_system.dart';
-import 'sun_gain.dart' show kWasherRunKwh;
+import 'sun_gain.dart' show kWasherRunKwh, planRunKwh, sunShareAfter;
 import 'week_ahead.dart';
 
 /// Off-grid mode (internal notes): no grid connection,
@@ -727,12 +727,17 @@ enum OffGridSkip { battery, inverter }
 /// are tried in the planner's priority ([planPriority], u2plan D18) and
 /// kept in time order; a run stays only when no day from then on sinks
 /// lower than without it, or below the reserve.
+///
+/// [replan] makes a day's plan without some appliances (their ids): when a
+/// run drops out, the others move up to the sunnier moment it leaves, if the
+/// battery and the inverter allow that too.
 ({List<DayPlan> plans, OffGridOutlook outlook}) planOffGrid(
   OffGrid og,
   List<BudgetInput> inputs,
   List<DayPlan> plans, {
   required DateTime nowUtc,
   required double Function(Appliance) kwhOf,
+  DayPlan Function(int i, Set<String> without)? replan,
 }) {
   final ctx = _Ctx.of(og, inputs, nowUtc);
   final loads = [
@@ -756,7 +761,8 @@ enum OffGridSkip { battery, inverter }
       continue;
     }
     final before = ctx.simulate(loads);
-    final keep = <PlannedRun>[];
+    final empty = List.of(loads[i]);
+    var keep = <PlannedRun>[];
     final skips = <String, OffGridSkip>{};
     // u2plan (D18): tried in the planner's own priority ([planPriority]),
     // not in time order: a zonwekker puts the washing last on purpose,
@@ -766,22 +772,15 @@ enum OffGridSkip { battery, inverter }
         .indexOf(a.appliance)
         .compareTo(order.indexOf(b.appliance)));
     for (final r in byPriority) {
-      final cap = og.inverterW;
-      if (cap != null) {
-        // Its heavy part together with the fixed use and the heavy parts
-        // of kept runs at the same time.
-        var w = baseW + r.appliance.peakKw * 1000;
-        final rEnd = r.startUtc.add(r.appliance.peakDuration);
-        for (final k in keep) {
-          final kEnd = k.startUtc.add(k.appliance.peakDuration);
-          if (k.startUtc.isBefore(rEnd) && r.startUtc.isBefore(kEnd)) {
-            w += k.appliance.peakKw * 1000;
-          }
-        }
-        if (w > cap) {
-          skips[r.appliance.id] = OffGridSkip.inverter;
-          continue;
-        }
+      if (!_inverterFits(og, baseW, r, keep)) {
+        skips[r.appliance.id] = OffGridSkip.inverter;
+        continue;
+      }
+      // No wash today: nothing to dry, for the same reason.
+      final noWash = skips[Appliance.washer.id];
+      if (r.appliance.id == Appliance.dryer.id && noWash != null) {
+        skips[r.appliance.id] = noWash;
+        continue;
       }
       final trial = [for (final l in loads) List.of(l)];
       _addRuns(trial[i], inputs[i].day, [r], kwhOf,
@@ -794,6 +793,21 @@ enum OffGridSkip { battery, inverter }
       }
     }
     keep.sort((a, b) => a.startUtc.compareTo(b.startUtc));
+    if (replan != null && skips.isNotEmpty && keep.isNotEmpty) {
+      final moved = _movedUp(plan, keep, replan(i, skips.keys.toSet()), nowUtc);
+      if (moved != null) {
+        final trial = [for (final l in loads) List.of(l)];
+        trial[i] = List.of(empty);
+        _addRuns(trial[i], inputs[i].day, moved, kwhOf,
+            fromUtc: ctx.readTodayUtc);
+        if (moved.indexed.every((r) =>
+                _inverterFits(og, baseW, r.$2, moved.take(r.$1))) &&
+            ctx.fits(ctx.simulate(trial), before, i)) {
+          loads[i] = trial[i];
+          keep = moved;
+        }
+      }
+    }
     kept[i] = keep;
     out.add(skips.isEmpty ? plan : _without(plan, keep, skips));
   }
@@ -802,6 +816,48 @@ enum OffGridSkip { battery, inverter }
     outlook: offGridOutlook(og, inputs,
         nowUtc: nowUtc, runs: kept, kwhOf: kwhOf),
   );
+}
+
+/// The heavy part of [r] together with the fixed use ([baseW]) and the
+/// heavy parts of [keep] at the same time stays within the inverter.
+bool _inverterFits(
+    OffGrid og, double baseW, PlannedRun r, Iterable<PlannedRun> keep) {
+  final cap = og.inverterW;
+  if (cap == null) return true;
+  var w = baseW + r.appliance.peakKw * 1000;
+  final rEnd = r.startUtc.add(r.appliance.peakDuration);
+  for (final k in keep) {
+    final kEnd = k.startUtc.add(k.appliance.peakDuration);
+    if (k.startUtc.isBefore(rEnd) && r.startUtc.isBefore(kEnd)) {
+      w += k.appliance.peakKw * 1000;
+    }
+  }
+  return w <= cap;
+}
+
+/// The runs of [without] (the day planned without the dropped appliances)
+/// when they are the runs of [keep] and use more of the day's sun; else
+/// null. A run still ahead never moves to before [nowUtc].
+List<PlannedRun>? _movedUp(DayPlan plan, List<PlannedRun> keep,
+    DayPlan without, DateTime nowUtc) {
+  final sun = plan.gain?.sun;
+  if (sun == null || without.runs.length != keep.length) return null;
+  final old = {for (final r in keep) r.appliance.id: r.startUtc};
+  for (final r in without.runs) {
+    final was = old[r.appliance.id];
+    if (was == null) return null;
+    if (r.startUtc.isBefore(nowUtc) && !r.startUtc.isAtSameMomentAs(was)) {
+      return null;
+    }
+  }
+  final moved = [...without.runs]
+    ..sort((a, b) => a.startUtc.compareTo(b.startUtc));
+  double own(List<PlannedRun> runs) => [
+        for (final (i, r) in runs.indexed)
+          planRunKwh(r.appliance) *
+              sunShareAfter(r.appliance, r.startUtc, sun, runs.take(i))
+      ].fold(0.0, (a, b) => a + b);
+  return own(moved) > own(keep) + 0.05 ? moved : null;
 }
 
 DayPlan _without(
@@ -815,8 +871,13 @@ DayPlan _without(
     maxSurplusKw: plan.maxSurplusKw,
     runs: keep,
     gain: plan.gain,
+    heatingKw: plan.heatingKw,
+    houseDeltaKw: plan.houseDeltaKw,
+    quiet: plan.quiet,
+    readyByLossKwh: plan.readyByLossKwh,
+    powerRoom: plan.powerRoom,
     anchoredRun: anchored != null && ids.contains(anchored.appliance.id)
-        ? anchored
+        ? keep.firstWhere((r) => r.appliance.id == anchored.appliance.id)
         : null,
     skipped: {
       for (final e in skips.entries)

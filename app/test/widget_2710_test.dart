@@ -44,14 +44,28 @@ void main() {
       });
     }
 
-    test('a day without a window counts as little sun', () async {
+    // The widget names the weather as Today's card does: a mixed day on
+    // which a small set gives no window is "wisselend" there too, with the
+    // line of a day without a window under it.
+    test('a mixed day without a window keeps its weather', () async {
       final dark = DayPlan(
           verdict: DayVerdict.wisselend,
           windowStartUtc: null,
           windowEndUtc: null,
           maxSurplusKw: 0,
           runs: const []);
-      expect(widgetDay(dark, day)!.verdict, DayVerdict.weinigZon);
+      final w = widgetDay(dark, day)!;
+      expect(w.verdict, DayVerdict.wisselend);
+      expect(w.titleOnDay, 'Vandaag wisselend zonnig');
+      expect(w.titleBefore, 'Morgen wisselend zonnig');
+      expect(w.line, S.bewaarDeWas);
+      expect(w.window, isNull);
+      SharedPreferences.setMockInitialValues({});
+      await saveWidgetDays(
+          today: w, tomorrow: null, nowLocal: DateTime(2027, 4, 10, 6));
+      final prefs = await SharedPreferences.getInstance();
+      expect(prefs.getString('zn_today_icon'), 'mixed');
+      expect(prefs.getString('zn_today_head_on_day'), w.titleOnDay);
     });
 
     test('a hand-made day without a verdict shows the sun', () async {

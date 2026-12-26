@@ -36,7 +36,7 @@ void main() {
   test('r29: every language says what "same panels" clears', () {
     for (final l in AppLanguage.values) {
       useLanguage(l);
-      expect(S.zelfdePanelenUitleg, isNotEmpty, reason: l.name);
+      expect(S.zelfdePanelenUitleg(batterij: true), isNotEmpty, reason: l.name);
     }
     useLanguage(AppLanguage.nl);
   });

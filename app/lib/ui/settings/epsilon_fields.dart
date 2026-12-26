@@ -48,6 +48,9 @@ class OptionalDateRow extends StatelessWidget {
   final DateTime lastDate;
   final ValueChanged<DateTime?> onChanged;
   final IconData icon;
+
+  /// Another line than the day itself, or null.
+  final String? line;
   const OptionalDateRow(
       {super.key,
       required this.title,
@@ -56,6 +59,7 @@ class OptionalDateRow extends StatelessWidget {
       required this.lastDate,
       required this.onChanged,
       this.empty,
+      this.line,
       this.icon = Icons.event_outlined});
 
   @override
@@ -65,14 +69,16 @@ class OptionalDateRow extends StatelessWidget {
       contentPadding: EdgeInsets.zero,
       leading: AppIcon(icon),
       title: WholeWordsText(title),
-      subtitle: WholeWords(child: Text(v == null ? (empty ?? S.nietIngevuld) : S.datumMetJaar(v))),
+      subtitle: WholeWords(child: Text(v == null
+              ? (empty ?? S.nietIngevuld)
+              : (line ?? S.datumMetJaar(v)))),
       // 14 Dec 2026: empty, the row shows it can be tapped, as the text
       // rows beside it (installer, notes) with their pencil.
       trailing: v == null
           ? const AppIcon(Icons.edit_outlined)
           : IconButton(
               // Names the field: with several dates, which one goes.
-              tooltip: '${S.weghalen}: $title',
+              tooltip: S.veld(S.weghalen, title),
               icon: const AppIcon(Icons.close),
               onPressed: () => onChanged(null),
             ),
@@ -104,10 +110,15 @@ class ContractEndRow extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final today = _today();
+    final end = settings.contractEnd;
     return OptionalDateRow(
       key: const ValueKey('contract_tot'),
       title: S.contractTot,
-      value: settings.contractEnd,
+      value: end,
+      // Over: "runs until" with a day long gone reads as still running.
+      line: end != null && today.isAfter(end)
+          ? S.contractLiepKop(S.datumMetJaar(end))
+          : null,
       empty: S.contractTotUitleg,
       firstDate: DateTime(today.year - 1, 1, 1),
       lastDate: DateTime(today.year + 10, 12, 31),
@@ -122,46 +133,71 @@ class ContractEndRow extends StatelessWidget {
 /// Asks for one line of text ([initial] filled in); null when cancelled,
 /// '' when cleared.
 Future<String?> askTextLine(BuildContext context,
-    {required String title,
-    String? help,
-    String? initial,
-    required int maxLength}) {
-  final ctrl = TextEditingController(text: initial ?? '');
-  return showDialog<String>(
-    context: context,
-    animationStyle: stillDialogStyle(context),
-    builder: (context) => AlertDialog(
-      scrollable: true,
-      title: WholeWords(child: Text(title)),
-      content: Column(
-        mainAxisSize: MainAxisSize.min,
-        crossAxisAlignment: CrossAxisAlignment.start,
-        children: [
-          if (help != null) ...[
-            Text(help),
-            const SizedBox(height: 12),
+        {required String title,
+        String? help,
+        String? initial,
+        required int maxLength}) =>
+    showDialog<String>(
+      context: context,
+      animationStyle: stillDialogStyle(context),
+      builder: (_) => _TextLineDialog(
+          title: title, help: help, initial: initial, maxLength: maxLength),
+    );
+
+/// Holds its own text field, so the field lives until the dialog has faded
+/// out.
+class _TextLineDialog extends StatefulWidget {
+  final String title;
+  final String? help, initial;
+  final int maxLength;
+  const _TextLineDialog(
+      {required this.title, this.help, this.initial, required this.maxLength});
+
+  @override
+  State<_TextLineDialog> createState() => _TextLineDialogState();
+}
+
+class _TextLineDialogState extends State<_TextLineDialog> {
+  late final _ctrl = TextEditingController(text: widget.initial ?? '');
+
+  @override
+  void dispose() {
+    _ctrl.dispose();
+    super.dispose();
+  }
+
+  @override
+  Widget build(BuildContext context) => AlertDialog(
+        scrollable: true,
+        title: WholeWords(child: Text(widget.title)),
+        content: Column(
+          mainAxisSize: MainAxisSize.min,
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            if (widget.help case final help?) ...[
+              Text(help),
+              const SizedBox(height: 12),
+            ],
+            TextField(
+              key: const ValueKey('tekst_regel'),
+              controller: _ctrl,
+              autofocus: true,
+              maxLength: widget.maxLength,
+              textCapitalization: TextCapitalization.sentences,
+              onSubmitted: (v) => Navigator.pop(context, v),
+            ),
           ],
-          TextField(
-            key: const ValueKey('tekst_regel'),
-            controller: ctrl,
-            autofocus: true,
-            maxLength: maxLength,
-            textCapitalization: TextCapitalization.sentences,
-            onSubmitted: (v) => Navigator.pop(context, v),
-          ),
+        ),
+        actions: [
+          TextButton(
+              onPressed: () => Navigator.pop(context),
+              child: Text(S.annuleren)),
+          FilledButton(
+              key: const ValueKey('tekst_regel_opslaan'),
+              onPressed: () => Navigator.pop(context, _ctrl.text),
+              child: Text(S.opslaan)),
         ],
-      ),
-      actions: [
-        TextButton(
-            onPressed: () => Navigator.pop(context),
-            child: Text(S.annuleren)),
-        FilledButton(
-            key: const ValueKey('tekst_regel_opslaan'),
-            onPressed: () => Navigator.pop(context, ctrl.text),
-            child: Text(S.opslaan)),
-      ],
-    ),
-  ).whenComplete(ctrl.dispose);
+      );
 }
 
 /// N16: "Notitie bij de machine": a row per chosen appliance with its

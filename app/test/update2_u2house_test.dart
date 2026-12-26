@@ -375,7 +375,9 @@ void main() {
       housemateSettingsReader = peekHousemateSettings;
     });
 
-    testWidgets('built from the shared place, without the town list',
+    for (final oldNetting in [false, true]) {
+    testWidgets('built from the shared place, without the town list'
+        '${oldNetting ? ', still on an old netting scheme' : ''}',
         (t) async {
       t.view.physicalSize = const Size(400, 1400);
       t.view.devicePixelRatio = 1;
@@ -390,7 +392,17 @@ void main() {
       await t.runAsync(() async {
         await joinHousehold(Household.create().pairingCode);
       });
-      final theirs = _home()..panels = 14;
+      final theirs = (oldNetting
+          ? Settings(
+              country: Country.be,
+              placeRegion: Region.wallonia,
+              placeName: 'Namur',
+              lat: 50.47,
+              lon: 4.87,
+              legacyNetting: true)
+          : _home())
+        ..panels = 14;
+      expect(theirs.legacyNettingOn, oldNetting);
       housemateSettingsReader = () async =>
           (data: sharedDataOf(sharedSettingsOf(theirs)), offline: false);
       await t.pumpWidget(MaterialApp(
@@ -418,8 +430,10 @@ void main() {
       // dialog says so in the last step's one line.
       expect(
           find.textContaining(S.proefEenRegelZon(Access.trialDays)),
-          findsOneWidget);
+          // Its sunniest moment does not stay free: not promised.
+          oldNetting ? findsNothing : findsOneWidget);
     });
+    }
   });
 
   group('phone move: what the file carries', () {

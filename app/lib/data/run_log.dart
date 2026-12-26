@@ -71,9 +71,8 @@ class LogResult {
 ///   and what it saves, or with [shift] into the [ShiftLog] (a household
 ///   on the price plan; "Nu goedkoop" is then cancelled);
 /// * off the widget's run list at once ([markWidgetRunDone]);
-/// * in the app: housemates see a run on the sun at once
-///   ([syncHousehold]; no network, no harm). The runs in the cheap hours
-///   stay on this phone.
+/// * in the app: housemates see the run at once ([syncHousehold]; no
+///   network, no harm), one in the cheap hours too ([ShiftLog.shareable]).
 ///
 /// In the app the widget and the sync do not hold up the screen. In a
 /// background isolate ([RunSource.background]) the widget is waited for
@@ -119,7 +118,7 @@ Future<LogResult> logRun(
     result = LogResult(total: total, cheer: log.justCheered);
   }
   await _markWidget(day, applianceId, source, done: true);
-  if (shift == null && !source.background) {
+  if (!source.background) {
     unawaited(syncHousehold(force: true).catchError((Object _) => null));
   }
   // BACKLOG-DEVICES (M7, off in 1.0): "Wasmachine klaar rond 15:00" until
@@ -167,7 +166,7 @@ Future<void> _showOngoing(String applianceId, DateTime startUtc) async {
 
 /// Takes back a run noted with [logRun] ("Ongedaan maken"): out of the
 /// [SunLog] and its totals (or with [shift] out of the [ShiftLog]), back
-/// on the widget, and for a run on the sun the housemates hear it.
+/// on the widget, and the housemates hear it.
 Future<LogResult> unlogRun(
   DateTime day,
   String applianceId,
@@ -186,13 +185,16 @@ Future<LogResult> unlogRun(
         total: await log.unlogDone(day, applianceId, kwhOf: kwhOf),
         cheer: false);
   }
-  await _markWidget(day, applianceId, source, done: false);
+  // A housemate started it too: it stays done on the widget.
+  if (result.shiftLog?.isStarted(isoDay(day), applianceId) != true) {
+    await _markWidget(day, applianceId, source, done: false);
+  }
   if (runOngoingEnabled) {
     try {
       await cancelRunOngoing(applianceId);
     } catch (_) {}
   }
-  if (!shift && !source.background) {
+  if (!source.background) {
     unawaited(syncHousehold(force: true).catchError((Object _) => null));
   }
   return result;

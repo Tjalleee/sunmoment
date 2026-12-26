@@ -1,0 +1,21 @@
+{
+  "about": "Sums that the app and the calculators on the website must do the same way: read by app/test/groep_bf_website_test.dart and app/tool/website_build_test.py. timer: minutes of the day; setting in minutes (0: switch it on now). car: distance, kWh per 100 km, kW; kWh and minutes.",
+  "timer": [
+    {"finish": 900, "now": 480, "run": 150, "step": 30, "readyIn": 420, "startIn": 270},
+    {"finish": 900, "now": 485, "run": 150, "step": 30, "readyIn": 420, "startIn": 270},
+    {"finish": 900, "now": 494, "run": 112, "step": 30, "readyIn": 420, "startIn": 300},
+    {"finish": 900, "now": 490, "run": 112, "step": 60, "readyIn": 420, "startIn": 300},
+    {"finish": 900, "now": 500, "run": 150, "step": 60, "readyIn": 420, "startIn": 240},
+    {"finish": 900, "now": 735, "run": 150, "step": 30, "readyIn": 0, "startIn": 0},
+    {"finish": 900, "now": 730, "run": 150, "step": 30, "readyIn": 180, "startIn": 30},
+    {"finish": 1200, "now": 601, "run": 45, "step": 60, "readyIn": 600, "startIn": 540},
+    {"finish": 905, "now": 480, "run": 150, "step": 60, "readyIn": 420, "startIn": 300}
+  ],
+  "car": [
+    {"km": 40, "per100": 17, "kw": 3.7, "kwh": 7, "minutes": 135},
+    {"km": 100, "per100": 18.5, "kw": 11, "kwh": 19, "minutes": 120},
+    {"km": 12, "per100": 15, "kw": 2.3, "kwh": 2, "minutes": 60},
+    {"km": 250, "per100": 20, "kw": 7.4, "kwh": 50, "minutes": 465},
+    {"km": 1, "per100": 15, "kw": 3.7, "kwh": 1, "minutes": 30}
+  ]
+}

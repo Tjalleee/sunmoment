@@ -45,8 +45,13 @@ class FullVersionGroup extends SettingsGroup {
               ? S.proefNietGestartKort
               : S.eenmalig,
       children: [
-        if (access?.purchased ?? false) ...[
+        // Until it is known who has what: room only, never the buy card
+        // for a moment for someone who has paid.
+        if (access == null)
+          const SizedBox(key: ValueKey('volledig_wacht'), height: 48)
+        else if (access?.purchased ?? false) ...[
           Text(S.gekocht),
+          const BoughtPart(),
           // free1 (owner, 23 November 2026): the tip jar here too, for
           // whoever has the full version ([TipJarRow] hides itself while
           // kTipJar is off or the store gives no tips).
@@ -65,6 +70,11 @@ class FullVersionGroup extends SettingsGroup {
             Text(S.proefUitlegVast(Access.trialDays),
                 key: const ValueKey('proef_uitleg'),
                 style: Theme.of(context).textTheme.bodyMedium),
+            // Group BR: the day and time it ends, from the first day on.
+            if (access?.trialEndUtc case final end?)
+              Text(S.proefEinde(S.datumLang(placeTime(end)), clockAt(end)),
+                  key: const ValueKey('proef_einde'),
+                  style: Theme.of(context).textTheme.bodyMedium),
             // Spacing standard (21 Nov 2026): 12 above a card.
             const SizedBox(height: 12),
           ],
@@ -79,6 +89,41 @@ class FullVersionGroup extends SettingsGroup {
         ],
       ],
     );
+}
+
+/// Group BR: under "Gekocht": how to get the money back (it was only on the
+/// purchase card, which is gone after buying) and whose purchase it is.
+/// No money back for a purchase that cost nothing ([Access.paidFree]).
+class BoughtPart extends StatefulWidget {
+  const BoughtPart({super.key});
+
+  @override
+  State<BoughtPart> createState() => _BoughtPartState();
+}
+
+class _BoughtPartState extends State<BoughtPart> {
+  final Future<bool> _free = Access.paidFree();
+
+  @override
+  Widget build(BuildContext context) => FutureBuilder<bool>(
+        future: _free,
+        builder: (context, free) {
+          final theme = Theme.of(context);
+          return Column(
+            crossAxisAlignment: CrossAxisAlignment.stretch,
+            children: [
+              const SizedBox(height: 8),
+              Text(purchaseAccountLine(),
+                  key: const ValueKey('gekocht_account'),
+                  style: theme.textTheme.bodyMedium),
+              if (free.data == false) ...[
+                const SizedBox(height: 8),
+                moneyBackText(theme, key: const ValueKey('gekocht_terug')),
+              ],
+            ],
+          );
+        },
+      );
 }
 
 /// free1 (owner, 23 November 2026): "Je gebruikt SunMoment gratis.", then

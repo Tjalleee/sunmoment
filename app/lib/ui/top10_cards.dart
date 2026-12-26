@@ -3,7 +3,7 @@ import 'dart:async';
 import 'package:flutter/foundation.dart'
     show TargetPlatform, defaultTargetPlatform;
 import 'package:flutter/material.dart';
-import 'theme.dart' show tonalButtonStyle;
+import 'theme.dart' show growSmooth, tonalButtonStyle;
 import 'package:shared_preferences/shared_preferences.dart';
 
 import '../config.dart' show batteryAdviceCardEnabled, solsticeLineEnabled;
@@ -41,8 +41,9 @@ import 'safe_start_card.dart';
 import 'paywall.dart'
     show freeAfterTrialLine, keepSignsTogether, trialMoneyText;
 import 'savings_screen.dart' show PricesChangedCard, kwhText;
-import 'settings_screen.dart' show SettingsScreen;
+import 'settings_screen.dart' show SettingsScreen, SettingsSpot;
 import 'today/card_budget.dart';
+import 'today/contract_end_card.dart' show ContractEndCard;
 import 'today/hints.dart' show noticeShowing;
 import 'today/price_notices.dart';
 import '../feedback/error_log.dart';
@@ -54,11 +55,17 @@ import 'announce.dart' show showSaidBar;
 
 /// The month (1..12) the winter card names for [s] now, or null when no
 /// card belongs here: no panels, not a low month, or every month low
-/// (core/season.dart).
-int? winterCardMonth(Settings s, {DateTime? placeNowOverride}) =>
-    // r5-a (review 5, §2.6): the week schedule's usual answer. Update 2
-    // (u2money, D19): one helper with the paywall's low-sun line.
-    sunBackMonthFor(s, placeNowOverride ?? placeNow());
+/// (core/season.dart). The card says "Winter", so only in the town's
+/// low-sun half year ([lowSunHalfYear]): panels upright on a railing give
+/// least in June or, near the equator, whenever the sun stands high, and a
+/// roof away from the sun is still low in September.
+int? winterCardMonth(Settings s, {DateTime? placeNowOverride}) {
+  final now = placeNowOverride ?? placeNow();
+  if (!lowSunHalfYear(now, s.lat)) return null;
+  // r5-a (review 5, §2.6): the week schedule's usual answer. Update 2
+  // (u2money, D19): one helper with the paywall's low-sun line.
+  return sunBackMonthFor(s, now);
+}
 
 /// Where the winter card's "Begrepen" is kept: the season it was for.
 const winterCardKey = 'winter_card_seen_v1';
@@ -263,6 +270,10 @@ class _WhatsNewCardState extends State<WhatsNewCard> {
       WhatsNewGo.contract => (
           S.instellingen,
           () => SettingsScreen(settings: s, openContract: true)
+        ),
+      WhatsNewGo.appliances => (
+          S.instellingen,
+          () => SettingsScreen(settings: s, openAt: SettingsSpot.appliances)
         ),
     };
     return Padding(
@@ -608,7 +619,11 @@ class _MissedMorningCardState extends State<MissedMorningCard> {
 /// ([Access.trialStartedNoticeDue]). "Begrepen" closes it for good.
 class TrialStartedCard extends StatelessWidget {
   final VoidCallback onClose;
-  const TrialStartedCard({super.key, required this.onClose});
+
+  /// The settings, for where the change that started the trial is: the
+  /// panels, or the price.
+  final Settings? settings;
+  const TrialStartedCard({super.key, required this.onClose, this.settings});
 
   @override
   Widget build(BuildContext context) {
@@ -636,7 +651,16 @@ class TrialStartedCard extends StatelessWidget {
                 ],
               ),
               const SizedBox(height: 8),
-              Text(S.proefBegonnenTekst(Access.trialDays, Access.tryOutDays),
+              Text(
+                  S.proefBegonnenTekst(
+                      Access.trialDays,
+                      Access.tryOutDays,
+                      switch (settings) {
+                        null => S.instellingen,
+                        final s when s.hasPanels || s.offGrid != null =>
+                          settingsPath(S.instellingen, S.grpPlaatsPanelen),
+                        _ => settingsPath(S.instellingen, S.stroomEnPrijs),
+                      }),
                   style: theme.textTheme.bodyMedium),
               Align(
                 alignment: AlignmentDirectional.centerEnd,
@@ -693,7 +717,7 @@ class RefundedCard extends StatelessWidget {
             crossAxisAlignment: CrossAxisAlignment.stretch,
             children: [
               // Group I (angle 86): and what is not lost.
-              Text('${S.terugbetaaldTekst} ${S.terugbetaaldBewaard}',
+              Text('${S.terugbetaaldTekst}${S.zinTussen}${S.terugbetaaldBewaard}',
                   style: theme.textTheme.bodyMedium),
               // Fix 24.7.1: the store may only miss the purchase (another
               // store account); "Opnieuw kijken" is the same restore as
@@ -1070,7 +1094,10 @@ class _OneNoticeCardState extends State<OneNoticeCard> {
       if (pn != null) check(BoxCard.nettingEnded, () => nettingEndedDue(pn)),
       if (pn != null)
         check(BoxCard.hourlyNoPrices, () => hourlyNoPricesDue(pn)),
-      if (p != null) check(BoxCard.prices, () => pricesCardDueNow(p)),
+      if (p != null) check(
+            BoxCard.prices,
+            () => pricesCardDueNow(p,
+                contractCard: () => ContractEndCard.due(p, placeNow()))),
       check(BoxCard.trialStarted,
           () async => await Access.trialStartedNoticeDue() != null),
       if (ts != null)
@@ -1108,8 +1135,16 @@ class _OneNoticeCardState extends State<OneNoticeCard> {
     }
   }
 
+  /// The card opens once it is known, and closes when it is answered.
   @override
-  Widget build(BuildContext context) {
+  Widget build(BuildContext context) => growSmooth(
+      context,
+      SizedBox(
+          key: const ValueKey('een_kaart'),
+          width: double.infinity,
+          child: _card(context)));
+
+  Widget _card(BuildContext context) {
     final shown = _shown;
     if (!_read || shown == null) return const SizedBox.shrink();
     // Closed: nothing else this time, Today stays calm.
@@ -1178,7 +1213,12 @@ class _OneNoticeCardState extends State<OneNoticeCard> {
         return PricesChangedCard(settings: widget.pricesFor!);
       // r5-a (review 5, §2.3): why the trial started now.
       case BoxCard.trialStarted:
-        return TrialStartedCard(onClose: () {
+        return TrialStartedCard(
+            settings: widget.missedFor ??
+                widget.priceNoticesFor ??
+                widget.winterFor ??
+                widget.pricesFor,
+            onClose: () {
           setState(() => _closed.add(BoxCard.trialStarted));
           Access.closeTrialStartedNotice();
         });

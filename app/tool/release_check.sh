@@ -17,12 +17,21 @@
 #      the fonts are missing; on Ubuntu: fonts-dejavu-core)
 #   4. all tests again in UTC, without the goldens (the planner depends on
 #      local time and daylight saving)
+# RELEASE_CHECK_ZONE (Europe/Amsterdam or UTC) runs only that half of 3 and
+# 4: ios.yml runs both halves next to each other (one after the other they
+# took three and a half of the four hours, 26 December 2026).
 # Used by tool/release.sh (Android) and .github/workflows/ios.yml (first
 # job, on Linux). Builds nothing.
 #
 #   SUPPORT_EMAIL=... PRIVACY_URL=https://... WEATHER_TILES_URL=https://... tool/release_check.sh
 set -euo pipefail
 cd "$(dirname "$0")/.."
+
+ZONE="${RELEASE_CHECK_ZONE:-}"
+case "$ZONE" in
+  ''|Europe/Amsterdam|UTC) ;;
+  *) echo "RELEASE_CHECK_ZONE mag alleen Europe/Amsterdam of UTC zijn (of leeg)." >&2; exit 1 ;;
+esac
 
 : "${SUPPORT_EMAIL:?Zet SUPPORT_EMAIL: het e-mailadres voor feedback}"
 : "${PRIVACY_URL:?Zet PRIVACY_URL: de openbare link naar de privacyverklaring}"
@@ -91,6 +100,10 @@ python3 -I -B tool/juridisch_versie.py --check
 
 flutter analyze
 # The tests check clock times in the roofs' own zone (CET/CEST).
-TZ=Europe/Amsterdam GOLDENS_REQUIRED=1 flutter test
-TZ=UTC flutter test --exclude-tags golden
-echo "Controle klaar: instellingen, analyze en tests (Amsterdam en UTC) zijn goed."
+if [ "$ZONE" != UTC ]; then
+  TZ=Europe/Amsterdam GOLDENS_REQUIRED=1 flutter test
+fi
+if [ "$ZONE" != Europe/Amsterdam ]; then
+  TZ=UTC flutter test --exclude-tags golden
+fi
+echo "Controle klaar: instellingen, analyze en tests (${ZONE:-Amsterdam en UTC}) zijn goed."

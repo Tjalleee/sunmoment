@@ -7,6 +7,7 @@ import 'dart:async';
 
 import 'package:flutter/material.dart';
 
+import '../today/contract_end_card.dart' show contractEndNear, contractEndPast;
 import '../../core/contract_check.dart'
     show CompareKind, compareKindFor, showsContractCompare, showsExportCompare;
 import '../../core/dk_grid.dart';
@@ -19,11 +20,13 @@ import '../../data/day_prices.dart';
 import '../../data/dk_grid_store.dart';
 import '../../data/savings.dart';
 import '../../l10n/strings.dart';
+import '../calm_column.dart';
 import '../place_picker.dart';
 import '../setup_fields.dart';
 import '../cheap_hours_note.dart';
 import '../contract_fields.dart';
 import '../grid_company_screen.dart';
+import '../keep_height.dart';
 import 'settings_group.dart';
 import '../savings_screen.dart' show ContractCompareScreen;
 import '../top10_cards.dart' show GridPeakLine, showsGridPeak;
@@ -108,6 +111,7 @@ class ContractGroup extends SettingsGroup {
             // the plan: asked first, and "Ongedaan maken" after it.
             final before = s.contract;
             final beforeDynamic = s.dynamicContract;
+            final beforeEnd = s.contractEnd;
             final otherKind = (v?.kind ?? ContractKind.unknown) !=
                 (c?.kind ?? ContractKind.unknown);
             // LUX-3: a first choice (nothing or "Weet ik niet" before)
@@ -122,12 +126,22 @@ class ContractGroup extends SettingsGroup {
               s.contract = v;
               s.dynamicContract = v?.kind == ContractKind.dynamic &&
                   offersDynamicPrices(s);
+              // Another contract around the day the old one ends: that
+              // day was the old one's, so Today no longer speaks of it.
+              if (otherKind && !first && beforeEnd != null) {
+                final today = placeNow();
+                if (contractEndNear(beforeEnd, today) ||
+                    contractEndPast(beforeEnd, today)) {
+                  s.contractEnd = null;
+                }
+              }
             });
             unawaited(save());
             if (otherKind) {
               settingsChanged(host, contractSummary(v, s.tariffPlace), () {
                 s.contract = before;
                 s.dynamicContract = beforeDynamic;
+                s.contractEnd = beforeEnd;
               });
             }
           },
@@ -475,9 +489,11 @@ class ContractGroup extends SettingsGroup {
     // While it nets, with feed-in costs: what a kWh saves now and later.
     final ownGap = s.savings.own ? s.savings.gap : null;
     final costNow = ownGap?.whileNetting;
-    return Column(
+    // An emptied price takes the result lines and buttons under it away:
+    // the page stays where it is while the user types the new one.
+    return KeepHeight(
+        child: CalmColumn(
       key: const ValueKey('groep_prijs'),
-      crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
         // Spacing standard (21 Nov 2026): a mark to scroll to, no space.
         if (!toContract) SizedBox(key: tariffKey, height: 0),
@@ -516,12 +532,34 @@ class ContractGroup extends SettingsGroup {
           const SizedBox(height: 8),
           PriceChangeRow(
             key: const ValueKey('prijs_vanaf'),
+            settings: s,
             own: own!,
             pending: pending,
             onChanged: (c) {
               final before = s.priceChange;
+              final beforeTariff = s.ownTariff;
+              final beforeHistory = s.priceHistory;
+              final texts = (priceCtrl.text, exportCtrl.text);
               host.droppedPriceChange = null;
-              setState(() => s.planPriceChange(c));
+              setState(() {
+                if (c == null) return s.planPriceChange(null);
+                final now = placeNow();
+                s.takePriceChange(c, DateTime(now.year, now.month, now.day));
+              });
+              // Its day has come already: the fields show the new price.
+              if (c != null && (s.priceChange?.done ?? false)) {
+                priceCtrl.text = amountText(s.ownTariff?.price);
+                exportCtrl.text = amountText(s.ownTariff?.export);
+                save();
+                settingsChanged(host, S.tariefTitel, () {
+                  s.ownTariff = beforeTariff;
+                  s.priceChange = before;
+                  s.priceHistory = beforeHistory;
+                  priceCtrl.text = texts.$1;
+                  exportCtrl.text = texts.$2;
+                });
+                return;
+              }
               save();
               // Fixer 21 (review r48): "Weghalen" can be undone, as a
               // new contract.
@@ -624,6 +662,7 @@ class ContractGroup extends SettingsGroup {
             DropdownMenu<int?>(
               key: const ValueKey('tarief_saldeer_tot'),
               width: double.infinity,
+              expandedInsets: EdgeInsets.zero,
               label: Text(S.tariefSaldeerTot),
               trailingIcon: menuArrow(context),
               selectedTrailingIcon: menuArrow(context, open: true),
@@ -692,6 +731,6 @@ class ContractGroup extends SettingsGroup {
               onChanged: () => setState(() {})),
         ],
       ],
-    );
+    ));
   }
 }

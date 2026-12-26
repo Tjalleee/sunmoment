@@ -103,7 +103,7 @@
   "@weekTitel": {
     "x-dart-only": true,
     "x-dart-reason": "call to weekdagLang",
-    "x-dart": "String weekTitel(int weekday) =>\n      'Geriausia skalbimo diena šią savaitę: ${weekdagLang(weekday)}';"
+    "x-dart": "String weekTitel(int weekday) =>\n      'Geriausia skalbimo diena: ${weekdagLang(weekday)}';"
   },
   "weekTekst": "Daugiausia saulės apie {venster}. Neaišku: tą rytą patikrinkite programėlę.",
   "weerdata": "Orų duomenys: Deutscher Wetterdienst (DWD), pasaulinis modelis ICON, licencija CC BY 4.0, SunMoment juos paverčia savais orų failais (Bunny.net). Android įrenginiuose kartais kaip atsarga per Bright Sky. Daliai vietovių taip pat DMI (HARMONIE DINI) ir ECMWF (IFS open data), licencija CC BY 4.0, o Jungtinėse Valstijose NOAA (HRRR). Saulės elektrą apskaičiavo SunMoment. Tipiniai saulės metai vietovei: PVGIS, © Europos Sąjunga.",
@@ -192,11 +192,16 @@
   "besparingKop": "Apie {amount} per metus",
   "besparingModelKort": "Nuo 2027 m., jei skalbimo mašina, indaplovė ir džiovyklė veikia jūsų pačių saulės energija (vidutinis namų ūkis).",
   "besparingModelExtra": "Su elektriniu vandens šildytuvu arba elektromobiliu gali būti 40⁠–⁠370 € per metus.",
-  "besparingAlgemeenKort": "Skalbimo mašina, indaplovė ir džiovyklė kartu gali perkelti apie 50⁠–⁠220 kWh per metus į saulėtas valandas. Kiekviena pačių suvartota kWh verta maždaug {gap} daugiau nei atiduota į tinklą.",
+  "besparingAlgemeenKort": "Skalbimo mašina, indaplovė ir džiovyklė kartu gali perkelti apie {kwh} kWh per metus į saulėtas valandas. Kiekviena pačių suvartota kWh verta maždaug {gap} daugiau nei atiduota į tinklą.",
   "besparingAlgemeenExtra": "Su elektriniu vandens šildytuvu arba elektromobiliu gali būti daug daugiau.",
   "wattPerPaneelKort": "Vieno modulio galia, W (žr. pasiūlymą, pvz., 430)",
   "codeGekopieerd": "Kodas nukopijuotas.",
   "meldingenVolledig": "Pranešimai yra pilnoje versijoje.",
+  "widgetVolledig": "Valdiklis priklauso pilnajai versijai.",
+  "autoBoilerVolledig": "Automobilis ir vandens šildytuvas priklauso pilnajai versijai.",
+  "beurtenVolledig": "Paleidimų skaičiavimas priklauso pilnajai versijai.",
+  "proefEinde": "Bandomojo laikotarpio pabaiga: {dag}, {tijd}",
+  "proefDaarnaStil": "{einde}. Po to pranešimų nebebus.",
   "panelenNaar": "",
   "@panelenNaar": {
     "x-dart-only": true,
@@ -647,7 +652,12 @@
   "gratisVragenKnop": "Dabar negalite sumokėti? Naudokite SunMoment nemokamai.",
   "gratisVragenTitel": "Naudoti SunMoment nemokamai",
   "gratisVragenUitleg": "Kiekvienas turėtų galėti protingai naudotis savo saulės elektra ar pigiomis valandomis, net kai kurį laiką trūksta pinigų. Kiekvienos savo saulės elektros kWh, kurią sunaudojate patys, nereikia imti iš tinklo. Todėl SunMoment galite naudotis ir nemokamai. Šiame telefone gaunate viską, be klausimų.",
-  "gratisVragenUitleg2": "Vėliau seksis geriau? Visada galėsite įsigyti programėlę arba palikti arbatpinigių. Taip padėsite ir kitiems, kurie negali sumokėti.",
+  "gratisVragenUitleg2": "",
+  "@gratisVragenUitleg2": {
+    "x-dart-only": true,
+    "x-dart-reason": "$instellingen is not a simple parameter",
+    "x-dart": "String get gratisVragenUitleg2 =>\n      \"Vėliau seksis geriau? Visada galėsite įsigyti programėlę arba palikti arbatpinigių ($instellingen → $volledigTitel). Taip padėsite ir kitiems, kurie negali sumokėti.\";"
+  },
   "gratisVragenJa": "Naudoti nemokamai",
   "gratisGekozen": "SunMoment naudojate nemokamai. Smagu, kad esate su mumis.",
   "gratisGekozenKort": "SunMoment naudojate nemokamai.",
@@ -659,6 +669,7 @@
   "weerKortKnmi": "Orai: KNMI",
   "weerKortKnmiDwd": "Orai: KNMI ir Vokietijos meteorologijos tarnyba (DWD)",
   "knmiBron": "Šaltinis: KNMI, CC BY 4.0, apdorota",
+  "bronBewerkt": "Šaltinis: {bron}, apdorota",
   "weerKortVan": "Orai: {namen}",
   "dmiBron": "Šaltinis: DMI, CC BY 4.0, apdorota",
   "ecmwfBron": "Ši paslauga paremta European Centre for Medium-Range Weather Forecasts (ECMWF) duomenimis ir produktais. Šaltinis: www.ecmwf.int, licencija CC BY 4.0, apdorojo SunMoment. ECMWF neatsako už duomenų klaidas ar spragas, jų prieinamumą ar žalą, kilusią juos naudojant.",
@@ -691,6 +702,15 @@
     "x-dart-reason": "parameter isToday (bool)",
     "x-dart": "String nietThuisOpDag(String names, {required bool isToday}) => isToday\n      ? \"$names: šiandien dieną nieko nėra namie.\"\n      : \"$names: rytoj dieną nieko nebus namie.\";"
   },
+  "voorVertrek": "",
+  "@voorVertrek": {
+    "x-dart-only": true,
+    "x-dart-reason": "call to approxPercent",
+    "x-dart": "String voorVertrek(String name, int pct, int later) =>\n      \"$name: įjunkite prieš pat išeidami. Saulė: ${approxPercent(pct)} (grįžus namo ${approxPercent(later)}). Tik jei tai saugu šiam prietaisui.\";"
+  },
+  "zodraThuis": "{name}: įjunkite vos grįžę namo. Kas valandą saulės vis mažiau.",
+  "avondMaaktNietUit": "Kai grįžtate namo, saulės jau beveik nėra. Tada nesvarbu, kurią valandą ką nors įjungsite.",
+  "eerderWegHint": "Išeinate anksčiau? Tegul pranešimas ateina anksčiau.",
   "thuisMetZon": "",
   "@thuisMetZon": {
     "x-dart-only": true,
@@ -764,7 +784,7 @@
   "opnieuwInstellen": "Nustatyti iš naujo",
   "plaatsCorsica": "Korsika dar neįtraukta. Ten į tinklą atiduodamai elektrai galioja kitos taisyklės nei žemyninėje Prancūzijoje.",
   "tariefBandUitleg": "Jūsų sutaupymą programėlė skaičiuoja pagal jūsų pigių valandų kainą aukščiau, o ne pagal šią kainą.",
-  "tariefBandLeeg": "Aukščiau įrašykite savo pigių ir brangių valandų kainą. Tada programėlė apskaičiuos jūsų sutaupymą.",
+  "tariefBandLeeg": "Aukščiau įrašykite savo pigių ir brangių valandų kainą.",
   "tariefUurUitleg": "Kiek vidutiniškai mokate už kWh su mokesčiais ir PVM. Taigi ne tik tai, kas pridedama prie biržos kainos.",
   "gesaldeerdTelt": "",
   "@gesaldeerdTelt": {
@@ -805,7 +825,13 @@
   "deNieuwUitleg": "Tada valandomis, kai biržos kaina neigiama, galite negauti užmokesčio už į tinklą atiduotą elektrą.",
   "de60Voorstel": "Siūlymas: 60 % galios, {watt}. Naujos sistemos be išmaniojo skaitiklio dažnai negali atiduoti daugiau. Pakeiskite, jei jūsų atveju kitaip.",
   "netUrenTitel": "Pigios tinklo valandos (§ 14a, 3 modulis)",
-  "netUrenUitleg": "Ar iš savo tinklo operatoriaus turite laike kintantį tinklo mokestį šilumos siurbliui, įkrovikliui ar namų baterijai? Įveskite pigias valandas iš savo operatoriaus kainyno. Jos skiriasi pagal operatorių; programėlė jų pati nežino.",
+  "netUrenUitleg": "Ar iš savo tinklo operatoriaus turite laike kintantį tinklo mokestį šilumos siurbliui, įkrovikliui ar namų baterijai? Pasirinkite savo tinklo operatorių. Jei jo sąraše nėra, įveskite pigias valandas iš jo kainyno.",
+  "netUrenOpRekening": "Elektros sąskaitoje ieškokite žodžio „Netzbetreiber“. Tai gali būti kita įmonė nei jūsų tiekėjas.",
+  "netUrenZoek": "Ieškoti pagal pavadinimą arba vietą",
+  "netUrenOmgeving": "Jūsų apylinkėse",
+  "netUrenAlle": "Visi tinklo operatoriai",
+  "netUrenVanafDag": "Nuo {datum} tinklo mokestis priklauso nuo paros laiko. Tada programėlė planuoja pigesnėmis valandomis.",
+  "netUrenZelf": "Šios įmonės valandų programėlėje nėra. Įveskite jas iš kainyno.",
   "netUrenToevoegen": "Pridėti valandas",
   "netUrenGeen": "Neįvesta",
   "deAdviesEigenApp": "Pažiūrėkite savo kainų programėlėje; jei kaina ten neigiama, geriau neatiduokite elektros į tinklą.",
@@ -818,7 +844,12 @@
   "boilerBalkonEenPrijs": "Vandens šildytuvas: jūsų balkono saulės modulis per mažas vandens šildytuvui. Laikas jūsų sąskaitai neturi įtakos.",
   "boilerBalkonNacht": "Vandens šildytuvas: jūsų balkono saulės modulis per mažas vandens šildytuvui. Tegul šildo naktį.",
   "uurEenheid": "val.",
-  "ogMeldingSchatting": "Tai tik įvertis: programėlė nežino, kiek įkrautas jūsų akumuliatorius. Pažiūrėkite, kiek jis įkrautas, ir įveskite tai programėlėje.",
+  "ogMeldingSchatting": "",
+  "@ogMeldingSchatting": {
+    "x-dart-only": true,
+    "x-dart-reason": "$vandaag is not a simple parameter",
+    "x-dart": "String get ogMeldingSchatting =>\n      \"Tai tik įvertis: programėlė nežino, kiek įkrautas jūsų akumuliatorius. Pažiūrėkite, kiek jis įkrautas, ir įveskite tai programėlėje ($vandaag → $ogStandKnop).\";"
+  },
   "ogOverApparaten": "",
   "@ogOverApparaten": {
     "x-dart-only": true,
@@ -835,9 +866,14 @@
     "x-dart": "String get contractHintUur =>\n      \"Ar sutartyje parašyta „dinaminė“, ar tiekėjo programėlė rodo kainą kiekvienai valandai ar 15 minučių? Tada rinkitės „$contractUur“.\";"
   },
   "contractUurWel": "Programėlė kasdien atsisiunčia jūsų kainų zonos valandines kainas ir pasako, kada jūsų prietaisai veikia pigiausiai.",
-  "telefoonKlokFout": "Jūsų telefono laikrodis rodo netikslų laiką. Nustatykite laiką automatiškai, tada programėlės laikai bus teisingi.",
+  "telefoonKlokFout": "Jūsų telefono laikrodis rodo netikslų laiką. Telefono nustatymuose pasirinkite automatinį laiką, tada programėlės laikai bus teisingi.",
   "meldingAvondGemist": "Vakarinis pranešimas per pastarąsias dienas neatėjo {n} {n, plural, one{kartą} few{kartus} other{kartų}}. Dažnai telefonas sustabdo programėlę, kad taupytų akumuliatorių.",
-  "ogWaarschuwAlsMeldingenAan": "Veikia, kai pranešimai įjungti.",
+  "ogWaarschuwAlsMeldingenAan": "",
+  "@ogWaarschuwAlsMeldingenAan": {
+    "x-dart-only": true,
+    "x-dart-reason": "$grpMeldingenThuis is not a simple parameter",
+    "x-dart": "String get ogWaarschuwAlsMeldingenAan =>\n      'Veikia, kai pranešimai įjungti ($grpMeldingenThuis).';"
+  },
   "tijdNaKlokwissel": "{tijd} (prietaiso laikrodis dar nepersuktas? Tada {oud})",
   "infoOver": "Paaiškinimas: {onderwerp}",
   "jaarOpbrengstAnderePlek": "Šis skaičius skirtas jūsų ankstesnei vietai ir čia neskaičiuojamas. Kai žinosite, kiek jūsų moduliai čia pagamino per metus, įveskite tai.",
@@ -936,7 +972,7 @@
   "@weekTitelApparaten": {
     "x-dart-only": true,
     "x-dart-reason": "call to weekdagLang",
-    "x-dart": "String weekTitelApparaten(int weekday) =>\n      'Geriausia diena šią savaitę: ${weekdagLang(weekday)}';"
+    "x-dart": "String weekTitelApparaten(int weekday) =>\n      'Geriausia diena jūsų prietaisams: ${weekdagLang(weekday)}';"
   },
   "bewarenMislukt": "Išsaugoti nepavyko. Ar telefono atmintis pilna? Atlaisvinkite vietos ir bandykite dar kartą.",
   "tijdVanTot": "nuo {van} iki {tot}",
@@ -1058,6 +1094,10 @@
   "koppelStapSparky": "Vietinė API įjungta nuo programinės įrangos 95 (Flint: 105). Patikrinti galite Chargee programėlėje: Profile → My House → Local API. Programėlė skaito tik nešifruotą skaitiklį, kaip Nyderlanduose ir Belgijoje.",
   "koppelStapSmartGateways": "Prijunkite šliuzą prie savo wifi, kaip nurodyta Smart Gateways instrukcijoje. Įveskite čia šliuzo IP adresą; jį rasite savo maršrutizatoriuje. Programėlė skaito 82 prievadą.",
   "koppelStapEcoTracker": "Įveskite čia savo EcoTracker IP adresą; jį rasite savo maršrutizatoriuje. Nėra ryšio? Patikrinkite everHome programėlėje, ar įjungta Lokaler HTTP-Server.",
+  "aqKoppelStapAdres": "Įveskite čia šio įrenginio IP adresą; jį rasite savo maršrutizatoriuje. Programėlė tik skaito.",
+  "aqKoppelStapGoEController": "go-e programėlėje įjunkite savo Controller vietinę HTTP API v2. Čia įveskite Controller IP adresą. Programėlė skaito tik tinklą ir saulės modulius.",
+  "aqKoppelStapSmartEvse": "Įveskite savo SmartEVSE IP adresą. Programėlė skaito skaitiklį, kuris meniu vadinasi EV METER; jei jis nustatytas į Disabled, galios nuskaityti negalima.",
+  "aqKoppelMenu": "Gamintojo meniu: {pad}. Kita kalba pavadinimas gali skirtis.",
   "koppelStapEvcc": "Įveskite čia įrenginio, kuriame veikia evcc, IP adresą; jį rasite savo maršrutizatoriuje. Programėlė iš evcc skaito jūsų namų bateriją, jūsų modulius ir tai, ką dabar krauna jūsų įkroviklis, prievadas 7070. Ji nieko nevaldo. Jei evcc turi tinklo skaitiklį, programėlė skaito ir tai, ką jis matuoja.",
   "koppelStapIammeter": "Prijunkite savo IAMMETER prie savo wifi. Įveskite čia jo IP adresą; jį rasite savo maršrutizatoriuje. Programėlė skaito tik galią, be IAMMETER debesies.",
   "koppelStapIotawatt": "IoTaWatt programoje pavadinkite tinklo jungties seriją Grid, o modulių seriją Solar. Prie Grid įjunkite „Allow negative values“, kad programėlė matytų, kada atiduodate energiją į tinklą. Ar jūsų IoTaWatt turi slaptažodį? Tada programėlė kol kas negali jo nuskaityti. Slaptažodį palikite.",
@@ -1092,9 +1132,23 @@
   "uitnodigingBericht": "",
   "@uitnodigingBericht": {
     "x-dart-only": true,
-    "x-dart-reason": "$uitnodigingGeldig is not a simple parameter",
-    "x-dart": "String uitnodigingBericht(String code) =>\n      '$uitnodigingGeldig ${huisBericht(code)}';",
+    "x-dart-reason": "parameter appSite (String?)",
+    "x-dart": "String uitnodigingBericht(String code, {String? appSite}) => [\n        '$uitnodigingGeldig ${huisBericht('')}'.trimRight(),\n        appSite == null\n            ? uitnodigingNieuweApp\n            : '$uitnodigingNieuweApp\\n$appSite',\n        code,\n      ].join('\\n\\n');",
     "x-inherited": true
+  },
+  "uitnodigingNieuweApp": "",
+  "@uitnodigingNieuweApp": {
+    "x-dart-only": true,
+    "x-dart-reason": "$alElders is not a simple parameter",
+    "x-dart": "String get uitnodigingNieuweApp =>\n      \"Dar neturite SunMoment telefone? Įdiekite programėlę, pirmame ekrane palieskite „$alElders“ ir įklijuokite kodą.\";"
+  },
+  "uitnodigingEerstApp": "Kitame telefone dar nėra SunMoment? Pirmiausia ten įdiekite programėlę. Kodas veikia tik 10 minučių.",
+  "huisUitlegPrijs": "Susiekite telefonus savo namuose. Tada matote, ką kitas jau įjungė. Viskas užšifruota; mes to perskaityti negalime.",
+  "huisAlleenZonPrijs": "",
+  "@huisAlleenZonPrijs": {
+    "x-dart-only": true,
+    "x-dart-reason": "$alGedaan is not a simple parameter",
+    "x-dart": "String get huisAlleenZonPrijs =>\n      \"Namiškiai mato, ką įjungėte šiandien ar vakar ir kada, taip pat „$alGedaan“. Kiek sutaupote, skaičiuojama tik jūsų telefone. „$vandaagNiet“ lieka tik jūsų.\";"
   },
   "koppelShellyKanalen": "Sudėti visus kanalus",
   "koppelShellyKanalenHulp": "Jūsų „Shelly“ turi kelis kanalus. Ar jie kartu matuoja visą namą? Įjunkite. Ar kuris nors kanalas matuoja tik modulius arba vieną prietaisą? Palikite išjungtą.",
@@ -1142,7 +1196,12 @@
   "liveMinderZon": "Jūsų moduliai dabar gamina mažiau, nei tikėtasi.",
   "liveOmvormerStoring": "Jūsų inverteris praneša apie gedimą. Pažiūrėkite jo programėlėje arba skambinkite montuotojui.",
   "batterijCheckVraag": "Ką duotų namų baterija?",
-  "batterijCheckUitkomst": "Su {size} kWh baterija: apie {low}–{high} kWh per dieną iš baterijos jūsų namams per artimiausias {n} d.",
+  "batterijCheckUitkomst": "",
+  "@batterijCheckUitkomst": {
+    "x-dart-only": true,
+    "x-dart-reason": "call to oneOrRange",
+    "x-dart": "String batterijCheckUitkomst(String size, String low, String high, int n) =>\n      \"Su $size\\u00A0kWh baterija: apie ${oneOrRange(low, high)}\\u00A0kWh per dieną iš baterijos jūsų namams per artimiausias $n d.\";"
+  },
   "batterijCheckGeen": "Artimiausiomis dienomis liks per mažai saulės baterijai įkrauti.",
   "batterijCheckUitleg": "Įvertis pagal orų prognozę ir suvartojimą, su kuriuo skaičiuoja programėlė (90 % naudojama, 89 % naudingumas). Tai ne patarimas pirkti ir nieko apie atsipirkimą.",
   "autoKmKnop": "Pagal kilometrus",
@@ -1376,7 +1435,7 @@
   "amKoppelMeterPin": "Jūsų WattWächter dar negauna galios reikšmės iš skaitiklio. Ar jis uždėtas ant skaitiklio optinio prievado? Jei vis tiek nieko nerodo, pirmiausia atrakinkite skaitiklio PIN kodą.",
   "amKoppelEsphomeNamen": "Jūsų ESPHome skaitytuvas neturi jutiklių pavadinimais „Power Consumed“ ir „Power Produced“. Programėlė skaito tik šiuos pavadinimus, kaip juos turi SlimmeLezer.",
   "amKoppelLocalNaam": "Nepavyksta su pavadinimu? Tada įveskite IP adresą; jį rasite savo maršrutizatoriuje.",
-  "amKoppelShellyGeenEm": "Šis Shelly neturi energijos skaitiklio, kurį skaito programėlė. Programėlė skaito Shelly Pro 3EM, Pro EM arba EM Gen3.",
+  "amKoppelShellyGeenEm": "Šis Shelly neturi energijos skaitiklio, kurį skaito programėlė. Programėlė skaito Shelly EM, 3EM, Pro 3EM, Pro EM arba EM Gen3.",
   "amKoppelGeenMeterData": "Įrenginys atsako, bet dabar negauna duomenų iš jūsų skaitiklio. Ar jis gerai prijungtas prie skaitiklio prievado? Pabandykite po minutės.",
   "amKoppelHaGeenSensoren": "Home Assistant atsako, bet jūsų energijos skydelis dar nežino tinklo, modulių ar baterijos. Nustatykite juos ten ir dar kartą bakstelėkite Tikrinti.",
   "amKoppelTasmotaPad": "Programėlė neranda šios reikšmės jūsų Tasmota įrenginyje. Jis pateikia: {paden}. Įveskite vieną iš jų laukelyje Reikšmė.",
@@ -1557,6 +1616,9 @@
   },
   "proefEenRegel": "{dagen} {dagen, plural, one{diena} few{dienos} other{dienų}} nemokamai, vėliau vienkartinis mokėjimas, jei norite.",
   "kiesEerstPlaats": "Pirmiausia pasirinkite vietovę.",
+  "kiesPlaatsUitLijst": "Palieskite savo vietovę sąraše.",
+  "zonVoorbijVandaag": "Šiandienos saulė jau baigėsi.",
+  "zonnigsteUrenVoorbij": "Saulėčiausios šiandienos valandos jau praėjo.",
   "nogGratis": "Dar {days} {days, plural, one{diena} few{dienos} other{dienų}} nemokamai",
   "weerKort": "Orai: Vokietijos meteorologijos tarnyba (DWD)",
   "prijsRedenMinstDuur": "Pigiausias tinkamas laikas.",
@@ -1659,7 +1721,12 @@
   "maandBlokken": "Čia jūsų kaina priklauso nuo to, kiek elektros suvartojate per mėnesį, o ne nuo valandos.",
   "terugleverenLevertNiets": "Čia už į tinklą atiduotą elektrą nieko negaunate. Kiekviena patių suvartota kWh sutaupo visą elektros kainą.",
   "terugleverenMinder": "Čia už į tinklą atiduotą elektrą gaunate mažiau, nei kainuoja elektra iš tinklo. Todėl naudoti ją patiems apsimoka.",
-  "terugkoopEigen": "Čia užmokestis už į tinklą atiduotą elektrą nurodytas jūsų pačių sutartyje su tiekėju. Įveskite jį prie savo kainų, ir programėlė parodys, kiek verta naudoti savo elektrą.",
+  "terugkoopEigen": "",
+  "@terugkoopEigen": {
+    "x-dart-only": true,
+    "x-dart-reason": "$instellingen is not a simple parameter",
+    "x-dart": "String get terugkoopEigen =>\n      \"Čia užmokestis už į tinklą atiduotą elektrą nurodytas jūsų pačių sutartyje su tiekėju. Įveskite jį prie savo kainų ($instellingen → $stroomEnPrijs), ir programėlė parodys, kiek verta naudoti savo elektrą.\";"
+  },
   "regelPiekNetbedrijf": "Dalis jūsų tinklo mokesčio priklauso nuo to, kiek elektros naudojate vienu metu. Kaip tai matuojama, sprendžia jūsų tinklo operatorius. Daug didelių prietaisų vienu metu paprastai jį padidina.",
   "regelPiekBlokken": "Dalis jūsų tinklo mokesčio priklauso nuo sutartos galios kiekviename laiko bloke. Tai jūsų penkių didžiausių 15 minučių intervalų vidurkis kiekviename bloke, matuojant nuo spalio iki rugsėjo. Viršijus ją, už perviršį mokate papildomai. Daug didelių prietaisų vienu metu jį padidina. Galite paprašyti tinklo operatoriaus pakeisti sutartą galią.",
   "piekNotitieAlgemeen": "Vieną po kito, ne visus kartu: taip didžiausias jūsų suvartojimas lieka mažas, o kartu ir dalis tinklo mokesčio.",
@@ -1820,6 +1887,14 @@
     "x-dart-reason": "parameter from (String?), to (String?)",
     "x-dart": "String autoRest(String kwh, {String? from, String? to}) =>\n      from == null || to == null ? \"Likusi dalis (${approxKwh(kwh)}) bus iš tinklo.\" : \"Likusi dalis (${approxKwh(kwh)}): nuo $from iki $to.\";"
   },
+  "autoOp1FaseMeer": "Per 1 fazę daugiau energijos ateis nuo jūsų stogo.",
+  "autoWeinigZon": "",
+  "@autoWeinigZon": {
+    "x-dart-only": true,
+    "x-dart-reason": "parameter today (bool)",
+    "x-dart": "String autoWeinigZon(String from, String to, {required bool today}) =>\n      \"Automobilis: ${today ? 'šiandien' : 'rytoj'} lieka mažai saulės. Vis tiek reikia krauti? Daugiausia saulės bus nuo $from iki $to.\";"
+  },
+  "ampMinUitleg": "Negalite sumažinti įkrovimo srovės? Tada pasirinkite tą pačią kaip aukščiau.",
   "autoDeelsNet": "Dalis bus iš tinklo.",
   "autoZelf": "Taip, mano įkroviklis tai sutvarko pats",
   "warmtepompProgramma": "Karštas vanduo: šilumos siurblio karšto vandens programą nustatykite {from}⁠–⁠{to}.",
@@ -2049,8 +2124,8 @@
   "tipEigenDroger": "",
   "@tipEigenDroger": {
     "x-dart-only": true,
-    "x-dart-reason": "$grpApparaten is not a simple parameter",
-    "x-dart": "String get tipEigenDroger =>\n      \"Skaičiuota pagal jūsų džiovyklę (žr. $grpApparaten).\";"
+    "x-dart-reason": "$instellingen is not a simple parameter",
+    "x-dart": "String get tipEigenDroger =>\n      \"Skaičiuota pagal jūsų džiovyklę (žr. $instellingen → $grpApparaten).\";"
   },
   "uurGeenZon": "Su saulės moduliais programėlė planuoja pagal jūsų saulę: saulėtomis valandomis jūsų elektra pigiausia. Apsiniaukusiomis dienomis žiūrėkite savo tiekėjo programėlėje.",
   "uurGeenLeverancier": "Pigias valandas žiūrėkite savo tiekėjo programėlėje.",
@@ -2117,7 +2192,7 @@
   "thuisKortVanaf": "Namie nuo {tijd}",
   "thuisKortPerDag": "Pagal savaitės dieną",
   "stilleUrenAanKort": "ne miego metu",
-  "wegKort": "išvykę iki {datum} imtinai",
+  "wegKort": "ne namie iki {datum} imtinai",
   "tariefKortKaal": "{paid} · atiduota {back}",
   "tariefKortKaalKosten": "{paid} · atiduota {back} · mokestis {cost}",
   "warmtepompKort": "Šilumos siurblys: {kw} kW",
@@ -2130,7 +2205,12 @@
   },
   "meldingOplossen": "Ištaisyti",
   "batterijVooraf": "Jūsų telefonas riboja šios programėlės akumuliatoriaus naudojimą. Pranešimas tada gali ateiti per vėlai arba visai neateiti. Nustatykite programėlės akumuliatoriaus naudojimą į „Neapribota“.",
-  "proefLaterStarten": "Bandomąjį laikotarpį galite pradėti ir vėliau, kai grįš saulė. Iki tol saulėčiausia šios dienos akimirka lieka nemokama.",
+  "proefLaterStarten": "",
+  "@proefLaterStarten": {
+    "x-dart-only": true,
+    "x-dart-reason": "parameter zon (bool)",
+    "x-dart": "String proefLaterStarten({required bool zon}) =>\n      \"Bandomąjį laikotarpį galite pradėti ir vėliau, kai grįš saulė.${zon ? ' Iki tol saulėčiausia šios dienos akimirka lieka nemokama.' : ''}\";"
+  },
   "proefNietsGemeten": "Per jūsų {dagen} {dagen, plural, one{dienos} few{dienų} other{dienų}} bandomąjį laikotarpį dar nesuskaičiuotas nė vienas ciklas ar patarimas: saulės buvo mažai.",
   "proefNietsGeteld": "Per jūsų {dagen} {dagen, plural, one{dienos} few{dienų} other{dienų}} bandomąjį laikotarpį dar nesuskaičiuotas nė vienas ciklas ar patarimas.",
   "thuisWisselt": "Priklauso nuo dienos",
@@ -2142,6 +2222,11 @@
     "x-dart": "String get thuisWisseltMeer =>\n      \"Kiekvienai dienai savo laiką pasirinksite skiltyje $instellingen → $grpMeldingenThuis → $grpThuisWeg.\";"
   },
   "hintNacht": "Geriau ne naktį?",
+  "nieuwTijden": "Programėlė dabar tiksliau parenka paleidimo laikus. Todėl jie gali skirtis nuo įprastų.",
+  "nieuwOverdagWeg": "Dieną nieko nėra namie? Programėlė dabar pasako, ką geriausia padaryti prieš išeinant ir ką grįžus namo.",
+  "nieuwAutoZon": "Jūsų automobilis dabar dažniau gauna įkrovimo laiką iš jūsų pačių saulės.",
+  "nieuwLangApparaat": "Baseino siurblys ar kitas valandų valandas veikiantis prietaisas dabar gauna saulėčiausias valandas.",
+  "nieuwTimerStap": "Jūsų laikmatis nustatomas 2 ar 3 valandų žingsniais? Dabar tai galite nurodyti prie savo prietaisų. Tada patarimas tiks jūsų laikmačiui.",
   "nieuwKoppelenZon": "Nauja: prijunkite skaitiklį, inverterį ar namų bateriją, dažniausiai savo wifi tinkle. Tada programėlė parodys, kiek moduliai iš tikrųjų duoda dabar ir kiek lieka.",
   "nieuwKoppelenAccu": "Nauja: prijunkite inverterį ar bateriją, dažniausiai savo wifi tinkle. Tada programėlė parodys, kiek iš tikrųjų pilna jūsų baterija dabar ir kiek duoda moduliai.",
   "nieuwKoppelenMeter": "Nauja: prijunkite išmanųjį skaitiklį savo wifi tinkle. Tada programėlė parodys, kiek jūsų namai dabar ima iš tinklo. Tik skaitymas, tik namuose.",
@@ -2247,7 +2332,7 @@
     "x-dart": "String eersteWeekBedrag(String kop) =>\n      '$kop: tiek gali duoti. Kiek tai duoda jums, pamatysite po kelių savaičių skiltyje „$overzichtTitel“.';"
   },
   "proefBegonnenTitel": "Jūsų bandomasis laikotarpis prasidėjo",
-  "proefBegonnenTekst": "Dabar programėlė tikrai gali jums padėti. Todėl nuo šiandien prasideda jūsų nemokamas {dagen} {dagen, plural, one{dienos} few{dienų} other{dienų}} bandomasis laikotarpis. Norėjote tik išbandyti? Per {proberen} {proberen, plural, one{dieną} few{dienas} other{dienų}} grąžinkite ankstesnius nustatymus, ir šis bandomasis laikotarpis nebus įskaičiuotas. Tai galima padaryti tik vieną kartą.",
+  "proefBegonnenTekst": "Dabar programėlė tikrai gali jums padėti. Todėl nuo šiandien prasideda jūsų nemokamas {dagen} {dagen, plural, one{dienos} few{dienų} other{dienų}} bandomasis laikotarpis. Norėjote tik išbandyti? Per {proberen} {proberen, plural, one{dieną} few{dienas} other{dienų}} grąžinkite ankstesnius nustatymus ({pad}), ir šis bandomasis laikotarpis nebus įskaičiuotas. Tai galima padaryti tik vieną kartą.",
   "avondNachtStil": "",
   "@avondNachtStil": {
     "x-dart-only": true,
@@ -2291,7 +2376,12 @@
   "huisNaamNieuw": "Naujų namų pavadinimas",
   "huisNaamThuis": "Namai",
   "huisNaamVakantie": "Sodyba",
-  "huisNieuwStart": "Nauji namai pradeda su tais pačiais nustatymais, be žurnalo. Tada nustatymuose pasirinkite tų namų vietą ir modulius.",
+  "huisNieuwStart": "",
+  "@huisNieuwStart": {
+    "x-dart-only": true,
+    "x-dart-reason": "$grpPlaatsPanelen is not a simple parameter",
+    "x-dart": "String get huisNieuwStart =>\n      \"Nauji namai pradeda su tais pačiais nustatymais, be žurnalo. Tada nustatymuose ($grpPlaatsPanelen) pasirinkite tų namų vietą ir modulius.\";"
+  },
   "huisWisselMislukt": "Pakeisti nepavyko. Liekate namuose „{name}“. Bandykite vėliau.",
   "huisWisselVraag": "Pereiti į „{name}“? Programėlė pasileis iš naujo su tų namų nustatymais ir žurnalu.",
   "huisWisselen": "Pereiti",
@@ -2712,7 +2802,7 @@
   "@winterTekst": {
     "x-dart-only": true,
     "x-dart-reason": "parameter balkon (bool)",
-    "x-dart": "String winterTekst(int maand, {bool balkon = false}) => balkon\n      ? 'Jūsų balkono saulės elektrinė gauna mažai saulės maždaug iki ${const ['sausio', 'vasario', 'kovo', 'balandžio', 'gegužės', 'birželio', 'liepos', 'rugpjūčio', 'rugsėjo', 'spalio', 'lapkričio', 'gruodžio'][maand - 1]}. Saulėtą dieną čia vis tiek matysite geriausią laiką.'\n      : 'Jūsų stogas gauna mažai saulės maždaug iki ${const ['sausio', 'vasario', 'kovo', 'balandžio', 'gegužės', 'birželio', 'liepos', 'rugpjūčio', 'rugsėjo', 'spalio', 'lapkričio', 'gruodžio'][maand - 1]}. Saulėtą dieną čia vis tiek matysite geriausią laiką.';"
+    "x-dart": "String winterTekst(int maand, {bool balkon = false}) => balkon\n      ? 'Jūsų balkono saulės elektrinė gauna mažai saulės maždaug iki ${const ['sausio', 'vasario', 'kovo', 'balandžio', 'gegužės', 'birželio', 'liepos', 'rugpjūčio', 'rugsėjo', 'spalio', 'lapkričio', 'gruodžio'][maand - 1]}. Saulėtą dieną čia vis tiek matysite geriausią laiką.'\n      : 'Jūsų moduliai gauna mažai saulės maždaug iki ${const ['sausio', 'vasario', 'kovo', 'balandžio', 'gegužės', 'birželio', 'liepos', 'rugpjūčio', 'rugsėjo', 'spalio', 'lapkričio', 'gruodžio'][maand - 1]}. Saulėtą dieną čia vis tiek matysite geriausią laiką.';"
   },
   "netTip": "Gerai elektros tinklui: nuo {van} iki {tot} naudokite kuo mažiau elektros. Šviesa, televizorius ir nešiojamas kompiuteris netrukdo.",
   "netTipBron": "Šaltinis: Nyderlandų vyriausybė (Rijksoverheid)",
@@ -2864,6 +2954,7 @@
   "beveiligingMail": "Saugumo problema? Parašykite mums el. laišką.",
   "meldingAanzetten": "Įjungti",
   "urenOntbreken": "Pasirinkite, kurios valandos pigesnės. Iki tol programėlė skaičiuoja su viena kaina.",
+  "urenVerlopen": "Programėlė nėra tikra, ar jūsų valandos ({naam}) dar teisingos. Atnaujinkite programėlę arba įveskite savo pigias valandas. Iki tol programėlė skaičiuoja su viena kaina.",
   "urenKiezen": "Pasirinkite pigias valandas",
   "uurprijzenNogNiet": "Šios dienos valandinių kainų dar nėra. Rytojaus kainos paprastai paskelbiamos po pietų arba vakare.",
   "dektMetZon": "",
@@ -3097,6 +3188,7 @@
   "bandLaag": "Nemokamai arba labai pigu",
   "bandDal": "Pigios valandos",
   "bandMidden": "Įprastos valandos",
+  "waaromDeelsGoedkoop": "Dalis programos veikia pigiomis valandomis ({tijd}).",
   "bandPiek": "Brangios valandos",
   "bandNaam": "",
   "@bandNaam": {
@@ -3278,6 +3370,7 @@
     "x-dart": "String ogPastNiet(String names, {required bool isToday}) =>\n      isToday ? 'Šiandien netelpa į akumuliatorių: $names.' : 'Rytoj netelpa į akumuliatorių: $names.';"
   },
   "ogTeZwaar": "Per galingas jūsų inverteriui: {names}.",
+  "ogKoudeWas": "Skalbiant šaltai vanduo nešildomas ir reikia daug mažiau elektros.",
   "ogMeldingTitel": "Rytoj elektros bus mažai",
   "ogMeldingTekst": "",
   "@ogMeldingTekst": {
@@ -3329,7 +3422,12 @@
   "schattingZekerHoog": "Patikimumas: aukštas.",
   "schattingZekerMiddel": "Patikimumas: vidutinis. Naudokite įvertį kaip kryptį, ne kaip pažadą.",
   "schattingZekerLaag": "Patikimumas: žemas. Naudokite įvertį tik kaip apytikslę kryptį.",
-  "schattingBijgewerkt": "Šie skaičiai atnaujinti {datum}.",
+  "schattingBijgewerkt": "",
+  "@schattingBijgewerkt": {
+    "x-dart-only": true,
+    "x-dart-reason": "call to datumEind",
+    "x-dart": "String schattingBijgewerkt(String datum) =>\n      \"Šie skaičiai atnaujinti ${datumEind(datum)}\";"
+  },
   "schattingBronnenUitleg": "Įvertis yra mūsų pačių darbas, padarytas iš atvirų duomenų. Šiuos duomenis apdorojome. Duomenų autoriai įverčio nei padarė, nei patvirtino.",
   "schattingNiet": "Apie jus niekas nesiunčiama: programėlė atsisiunčia tik jūsų kainų zonos failą, kuris ten visiems vienodas. Kaip ir per kiekvieną užklausą, serveris mato jūsų IP adresą (žr. privatumo pranešimą). Nenaudojame jokių mokamų biržos duomenų, tik atvirus duomenis su licencija arba su raštišku leidimu.",
   "schattingTwijfel": "Abejojate? Pažiūrėkite savo tiekėjo programėlėje: ten nurodyta tikroji jūsų kaina.",
@@ -3587,7 +3685,7 @@
   "opbrengstVraag": "Kiek kWh vakar rodė jūsų inverterio programėlė?",
   "opbrengstVeld": "Vakarykštė gamyba",
   "waakhondUitlegTitel": "Ką daro sargas?",
-  "waakhondUitleg": "Kasdien programėlė apskaičiuoja, kiek elektros turėtų pagaminti jūsų moduliai.\n\nRetkarčiais įveskite, ką rodo inverterio programėlė. Tada sargas palygina šiuos du skaičius. Skaičiuojamos tik dienos, kai pakanka saulės.\n\nKai įvesite bent 5 tokias dienas, sargas palygina jūsų paskutinių 4 mėnesių įvestų dienų vidurkį su tuo, ko buvo tikimasi. Rezultatą matote čia, ekrane Šiandien. Jei jis aiškiai per mažas, gali būti kas nors negerai: vis atsijungiantis inverteris, sugedęs modulis, nešvarumai ar naujas šešėlis.\n\nTai, ką įvedate, programėlė taip pat naudoja prognozei pritaikyti. Labiausiai skaičiuojasi naujausios dienos.\n\nJei nieko neįvesite, sargas nieko nedaro.",
+  "waakhondUitleg": "Kasdien programėlė apskaičiuoja, kiek elektros turėtų pagaminti jūsų moduliai.\n\nRetkarčiais įveskite, ką rodo inverterio programėlė. Tada sargas palygina šiuos du skaičius. Skaičiuojamos tik dienos, kai pakanka saulės.\n\nKai įvesite bent 5 tokias dienas, sargas palygina jūsų vėliausiai įvestų dienų (ne daugiau kaip 20) vidurkį su tuo, ko buvo tikimasi. Rezultatą matote čia, ekrane Šiandien. Jei jis aiškiai per mažas, gali būti kas nors negerai: vis atsijungiantis inverteris, sugedęs modulis, nešvarumai ar naujas šešėlis.\n\nTai, ką įvedate, programėlė taip pat naudoja prognozei pritaikyti. Didžiausią svorį turi naujausios dienos.\n\nJei nieko neįvesite, sargas nieko nedaro.",
   "begrepen": "Supratau",
   "opslaan": "Išsaugoti",
   "annuleren": "Atšaukti",
@@ -3636,6 +3734,7 @@
   "widgetPinKnop": "Pridėti valdiklį",
   "nietNu": "Ne dabar",
   "feedbackTitel": "Atsiliepimai ir pagalba",
+  "feedbackRij": "Parašykite mums žinutę",
   "feedbackUitleg": "Kažkas neveikia arba turite idėją? Žinutė siunčiama per jūsų pačių el. pašto ar pokalbių programėlę. Galite rašyti lietuviškai.",
   "feedbackNaar": "Mūsų el. pašto adresas: {email}",
   "feedbackSoort": "",
@@ -3758,8 +3857,8 @@
   },
   "timerStapVraag": "Kokiais žingsniais nustatomas laikmatis?",
   "timerStapHint": "Iš pradžių pusvalandžiais, vėliau valandomis? Tada pasirinkite „{uur}“.",
-  "timerMerkStapEerstHalf": "Kai laikas ilgesnis nei {grens}, šis prietaisas nustatomas visomis valandomis. Žingsniu pasirinkite „{uur}“.",
-  "timerMerkStapVan": "Šio prietaiso žingsnis: {uren}.",
+  "timerMerkStapEerstHalf": "Kai laikas ilgesnis nei {grens}, šio prietaiso laikmatis nustatomas tik sveikomis valandomis. Žingsniu pasirinkite „{uur}“.",
+  "timerMerkStapVan": "Šio prietaiso laikmačio žingsnis: {uren}.",
   "timerMerkMaxVerschilt": "Kiek galima nustatyti į priekį, priklauso nuo modelio.",
   "timerLetOpKop": "Prietaisas daro ką kita?",
   "timerLetOpStart": "Laikas neskaičiuojamas? Patikrinkite, ar gerai uždarytos durelės ir ar paspaudėte paleidimo mygtuką.",
@@ -3787,6 +3886,12 @@
   "timerMerkGeenSchakelaar": "Tarp lizdo ir šio prietaiso nedėkite laiko relės ar kito jungiklio. Naudojimo instrukcija tai draudžia.",
   "timerMerkTeKort": "Laikas trumpesnis už programą? Tada prietaisas pradeda iškart.",
   "timerMerkVenster": "Laikrodyje pasirenkate pradžios ir pabaigos laiką. Perkelkite juos iš programėlės.",
+  "timerStapZelfAan": "{naam}: kai laikmačio žingsnis yra {stap}, netelpa į saulėtas valandas. Galite įjungti patys {tijd}.",
+  "timerMerkVensterStart": "Laikrodyje pasirenkate tik pradžios laiką. Perkelkite jį iš programėlės.",
+  "timerMerkVensterUren": "Laikrodyje pasirenkate pradžios laiką, o tada valandų skaičių. Suskaičiuokite valandas nuo pradžios iki pabaigos programėlėje.",
+  "timerMerkStopKnop": "Norite atšaukti? Dar kartą paspauskite laikmačio mygtuką.",
+  "timerMerkSlotOpen": "Ar įkroviklis užrakintas? Tada įkrovimas neprasidės. Pirmiausia jį atrakinkite.",
+  "timerMerkLaadklep": "Prijunkite laidą ir užrakinkite automobilį. Tada per minutę paspauskite mygtuką įkrovimo dangtelyje. Tik tada automobilis laukia.",
   "timerLetOpSchakelklok": "Nejunkite skalbyklės, džiovyklės ar indaplovės prie laiko relės ar išmaniojo kištuko. Daug gamintojų tai draudžia. Naudokite paties prietaiso laikmatį.",
   "timerMerkFout": "Turite {modellen}, pagamintą nuo 2024 m. rugpjūčio iki lapkričio? Dėl gedimo ji gali pradėti iškart. Gamintojas ją taiso nemokamai.",
   "timerMerkStap10": "Šis prietaisas nustatomas dešimties minučių žingsniais.",
@@ -3844,8 +3949,20 @@
     "x-dart": "String get backupTerugzetten =>\n      'Atkurti? Bakstelėkite „$verhuisOpenen“ ir pasirinkite naujausią to aplanko failą.';"
   },
   "backupIphone": "iPhone ar iPad jūsų duomenys yra paties įrenginio atsarginėje kopijoje (iCloud arba kompiuteryje), jei ji įjungta.",
+  "tochThuis": "",
+  "@tochThuis": {
+    "x-dart-only": true,
+    "x-dart-reason": "parameter isToday (bool)",
+    "x-dart": "String tochThuis({required bool isToday}) => isToday\n      ? \"Šiandien vis dėlto kas nors bus namie\"\n      : \"Rytoj vis dėlto kas nors bus namie\";"
+  },
+  "nogEenWas": "Turite dar skalbinių? Įjunkite tarp {van} ir {tot}, ir šis skalbimas taip pat veiks daugiausia iš saulės.",
+  "nogTeKomen": "",
+  "@nogTeKomen": {
+    "x-dart-only": true,
+    "x-dart-reason": "call to approxKwh",
+    "x-dart": "String nogTeKomen(String kwh) => \"Dar laukiama: ${approxKwh(kwh)}.\";"
+  },
   "ookGoed": "Taip pat tinka: įjungti {tijd}",
-  "ookGoedVoor": "{apparaat}: taip pat tinka įjungti {tijd}",
   "betereVertalingLink": "Geresnis vertimas? Praneškite mums",
   "regelWaardeBesparing": "Jūsų pačių suvartota kWh vertesnė maždaug {bedrag} nei į tinklą atiduota kWh.",
   "regelWaardeSchatting": "Tai atsargus įvertis. Jį apskaičiavome patys pagal toliau nurodytą šaltinį.",
@@ -3894,7 +4011,7 @@
   "regelFeitGeenBtwTitel": "Dabar be PVM: saulės elektrinės ir baterijos",
   "regelFeitGeenBtw": "Įsirengiate saulės elektrinę arba namų bateriją? Dabar PVM nemokate. Vėliau jis bus 5 %. Jei perkate be įrengimo, PVM mokate.",
   "regelFeitPiekVergoedingTitel": "Daugiau už elektrą įtemptomis valandomis",
-  "regelFeitPiekVergoeding": "Tinklo įmonės privalo mokėti už elektrą, kurią namai atiduoda įtemptomis valandomis. Paklauskite tiekėjo, kurios tai valandos ir kiek gausite.",
+  "regelFeitPiekVergoeding": "Tinklo operatoriai privalo mokėti už elektrą, kurią namai atiduoda įtemptomis valandomis. Paklauskite tiekėjo, kurios tai valandos ir kiek gausite.",
   "regelFeitUurprijsTitel": "Pasirinkite valandines kainas",
   "regelFeitUurprijs": "Ar už atiduotą elektrą vis dar gaunate mėnesio kainą? Galite paprašyti tiekėjo valandinių kainų. Tada jums gali išmokėti didesnę likučio dalį. Grįžti prie mėnesio kainos nebegalėsite.",
   "regelFeitAftrekTitel": "Mokesčio lengvata už 2026 m. saulės elektrinę",
@@ -3904,7 +4021,7 @@
   "regelFeitVerlooptTitel": "Jūsų kreditas baigiasi",
   "regelFeitVerloopt": "Kreditas už atiduotą elektrą galioja {maanden} mėn. Po to jis nebeatimamas iš sąskaitos. Panaudokite jį laiku.",
   "regelFeitAnderHuisTitel": "Panaudokite kreditą kitiems namams",
-  "regelFeitAnderHuis": "Ar liko kredito už atiduotą elektrą? Jį galite panaudoti ir kitiems jūsų vardu registruotiems namams, jei tinklo įmonė arba tiekėjas tas pats. Pasiteiraukite.",
+  "regelFeitAnderHuis": "Ar liko kredito už atiduotą elektrą? Jį galite panaudoti ir kitiems jūsų vardu registruotiems namams, jei tinklo operatorius arba tiekėjas tas pats. Pasiteiraukite.",
   "regelFeitPerMaandTitel": "Užskaitoma kas mėnesį",
   "regelFeitPerMaand": "Atiduota elektra užskaitoma tik su elektra, kurią tą patį mėnesį paimate iš tinklo. Todėl saulėtais mėnesiais kuo daugiau elektros naudokite namuose.",
   "regelFeitAanmeldenTitel": "Užregistruokite saulės elektrinę",
@@ -3915,6 +4032,26 @@
   "regelFeitHelft": "Paprastai į tinklą galite parduoti iki pusės savo stogo elektros. Namų ūkiui dėl to nereikia registruoti verslo.",
   "regelFeitKortingOverTitel": "Liko mokesčio kredito iš ankstesnių metų?",
   "regelFeitKortingOver": "Po 2025 m. įrengtoms saulės elektrinėms federalinio mokesčio kredito nebėra. Ar liko dalis ankstesnio kredito? Galite ją perkelti į kitą deklaraciją.",
+  "regelFeitOudeDatumTitel": "Senoji tvarka baigiasi konkrečią dieną",
+  "regelFeitOudeDatum": "Ar jums vis dar taikoma senoji tvarka, kai į tinklą atiduota elektra atimama iš jūsų suvartojimo? Visiems ji baigiasi čia nurodytą dieną. Po jos išmintingiau saulės elektrą naudoti namuose.",
+  "regelFeitMeldNaTitel": "Nauja saulės elektrinė? Užregistruokite ją",
+  "regelFeitMeldNa": "Užregistruokite naują saulės elektrinę: {naam}. Jei tai padarysite per keturias savaites nuo paleidimo, suspėsite laiku.",
+  "regelFeitMeldVoorTitel": "Pirma registruokite, tada įjunkite",
+  "regelFeitMeldVoor": "Užregistruokite saulės elektrinę prieš jai pradedant gaminti elektrą: {naam}. Dažnai tai padaro montuotojai. Pasiteiraukite.",
+  "regelFeitNulBtwTitel": "Namų saulės elektrinei PVM netaikomas",
+  "regelFeitNulBtw": "Įsirengiate saulės elektrinę ant savo namo? Už modulius ir įrengimą PVM nemokate.",
+  "regelFeitKleinBelastingvrijTitel": "Maža elektrinė? Pajamų mokesčio nėra",
+  "regelFeitKleinBelastingvrij": "Parduodate savo namo saulės elektrinės elektrą? Jei elektrinė maža, pajamų mokesčio už tai nemokate. Šaltinyje rasite, iki kokio dydžio tai galioja.",
+  "regelFeitTwintigJaarTitel": "Atlygis mokamas 20 metų",
+  "regelFeitTwintigJaar": "Įstatymo nustatytas atlygis už į tinklą atiduotą elektrą mokamas 20 metų. Pasitikrinkite, kada jis baigiasi jums. Tada laiku pasirinksite ką nors nauja.",
+  "regelFeitUurMarktTitel": "Atlygis priklauso nuo to momento kainos",
+  "regelFeitUurMarkt": "Neturite kito susitarimo su tinklo operatoriumi? Tada atlygis už į tinklą atiduotą elektrą priklauso nuo to momento rinkos kainos. Saulėtomis valandomis ji gali būti maža. Mažoms elektrinėms lieka mažiausias atlygis.",
+  "regelFeitOpAfstandTitel": "Avariniu atveju galia mažinama nuotoliu",
+  "regelFeitOpAfstand": "Naujų saulės elektrinių galią turi būti galima sumažinti arba išjungti jas nuotoliu. Tai daroma tik elektros tinklo avarijos atveju, kaip paskutinė priemonė. Kartais tai galioja tik nuo tam tikro dydžio.",
+  "regelFeitStopcontactTitel": "Saulės elektra dingus elektrai",
+  "regelFeitStopcontact": "Dingo elektra? Daug saulės elektrinių turi avarinį režimą su atskiru kištukiniu lizdu. Jau dabar išsiaiškinkite, kur tas lizdas ir kaip įjungti avarinį režimą.",
+  "regelFeitSteunTitel": "Parama saulės elektrinei namuose",
+  "regelFeitSteun": "Saulės elektrinei ant jūsų namo yra parama: {naam}. Šaltinyje pasitikrinkite, ar galite ją gauti. Padarykite tai prieš ką nors užsakydami.",
   "eenvoudigeWeergave": "Paprastas vaizdas",
   "eenvoudigeWeergaveUitleg": "Rodo tik tai, ką reikia daryti dabar, didelėmis raidėmis.",
   "meerContrast": "Daugiau kontrasto",
@@ -4060,7 +4197,7 @@
     "x-dart": "String specialWaarom(bool avoid, String from, String to) => avoid\n      ? 'Paprašėte šiandien nuo $from iki $to nenaudoti elektros. Programėlė tada nieko neplanuoja.'\n      : 'Nurodėte, kad šiandien nuo $from iki $to elektra nemokama ar labai pigi. Programėlė renkasi tas valandas, kai gali.';"
   },
   "prijsVanafKnop": "Nauja kaina nuo datos",
-  "prijsVanafUitleg": "Pavyzdžiui, nauja sutartis nuo sausio 1 d. Iki tos dienos programėlė skaičiuoja su dabartine kaina, po to su nauja. Tai, ką sutaupėte ankstesniais metais, ir toliau skaičiuojama senąja kaina. Bet tai, ką sutaupėte tais metais iki tos dienos, tada skaičiuojama nauja kaina.",
+  "prijsVanafUitleg": "Pavyzdžiui, nauja sutartis nuo sausio 1 d. Diena gali būti ir jau praėjusi. Iki tos dienos programėlė skaičiuoja su dabartine kaina, po to su nauja. Tai, ką sutaupėte ankstesniais metais, ir toliau skaičiuojama senąja kaina. Bet tai, ką sutaupėte tais metais iki tos dienos, tada skaičiuojama nauja kaina.",
   "prijsVanafDag": "Nuo",
   "prijsVanafRegel": "Nuo {datum}: {bedragen}",
   "margeRand": "Programėlė laikosi {min} min. atstumu nuo pigių valandų pradžios ir pabaigos, jei programa dar telpa. Jūsų skaitiklio laikrodis gali šiek tiek skirtis. Šį {min} min. atstumą programėlė pasirinko pati.",
@@ -4100,11 +4237,18 @@
   "alNetUrenAlEr": "Šios valandos jau yra sąraše.",
   "alNetUrenAfgerond": "Suapvalinta iki pilnų valandos ketvirčių: {uren}.",
   "blokHalf": "Pasirinkite pradžios ir pabaigos laiką. Kitaip šis blokas neskaičiuojamas.",
-  "prijsAndereOok": "Įveskite ir kitą kainą, tada apskaičiuosime jūsų sutaupymą.",
-  "contractLiepKop": "Jūsų sutartis galiojo iki {datum}. Ar jūsų pigios valandos ir kaina vis dar teisingos?",
+  "prijsAndereOok": "Įveskite ir kitą kainą.",
+  "contractLiepKop": "",
+  "@contractLiepKop": {
+    "x-dart-only": true,
+    "x-dart-reason": "call to datumEind",
+    "x-dart": "String contractLiepKop(String datum) =>\n      \"Jūsų sutartis galiojo iki ${datumEind(datum)} Ar jūsų pigios valandos ir kaina vis dar teisingos?\";"
+  },
   "vergelijkUurGoedkoperSchatting": "Su valandinėmis kainomis, kurias programėlė dabar žino, mokėtumėte apie {verschil} už kWh mažiau nei su šia fiksuota kaina. Viena ar dvi dienos mažai pasako apie visus metus.",
   "vergelijkVastGoedkoperSchatting": "Su valandinėmis kainomis, kurias programėlė dabar žino, ši fiksuota kaina būtų apie {verschil} už kWh mažesnė. Viena ar dvi dienos mažai pasako apie visus metus.",
+  "gisterenAlGezet": "Laikmatį nustatėte jau vakar vakare? Palikite jį taip.",
   "meldingLaterKlaar": "Nustatysite vėliau? Pasirinkite nustatymą, su kuriuo jis baigs apie {tijd}.",
+  "meldingLaterApp": "Nustatysite vėliau? Tinkamą nustatymą tada matysite programėlėje.",
   "avondLaatRond": "{name}: tegul programa prasideda rytoj apie {tijd}.",
   "prijsVanafKosten": "Ar keičiasi ir mokestis už atiduotą elektrą? Tą dieną pakeiskite jį patys.",
   "widgetTijdWeinigUit": "Laikas sąskaitai mažai keičia",
@@ -4125,7 +4269,14 @@
     "x-dart-reason": "parameter isToday (bool)",
     "x-dart": "String waaromWachtZonniger(String dag, String kwhDag, String kwhNu,\n          {required bool isToday}) =>\n      \"$dag vienas prietaiso ciklas gali gauti ${approxKwh(kwhDag)} savos saulės, ${isToday ? 'šiandien' : 'rytoj'} ${approxKwh(kwhNu)}. ${isToday ? 'Šiandien' : 'Rytoj'} nėra gero saulėto momento jūsų prietaisams, tą dieną tikriausiai bus.\";"
   },
-  "zelfdePanelenUitleg": "Tie patys moduliai? Tada programėlė ištrins šešėlį ir tai, ką išmoko apie jūsų modulius. Jūsų moduliai ir baterija liks.",
+  "zelfdePanelenUitleg": "",
+  "@zelfdePanelenUitleg": {
+    "x-dart-only": true,
+    "x-dart-reason": "parameter batterij (bool)",
+    "x-dart": "String zelfdePanelenUitleg({required bool batterij}) =>\n      \"Tie patys moduliai? Tada programėlė ištrins šešėlį ir tai, ką išmoko apie jūsų modulius. Jūsų moduliai${batterij ? ' ir baterija' : ''} liks.\";"
+  },
+  "verhuisOokGewist": "Taip pat ištrinama: {namen}.",
+  "verhuisDakOokGewist": "Pasirinkus „{ja}“ taip pat ištrinama: {namen}.",
   "detailBereik": "Įveskite skaičių nuo {van} iki {tot} {eenheid}.",
   "verhuisPrijzenWeg": "Taip pat ištrinamos jūsų elektros kainos ir atsakymai apie sutartį.",
   "timerReiktTeKort": "Šis laikmatis nesiekia toliau, nei trunka programa. Tada programėlė parodo laiką, kada įjungti prietaisą patiems.",
@@ -4141,9 +4292,19 @@
   "regelStekkerVlaanderen": "Jei rinkinys mažesnis nei {watts} W ir turite skaitmeninį skaitiklį, pranešti nereikia. Nuo {watts} W arba su senu skaitikliu praneškite apie jį tinklo operatoriui.",
   "nlDalNietAltijdGoedkoper": "Taip pat patikrinkite, ar pigios valandos tikrai pigesnės. Daugelis tiekėjų ima tą pačią kainą.",
   "regelPiekReferentie": "Tinklo mokestis virš jūsų bazinės galios",
-  "regelUiterlijkVanaf": "Galioja vėliausiai nuo {datum}. Kai kuriose tinklo zonose anksčiau.",
+  "regelUiterlijkVanaf": "",
+  "@regelUiterlijkVanaf": {
+    "x-dart-only": true,
+    "x-dart-reason": "call to datumEind",
+    "x-dart": "String regelUiterlijkVanaf(String datum) =>\n      \"Galioja vėliausiai nuo ${datumEind(datum)} Kai kuriose tinklo zonose anksčiau.\";"
+  },
   "netbedrijfVerhuisd": "Jūs persikraustėte. Dabar jūsų tinklo operatorius gali būti kitas.",
-  "autoFaseUitleg": "Svarbu, kaip kraunamas jūsų automobilis, o ne namo įvadas. Nežinote? Rinkitės 1 fazę.",
+  "autoFaseUitleg": "",
+  "@autoFaseUitleg": {
+    "x-dart-only": true,
+    "x-dart-reason": "parameter noordAmerika (bool)",
+    "x-dart": "String autoFaseUitleg({bool noordAmerika = false}) =>\n      \"Svarbu, kaip kraunamas jūsų automobilis, o ne namo įvadas. Nežinote? Rinkitės 1 fazę.\";"
+  },
   "ampUitleg": "Tai rasite programėlėje arba įkroviklio duomenų lentelėje. Jei automobilis kraunasi mažesne srove, pasirinkite tai, ką gali automobilis.",
   "autoGemeten": "Išmatuota jūsų įkrovikliu: {kw} kW.",
   "autoGemetenOvernemen": "Perimti",
@@ -4196,17 +4357,18 @@
   "vergelijkGoedkoopHoger": "Kaina pigiomis valandomis yra didesnė nei brangiomis valandomis. Ar tai teisinga?",
   "somTipDoeIk": "Patarimas įskaičiuojamas, kai tik paliečiate „{doeIk}“.",
   "gratisVoorJouProefAl": "Neturite saulės modulių ir visą dieną mokate tą pačią kainą. Tada nėra ko atrakinti: viskas programėlėje lieka nemokama. Jei atsiras moduliai, pigios valandos ar valandinės kainos, naujas nemokamas bandomasis laikotarpis neprasidės. Galioja jūsų ankstesnis bandomasis laikotarpis.",
+  "gratisVoorJouUurGeen": "Neturite saulės modulių, o programėlė negali parodyti jūsų valandinių kainų. Kol taip yra, viskas programėlėje lieka nemokama.",
   "verhuisFoutTeGroot": "Šis failas per didelis. SunMoment failas yra daug mažesnis. Pasirinkite failą, kurį sukūrė senasis telefonas.",
   "bronnenData": "Vietovės: GeoNames (CC BY 4.0). Prietaisų elektros naudojimo eiga: REFIT, University of Strathclyde (CC BY 4.0). Vietovės saulės metai: PVGIS, © Europos Sąjunga. Programėlė šiuos duomenis apdorojo.",
   "terugleverGrensUitlegPlan": "Tuščia = ribos nėra. Jūsų tinklo operatorius arba montuotojas tai žino. Tada programėlė daug elektros naudojančius prietaisus mieliau dės į valandas, kai jūsų moduliai duoda daugiau nei ta riba.",
   "eigenGrens": "Didžiausia jūsų prijungimo galia",
-  "eigenGrensUitleg": "Tuščia = ribos nėra. Pavyzdžiui, jūsų pagrindinis saugiklis arba galia sutartyje. Programėlė įspėja, kai jūsų planas kartu viršija ribą. Pati ji nieko neperkelia. Kilovatais: 3 × 25 A yra apie 17 kW, 1 × 40 A apie 9 kW.",
+  "eigenGrensUitleg": "Tuščia = ribos nėra. Pavyzdžiui, jūsų pagrindinis saugiklis arba galia sutartyje. Programėlė įspėja, kai jūsų plano prietaisai kartu viršija ribą. Tik automobilis tada gauna kitą laiką arba mažesnę įkrovimo srovę, visa kita lieka. Kilovatais: 3 × 25 A yra apie 17 kW, 1 × 40 A apie 9 kW.",
   "eigenGrensNotitie": "Vienas po kito, ne kartu: tai padeda neviršyti jūsų {kw} ribos.",
   "eigenGrensBoven": "Apie {tijd} jūsų planas kartu ima maždaug {kw}. Tai daugiau nei jūsų riba {grens}. Vieną prietaisą įjunkite vėliau.",
   "eigenGrensTegelijk": "Kartu: {lijst}. Programėlė prideda likusių namų suvartojimo įvertį.",
   "eigenGrensDeAuto": "automobilis",
   "eigenGrensDeBoiler": "vandens šildytuvas",
-  "eigenGrensAuto": "Ar tuo metu kraunamas automobilis? Pasirinkite mažesnę įkrovimo srovę arba kraukite vėliau.",
+  "eigenGrensAuto": "Ar tuo metu kraunamas automobilis? Pasirinkite mažesnę įkrovimo srovę ({pad}) arba kraukite vėliau.",
   "klaarVoor": "Paruošta iki",
   "klaarVoorUitleg": "Ar turi būti baigta laiku? Tada programėlė parenka geriausią laiką, kuris baigiasi anksčiau.",
   "klaarVoorGeen": "Nėra nustatyto laiko",
@@ -4230,7 +4392,12 @@
   "contractTot": "Sutartis galioja iki",
   "contractTotUitleg": "Įrašysite pabaigos datą? Tada maždaug prieš šešias savaites pamatysite vieną ramią kortelę, kad peržiūrėtumėte sutartį.",
   "nietIngevuld": "Neužpildyta",
-  "contractEindeKop": "Jūsų sutartis galioja iki {datum}. Geras metas ramiai peržiūrėti:",
+  "contractEindeKop": "",
+  "@contractEindeKop": {
+    "x-dart-only": true,
+    "x-dart-reason": "call to datumEind",
+    "x-dart": "String contractEindeKop(String datum) =>\n      \"Jūsų sutartis galioja iki ${datumEind(datum)} Geras metas ramiai peržiūrėti:\";"
+  },
   "contractKijkUren": "ar joje yra pigių valandų, ir kokių",
   "contractKijkTerug": "kiek kainuoja ar duoda į tinklą atiduota elektra",
   "contractKijkSoort": "fiksuota kaina ar kaina pagal valandą",
@@ -4283,16 +4450,31 @@
     "x-dart-reason": "parameter isToday (bool)",
     "x-dart": "String ogGeneratorNietNodig({required bool isToday}) =>\n      \"Generatorius: ${isToday ? 'šiandien' : 'rytoj'} nereikalingas. Saulė vis tiek įkraus akumuliatorių.\";"
   },
-  "ogWeerVoor": "Orai skirti vietai {plaats}. Esate kitur? Pasirinkite vietą nustatymuose.",
+  "ogWeerVoor": "",
+  "@ogWeerVoor": {
+    "x-dart-only": true,
+    "x-dart-reason": "$instellingen is not a simple parameter",
+    "x-dart": "String ogWeerVoor(String plaats) =>\n      \"Orai skirti vietai $plaats. Esate kitur? Pasirinkite vietą ($instellingen → $grpPlaatsPanelen → $grpPlaats).\";"
+  },
   "panelenMeerDan": "Daugiau nei {max}? Pasirinkite {max}. Skiltyje {pad} likusius pridėkite kaip antrą stogo dalį.",
   "aannamePanelenGeschat": "Modulių skaičius yra apytikslis: nustatymo metu jo dar nežinojote.",
   "accuStandHuisUitleg": "Pažiūrėkite savo baterijos ar inverterio programėlėje. Įveskite ten rodomą procentą.",
   "allInZonderNettarief": "Prie to dar prisideda jūsų tinklo operatoriaus tarifas. Programėlė jį įskaičiuoja.",
-  "frAchtUren": "Prancūzijoje skaitiklis su pigiomis valandomis turi 8 pigias valandas per parą. Jūs įvedėte {duur}. Gal trūksta bloko, pavyzdžiui, po pietų?",
+  "frAchtUren": "",
+  "@frAchtUren": {
+    "x-dart-only": true,
+    "x-dart-reason": "call to datumEind",
+    "x-dart": "String frAchtUren(String duur) =>\n      \"Prancūzijoje skaitiklis su pigiomis valandomis turi 8 pigias valandas per parą. Jūs įvedėte ${datumEind(duur)} Gal trūksta bloko, pavyzdžiui, po pietų?\";"
+  },
   "totaalBeurten": "{runs}× savo saulės energija",
   "hetHelePlan": "Visas planas",
   "gebruiktAanname": "Tai įprastas ciklas: programėlė remiasi tokiu suvartojimu.",
-  "aannameProgramma": "{naam}: programėlei programa trunka {duur}.",
+  "aannameProgramma": "",
+  "@aannameProgramma": {
+    "x-dart-only": true,
+    "x-dart-reason": "call to datumEind",
+    "x-dart": "String aannameProgramma(String naam, String duur) =>\n      \"$naam: programėlei programa trunka ${datumEind(duur)}\";"
+  },
   "timerAndersKop": "Ne visai tinka?",
   "timerAndersUitleg": "Ar jūsų prietaisas leidžia nustatyti tik pradžios laiką, pvz., pradžia 10:00? Tada pasirinkite „{geen}“ ir laiką nustatykite patys. Tada programėlė planuoja tik dienomis, kai kas nors yra namie. Ar jūsų laikmatis neleidžia nustatyti tokio trumpo laiko, kaip sako programėlė? Tada įjunkite mašiną tuo metu patys.",
   "accuStekkerNietVol": "",
@@ -4374,6 +4556,7 @@
   "iKwpEenheid": "kWp",
   "lGrijsBeste": "{apparaat}: jei reikia, geriausia {tijd}",
   "lVoorDeZon": "Prieš saulėtas valandas, kad saulė liktų džiovyklei.",
+  "bwZonEnPrijs": "Parinkta pagal saulę ir elektros kainą.",
   "sJaarBedragFout": "Įrašykite sumą per metus, su kableliu arba tašku.",
   "sGetalGroterDanNul": "Įrašykite skaičių, didesnį nei 0.",
   "zAccuAannamesEigen": "",
@@ -4425,6 +4608,21 @@
   },
   "vWaakhondGrens": "Įrašėte ribą, kiek galite atiduoti į tinklą. Saulėtomis dienomis ta riba gali stabdyti jūsų modulius. Tada mažesnė gamyba yra normali.",
   "vCsvLeeg": "Jūsų žurnale dar nėra paleidimų, todėl dar nėra kuo dalytis.",
+  "aiStapGevolg": "Todėl prietaisas įsijungs apie {echt}, o ne geriausiu metu, apie {best}.",
+  "aiStapPrecies": "Jei laikmatį nustatysite {tijd}, prietaisas įsijungs geriausiu metu.",
+  "aiMorgenAan": "Įjunkite rytoj {tijd}.",
+  "aiStilSamen": "",
+  "@aiStilSamen": {
+    "x-dart-only": true,
+    "x-dart-reason": "parameter isToday (bool)",
+    "x-dart": "String aiStilSamen(String namen, String van, String tot,\n          {required bool isToday}) =>\n      '${isToday ? 'Šiandien nėra tinkamo laiko: $namen.' : 'Rytoj nėra tinkamo laiko: $namen.'} Pagal jūsų nustatymus nuo $van iki $tot nieko neplanuojama.';"
+  },
+  "aiAccuRijDag": "",
+  "@aiAccuRijDag": {
+    "x-dart-only": true,
+    "x-dart-reason": "parameter isToday (bool)",
+    "x-dart": "String aiAccuRijDag(String name, String tijd, {required bool isToday}) =>\n      isToday ? \"$name: šiandien iš baterijos, nuo $tijd\" : \"$name: rytoj iš baterijos, nuo $tijd\";"
+  },
   "liveOverGenoeg": "Dabar {kw} kW perteklius, pakanka: {namen}.",
   "klokVerzetOp": "{datum} laikrodis persukamas viena valanda. Tada pažiūrėkite čia dar kartą: laikas gali būti kitas.",
   "meldTijdTip": "Prietaisus dažniausiai įjungiate apie {tijd}. Pranešimas gali ateiti prieš pat tai.",
@@ -4447,5 +4645,21 @@
   "perMaand": "Pagal mėnesius",
   "perMaandTelefoon": "Tai šio telefono ciklai.",
   "perMaandEerder": "Senesnių ciklų mėnesio programėlė nebežino. Jie įskaičiuoti prie „{sinds}“.",
-  "eersteBeurt": "Pirmas ciklas: {maand}"
+  "eersteBeurt": "Pirmas ciklas: {maand}",
+  "prijsVerwachtingOud": "Čia rodomos valandinės kainos yra prognozė (paskutinis atnaujinimas: {tijd}). Naujesnės dabar nėra, todėl kainos gali būti kitokios.",
+  "backupLogBestand": "Trūksta senesnių įrašų? Tada pasirinkite „{bestand}“. Šis failas sukurtas prieš sugendant žurnalui.",
+  "logBeschadigd": "Dalis jūsų žurnalo buvo sugadinta ir jos nepavyko perskaityti. Todėl čia gali trūkti senesnių įrašų. Nuo šiol programėlė skaičiuoja toliau kaip įprasta.",
+  "opbrengstTitelDag": "Įveskite savo modulių gamybą",
+  "opbrengstVraagDag": "Kiek kWh jūsų inverterio programėlė rodo už šią dieną?",
+  "opbrengstKlopt": "Tą dieną programėlė tikėjosi {verwacht}. Skirtumas didelis. Ar skaičius ir diena teisingi? Tada dar kartą palieskite „{knop}“.",
+  "antwoordFactor": "",
+  "@antwoordFactor": {
+    "x-dart-only": true,
+    "x-dart-reason": "parameter lager (bool)",
+    "x-dart": "String antwoordFactor(int pct, String vraag, {required bool lager}) => lager\n      ? \"Dabar programėlė tikisi ${percent(pct)} mažiau. Taip yra dėl jūsų atsakymų į „$vraag“.\"\n      : \"Dabar programėlė tikisi ${percent(pct)} daugiau. Taip yra dėl jūsų atsakymų į „$vraag“.\";"
+  },
+  "tipLijnLijst": "Šiltą, saulėtą dieną skalbinius džiaukite lauke, o ne džiovyklėje.",
+  "grafiekVerwachtGemeten": "Išmatuotomis valandomis programėlė tikėjosi {kwh} saulės.",
+  "csvBereik": "Faile yra jūsų ciklai per paskutines {dagen} dienų.",
+  "bespaardBekend": "Sutaupyta per ciklus, kurių kaina žinoma: {bedrag}."
 }

@@ -1,4 +1,5 @@
 import 'dart:convert';
+import 'dart:math' show max;
 
 import 'package:flutter/foundation.dart' show visibleForTesting;
 import 'package:shared_preferences/shared_preferences.dart';
@@ -11,7 +12,9 @@ import 'earn_back.dart' show HourlyWorth, earnedBackKey, hourlyWorthKey;
 import 'measure_log.dart';
 import 'measured_log.dart';
 import 'profiles.dart' show Houses, houseKeys;
+import 'savings.dart' show currencyDecimals;
 import 'settings.dart';
+import '../l10n/strings.dart' show S;
 import 'shift_log.dart';
 import 'high_contrast.dart' show loadHighContrast;
 import 'simple_view.dart' show loadSimpleView;
@@ -375,6 +378,7 @@ const Set<String> phoneMoveHouseCarried = {
   'shift_log_v1',
   'yield_log_v1',
   'measured_sun_v1',
+  'measure_days_v1',
   'earned_back_v1',
   'hourly_worth_v1',
   'boiler_klok_v1',
@@ -388,6 +392,8 @@ const Set<String> phoneMoveHouseCarried = {
 /// leaves them out of the house in use ([phoneMoveLeftOut]): caches that
 /// are fetched again, today only, and this phone's network log.
 const Set<String> phoneMoveHouseNotCarried = {
+  'measure_bins_v1',
+  'measure_mates_v1',
   'day_skips_v2',
   'day_skips_v1',
   'dk_grid_file_v1',
@@ -634,6 +640,8 @@ Future<String> buildPhoneMoveFile(
 /// ([ShiftEntry.toFileJson]). What is no entry stays as it is (the import
 /// checks it).
 Map<String, dynamic>? _readableShift(Map<String, dynamic>? log) {
+  // The housemates' runs come back with the next sync.
+  log?.remove(ShiftLog.matesField);
   final es = log?['e'];
   if (log == null || es is! List) return log;
   return {
@@ -917,6 +925,8 @@ const Map<String, String> phoneMoveLeftOut = {
   'device_own_notice_seen_v1': '(d) the hint before linking, read on this '
       'phone',
   'widget_pin_hint_dismissed': '(d) the widget is placed per phone',
+  'log_damage_seen_v1': '(c) the note about a damaged log on this phone was '
+      'read',
   // (b) Derived from the phone, not chosen.
   'clock_style_v1': '(b) follows the phone\'s own 12/24 h setting',
   // (c) Logs and safe start of this phone.
@@ -984,6 +994,8 @@ const Map<String, String> phoneMoveLeftOut = {
   'nudge_days_v1': '(c) messages set on this phone (weekly budget)',
   'nudge_at_v1': '(c) messages set on this phone (weekly budget)',
   'ahead_set_v1': '(c) messages set on this phone',
+  'missed_messages_v1': '(c) messages set on this phone that never showed',
+  'messages_blocked_v1': '(c) whether this phone blocked the messages',
   'morning_why_v1': '(c) why a message was (not) set here',
   // Grafieken (21 Dec 2026, data/measure_log.dart): the charts' 5-minute
   // means of 48 hours; the kWh per day are in the file ('measureDays').
@@ -1131,7 +1143,8 @@ Future<void> _applyPhoneMove(PhoneMoveData d,
     }
     // No cheap-hour log in the file: none on this phone either (as the
     // sun and yield logs), not this phone's own runs mixed in.
-    await ShiftLog.write(jsonEncode(d.shiftLog ?? const <String, dynamic>{}));
+    await ShiftLog.write(jsonEncode({...?d.shiftLog}
+      ..remove(ShiftLog.matesField)));
     ShiftLog.changes.value++;
     // GROUP-X: as the other logs: none in the file, none on this phone.
     await MeasuredLog.replaceWith(d.measuredLog ?? MeasuredLog());
@@ -1205,57 +1218,52 @@ Future<void> _applyPhoneMove(PhoneMoveData d,
     await _reloadMeasured();
   } catch (e) {
     await logError('move.apply', e);
-    try {
-      // A-11 H3: the screen says it did not work and what was there is
-      // put back: the next start must not write the file after all. A
-      // finish at the start keeps its mark (it tries again next time).
-      if (!resume) await prefs.remove(phoneMoveIncomingKey);
-      if (settingsBefore == null) {
-        await legacy.remove(_settingsKey);
-      } else {
-        await legacy.setString(_settingsKey, settingsBefore);
+    // Every step on its own: one that fails too (a full phone) must not
+    // keep the others from putting back what was there.
+    Future<bool> undo(Future<void> Function() step) async {
+      try {
+        await step();
+        return true;
+      } catch (e2) {
+        await logError('move.undo', e2);
+        return false;
       }
-      for (final (k, v) in [
-        (Settings.resetFieldKey, resetFieldBefore),
-        (Settings.resetSeenKey, resetSeenBefore),
-      ]) {
-        if (v == null) {
-          await legacy.remove(k);
-        } else {
-          await legacy.setString(k, v);
-        }
-      }
-      for (final b in before.entries) {
-        if (b.value == null) {
-          await prefs.remove(b.key);
-        } else {
-          await prefs.setString(b.key, b.value!);
-        }
-      }
-      for (final b in typedBefore.entries) {
-        await _writeTyped(prefs, b.key, b.value);
-      }
-      // Review R4: the houses list and the added copies as they were.
-      if (housesBefore == null) {
-        await prefs.remove(Houses.listKey);
-      } else {
-        await prefs.setString(Houses.listKey, housesBefore);
-      }
-      for (final c in copiesBefore.entries) {
-        if (c.value == null) {
-          await prefs.remove(Houses.copyKey(c.key));
-        } else {
-          await prefs.setString(Houses.copyKey(c.key), c.value!);
-        }
-      }
-      ShiftLog.changes.value++;
-      // Review-N2105: the screen follows the restored simple view and
-      // contrast choice again (they may have been read from the file).
-      if (d.extras['simpleView'] != null) await loadSimpleView();
-      if (d.extras['highContrast'] != null) await loadHighContrast();
-    } catch (e2) {
-      await logError('move.undo', e2);
     }
+
+    Future<void> text(String k, String? v) async =>
+        v == null ? await prefs.remove(k) : await prefs.setString(k, v);
+    Future<void> old(String k, String? v) async {
+      final kept =
+          v == null ? await legacy.remove(k) : await legacy.setString(k, v);
+      if (!kept) throw StateError('not put back');
+    }
+
+    // A-11 H3: the screen says it did not work and what was there is
+    // put back: the next start must not write the file after all. A
+    // finish at the start keeps its mark (it tries again next time).
+    Future<void> unmark() => prefs.remove(phoneMoveIncomingKey);
+    final unmarked = resume || await undo(unmark);
+    await undo(() => old(_settingsKey, settingsBefore));
+    await undo(() => old(Settings.resetFieldKey, resetFieldBefore));
+    await undo(() => old(Settings.resetSeenKey, resetSeenBefore));
+    for (final b in before.entries) {
+      await undo(() => text(b.key, b.value));
+    }
+    for (final b in typedBefore.entries) {
+      await undo(() => _writeTyped(prefs, b.key, b.value));
+    }
+    // Review R4: the houses list and the added copies as they were.
+    await undo(() => text(Houses.listKey, housesBefore));
+    for (final c in copiesBefore.entries) {
+      await undo(() => text(Houses.copyKey(c.key), c.value));
+    }
+    ShiftLog.changes.value++;
+    // Review-N2105: the screen follows the restored simple view and
+    // contrast choice again (they may have been read from the file).
+    if (d.extras['simpleView'] != null) await undo(loadSimpleView);
+    if (d.extras['highContrast'] != null) await undo(loadHighContrast);
+    // What was put back may have made room.
+    if (!unmarked) await undo(unmark);
     await _reloadMeasured();
     throw PhoneMoveWriteError(e);
   }
@@ -1420,12 +1428,19 @@ String runsCsvFileName(DateTime utc) =>
 /// A run in both logs (a home without panels marks it on the plan too)
 /// is written once, as "cheap". Off-grid and panel homes' plan runs are
 /// "sun"; a home without panels and without a cheap-hours entry: "plan".
+///
+/// [decimalComma]: semicolons between the columns and a comma in the
+/// numbers. Excel opens a file the way the country writes numbers: with a
+/// decimal comma it put a whole line of a comma file in one cell, and read
+/// "1.50" as a date or as text.
 String runsCsv({
   required Settings settings,
   required SunLog sun,
   required ShiftLog shift,
   required String Function(String id) nameOf,
+  bool decimalComma = false,
 }) {
+  final sep = decimalComma ? ';' : ',';
   // Open points 16 Nov (backlog H1): a text that starts with =, +, -, @,
   // tab or CR would run as a formula in a spreadsheet (an own appliance
   // name is free text); an apostrophe in front keeps it plain text.
@@ -1434,12 +1449,14 @@ String runsCsv({
     // (isolateOwnName) have no use in a cell.
     s = s.replaceAll(RegExp('[\u2066-\u2069]'), '');
     if (RegExp(r'^[=+\-@\t\r]').hasMatch(s)) s = "'$s";
-    return RegExp(r'[",\r\n]').hasMatch(s)
+    return RegExp(r'[",;\r\n]').hasMatch(s)
         ? '"${s.replaceAll('"', '""')}"'
         : s;
   }
   String n(double v, int digits) =>
-      v.isFinite ? v.toStringAsFixed(digits) : '';
+      v.isFinite
+          ? v.toStringAsFixed(digits).replaceAll('.', decimalComma ? ',' : '.')
+          : '';
   String start(DateTime? t) => t == null ? '' : isoWithZone(t);
   final rows = <(String, String, String)>[];
   final cheap = <String>{};
@@ -1454,11 +1471,14 @@ String runsCsv({
         e.day,
         field(nameOf(e.id)),
         n(e.kwh, 2),
-        money == null ? '' : n(money, 2),
+        // A currency with three decimals (the dinar) keeps them.
+        money == null
+            ? ''
+            : n(money, max(2, currencyDecimals(e.currency ?? ''))),
         money == null ? '' : field(e.currency ?? ''),
         'cheap',
         start(e.startAt),
-      ].join(','),
+      ].join(sep),
     ));
   }
   final ctx = settings.planContext();
@@ -1481,7 +1501,7 @@ String runsCsv({
         'kWh',
         source,
         start(DateTime.tryParse(sun.starts[entry] ?? '')),
-      ].join(','),
+      ].join(sep),
     ));
   }
   rows.sort((a, b) {
@@ -1492,7 +1512,9 @@ String runsCsv({
   // UTF-8 ("Sèche-linge", "Πλυντήριο", an emoji) instead of garbling it;
   // Numbers, LibreOffice and Google Sheets skip it.
   return [
-    '\uFEFFdate,appliance,kwh,saved,saved_unit,source,start',
+    '\uFEFF${[
+      'date', 'appliance', 'kwh', 'saved', 'saved_unit', 'source', 'start',
+    ].join(sep)}',
     for (final r in rows) r.$3,
     '',
   ].join('\r\n');
@@ -1505,4 +1527,6 @@ Future<String> buildRunsCsv(Settings settings,
         settings: settings,
         sun: await SunLog.load(),
         shift: await ShiftLog.load(),
-        nameOf: nameOf);
+        nameOf: nameOf,
+        // As the app itself writes numbers in the chosen language.
+        decimalComma: S.decimal(0.5).contains(','));

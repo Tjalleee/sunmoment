@@ -27,29 +27,52 @@ void main() {
 
   test('each country gets its own facts', () {
     const expected = {
-      'IT': {'it-complaint-help'},
-      'PL': {'pl-hourly-feed-in-choice', 'pl-time-varying-offer'},
+      'IT': {'it-complaint-help', 'it-share-surplus'},
+      'PL': {
+        'pl-hourly-feed-in-choice',
+        'pl-time-varying-offer',
+        'pl-complaint-help'
+      },
       'BR': {'br-credits-expire', 'br-credits-other-home'},
       'IN': {'in-panel-subsidy'},
-      'JP': {'jp-feed-in-ten-years'},
+      'JP': {'jp-feed-in-ten-years', 'jp-power-cut-socket'},
       'US': {'us-tax-credit-left'},
       'CZ': {'cz-complaint-help', 'cz-share-surplus'},
       'HU': {'hu-old-scheme-ten-years'},
       'HR': {'hr-old-scheme-ten-years'},
-      'PT': {'pt-feed-in-needs-contract'},
+      'PT': {
+        'pt-feed-in-needs-contract',
+        'pt-complaint-help',
+        'pt-register-before'
+      },
       'SE': {
         'se-complaint-help',
         'se-feed-in-credit-gone',
-        'se-time-varying-offer'
+        'se-time-varying-offer',
+        'se-panel-support'
       },
       'FI': {'fi-complaint-help', 'fi-time-varying-offer'},
       'ZA': {'za-register-panels'},
       'MX': {'mx-credits-expire'},
       'CL': {'cl-credits-other-home'},
       'VN': {'vn-sell-up-to-half'},
-      'IE': {'ie-feed-in-tax-free'},
-      'RO': {'ro-credits-other-home', 'ro-offset-same-month'},
-      'ES': {'es-surplus-capped', 'es-panel-tax-deduction', 'es-share-surplus'},
+      'IE': {
+        'ie-feed-in-tax-free',
+        'ie-complaint-help',
+        'ie-register-before',
+        'ie-no-vat-home'
+      },
+      'RO': {
+        'ro-credits-other-home',
+        'ro-offset-same-month',
+        'ro-complaint-help'
+      },
+      'ES': {
+        'es-surplus-capped',
+        'es-panel-tax-deduction',
+        'es-share-surplus',
+        'es-complaint-help'
+      },
       'NZ': {
         'nz-time-varying-offer',
         'nz-complaint-help',
@@ -60,8 +83,13 @@ void main() {
       expect(_ids([e.key]), e.value, reason: e.key);
     }
     expect(_ids(['AU-NSW', 'AU']),
-        {'au-nsw-complaint-help', 'au-battery-rebate-shrinks'});
-    expect(_ids(['AU-WA', 'AU']), {'au-battery-rebate-shrinks'});
+        {
+      'au-nsw-complaint-help',
+      'au-nsw-remote-turn-down',
+      'au-battery-rebate-shrinks'
+    });
+    expect(_ids(['AU-WA', 'AU']),
+        {'au-wa-remote-turn-down', 'au-battery-rebate-shrinks'});
   });
 
   test('a fact with an end goes away the day after', () {

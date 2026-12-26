@@ -236,8 +236,9 @@ void main() {
         final line = find.byKey(const ValueKey('dekt_wasdroger'));
         expect(line, findsOneWidget);
         // a25fix1 (texts-1): the counted share, as "Waarom?" shows it
-        // (the measured shape's share was 70%).
-        expect(find.descendant(of: line, matching: find.text('Dekt ongeveer\u00A080% met zon.')),
+        // (the measured shape's share was 70%); 80% before it counted
+        // passing clouds ([SunPower.clouds]).
+        expect(find.descendant(of: line, matching: find.text('Dekt ongeveer\u00A060% met zon.')),
             findsOneWidget);
         // The washer, in the window, has no such line.
         expect(find.byKey(const ValueKey('dekt_wasmachine')), findsNothing);

@@ -19,8 +19,10 @@
 // So + is from the grid, as the maker says: no turning around. The key
 // (the device id from the label, or the key the owner set) is a secret of
 // the link: it is sent only in the header, never logged or shown. A 401
-// is "key wrong or PRO not active". The counters and timestamp of the
-// answer are not kept. Discovery: the PDF names the host name "poweropti"
+// is "key wrong or PRO not active". The counters are not kept; the
+// timestamp (Unix seconds: "timestamp": 1757053304 in the PDF's example;
+// datetime.fromtimestamp(x, tz=UTC) in github.com/klaasnicolaas/
+// python-powerfox, MIT, read 25 Dec 2026) says how old the value is. Discovery: the PDF names the host name "poweropti"
 // (a plain name, not an mDNS service type); the user types the IP.
 library;
 
@@ -31,6 +33,9 @@ import '../device_reader.dart';
 
 /// A home connection is never above this ([IammeterReader] uses the same).
 const kPowerfoxMaxW = 100000.0;
+
+/// A value older than this is not shown (as with the other meters).
+const kPowerfoxStaleAfter = Duration(minutes: 15);
 
 /// A key the app will send: printable ASCII without spaces, 1–64 long (the
 /// maker's key has 12 characters; this only keeps a header clean).
@@ -89,6 +94,17 @@ class PowerfoxLocalReader implements DeviceReader {
     if (w == null || !w.isFinite || w.abs() > kPowerfoxMaxW) {
       throw const DeviceException(DeviceFault.unknownAnswer, 'no 1.7.0');
     }
-    return LiveReading(at: atUtc, source: 'powerfox', gridW: w);
+    var at = atUtc;
+    final s = numOrNull(json['timestamp']);
+    // Only with a clock that is set (after 2020).
+    if (s != null && s > 1577836800 && s < 1e11) {
+      final own =
+          DateTime.fromMillisecondsSinceEpoch((s * 1000).round(), isUtc: true);
+      if (atUtc.difference(own) > kPowerfoxStaleAfter) {
+        throw const DeviceException(DeviceFault.unknownAnswer, 'stale');
+      }
+      if (own.isBefore(atUtc)) at = own;
+    }
+    return LiveReading(at: at, source: 'powerfox', gridW: w);
   }
 }

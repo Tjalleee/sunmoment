@@ -304,7 +304,9 @@ class _HelpImproveScreenState extends State<HelpImproveScreen> {
                     key: const ValueKey('help_opnieuw'),
                     icon: const AppIcon(Icons.refresh),
                     label: Text(S.opnieuw),
-                    onPressed: () => setState(() => _facts = _collect()),
+                    onPressed: () => setState(() {
+                          _facts = _collect();
+                        }),
                   ),
                 ),
               ] else if (text == null)

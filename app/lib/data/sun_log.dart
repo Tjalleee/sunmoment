@@ -23,7 +23,10 @@ enum TapVia { app, melding }
 /// overwrite each other.
 class SunLog {
   static const _key = 'sun_log_v2';
-  static const _keepDays = 70;
+  static const _keepDays = keepDays;
+
+  /// How many days back the runs are kept one by one.
+  static const keepDays = 70;
 
   /// Runs this phone logged, as 'yyyy-mm-dd|applianceId'.
   final List<String> own;
@@ -168,7 +171,8 @@ class SunLog {
   static final _store = JsonStore<SunLog>(
     key: _key,
     empty: () => SunLog([]),
-    decode: (j, _) => _fromJson(j as Map<String, dynamic>),
+    decode: (j, damaged) =>
+        _fromJson(j as Map<String, dynamic>, damaged: damaged),
     encode: (log) => log._json(),
     backupKey: corruptBackupKey,
     errorTag: 'sunlog.parse',
@@ -218,7 +222,25 @@ class SunLog {
   /// GROUP-V (angles 212 and 216): what cannot be a run or a figure of
   /// this app is left out (a move file made by hand: "x" as a run made
   /// the overview crash, a negative or huge kWh was counted as saved).
-  static SunLog _fromJson(Map<String, dynamic> j) {
+  static SunLog _fromJson(Map<String, dynamic> j,
+      {void Function()? damaged}) {
+    // A part of another kind costs that part only, not the whole log: the
+    // runs themselves stay.
+    Map<Object?, Object?> part(String key) {
+      final v = j[key];
+      if (v is Map) return v;
+      if (v != null) damaged?.call();
+      return const {};
+    }
+
+    int? count(String key) {
+      final v = j[key];
+      if (v is num && v.isFinite) return v.toInt();
+      if (v != null) damaged?.call();
+      return null;
+    }
+
+    if (j['own'] != null && j['own'] is! List) damaged?.call();
     // Each run once, the newest [maxOwnRuns].
     var own = {
       for (final e in _strings(j['own']))
@@ -229,51 +251,51 @@ class SunLog {
     }
     final ownSet = own.toSet();
     final starts = <String, String>{
-      for (final e in (j['starts'] as Map? ?? const {}).entries)
+      for (final e in part('starts').entries)
         if (e.value is String && ownSet.contains(e.key))
           '${e.key}': e.value as String
     };
     final mates = <String, List<String>>{
-      for (final e in (j['mates'] as Map? ?? const {}).entries)
+      for (final e in part('mates').entries)
         '${e.key}': _strings(e.value)
     };
-    final runs = (j['runs'] as num?)?.toInt();
+    final runs = count('runs');
     final log = SunLog(own, starts,
-        _lifetime(j['kwh']), _numbers(j['foreign']), mates,
+        _lifetime(j['kwh']), _numbers(part('foreign')), mates,
         runs != null && runs >= 0 && runs <= maxLifetimeKwh ? runs : null, {
-      for (final e in (j['taps'] as Map? ?? const {}).entries)
+      for (final e in part('taps').entries)
         if (e.value is String && ownSet.contains(e.key))
           '${e.key}': e.value as String
     }, {
-      for (final e in _numbers(j['saved']).entries)
+      for (final e in _numbers(part('saved')).entries)
         if (_runKwhOk(e.value) && ownSet.contains(e.key)) e.key: e.value
     }, _lifetime(j['savedKwh']), {
-      for (final e in _numbers(j['savedYears']).entries)
+      for (final e in _numbers(part('savedYears')).entries)
         if (int.tryParse(e.key) case final y?
             when e.value.isFinite && e.value <= maxLifetimeKwh)
           y: max(0.0, e.value)
     });
-    final cheered = (j['cheered'] as num?)?.toInt();
+    final cheered = count('cheered');
     if (cheered != null && cheered >= 0 && cheered <= maxLifetimeKwh) {
       log.cheered = cheered;
     }
-    for (final e in _numbers(j['battery']).entries) {
+    for (final e in _numbers(part('battery')).entries) {
       if (_runKwhOk(e.value) && ownSet.contains(e.key)) {
         log.battery[e.key] = e.value;
       }
     }
     // GROUP-X: a log from before it was kept has no 'used'.
-    for (final e in _numbers(j['used']).entries) {
+    for (final e in _numbers(part('used')).entries) {
       if (_runKwhOk(e.value) && ownSet.contains(e.key)) {
         log.used[e.key] = e.value;
       }
     }
     log.months.addAll(MonthSums.fromJson(j['months']));
-    for (final d in (j['mateSaved'] as Map? ?? const {}).entries) {
+    for (final d in part('mateSaved').entries) {
       final m = _numbers(d.value);
       if (m.isNotEmpty) log.mateSaved['${d.key}'] = m;
     }
-    for (final d in (j['mateStarts'] as Map? ?? const {}).entries) {
+    for (final d in part('mateStarts').entries) {
       if (d.value is! Map) continue;
       log.mateStarts['${d.key}'] = {
         for (final e in (d.value as Map).entries)
@@ -290,14 +312,19 @@ class SunLog {
     try {
       final raw = await prefs.getString(_oldEntries);
       if (raw == null) return SunLog([]);
-      entries = (jsonDecode(raw) as List).cast<String>();
+      entries = _strings(jsonDecode(raw));
     } catch (_) {
       return SunLog([]);
     }
     var starts = <String, String>{};
     try {
       final raw = await prefs.getString(_oldStarts);
-      if (raw != null) starts = (jsonDecode(raw) as Map).cast<String, String>();
+      if (raw != null) {
+        starts = {
+          for (final e in (jsonDecode(raw) as Map).entries)
+            if (e.value is String) '${e.key}': e.value as String
+        };
+      }
     } catch (_) {
       // An old key that cannot be read: start without it.
     }
@@ -892,5 +919,5 @@ class SunLog {
   }
 
   /// Soft milestones, cheered once each (lifetime count).
-  static const milestones = {5, 10, 25, 50, 100};
+  static const milestones = {5, 10, 25, 50, 100, 250, 500, 1000};
 }

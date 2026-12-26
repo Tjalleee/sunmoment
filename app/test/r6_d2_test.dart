@@ -41,6 +41,7 @@ import 'package:sunmoment/ui/today/week_strip.dart';
 import 'helpers_settings.dart';
 import 'helpers_words.dart';
 import 'helpers_icon.dart';
+import 'helpers_land.dart';
 
 Widget _app(Widget home, {double textScale = 1, ThemeData? theme}) =>
     MaterialApp(
@@ -683,7 +684,8 @@ void main() {
       expect(t.takeException(), isNull);
     });
 
-    testWidgets('without prices: nothing to say', (t) async {
+    testWidgets('no after all: the list shows the country that stays',
+        (t) async {
       t.view.physicalSize = const Size(1080, 7000);
       t.view.devicePixelRatio = 2.5;
       addTearDown(t.view.reset);
@@ -694,10 +696,61 @@ void main() {
       await t.ensureVisible(find.text(S.grpPlaats));
       await t.tap(find.text(S.grpPlaats));
       await t.pumpAndSettle();
+      await pickCountry(t, S.countryName(Country.at));
+      expect(find.byKey(const ValueKey('ander_dak_uitleg')), findsOneWidget);
+      await t.tapAt(const Offset(4, 4));
+      await t.pumpAndSettle();
+      expect(find.byKey(const ValueKey('ander_dak_uitleg')), findsNothing);
+      expect(s.country, Country.nl);
+      final field = find.descendant(
+          of: find.byType(CountryPicker).first,
+          matching: find.byType(TextField));
+      expect(t.widget<TextField>(field).controller!.text,
+          S.countryName(Country.nl));
+    });
+
+    testWidgets('only a grid company picked: said that it goes', (t) async {
+      t.view.physicalSize = const Size(1080, 7000);
+      t.view.devicePixelRatio = 2.5;
+      addTearDown(t.view.reset);
+      final s = Settings(
+          country: Country.de, placeName: 'Berlin', lat: 52.5, lon: 13.4)
+        ..gridFeeId = 'de_m3_berlin';
+      await t.pumpWidget(_app(SettingsScreen(settings: s)));
+      await t.pumpAndSettle();
+      await t.ensureVisible(find.text(S.grpPlaats));
+      await t.tap(find.text(S.grpPlaats));
+      await t.pumpAndSettle();
+      t.widget<CountryPicker>(find.byType(CountryPicker).first).onChanged('AT');
+      await t.pumpAndSettle();
+      expect(
+          t.widget<Text>(find.byKey(const ValueKey('ander_dak_uitleg'))).data!,
+          contains(S.verhuisPrijzenWeg));
+    });
+
+    testWidgets('without prices: nothing to say', (t) async {
+      t.view.physicalSize = const Size(1080, 7000);
+      t.view.devicePixelRatio = 2.5;
+      addTearDown(t.view.reset);
+      final s = Settings(
+          country: Country.nl, placeName: 'Utrecht', lat: 52.1, lon: 5.1)
+        ..powerLimitKw = 5.5;
+      await t.pumpWidget(_app(SettingsScreen(settings: s)));
+      await t.pumpAndSettle();
+      await t.ensureVisible(find.text(S.grpPlaats));
+      await t.tap(find.text(S.grpPlaats));
+      await t.pumpAndSettle();
       t.widget<CountryPicker>(find.byType(CountryPicker).first).onChanged('AT');
       await t.pumpAndSettle();
       // R3-E (review 6, §12.1): a change of country is asked first.
       expect(s.country, Country.nl);
+      // What goes is named, and only that: the limit was entered, prices
+      // and a battery were not.
+      final asked =
+          t.widget<Text>(find.byKey(const ValueKey('ander_dak_uitleg'))).data!;
+      expect(asked, contains(S.verhuisOokGewist(S.eigenGrens)));
+      expect(asked, isNot(contains(S.verhuisPrijzenWeg)));
+      expect(asked, contains(S.zelfdePanelenUitleg(batterij: false)));
       // update 4 (u4settings, a50 #33): with panels a change of
       // country asks "Ook een ander dak?", as a new town does.
       await t.tap(find.byKey(const ValueKey('zelfde_panelen')));

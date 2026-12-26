@@ -587,7 +587,7 @@ void main() {
         expect(l, contains('balkonset'), reason: l);
       }
       // A roof keeps its words.
-      expect(S.winterTekst(2), contains('dak'));
+      expect(S.winterTekst(2), contains('panelen'));
       // SLOT-LOGICA-2: the month's kWh are what the runs used, not what
       // came off the roof or the kit: the line names neither.
       expect(S.maandKwh(12), isNot(contains('dak')));

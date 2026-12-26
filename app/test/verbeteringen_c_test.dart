@@ -210,9 +210,12 @@ void main() {
       await t.tap(find.byKey(const ValueKey('backup_sleutels_kopieer')));
       // No native side in this test: the secret copy falls back to the
       // ordinary clipboard, one step later.
-      await t.runAsync(
-          () => Future<void>.delayed(const Duration(milliseconds: 50)));
-      await t.pump();
+      // Until it is there (at most 3 s): a fixed wait failed on a busy machine.
+      for (var i = 0; i < 60 && copied.isEmpty; i++) {
+        await t.runAsync(
+            () => Future<void>.delayed(const Duration(milliseconds: 50)));
+        await t.pump();
+      }
       expect(copied, [second]);
       // An own one that is easy to guess.
       await t.enterText(

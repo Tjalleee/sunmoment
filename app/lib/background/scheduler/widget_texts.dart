@@ -10,10 +10,11 @@ import '../../core/appliance_spec.dart';
 import '../../core/day_inputs.dart';
 import '../../core/place_clock.dart';
 import '../../core/day_plan.dart';
-import '../../core/day_sentence.dart' show greyGenericLine;
+import '../../core/day_sentence.dart' show greyGenericLine, handSentence;
 import '../../core/headline.dart';
 import '../../core/pv_system.dart';
 import '../../core/week_ahead.dart';
+import '../../core/when_away.dart';
 import '../../core/off_grid.dart';
 import '../../core/price_advice.dart';
 import '../../core/regelboek.dart' show ExportBasis;
@@ -74,6 +75,24 @@ DateTime widgetAnchorFor(Settings settings, DateTime day, DayPlan? plan) {
         settings.eveningHour, settings.eveningMinute);
   }
   return widgetAnchorUtc(day, settings.notifyHour, settings.notifyMinute);
+}
+
+/// Group BL: [widgetAnchorFor] (without panels the morning message's
+/// time) for the clock times in the rows, or null for "Op het moment
+/// zelf": its message comes at the planned start and names the planned
+/// finish, so the rows do too. Before, they read the timer at the hidden
+/// morning time: "klaar 13:30" next to the message's "rond 12:50".
+DateTime? rowAnchorFor(Settings settings, DateTime day, DayPlan? plan) {
+  final noSun = noSunPlan(settings);
+  if (settings.notifyWhen == NotifyWhen.moment &&
+      (noSun
+          ? cheapNowOn(settings)
+          : settings.startNudge == true && settings.homeOn(day))) {
+    return null;
+  }
+  return noSun
+      ? widgetAnchorUtc(day, settings.notifyHour, settings.notifyMinute)
+      : widgetAnchorFor(settings, day, plan);
 }
 
 /// u2widget (D13): whether [day]'s slot may show clock times from a
@@ -207,6 +226,18 @@ Future<void> syncWidget(
   // shortcuts and "Plan delen" give no timer advice either.
   final quiet = settings.timingQuiet;
   final todayPrice = noSun && !awayToday ? priceFor(0, today, null) : null;
+  // Group BL: tomorrow's slot (from midnight on) with every appliance: one
+  // marked today is open again then, as Today and the morning message have
+  // it. Before, it was missing until the morning's background run, and the
+  // others moved to other times then.
+  PricePlan? tomorrowPrice() => todayPrice == null || started.isEmpty
+      ? todayPrice
+      : pricePlan(settings, today,
+          nowUtc: nowUtc,
+          isToday: true,
+          hours: prices.isEmpty ? const [] : prices.first,
+          nextHours: prices.length > 1 ? prices[1] : const [],
+          lastNight: lastNight);
   // With panels: the sun plan, or on a grey day the better day to wait
   // for.
   WidgetDay? sunWidgetDay(int index, DateTime day, DayPlan? plan,
@@ -231,7 +262,7 @@ Future<void> syncWidget(
       day,
       // Today's late runs wait as on the card; tomorrow is all ahead.
       started: index == 0 ? started : const {},
-      anchorUtc: anchorOf(day, plan),
+      anchorUtc: rowAnchorFor(settings, day, plan),
       unknownIds: unknownIds,
       unknownAll: unknownAll,
       quiet: quiet,
@@ -257,7 +288,8 @@ Future<void> syncWidget(
       // would name the wrong one.
       emptyLine: plan == null ||
               plan.skipped.isEmpty ||
-              plan.skipped.containsValue(SkipReason.notHome)
+              plan.skipped.containsValue(SkipReason.notHome) ||
+              waitingForHome(settings, plan, day).isNotEmpty
           ? settings.emptyPlanText
           : index == 0 && plan.noRoomForPrice.isNotEmpty
           ? S.pastNietInZon(S.joinNames(plan.noRoomForPrice.map(S.applianceName)),
@@ -293,7 +325,7 @@ Future<void> syncWidget(
       // today's plan ([nextDayPricePlan]).
       final plan = index == 0
           ? todayPrice
-          : (index == 1 ? nextDayPricePlan(todayPrice, day) : null) ??
+          : (index == 1 ? nextDayPricePlan(tomorrowPrice(), day) : null) ??
               priceFor(index, day, null);
       return priceWidgetDay(
           plan,
@@ -301,8 +333,8 @@ Future<void> syncWidget(
           day,
           isToday: index == 0,
           started: index == 0 ? started : const {},
-          anchorUtc: anchorOf(day),
-          sky: sunPlan?.verdict,
+          anchorUtc: rowAnchorFor(settings, day, null),
+          sky: sunPlan?.sky,
           unknownIds: unknownIds,
           unknownAll: unknownAll,
           // Legal review 23-12-2026 (C10): " (schatting)".
@@ -314,7 +346,20 @@ Future<void> syncWidget(
     // u2widget (D13): a forecast too old for clock times: the day's label
     // and "open the app", as the messages leave their times out then.
     if (staleOn(day, sunPlan)) return timelessWidgetDay(w0);
-    final w = withCarLine(w0, inputs);
+    // A second machine to switch on by hand, as Today says it, before
+    // the car's line.
+    final hand = sunPlan == null || quiet
+        ? null
+        : handStartsFor(settings, sunPlan, day,
+            fromUtc: index == 0 ? nowUtc : anchorOf(day, sunPlan),
+            except: index == 0 ? started.keys.toSet() : const {})
+            .entries
+            .firstOrNull;
+    final handLine =
+        hand == null ? null : handSentence(hand.key, hand.value).head;
+    final w = handLine == null
+        ? withCarLine(w0, inputs)
+        : w0.copyWith(extraBefore: handLine, extraOnDay: handLine);
     // One more line where the widget has room: off-grid the battery
     // tonight; with a price contract the cheapest moment for what does
     // not fit in the sun (on a grey day: for every appliance).
@@ -357,15 +402,17 @@ Future<void> syncWidget(
     // day ("Vandaag goedkoop: …"). Before, the line said "Bewaar de was
     // voor donderdag" or "Moet het toch? Dan vooral op netstroom." and
     // the cheap hours stood only on the extra line of the larger sizes.
-    // Not when the panels give too little (Today's head says that first).
-    if (w.verdict == DayVerdict.weinigZon &&
+    // Also when the panels give too little: Today's head is those hours.
+    if ((sunPlan?.verdict == DayVerdict.weinigZon ||
+            // Not a day whose sun the heat pump took: its own line.
+            (sunPlan?.windowStartUtc == null &&
+                !(sunPlan?.heatingTookTheSun ?? false))) &&
         // u2widget (D11): not for tomorrow's daytime (hourly prices):
         // Today moves on to Morgen then ([TodayController.priceRowsLeft]
         // leaves nextDay runs out), so the grey day must not stay here
         // until midnight.
         !cheap.nextDay &&
         w.runs.isEmpty &&
-        !(sunPlan?.tooLittleSun ?? false) &&
         greyCheapWindows(settings, index,
                 hours: index < prices.length ? prices[index] : const [],
                 day: day,
@@ -381,9 +428,31 @@ Future<void> syncWidget(
       // stayed all day when no later run of the task replaced it.
       final dayEnd =
           placeDateUtc(day.year, day.month, day.day + 1);
-      final shownEnd = cheap.endUtc.isBefore(dayEnd) ? cheap.endUtc : dayEnd;
+      // More than one run left today: after the cheapest moment the line
+      // names the others too, in the words of the widget without panels,
+      // and stays until the last one ends. Before, only the first one, as
+      // if the rest had no moment.
+      final todays = [for (final r in runs) if (!r.nextDay) r];
+      final others = todays.length < 2
+          ? const <WidgetRun>[]
+          : [
+              for (final r in priceWidgetDay(
+                          PricePlan(runs: todays), settings, day,
+                          isToday: index == 0,
+                          started: index == 0 ? started : const {},
+                          anchorUtc: rowAnchorFor(settings, day, sunPlan),
+                          unknownIds: unknownIds,
+                          unknownAll: unknownAll)
+                      ?.runs ??
+                  const <WidgetRun>[])
+                if (!cheap.applianceIds.contains(r.applianceId)) r,
+            ];
+      final lastEnd = others.isEmpty
+          ? cheap.endUtc
+          : todays.map((r) => r.endUtc).reduce((a, b) => a.isAfter(b) ? a : b);
+      final shownEnd = lastEnd.isBefore(dayEnd) ? lastEnd : dayEnd;
       return keepLate(w.copyWith(
-          line: line,
+          line: [line, for (final r in others) r.label].join(' · '),
           untilUtc: w.untilUtc.isBefore(shownEnd) ? shownEnd : w.untilUtc));
     }
     // u2widget (D11), replacing u1surf (C43): a sunny slot ends at
@@ -429,7 +498,7 @@ Future<void> syncWidget(
       !todayPrice.flat) {
     final sky = planDay(settings, byDay, today);
     todayWidget = priceDoneWidgetDay(settings, today, started,
-        sky: sky.hasForecast ? sky.plan.verdict : null);
+        sky: sky.hasForecast ? sky.plan.sky : null);
   }
   // P028-4 (honderd perspectieven): a phone in another zone reads the
   // widget's times as its own; Today has a banner, the widget says it:
@@ -473,6 +542,11 @@ Future<void> syncWidget(
   // too old for them.
   final sunTodayFresh =
       sunToday != null && !staleOn(today, sunToday) ? sunToday : null;
+  // Without panels: the plan behind tomorrow's rows, for their button.
+  final tomorrowRows = noSun && !settings.awayOn(tomorrow)
+      ? nextDayPricePlan(tomorrowPrice(), tomorrow) ??
+          priceFor(1, tomorrow, null)
+      : null;
   try {
     await saveShortcuts(shortcutsFor(
       today: sunTodayFresh,
@@ -517,7 +591,10 @@ Future<void> syncWidget(
             ...tomorrowWidgetActions(settings, byDay, tomorrow,
                 nowUtc: nowUtc,
                 lockAtUtc: access.lockAtUtc,
-                stale: (plan) => staleOn(tomorrow, plan)),
+                stale: (plan) => staleOn(tomorrow, plan),
+                pricePlan: tomorrowRows == null || tomorrowRows.runs.isEmpty
+                    ? null
+                    : pricePlanAsDay(tomorrowRows, settings)),
           ]
         : const []);
   } catch (e) {
@@ -568,7 +645,8 @@ Future<void> syncWidget(
 /// but its button stayed away until the next background run, often the
 /// morning message's time: whoever sets the timer at 06:30, before the
 /// 07:30 run, had to open the app for what the widget's row already
-/// said. None without panels, while away, when the time does not matter
+/// said. Group BL: without panels too, from [pricePlan] (tomorrow's plan
+/// on the price as a day). None while away, when the time does not matter
 /// ([Settings.timingQuiet]) or from a forecast too old for clock times
 /// ([stale]).
 @visibleForTesting
@@ -576,13 +654,14 @@ List<RunAction> tomorrowWidgetActions(Settings settings,
     Map<DateTime, List<WeatherStep>> byDay, DateTime tomorrow,
     {required DateTime nowUtc,
     DateTime? lockAtUtc,
-    bool Function(DayPlan plan)? stale}) {
-  if (noSunPlan(settings) ||
-      settings.timingQuiet ||
+    bool Function(DayPlan plan)? stale,
+    DayPlan? pricePlan}) {
+  final noSun = noSunPlan(settings);
+  if (!noSun && settings.timingQuiet ||
       settings.awayOn(tomorrow)) {
     return const [];
   }
-  final plan = planFor(settings, byDay, tomorrow);
+  final plan = noSun ? pricePlan : planFor(settings, byDay, tomorrow);
   if (plan == null || (stale?.call(plan) ?? false)) return const [];
   final dayStart = placeDateUtc(tomorrow.year, tomorrow.month, tomorrow.day);
   return [
@@ -625,7 +704,7 @@ WidgetDay awayWidgetDay(DateTime day, DayInputs inputs,
     line: '',
     dayStartUtc: placeDateUtc(day.year, day.month, day.day),
     untilUtc: placeDateUtc(day.year, day.month, day.day + 1),
-    verdict: inputs.hasForecast ? inputs.plan.verdict : null,
+    verdict: inputs.hasForecast ? inputs.plan.sky : null,
     extraBefore: pct == null ? '' : S.widgetBatterij(pct, isToday: false),
     extraOnDay: pct == null ? '' : S.widgetBatterij(pct, isToday: true),
   );

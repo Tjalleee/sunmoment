@@ -8,6 +8,7 @@ library;
 
 import 'package:flutter/material.dart';
 
+import '../announce.dart' show barTime;
 import '../../config.dart' show autoBackupEnabled, backupSecretsOn;
 import '../../core/place_clock.dart' show phoneTime, utcNow;
 import '../../data/auto_backup.dart';
@@ -37,6 +38,9 @@ class _AutoBackupTileState extends State<AutoBackupTile> {
 
   AutoBackupState? _state = _last;
   bool _busy = false;
+
+  /// "Nu een back-up maken" is at work: its icon turns into a small circle.
+  bool _writing = false;
 
   /// Back-up koppelsleutels: whether that switch is on (null: unknown).
   bool? _keysOn;
@@ -71,6 +75,7 @@ class _AutoBackupTileState extends State<AutoBackupTile> {
         setState(() {
           _state = s;
           _busy = false;
+          _writing = false;
         });
       }
     }
@@ -91,7 +96,9 @@ class _AutoBackupTileState extends State<AutoBackupTile> {
           ? S.backupNuNiet
           : S.backupNietNodig,
     };
-    showSettingsMessage(messenger, SnackBar(content: Text(text)));
+    showSettingsMessage(messenger, SnackBar(
+            duration: barTime(text),
+            content: Text(text)));
   }
 
   Future<void> _pickAndTurnOn() async {
@@ -204,11 +211,20 @@ class _AutoBackupTileState extends State<AutoBackupTile> {
             children: [
               OutlinedButton.icon(
                 key: const ValueKey('backup_nu'),
-                icon: const AppIcon(Icons.backup_outlined),
+                icon: _writing
+                    ? SizedBox.square(
+                        key: const ValueKey('backup_bezig'),
+                        dimension: 18,
+                        child: CircularProgressIndicator(
+                            strokeWidth: 2, semanticsLabel: S.winkelBezig))
+                    : const AppIcon(Icons.backup_outlined),
                 label: Text(S.backupNu),
                 onPressed: _busy
                     ? null
-                    : () => _do(_runNow),
+                    : () {
+                        _writing = true;
+                        _do(_runNow);
+                      },
               ),
               OutlinedButton.icon(
                 key: const ValueKey('backup_map'),
@@ -224,6 +240,9 @@ class _AutoBackupTileState extends State<AutoBackupTile> {
           if (s.keepFile case final keep?)
             Text(S.backupGoedBestand(_own(context, keep)),
                 key: const ValueKey('backup_goed'), style: small),
+          if (s.keepLogFile case final keep? when keep != s.keepFile)
+            Text(S.backupLogBestand(_own(context, keep)),
+                key: const ValueKey('backup_log'), style: small),
           // Fixer 54 (r144): a folder on the phone goes with the phone.
           Text(S.backupTelefoonKwijt,
               key: const ValueKey('backup_telefoon'), style: small),

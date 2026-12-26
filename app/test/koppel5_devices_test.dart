@@ -616,7 +616,7 @@ void main() {
       await t.pump();
       await _tap(t, 'merk_shelly');
       await t.pump();
-      expect(find.text(S.koppelStapShelly), findsOneWidget);
+      expect(find.textContaining(S.koppelStapShelly), findsOneWidget);
       await _tap(t, 'koppel_ip');
       await t.enterText(find.byKey(const ValueKey('koppel_ip')), '192.168.1.40');
       await t.pump();

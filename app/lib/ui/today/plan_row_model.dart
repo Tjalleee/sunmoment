@@ -172,6 +172,10 @@ class PlanRowModel {
   /// ([DayPlan.beforeSun]); the row says why.
   final bool beforeSun;
 
+  /// The price chose this start together with the sun
+  /// ([DayPlan.cheapest]); the row says so.
+  final bool sunAndPrice;
+
   /// R5-B (user test, 3): the planned start has passed and the run no
   /// longer fits whole in the sun, but a start now still gets a large
   /// part of it from the sun ([kLateNowMinPct] or more): that share, in
@@ -219,6 +223,7 @@ class PlanRowModel {
     this.heroLine,
     required this.afterSunPct,
     this.beforeSun = false,
+    this.sunAndPrice = false,
     this.lateNowPct,
     required this.button,
     required this.skipMenu,
@@ -302,7 +307,9 @@ class PlanRows {
     // Only when every one is set on another day than now; from the latest
     // of their times.
     final settable = [
-      for (final v in beyond) placeTime(v.settableFromUtc!)
+      for (final v in beyond)
+        if (!handStartInMorning(v.settableFromUtc!, v.run.startUtc, nowUtc))
+          placeTime(v.settableFromUtc!)
     ]..sort();
     // Group P (round 4): "Zet de timer morgenochtend" above a row that
     // says "Zet de timer op 12 uur" (at 22:45, one timer already within
@@ -429,6 +436,10 @@ class PlanRows {
         !isOver &&
         !instr.startNow &&
         !(morningNote && instr.beyondTimerRange) &&
+        // The row's own sentence names the start already.
+        !(view.settableFromUtc != null &&
+            handStartInMorning(
+                view.settableFromUtc!, view.run.startUtc, nowUtc)) &&
         !(timerUnknown && !noTimer) &&
         (instr.beyondTimerRange || instr.kind != TimerKind.none);
     // R3-D (§25.4): the hero row says the hours small, with the time that
@@ -479,11 +490,15 @@ class PlanRows {
     // signal (a late start that still pays keeps it).
     final button =
         today && skip == null && !(status == RunStatus.over && !logged);
+    // "Zet je hem nu aan, dan draait hij grotendeels op zon.": the button
+    // under it is switching on, now; never "Timer gezet" for a timer whose
+    // moment has passed.
+    final lateNow = lateNowPct != null;
     return PlanRowModel(
       view: view,
-      timer: timer,
+      timer: timer && !lateNow,
       clock: clock,
-      logStartUtc: clock ? view.handStartUtc : shownStart,
+      logStartUtc: clock || lateNow ? view.handStartUtc : shownStart,
       noTimer: noTimer,
       line: line,
       homecoming: homecoming,
@@ -500,6 +515,8 @@ class PlanRows {
           !logged && !isOver && skip == null ? plan.afterSunPct(id) : null,
       beforeSun:
           !logged && !isOver && skip == null && plan.beforeSun.contains(id),
+      sunAndPrice:
+          !logged && !isOver && skip == null && plan.cheapest.contains(id),
       lateNowPct: lateNowPct,
       button: button,
       // u2today (D67): also on a run that is over and was not marked,

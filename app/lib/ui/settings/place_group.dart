@@ -17,6 +17,7 @@ import '../../data/dk_grid_store.dart';
 import '../../data/earn_back.dart' show freezeSunWorth;
 import '../../data/places.dart';
 import '../../data/savings.dart' show OwnTariff, PriceChange;
+import '../../data/price_notices.dart' show reopenHourlyNoPrices;
 import '../../data/settings.dart';
 import '../../data/yield_log.dart' show YieldLog;
 import '../../l10n/strings.dart';
@@ -122,21 +123,29 @@ void _forgetYieldFactor(Settings s) {
 typedef LearnedYieldBefore = ({
   double? k,
   String? forFp,
-  Map<String, double> expected
+  Map<String, double> expected,
+  Map<String, double> shown
 });
 
 /// Fixer 11 (review r33): the log's yardstick and expectations go, so
 /// the old days teach nothing more ([updateYieldFactor] waits for the
-/// morning run to set a new yardstick). The entered yields stay.
+/// morning run to set a new yardstick). The entered yields stay. What the
+/// app said it expected goes too: next to a yield it speaks of "your
+/// panels", and today's figure was made for the old roof.
 /// Returns what was there.
 @visibleForTesting
 LearnedYieldBefore forgetLearnedYield(YieldLog log) {
-  final before =
-      (k: log.baselineK, forFp: log.baselineFor, expected: {...log.expected});
+  final before = (
+    k: log.baselineK,
+    forFp: log.baselineFor,
+    expected: {...log.expected},
+    shown: {...log.shown}
+  );
   log
     ..baselineK = null
     ..baselineFor = null
-    ..expected.clear();
+    ..expected.clear()
+    ..shown.clear();
   return before;
 }
 
@@ -147,7 +156,8 @@ void restoreLearnedYield(YieldLog log, LearnedYieldBefore before) {
   log
     ..baselineK = before.k
     ..baselineFor = before.forFp
-    ..expected.addAll(before.expected);
+    ..expected.addAll(before.expected)
+    ..shown.addAll(before.shown);
 }
 
 /// "Ja, ander dak": the roof starts over. The correction back to 1, the
@@ -162,14 +172,20 @@ void startRoofOver(Settings s) {
   s.exportLimitW = null;
   // "Since 25 February 2025?" was about the old roof's system.
   s.deNewSystem = null;
+  // So was the old scheme, the kWh fed in last year and who installed it.
+  s
+    ..legacyNetting = false
+    ..exportedKwhLastYear = null
+    ..yourSystem = null;
   // impl3-3: the fuse or agreed power belongs to the old address too.
   s.powerLimitKw = null;
   _forgetYieldFactor(s);
 }
 
 /// The town a change of country in this Settings screen filled in: the
-/// next pick of a town completes that change.
-final _countryTown = Expando<(String, double, double)>();
+/// next pick of a town completes that change, and its "Ongedaan maken"
+/// takes back both.
+final _countryTown = Expando<(String, double, double, _CountryUndo)>();
 
 class PlaceGroup extends SettingsGroup {
   const PlaceGroup(super.host);
@@ -229,7 +245,7 @@ class PlaceGroup extends SettingsGroup {
             // yes only pauses the money advice ([Settings.legacyNettingOn]
             // stays false): say so under the switch.
             subtitle: WholeWords(child: Text(s.legacyNetting && !s.legacyHidesAmount
-                ? '${S.oudeRegelingUitleg} ${S.oudeRegelingAlleenGeld}'
+                ? '${S.oudeRegelingUitleg}${S.zinTussen}${S.oudeRegelingAlleenGeld}'
                 : S.oudeRegelingUitleg)),
             value: s.legacyNetting,
             onChanged: (v) {
@@ -262,7 +278,7 @@ class PlaceGroup extends SettingsGroup {
     bool? otherRoof;
     if (s.hasPanels && to != null) {
       otherRoof = await _askOtherRoof(to.name,
-          extra: S.verhuisPrijzenWeg);
+          extra: _pricesFilledIn ? S.verhuisPrijzenWeg : null);
       if (otherRoof == null) {
         if (mounted) setState(() {});
         return;
@@ -270,7 +286,7 @@ class PlaceGroup extends SettingsGroup {
     // ignore: use_build_context_synchronously
     } else if (!await confirmPlanChange(context,
         // Fixer 11 (review r32): what goes, said before.
-        what: S.verhuisPrijzenWeg)) {
+        what: _pricesFilledIn ? S.verhuisPrijzenWeg : null)) {
       // The list shows the country that stays.
       if (mounted) setState(() {});
       return;
@@ -345,8 +361,9 @@ class PlaceGroup extends SettingsGroup {
       }
     });
     unawaited(save());
+    unawaited(reopenHourlyNoPrices());
     if (town == null) {
-      _countryTown[host] = (s.placeName, s.lat, s.lon);
+      _countryTown[host] = (s.placeName, s.lat, s.lon, undo);
     }
     if (otherRoof != null) unawaited(_forgetLearned(undo));
     // Fixer 11 (review r29): "Plaats" stays open after a change of
@@ -379,13 +396,15 @@ class PlaceGroup extends SettingsGroup {
 
   /// A move to [p], or (null) within the same place (batch UI, P029-0).
   Future<void> _moved(Place? p) async {
-    final undo = _CountryUndo.of(this);
     bool? otherRoof;
     // The own town right after another country: the change of country
     // asked the question and applied the answer; not asked twice, and
     // what was filled in since stays.
+    final change = _countryTown[host];
     final asked = p != null &&
-        _countryTown[host] == (s.placeName, s.lat, s.lon);
+        change != null &&
+        (change.$1, change.$2, change.$3) == (s.placeName, s.lat, s.lon);
+    final undo = asked ? change.$4 : _CountryUndo.of(this);
     if (asked) {
       otherRoof = null;
     } else if (s.hasPanels) {
@@ -437,6 +456,45 @@ class PlaceGroup extends SettingsGroup {
     await _askGridCompanyAgain(undo);
   }
 
+  /// Something a change of country takes away was entered: the prices, or
+  /// answers about the contract. Else the question does not claim it.
+  bool get _pricesFilledIn =>
+      s.ownTariff != null ||
+      s.contract != null ||
+      s.countryAnswers.isNotEmpty ||
+      s.nettingSaid != null ||
+      s.priceChange != null ||
+      s.contractEnd != null ||
+      s.allInFormula != null ||
+      s.gridCheapBlocks.isNotEmpty ||
+      s.gridFeeId != null;
+
+  /// The limits of the old address that both answers clear
+  /// ([startRoofOver], [samePanelsNewPlace]), by the names of their
+  /// fields; null when none is filled in. Then what only "Ja, ander dak"
+  /// clears besides what its explanation names.
+  String? _limitsGone() {
+    final names = [
+      if (s.powerLimitKw != null) S.eigenGrens,
+      if (s.exportLimitW != null && s.exportLimitW != s.de60LimitW)
+        S.terugleverGrens,
+    ];
+    final roofOnly = [
+      if (s.yourSystem != null) S.systeemTitel,
+      if (s.exportedKwhLastYear != null) S.voorproefVeld,
+      if (s.legacyNetting && s.legacyScheme != null)
+        S.regelingNaam(s.legacyScheme!),
+    ];
+    if (names.isEmpty && roofOnly.isEmpty) return null;
+    return [
+      '',
+      if (names.isNotEmpty) S.verhuisOokGewist(S.joinNames(names)),
+      if (roofOnly.isNotEmpty)
+        S.verhuisDakOokGewist(s.plugInSolar ? S.anderBalkonJa : S.anderDakJa,
+            S.joinNames(roofOnly)),
+    ].join('\n\n');
+  }
+
   /// "Ook een ander dak?" with [name], the new place. True: "Ja, ander
   /// dak"; false: "Nee, zelfde panelen"; null: closed without an answer.
   /// Fixer 11 (reviews r31, r32): also what "Nee" clears, and [extra]
@@ -453,7 +511,8 @@ class PlaceGroup extends SettingsGroup {
           // Fixer 10 (r29): and what "Nee" clears ([samePanelsNewPlace]).
           content: Text(
               '${S.anderDakUitleg(name, balkon: s.plugInSolar)}\n\n'
-              '${S.zelfdePanelenUitleg}'
+              '${S.zelfdePanelenUitleg(batterij: s.battery != BatteryKind.none || s.offGrid != null)}'
+              '${_limitsGone() ?? ''}'
               '${extra == null ? '' : '\n\n$extra'}',
               key: const ValueKey('ander_dak_uitleg')),
           actions: [
@@ -615,6 +674,10 @@ class _CountryUndo {
   final bool exportHourly;
   final AllInFormula? allInFormula;
   final List<HourBlock> gridCheapBlocks;
+  final String? gridFeeId;
+  // What else belongs to the old installation ([startRoofOver]).
+  final YourSystem? yourSystem;
+  final int? exportedKwhLastYear;
   _CountryUndo._(
       this.country,
       this.place,
@@ -652,6 +715,9 @@ class _CountryUndo {
       this.exportHourly = false,
       this.allInFormula,
       this.gridCheapBlocks = const [],
+      this.gridFeeId,
+      this.yourSystem,
+      this.exportedKwhLastYear,
       this.powerLimitKw,
       this.yearlyKwhKwp,
       this.yearlyKwhAt,
@@ -699,6 +765,9 @@ class _CountryUndo {
         exportHourly: s.exportHourly,
         allInFormula: s.allInFormula,
         gridCheapBlocks: s.gridCheapBlocks,
+        gridFeeId: s.gridFeeId,
+        yourSystem: s.yourSystem,
+        exportedKwhLastYear: s.exportedKwhLastYear,
         powerLimitKw: s.powerLimitKw,
         yearlyKwhKwp: s.yearlyKwhKwp,
         yearlyKwhAt: s.yearlyKwhAt,
@@ -748,6 +817,9 @@ class _CountryUndo {
       ..exportHourly = exportHourly
       ..allInFormula = allInFormula
       ..gridCheapBlocks = gridCheapBlocks
+      ..gridFeeId = gridFeeId
+      ..yourSystem = yourSystem
+      ..exportedKwhLastYear = exportedKwhLastYear
       ..deNewSystem = deNewSystem;
     g.yearlyCtrl.text = yearly;
     s.countryAnswers = countryAnswers;

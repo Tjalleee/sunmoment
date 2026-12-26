@@ -30,6 +30,7 @@
 [knop] Oost en west
 [knop; gekozen] Weet ik niet
 [tekst] Tot je het weet, rekent de app met de zonnigste kant: Zuid.
+[knop] Ik weet niet hoeveel panelen ik heb, of welke kant ze op kijken
 [tekst] 21 dagen alles open. Daarna blijft het zonnigste moment van vandaag gratis; voor de rest betaal je één keer, als je wilt.
 [knop] Terug
 [knop] Toon mijn plan

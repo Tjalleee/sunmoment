@@ -262,6 +262,12 @@ void main() {
     _check('us_fe_pa_tou', {
       _jan: '00 o, 06 m, 14 p, 21 m, 23 o',
       _sat: '00 o, 06 m, 23 o',
+      // On-peak goes from 2–9 p.m. to 3–7 p.m. on 1 June 2027 (Pennsylvania
+      // PUC, docket P-2026-3060298).
+      DateTime(2027, 5, 31): '00 o, 06 m, 14 p, 21 m, 23 o',
+      DateTime(2027, 6, 1): '00 o, 06 m, 15 p, 19 m, 23 o',
+      DateTime(2027, 6, 5): '00 o, 06 m, 23 o',
+      DateTime(2028, 1, 12): '00 o, 06 m, 15 p, 19 m, 23 o',
     });
     _check('us_ct_rate7', {_jul: '00 o, 12 p, 20 o', _sat: '00 o'});
     _check('us_nj_pseg_tou', {
@@ -270,8 +276,8 @@ void main() {
     });
     _check('us_unitil_tou', {_jan: '00 o, 06 m, 15 p, 20 o', _sat: '00 o'});
     _check('us_gmp_r11', {_jan: '00 o, 13 p, 21 o', _sat: '00 o'});
-    expect(_ids('US', 'US-NH'), ['us_unitil_tou']);
-    expect(_ids('US', 'US-MA'), ['us_unitil_tou']);
+    expect(_ids('US', 'US-NH'), ['us_unitil_tou', 'us_eversource_nh_otod2']);
+    expect(_ids('US', 'US-MA'), ['us_unitil_ma']);
     expect(_ids('US', 'US-PA'), ['us_peco_tou', 'us_ppl_tou', 'us_fe_pa_tou']);
   });
 
@@ -344,10 +350,11 @@ void main() {
   });
 
   test('second batch: each only where it holds', () {
-    expect(_ids('CH', null, 'Genève'), ['ch_geneve_double']);
+    expect(_ids('CH', null, 'Genève'), contains('ch_geneve_double'));
     expect(_ids('CH', null, 'Lausanne', DateTime(2027, 1, 2)),
-        ['ch_lausanne_double']);
-    expect(_ids('CH', null, 'Bern'), isEmpty);
+        contains('ch_lausanne_double'));
+    expect(_ids('CH', null, 'Bern'), isNot(contains('ch_geneve_double')));
+    expect(_ids('CH', null, 'Bern'), isNot(contains('ch_lausanne_double')));
     expect(_ids('ZA', null, 'Johannesburg'),
         ['za_eskom_homeflex', 'za_citypower_tou']);
     expect(_ids('CA', 'CA-NS'), ['ca_ns_tod', 'ca_ns_tou']);

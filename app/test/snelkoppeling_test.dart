@@ -19,6 +19,7 @@ import 'package:sunmoment/core/weather_source.dart';
 import 'package:sunmoment/data/settings.dart';
 import 'package:sunmoment/data/sun_log.dart';
 import 'package:sunmoment/l10n/strings.dart';
+import 'package:sunmoment/ui/settings_screen.dart';
 import 'package:sunmoment/ui/today.dart';
 
 import 'helpers_clock.dart';
@@ -311,6 +312,19 @@ void main() {
         expect(log.lifetimeSavedOr((_) => 0.65), 0.0);
         expect(log.savedOf('${isoDay(roofToday())}|wasmachine', (_) => 0.65),
             0.0);
+      });
+    });
+
+    testWidgets("group AL: Android's link to the messages opens them in "
+        'Settings', (t) async {
+      await atRoofTime(9, 40, () async {
+        pending = 'meldingen';
+        await open(t);
+        await t.pump(const Duration(seconds: 1));
+        final screen =
+            t.widget<SettingsScreen>(find.byType(SettingsScreen));
+        expect(screen.openAt, SettingsSpot.messages);
+        expect(find.byKey(const ValueKey('groep5')), findsOneWidget);
       });
     });
 

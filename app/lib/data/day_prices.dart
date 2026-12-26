@@ -770,6 +770,10 @@ class DayPrices {
   final List<double>? hi;
   final List<double>? chanceNegative;
 
+  /// When a file that is remade was made ("made"); null when it does not
+  /// say, or not readably.
+  final DateTime? madeUtc;
+
   const DayPrices({
     required this.zone,
     required this.day,
@@ -781,6 +785,7 @@ class DayPrices {
     this.lo,
     this.hi,
     this.chanceNegative,
+    this.madeUtc,
   });
 
   /// Whether this file may be used for [z]: an estimate only for an
@@ -884,7 +889,11 @@ class DayPrices {
             (j['methode'] as String).startsWith('vooruit'),
         lo: extra(j['lo'], -maxPrice, maxPrice),
         hi: extra(j['hi'], -maxPrice, maxPrice),
-        chanceNegative: extra(j['kans_neg'], 0, 1));
+        chanceNegative: extra(j['kans_neg'], 0, 1),
+        madeUtc: switch (j['made']) {
+          final String t => DateTime.tryParse(t)?.toUtc(),
+          _ => null,
+        });
   }
 }
 
@@ -1077,6 +1086,10 @@ class PriceFileStore {
 /// How long one price file may take ([fetchDayPrices]).
 const kPriceFileTimeout = Duration(seconds: 8);
 
+/// How long an ask for a day's file may keep the plan waiting while a copy
+/// of that same day is on the phone ([_copyWhenSlow]).
+const kPriceCopyWait = Duration(milliseconds: 800);
+
 /// How long a fetched NEM file is used without asking again: the files
 /// are remade from the pre-dispatch forecast (review 8.8.1).
 const kNemCopyFresh = Duration(minutes: 60);
@@ -1119,16 +1132,47 @@ Future<DayPrices?> fetchDayPrices(PriceZone zone, String day,
   // file before it is out) each went to the network. A caller with its
   // own client or store (tests) asks by itself.
   if (client != null || store != null || nowUtc != null) {
-    return _fetchDayPrices(zone, day, url,
-        client: client, store: store, timeout: timeout, nowUtc: nowUtc);
+    return _copyWhenSlow(
+        zone,
+        day,
+        url,
+        store ?? PriceFileStore.prefs,
+        _fetchDayPrices(zone, day, url,
+            client: client, store: store, timeout: timeout, nowUtc: nowUtc));
   }
   final running = _priceFlights[url];
-  if (running != null) return running;
+  if (running != null) {
+    return _copyWhenSlow(zone, day, url, PriceFileStore.prefs, running);
+  }
   late final Future<DayPrices?> f;
   f = _fetchDayPrices(zone, day, url, timeout: timeout).whenComplete(() {
     if (identical(_priceFlights[url], f)) _priceFlights.remove(url);
   });
-  return _priceFlights[url] = f;
+  _priceFlights[url] = f;
+  return _copyWhenSlow(zone, day, url, PriceFileStore.prefs, f);
+}
+
+/// [ask], or the copy of the same day when the answer takes longer than
+/// [kPriceCopyWait]: a published day does not change, so a slow network
+/// need not hold up the plan. The ask goes on by itself and renews or
+/// removes the copy. Not for a market whose files are remade.
+Future<DayPrices?> _copyWhenSlow(PriceZone zone, String day, String url,
+    PriceFileStore store, Future<DayPrices?> ask) async {
+  if (zone.market.remade) return ask;
+  try {
+    return await ask.timeout(kPriceCopyWait);
+  } on TimeoutException {
+    try {
+      final known = await store.read(url);
+      if (known != null) {
+        final p = DayPrices.parse(known['body'] as String);
+        if (p.fits(zone, day)) return p;
+      }
+    } catch (_) {
+      // No usable copy: wait for the answer.
+    }
+    return ask;
+  }
 }
 
 /// Group AG: the price files being fetched now, by address.
@@ -1331,12 +1375,43 @@ Future<DayPrices?> fetchPlaceDayPrices(PriceZone zone, String day,
     {http.Client? client,
     PriceFileStore? store,
     String? baseUrl,
-    Duration? timeout}) async {
-  final wait = timeout ?? kPriceFileTimeout;
-  if (zone.europeanDay) {
-    return fetchDayPrices(zone, day,
-        client: client, store: store, baseUrl: baseUrl, timeout: wait);
+    Duration? timeout}) =>
+    _placeDayPrices(
+        zone,
+        day,
+        (file) => fetchDayPrices(zone, file,
+            client: client,
+            store: store,
+            baseUrl: baseUrl,
+            timeout: timeout ?? kPriceFileTimeout));
+
+/// [fetchHourlyDayPrices] from the files this phone already has, however
+/// old, without asking the network. Null: none of that day, or the user's
+/// own Tibber price. Never throws.
+Future<DayPrices?> storedHourlyDayPrices(Settings s, String day) async {
+  final zone = tibberActive(s) ? null : priceZoneFor(s);
+  final base = priceFilesUrl.replaceAll(RegExp(r'/+$'), '');
+  if (zone == null ||
+      base.isEmpty ||
+      zone.energinetBased && !energinetPricesEnabled) {
+    return null;
   }
+  return _placeDayPrices(zone, day, (file) async {
+    try {
+      final kept =
+          await PriceFileStore.prefs.read('$base/${zone.filePath(file)}');
+      if (kept == null) return null;
+      final p = DayPrices.parse(kept['body'] as String);
+      return p.fits(zone, file) ? p : null;
+    } catch (_) {
+      return null;
+    }
+  });
+}
+
+Future<DayPrices?> _placeDayPrices(PriceZone zone, String day,
+    Future<DayPrices?> Function(String day) file) async {
+  if (zone.europeanDay) return file(day);
   final dm = RegExp(r'^(\d{4})-(\d{2})-(\d{2})$').firstMatch(day);
   if (dm == null) return null;
   final y = int.parse(dm[1]!), m = int.parse(dm[2]!), d = int.parse(dm[3]!);
@@ -1344,9 +1419,7 @@ Future<DayPrices?> fetchPlaceDayPrices(PriceZone zone, String day,
   final market = zone.market;
   final days = _marketDays(zone, day);
   final files = await Future.wait([
-    for (final n in days)
-      fetchDayPrices(zone, n,
-          client: client, store: store, baseUrl: baseUrl, timeout: wait),
+    for (final n in days) file(n),
   ]);
   // Review 8.5.1: without the file of the larger part of the day, what
   // is left is an hour or so: no day of one hour, whose hour would be
@@ -1355,5 +1428,28 @@ Future<DayPrices?> fetchPlaceDayPrices(PriceZone zone, String day,
   final main = marketDayOf(market, from.add(to.difference(from) ~/ 2));
   final at = days.indexOf(main);
   if (at < 0 || files[at] == null) return null;
+  if (market.remade) _remadeAt['${zone.code}|$day'] = files[at]!.madeUtc;
   return placeDaySlice(files, day);
+}
+
+/// From how old a remade file's prices are said to be old. A whole one is
+/// at most a day old when the mirror runs as it should.
+const kRemadePricesOld = Duration(hours: 24);
+
+/// When the file behind the prices last handed out was made, by
+/// 'zone|day' ([fetchPlaceDayPrices]); only for a market whose files are
+/// remade.
+final _remadeAt = <String, DateTime?>{};
+
+/// The moment [day]'s zone prices for [s] were forecast, when that is more
+/// than [kRemadePricesOld] ago (the mirror stood still, or the phone has
+/// been offline since); null: recent enough, fixed prices, or not known.
+DateTime? hourlyPricesOldSince(Settings s, String day) {
+  if (tibberActive(s)) return null;
+  final zone = priceZoneFor(s);
+  if (zone == null || !zone.market.remade) return null;
+  final made = _remadeAt['${zone.code}|$day'];
+  return made != null && utcNow().difference(made) > kRemadePricesOld
+      ? made
+      : null;
 }

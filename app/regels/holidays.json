@@ -2919,6 +2919,855 @@
       },
       "review_by": "2027-12-01",
       "note": "New Year's Day, Washington's Birthday, Patriots' Day, Memorial Day, Independence Day, Labor Day, Columbus Day, Veterans Day, Thanksgiving Day and Christmas \"as the same are actually observed in any year\". In 2027: Monday 5 July."
+    },
+    {
+      "id": "us_xcel_mn",
+      "days": [
+        {
+          "fixed": [
+            1,
+            1
+          ]
+        },
+        {
+          "easter": -2
+        },
+        {
+          "nth_weekday": [
+            5,
+            1,
+            -1
+          ]
+        },
+        {
+          "fixed": [
+            7,
+            4
+          ]
+        },
+        {
+          "nth_weekday": [
+            9,
+            1,
+            1
+          ]
+        },
+        {
+          "nth_weekday": [
+            11,
+            4,
+            4
+          ]
+        },
+        {
+          "fixed": [
+            12,
+            25
+          ]
+        },
+        {
+          "date": "2027-07-05"
+        },
+        {
+          "date": "2027-12-24"
+        },
+        {
+          "date": "2027-12-31"
+        }
+      ],
+      "source": {
+        "name": "Northern States Power (Xcel Energy) Minnesota, Residential Time of Day Service",
+        "url": "https://www.xcelenergy.com/staticfiles/xe-responsive/Company/Rates%20&%20Regulations/Regulatory%20Filings/Me_Section_5.pdf",
+        "checked": "2026-12-25"
+      },
+      "review_by": "2027-12-01",
+      "note": "New Year's Day, Good Friday, Memorial Day, Independence Day, Labor Day, Thanksgiving Day, Christmas Day. \"When a designated holiday occurs on Saturday, the preceding Friday will be designated a holiday. When a designated holiday occurs on Sunday, the following Monday will be designated a holiday.\" In 2027: 5 July, 24 December and, for 1 January 2028, 31 December. The South Dakota book has the same text."
+    },
+    {
+      "id": "us_duke_oh",
+      "days": [
+        {
+          "fixed": [
+            1,
+            1
+          ]
+        },
+        {
+          "nth_weekday": [
+            2,
+            1,
+            3
+          ]
+        },
+        {
+          "easter": -2
+        },
+        {
+          "nth_weekday": [
+            5,
+            1,
+            -1
+          ]
+        },
+        {
+          "fixed": [
+            7,
+            4
+          ]
+        },
+        {
+          "nth_weekday": [
+            9,
+            1,
+            1
+          ]
+        },
+        {
+          "nth_weekday": [
+            10,
+            1,
+            2
+          ]
+        },
+        {
+          "fixed": [
+            11,
+            11
+          ]
+        },
+        {
+          "nth_weekday": [
+            11,
+            4,
+            4
+          ]
+        },
+        {
+          "fixed": [
+            12,
+            25
+          ]
+        },
+        {
+          "date": "2027-07-05"
+        }
+      ],
+      "source": {
+        "name": "Duke Energy Ohio, Rate TD (PUCO No. 19)",
+        "url": "https://dam.assets.ohio.gov/image/upload/puco.ohio.gov/empliibrary/files/docketing/tariffs/Electric/Duke%20Energy%20Ohio%20-%20Electric/PUCO%2019%20Schedules%20of%20Rates,%20Classifications,%20Rules%20and%20Regulations%20(1).pdf",
+        "checked": "2026-12-25"
+      },
+      "review_by": "2027-12-01",
+      "note": "New Year's Day, President's Day, Good Friday, Memorial Day, Independence Day, Labor Day, Columbus Day, Veteran's Day, Thanksgiving Day and Christmas Day; \"if the foregoing holidays occur on a Sunday, the following Monday is considered a holiday\". In 2027: Monday 5 July."
+    },
+    {
+      "id": "us_nh",
+      "days": [
+        {
+          "fixed": [
+            1,
+            1
+          ]
+        },
+        {
+          "nth_weekday": [
+            1,
+            1,
+            3
+          ]
+        },
+        {
+          "nth_weekday": [
+            2,
+            1,
+            3
+          ]
+        },
+        {
+          "nth_weekday": [
+            5,
+            1,
+            -1
+          ]
+        },
+        {
+          "fixed": [
+            7,
+            4
+          ]
+        },
+        {
+          "nth_weekday": [
+            9,
+            1,
+            1
+          ]
+        },
+        {
+          "nth_weekday": [
+            10,
+            1,
+            2
+          ]
+        },
+        {
+          "fixed": [
+            11,
+            11
+          ]
+        },
+        {
+          "nth_weekday": [
+            11,
+            4,
+            4
+          ]
+        },
+        {
+          "fixed": [
+            12,
+            25
+          ]
+        },
+        {
+          "date": "2027-07-05"
+        }
+      ],
+      "source": {
+        "name": "Eversource New Hampshire, Rate R-OTOD 2",
+        "url": "https://www.eversource.com/docs/default-source/rates-tariffs/electric-delivery-service-tariff-nh.pdf",
+        "checked": "2026-12-25"
+      },
+      "review_by": "2027-12-01",
+      "note": "New Year's Day, Martin Luther King Jr. Day, Washington's Birthday, Memorial Day, Independence Day, Labor Day, Columbus Day, Veterans Day, Thanksgiving Day, Christmas Day; one with a fixed date that falls on a Sunday counts on the Monday. In 2027: Monday 5 July. The same ten days are in New Hampshire RSA 288:1 (https://gc.nh.gov/rsa/html/XXV/288/288-1.htm), which adds the day of the biennial election (none in 2027)."
+    },
+    {
+      "id": "us_ma",
+      "days": [
+        {
+          "fixed": [
+            1,
+            1
+          ]
+        },
+        {
+          "nth_weekday": [
+            1,
+            1,
+            3
+          ]
+        },
+        {
+          "nth_weekday": [
+            2,
+            1,
+            3
+          ]
+        },
+        {
+          "nth_weekday": [
+            4,
+            1,
+            3
+          ]
+        },
+        {
+          "nth_weekday": [
+            5,
+            1,
+            -1
+          ]
+        },
+        {
+          "fixed": [
+            6,
+            19
+          ]
+        },
+        {
+          "fixed": [
+            7,
+            4
+          ]
+        },
+        {
+          "nth_weekday": [
+            9,
+            1,
+            1
+          ]
+        },
+        {
+          "nth_weekday": [
+            10,
+            1,
+            2
+          ]
+        },
+        {
+          "fixed": [
+            11,
+            11
+          ]
+        },
+        {
+          "nth_weekday": [
+            11,
+            4,
+            4
+          ]
+        },
+        {
+          "fixed": [
+            12,
+            25
+          ]
+        },
+        {
+          "date": "2027-07-05"
+        }
+      ],
+      "source": {
+        "name": "Massachusetts General Laws, chapter 4, section 7, clause Eighteenth",
+        "url": "https://malegislature.gov/Laws/GeneralLaws/PartI/TitleI/Chapter4/Section7",
+        "checked": "2026-12-25"
+      },
+      "review_by": "2027-12-01",
+      "note": "1 January, 19 June, 4 July, 11 November and Christmas Day, \"or the day following when any of said days occurs on Sunday\", the third Monday in January, February and April, the last Monday in May, the first Monday in September, the second Monday in October, and Thanksgiving Day. In 2027: Monday 5 July."
+    },
+    {
+      "id": "us_pjm",
+      "days": [
+        {
+          "fixed": [
+            1,
+            1
+          ]
+        },
+        {
+          "nth_weekday": [
+            5,
+            1,
+            -1
+          ]
+        },
+        {
+          "fixed": [
+            7,
+            4
+          ]
+        },
+        {
+          "nth_weekday": [
+            9,
+            1,
+            1
+          ]
+        },
+        {
+          "nth_weekday": [
+            11,
+            4,
+            4
+          ]
+        },
+        {
+          "fixed": [
+            12,
+            25
+          ]
+        }
+      ],
+      "source": {
+        "name": "PJM, 2027 business calendar (off-peak days)",
+        "url": "https://www.pjm.com/-/media/DotCom/markets-ops/settlements/2027-business-calendar.pdf",
+        "checked": "2026-12-25"
+      },
+      "review_by": "2027-12-01",
+      "note": "The off-peak days for 2027: 1 January, 31 May, 4 July (Sunday), 6 September, 25 November, 25 December. The calendar gives no Monday for 4 July, so none is stored (the safe side)."
+    },
+    {
+      "id": "us_cleco",
+      "days": [
+        {
+          "nth_weekday": [
+            5,
+            1,
+            -1
+          ]
+        },
+        {
+          "fixed": [
+            7,
+            4
+          ]
+        },
+        {
+          "nth_weekday": [
+            9,
+            1,
+            1
+          ]
+        }
+      ],
+      "source": {
+        "name": "Cleco, TOUCH Program",
+        "url": "https://www.cleco.com/docs/default-source/rates-and-fees/rate-schedule/july-2025/12-touch-program-04-01-2025.pdf",
+        "checked": "2026-12-25"
+      },
+      "review_by": "2027-12-01",
+      "note": "Memorial Day, Independence Day and Labor Day: the holidays in the summer months of the rate. No observed day is named."
+    },
+    {
+      "id": "us_coweta",
+      "days": [
+        {
+          "fixed": [
+            1,
+            1
+          ]
+        },
+        {
+          "fixed": [
+            7,
+            4
+          ]
+        },
+        {
+          "nth_weekday": [
+            9,
+            1,
+            1
+          ]
+        },
+        {
+          "fixed": [
+            12,
+            25
+          ]
+        }
+      ],
+      "source": {
+        "name": "Coweta-Fayette EMC, electric rates",
+        "url": "https://utility.org/electric-rates/",
+        "checked": "2026-12-25"
+      },
+      "review_by": "2027-12-01",
+      "note": "Independence Day and Labor Day in summer, Christmas Day and New Year's Day in winter. No observed day is stored."
+    },
+    {
+      "id": "us_lpea",
+      "days": [
+        {
+          "nth_weekday": [
+            11,
+            4,
+            4
+          ]
+        },
+        {
+          "fixed": [
+            12,
+            25
+          ]
+        }
+      ],
+      "source": {
+        "name": "La Plata Electric Association, rates",
+        "url": "https://lpea.coop/rates",
+        "checked": "2026-12-25"
+      },
+      "review_by": "2027-12-01",
+      "note": "\"all day Sunday, Thanksgiving Day and Christmas Day\"."
+    },
+    {
+      "id": "jp_tohoku",
+      "days": [
+        {
+          "fixed": [
+            1,
+            1
+          ]
+        },
+        {
+          "fixed": [
+            1,
+            2
+          ]
+        },
+        {
+          "fixed": [
+            1,
+            3
+          ]
+        },
+        {
+          "fixed": [
+            1,
+            4
+          ]
+        },
+        {
+          "fixed": [
+            4,
+            30
+          ]
+        },
+        {
+          "fixed": [
+            5,
+            1
+          ]
+        },
+        {
+          "fixed": [
+            5,
+            2
+          ]
+        },
+        {
+          "fixed": [
+            12,
+            29
+          ]
+        },
+        {
+          "fixed": [
+            12,
+            30
+          ]
+        },
+        {
+          "fixed": [
+            12,
+            31
+          ]
+        },
+        {
+          "date": "2027-01-11"
+        },
+        {
+          "date": "2027-02-11"
+        },
+        {
+          "date": "2027-02-23"
+        },
+        {
+          "date": "2027-03-21"
+        },
+        {
+          "date": "2027-03-22"
+        },
+        {
+          "date": "2027-04-29"
+        },
+        {
+          "date": "2027-05-03"
+        },
+        {
+          "date": "2027-05-04"
+        },
+        {
+          "date": "2027-05-05"
+        },
+        {
+          "date": "2027-07-19"
+        },
+        {
+          "date": "2027-08-11"
+        },
+        {
+          "date": "2027-09-20"
+        },
+        {
+          "date": "2027-09-23"
+        },
+        {
+          "date": "2027-10-11"
+        },
+        {
+          "date": "2027-11-03"
+        },
+        {
+          "date": "2027-11-23"
+        }
+      ],
+      "source": {
+        "name": "東北電力, よりそう＋スマートタイム; 内閣府, 国民の祝日について (令和9年)",
+        "url": "https://www.tohoku-epco.co.jp/dprivate/plan/home/yorisou_smart/",
+        "checked": "2026-12-25"
+      },
+      "review_by": "2027-11-01",
+      "note": "休日 on the page of the plan: national holidays and 2, 3 and 4 January, 30 April, 1 and 2 May, 29, 30 and 31 December. The national holidays of 2027 as in jp_chubu."
+    },
+    {
+      "id": "jp_chugoku",
+      "days": [
+        {
+          "fixed": [
+            1,
+            1
+          ]
+        },
+        {
+          "fixed": [
+            1,
+            2
+          ]
+        },
+        {
+          "fixed": [
+            1,
+            3
+          ]
+        },
+        {
+          "fixed": [
+            1,
+            4
+          ]
+        },
+        {
+          "fixed": [
+            5,
+            1
+          ]
+        },
+        {
+          "fixed": [
+            5,
+            2
+          ]
+        },
+        {
+          "fixed": [
+            12,
+            30
+          ]
+        },
+        {
+          "fixed": [
+            12,
+            31
+          ]
+        },
+        {
+          "date": "2027-01-11"
+        },
+        {
+          "date": "2027-02-11"
+        },
+        {
+          "date": "2027-02-23"
+        },
+        {
+          "date": "2027-03-21"
+        },
+        {
+          "date": "2027-03-22"
+        },
+        {
+          "date": "2027-04-29"
+        },
+        {
+          "date": "2027-05-03"
+        },
+        {
+          "date": "2027-05-04"
+        },
+        {
+          "date": "2027-05-05"
+        },
+        {
+          "date": "2027-07-19"
+        },
+        {
+          "date": "2027-08-11"
+        },
+        {
+          "date": "2027-09-20"
+        },
+        {
+          "date": "2027-09-23"
+        },
+        {
+          "date": "2027-10-11"
+        },
+        {
+          "date": "2027-11-03"
+        },
+        {
+          "date": "2027-11-23"
+        }
+      ],
+      "source": {
+        "name": "中国電力, 電化Styleコース; 内閣府, 国民の祝日について (令和9年)",
+        "url": "https://www.energia-support.com/pricemenu/denka.html",
+        "checked": "2026-12-25"
+      },
+      "review_by": "2027-11-01",
+      "note": "ホリデータイム on the page of the plan: national holidays and 2 to 4 January, 1 and 2 May, 30 and 31 December. Hokuriku Electric Power names the same days. The national holidays of 2027 as in jp_chubu."
+    },
+    {
+      "id": "ch_primeo",
+      "days": [
+        {
+          "fixed": [
+            1,
+            1
+          ]
+        },
+        {
+          "fixed": [
+            8,
+            1
+          ]
+        },
+        {
+          "fixed": [
+            12,
+            25
+          ]
+        },
+        {
+          "easter": -2
+        },
+        {
+          "easter": -1
+        },
+        {
+          "easter": 1
+        },
+        {
+          "easter": 39
+        },
+        {
+          "easter": 50
+        }
+      ],
+      "source": {
+        "name": "Primeo Energie, Preissammlung Strom 2027",
+        "url": "https://www.primeo-energie.ch/magnolia/dam/jcr:a29b09ef-6f5f-4480-9454-208a05f539f0/Tarifsammlung_Primeo%20Energie_2027.6330f6853c4cbd87727e4f164b5fe560.pdf",
+        "checked": "2026-12-25"
+      },
+      "review_by": "2027-09-15",
+      "note": "New Year, Good Friday, Holy Saturday, Easter Monday, Ascension Day, Whit Monday, 1 August and 25 December."
+    },
+    {
+      "id": "ch_ebl",
+      "days": [
+        {
+          "fixed": [
+            1,
+            1
+          ]
+        },
+        {
+          "fixed": [
+            8,
+            1
+          ]
+        },
+        {
+          "fixed": [
+            12,
+            25
+          ]
+        },
+        {
+          "fixed": [
+            12,
+            26
+          ]
+        },
+        {
+          "easter": -2
+        },
+        {
+          "easter": 1
+        },
+        {
+          "easter": 39
+        },
+        {
+          "easter": 50
+        }
+      ],
+      "source": {
+        "name": "EBL, Preisblatt Grundversorgung 2027",
+        "url": "https://www.ebl.ch/hubfs/EBL_Preisblatt_Grundversorgung_P27_ohneSmartMeter.pdf",
+        "checked": "2026-12-25"
+      },
+      "review_by": "2027-09-15",
+      "note": "New Year, Good Friday, Easter Monday, Ascension Day, Whit Monday, 1 August, 25 and 26 December."
+    },
+    {
+      "id": "au_nsw",
+      "days": [
+        {
+          "fixed": [
+            1,
+            1
+          ]
+        },
+        {
+          "easter": -2
+        },
+        {
+          "easter": 1
+        },
+        {
+          "nth_weekday": [
+            6,
+            1,
+            2
+          ]
+        },
+        {
+          "nth_weekday": [
+            10,
+            1,
+            1
+          ]
+        },
+        {
+          "fixed": [
+            4,
+            25
+          ]
+        },
+        {
+          "fixed": [
+            12,
+            25
+          ]
+        },
+        {
+          "fixed": [
+            12,
+            26
+          ]
+        },
+        {
+          "date": "2027-01-26"
+        },
+        {
+          "date": "2027-04-26"
+        },
+        {
+          "date": "2027-12-27"
+        },
+        {
+          "date": "2027-12-28"
+        }
+      ],
+      "source": {
+        "name": "NSW Government, NSW public holidays 2026 to 2027",
+        "url": "https://www.nsw.gov.au/about-nsw/public-holidays",
+        "checked": "2026-12-25"
+      },
+      "review_by": "2027-11-01",
+      "note": "The days Endeavour Energy counts as non-business days, and the gazetted additional days of 2027."
     }
   ]
 }

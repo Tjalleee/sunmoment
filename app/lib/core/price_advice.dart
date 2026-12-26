@@ -1,3 +1,5 @@
+import 'package:flutter/foundation.dart' show visibleForTesting;
+
 import 'dart:math' show max;
 
 export 'day_plan.dart' show kMaxWetLaundryWait;
@@ -362,8 +364,26 @@ class CheapRun {
   /// hourly prices, when tomorrow's prices are known and its midday is
   /// cheaper than tonight ("morgen 13:00–14:50").
   final bool nextDay;
+
+  /// The room around [startUtc] per appliance ([PlannedRun.room]): the
+  /// starts that cost the same.
+  final Map<String, RunRoom> room;
+
+  /// Per appliance whose timer goes in steps of two or three hours: which
+  /// start beside [startUtc] is the cheaper one ([PlannedRun.stepWorth]).
+  final Map<String, StepWorth> stepWorth;
   const CheapRun(this.applianceIds, this.startUtc, this.endUtc,
-      {this.overnight = false, this.nextDay = false});
+      {this.overnight = false,
+      this.nextDay = false,
+      this.room = const {},
+      this.stepWorth = const {}});
+
+  /// This run of [a] for [timerInstruction].
+  PlannedRun runOf(Appliance a) => PlannedRun(
+      appliance: a,
+      startUtc: startUtc,
+      room: room[a.id],
+      stepWorth: stepWorth[a.id]);
 }
 
 /// SLOT-LOGICA-3: whether a run that starts at [startUtc], seen at
@@ -581,9 +601,13 @@ PriceAdvice priceAdvice({
   double? usualMean,
   bool timers = true,
   bool nextDayHome = false,
+  bool oneAtATime = false,
   bool exchange = true,
   bool Function(DateTime utc)? sunCost,
 }) {
+  // [oneAtATime]: the highest peak costs money or the supply has a limit
+  // (`Settings.oneMachineAtATime`): a timer in steps of hours keeps its
+  // whole step clear of the other machines.
   // [sunCost] (10 December 2026, `Settings.sunCostsFeedIn`): the moments the sun
   // is on the panels where each kWh used at home misses a net feed-in
   // worth more than the price; the cheapest moments go outside them.
@@ -762,7 +786,8 @@ PriceAdvice priceAdvice({
       nextHours: nextHours,
       day: day,
       nextDaytime: nextDaytime,
-      fromUtc: exchange ? from : null);
+      fromUtc: exchange ? from : null,
+      bandsOnly: !exchange);
   List<CheapRun> cheapestFor(List<Appliance> appliances) => _cheapest(
           hours: hours,
           nextHours: nextHours,
@@ -779,6 +804,8 @@ PriceAdvice priceAdvice({
           quiet: quiet,
           timers: timers,
           nextDayHome: nextDaytime && nextDayHome,
+          oneAtATime: oneAtATime,
+          exchange: exchange,
           sunCost: sunCost);
   final cheapest =
       isToday && !timeFree ? cheapestFor(appliances) : const <CheapRun>[];
@@ -853,12 +880,14 @@ List<PriceHour> planHours(List<PriceHour> hours,
 /// cheaper. Before, a morning after a cheap night picked exact times from
 /// a 0.04 cent difference, and a flat today before a flat but much
 /// cheaper night said "the time does not matter" (each day is ranked on
-/// its own, so both were all "normal").
+/// its own, so both were all "normal"). [bandsOnly]: fixed hours, whose
+/// values are band numbers.
 bool priceDayFlat(List<PriceHour> hours,
     {List<PriceHour> nextHours = const [],
     required DateTime day,
     bool nextDaytime = false,
-    DateTime? fromUtc}) {
+    DateTime? fromUtc,
+    bool bandsOnly = false}) {
   if (hours.isEmpty) return false;
   // 22 December 2026: in the zone's own currency ([PriceHour.spreadScale]).
   final limit = kFlatDaySpread * hours.first.spreadScale;
@@ -882,7 +911,15 @@ bool priceDayFlat(List<PriceHour> hours,
         return false;
       }
       final today = [for (final h in todayRest) h.cost];
-      final base = today.isEmpty ? [for (final h in rest) h.cost] : today;
+      // Late in the evening today's last hours are shorter than one run and
+      // say nothing: at 23:05 a single hour always differs nothing. Then
+      // every hour the plan looks at counts, so tomorrow's cheap moment
+      // does not vanish for the last hours of the day.
+      final short =
+          todayEnd.difference(fromUtc) < const Duration(hours: 3) &&
+              rest.length > todayRest.length;
+      final base =
+          today.isEmpty || short ? [for (final h in rest) h.cost] : today;
       final lo = base.reduce((a, b) => a < b ? a : b);
       final hi = base.reduce((a, b) => a > b ? a : b);
       if (hi - lo >= limit) return false;
@@ -907,10 +944,17 @@ bool priceDayFlat(List<PriceHour> hours,
   // Fixed hours: one band all day is flat already ([TariffDay.flat]); a
   // band index is no price to compare across days.
   if (hi - lo >= limit) return false;
+  // [bandsOnly]: the values are band numbers of fixed hours. A cheap band
+  // the plan can still reach (the night before a new season) is cheaper.
+  if (bandsOnly) return !all.any((h) => h.rank == PriceRank.cheap);
   return all
       .skip(today.length)
       .every((h) => h.rank != PriceRank.cheap || h.cost > lo - limit);
 }
+
+/// Tests only: a coarse timer keeps its whole step clear of another machine.
+@visibleForTesting
+bool debugCoarseTimersApart = false;
 
 List<CheapRun> _cheapest({
   required List<PriceHour> hours,
@@ -928,6 +972,8 @@ List<CheapRun> _cheapest({
   QuietHours? quiet,
   bool timers = true,
   bool nextDayHome = false,
+  bool oneAtATime = false,
+  bool exchange = true,
   bool Function(DateTime utc)? sunCost,
 }) {
   final grey =
@@ -1151,9 +1197,20 @@ List<CheapRun> _cheapest({
   // and can trip a small connection. Within a cheap block it costs
   // nothing.
   final placed = <PlannedRun>[];
-  bool clear(Appliance a, DateTime t) {
+  // With [exact] by the planned starts alone, without the timer's step: the
+  // second best when a coarse timer (3-hour steps) leaves no room at all.
+  bool clear(Appliance a, DateTime t, {bool exact = false}) {
     for (final p in placed) {
       if (p.appliance.id == a.id) continue;
+      if (exact) {
+        if (p.appliance.peakKw >= kSmallLoadKw &&
+            a.peakKw >= kSmallLoadKw &&
+            t.isBefore(p.startUtc.add(p.appliance.peakDuration)) &&
+            p.startUtc.isBefore(t.add(a.peakDuration))) {
+          return false;
+        }
+        continue;
+      }
       if (!t.isBefore(p.startUtc)) {
         if (t.isBefore(nextStartAfter(p))) return false;
       } else if (p.startUtc.isBefore(
@@ -1165,7 +1222,10 @@ List<CheapRun> _cheapest({
   }
 
   DateTime? bestStart(Appliance a, DateTime earliest,
-      {bool apart = true, bool late = false, DateTime? latest}) {
+      {bool apart = true,
+      bool exact = false,
+      bool late = false,
+      DateTime? latest}) {
     DateTime? best;
     for (final slack in {timerSlackOf(a), Duration.zero}) {
       double? bestCost;
@@ -1175,7 +1235,7 @@ List<CheapRun> _cheapest({
           t = t.add(halfHour)) {
         final end = t.add(a.programDuration);
         if (!allowed(a, t, end, slack)) continue;
-        if (apart && !clear(a, t)) continue;
+        if (apart && !clear(a, t, exact: exact)) continue;
         final c = cost(t, end, slack, shapeOf: a.id);
         if (c == null) continue;
         if (bestCost == null || c < bestCost - 1e-9) {
@@ -1221,6 +1281,28 @@ List<CheapRun> _cheapest({
     return best;
   }
 
+  // As [bestStart], but a timer in steps of over an hour never costs the
+  // machine its cheap hours, except where two at once cost money
+  // ([oneAtATime]): kept clear by a whole step of three hours, a
+  // second machine started in the dear hours before a free block. Then by
+  // the planned starts alone.
+  DateTime? bestStartOf(Appliance a, DateTime earliest) {
+    final clearBy = bestStart(a, earliest);
+    if (debugCoarseTimersApart ||
+        oneAtATime ||
+        clearBy == null ||
+        timerSlackOf(a) <= const Duration(hours: 1)) {
+      return clearBy;
+    }
+    final exact = bestStart(a, earliest, exact: true);
+    if (exact == null || exact == clearBy) return clearBy;
+    double? at(DateTime t) =>
+        cost(t, t.add(a.programDuration), Duration.zero, shapeOf: a.id);
+    final now = at(clearBy), then = at(exact);
+    final least = exchange ? kFlatDaySpread * hours.first.spreadScale : 0.1;
+    return now != null && then != null && then < now - least ? exact : clearBy;
+  }
+
   // The first start of [a] from [earliest] on that the rules allow (quiet
   // hours, someone home), whatever it costs: the dryer when no cheaper
   // moment lies within [kMaxWetLaundryWait] of the wash.
@@ -1256,6 +1338,11 @@ List<CheapRun> _cheapest({
     if (night != null && !started.containsKey(a.id)) {
       placed.add(PlannedRun(appliance: a, startUtc: night));
     }
+  }
+  // And the runs planned in the sun: a dryer on the price beside the
+  // dishwasher in the sun heats with it just the same.
+  for (final r in plan.runs) {
+    if (!grey && !started.containsKey(r.appliance.id)) placed.add(r);
   }
   final preset = <String, DateTime>{};
   final washer =
@@ -1373,6 +1460,69 @@ List<CheapRun> _cheapest({
     }
   }
 
+  // Fixed hours with a short cheap block (free from 11:00 to 14:00): the
+  // washing machine alone takes the middle of it, and the dishwasher, kept
+  // apart, was then sent to the dear hour before the block while both can
+  // start in it. The two starts that cost least together, only when both
+  // start in the cheap hours and that is really cheaper than one after the other (a
+  // band, not the small preference to stay off the block's edge).
+  final dish =
+      todo.where((a) => a.id == Appliance.dishwasher.id).firstOrNull;
+  final wash = washer;
+  if (!exchange && wash != null && dish != null && dryer == null) {
+    double? costOf(Appliance a, DateTime t) {
+      final end = t.add(a.programDuration);
+      if (!allowed(a, t, end, timerSlackOf(a))) return null;
+      final c = cost(t, end, timerSlackOf(a), shapeOf: a.id);
+      return c == null ? null : c * planRunKwh(a);
+    }
+
+    ({DateTime wash, DateTime dish, double cost})? withWashAt(DateTime w) {
+      final cw = costOf(wash, w);
+      if (cw == null) return null;
+      placed.add(PlannedRun(appliance: wash, startUtc: w));
+      final d = bestStart(dish, firstFor(dish));
+      placed.removeLast();
+      final cd = d == null ? null : costOf(dish, d);
+      return cd == null ? null : (wash: w, dish: d!, cost: cw + cd);
+    }
+
+    // Started in cheap hours, by day: with a timer in whole hours the
+    // last rinse may fall just after the block. A short cheap night keeps
+    // its own rules (the wash done before getting up).
+    bool inBlock(Appliance a, DateTime t) {
+      final end = t.add(a.programDuration);
+      final from = placeFields(t), to = placeFields(end);
+      if (!sameDate(from, to) ||
+          from.hour < kAwakeFromHour ||
+          to.hour * 60 + to.minute > kAwakeUntilHour * 60) {
+        return false;
+      }
+      return hourAt(t)?.rank == PriceRank.cheap;
+    }
+
+    final alone = bestStart(wash, firstFor(wash));
+    final before = alone == null ? null : withWashAt(alone);
+    if (before != null) {
+      var best = before;
+      for (var w = firstFor(wash);
+          !w.add(wash.programDuration).isAfter(dataEnd);
+          w = w.add(halfHour)) {
+        final p = withWashAt(w);
+        if (p != null &&
+            p.cost < best.cost - 1e-9 &&
+            inBlock(wash, p.wash) &&
+            inBlock(dish, p.dish)) {
+          best = p;
+        }
+      }
+      if (best.cost < before.cost - 0.01) {
+        preset[wash.id] = best.wash;
+        preset[dish.id] = best.dish;
+      }
+    }
+  }
+
   // The washer and dryer planned as a pair heat too.
   for (final a in todo) {
     final at = preset[a.id];
@@ -1395,11 +1545,13 @@ List<CheapRun> _cheapest({
         : null;
     // A dryer with no moment on the price at all keeps none.
     final any = preset[a.id] ??
-        bestStart(a, earliest) ??
+        bestStartOf(a, earliest) ??
+        bestStart(a, earliest, exact: true) ??
         bestStart(a, earliest, apart: false);
     final best = any == null || wetUntil == null || !any.isAfter(wetUntil)
         ? any
         : bestStart(a, earliest, latest: wetUntil) ??
+            bestStart(a, earliest, exact: true, latest: wetUntil) ??
             bestStart(a, earliest, apart: false, latest: wetUntil) ??
             firstAllowed(a, earliest);
     if (best == null) continue;
@@ -1506,7 +1658,72 @@ List<CheapRun> _cheapest({
     }
   }
   out.sort((a, b) => a.startUtc.compareTo(b.startUtc));
-  return out;
+  // The room around each start: the same price, to what counts as no
+  // difference ([kFlatDaySpread]; fixed hours: the same band).
+  final same = exchange ? kFlatDaySpread * hours.first.spreadScale : 1e-3;
+  final washRun = placed
+      .where((p) =>
+          p.appliance.id == Appliance.washer.id &&
+          !started.containsKey(p.appliance.id))
+      .firstOrNull;
+  RunRoom? roomOf(Appliance a, DateTime at) {
+    double? costAt(DateTime t) => cost(
+        t, t.add(a.programDuration), Duration.zero, shapeOf: a.id);
+    final base = costAt(at);
+    final wash = a.id == Appliance.dryer.id ? washRun : null;
+    final done = wash != null && wash.startUtc.isBefore(at)
+        ? washerDoneAt(wash)
+        : null;
+    return roomAround(a, at,
+        asGood: (t) {
+          final c = costAt(t);
+          return base != null && c != null && c <= base + same;
+        },
+        earlierOk: (t) =>
+            !t.isBefore(all.first.startUtc) &&
+            allowed(a, t, t.add(a.programDuration), Duration.zero) &&
+            clear(a, t),
+        notBeforeUtc: done == null || done.isAfter(at) ? null : done);
+  }
+
+  // A timer in steps of two or three hours: the price of the starts one
+  // step either way. Before, it was always rounded up, out of the cheap
+  // hours, also when the step before cost less. A difference of [same]
+  // counts as the least the app shows.
+  StepWorth? worthOf(Appliance a, DateTime at) {
+    if (!a.longTimerSteps) return null;
+    final from = at.subtract(a.timerStep);
+    final costs = [
+      for (var t = from;
+          !t.isAfter(at.add(a.timerStep));
+          t = t.add(const Duration(minutes: 15)))
+        allowed(a, t, t.add(a.programDuration), Duration.zero) &&
+                clear(a, t, exact: true)
+            ? cost(t, t.add(a.programDuration), Duration.zero, shapeOf: a.id)
+            : null,
+    ];
+    final most = costs.nonNulls.fold(double.negativeInfinity, max);
+    return StepWorth(from, [
+      for (final c in costs)
+        c == null ? -1 : (most - c) / same * kTooLittleSunKwh,
+    ], onPrice: true);
+  }
+
+  final byId = {for (final a in todo) a.id: a};
+  return [
+    for (final r in out)
+      CheapRun(r.applianceIds, r.startUtc, r.endUtc,
+          overnight: r.overnight,
+          nextDay: r.nextDay,
+          stepWorth: {
+            for (final id in r.applianceIds)
+              if (byId[id] case final a?) id: ?worthOf(a, r.startUtc),
+          },
+          room: {
+            for (final id in r.applianceIds)
+              if (byId[id] case final a?) id: ?roomOf(a, r.startUtc),
+          }),
+  ];
 }
 
 // r4-m3 (review 4, #44): the user's own all-in price for hourly prices.

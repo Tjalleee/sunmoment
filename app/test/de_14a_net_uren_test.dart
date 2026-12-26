@@ -123,6 +123,11 @@ void main() {
         home: MediaQuery(
             data: const MediaQueryData(textScaler: TextScaler.linear(2)),
             child: GridHoursScreen(settings: s, save: () async {}))));
+    // Below the grid company, once that row is there.
+    await t.scrollUntilVisible(
+        find.byKey(const ValueKey('net_uren_toevoegen')), 100);
+    await t.ensureVisible(find.byKey(const ValueKey('net_uren_toevoegen')));
+    await t.pumpAndSettle();
     await t.tap(find.byKey(const ValueKey('net_uren_toevoegen')));
     await t.pumpAndSettle();
     expect(find.text(S.goedkoopVan), findsOneWidget);

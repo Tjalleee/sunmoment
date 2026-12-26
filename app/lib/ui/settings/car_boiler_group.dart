@@ -25,6 +25,7 @@ import '../detail_number_field.dart';
 import '../move_and_shade.dart';
 import '../../data/settings.dart';
 import 'settings_group.dart';
+import '../calm_column.dart';
 import '../choice_mark.dart';
 import '../safe_start_card.dart' show carSettingsPath;
 import '../modal_motion.dart' show FoldInView;
@@ -109,7 +110,11 @@ class MeasuredEvLine extends StatelessWidget {
 
 class CarBoilerGroup extends StatelessWidget {
   const CarBoilerGroup(
-      {super.key, required this.s, required this.edit, this.host});
+      {super.key,
+      required this.s,
+      required this.edit,
+      this.host,
+      this.locked = false});
 
   /// The settings shown and changed.
   final Settings s;
@@ -120,6 +125,10 @@ class CarBoilerGroup extends StatelessWidget {
   /// For "Gewijzigd: … · Ongedaan maken" after another kind of boiler
   /// (Review-100 #20); without one (tests), no message.
   final SettingsHost? host;
+
+  /// Group BR: the full version is closed: said first, so nobody fills in
+  /// a car for a plan that does not come.
+  final bool locked;
 
   /// The group's title, as Settings shows it: also the way to it in
   /// the texts that point here (the car's assumption on Today).
@@ -134,6 +143,11 @@ class CarBoilerGroup extends StatelessWidget {
       title: titleFor(s),
       summary: _carBoilerSummary(),
       children: [
+        if (locked)
+          FullVersionLine(
+              key: const ValueKey('auto_volledig'),
+              text: S.autoBoilerVolledig,
+              onOpen: () => host?.openFullGroup()),
         QuestionText(S.autoVraag),
         const SizedBox(height: 8),
         // Review 6, §1.46 (R3-E): long answers under each other instead
@@ -151,27 +165,44 @@ class CarBoilerGroup extends StatelessWidget {
             (S.autoZelf, -1),
           ],
           selected: s.evSelf ? -1 : s.evPhases,
-          onSelected: (phases) => edit(() {
-            // Answered here: Today does not ask it again.
-            s.openAsks.remove(Settings.askBigUsers);
-            s.evSelf = phases < 0;
-            s.evPhases = phases < 0 ? 0 : phases;
-          }),
+          onSelected: (phases) {
+            final was = (s.evPhases, s.ev2Phases);
+            edit(() {
+              // Answered here: Today does not ask it again.
+              s.openAsks.remove(Settings.askBigUsers);
+              s.evSelf = phases < 0;
+              s.evPhases = phases < 0 ? 0 : phases;
+              // No car: no second one either, or it would come back
+              // unasked with the next car.
+              if (phases == 0) s.ev2Phases = 0;
+            });
+            final h = host;
+            if (h != null && phases == 0 && was.$2 > 0) {
+              final self = was.$1 == 0;
+              settingsChanged(h, S.autoGeen, () {
+                s
+                  ..evSelf = self
+                  ..evPhases = was.$1
+                  ..ev2Phases = was.$2;
+              });
+            }
+          },
         ),
         // LUX-3: the car's questions slide in and out instead of
-        // jumping in one frame ([settingsGrow]).
-        settingsGrow(
-            context,
-            Column(
-              crossAxisAlignment: CrossAxisAlignment.stretch,
+        // jumping in one frame.
+        CalmColumn(
               children: [
               // Fixer 39: the phases are the charging's, not the meter box's;
               // and what "the charger handles it itself" means for Today.
               if (s.evSelf || s.evPhases > 0) ...[
                 const SizedBox(height: 4),
-                Text(s.evSelf ? S.autoZelfUitleg : S.autoFaseUitleg,
-                    key: const ValueKey('auto_uitleg'),
-                    style: Theme.of(context).textTheme.bodySmall),
+                // A row of its own for each text: a longer one opens calmly.
+                KeyedSubtree(
+                    key: ValueKey(('auto_uitleg', s.evSelf)),
+                    child: Text(s.evSelf ? S.autoZelfUitleg : S.autoFaseUitleg(
+                            noordAmerika: const {'US', 'CA'}.contains(s.placeCc)),
+                        key: const ValueKey('auto_uitleg'),
+                        style: Theme.of(context).textTheme.bodySmall)),
               ],
               if (s.evPhases > 0) ...[
                 const SizedBox(height: 16),
@@ -215,7 +246,16 @@ class CarBoilerGroup extends StatelessWidget {
                     spacing: 8,
                     runSpacing: 8,
                     children: [
-                      for (final a in const [kEvMinAmps, 8, 10])
+                      // The highest current too: a charger or a plug lead
+                      // whose current cannot be changed.
+                      for (final a in {
+                        kEvMinAmps,
+                        8,
+                        10,
+                        s.evMinAmpsUsed,
+                        s.evMaxAmps
+                      }.toList()
+                        ..sort())
                         if (a <= s.evMaxAmps)
                           ChoiceChip(
                             label: Text(unitText('$a\u00A0A'),
@@ -228,6 +268,10 @@ class CarBoilerGroup extends StatelessWidget {
                           ),
                     ],
                   ),
+                  const SizedBox(height: 4),
+                  Text(S.ampMinUitleg,
+                      key: const ValueKey('amp_min_uitleg'),
+                      style: Theme.of(context).textTheme.bodySmall),
                 ],
                 // u2price (D26): "Wanneer staat de auto overdag thuis?" was only
                 // asked once (the first plan's card); here it can be changed.
@@ -335,7 +379,7 @@ class CarBoilerGroup extends StatelessWidget {
                 ],
               ],
               ],
-            )),
+            ),
         // Group A (24 Dec 2026): also without panels with a price that
         // changes in the day ([Settings.boilerOnPriceNoPanels]).
         if (boilerAsked(s)) ...[
@@ -378,12 +422,11 @@ class CarBoilerGroup extends StatelessWidget {
         // R3-B (review 6, §8.4, §25.7, product decision of 12 November
         // 2026): the boiler's own power and heat-up hours for who knows
         // them; empty = the app's assumption for this kind.
-        // LUX-3: "Meer details" slides too.
-        settingsGrow(
-            context,
-            s.boiler == BoilerKind.none
-                ? const SizedBox(width: double.infinity)
-                : Theme(
+        // LUX-3: "Meer details" slides too. The fold has its own motion;
+        // no second one around it.
+        CalmColumn(children: [
+            if (s.boiler != BoilerKind.none)
+                Theme(
                   data: Theme.of(context).copyWith(dividerColor: Colors.transparent),
                   child: FoldInView(
               builder: (opened) => ExpansionTile(
@@ -422,7 +465,8 @@ class CarBoilerGroup extends StatelessWidget {
                       const SizedBox(height: 12),
                     ],
                   )),
-                )),
+                ),
+        ]),
         ],
         // r4-m2 (review 4, #35): a heat pump takes sun in winter. r5-a
         // (review 5, §6.3): asked here, "Weet ik niet" by default.

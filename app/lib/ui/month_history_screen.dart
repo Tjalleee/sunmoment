@@ -3,13 +3,15 @@ import 'dart:math';
 import 'package:flutter/material.dart';
 
 import '../core/month_sums.dart';
+import '../core/place_clock.dart';
 import '../l10n/strings.dart';
 import 'content_width.dart';
 import 'savings_screen.dart' show kwhText;
 import 'theme.dart' show SunColors;
 
 /// "Per maand": this phone's runs on the own sun, and those in the cheap
-/// hours, each month with runs on a line, the newest first. Runs and kWh
+/// hours, each month with runs on a line, the newest first, with a total
+/// per year once there is more than one. Runs and kWh
 /// only: an amount per month would mix the prices of different years.
 class MonthHistoryScreen extends StatelessWidget {
   final MonthHistory? sun;
@@ -66,15 +68,75 @@ class MonthHistoryScreen extends StatelessWidget {
   List<Widget> _part(MonthHistory h, String name,
       String Function(MonthSum) first, String Function(MonthSum) second) {
     final most = h.months.map((m) => m.sum.kwh).fold<double>(0, max);
+    // One calendar year: its months alone say it all.
+    final years = {for (final m in h.months) m.year};
+    final now = placeNow();
     return [
-      for (final m in h.months)
+      for (final (i, m) in h.months.indexed) ...[
+        if (years.length > 1 && (i == 0 || h.months[i - 1].year != m.year))
+          _YearHead(
+            key: ValueKey('per_jaar_${name}_${m.year}'),
+            year: m.year,
+            text: switch (h.yearSum(m.year)) {
+              final y => '${first(y)} · ${second(y)}'
+            },
+            compare: m.year == now.year ? _against(h.sameMonths(now)) : null,
+          ),
         _MonthRow(
           key: ValueKey('per_maand_${name}_${m.year}_${m.month}'),
           title: _capitalised(S.maandMetJaar(m.month, m.year)),
           text: '${first(m.sum)} · ${second(m.sum)}',
           share: most > 0 ? m.sum.kwh / most : 0,
         ),
+      ],
     ];
+  }
+
+  /// "Januari – juni: 84× (2026: 70×)", or null.
+  static String? _against(SameMonths? c) {
+    if (c == null) return null;
+    final from = _capitalised(S.maandNaam(c.from));
+    return S.veld(
+        c.from == c.to
+            ? from
+            : rangeText(from, S.maandNaam(c.to), noBreak: true),
+        '${c.runs}× (${S.veld('${c.lastYear}', '${c.lastRuns}×')})');
+  }
+}
+
+/// A year above its months: what they add up to, and this year against
+/// the same months of last year.
+class _YearHead extends StatelessWidget {
+  final int year;
+  final String text;
+  final String? compare;
+  const _YearHead(
+      {super.key, required this.year, required this.text, this.compare});
+
+  @override
+  Widget build(BuildContext context) {
+    final theme = Theme.of(context);
+    return MergeSemantics(
+      child: Padding(
+        padding: const EdgeInsets.only(top: 4, bottom: 16),
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.stretch,
+          children: [
+            Semantics(
+                header: true,
+                child: Text('$year', style: theme.textTheme.titleLarge)),
+            const SizedBox(height: 4),
+            Text(text, style: theme.textTheme.bodyLarge),
+            if (compare != null) ...[
+              const SizedBox(height: 4),
+              Text(compare!,
+                  style: theme.textTheme.bodyMedium?.copyWith(
+                      color: theme.colorScheme.onSurfaceVariant)),
+            ],
+          ],
+        ),
+      ),
+    );
   }
 }
 

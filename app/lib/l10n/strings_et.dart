@@ -2,6 +2,7 @@ import '../core/day_plan.dart';
 import '../core/place_clock.dart' show clockTexts;
 import '../core/nudge_budget.dart';
 import '../core/explanation.dart';
+import '../core/shift_share.dart' show kSchuifKwh;
 import '../data/countries.dart';
 import '../feedback/feedback_kind.dart';
 import '../feedback/morning_why.dart' show DayNote;
@@ -70,7 +71,7 @@ class StringsEt extends Strings {
       "Siin saad võrku antud elektri eest vähem, kui võrguelekter maksab. Ise kasutamine tasub end seega ära.";
   @override
   String get terugkoopEigen =>
-      "Siin on võrku antud elektri tasu sinu enda lepingus elektrimüüjaga. Sisesta see oma hindade juurde ja rakendus näitab, mida oma elektri kasutamine annab.";
+      "Siin on võrku antud elektri tasu sinu enda lepingus elektrimüüjaga. Sisesta see oma hindade juurde ($instellingen → $stroomEnPrijs) ja rakendus näitab, mida oma elektri kasutamine annab.";
   @override
   String get regelPiekNetbedrijf =>
       "Osa su võrgutasust sõltub sellest, kui palju elektrit sa korraga kasutad. Kuidas seda mõõdetakse, otsustab su võrguettevõte. Paljud suured seadmed korraga teevad selle tavaliselt kallimaks.";
@@ -190,7 +191,7 @@ class StringsEt extends Strings {
       'Pühapäeva õhtul: nädala parim pesupäev, aasta pimedamal poolel';
   @override
   String weekTitel(int weekday) =>
-      'Nädala parim pesupäev: ${weekdagLang(weekday)}';
+      'Parim pesupäev: ${weekdagLang(weekday)}';
   @override
   String weekTekst(String venster) =>
       'Kõige rohkem päikest kella $venster. Veel ebakindel: vaata hommikul uuesti.';
@@ -325,10 +326,11 @@ class StringsEt extends Strings {
       'Elektriboileri või elektriautoga võib see olla '
       '40⁠–⁠370 € aastas.';
   @override
-  String besparingAlgemeenKort(String gap) =>
+  String besparingAlgemeenKort(String gap,
+          {String kwh = kSchuifKwh}) =>
       'Pesumasin, nõudepesumasin ja kuivati saavad koos nihutada umbes '
-      '50⁠–⁠220 kWh aastas päikesepaistelistele tundidele. Ise kasutatud '
-      'kWh on umbes $gap väärtuslikum kui võrku müüdud.';
+      '$kwh kWh aastas päikesepaistelistele tundidele. Ise kasutatud '
+      'kWh on umbes $gap rohkem väärt kui võrku müüdud.';
   @override
   String get besparingAlgemeenExtra =>
       'Elektriboileri või elektriautoga võib see olla palju rohkem.';
@@ -336,6 +338,22 @@ class StringsEt extends Strings {
   String get wattPerPaneelKort => 'Vatti paneeli kohta (vt pakkumist, nt 430)';
   @override
   String get codeGekopieerd => 'Kood kopeeritud.';
+  // Group BR: the full version, said where a locked part is.
+  @override
+  String get widgetVolledig =>
+      "Vidin kuulub täisversiooni.";
+  @override
+  String get beurtenVolledig =>
+      "Kordade arvestus kuulub täisversiooni.";
+  @override
+  String get autoBoilerVolledig =>
+      "Auto ja boiler kuuluvad täisversiooni.";
+  @override
+  String proefEinde(String dag, String tijd) =>
+      "Prooviaja lõpp: $dag, $tijd";
+  @override
+  String proefDaarnaStil(String einde) =>
+      "$einde. Pärast seda teateid enam ei tule.";
   @override
   String get meldingenVolledig => 'Teated kuuluvad täisversiooni.';
   @override
@@ -936,7 +954,7 @@ class StringsEt extends Strings {
       "Igaüks väärib võimalust kasutada oma päikest või odavaid tunde targalt, ka siis, kui raha on parasjagu vähe. Iga oma päikeseelektri kWh, mille ise ära kasutad, ei pea sa võrgust võtma. Seepärast saad SunMomenti kasutada ka tasuta. Saad selles telefonis kõik, küsimusi esitamata.";
   @override
   String get gratisVragenUitleg2 =>
-      "Kui sul läheb hiljem paremini, võid alati osta või jootraha anda. Nii aitad ka teisi, kellel pole selleks raha.";
+      "Kui sul läheb hiljem paremini, võid alati osta või jootraha anda ($instellingen → $volledigTitel). Nii aitad ka teisi, kellel pole selleks raha.";
   @override
   String get gratisVragenJa =>
       "Kasuta tasuta";
@@ -972,6 +990,9 @@ class StringsEt extends Strings {
       "Ilm: KNMI ja Saksa ilmateenistus (DWD)";
   @override
   String get knmiBron => "Allikas: KNMI, CC BY 4.0, töödeldud";
+  @override
+  String bronBewerkt(String bron) =>
+      "Allikas: $bron, töödeldud";
   @override
   String weerKortVan(String namen) => 'Ilm: $namen';
   @override
@@ -1052,6 +1073,18 @@ class StringsEt extends Strings {
   @override
   String get thuisAlleenAan =>
       "Siis planeerime selle ainult siis, kui keegi on kodus. Päeval, mil sa oled ära, ootab see, kuni sa koju tuled.";
+  @override
+  String voorVertrek(String name, int pct, int later) =>
+      "$name: lülita sisse vahetult enne lahkumist. Päike: ${approxPercent(pct)} (pärast kojutulekut ${approxPercent(later)}). Ainult siis, kui see on sellele seadmele ohutu.";
+  @override
+  String zodraThuis(String name) =>
+      "$name: lülita sisse kohe, kui koju jõuad. Iga tund hiljem on päikest vähem.";
+  @override
+  String get avondMaaktNietUit =>
+      "Kui koju jõuad, on päike peaaegu kadunud. Siis pole vahet, mis kell midagi sisse lülitad.";
+  @override
+  String get eerderWegHint =>
+      "Kas lahkud varem? Lase teatel varem tulla.";
   @override
   String nietThuisOpDag(String names, {required bool isToday}) => isToday
       ? "$names: täna pole päeval kedagi kodus."
@@ -1158,7 +1191,7 @@ class StringsEt extends Strings {
       'Rakendus arvutab sinu säästu ülal olevate odavate tundide hinnaga, mitte selle hinnaga.';
   @override
   String get tariefBandLeeg =>
-      'Täida ülal oma hind odavate ja kallite tundide kohta. Siis arvutab rakendus sinu säästu.';
+      'Täida ülal oma hind odavate ja kallite tundide kohta.';
   @override
   String get tariefUurUitleg =>
       'Mida maksad keskmiselt kWh eest koos maksude ja käibemaksuga. Mitte ainult seda, mis tuleb börsihinnale peale.';
@@ -1235,7 +1268,25 @@ class StringsEt extends Strings {
       "Odavad võrgutunnid (§ 14a, moodul 3)";
   @override
   String get netUrenUitleg =>
-      "Kas sul on võrguettevõttega ajas muutuv võrgutasu soojuspumba, laadija või koduaku jaoks? Sisesta odavad tunnid oma võrguettevõtte hinnalehelt. Need erinevad võrguettevõtteti; rakendus ei tea neid ise.";
+      "Kas sul on võrguettevõttelt ajas muutuv võrgutasu soojuspumba, laadija või koduaku jaoks? Vali oma võrguettevõte. Kui seda loendis pole, sisesta odavad tunnid selle hinnalehelt.";
+  @override
+  String get netUrenOpRekening =>
+      'Elektriarvel otsi sõna „Netzbetreiber“. See võib olla teine ettevõte kui sinu elektrimüüja.';
+  @override
+  String get netUrenZoek =>
+      'Otsi nime või koha järgi';
+  @override
+  String get netUrenOmgeving =>
+      'Sinu piirkonnas';
+  @override
+  String get netUrenAlle =>
+      'Kõik võrguettevõtted';
+  @override
+  String netUrenVanafDag(String datum) =>
+      "$datum: sellest päevast sõltub sinu võrgutasu kellaajast. Siis plaanib rakendus odavamatele tundidele.";
+  @override
+  String get netUrenZelf =>
+      'Selle ettevõtte tunde rakenduses ei ole. Sisesta need ise hinnalehelt.';
   @override
   String get netUrenToevoegen =>
       "Lisa tunnid";
@@ -1273,7 +1324,7 @@ class StringsEt extends Strings {
   String get uurEenheid => 'h';
   @override
   String get ogMeldingSchatting =>
-      "See on hinnang: rakendus ei tea, kui täis su aku on. Vaata, kui täis see on, ja sisesta see rakendusse.";
+      "See on hinnang: rakendus ei tea, kui täis su aku on. Vaata, kui täis see on, ja sisesta see rakendusse ($vandaag → $ogStandKnop).";
   @override
   String ogOverApparaten(String kwh, {required bool isToday}) => isToday
       ? 'Täna üle: ${approxKwh(kwh)} suurtele seadmetele.'
@@ -1301,7 +1352,7 @@ class StringsEt extends Strings {
   // u3today agent (update 3: the phone's clock is wrong).
   @override
   String get telefoonKlokFout =>
-      "Sinu telefoni kell on vale. Pane aeg automaatseks, siis on rakenduse ajad õiged.";
+      "Sinu telefoni kell on vale. Pane aeg telefoni seadetes automaatseks, siis on rakenduse ajad õiged.";
   // u3msg agent (update 3: missed evening messages, the off-grid warning
   // switch while messages are off, D83 clock-change hint).
   @override
@@ -1309,7 +1360,7 @@ class StringsEt extends Strings {
       'Õhtune teade jäi viimastel päevadel ${_plural(n, one: 'ühe korra', other: '$n korda')} tulemata. Sageli peatab telefon aku säästmiseks rakenduse.';
   @override
   String get ogWaarschuwAlsMeldingenAan =>
-      'Töötab, kui teated on sees.';
+      'Töötab, kui teated on sees ($grpMeldingenThuis).';
   @override
   String tijdNaKlokwissel(String tijd, String oud) =>
       '$tijd (masina kell veel keeramata? Siis $oud)';
@@ -1477,7 +1528,7 @@ class StringsEt extends Strings {
   String widgetWachtVoor(int weekday, {bool onzeker = false}) => 'Oota ${const ['esmaspäevani', 'teisipäevani', 'kolmapäevani', 'neljapäevani', 'reedeni', 'laupäevani', 'pühapäevani'][weekday - 1]}${onzeker ? ' (veel ebakindel)' : ''}';
   @override
   String weekTitelApparaten(int weekday) =>
-      'Nädala parim päev: ${weekdagLang(weekday)}';
+      'Parim päev sinu seadmetele: ${weekdagLang(weekday)}';
   // GROUP-L end
   // GROUP-J agent (cycle 3, systems and extremes 91–100, 17 November 2026,
   // internal notes).
@@ -1753,6 +1804,18 @@ class StringsEt extends Strings {
   String get koppelStapEcoTracker =>
       "Sisesta siia oma EcoTrackeri IP-aadress; leiad selle oma ruuterist. Ühendust pole? Vaata everHome'i rakendusest, kas Lokaler HTTP-Server on sees.";
   @override
+  String get aqKoppelStapAdres =>
+      "Sisesta siia seadme IP-aadress; leiad selle oma ruuterist. Rakendus ainult loeb.";
+  @override
+  String get aqKoppelStapGoEController =>
+      "Lülita go-e rakenduses sisse oma Controlleri kohalik HTTP API v2. Sisesta siia Controlleri IP-aadress. Rakendus loeb ainult võrku ja paneele.";
+  @override
+  String get aqKoppelStapSmartEvse =>
+      "Sisesta oma SmartEVSE IP-aadress. Rakendus loeb arvestit, mille nimi menüüs on EV METER; kui see on Disabled, pole võimsust lugeda.";
+  @override
+  String aqKoppelMenu(String pad) =>
+      "Tootja menüüs: $pad. Teises keeles võib nimi olla teine.";
+  @override
   String get koppelStapEvcc =>
       "Sisesta siia selle seadme IP-aadress, millel evcc töötab; leiad selle oma ruuterist. Rakendus loeb evcc-st sinu koduakut, paneele ja seda, mida sinu laadija praegu laeb, port 7070. See ei juhi midagi. Kui evcc-l on võrguarvesti, loeb rakendus ka seda, mida see mõõdab.";
   @override
@@ -1898,7 +1961,7 @@ class StringsEt extends Strings {
       "Mida teeks koduaku?";
   @override
   String batterijCheckUitkomst(String size, String low, String high, int n) =>
-      "$size\u00A0kWh akuga: umbes $low–$high\u00A0kWh päevas akust sinu koju järgmisel $n päeval.";
+      "$size\u00A0kWh akuga: umbes ${oneOrRange(low, high)}\u00A0kWh päevas akust sinu koju järgmisel $n päeval.";
   @override
   String get batterijCheckGeen =>
       "Järgmistel päevadel jääb aku laadimiseks liiga vähe päikest üle.";
@@ -2567,7 +2630,7 @@ class StringsEt extends Strings {
       'Seade vastab, kuid teised rakendused loevad seda praegu. Proovi minuti pärast uuesti.';
   @override
   String get amKoppelMeterPin =>
-      'Sinu WattWächter ei saa arvestilt veel võimsust. Kas see on arvesti optilise pordi peal? Kui see ikka midagi ei anna, ava esmalt arvesti PIN-kood.';
+      'Sinu WattWächter ei saa arvestilt veel võimsuse näitu. Kas see on arvesti optilise pordi peal? Kui see ikka midagi ei anna, ava esmalt arvesti PIN-kood.';
   @override
   String get amKoppelEsphomeNamen =>
       'Sinu ESPHome-lugejal pole andureid nimedega „Power Consumed“ ja „Power Produced“. Rakendus loeb ainult neid nimesid, nagu SlimmeLezeril.';
@@ -2576,7 +2639,7 @@ class StringsEt extends Strings {
       'Kas nimega ei õnnestu? Siis sisesta IP-aadress; leiad selle oma ruuterist.';
   @override
   String get amKoppelShellyGeenEm =>
-      'Sellel Shellyl pole energiamõõtjat, mida rakendus loeb. Rakendus loeb Shelly Pro 3EM-i, Pro EM-i või EM Gen3-t.';
+      'Sellel Shellyl pole energiamõõtjat, mida rakendus loeb. Rakendus loeb neid: Shelly EM, 3EM, Pro 3EM, Pro EM ja EM Gen3.';
   @override
   String get amKoppelGeenMeterData =>
       'Seade vastab, kuid ei saa praegu sinu arvestilt andmeid. Kas see on korralikult arvesti pordi küljes? Proovi minuti pärast uuesti.';
@@ -2643,7 +2706,7 @@ class StringsEt extends Strings {
       "Algab kell $tijd (su masina järgi)";
   @override
   String hcNaAdvies(String duur) =>
-      "See on $duur pärast soovitust.";
+      "See on $duur hiljem, kui soovitame.";
   @override
   String hcVoorAdvies(String duur) =>
       "See on $duur enne soovitust.";
@@ -2953,6 +3016,12 @@ class StringsEt extends Strings {
       "$dagen päeva tasuta, seejärel ühekordne makse, kui soovid.";
   @override
   String get kiesEerstPlaats => "Vali kõigepealt oma koht.";
+  @override
+  String get kiesPlaatsUitLijst => "Puuduta loendis oma kohta.";
+  @override
+  String get zonVoorbijVandaag => "Tänane päike on läbi.";
+  @override
+  String get zonnigsteUrenVoorbij => "Tänased kõige päikselisemad tunnid on läbi.";
   @override
   String nogGratis(int days) => _plural(days, one: 'Veel $days päev tasuta', other: 'Veel $days päeva tasuta');
   @override
@@ -3364,6 +3433,15 @@ class StringsEt extends Strings {
   String autoRest(String kwh, {String? from, String? to}) =>
       from == null || to == null ? "Ülejäänu (${approxKwh(kwh)}) tuleb võrgust." : "Ülejäänu (${approxKwh(kwh)}): kella $from–$to.";
   @override
+  String get autoOp1FaseMeer =>
+      "1 faasiga tuleb su katuselt rohkem.";
+  @override
+  String autoWeinigZon(String from, String to, {required bool today}) =>
+      "Auto: ${today ? 'täna' : 'homme'} jääb päikest vähe üle. Kas pead siiski laadima? Kõige rohkem päikest on $from–$to.";
+  @override
+  String get ampMinUitleg =>
+      "Kas laadimisvoolu ei saa väiksemaks seada? Vali siis sama mis ülal.";
+  @override
   String get autoDeelsNet =>
       "Osa tuleb võrgust.";
   @override
@@ -3576,13 +3654,21 @@ class StringsEt extends Strings {
         ('Müügikulu',
             'Tasu, mida müüja võtab võrku antud elektri eest.'),
         ('Wp ja kWp',
-            'Tippvõimsus: kui palju paneel täies päikeses kõige rohkem annab. 1 kWp on 1000 Wp.'),
+            'Tippvõimsus: kui palju paneel annab standardkatses ereda päikesega (1000\u00A0W/m², 25\u00A0°C). Õues on see enamasti veidi vähem, külmal selgel päeval vahel rohkem. 1 kWp on 1000 Wp.'),
         ('Inverter (vaheldi)',
             'Seade, mis teeb paneelide elektri sinu kodule sobivaks.'),
         ('Võimsustasu',
             'Maksad ka oma suurima hetketarbimise eest, mitte ainult koguse eest.'),
         ('Börsihinnaga leping',
             'Sinu elektri hind muutub iga tund või veerandtund koos börsihinnaga.'),
+        ('Müügihind',
+            'Mida saad iga võrku antud kWh eest.'),
+        ('Kord',
+            'Üks kord, kui seade töötab, näiteks üks pesu.'),
+        ('Oma päike',
+            'Sinu enda paneelide elekter, mille kasutad kohe ise ära.'),
+        ('Börsihind',
+            'Elektri hind elektribörsil, ilma maksude ja müüja kuludeta.'),
       ];
   // R3-A (review 6 round 3, §5.1, §5.5-5.8, §5.10): notifications.
   @override
@@ -3706,7 +3792,7 @@ class StringsEt extends Strings {
       "Sinu hind korra ajal, kõik kokku: keskmiselt $prijs\u00A0kWh kohta. Tavalisel ajal ($van–$tot) sel päeval: keskmiselt $gewoon.";
   @override
   String get tipEigenDroger =>
-      "Arvutatud sinu kuivatiga (vaata $grpApparaten).";
+      "Arvutatud sinu kuivatiga (vaata $instellingen → $grpApparaten).";
   @override
   String get uurGeenZon =>
       "Paneelidega plaanib rakendus sinu oma päikese järgi: päikeselistel tundidel on sinu oma elekter kõige odavam. Hallidel päevadel vaata oma elektrimüüja rakendusest.";
@@ -3869,8 +3955,8 @@ class StringsEt extends Strings {
   String get batterijVooraf =>
       "Su telefon piirab selle rakenduse akukasutust. Teade võib siis tulla hilja või üldse mitte. Sea rakenduse akukasutus olekusse „Piiramata“.";
   @override
-  String get proefLaterStarten =>
-      "Prooviaja võid alustada ka hiljem, kui päike on tagasi. Seni jääb tänase päeva päikeselisim hetk tasuta.";
+  String proefLaterStarten({required bool zon}) =>
+      "Prooviaja võid alustada ka hiljem, kui päike on tagasi.${zon ? ' Seni jääb tänase päeva päikeselisim hetk tasuta.' : ''}";
   @override
   String proefNietsGemeten(int dagen) =>
       "Sinu $dagen-päevasel prooviajal pole veel ühtegi korda ega nõuannet arvesse läinud: päikest oli vähe.";
@@ -3889,6 +3975,21 @@ class StringsEt extends Strings {
   @override
   String get hintNacht =>
       "Parem mitte öösel?";
+  @override
+  String get nieuwTijden =>
+      "Rakendus valib nüüd algusajad täpsemalt. Seetõttu võivad need erineda sellest, millega oled harjunud.";
+  @override
+  String get nieuwOverdagWeg =>
+      "Päeval pole kedagi kodus? Rakendus ütleb nüüd, mida teha enne lahkumist ja mida koju jõudes.";
+  @override
+  String get nieuwAutoZon =>
+      "Sinu auto saab nüüd sagedamini laadimisaja oma päikesest.";
+  @override
+  String get nieuwLangApparaat =>
+      "Basseinipump või muu seade, mis töötab tunde, saab nüüd kõige päikeselisemad tunnid.";
+  @override
+  String get nieuwTimerStap =>
+      "Kas su taimer liigub 2- või 3-tunniste sammudega? Nüüd saad selle oma seadmete juures märkida. Siis sobib nõuanne su taimeriga.";
   @override
   String get nieuwKoppelenZon =>
       "Uus: ühenda oma arvesti, inverter või koduaku, enamasti oma wifis. Siis näitab rakendus, mida su paneelid praegu tegelikult annavad ja mis üle jääb.";
@@ -4039,8 +4140,8 @@ class StringsEt extends Strings {
   @override
   String get proefBegonnenTitel => 'Sinu prooviaeg algas';
   @override
-  String proefBegonnenTekst(int dagen, int proberen) =>
-      'Rakendus saab sind nüüd päriselt aidata. Seepärast algab täna sinu tasuta $dagen-päevane prooviaeg. Tahtsid rakendust lihtsalt proovida? Muuda seaded $proberen päeva jooksul tagasi, siis seda prooviaega ei arvestata. Seda saab teha ainult ühe korra.';
+  String proefBegonnenTekst(int dagen, int proberen, String pad) =>
+      'Rakendus saab sind nüüd päriselt aidata. Seepärast algab täna sinu tasuta $dagen-päevane prooviaeg. Tahtsid rakendust lihtsalt proovida? Muuda seaded ($pad) $proberen päeva jooksul tagasi, siis seda prooviaega ei arvestata. Seda saab teha ainult ühe korra.';
   @override
   String avondNachtStil(String van, String tot) =>
       '„$stilleUrenTitel“ on sees ($van\u2060–\u2060$tot). Seepärast seda teadet ei tule: rakendus ei planeeri siis öösse midagi.';
@@ -4131,7 +4232,7 @@ class StringsEt extends Strings {
       "Suvila";
   @override
   String get huisNieuwStart =>
-      "Uus maja algab samade seadetega, ilma logita. Vali seejärel seadetes selle maja asukoht ja paneelid.";
+      "Uus maja algab samade seadetega, ilma logita. Vali seejärel seadetes ($grpPlaatsPanelen) selle maja asukoht ja paneelid.";
   @override
   String huisWisselMislukt(String name) =>
       "Vahetamine ei õnnestunud. Kasutusel jääb maja $name. Proovi hiljem uuesti.";
@@ -4829,7 +4930,7 @@ class StringsEt extends Strings {
   @override
   String winterTekst(int maand, {bool balkon = false}) => balkon
       ? 'Su rõdukomplekt saab umbes ${const ['jaanuarini', 'veebruarini', 'märtsini', 'aprillini', 'maini', 'juunini', 'juulini', 'augustini', 'septembrini', 'oktoobrini', 'novembrini', 'detsembrini'][maand - 1]} vähe päikest. Päikesepaistelisel päeval näed siin ikka parimat aega.'
-      : 'Su katus saab umbes ${const ['jaanuarini', 'veebruarini', 'märtsini', 'aprillini', 'maini', 'juunini', 'juulini', 'augustini', 'septembrini', 'oktoobrini', 'novembrini', 'detsembrini'][maand - 1]} vähe päikest. Päikesepaistelisel päeval näed siin ikka parimat aega.';
+      : 'Su paneelid saavad umbes ${const ['jaanuarini', 'veebruarini', 'märtsini', 'aprillini', 'maini', 'juunini', 'juulini', 'augustini', 'septembrini', 'oktoobrini', 'novembrini', 'detsembrini'][maand - 1]} vähe päikest. Päikesepaistelisel päeval näed siin ikka parimat aega.';
   @override
   String netTip(String van, String tot) =>
       "Hea elektrivõrgule: kasuta ajavahemikus $van–$tot nii vähe elektrit kui saad. Valgus, teler ja sülearvuti ei ole probleem.";
@@ -4892,7 +4993,7 @@ class StringsEt extends Strings {
       'Saadetud: mitte midagi sinu kohta';
   @override
   String get onlineStuurtHuis =>
-      'Saadetud: sinu pere ja selle telefoni number ning kontrollnumber. Ülejäänu on krüpteeritud.';
+      'Saadetud: juhuslik kood sinu pere ja selle telefoni jaoks (mitte sinu telefoninumber) ning kontrollnumber. Ülejäänu on krüpteeritud.';
   @override
   String get onlineGelukt =>
       'Õnnestus';
@@ -4957,7 +5058,7 @@ class StringsEt extends Strings {
       'Tavalisel ajal (algus $van–$tot) on see keskmiselt ${approxKwh(kwh)} (${approxPercent(pct)}).';
   @override
   String get regelBesteStart =>
-      'Rakendus proovib iga poole tunni järel ja valib alguse, mil päike katab korrad kõige paremini.';
+      'Rakendus võrdleb algusaegu poole tunni kaupa ja valib alguse, mil päike katab korrad kõige paremini.';
   @override
   String get regelNaWas =>
       'Kuivati käivitub alles siis, kui pesumasin on valmis.';
@@ -5087,6 +5188,9 @@ class StringsEt extends Strings {
   @override
   String get urenOntbreken =>
       'Vali veel, millised tunnid on odavamad. Seni arvestab rakendus ühe hinnaga.';
+  @override
+  String urenVerlopen(String naam) =>
+      'Rakendus ei ole kindel, kas sinu tunnid ($naam) veel kehtivad. Uuenda rakendust või sisesta odavad tunnid ise. Seni arvestab rakendus ühe hinnaga.';
   @override
   String get urenKiezen =>
       'Vali oma odavad tunnid';
@@ -5404,6 +5508,9 @@ class StringsEt extends Strings {
   String get bandDal =>
       'Odavad tunnid';
   @override
+  String waaromDeelsGoedkoop(String tijd) =>
+      "Osa programmist töötab odavatel tundidel ($tijd).";
+  @override
   String get bandMidden =>
       'Tavalised tunnid';
   @override
@@ -5667,6 +5774,9 @@ class StringsEt extends Strings {
   String ogTeZwaar(String names) =>
       'Sinu inverteri jaoks liiga võimas: $names.';
   @override
+  String get ogKoudeWas =>
+      "Külm pesu ei soojenda vett ja vajab palju vähem elektrit.";
+  @override
   String get ogMeldingTitel =>
       'Homme jääb elektrit napiks';
   @override
@@ -5845,7 +5955,7 @@ class StringsEt extends Strings {
       'Ei tea';
   @override
   String get btwFout =>
-      "Sisesta protsent vahemikus 0–50, näiteks 22 või 9,5.";
+      "Sisesta protsent vahemikus 0–50, näiteks 24 või 9,5.";
   @override
   String get tariefFout =>
       'Kirjuta summa kWh kohta, koma või punktiga.';
@@ -6079,7 +6189,7 @@ class StringsEt extends Strings {
   String get waakhondUitlegTitel => 'Mida valvur teeb?';
   @override
   String get waakhondUitleg =>
-      'Rakendus arvutab iga päev, kui palju elektrit su paneelid peaksid tootma.\n\nSisesta aeg-ajalt, mida su inverteri rakendus näitab. Valvur võrdleb siis neid kahte arvu. Arvesse lähevad ainult piisavalt päikeselised päevad.\n\nKui oled sisestanud vähemalt 5 sellist päeva, võrdleb valvur viimase 4 kuu sisestatud päevade keskmist oodatuga. Tulemust näed siin vaates „Täna“. Kui see on selgelt liiga madal, võib midagi viga olla: inverter, mis aina välja lülitub, katkine paneel, mustus või uus vari.\n\nRakendus kasutab sinu sisestatut ka prognoosi täpsustamiseks. Viimased päevad loevad kõige rohkem.\n\nKui sa midagi ei sisesta, ei tee valvur midagi.';
+      'Rakendus arvutab iga päev, kui palju elektrit su paneelid peaksid tootma.\n\nSisesta aeg-ajalt, mida su inverteri rakendus näitab. Valvur võrdleb siis neid kahte arvu. Arvesse lähevad ainult piisavalt päikeselised päevad.\n\nKui oled sisestanud vähemalt 5 sellist päeva, võrdleb valvur viimati sisestatud päevade (kuni 20) keskmist oodatuga. Tulemust näed siin vaates „Täna“. Kui see on selgelt liiga madal, võib midagi viga olla: inverter, mis aina välja lülitub, katkine paneel, mustus või uus vari.\n\nRakendus kasutab sinu sisestatut ka prognoosi täpsustamiseks. Viimased päevad loevad kõige rohkem.\n\nKui sa midagi ei sisesta, ei tee valvur midagi.';
   @override
   String get begrepen => 'Selge';
   @override
@@ -6159,6 +6269,8 @@ class StringsEt extends Strings {
 
   @override
   String get feedbackTitel => 'Tagasiside ja abi';
+  @override
+  String get feedbackRij => 'Saada meile sõnum';
   @override
   String feedbackNaar(String email) => 'Meie e-posti aadress: $email';
   @override
@@ -7138,10 +7250,10 @@ class StringsEt extends Strings {
       "Algul poole tunni ja hiljem täistunni kaupa? Siis vali „$uur“.";
   @override
   String timerMerkStapEerstHalf(String grens, String uur) =>
-      "Kui aeg on üle $grens, liigub see masin täistunni kaupa. Vali sammuks „$uur“.";
+      "Kui aeg on üle $grens, liigub selle masina taimer täistunni kaupa. Vali sammuks „$uur“.";
   @override
   String timerMerkStapVan(String uren) =>
-      "Selle masina samm on $uren.";
+      "Selle masina taimeri samm on $uren.";
   @override
   String get timerMerkMaxVerschilt =>
       "Kui kaugele ette saab, sõltub mudelist.";
@@ -7220,6 +7332,24 @@ class StringsEt extends Strings {
   @override
   String get timerMerkTeKort =>
       "Kas aeg on programmist lühem? Siis alustab masin kohe.";
+  @override
+  String timerStapZelfAan(String naam, String stap, String tijd) =>
+      "$naam: ei mahu päikesetundidesse, kui taimeri samm on $stap. Saad seadme ise sisse lülitada kell $tijd.";
+  @override
+  String get timerMerkVensterStart =>
+      "Valid kellal ainult algusaja. Võta see rakendusest.";
+  @override
+  String get timerMerkVensterUren =>
+      "Valid kellal algusaja ja siis tundide arvu. Loe rakendusest tunnid algusest lõpuni.";
+  @override
+  String get timerMerkStopKnop =>
+      "Kas soovid tühistada? Vajuta taimeri nuppu veel kord.";
+  @override
+  String get timerMerkSlotOpen =>
+      "Kas laadija on lukus? Siis laadimine ei alga. Ava see enne.";
+  @override
+  String get timerMerkLaadklep =>
+      "Ühenda kaabel ja lukusta auto. Vajuta siis minuti jooksul laadimisluugi nuppu. Alles siis auto ootab.";
   @override
   String get timerMerkVenster =>
       "Valid kellal algusaja ja lõpuaja. Võta need rakendusest.";
@@ -7343,10 +7473,16 @@ class StringsEt extends Strings {
       'iPhone\'is või iPadis on sinu andmed seadme enda varukoopias (iCloud või arvuti), kui see on sisse lülitatud.';
   // alsogood1 (V4, kAlsoGood): a second good start under the day's advice.
   @override
-  String ookGoed(String tijd) => "Sobib ka: käivita kell $tijd";
+  String tochThuis({required bool isToday}) => isToday
+      ? "Täna on siiski keegi kodus"
+      : "Homme on siiski keegi kodus";
   @override
-  String ookGoedVoor(String apparaat, String tijd) =>
-      "$apparaat: sobib ka käivitada kell $tijd";
+  String nogEenWas(String van, String tot) =>
+      "Kas sul on veel pesu? Käivita see $van ja $tot vahel, siis töötab ka see suuremalt jaolt päikesest.";
+  @override
+  String nogTeKomen(String kwh) => "Veel tulemas: ${approxKwh(kwh)}.";
+  @override
+  String ookGoed(String tijd) => "Sobib ka: käivita kell $tijd";
   // V5 "Betere vertaling?" (succesvolle-apps-lessen-2026-11.md)
   @override
   String get betereVertalingLink => 'Parem tõlge? Anna meile teada';
@@ -7558,6 +7694,66 @@ class StringsEt extends Strings {
   @override
   String get regelFeitKortingOver =>
       "Pärast 2025. aastat paigaldatud päikesepaneelidele föderaalset maksusoodustust enam ei ole. Kas varasemast soodustusest on osa kasutamata? Võid selle järgmisse tuludeklaratsiooni üle kanda.";
+  @override
+  String get regelFeitOudeDatumTitel =>
+      "Vana kord lõpeb kindlal päeval";
+  @override
+  String get regelFeitOudeDatum =>
+      "Kas sul on veel vana kord, kus võrku antud elekter arvatakse sinu tarbimisest maha? See lõpeb kõigi jaoks siin näidatud kuupäeval. Pärast seda on targem päikeseelektrit ise kasutada.";
+  @override
+  String get regelFeitMeldNaTitel =>
+      "Uued päikesepaneelid? Registreeri need";
+  @override
+  String regelFeitMeldNa(String naam) =>
+      "Registreeri uued päikesepaneelid: $naam. Kui teed seda nelja nädala jooksul pärast käivitamist, jõuad õigeks ajaks.";
+  @override
+  String get regelFeitMeldVoorTitel =>
+      "Enne registreeri, siis lülita sisse";
+  @override
+  String regelFeitMeldVoor(String naam) =>
+      "Registreeri päikesepaneelid enne, kui need hakkavad elektrit tootma: $naam. Sageli teeb seda paigaldaja. Küsi selle kohta.";
+  @override
+  String get regelFeitNulBtwTitel =>
+      "Kodu päikesepaneelidel pole käibemaksu";
+  @override
+  String get regelFeitNulBtw =>
+      "Kas lased oma majale päikesepaneelid paigaldada? Paneelide ja paigalduse eest sa käibemaksu ei maksa.";
+  @override
+  String get regelFeitKleinBelastingvrijTitel =>
+      "Väike süsteem? Tulumaksu pole";
+  @override
+  String get regelFeitKleinBelastingvrij =>
+      "Kas müüd oma maja päikesepaneelide elektrit? Väikese süsteemi puhul sa selle pealt tulumaksu ei maksa. Allikast näed, millise suuruseni see kehtib.";
+  @override
+  String get regelFeitTwintigJaarTitel =>
+      "Tasu makstakse 20 aastat";
+  @override
+  String get regelFeitTwintigJaar =>
+      "Seadusega ette nähtud tasu võrku antud elektri eest makstakse 20 aastat. Vaata järele, millal see sinul lõpeb. Siis saad õigel ajal midagi uut valida.";
+  @override
+  String get regelFeitUurMarktTitel =>
+      "Tasu sõltub hetke hinnast";
+  @override
+  String get regelFeitUurMarkt =>
+      "Kas sul pole võrguettevõttega teist kokkulepet? Siis sõltub võrku antud elektri tasu selle hetke turuhinnast. Päikeselistel tundidel võib see olla madal. Väikestele süsteemidele jääb miinimumtasu.";
+  @override
+  String get regelFeitOpAfstandTitel =>
+      "Paneele saab hädaolukorras kaugelt piirata";
+  @override
+  String get regelFeitOpAfstand =>
+      "Uusi päikesepaneele peab saama kaugelt piirata või välja lülitada. Seda tehakse ainult elektrivõrgu hädaolukorras, viimase abinõuna. Mõnikord kehtib see alles teatud suurusest.";
+  @override
+  String get regelFeitStopcontactTitel =>
+      "Päikeseelekter voolukatkestuse ajal";
+  @override
+  String get regelFeitStopcontact =>
+      "Kas vool on ära? Paljudel päikesepaneelidel on hädarežiim oma pistikupesaga. Uuri juba praegu, kus see pistikupesa on ja kuidas hädarežiim sisse lülitada.";
+  @override
+  String get regelFeitSteunTitel =>
+      "Toetus kodu päikesepaneelidele";
+  @override
+  String regelFeitSteun(String naam) =>
+      "Sinu maja päikesepaneelidele on olemas toetus: $naam. Vaata allikast, kas saad seda. Tee seda enne, kui midagi tellid.";
 
   // V7 simple1: "Eenvoudige weergave" (ui/today/simple_view.dart).
   @override
@@ -7856,7 +8052,7 @@ class StringsEt extends Strings {
       'Uus hind kuupäevast';
   @override
   String get prijsVanafUitleg =>
-      'Näiteks uus leping alates 1. jaanuarist. Selle päevani arvestab rakendus su praeguse hinnaga, pärast seda uuega. Varasematel aastatel säästetu arvestatakse endiselt vana hinnaga. Kuid sama aasta säästu enne seda päeva arvestatakse siis uue hinnaga.';
+      'Näiteks uus leping alates 1. jaanuarist. See päev võib olla ka juba möödas. Selle päevani arvestab rakendus su praeguse hinnaga, pärast seda uuega. Varasematel aastatel säästetu arvestatakse endiselt vana hinnaga. Kuid sama aasta säästu enne seda päeva arvestatakse siis uue hinnaga.';
   @override
   String get prijsVanafDag =>
       'Alates';
@@ -7925,7 +8121,7 @@ class StringsEt extends Strings {
       'Vali nii algus- kui ka lõpuaeg. Muidu seda plokki ei arvestata.';
   @override
   String get prijsAndereOok =>
-      'Sisesta ka teine hind, siis arvutame sinu säästu.';
+      'Sisesta ka teine hind.';
   @override
   String contractLiepKop(String datum) =>
       "Sinu leping kehtis kuni $datum. Kas sinu odavad tunnid ja hind on ikka õiged?";
@@ -7941,6 +8137,12 @@ class StringsEt extends Strings {
   // fixer 22: the later line for a timer that counts to the end, the
   // evening clock time with the timer not known, feed-in costs in the
   // new-price sheet.
+  @override
+  String get meldingLaterApp =>
+      'Seadistad hiljem? Õiget seadistust näed siis rakenduses.';
+  @override
+  String get gisterenAlGezet => 'Kas seadistasid taimeri juba eile õhtul? Jäta see nii.';
+
   @override
   String meldingLaterKlaar(String tijd) =>
       'Seadistad hiljem? Vali seadistus, millega see on valmis umbes kell $tijd.';
@@ -7983,8 +8185,13 @@ class StringsEt extends Strings {
       "$dag võib seadme üks kasutuskord saada ${approxKwh(kwhDag)} oma päikest, ${isToday ? 'täna' : 'homme'} ${approxKwh(kwhNu)}. ${isToday ? 'Täna' : 'Homme'} pole sinu seadmetele head päikselist hetke, sel päeval tõenäoliselt on.";
   // Fixer 10 (r29): what "Nee, zelfde panelen" clears after a move.
   @override
-  String get zelfdePanelenUitleg =>
-      "Samad paneelid? Siis kustutab rakendus varju ja selle, mida ta sinu paneelide kohta õppis. Sinu paneelid ja aku jäävad alles.";
+  String zelfdePanelenUitleg({required bool batterij}) =>
+      "Samad paneelid? Siis kustutab rakendus varju ja selle, mida ta sinu paneelide kohta õppis. Sinu paneelid${batterij ? ' ja aku' : ''} jäävad alles.";
+  @override
+  String verhuisOokGewist(String namen) => 'Kustutatakse ka: $namen.';
+  @override
+  String verhuisDakOokGewist(String ja, String namen) =>
+      'Valikuga „$ja“ kustutatakse ka: $namen.';
   // Fixer 11 (reviews r31, r32, r36): a detail number outside its
   // range; what "Nee, zelfde panelen" clears; what a change of
   // country clears besides the roof.
@@ -8056,7 +8263,7 @@ class StringsEt extends Strings {
       "Sa kolisid. Võib-olla on sul nüüd teine võrguettevõte.";
   // Fixer 39: help under the car questions in Settings.
   @override
-  String get autoFaseUitleg =>
+  String autoFaseUitleg({bool noordAmerika = false}) =>
       "Küsimus on selles, kuidas su auto laeb, mitte maja liitumises. Ei tea? Vali 1 faas.";
   @override
   String get ampUitleg =>
@@ -8122,6 +8329,9 @@ class StringsEt extends Strings {
 
   // fixer 50 (r131): no new trial is promised once one has started.
   @override
+  String get gratisVoorJouUurGeen =>
+      "Sul pole päikesepaneele ja rakendus ei saa sinu tunnihindu näidata. Seni kuni see nii on, jääb kõik rakenduses tasuta.";
+  @override
   String get gratisVoorJouProefAl =>
       "Sul pole päikesepaneele ja maksad kogu päeva sama hinda. Siis pole midagi avada: kõik rakenduses jääb tasuta. Kui lisanduvad paneelid, odavad tunnid või tunnihinnad, uut tasuta prooviaega ei alga. Sinu varasem prooviaeg kehtib edasi.";
 
@@ -8145,7 +8355,7 @@ class StringsEt extends Strings {
       "Sinu liitumise suurim võimsus";
   @override
   String get eigenGrensUitleg =>
-      "Tühi = piiri pole. Näiteks sinu peakaitse või lepingu võimsus. Rakendus hoiatab, kui sinu plaan läheb kokku üle piiri. Ise ei nihuta see midagi. Kilovattides: 3 × 25\u00A0A on umbes 17 kW, 1 × 40\u00A0A umbes 9 kW.";
+      "Tühi = piiri pole. Näiteks sinu peakaitse või lepingu võimsus. Rakendus hoiatab, kui sinu plaan läheb kokku üle piiri. Ainult auto saab siis teise aja või väiksema laadimisvoolu, ülejäänu jääb paigale. Kilovattides: 3 × 25\u00A0A on umbes 17 kW, 1 × 40\u00A0A umbes 9 kW.";
   @override
   String get eigenGrensIt =>
       "Itaalias on enamikul kodudel 3\u00A0kW; arvesti lubab vähemalt 10% rohkem, seega umbes 3,3\u00A0kW.";
@@ -8163,8 +8373,8 @@ class StringsEt extends Strings {
   @override
   String get eigenGrensDeBoiler => "boiler";
   @override
-  String get eigenGrensAuto =>
-      "Kas auto laeb siis? Vali väiksem laadimisvool või lae hiljem.";
+  String eigenGrensAuto(String pad) =>
+      "Kas auto laeb siis? Vali väiksem laadimisvool ($pad) või lae hiljem.";
   @override
   String get klaarVoor =>
       "Valmis enne";
@@ -8343,7 +8553,7 @@ class StringsEt extends Strings {
       "Generaator: ${isToday ? 'täna' : 'homme'} pole vaja. Päike laeb aku niikuinii täis.";
   @override
   String ogWeerVoor(String plaats) =>
-      "Ilm on koha $plaats jaoks. Oled mujal? Vali koht seadetes.";
+      "Ilm on koha $plaats jaoks. Oled mujal? Vali koht ($instellingen → $grpPlaatsPanelen → $grpPlaats).";
   @override
   String panelenMeerDan(int max, String pad) =>
       "Rohkem kui $max? Vali $max. Kohas $pad lisad ülejäänud teise katusepinnana.";
@@ -8608,6 +8818,18 @@ class StringsEt extends Strings {
   String get uitnodigingBlijvenProberen =>
       "Ühendust pole. Proovime edasi.";
   @override
+  String get huisUitlegPrijs =>
+      "Ühenda oma kodu telefonid. Siis näed, mida keegi teine juba käivitas. Kõik on krüpteeritud; meie ei saa seda lugeda.";
+  @override
+  String get huisAlleenZonPrijs =>
+      "Ülejäänud pere näeb, mida sa täna või eile käivitasid ja millal, ka „$alGedaan“. Sinu sääst läheb arvesse ainult sinu enda telefonis. „$vandaagNiet“ jääb sinu omaks.";
+  @override
+  String get uitnodigingNieuweApp =>
+      "Kas SunMomenti pole veel sinu telefonis? Paigalda rakendus, puuduta esimesel ekraanil „$alElders“ ja kleebi kood.";
+  @override
+  String get uitnodigingEerstApp =>
+      "Kas teises telefonis pole veel SunMomenti? Paigalda rakendus kõigepealt sinna. Kood töötab ainult 10 minutit.";
+  @override
   String iKwpSamen(String totaal, String wp) =>
       "Kokku umbes $totaal\u00A0kWp ($wp paneeli kohta)";
   @override
@@ -8636,6 +8858,9 @@ class StringsEt extends Strings {
   @override
   String get lVoorDeZon =>
       "Enne päikest, et kuivati saaks päikese.";
+  @override
+  String get bwZonEnPrijs =>
+      "Valitud päikese ja elektrihinna järgi.";
   @override
   String get sJaarBedragFout =>
       "Kirjuta summa aastas, koma või punktiga.";
@@ -8778,7 +9003,7 @@ class StringsEt extends Strings {
       'Siis planeerib rakendus sinu seadmed selle komplekti päikese järgi.';
   @override
   String klokVerzetOp(String datum) =>
-      '$datum keeratakse kella tunni võrra. Vaata siis siia uuesti: aeg võib olla teine.';
+      '$datum: siis keeratakse kella tunni võrra. Vaata siis siia uuesti: aeg võib olla teine.';
   @override
   String meldTijdTip(String tijd) =>
       'Tavaliselt käivitad seadmed umbes kell $tijd. Teade võib tulla vahetult enne seda.';
@@ -8807,6 +9032,56 @@ class StringsEt extends Strings {
   String get nachtKanNiet =>
       'See ei saa õige olla. Kontrolli näite ja tunde uuesti.';
   @override
+  String aiStapGevolg(String echt, String best) =>
+      "Seetõttu käivitub see umbes kell $echt, mitte parimal ajal, umbes kell $best.";
+  @override
+  String aiStapPrecies(String tijd) =>
+      "Kui sead taimeri kell $tijd, käivitub see parimal ajal.";
+  @override
+  String aiMorgenAan(String tijd) =>
+      'Lülita sisse homme kell $tijd.';
+  @override
+  String aiStilSamen(String namen, String van, String tot,
+          {required bool isToday}) =>
+      '${isToday ? 'Täna pole sobivat aega: $namen.' : 'Homme pole sobivat aega: $namen.'} Ajaks $van–$tot palusid sa midagi mitte planeerida.';
+  @override
+  String aiAccuRijDag(String name, String tijd, {required bool isToday}) =>
+      isToday ? "$name: täna akust, alates $tijd" : "$name: homme akust, alates $tijd";
+  @override
   String liveOverGenoeg(String kw, String namen) =>
       "Praegu $kw\u00A0kW üle, piisavalt: $namen.";
+  @override
+  String prijsVerwachtingOud(String tijd) =>
+      "Siinsed tunnihinnad on prognoos seisuga $tijd. Uuemat praegu ei ole, seega võivad hinnad tulla teistsugused.";
+  @override
+  String backupLogBestand(String bestand) =>
+      "Kas vanemad kirjed on puudu? Siis vali „$bestand“. See on ajast enne logi rikkiminekut.";
+  @override
+  String get logBeschadigd =>
+      "Osa sinu logist oli rikutud ja seda ei saanud lugeda. Seetõttu võivad siin vanemad kirjed puududa. Nüüdsest loeb rakendus edasi nagu tavaliselt.";
+  @override
+  String get opbrengstTitelDag =>
+      "Sisesta oma paneelide toodang";
+  @override
+  String get opbrengstVraagDag =>
+      "Mitu kWh näitab su inverteri rakendus selle päeva kohta?";
+  @override
+  String opbrengstKlopt(String verwacht, String knop) =>
+      "Rakendus ootas sel päeval $verwacht. See on suur erinevus. Kas arv ja päev on õiged? Siis puuduta veel kord „$knop“.";
+  @override
+  String antwoordFactor(int pct, String vraag, {required bool lager}) => lager
+      ? "Rakendus ootab nüüd ${percent(pct)} vähem. See tuleb sinu vastustest küsimusele „$vraag“."
+      : "Rakendus ootab nüüd ${percent(pct)} rohkem. See tuleb sinu vastustest küsimusele „$vraag“.";
+  @override
+  String get tipLijnLijst =>
+      "Riputa pesu soojal ja päikeselisel päeval õue, mitte ära kasuta kuivatit.";
+  @override
+  String grafiekVerwachtGemeten(String kwh) =>
+      "Mõõdetud tundidel ootas rakendus päikest $kwh.";
+  @override
+  String csvBereik(int dagen) =>
+      "Failis on sinu korrad viimase $dagen päeva kohta.";
+  @override
+  String bespaardBekend(String bedrag) =>
+      "Säästetud kordadel, mille hind on teada: $bedrag.";
 }

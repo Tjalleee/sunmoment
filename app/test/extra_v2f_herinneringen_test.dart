@@ -16,6 +16,7 @@ import 'package:sunmoment/core/day_plan.dart';
 import 'package:sunmoment/core/place_clock.dart';
 import 'package:sunmoment/core/run_view.dart' show runViews;
 import 'package:sunmoment/l10n/strings.dart';
+import 'package:sunmoment/ui/announce.dart';
 import 'package:sunmoment/ui/today/timer_reminder.dart';
 
 import 'nep_meldingen.dart';
@@ -153,6 +154,8 @@ void main() {
           await t.pump();
         }
         expect(find.text(S.fHerinnerMeMorgen('13:00')), findsOneWidget);
+        debugAnnounced = [];
+        addTearDown(() => debugAnnounced = null);
         await t.tap(find.byKey(const ValueKey('herinner_me_wasmachine')));
         for (var i = 0; i < 8; i++) {
           await t.runAsync(
@@ -160,6 +163,8 @@ void main() {
           await t.pump();
         }
         expect(find.text(S.fHerinneringMorgen('13:00')), findsOneWidget);
+        // The button makes way for that line: a screen reader hears it.
+        expect(debugAnnounced, [S.fHerinneringMorgen('13:00')]);
         expect(phone.at(7), startsWith('2027-05-11T13:00'));
         final p =
             MessagePayload.decode(phone.pending[7]!['payload'] as String?)!;

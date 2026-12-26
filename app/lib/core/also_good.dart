@@ -18,6 +18,7 @@ import 'dart:math';
 import 'day_plan.dart';
 import 'place_clock.dart';
 import 'price_advice.dart';
+import 'run_shape.dart' show kRunShapes, runPieces;
 import 'sun_gain.dart';
 
 /// A second good start, [startUtc], for [applianceId].
@@ -130,6 +131,18 @@ bool _keepsLaundryOrder(Appliance a, DateTime t, List<PlannedRun> others) {
   return true;
 }
 
+/// Whether [a] from [t] heats on its own: the plan never lets two heavy
+/// machines heat together ([nextStartAfter]), so a second moment it names
+/// does not either.
+bool _heatsAlone(Appliance a, DateTime t, List<PlannedRun> others) {
+  if (a.peakKw < kSmallLoadKw) return true;
+  final end = nextStartAfter(PlannedRun(appliance: a, startUtc: t));
+  return others.every((o) =>
+      o.appliance.peakKw < kSmallLoadKw ||
+      !t.isBefore(nextStartAfter(o)) ||
+      !o.startUtc.isBefore(end));
+}
+
 /// Whether [a] may start at [t] beside the plan's [others]: not in the
 /// quiet hours, done by its own end time ([Appliance.readyBy], as the
 /// plan's own runs) and with the laundry in order.
@@ -172,6 +185,7 @@ AlsoGood? alsoGoodOnSun(
         endByEvening: a.needsSomeoneHome))
       if (_apart(t, main.startUtc) &&
           _apart(t, aroundUtc ?? main.startUtc) &&
+          _heatsAlone(a, t, others) &&
           _mayStart(plan, a, t, others))
         if (share(t) case final s
             when s >= kAlsoGoodMinSunShare && s >= best - kAlsoGoodSunMargin)
@@ -182,12 +196,17 @@ AlsoGood? alsoGoodOnSun(
 
 /// The mean price of a run of [program] from [start] over [hours], per 15
 /// minutes, as the price planner counts it; null when a part has no
-/// price, or with [cheapOnly] when a part is not in a cheap hour.
+/// price, or with [cheapOnly] when a part is not in a cheap hour. An
+/// appliance with a measured shape ([shapeOf], [kRunShapes]) weighs each
+/// quarter by its share of the run's kWh, as the plan does. With [sunCost]
+/// (`Settings.sunCostsFeedIn`) null when a part lies in the sun.
 double? _runCost(
   List<PriceHour> hours,
   DateTime start,
   Duration program, {
   bool cheapOnly = false,
+  String? shapeOf,
+  bool Function(DateTime utc)? sunCost,
 }) {
   final end = start.add(program);
   var sum = 0.0;
@@ -196,8 +215,18 @@ double? _runCost(
     final h = priceHourAt(hours, t);
     if (h == null) return null;
     if (cheapOnly && h.rank != PriceRank.cheap) return null;
+    if (sunCost != null && sunCost(t)) return null;
     sum += h.cost + h.planBias;
     n++;
+  }
+  if (n > 0 && shapeOf != null && kRunShapes.containsKey(shapeOf)) {
+    var w = 0.0;
+    for (final p in runPieces(shapeOf, start, program)) {
+      final h = priceHourAt(hours, p.fromUtc);
+      if (h == null) return null;
+      w += p.share * (h.cost + h.planBias);
+    }
+    return w;
   }
   return n == 0 ? null : sum / n;
 }
@@ -208,7 +237,9 @@ double? _runCost(
 /// [quiet] hours, at least [kAlsoGoodMinApart] from [bestUtc], wholly in
 /// cheap hours, and on average at most [kAlsoGoodPriceMargin] dearer than
 /// the best start. Done by the appliance's own end time, and with the
-/// laundry of the plan's other runs ([others]) in order.
+/// laundry of the plan's other runs ([others]) in order. Never a start
+/// that a timer's step can push into a dear hour, nor, with [sunCost], one
+/// in the sun when feeding that in pays more than the price.
 AlsoGood? alsoGoodOnPrice(
   List<PriceHour> hours,
   Appliance a,
@@ -216,12 +247,23 @@ AlsoGood? alsoGoodOnPrice(
   required DateTime notBeforeUtc,
   QuietHours? quiet,
   List<PlannedRun> others = const [],
+  bool Function(DateTime utc)? sunCost,
 }) {
   if (hours.isEmpty) return null;
-  final best = _runCost(hours, bestUtc, a.programDuration);
+  final best = _runCost(hours, bestUtc, a.programDuration, shapeOf: a.id);
   if (best == null) return null;
   final margin = kAlsoGoodPriceMargin * hours.first.spreadScale;
   final by = readyByDeadline(a, notBeforeUtc);
+  bool stepIsDear(DateTime end) {
+    final last = end.add(timerSlackOf(a));
+    for (var t = end;
+        t.isBefore(last);
+        t = t.add(const Duration(minutes: 15))) {
+      if (priceHourAt(hours, t)?.rank == PriceRank.expensive) return true;
+    }
+    return false;
+  }
+
   final found = _pick([
     for (final t in _halfHours(notBeforeUtc, bestUtc, a.programDuration,
         endByEvening: a.needsSomeoneHome))
@@ -229,13 +271,63 @@ AlsoGood? alsoGoodOnPrice(
           !runTouchesQuiet(quiet, a, t) &&
           (by == null ||
               !t.add(a.programDuration + timerSlackOf(a)).isAfter(by)) &&
+          _heatsAlone(a, t, others) &&
           _keepsLaundryOrder(a, t, others))
-        if (_runCost(hours, t, a.programDuration, cheapOnly: true) case final c?
-            when c <= best + margin)
+        if (_runCost(hours, t, a.programDuration,
+                cheapOnly: true, shapeOf: a.id, sunCost: sunCost)
+            case final c?
+            when !stepIsDear(t.add(a.programDuration)) &&
+                c <= best + margin)
           // Cheaper is better: the score is the price, negated.
           (t, -c),
   ], bestUtc);
   return found == null ? null : AlsoGood(a.id, found);
+}
+
+/// The first and the last start of [anotherRunOnSun] lie at least this far
+/// apart: a single half hour is no choice. OWN CHOICE, not from a source.
+const kAnotherRunMinSpan = Duration(minutes: 30);
+
+/// Another run of [a] on the same day, after the one that started at
+/// [firstStartUtc] ("nog een was"): the first and the last start (half
+/// hours on the town's clock) of the first stretch in which the sun covers
+/// at least [kAlsoGoodMinSunShare] of it, or null when there is none of at
+/// least [kAnotherRunMinSpan]. From [notBeforeUtc] on, and never before the
+/// first run is done. [others]: the day's other runs with their real or
+/// planned starts; they take their part of the sun first, and two heavy
+/// machines never heat together. The quiet hours and the appliance's own
+/// end time hold, as for every start the app names.
+({DateTime fromUtc, DateTime lastUtc})? anotherRunOnSun(
+  DayPlan plan,
+  Appliance a, {
+  required DateTime firstStartUtc,
+  required DateTime notBeforeUtc,
+  required List<PlannedRun> others,
+}) {
+  final gain = plan.gain;
+  if (gain == null || plan.windowStartUtc == null) return null;
+  final free = firstStartUtc.add(a.programDuration);
+  final from = free.isAfter(notBeforeUtc) ? free : notBeforeUtc;
+  final cap = gain.caps[a.id] ?? 1.0;
+  bool good(DateTime t) =>
+      _heatsAlone(a, t, others) &&
+      !runTouchesQuiet(plan.quiet, a, t) &&
+      !pastReadyBy(a, t) &&
+      min(sunShareAfter(a, t, gain.sun, others), cap) >= kAlsoGoodMinSunShare;
+  DateTime? first;
+  DateTime? last;
+  for (final t in _halfHours(from, firstStartUtc, a.programDuration)) {
+    if (good(t)) {
+      first ??= t;
+      last = t;
+    } else if (first != null) {
+      if (last!.difference(first) >= kAnotherRunMinSpan) break;
+      first = last = null;
+    }
+  }
+  if (first == null || last == null) return null;
+  if (last.difference(first) < kAnotherRunMinSpan) return null;
+  return (fromUtc: first, lastUtc: last);
 }
 
 // moment group (N3, E2; internal notes §2).
@@ -442,7 +534,7 @@ QuickAnswers? quickAnswersOnSun(
   final slots = [
     for (final t in _halfHours(from, main.startUtc, a.programDuration,
         endByEvening: a.needsSomeoneHome))
-      if (allowed(t)) (t, share(t)),
+      if (allowed(t) && _heatsAlone(a, t, others)) (t, share(t)),
   ];
   DateTime? latest;
   if (planned >= kAlsoGoodMinSunShare) {

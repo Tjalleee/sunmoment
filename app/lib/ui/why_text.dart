@@ -7,6 +7,7 @@ import '../core/dk_grid.dart' show kDkkPerEur;
 import '../core/place_clock.dart';
 import '../core/pv_system.dart' show WeatherStep;
 import '../core/price_advice.dart';
+import '../core/run_clock.dart' show runTimerUnknownIn;
 import '../core/run_view.dart';
 import '../core/sun_gain.dart';
 import '../core/tariff.dart';
@@ -39,6 +40,17 @@ String whyKwh(double kwh) => S.decimal(kwh, digits: 2);
 /// exchange prices ("€0,045"); whole units for a currency without cents.
 String perKwhText(String iso, double v) =>
     S.moneyEstimate(iso, v, digits: perKwhDigits(iso, v));
+
+/// A price per kWh the user typed, with the decimals it was typed with
+/// ("€0,2649", "¥8.5"): a sum that shows the parts of an own tariff can
+/// then be checked by hand. As [perKwhText] when that already says it all.
+String typedPerKwh(String iso, double v) {
+  bool holds(int digits) =>
+      (double.parse(v.toStringAsFixed(digits)) - v).abs() < 1e-9;
+  return holds(perKwhDigits(iso, v)) || !holds(4)
+      ? perKwhText(iso, v)
+      : S.moneyIso(iso, S.perKwhInput(v, iso));
+}
 
 /// The decimals [perKwhText] writes [v] with (update 1, C50, u1money:
 /// none for a currency without decimals, "VND 2500").
@@ -120,8 +132,11 @@ String kwhTimes(double kwh, String iso, double perKwh, double result) {
 List<WhyLine> moneyBasis(SavingsChoice choice, Settings s, {DateTime? today}) {
   final g = choice.gap;
   if (g == null) return const [];
-  final own = s.ownTariff;
+  // The prices of the day the sum counts: around a price that changes on
+  // a date, the sum and its parts are of the same tariff.
+  final own = s.ownTariffOn(today ?? placeNow());
   String per(double v) => perKwhText(g.currency, v);
+  String typed(double v) => typedPerKwh(g.currency, v);
   // R3-C (review 6, §1.11): paid per hour for what goes back: the day's
   // own gap, not one fixed feed-in price.
   if (choice.own && s.exportHourlyHere) {
@@ -137,8 +152,8 @@ List<WhyLine> moneyBasis(SavingsChoice choice, Settings s, {DateTime? today}) {
         if (nettingNow)
           WhyLine(S.besparingEigenKosten(per(cost), per(g.low), g.fromYear!)),
         if (own != null && own.price != null && own.export != null)
-          WhyLine(S.somEigenTariefKosten(per(s.otherwiseBandPrice ?? own.price!), per(own.export!),
-              per(cost), per(g.low))),
+          WhyLine(S.somEigenTariefKosten(typed(s.otherwiseBandPrice ?? own.price!),
+              typed(own.export!), typed(cost), per(g.low))),
       ],
       // update 4 (a50 #22): no "Rekent je leverancier in blokken?": the
       // user chose "Per kWh" (a fixed amount or tiers never get here).
@@ -149,12 +164,14 @@ List<WhyLine> moneyBasis(SavingsChoice choice, Settings s, {DateTime? today}) {
     if (c != null && c > 0) {
       return [
         WhyLine(S.somEigenTariefKosten(
-            per(s.otherwiseBandPrice ?? own.price!), per(own.export!), per(c), per(g.low))),
+            typed(s.otherwiseBandPrice ?? own.price!),
+            typed(own.export!), typed(c), per(g.low))),
       ];
     }
     return [
       WhyLine(S.somEigenTarief(
-          per(s.otherwiseBandPrice ?? own.price!), per(own.export!), per(g.low))),
+          typed(s.otherwiseBandPrice ?? own.price!),
+          typed(own.export!), per(g.low))),
     ];
   }
   return [
@@ -295,20 +312,34 @@ Why sunSavingWhy(
 ///
 /// [day]: the plan's day (P053-4), so tomorrow's plan on 31 December is
 /// valued at the new year's worth, as its runs count once logged.
+///
+/// The lines add up to the figure above them: runs moved to a later start
+/// share the sun as the total counts it ([DayPlan.gainKwhAt]), and with a
+/// home battery of a known size the runs from the battery are in both.
 Why planSavingWhy(DayPlan plan, Settings settings,
-        {Map<String, DateTime>? starts, DateTime? day}) =>
-    sunSavingWhy(
-      settings: settings,
-      today: day == null ? null : DateTime(day.year, day.month, day.day, 12),
-      savedKwh: starts == null ? plan.gainKwh : plan.gainKwhAt(starts),
-      head: [
-        for (final r in plan.runs)
-          WhyLine(S.veld(
-              S.applianceName(r.appliance.id),
-              S.approxKwh(whyKwh(plan.savedKwhOf(r.appliance.id,
-                  starts?[r.appliance.id] ?? r.startUtc))))),
-      ],
-    );
+    {Map<String, DateTime>? starts, DateTime? day}) {
+  final shown = plan.runsAt(starts ?? const {});
+  final perRun = [
+    for (final r in shown)
+      (
+        id: r.appliance.id,
+        kwh: plan.savedKwhOf(r.appliance.id, r.startUtc, runs: shown)
+      ),
+    if (settings.estimateBattery != null)
+      for (final e in (plan.battery?.runSavedKwh ?? const {}).entries)
+        (id: e.key, kwh: e.value),
+  ];
+  return sunSavingWhy(
+    settings: settings,
+    today: day == null ? null : DateTime(day.year, day.month, day.day, 12),
+    savedKwh: perRun.fold(0.0, (a, r) => a + r.kwh),
+    head: [
+      for (final r in perRun)
+        WhyLine(S.veld(
+            S.applianceName(r.id), S.approxKwh(whyKwh(r.kwh)))),
+    ],
+  );
+}
 
 /// How old the forecast is, and whether its sun is estimated from clouds.
 /// update 4 (u4infra, a50 #31): on the typical day ([typical]: no
@@ -322,6 +353,37 @@ List<String> forecastUncertainty(String? since, List<WeatherStep> steps,
             if (since != null) S.waaromSchatting(since),
             if (mostlyEstimated(steps)) S.schattingBewolking,
           ];
+
+/// "Je timer kan hooguit 12 uur vooruit. Daarom zet je hem vanaf morgen
+/// 07:00.": always a clock time in this sentence, in the awake hours where
+/// the run allows it ([wakeSettableFrom]), as the row's reminder.
+String _reachFrom(
+    Duration max, DateTime fromUtc, DateTime startUtc, DateTime nowUtc) {
+  final from = wakeSettableFrom(fromUtc, startUtc);
+  final t = clockAt(from);
+  return S.regelTimerVanaf(
+      S.uren(max),
+      sameDate(placeFields(from), placeFields(nowUtc)) ? t : S.morgenTijd(t));
+}
+
+/// Why the machine starts well before or after the best moment: its timer
+/// goes in steps of hours ([timerStepShift]); and when setting it does give
+/// that moment. Null when the timer is not known: the row then names the
+/// planned time itself.
+WhyLine? timerStepLine(Settings settings, RunView view, DateTime nowUtc) {
+  if (runTimerUnknownIn(settings, view)) return null;
+  final d = timerStepShift(view, nowUtc);
+  if (d == null) return null;
+  final at = d.setAtUtc;
+  final step = view.run.appliance.timerStep.inMinutes;
+  return WhyLine([
+    step == 60
+        ? S.timerMerkStapUur
+        : oneStop(S.timerMerkStapVan(S.halveUren(step))),
+    S.aiStapGevolg(clockAt(round5(d.realUtc)), clockAt(d.bestUtc)),
+    if (at != null) S.aiStapPrecies(clockAt(at)),
+  ].join(S.zinTussen));
+}
 
 /// The timer's reach for [view]'s appliance, or null without a timer or
 /// without a limit.
@@ -342,14 +404,7 @@ WhyLine? timerReachLine(RunView view, DateTime nowUtc,
       ? (settings: settings, spot: SettingsSpot.appliances)
       : null;
   if (view.instr.beyondTimerRange && from != null) {
-    return WhyLine(S.regelTimerVanaf(
-            S.uren(max),
-            // update 4 (a50 #6): as the row says it.
-            timerFromText(wakeSettableFrom(from, view.run.startUtc), nowUtc,
-                nextMorning: () => S.timerMorgenochtend,
-                from: (t, {required otherDay}) =>
-                    otherDay ? S.morgenTijd(t) : t)) +
-        where,
+    return WhyLine(_reachFrom(max, from, view.run.startUtc, nowUtc) + where,
         fix: fix);
   }
   // R5-B / kernflow: a default the user never chose is not "Je timer
@@ -429,11 +484,16 @@ Why sunRunWhy(
       homeAnchor != null &&
       !settings.homeOn(_localDay(ownRun.startUtc)) &&
       ownRun.startUtc == roundToHalfHour(homeAnchor, up: true);
+  // A long steady load lies around the sunniest hours, beside the others:
+  // no place after the window, and not one after the other.
+  final longLoad = ownRun != null && isLongLoad(ownRun.appliance);
   final rules = <WhyLine>[
+    if (longLoad)
+      WhyLine(S.regelBesteStart)
     // Update 1, C47 (u1today): one share per sheet. The run's own share
     // ([waaromDak], the planner's model) stands above; the gate's share
     // (another model) is not repeated next to it.
-    if (after != null && f != null)
+    else if (after != null && f != null)
       WhyLine(S.regelNaVensterZon)
     else if (after != null)
       WhyLine(S.regelNaVenster(after, (kAfterSunMinShare * 100).round()))
@@ -446,6 +506,7 @@ Why sunRunWhy(
     else if (idx > 0 && !atHomecoming)
       WhyLine(S.regelNaElkaar),
     ?reach,
+    ?timerStepLine(settings, view, nowUtc),
     // r5-a (review 5, §2.6): the day's entry of the week schedule, as
     // the plan used it.
     if (homeAssumed && settings.homeOn(_localDay(at)))
@@ -457,12 +518,15 @@ Why sunRunWhy(
           thuis: settings.homeOn(_localDay(at)))),
     if (offGrid) WhyLine(S.regelOffGrid),
   ];
-  final plain = f != null && after == null && !offGrid && f.sunPct >= 50;
+  final plain =
+      f != null && (after == null || longLoad) && !offGrid && f.sunPct >= 50;
   // Core batch (P052-1): a money sum comes with its basis (where the
   // price per kWh comes from) and its source.
+  // The basis and the sources are those of the run's own day too: on
+  // 31 December tomorrow's sum counts at the new year's worth.
+  final runDay = _localDay(at).add(const Duration(hours: 12));
   final money = f != null && battery == null && !offGrid && f.savedShownKwh > 0
-      ? _runMoneyLine(settings, f.savedShownKwh,
-          _localDay(at).add(const Duration(hours: 12)))
+      ? _runMoneyLine(settings, f.savedShownKwh, runDay)
       : null;
   return Why(
     title: S.waaromMoment,
@@ -511,7 +575,8 @@ Why sunRunWhy(
             // the overview counts it. Only where the app has an amount.
             if (money != null) ...[
               money,
-              ...moneyBasis(settings.savings, settings),
+              ...moneyBasis(settings.savingsAt(runDay), settings,
+                  today: runDay),
             ],
           ],
         ] else ...[
@@ -531,7 +596,9 @@ Why sunRunWhy(
     ],
     uncertain: forecastUncertainty(forecastSince, steps, typical: typical),
     sources:
-        money != null ? sunSources(settings.savings, settings) : [S.weerdata],
+        money != null
+            ? sunSources(settings.savingsAt(runDay), settings)
+            : [S.weerdata],
   );
 }
 
@@ -676,6 +743,8 @@ Why priceRunWhy(
     {required Settings settings,
     required Appliance appliance,
     required DateTime startUtc,
+    RunRoom? room,
+    StepWorth? stepWorth,
     required DateTime nowUtc,
     required bool isToday,
     TariffSchedule? schedule,
@@ -837,6 +906,13 @@ Why priceRunWhy(
           S.veld(S.bandNaam(schedule.bandAt(placeFields(startUtc))),
               clockAt(startUtc)),
           strong: true));
+      // A short cheap night: the run begins before it, under "Vannacht
+      // goedkoop: 02:00–05:00".
+      if (cheapPartOf(schedule, startUtc, appliance.programDuration)
+          case final part?) {
+        lines.add(WhyLine(S.waaromDeelsGoedkoop(
+            windowText(part.fromUtc, part.toUtc))));
+      }
       // SLOT-LOGICA (group U, open): without prices there is no sum,
       // so no "Vergeleken met de gemiddelde prijs van 07:00 tot 22:00"
       // either: a comparison without a number under "Goedkope uren:
@@ -859,10 +935,18 @@ Why priceRunWhy(
     }
     sources.addAll(tariffSources(schedule));
   }
-  final i = isToday && appliance.timerKind != TimerKind.none
-      ? timerInstruction(
-          PlannedRun(appliance: appliance, startUtc: startUtc), nowUtc)
+  final view = isToday && appliance.timerKind != TimerKind.none
+      ? runView(
+          LateRun(
+              PlannedRun(
+                  appliance: appliance,
+                  startUtc: startUtc,
+                  room: room,
+                  stepWorth: stepWorth),
+              over: false),
+          nowUtc)
       : null;
+  final i = view?.instr;
   final max = appliance.maxTimerAhead;
   // Logic round 3: a timer the user never confirmed is what the app
   // assumes, with where to change it, as in [timerReachLine] on the sun
@@ -883,17 +967,14 @@ Why priceRunWhy(
           hourText(kAwakeFromHour), hourText(kAwakeUntilHour))),
     if (i != null && max != null)
       i.beyondTimerRange && i.settableFromUtc != null
-          ? WhyLine(S.regelTimerVanaf(
-                  S.uren(max),
-                  timerFromText(i.settableFromUtc!, nowUtc,
-                      nextMorning: () => S.timerMorgenochtend,
-                      from: (t, {required otherDay}) =>
-                          otherDay ? S.morgenTijd(t) : t)) +
-              where, fix: fix)
+          ? WhyLine(
+              _reachFrom(max, i.settableFromUtc!, startUtc, nowUtc) + where,
+              fix: fix)
           : WhyLine((assumed
                   ? S.regelTimerAanname(S.uren(max))
                   : S.regelTimerPast(S.uren(max))) +
               where, fix: fix),
+    if (view != null) ?timerStepLine(settings, view, nowUtc),
   ]);
   return Why(title: S.waaromMoment, lines: lines, sources: sources);
 }

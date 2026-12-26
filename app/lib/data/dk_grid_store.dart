@@ -190,9 +190,14 @@ class DkGridStore {
   /// For [s]: the picked company's tariff, fetched when it is older than
   /// [maxAge] (the source changes at most daily), set on [s]. Nothing
   /// outside Denmark or without a pick.
+  ///
+  /// [wait]: how long the caller waits when a tariff of this company is
+  /// here already; a later answer is then set on [s] when it comes. Null:
+  /// until the answer.
   static Future<void> refreshFor(Settings s,
       {Duration timeout = const Duration(seconds: 8),
-      Duration maxAge = const Duration(hours: 12)}) async {
+      Duration maxAge = const Duration(hours: 12),
+      Duration? wait}) async {
     final id = s.dkGridId;
     if (id == null || !offered(s)) return;
     final kept = await _kept();
@@ -213,8 +218,11 @@ class DkGridStore {
       final since = utcNow().difference(f.atUtc);
       if (!since.isNegative && since < kGridRetryAfter) return;
     }
-    final t = await refresh(id, timeout: timeout);
-    if (t != null) s.dkGridTariff = t;
+    final ask = refresh(id, timeout: timeout).then((t) {
+      if (t != null && s.dkGridId == id) s.dkGridTariff = t;
+    });
+    if (wait == null || s.dkGridTariff?.id != id) return ask;
+    await ask.timeout(wait, onTimeout: () {});
   }
 }
 

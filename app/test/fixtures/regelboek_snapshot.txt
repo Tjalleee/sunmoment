@@ -174,14 +174,14 @@ presets IT: it_f123,it_f1f23 | default -
 presets PT: pt_bi,pt_bi_semanal | default -
 presets CA-ON: on_tou,on_ulo | default -
 presets CA-QC:  | default -
-presets AU-NSW: au_sharer_nsw | default -
+presets AU-NSW: au_sharer_nsw,au_endeavour_tou,au_essential_tou | default -
 presets AU-QLD: au_sharer_qld,au_qld_tou | default -
-presets AU-SA: au_sharer_sa | default -
+presets AU-SA: au_sharer_sa,au_sapn_tou,au_sapn_electrify | default -
 presets AU-VIC: au_midday_vic,au_vdo_vic_tou | default -
 presets AU-WA: au_wa_midday | default -
 presets US-CA: us_pge_etouc,us_sce_tou_d_4_9pm,us_smud_tod,us_sdge_tou_dr1,us_sce_tou_d_5_8pm,us_pge_eelec,us_ladwp_r1b | default -
-presets US-TX: us_epe_tx_tod,us_pec_tou | default -
-presets JP: jp_chubu_smart,jp_kyuden_ohisama | default -
+presets US-TX: us_epe_tx_tod,us_pec_tou,us_entergy_tx_tod,us_tx_reliant_nights,us_tx_txu_ev_nights,us_tx_constellation | default -
+presets JP: jp_chubu_smart,jp_kyuden_ohisama,jp_hepco_etime3,jp_tohoku_smart,jp_tohoku_nh,jp_tohoku_night8,jp_tohoku_night10,jp_tohoku_night12,jp_hokuriku_night12,jp_chugoku_denka,jp_yonden_denka_e,jp_kyuden_night,jp_kyuden_jikantai | default -
 presets IN-MH-Pune: in_msedcl_tod | default -
 presets IN-MH-Mumbai:  | default -
 presets IN-KL: in_kseb_tod | default -
@@ -207,12 +207,12 @@ presets NO: no_elvia,no_glitre_arva | default -
 presets UA: ua_2zone,ua_3zone | default -
 presets US-WA-Seattle: us_seattle_tou | default -
 presets US-WA-Olympia: us_pse_tou,us_pse_tou_super,us_pacific_wa_tou | default -
-presets US-AZ: us_aps_tou_4_7,us_srp_e28,us_tep_tou | default -
-presets US-GA: us_ga_nights,us_ga_overnight | default -
+presets US-AZ: us_aps_tou_4_7,us_srp_e28,us_tep_tou,us_uns_tou | default -
+presets US-GA: us_ga_nights,us_ga_overnight,us_coweta_tou,us_cobb_niteflex | default -
 presets US-OK: us_oge_smarthours,us_oge_overnight,us_pso_tod | default -
 presets US-MO: us_evergy_default,us_evergy_nights,us_ameren_eve,us_ameren_overnight,us_ameren_smart,us_liberty_mo_tc | default -
 presets BG: bg_dn | default -
-presets US-VA: us_dominion_1g,us_apco_va_stou | default -
+presets US-VA: us_dominion_1g,us_apco_va_stou,us_novec_ev | default -
 ask ES: q-es-20td
 ask PT: q-pt-bi
 ask MX: q-nets-dear-hours
@@ -443,14 +443,14 @@ presets IT: it_f123,it_f1f23 | default -
 presets PT: pt_bi,pt_bi_semanal | default -
 presets CA-ON: on_tou,on_ulo | default -
 presets CA-QC:  | default -
-presets AU-NSW: au_sharer_nsw | default -
+presets AU-NSW: au_sharer_nsw,au_endeavour_tou,au_essential_tou | default -
 presets AU-QLD: au_sharer_qld,au_qld_tou | default -
-presets AU-SA: au_sharer_sa | default -
+presets AU-SA: au_sharer_sa,au_sapn_tou,au_sapn_electrify | default -
 presets AU-VIC: au_midday_vic,au_vdo_vic_tou | default -
 presets AU-WA: au_wa_midday | default -
 presets US-CA: us_pge_etouc,us_sce_tou_d_4_9pm,us_smud_tod,us_sdge_tou_dr1,us_sce_tou_d_5_8pm,us_pge_eelec,us_ladwp_r1b | default -
-presets US-TX: us_epe_tx_tod,us_pec_tou | default -
-presets JP: jp_chubu_smart,jp_kyuden_ohisama | default -
+presets US-TX: us_epe_tx_tod,us_pec_tou,us_entergy_tx_tod,us_tx_reliant_nights,us_tx_txu_ev_nights,us_tx_constellation | default -
+presets JP: jp_chubu_smart,jp_kyuden_ohisama,jp_hepco_etime3,jp_tohoku_smart,jp_tohoku_nh,jp_tohoku_night8,jp_tohoku_night10,jp_tohoku_night12,jp_hokuriku_night12,jp_chugoku_denka,jp_yonden_denka_e,jp_yonden_hirutoku,jp_kyuden_night,jp_kyuden_jikantai | default -
 presets IN-MH-Pune: in_msedcl_tod | default -
 presets IN-MH-Mumbai:  | default -
 presets IN-KL: in_kseb_tod | default -
@@ -476,12 +476,12 @@ presets NO: no_elvia,no_glitre_arva | default -
 presets UA: ua_2zone,ua_3zone | default -
 presets US-WA-Seattle: us_seattle_tou | default -
 presets US-WA-Olympia: us_pse_tou,us_pse_tou_super,us_pacific_wa_tou | default -
-presets US-AZ: us_aps_tou_4_7,us_srp_e28,us_tep_tou | default -
-presets US-GA: us_ga_nights,us_ga_overnight | default -
+presets US-AZ: us_aps_tou_4_7,us_srp_e28,us_tep_tou,us_uns_tou | default -
+presets US-GA: us_ga_nights,us_ga_overnight,us_coweta_tou,us_cobb_niteflex | default -
 presets US-OK: us_oge_smarthours,us_oge_overnight,us_pso_tod | default -
 presets US-MO: us_evergy_default,us_evergy_nights,us_ameren_eve,us_ameren_overnight,us_ameren_smart,us_liberty_mo_tc | default -
 presets BG: bg_dn | default -
-presets US-VA: us_dominion_1g,us_apco_va_stou | default -
+presets US-VA: us_dominion_1g,us_apco_va_stou,us_novec_ev | default -
 ask ES: q-es-20td
 ask PT: q-pt-bi
 ask MX: q-nets-dear-hours
@@ -712,14 +712,14 @@ presets IT: it_f123,it_f1f23 | default -
 presets PT: pt_bi,pt_bi_semanal | default -
 presets CA-ON: on_tou,on_ulo | default -
 presets CA-QC:  | default -
-presets AU-NSW: au_sharer_nsw | default -
+presets AU-NSW: au_sharer_nsw,au_endeavour_tou,au_essential_tou | default -
 presets AU-QLD: au_sharer_qld,au_qld_tou | default -
-presets AU-SA: au_sharer_sa | default -
+presets AU-SA: au_sharer_sa,au_sapn_tou,au_sapn_electrify | default -
 presets AU-VIC: au_midday_vic,au_vdo_vic_tou | default -
 presets AU-WA: au_wa_midday | default -
 presets US-CA: us_pge_etouc,us_sce_tou_d_4_9pm,us_smud_tod,us_sdge_tou_dr1,us_sce_tou_d_5_8pm,us_pge_eelec,us_ladwp_r1b | default -
-presets US-TX: us_epe_tx_tod,us_pec_tou | default -
-presets JP: jp_chubu_smart,jp_kyuden_ohisama | default -
+presets US-TX: us_epe_tx_tod,us_pec_tou,us_entergy_tx_tod,us_tx_reliant_nights,us_tx_txu_ev_nights,us_tx_constellation | default -
+presets JP: jp_chubu_smart,jp_kyuden_ohisama,jp_hepco_etime3,jp_tohoku_smart,jp_tohoku_nh,jp_tohoku_night8,jp_tohoku_night10,jp_tohoku_night12,jp_hokuriku_night12,jp_chugoku_denka,jp_yonden_denka_e,jp_yonden_hirutoku,jp_kyuden_night,jp_kyuden_jikantai | default -
 presets IN-MH-Pune: in_msedcl_tod | default -
 presets IN-MH-Mumbai:  | default -
 presets IN-KL: in_kseb_tod | default -
@@ -737,20 +737,20 @@ presets SI: si_bloki_2027 | default si_bloki_2027
 presets TR: tr_uc_zaman | default -
 presets BR-SP: br_sp_enel,br_sp_cpfl,br_sp_piratininga,br_sp_edp | default -
 presets BR-PA:  | default -
-presets CH-Winterthur: ch_winterthur | default -
-presets CH-Bern:  | default -
+presets CH-Winterthur: ch_winterthur,ch_primeo_double,ch_primeo_aktiv,ch_ebl_double,ch_sak_double,ch_groupee_double,ch_romande_double,ch_genedis_double | default -
+presets CH-Bern: ch_primeo_double,ch_primeo_aktiv,ch_ebl_double,ch_sak_double,ch_groupee_double,ch_romande_double,ch_genedis_double | default -
 presets SE: se_vattenfall_tid | default -
 presets FI: fi_yosiirto,fi_kausisiirto | default -
 presets NO: no_elvia,no_bkk,no_glitre_arva | default -
 presets UA: ua_2zone,ua_3zone | default -
 presets US-WA-Seattle: us_seattle_tou | default -
 presets US-WA-Olympia: us_pse_tou,us_pse_tou_super,us_pacific_wa_tou | default -
-presets US-AZ: us_aps_tou_4_7,us_srp_e28,us_tep_tou | default -
-presets US-GA: us_ga_nights,us_ga_overnight | default -
+presets US-AZ: us_aps_tou_4_7,us_srp_e28,us_tep_tou,us_uns_tou | default -
+presets US-GA: us_ga_nights,us_ga_overnight,us_coweta_tou,us_cobb_niteflex | default -
 presets US-OK: us_oge_smarthours,us_oge_overnight,us_pso_tod | default -
 presets US-MO: us_evergy_default,us_evergy_nights,us_ameren_eve,us_ameren_overnight,us_ameren_smart,us_liberty_mo_tc | default -
 presets BG: bg_dn | default -
-presets US-VA: us_dominion_1g,us_apco_va_stou | default -
+presets US-VA: us_dominion_1g,us_apco_va_stou,us_novec_ev | default -
 ask ES: q-es-20td
 ask PT: q-pt-bi
 ask MX: q-nets-dear-hours
@@ -984,8 +984,8 @@ presets AU-SA: au_sharer_sa | default -
 presets AU-VIC:  | default -
 presets AU-WA: au_wa_midday | default -
 presets US-CA: us_pge_etouc,us_sce_tou_d_4_9pm,us_smud_tod,us_sdge_tou_dr1,us_sce_tou_d_5_8pm,us_pge_eelec,us_ladwp_r1b | default -
-presets US-TX: us_epe_tx_tod,us_pec_tou | default -
-presets JP: jp_chubu_smart,jp_kyuden_ohisama | default -
+presets US-TX: us_epe_tx_tod,us_pec_tou,us_entergy_tx_tod,us_tx_reliant_nights,us_tx_txu_ev_nights,us_tx_constellation | default -
+presets JP: jp_chubu_smart,jp_kyuden_ohisama,jp_hepco_etime3,jp_tohoku_smart,jp_tohoku_nh,jp_tohoku_night8,jp_tohoku_night10,jp_tohoku_night12,jp_hokuriku_night12,jp_chugoku_denka,jp_yonden_denka_e,jp_yonden_hirutoku,jp_kyuden_night,jp_kyuden_jikantai | default -
 presets IN-MH-Pune: in_msedcl_tod | default -
 presets IN-MH-Mumbai:  | default -
 presets IN-KL: in_kseb_tod | default -
@@ -1003,20 +1003,20 @@ presets SI: si_bloki_2027 | default si_bloki_2027
 presets TR: tr_uc_zaman | default -
 presets BR-SP: br_sp_enel,br_sp_cpfl,br_sp_piratininga,br_sp_edp | default -
 presets BR-PA:  | default -
-presets CH-Winterthur: ch_winterthur | default -
-presets CH-Bern:  | default -
+presets CH-Winterthur: ch_winterthur,ch_primeo_double,ch_primeo_aktiv,ch_ebl_double,ch_sak_double,ch_groupee_double,ch_romande_double,ch_genedis_double | default -
+presets CH-Bern: ch_primeo_double,ch_primeo_aktiv,ch_ebl_double,ch_sak_double,ch_groupee_double,ch_romande_double,ch_genedis_double | default -
 presets SE: se_vattenfall_tid | default -
 presets FI: fi_yosiirto,fi_kausisiirto | default -
 presets NO: no_elvia,no_bkk,no_glitre_arva | default -
 presets UA: ua_2zone,ua_3zone | default -
 presets US-WA-Seattle: us_seattle_tou | default -
 presets US-WA-Olympia: us_pse_tou,us_pse_tou_super,us_pacific_wa_tou | default -
-presets US-AZ: us_aps_tou_4_7,us_srp_e28,us_tep_tou | default -
-presets US-GA: us_ga_nights,us_ga_overnight | default -
+presets US-AZ: us_aps_tou_4_7,us_srp_e28,us_tep_tou,us_uns_tou | default -
+presets US-GA: us_ga_nights,us_ga_overnight,us_coweta_tou,us_cobb_niteflex | default -
 presets US-OK: us_oge_smarthours,us_oge_overnight,us_pso_tod | default -
 presets US-MO: us_evergy_default,us_evergy_nights,us_ameren_eve,us_ameren_overnight,us_ameren_smart,us_liberty_mo_tc | default -
 presets BG: bg_dn | default -
-presets US-VA: us_dominion_1g,us_apco_va_stou | default -
+presets US-VA: us_dominion_1g,us_apco_va_stou,us_novec_ev | default -
 ask ES: q-es-20td
 ask PT: q-pt-bi
 ask MX: q-nets-dear-hours
@@ -1250,8 +1250,8 @@ presets AU-SA: au_sharer_sa | default -
 presets AU-VIC:  | default -
 presets AU-WA: au_wa_midday | default -
 presets US-CA: us_pge_etouc,us_sce_tou_d_4_9pm,us_smud_tod,us_sdge_tou_dr1,us_sce_tou_d_5_8pm,us_pge_eelec,us_ladwp_r1b | default -
-presets US-TX: us_epe_tx_tod,us_pec_tou | default -
-presets JP: jp_chubu_smart,jp_kyuden_ohisama | default -
+presets US-TX: us_epe_tx_tod,us_pec_tou,us_entergy_tx_tod,us_tx_reliant_nights,us_tx_txu_ev_nights,us_tx_constellation | default -
+presets JP: jp_chubu_smart,jp_kyuden_ohisama,jp_hepco_etime3,jp_tohoku_smart,jp_tohoku_nh,jp_tohoku_night8,jp_tohoku_night10,jp_tohoku_night12,jp_hokuriku_night12,jp_chugoku_denka,jp_yonden_denka_e,jp_yonden_hirutoku,jp_kyuden_night,jp_kyuden_jikantai | default -
 presets IN-MH-Pune: in_msedcl_tod | default -
 presets IN-MH-Mumbai:  | default -
 presets IN-KL: in_kseb_tod | default -
@@ -1269,20 +1269,20 @@ presets SI:  | default -
 presets TR: tr_uc_zaman | default -
 presets BR-SP: br_sp_enel,br_sp_cpfl,br_sp_piratininga,br_sp_edp | default -
 presets BR-PA:  | default -
-presets CH-Winterthur: ch_winterthur | default -
-presets CH-Bern:  | default -
+presets CH-Winterthur: ch_winterthur,ch_primeo_double,ch_primeo_aktiv,ch_ebl_double,ch_sak_double,ch_groupee_double,ch_romande_double,ch_genedis_double | default -
+presets CH-Bern: ch_primeo_double,ch_primeo_aktiv,ch_ebl_double,ch_sak_double,ch_groupee_double,ch_romande_double,ch_genedis_double | default -
 presets SE: se_vattenfall_tid | default -
 presets FI: fi_yosiirto,fi_kausisiirto | default -
 presets NO: no_elvia,no_bkk,no_glitre_arva | default -
 presets UA: ua_2zone,ua_3zone | default -
 presets US-WA-Seattle: us_seattle_tou | default -
 presets US-WA-Olympia: us_pse_tou,us_pse_tou_super,us_pacific_wa_tou | default -
-presets US-AZ: us_aps_tou_4_7,us_srp_e28,us_tep_tou | default -
-presets US-GA: us_ga_nights,us_ga_overnight | default -
+presets US-AZ: us_aps_tou_4_7,us_srp_e28,us_tep_tou,us_uns_tou | default -
+presets US-GA: us_ga_nights,us_ga_overnight,us_coweta_tou,us_cobb_niteflex | default -
 presets US-OK: us_oge_smarthours,us_oge_overnight,us_pso_tod | default -
 presets US-MO: us_evergy_default,us_evergy_nights,us_ameren_eve,us_ameren_overnight,us_ameren_smart,us_liberty_mo_tc | default -
 presets BG: bg_dn | default -
-presets US-VA: us_dominion_1g,us_apco_va_stou | default -
+presets US-VA: us_dominion_1g,us_apco_va_stou,us_novec_ev | default -
 ask ES: q-es-20td
 ask PT: q-pt-bi
 ask MX: q-nets-dear-hours
@@ -1516,8 +1516,8 @@ presets AU-SA: au_sharer_sa | default -
 presets AU-VIC:  | default -
 presets AU-WA: au_wa_midday | default -
 presets US-CA: us_pge_etouc,us_sce_tou_d_4_9pm,us_smud_tod,us_sdge_tou_dr1,us_sce_tou_d_5_8pm,us_pge_eelec,us_ladwp_r1b | default -
-presets US-TX: us_epe_tx_tod,us_pec_tou | default -
-presets JP: jp_chubu_smart,jp_kyuden_ohisama | default -
+presets US-TX: us_epe_tx_tod,us_pec_tou,us_entergy_tx_tod,us_tx_reliant_nights,us_tx_txu_ev_nights,us_tx_constellation | default -
+presets JP: jp_chubu_smart,jp_kyuden_ohisama,jp_hepco_etime3,jp_tohoku_smart,jp_tohoku_nh,jp_tohoku_night8,jp_tohoku_night10,jp_tohoku_night12,jp_hokuriku_night12,jp_chugoku_denka,jp_yonden_denka_e,jp_kyuden_night,jp_kyuden_jikantai | default -
 presets IN-MH-Pune: in_msedcl_tod | default -
 presets IN-MH-Mumbai:  | default -
 presets IN-KL: in_kseb_tod | default -
@@ -1535,20 +1535,20 @@ presets SI:  | default -
 presets TR: tr_uc_zaman | default -
 presets BR-SP: br_sp_enel,br_sp_cpfl,br_sp_piratininga,br_sp_edp | default -
 presets BR-PA:  | default -
-presets CH-Winterthur: ch_winterthur | default -
-presets CH-Bern:  | default -
+presets CH-Winterthur: ch_winterthur,ch_primeo_double,ch_primeo_aktiv,ch_ebl_double,ch_sak_double,ch_groupee_double,ch_romande_double,ch_genedis_double | default -
+presets CH-Bern: ch_primeo_double,ch_primeo_aktiv,ch_ebl_double,ch_sak_double,ch_groupee_double,ch_romande_double,ch_genedis_double | default -
 presets SE: se_vattenfall_tid | default -
 presets FI: fi_yosiirto,fi_kausisiirto | default -
 presets NO: no_elvia,no_bkk,no_glitre_arva | default -
 presets UA: ua_2zone,ua_3zone | default -
 presets US-WA-Seattle: us_seattle_tou | default -
 presets US-WA-Olympia: us_pse_tou,us_pse_tou_super,us_pacific_wa_tou | default -
-presets US-AZ: us_aps_tou_4_7,us_srp_e28,us_tep_tou | default -
-presets US-GA: us_ga_nights,us_ga_overnight | default -
+presets US-AZ: us_aps_tou_4_7,us_srp_e28,us_tep_tou,us_uns_tou | default -
+presets US-GA: us_ga_nights,us_ga_overnight,us_coweta_tou,us_cobb_niteflex | default -
 presets US-OK: us_oge_smarthours,us_oge_overnight,us_pso_tod | default -
 presets US-MO: us_evergy_default,us_evergy_nights,us_ameren_eve,us_ameren_overnight,us_ameren_smart,us_liberty_mo_tc | default -
 presets BG: bg_dn | default -
-presets US-VA: us_dominion_1g,us_apco_va_stou | default -
+presets US-VA: us_dominion_1g,us_apco_va_stou,us_novec_ev | default -
 ask ES: q-es-20td
 ask PT: q-pt-bi
 ask MX: q-nets-dear-hours
@@ -1695,14 +1695,14 @@ pt_bi_semanal: Bi-horária (ciclo semanal) | ERSE | 00:00–07:00 | weekend fals
   2027-4: 426872383 0/456/0/804
   2027-5: 473691175 0/518/0/784
   2027-6: 864812607 0/456/0/804
-  2027-7: 85427255 0/462/0/840
-  2027-8: 690487635 0/476/0/826
-  2027-9: 405530003 0/434/0/826
-  2027-10: 839103933 0/497/0/805
-  2027-11: 428254611 0/434/0/826
-  2027-12: 318122189 0/441/0/861
-  2028-1: 960104487 0/518/0/784
-  2028-2: 351470531 0/448/0/770
+  2027-7: 495456467 0/412/0/890
+  2027-8: 778158339 0/436/0/866
+  2027-9: 502084931 0/394/0/866
+  2027-10: 308870233 0/447/0/855
+  2027-11: 515925315 0/394/0/866
+  2027-12: 244138109 0/401/0/901
+  2028-1: 274255911 0/518/0/784
+  2028-2: 1005822915 0/448/0/770
 pt_bi_madeira: Bi-horária (ciclo diário, Madeira) | ERSE | 23:00–09:00 | weekend false | holidays - | proposal false | bands offPeak,peak | - | -
   2026-11: 936189431 0/420/0/840
   2026-12: 502043007 0/434/0/868
@@ -4125,15 +4125,15 @@ us_fe_pa_tou: FirstEnergy Pennsylvania Time-of-Use | Met-Ed, Penelec, Penn Power
   2027-3: 1031525351 0/248/732/322
   2027-4: 151935319 0/240/712/308
   2027-5: 970399747 0/248/760/294
-  2027-6: 593922391 0/240/712/308
-  2027-7: 1049629301 0/248/746/308
-  2027-8: 381360245 0/248/746/308
-  2027-9: 249327959 0/240/712/308
-  2027-10: 674119171 0/248/760/294
-  2027-11: 481075543 0/240/712/308
-  2027-12: 589538279 0/248/732/322
-  2028-1: 970399747 0/248/760/294
-  2028-2: 968355527 0/232/692/294
+  2027-6: 1044337627 0/240/844/176
+  2027-7: 622805753 0/248/878/176
+  2027-8: 636644089 0/248/878/176
+  2027-9: 640332763 0/240/844/176
+  2027-10: 38699777 0/248/886/168
+  2027-11: 736359387 0/240/844/176
+  2027-12: 964783857 0/248/870/184
+  2028-1: 70171393 0/248/886/168
+  2028-2: 215810501 0/232/818/168
 us_ct_rate7: Eversource Time-of-Day | Eversource Connecticut, Rate 7 | 20:00–12:00 | weekend true | holidays - | proposal false | bands offPeak,peak | - | -
   2026-11: 981548519 0/924/0/336
   2026-12: 179439975 0/934/0/368
@@ -4151,40 +4151,57 @@ us_ct_rate7: Eversource Time-of-Day | Eversource Connecticut, Rate 7 | 20:00–1
   2027-12: 769624423 0/934/0/368
   2028-1: 170039719 0/966/0/336
   2028-2: 597426727 0/882/0/336
-us_nj_pseg_tou: PSE&G Time of Use | PSE&G New Jersey, RS-TOU | 00:00–06:00 | weekend false | holidays - | proposal false | bands offPeak,mid,peak | - | -
-  2026-11: 961577213 0/180/870/210
-  2026-12: 534916229 0/186/886/230
-  2027-1: 940702873 0/186/906/210
+us_nj_pseg_tou: PSE&G Time of Use | PSE&G New Jersey, RS-TOU | 00:00–06:00 | weekend false | holidays us_pjm | proposal false | bands offPeak,mid,peak | - | -
+  2026-11: 79801735 0/180/880/200
+  2026-12: 559671055 0/186/896/220
+  2027-1: 572415779 0/186/916/200
   2027-2: 494946383 0/168/808/200
   2027-3: 967963781 0/186/886/230
   2027-4: 960267635 0/180/860/220
-  2027-5: 807846553 0/186/906/210
+  2027-5: 41210659 0/186/916/200
   2027-6: 753407347 0/180/860/220
   2027-7: 476884239 0/186/896/220
   2027-8: 528621327 0/186/896/220
-  2027-9: 320359795 0/180/860/220
+  2027-9: 248579581 0/180/870/210
   2027-10: 940702873 0/186/906/210
-  2027-11: 682351987 0/180/860/220
+  2027-11: 300028157 0/180/870/210
   2027-12: 101082245 0/186/886/230
   2028-1: 807846553 0/186/906/210
   2028-2: 290697569 0/174/834/210
-us_unitil_tou: Unitil Time-of-Use | Unitil | 20:00–06:00 | weekend true | holidays - | proposal false | bands offPeak,mid,peak | - | -
-  2026-11: 74305513 0/672/378/210
-  2026-12: 601871709 0/658/414/230
-  2027-1: 197435817 0/714/378/210
-  2027-2: 172500495 0/616/360/200
+us_unitil_tou: Unitil Time-of-Use | Unitil | 20:00–06:00 | weekend true | holidays us_nh | proposal false | bands offPeak,mid,peak | - | -
+  2026-11: 759634485 0/728/342/190
+  2026-12: 689534211 0/686/396/220
+  2027-1: 966787061 0/770/342/190
+  2027-2: 976735413 0/644/342/190
   2027-3: 947113309 0/658/414/230
   2027-4: 318912835 0/644/396/220
-  2027-5: 336538537 0/714/378/210
+  2027-5: 77284687 0/742/360/200
   2027-6: 649996611 0/644/396/220
-  2027-7: 495451907 0/686/396/220
+  2027-7: 149205673 0/714/378/210
   2027-8: 778009859 0/686/396/220
-  2027-9: 304755011 0/644/396/220
-  2027-10: 197435817 0/714/378/210
-  2027-11: 515776835 0/644/396/220
+  2027-9: 969958121 0/672/378/210
+  2027-10: 1025494863 0/742/360/200
+  2027-11: 365816975 0/700/360/200
   2027-12: 616029533 0/658/414/230
-  2028-1: 336538537 0/714/378/210
-  2028-2: 61807657 0/630/378/210
+  2028-1: 281989967 0/742/360/200
+  2028-2: 188300751 0/658/360/200
+us_unitil_ma: Unitil Time-of-Use | Unitil | 20:00–06:00 | weekend true | holidays us_ma | proposal false | bands offPeak,mid,peak | - | -
+  2026-11: 759634485 0/728/342/190
+  2026-12: 689534211 0/686/396/220
+  2027-1: 966787061 0/770/342/190
+  2027-2: 976735413 0/644/342/190
+  2027-3: 947113309 0/658/414/230
+  2027-4: 496655849 0/672/378/210
+  2027-5: 77284687 0/742/360/200
+  2027-6: 649996611 0/644/396/220
+  2027-7: 149205673 0/714/378/210
+  2027-8: 778009859 0/686/396/220
+  2027-9: 969958121 0/672/378/210
+  2027-10: 1025494863 0/742/360/200
+  2027-11: 365816975 0/700/360/200
+  2027-12: 616029533 0/658/414/230
+  2028-1: 281989967 0/742/360/200
+  2028-2: 188300751 0/658/360/200
 us_gmp_r11: Green Mountain Power Time-of-Use | Green Mountain Power, Rate 11 | 21:00–13:00 | weekend true | holidays - | proposal false | bands offPeak,peak | - | -
   2026-11: 996601319 0/924/0/336
   2026-12: 239442279 0/934/0/368
@@ -4967,6 +4984,40 @@ at_snap: SNAP, WiNAP | E-Control | 10:00–16:00 | weekend false | holidays - | 
   2027-12: 625616363 0/186/1116/0
   2028-1: 625616363 0/186/1116/0
   2028-2: 890140851 0/174/1044/0
+li_net: Netznutzung | LKW | 22:00–17:00 | weekend false | holidays - | proposal false | bands offPeak,peak | - | -
+  2026-11: 51612207 0/960/0/300
+  2026-12: 82212571 0/992/0/310
+  2027-1: 82212571 0/992/0/310
+  2027-2: 377775831 0/896/0/280
+  2027-3: 82212571 0/992/0/310
+  2027-4: 51612207 0/960/0/300
+  2027-5: 82212571 0/992/0/310
+  2027-6: 51612207 0/960/0/300
+  2027-7: 82212571 0/992/0/310
+  2027-8: 82212571 0/992/0/310
+  2027-9: 51612207 0/960/0/300
+  2027-10: 82212571 0/992/0/310
+  2027-11: 51612207 0/960/0/300
+  2027-12: 82212571 0/992/0/310
+  2028-1: 82212571 0/992/0/310
+  2028-2: 563687299 0/928/0/290
+li_flex: LKWflex | LKW | 02:00–05:00, 11:00–16:00 | weekend false | holidays - | proposal false | bands offPeak,mid,peak | - | -
+  2026-11: 252699427 0/360/420/480
+  2026-12: 956907829 0/372/434/496
+  2027-1: 956907829 0/372/434/496
+  2027-2: 194592767 0/336/392/448
+  2027-3: 956907829 0/372/434/496
+  2027-4: 252699427 0/360/420/480
+  2027-5: 956907829 0/372/434/496
+  2027-6: 252699427 0/360/420/480
+  2027-7: 956907829 0/372/434/496
+  2027-8: 956907829 0/372/434/496
+  2027-9: 252699427 0/360/420/480
+  2027-10: 956907829 0/372/434/496
+  2027-11: 252699427 0/360/420/480
+  2027-12: 956907829 0/372/434/496
+  2028-1: 956907829 0/372/434/496
+  2028-2: 362461201 0/348/406/464
 us_comed_tod: ComEd Time-of-Day Pricing | ComEd | 21:00–06:00 | weekend false | holidays - | proposal false | bands offPeak,mid,peak | - | -
   2026-11: 85480347 0/360/540/360
   2026-12: 510967473 0/372/558/372
@@ -4984,6 +5035,1723 @@ us_comed_tod: ComEd Time-of-Day Pricing | ComEd | 21:00–06:00 | weekend false 
   2027-12: 510967473 0/372/558/372
   2028-1: 510967473 0/372/558/372
   2028-2: 451432837 0/348/522/348
+us_austin_tou: Austin Energy Time-of-Use | Austin Energy | 22:00–07:00 | weekend true | holidays - | proposal false | bands offPeak,mid,peak | - | -
+  2026-11: 583740051 0/630/504/126
+  2026-12: 983576075 0/612/552/138
+  2027-1: 10259027 0/672/504/126
+  2027-2: 481017399 0/576/480/120
+  2027-3: 330366475 0/612/552/138
+  2027-4: 1013803375 0/600/528/132
+  2027-5: 845973075 0/672/504/126
+  2027-6: 528943471 0/600/528/132
+  2027-7: 1016987951 0/642/528/132
+  2027-8: 725693743 0/642/528/132
+  2027-9: 108411247 0/600/528/132
+  2027-10: 10259027 0/672/504/126
+  2027-11: 463460719 0/600/528/132
+  2027-12: 815226379 0/612/552/138
+  2028-1: 845973075 0/672/504/126
+  2028-2: 408395475 0/588/504/126
+us_madison_nj_tou: Madison Borough Time-of-Use | Borough of Madison, NJ | 23:00–07:00 | weekend true | holidays - | proposal false | bands offPeak,mid,peak | - | -
+  2026-11: 796344639 0/588/504/168
+  2026-12: 910262447 0/566/552/184
+  2027-1: 613909759 0/630/504/168
+  2027-2: 563920359 0/536/480/160
+  2027-3: 875077807 0/566/552/184
+  2027-4: 150368535 0/556/528/176
+  2027-5: 1058577663 0/630/504/168
+  2027-6: 552907031 0/556/528/176
+  2027-7: 214787287 0/598/528/176
+  2027-8: 441265367 0/598/528/176
+  2027-9: 588091671 0/556/528/176
+  2027-10: 613909759 0/630/504/168
+  2027-11: 179032343 0/556/528/176
+  2027-12: 472539311 0/566/552/184
+  2028-1: 1058577663 0/630/504/168
+  2028-2: 983393663 0/546/504/168
+us_lansing_res1: Lansing BWL Time-of-Use | Lansing Board of Water & Light | 20:00–13:00 | weekend true | holidays us_nerc | proposal false | bands offPeak,peak | - | -
+  2026-11: 27123287 0/980/0/280
+  2026-12: 317145567 0/994/0/308
+  2027-1: 474667543 0/1022/0/280
+  2027-2: 484615895 0/896/0/280
+  2027-3: 196245187 0/980/0/322
+  2027-4: 892937759 0/952/0/308
+  2027-5: 497766935 0/1022/0/280
+  2027-6: 448366111 0/952/0/308
+  2027-7: 349931771 0/1008/0/294
+  2027-8: 458166751 0/994/0/308
+  2027-9: 335406395 0/966/0/294
+  2027-10: 1034055419 0/1008/0/294
+  2027-11: 114636603 0/966/0/294
+  2027-12: 640816835 0/980/0/322
+  2028-1: 443691771 0/1008/0/294
+  2028-2: 152169339 0/924/0/294
+us_mlgw_tou: MLGW Time-of-Use | Memphis Light, Gas and Water, RS-TOU | 10:00–13:00, 19:00–04:00 | weekend true | holidays us_shift | proposal false | bands offPeak,peak | - | -
+  2026-11: 534972071 0/1020/0/240
+  2026-12: 154326583 0/1038/0/264
+  2027-1: 753967719 0/1062/0/240
+  2027-2: 763916071 0/936/0/240
+  2027-3: 366000671 0/1026/0/276
+  2027-4: 295711351 0/996/0/264
+  2027-5: 16769639 0/1062/0/240
+  2027-6: 361493111 0/996/0/264
+  2027-7: 259468879 0/1050/0/252
+  2027-8: 673918519 0/1038/0/264
+  2027-9: 281870991 0/1008/0/252
+  2027-10: 760392271 0/1050/0/252
+  2027-11: 209539727 0/1008/0/252
+  2027-12: 130915919 0/1050/0/252
+  2028-1: 652930639 0/1050/0/252
+  2028-2: 364443343 0/966/0/252
+us_kub_tou: KUB Time-of-Use | Knoxville Utilities Board, RS-TOU | 11:00–14:00, 20:00–05:00 | weekend true | holidays us_shift | proposal false | bands offPeak,peak | - | -
+  2026-11: 344659623 0/1020/0/240
+  2026-12: 877481527 0/1038/0/264
+  2027-1: 28881511 0/1062/0/240
+  2027-2: 38829863 0/936/0/240
+  2027-3: 772367903 0/1026/0/276
+  2027-4: 14068343 0/996/0/264
+  2027-5: 1063776871 0/1062/0/240
+  2027-6: 279079543 0/996/0/264
+  2027-7: 804352591 0/1050/0/252
+  2027-8: 221357623 0/1038/0/264
+  2027-9: 744441487 0/1008/0/252
+  2027-10: 518712911 0/1050/0/252
+  2027-11: 750229135 0/1008/0/252
+  2027-12: 889184847 0/1050/0/252
+  2028-1: 390410831 0/1050/0/252
+  2028-2: 1008941775 0/966/0/252
+us_epb_time_shift: EPB Time Shift | EPB Chattanooga, TRS | 10:00–15:00, 19:00–06:00 | weekend true | holidays us_shift | proposal false | bands offPeak,peak | - | -
+  2026-11: 920088391 0/1100/0/160
+  2026-12: 141210343 0/1126/0/176
+  2027-1: 886459143 0/1142/0/160
+  2027-2: 896407495 0/1016/0/160
+  2027-3: 167822039 0/1118/0/184
+  2027-4: 3876647 0/1084/0/176
+  2027-5: 234212103 0/1142/0/160
+  2027-6: 91072295 0/1084/0/176
+  2027-7: 34917111 0/1134/0/168
+  2027-8: 811090663 0/1126/0/176
+  2027-9: 511545143 0/1092/0/168
+  2027-10: 688943863 0/1134/0/168
+  2027-11: 448294711 0/1092/0/168
+  2027-12: 69102327 0/1134/0/168
+  2028-1: 385305335 0/1134/0/168
+  2028-2: 624554871 0/1050/0/168
+us_epb_night_shift: EPB Night Shift | EPB Chattanooga, NRS | 23:00–05:00 | weekend false | holidays - | proposal false | bands offPeak,peak | - | -
+  2026-11: 385631255 0/180/0/1080
+  2026-12: 256561039 0/186/0/1116
+  2027-1: 256561039 0/186/0/1116
+  2027-2: 1014933799 0/168/0/1008
+  2027-3: 256561039 0/186/0/1116
+  2027-4: 385631255 0/180/0/1080
+  2027-5: 256561039 0/186/0/1116
+  2027-6: 385631255 0/180/0/1080
+  2027-7: 256561039 0/186/0/1116
+  2027-8: 256561039 0/186/0/1116
+  2027-9: 385631255 0/180/0/1080
+  2027-10: 256561039 0/186/0/1116
+  2027-11: 385631255 0/180/0/1080
+  2027-12: 256561039 0/186/0/1116
+  2028-1: 256561039 0/186/0/1116
+  2028-2: 365399199 0/174/0/1044
+us_mte_niteflex: Middle Tennessee Electric NiteFlex | Middle Tennessee Electric | 22:00–04:00 | weekend false | holidays - | proposal false | bands offPeak,peak | - | -
+  2026-11: 35650583 0/180/0/1080
+  2026-12: 1012919183 0/186/0/1116
+  2027-1: 1012919183 0/186/0/1116
+  2027-2: 814848295 0/168/0/1008
+  2027-3: 1012919183 0/186/0/1116
+  2027-4: 35650583 0/180/0/1080
+  2027-5: 1012919183 0/186/0/1116
+  2027-6: 35650583 0/180/0/1080
+  2027-7: 1012919183 0/186/0/1116
+  2027-8: 1012919183 0/186/0/1116
+  2027-9: 35650583 0/180/0/1080
+  2027-10: 1012919183 0/186/0/1116
+  2027-11: 35650583 0/180/0/1080
+  2027-12: 1012919183 0/186/0/1116
+  2028-1: 1012919183 0/186/0/1116
+  2028-2: 1044373663 0/174/0/1044
+us_riverside_dtou: Riverside Domestic Time-of-Use | Riverside Public Utilities, DTOU | 23:00–06:00 | weekend false | holidays - | proposal false | bands offPeak,mid,peak | - | -
+  2026-11: 784579423 0/240/720/300
+  2026-12: 1053151219 0/248/744/310
+  2027-1: 1053151219 0/248/744/310
+  2027-2: 696482871 0/224/672/280
+  2027-3: 1053151219 0/248/744/310
+  2027-4: 784579423 0/240/720/300
+  2027-5: 1053151219 0/248/744/310
+  2027-6: 447063903 0/240/720/300
+  2027-7: 390456819 0/248/744/310
+  2027-8: 390456819 0/248/744/310
+  2027-9: 447063903 0/240/720/300
+  2027-10: 1053151219 0/248/744/310
+  2027-11: 784579423 0/240/720/300
+  2027-12: 1053151219 0/248/744/310
+  2028-1: 1053151219 0/248/744/310
+  2028-2: 765588683 0/232/696/290
+us_cleco_touch: Cleco TOUCH | Cleco Power | 19:00–13:00 | weekend true | holidays us_cleco | proposal false | bands offPeak,peak | - | -
+  2026-11: 732438663 0/1260/0/0
+  2026-12: 994671687 0/1302/0/0
+  2027-1: 994671687 0/1302/0/0
+  2027-2: 1004620039 0/1176/0/0
+  2027-3: 994671687 0/1302/0/0
+  2027-4: 732438663 0/1260/0/0
+  2027-5: 16769639 0/1062/0/240
+  2027-6: 361493111 0/996/0/264
+  2027-7: 372094519 0/1038/0/264
+  2027-8: 673918519 0/1038/0/264
+  2027-9: 281870991 0/1008/0/252
+  2027-10: 994671687 0/1302/0/0
+  2027-11: 732438663 0/1260/0/0
+  2027-12: 994671687 0/1302/0/0
+  2028-1: 994671687 0/1302/0/0
+  2028-2: 341140679 0/1218/0/0
+us_demco_tou: DEMCO Residential Time-of-Use | DEMCO | 23:00–05:00 | weekend false | holidays - | proposal false | bands offPeak,mid,peak | - | -
+  2026-11: 281806507 0/180/660/420
+  2026-12: 862776761 0/186/682/434
+  2027-1: 862776761 0/186/682/434
+  2027-2: 824291215 0/168/616/392
+  2027-3: 862776761 0/186/682/434
+  2027-4: 281806507 0/180/660/420
+  2027-5: 423609 0/186/682/434
+  2027-6: 191019179 0/180/660/420
+  2027-7: 423609 0/186/682/434
+  2027-8: 423609 0/186/682/434
+  2027-9: 191019179 0/180/660/420
+  2027-10: 423609 0/186/682/434
+  2027-11: 281806507 0/180/660/420
+  2027-12: 862776761 0/186/682/434
+  2028-1: 862776761 0/186/682/434
+  2028-2: 632298653 0/174/638/406
+us_duke_oh_td: Duke Energy Ohio Time of Day | Duke Energy Ohio, Rate TD | 21:00–09:00 | weekend true | holidays us_duke_oh | proposal false | bands offPeak,peak | - | -
+  2026-11: 1028766427 0/918/0/342
+  2026-12: 1048053039 0/906/0/396
+  2027-1: 13627767 0/942/0/360
+  2027-2: 810082139 0/834/0/342
+  2027-3: 62123823 0/906/0/396
+  2027-4: 946825583 0/864/0/396
+  2027-5: 472906103 0/942/0/360
+  2027-6: 247431535 0/864/0/396
+  2027-7: 246486099 0/924/0/378
+  2027-8: 141143343 0/906/0/396
+  2027-9: 1018200211 0/882/0/378
+  2027-10: 85718391 0/942/0/360
+  2027-11: 821907383 0/900/0/360
+  2027-12: 117202443 0/888/0/414
+  2028-1: 1015776851 0/924/0/378
+  2028-2: 1043743223 0/858/0/360
+us_evergy_ks_tou: Evergy Kansas Time of Use | Evergy Kansas | 00:00–06:00 | weekend false | holidays us_evergy | proposal false | bands offPeak,mid,peak | - | -
+  2026-11: 894229935 0/180/920/160
+  2026-12: 915587899 0/186/940/176
+  2027-1: 152166219 0/186/956/160
+  2027-2: 74696823 0/168/848/160
+  2027-3: 675226419 0/186/932/184
+  2027-4: 740426143 0/180/904/176
+  2027-5: 228159307 0/186/956/160
+  2027-6: 760955295 0/180/904/176
+  2027-7: 612301627 0/186/940/176
+  2027-8: 489038651 0/186/940/176
+  2027-9: 902724007 0/180/912/168
+  2027-10: 220168003 0/186/948/168
+  2027-11: 83277223 0/180/912/168
+  2027-12: 654697267 0/186/932/184
+  2028-1: 937146179 0/186/948/168
+  2028-2: 440126987 0/174/876/168
+us_evergy_ks_two: Evergy Kansas Time of Use Two-Period | Evergy Kansas | 00:00–06:00 | weekend false | holidays us_evergy | proposal false | bands offPeak,mid,peak | - | -
+  2026-11: 7493199 0/180/1080/0
+  2026-12: 927504363 0/186/1116/0
+  2027-1: 927504363 0/186/1116/0
+  2027-2: 850034967 0/168/1008/0
+  2027-3: 927504363 0/186/1116/0
+  2027-4: 7493199 0/180/1080/0
+  2027-5: 927504363 0/186/1116/0
+  2027-6: 91879207 0/1084/0/176
+  2027-7: 364266215 0/1126/0/176
+  2027-8: 117740263 0/1126/0/176
+  2027-9: 375416631 0/1092/0/168
+  2027-10: 927504363 0/186/1116/0
+  2027-11: 7493199 0/180/1080/0
+  2027-12: 927504363 0/186/1116/0
+  2028-1: 927504363 0/186/1116/0
+  2028-2: 405622451 0/174/1044/0
+us_kypower_rstod: Kentucky Power Time-of-Day | Kentucky Power, RSTOD | 21:00–07:00 | weekend true | holidays - | proposal false | bands offPeak,peak | - | -
+  2026-11: 945630191 0/672/0/588
+  2026-12: 57342783 0/658/0/644
+  2027-1: 166264751 0/714/0/588
+  2027-2: 378731687 0/616/0/560
+  2027-3: 711678783 0/658/0/644
+  2027-4: 801861559 0/644/0/616
+  2027-5: 134121391 0/714/0/588
+  2027-6: 651964343 0/644/0/616
+  2027-7: 705418103 0/686/0/616
+  2027-8: 208530295 0/686/0/616
+  2027-9: 1071370167 0/644/0/616
+  2027-10: 166264751 0/714/0/588
+  2027-11: 1020039095 0/644/0/616
+  2027-12: 861575999 0/658/0/644
+  2028-1: 134121391 0/714/0/588
+  2028-2: 69865519 0/630/0/588
+us_fleming_mason_tod: Fleming-Mason Energy Time of Day | Fleming-Mason Energy, RSP-TOD | 11:00–14:00, 22:00–05:00 | weekend true | holidays - | proposal false | bands offPeak,peak | - | -
+  2026-11: 330906091 0/798/0/462
+  2026-12: 708536659 0/796/0/506
+  2027-1: 220094891 0/840/0/462
+  2027-2: 560252311 0/736/0/440
+  2027-3: 653318483 0/796/0/506
+  2027-4: 371930303 0/776/0/484
+  2027-5: 404860155 0/1008/0/294
+  2027-6: 263983647 0/952/0/308
+  2027-7: 563319263 0/994/0/308
+  2027-8: 300522975 0/994/0/308
+  2027-9: 648536607 0/952/0/308
+  2027-10: 220094891 0/840/0/462
+  2027-11: 139166911 0/776/0/484
+  2027-12: 303954259 0/796/0/506
+  2028-1: 593139115 0/840/0/462
+  2028-2: 42012203 0/756/0/462
+us_lpea_tou: LPEA Time-of-Use | La Plata Electric Association | 09:00–17:00, 22:00–06:00 | weekend false | holidays us_lpea | proposal false | bands offPeak,peak | - | -
+  2026-11: 90627463 0/876/0/384
+  2026-12: 319351047 0/886/0/416
+  2027-1: 514001159 0/886/0/416
+  2027-2: 505529863 0/792/0/384
+  2027-3: 137910503 0/870/0/432
+  2027-4: 37145927 0/844/0/416
+  2027-5: 167737607 0/886/0/416
+  2027-6: 134827335 0/844/0/416
+  2027-7: 70031591 0/870/0/432
+  2027-8: 1061415175 0/886/0/416
+  2027-9: 328207687 0/844/0/416
+  2027-10: 514001159 0/886/0/416
+  2027-11: 28224871 0/860/0/400
+  2027-12: 28289287 0/886/0/416
+  2028-1: 167737607 0/886/0/416
+  2028-2: 130314663 0/818/0/400
+us_mpei_tou: Mountain Parks Electric Time-of-Use | Mountain Parks Electric | 22:00–17:00 | weekend false | holidays - | proposal false | bands offPeak,peak | - | -
+  2026-11: 92248979 0/1010/0/250
+  2026-12: 760532779 0/1032/0/270
+  2027-1: 170082879 0/1042/0/260
+  2027-2: 241295143 0/936/0/240
+  2027-3: 197302059 0/1032/0/270
+  2027-4: 940055167 0/1000/0/260
+  2027-5: 122849343 0/1042/0/260
+  2027-6: 166701695 0/1000/0/260
+  2027-7: 257244971 0/1032/0/270
+  2027-8: 83021375 0/1042/0/260
+  2027-9: 729932415 0/1000/0/260
+  2027-10: 170082879 0/1042/0/260
+  2027-11: 894530175 0/1000/0/260
+  2027-12: 970655531 0/1032/0/270
+  2028-1: 122849343 0/1042/0/260
+  2028-2: 332863443 0/968/0/250
+us_holycross_tou: Holy Cross Energy Time-of-Use | Holy Cross Energy | 21:00–16:00 | weekend false | holidays - | proposal false | bands offPeak,peak | - | -
+  2026-11: 645297711 0/960/0/300
+  2026-12: 570363099 0/992/0/310
+  2027-1: 570363099 0/992/0/310
+  2027-2: 824245975 0/896/0/280
+  2027-3: 570363099 0/992/0/310
+  2027-4: 645297711 0/960/0/300
+  2027-5: 570363099 0/992/0/310
+  2027-6: 645297711 0/960/0/300
+  2027-7: 570363099 0/992/0/310
+  2027-8: 570363099 0/992/0/310
+  2027-9: 645297711 0/960/0/300
+  2027-10: 570363099 0/992/0/310
+  2027-11: 645297711 0/960/0/300
+  2027-12: 570363099 0/992/0/310
+  2028-1: 570363099 0/992/0/310
+  2028-2: 821916035 0/928/0/290
+us_pvrea_atou: Poudre Valley REA Time-of-Use | Poudre Valley REA | 21:00–16:00 | weekend false | holidays us_evergy | proposal false | bands offPeak,peak | - | -
+  2026-11: 517312167 0/1020/0/240
+  2026-12: 47985215 0/1042/0/260
+  2027-1: 796412755 0/1052/0/250
+  2027-2: 300535591 0/936/0/240
+  2027-3: 573736235 0/1032/0/270
+  2027-4: 856317567 0/1000/0/260
+  2027-5: 672656723 0/1052/0/250
+  2027-6: 648670847 0/1000/0/260
+  2027-7: 204549419 0/1032/0/270
+  2027-8: 193532479 0/1042/0/260
+  2027-9: 1003591571 0/1010/0/250
+  2027-10: 459245119 0/1042/0/260
+  2027-11: 240393619 0/1010/0/250
+  2027-12: 830892607 0/1042/0/260
+  2028-1: 395612499 0/1052/0/250
+  2028-2: 107917779 0/968/0/250
+us_unitedpower_rtd1: United Power Time of Use | United Power, RTD1 | 21:00–17:00 | weekend false | holidays us_evergy | proposal false | bands offPeak,peak | - | -
+  2026-11: 645168903 0/1068/0/192
+  2026-12: 755626663 0/1094/0/208
+  2027-1: 383666871 0/1102/0/200
+  2027-2: 11437959 0/984/0/192
+  2027-3: 154372759 0/1086/0/216
+  2027-4: 940586727 0/1052/0/208
+  2027-5: 476787383 0/1102/0/200
+  2027-6: 91846375 0/1052/0/208
+  2027-7: 393063063 0/1086/0/216
+  2027-8: 237466279 0/1094/0/208
+  2027-9: 1017581303 0/1060/0/200
+  2027-10: 183960231 0/1094/0/208
+  2027-11: 948586231 0/1060/0/200
+  2027-12: 1058886311 0/1094/0/208
+  2028-1: 838632119 0/1102/0/200
+  2028-2: 275499831 0/1018/0/200
+us_xcel_mn_tod: Xcel Energy Time of Day | Xcel Energy, Minnesota and South Dakota | 21:00–09:00 | weekend true | holidays us_xcel_mn | proposal false | bands offPeak,peak | - | -
+  2026-11: 858188999 0/780/0/480
+  2026-12: 700428327 0/774/0/528
+  2027-1: 262195335 0/822/0/480
+  2027-2: 272143687 0/696/0/480
+  2027-3: 10414119 0/774/0/528
+  2027-4: 452940903 0/732/0/528
+  2027-5: 834545799 0/822/0/480
+  2027-6: 454480999 0/732/0/528
+  2027-7: 201742423 0/798/0/504
+  2027-8: 80998439 0/774/0/528
+  2027-9: 740514967 0/756/0/504
+  2027-10: 444682327 0/798/0/504
+  2027-11: 3720343 0/756/0/504
+  2027-12: 850919511 0/798/0/504
+  2028-1: 930259031 0/798/0/504
+  2028-2: 620939479 0/714/0/504
+us_dakota_tod: Dakota Electric Time-of-Day | Dakota Electric, Schedule 53 | 23:00–16:00 | weekend true | holidays us_evergy | proposal false | bands offPeak,peak | - | -
+  2026-11: 74454615 0/980/0/280
+  2026-12: 972088799 0/994/0/308
+  2027-1: 462230039 0/1022/0/280
+  2027-2: 472178391 0/896/0/280
+  2027-3: 559501507 0/980/0/322
+  2027-4: 1059244575 0/952/0/308
+  2027-5: 266439191 0/1022/0/280
+  2027-6: 439560735 0/952/0/308
+  2027-7: 107915743 0/994/0/308
+  2027-8: 59815391 0/994/0/308
+  2027-9: 815289147 0/966/0/294
+  2027-10: 319937787 0/1008/0/294
+  2027-11: 1046127931 0/966/0/294
+  2027-12: 105443523 0/980/0/322
+  2028-1: 912761083 0/1008/0/294
+  2028-2: 138369403 0/924/0/294
+us_dakota_tod3: Dakota Electric Time-of-Day, three periods | Dakota Electric, Schedule 56 | 23:00–07:00 | weekend true | holidays us_evergy | proposal false | bands offPeak,mid,peak | - | -
+  2026-11: 185322655 0/620/280/360
+  2026-12: 318721019 0/598/308/396
+  2027-1: 557668447 0/662/280/360
+  2027-2: 567616799 0/536/280/360
+  2027-3: 283784521 0/566/322/414
+  2027-4: 315641915 0/556/308/396
+  2027-5: 1040292959 0/662/280/360
+  2027-6: 289022011 0/556/308/396
+  2027-7: 952707579 0/598/308/396
+  2027-8: 666264571 0/598/308/396
+  2027-9: 452472045 0/588/294/378
+  2027-10: 290197933 0/630/294/378
+  2027-11: 158360557 0/588/294/378
+  2027-12: 310404425 0/566/322/414
+  2028-1: 204074925 0/630/294/378
+  2028-2: 915861549 0/546/294/378
+us_austinmn_tou: Austin Utilities Time-of-Use | Austin Utilities, Minnesota | 22:00–08:00 | weekend true | holidays - | proposal false | bands offPeak,mid,peak | - | -
+  2026-11: 847854825 0/672/378/210
+  2026-12: 11383901 0/658/414/230
+  2027-1: 892276393 0/714/378/210
+  2027-2: 937859599 0/616/360/200
+  2027-3: 223194205 0/658/414/230
+  2027-4: 435691331 0/644/396/220
+  2027-5: 36346025 0/714/378/210
+  2027-6: 1070337859 0/644/396/220
+  2027-7: 442426627 0/686/396/220
+  2027-8: 494494467 0/686/396/220
+  2027-9: 858527555 0/644/396/220
+  2027-10: 892276393 0/714/378/210
+  2027-11: 232261443 0/644/396/220
+  2027-12: 662289501 0/658/414/230
+  2028-1: 36346025 0/714/378/210
+  2028-2: 1035897129 0/630/378/210
+us_rpu_tou: Rochester Public Utilities Time-of-Use | Rochester Public Utilities, Minnesota | 22:00–08:00 | weekend true | holidays - | proposal false | bands offPeak,mid,peak | - | -
+  2026-11: 931446675 0/672/420/168
+  2026-12: 357516555 0/658/460/184
+  2027-1: 559750995 0/714/420/168
+  2027-2: 580440631 0/616/400/160
+  2027-3: 734795019 0/658/460/184
+  2027-4: 215809903 0/644/440/176
+  2027-5: 119937875 0/714/420/168
+  2027-6: 483303279 0/644/440/176
+  2027-7: 263624495 0/686/440/176
+  2027-8: 871680815 0/686/440/176
+  2027-9: 106024815 0/644/440/176
+  2027-10: 559750995 0/714/420/168
+  2027-11: 609447791 0/644/440/176
+  2027-12: 467301643 0/658/460/184
+  2028-1: 119937875 0/714/420/168
+  2028-2: 329593811 0/630/420/168
+us_swlp_tod: Superior Water, Light and Power Time-of-Day | Superior Water, Light and Power | 21:00–09:00 | weekend true | holidays us_evergy | proposal false | bands offPeak,peak | - | -
+  2026-11: 858188999 0/780/0/480
+  2026-12: 700428327 0/774/0/528
+  2027-1: 262195335 0/822/0/480
+  2027-2: 272143687 0/696/0/480
+  2027-3: 899201015 0/750/0/552
+  2027-4: 452940903 0/732/0/528
+  2027-5: 834545799 0/822/0/480
+  2027-6: 454480999 0/732/0/528
+  2027-7: 701562919 0/774/0/528
+  2027-8: 80998439 0/774/0/528
+  2027-9: 740514967 0/756/0/504
+  2027-10: 444682327 0/798/0/504
+  2027-11: 3720343 0/756/0/504
+  2027-12: 897660919 0/750/0/552
+  2028-1: 930259031 0/798/0/504
+  2028-2: 620939479 0/714/0/504
+us_waunakee_rg2: Waunakee Utilities Time-of-Day | Waunakee Utilities, Rg-2 | 20:00–08:00 | weekend false | holidays - | proposal false | bands offPeak,peak | - | -
+  2026-11: 966189799 0/540/0/720
+  2026-12: 502292087 0/558/0/744
+  2027-1: 502292087 0/558/0/744
+  2027-2: 388117447 0/504/0/672
+  2027-3: 502292087 0/558/0/744
+  2027-4: 966189799 0/540/0/720
+  2027-5: 502292087 0/558/0/744
+  2027-6: 966189799 0/540/0/720
+  2027-7: 502292087 0/558/0/744
+  2027-8: 502292087 0/558/0/744
+  2027-9: 966189799 0/540/0/720
+  2027-10: 502292087 0/558/0/744
+  2027-11: 966189799 0/540/0/720
+  2027-12: 502292087 0/558/0/744
+  2028-1: 502292087 0/558/0/744
+  2028-2: 18054999 0/522/0/696
+us_mdu_tod: Montana-Dakota Utilities Time-of-Day | Montana-Dakota Utilities, Rate 16 | 20:00–12:00 | weekend true | holidays - | proposal false | bands offPeak,peak | - | -
+  2026-11: 981548519 0/924/0/336
+  2026-12: 179439975 0/934/0/368
+  2027-1: 1041349031 0/966/0/336
+  2027-2: 395372167 0/856/0/320
+  2027-3: 1036290407 0/934/0/368
+  2027-4: 925208007 0/908/0/352
+  2027-5: 170039719 0/966/0/336
+  2027-6: 118132167 0/908/0/352
+  2027-7: 604096903 0/950/0/352
+  2027-8: 1073637767 0/950/0/352
+  2027-9: 335023559 0/908/0/352
+  2027-10: 1041349031 0/966/0/336
+  2027-11: 811404743 0/908/0/352
+  2027-12: 769624423 0/934/0/368
+  2028-1: 170039719 0/966/0/336
+  2028-2: 597426727 0/882/0/336
+us_nppd_ratewise: NPPD RateWise Time-of-Use | Nebraska Public Power District | 22:00–07:00 | weekend false | holidays us_evergy | proposal false | bands offPeak,mid,peak | - | -
+  2026-11: 965304379 0/360/700/200
+  2026-12: 774453321 0/372/710/220
+  2027-1: 947159133 0/372/730/200
+  2027-2: 276828407 0/336/640/200
+  2027-3: 1028709823 0/372/700/230
+  2027-4: 465266727 0/360/680/220
+  2027-5: 924513373 0/372/730/200
+  2027-6: 660112423 0/360/680/220
+  2027-7: 938838601 0/372/710/220
+  2027-8: 259587145 0/372/710/220
+  2027-9: 909462193 0/360/690/210
+  2027-10: 628733395 0/372/720/210
+  2027-11: 781409201 0/360/690/210
+  2027-12: 828722623 0/372/700/230
+  2028-1: 241597395 0/372/720/210
+  2028-2: 809459343 0/348/660/210
+us_novec_ev: NOVEC Electric Vehicle Rate | NOVEC, R-1-EV | 23:00–06:00 | weekend false | holidays - | proposal false | bands offPeak,peak | - | -
+  2026-11: 923861135 0/240/0/1020
+  2026-12: 462197515 0/248/0/1054
+  2027-1: 462197515 0/248/0/1054
+  2027-2: 568719767 0/224/0/952
+  2027-3: 462197515 0/248/0/1054
+  2027-4: 923861135 0/240/0/1020
+  2027-5: 462197515 0/248/0/1054
+  2027-6: 923861135 0/240/0/1020
+  2027-7: 462197515 0/248/0/1054
+  2027-8: 462197515 0/248/0/1054
+  2027-9: 923861135 0/240/0/1020
+  2027-10: 462197515 0/248/0/1054
+  2027-11: 923861135 0/240/0/1020
+  2027-12: 462197515 0/248/0/1054
+  2028-1: 462197515 0/248/0/1054
+  2028-2: 709261331 0/232/0/986
+us_rmp_wy_tou: Rocky Mountain Power Time-of-Use (Wyoming) | Rocky Mountain Power, Schedule 19 | 09:00–17:00, 23:00–07:00 | weekend false | holidays - | proposal false | bands offPeak,peak | - | -
+  2026-11: 207072455 0/780/0/480
+  2026-12: 79468647 0/806/0/496
+  2027-1: 79468647 0/806/0/496
+  2027-2: 600352135 0/728/0/448
+  2027-3: 79468647 0/806/0/496
+  2027-4: 207072455 0/780/0/480
+  2027-5: 79468647 0/806/0/496
+  2027-6: 207072455 0/780/0/480
+  2027-7: 79468647 0/806/0/496
+  2027-8: 79468647 0/806/0/496
+  2027-9: 207072455 0/780/0/480
+  2027-10: 79468647 0/806/0/496
+  2027-11: 207072455 0/780/0/480
+  2027-12: 79468647 0/806/0/496
+  2028-1: 79468647 0/806/0/496
+  2028-2: 1066643751 0/754/0/464
+us_pepco_md_tou: Pepco Maryland Time-of-Use | Pepco Maryland, R-TOU-P | 09:00–14:00, 21:00–06:00 | weekend true | holidays us_federal | proposal false | bands offPeak,peak | - | -
+  2026-11: 519172467 0/994/0/266
+  2026-12: 217050591 0/994/0/308
+  2027-1: 25628979 0/1036/0/266
+  2027-2: 35577331 0/910/0/266
+  2027-3: 19424451 0/980/0/322
+  2027-4: 971100703 0/952/0/308
+  2027-5: 706640407 0/1022/0/280
+  2027-6: 192206543 0/1040/0/220
+  2027-7: 721870479 0/1082/0/220
+  2027-8: 437109391 0/1082/0/220
+  2027-9: 690906083 0/1050/0/210
+  2027-10: 717504023 0/1022/0/280
+  2027-11: 158895191 0/980/0/280
+  2027-12: 1006109891 0/980/0/322
+  2028-1: 147072535 0/1022/0/280
+  2028-2: 824574615 0/938/0/280
+us_delmarva_de_tou: Delmarva Power Time-of-Use (Delaware) | Delmarva Power, R-TOU-ND | 20:00–09:00 | weekend true | holidays - | proposal false | bands offPeak,peak | - | -
+  2026-11: 926625259 0/798/0/462
+  2026-12: 382575955 0/796/0/506
+  2027-1: 77354411 0/840/0/462
+  2027-2: 505386391 0/736/0/440
+  2027-3: 403117907 0/796/0/506
+  2027-4: 494479551 0/776/0/484
+  2027-5: 455269291 0/840/0/462
+  2027-6: 85723327 0/776/0/484
+  2027-7: 834566271 0/818/0/484
+  2027-8: 561173631 0/818/0/484
+  2027-9: 486447295 0/776/0/484
+  2027-10: 682141611 0/840/0/462
+  2027-11: 849301183 0/776/0/484
+  2027-12: 931149139 0/796/0/506
+  2028-1: 115116459 0/840/0/462
+  2028-2: 919798315 0/756/0/462
+us_eversource_nh_otod2: Eversource New Hampshire Time-of-Day | Eversource New Hampshire, R-OTOD 2 | 19:00–13:00 | weekend true | holidays us_nh | proposal false | bands offPeak,peak | - | -
+  2026-11: 665399999 0/1032/0/228
+  2026-12: 613486135 0/1038/0/264
+  2027-1: 1011562111 0/1074/0/228
+  2027-2: 1021510463 0/948/0/228
+  2027-3: 795264543 0/1026/0/276
+  2027-4: 295711351 0/996/0/264
+  2027-5: 16769639 0/1062/0/240
+  2027-6: 361493111 0/996/0/264
+  2027-7: 259468879 0/1050/0/252
+  2027-8: 673918519 0/1038/0/264
+  2027-9: 281870991 0/1008/0/252
+  2027-10: 141855335 0/1062/0/240
+  2027-11: 747590311 0/1020/0/240
+  2027-12: 729482783 0/1026/0/276
+  2028-1: 292657767 0/1062/0/240
+  2028-2: 785910503 0/978/0/240
+us_roanoke_tod: Roanoke Cooperative Time of Day | Roanoke Cooperative | 09:00–06:00 | weekend false | holidays - | proposal false | bands offPeak,peak | - | -
+  2026-11: 720110367 0/1080/0/180
+  2026-12: 954826195 0/1116/0/186
+  2027-1: 954826195 0/1116/0/186
+  2027-2: 765527991 0/1008/0/168
+  2027-3: 954826195 0/1116/0/186
+  2027-4: 199469027 0/1050/0/210
+  2027-5: 154501719 0/1054/0/248
+  2027-6: 620746407 0/1020/0/240
+  2027-7: 154501719 0/1054/0/248
+  2027-8: 154501719 0/1054/0/248
+  2027-9: 620746407 0/1020/0/240
+  2027-10: 414614167 0/1086/0/216
+  2027-11: 720110367 0/1080/0/180
+  2027-12: 954826195 0/1116/0/186
+  2028-1: 954826195 0/1116/0/186
+  2028-2: 221611627 0/1044/0/174
+us_dominion_nc_1t: Dominion Energy North Carolina Time-of-Use | Dominion Energy North Carolina, Schedule 1T | 12:00–13:00, 21:00–06:30 | weekend true | holidays us_ameren | proposal false | bands offPeak,peak | - | -
+  2026-11: 167696527 0/880/0/380
+  2026-12: 56458345 0/903/0/399
+  2027-1: 897074255 0/922/0/380
+  2027-2: 907022607 0/796/0/380
+  2027-3: 147263107 0/884/0/418
+  2027-4: 662191043 0/842/0/418
+  2027-5: 392671311 0/922/0/380
+  2027-6: 433270215 0/908/0/352
+  2027-7: 213543303 0/950/0/352
+  2027-8: 537332103 0/950/0/352
+  2027-9: 100859367 0/924/0/336
+  2027-10: 68028521 0/903/0/399
+  2027-11: 55494799 0/880/0/380
+  2027-12: 157900931 0/884/0/418
+  2028-1: 550916713 0/903/0/399
+  2028-2: 872497897 0/819/0/399
+us_chec_tou: Cape Hatteras Electric Time-of-Use | Cape Hatteras Electric Cooperative | 22:00–05:00 | weekend false | holidays - | proposal false | bands offPeak,mid,peak | - | -
+  2026-11: 25092055 0/240/840/180
+  2026-12: 501385071 0/248/868/186
+  2027-1: 501385071 0/248/868/186
+  2027-2: 852368551 0/224/784/168
+  2027-3: 501385071 0/248/868/186
+  2027-4: 25092055 0/240/840/180
+  2027-5: 745435759 0/248/868/186
+  2027-6: 598971863 0/240/840/180
+  2027-7: 745435759 0/248/868/186
+  2027-8: 745435759 0/248/868/186
+  2027-9: 598971863 0/240/840/180
+  2027-10: 745435759 0/248/868/186
+  2027-11: 25092055 0/240/840/180
+  2027-12: 501385071 0/248/868/186
+  2028-1: 501385071 0/248/868/186
+  2028-2: 863288383 0/232/812/174
+us_nve_north_tou: NV Energy Time-of-Use (North) | NV Energy, northern Nevada | 21:00–18:00 | weekend false | holidays - | proposal false | bands offPeak,peak | - | -
+  2026-11: 732438663 0/1260/0/0
+  2026-12: 994671687 0/1302/0/0
+  2027-1: 994671687 0/1302/0/0
+  2027-2: 1004620039 0/1176/0/0
+  2027-3: 994671687 0/1302/0/0
+  2027-4: 732438663 0/1260/0/0
+  2027-5: 994671687 0/1302/0/0
+  2027-6: 312775455 0/1080/0/180
+  2027-7: 230639059 0/1116/0/186
+  2027-8: 230639059 0/1116/0/186
+  2027-9: 312775455 0/1080/0/180
+  2027-10: 994671687 0/1302/0/0
+  2027-11: 732438663 0/1260/0/0
+  2027-12: 994671687 0/1302/0/0
+  2028-1: 994671687 0/1302/0/0
+  2028-2: 341140679 0/1218/0/0
+us_sps_nm_tou: Xcel Energy Time of Use (New Mexico) | Xcel Energy, Rate 1 | 18:00–12:00 | weekend true | holidays - | proposal false | bands offPeak,peak | - | -
+  2026-11: 732438663 0/1260/0/0
+  2026-12: 994671687 0/1302/0/0
+  2027-1: 994671687 0/1302/0/0
+  2027-2: 1004620039 0/1176/0/0
+  2027-3: 994671687 0/1302/0/0
+  2027-4: 732438663 0/1260/0/0
+  2027-5: 994671687 0/1302/0/0
+  2027-6: 980515447 0/996/0/264
+  2027-7: 882851383 0/1038/0/264
+  2027-8: 455128631 0/1038/0/264
+  2027-9: 974363255 0/996/0/264
+  2027-10: 994671687 0/1302/0/0
+  2027-11: 732438663 0/1260/0/0
+  2027-12: 994671687 0/1302/0/0
+  2028-1: 994671687 0/1302/0/0
+  2028-2: 341140679 0/1218/0/0
+us_losalamos_tou: Los Alamos Time-of-Use | Los Alamos County Utilities | 23:00–17:00 | weekend false | holidays - | proposal false | bands offPeak,peak | - | -
+  2026-11: 33427895 0/900/0/360
+  2026-12: 290829663 0/930/0/372
+  2027-1: 290829663 0/930/0/372
+  2027-2: 453500519 0/840/0/336
+  2027-3: 290829663 0/930/0/372
+  2027-4: 33427895 0/900/0/360
+  2027-5: 290829663 0/930/0/372
+  2027-6: 33427895 0/900/0/360
+  2027-7: 290829663 0/930/0/372
+  2027-8: 290829663 0/930/0/372
+  2027-9: 33427895 0/900/0/360
+  2027-10: 290829663 0/930/0/372
+  2027-11: 33427895 0/900/0/360
+  2027-12: 290829663 0/930/0/372
+  2028-1: 290829663 0/930/0/372
+  2028-2: 497863183 0/870/0/348
+us_concord_tod: Concord Time-of-Day | Concord Municipal Light Plant | 01:00–05:00 | weekend false | holidays - | proposal false | bands offPeak,mid,peak | - | -
+  2026-11: 576014639 0/60/1032/168
+  2026-12: 860387767 0/62/1056/184
+  2027-1: 294710727 0/62/1072/168
+  2027-2: 193560583 0/56/960/160
+  2027-3: 190650807 0/62/1056/184
+  2027-4: 333125927 0/60/1024/176
+  2027-5: 326182343 0/62/1072/168
+  2027-6: 376723751 0/60/1024/176
+  2027-7: 878816703 0/62/1064/176
+  2027-8: 892655039 0/62/1064/176
+  2027-9: 1046460711 0/60/1024/176
+  2027-10: 294710727 0/62/1072/168
+  2027-11: 68745511 0/60/1024/176
+  2027-12: 147052983 0/62/1056/184
+  2028-1: 326182343 0/62/1072/168
+  2028-2: 1070190743 0/58/992/168
+us_jcremc_tou: JCREMC Time-of-Use | JCREMC, Indiana | 23:00–05:00 | weekend false | holidays - | proposal false | bands offPeak,mid,peak | - | -
+  2026-11: 22164047 0/180/1080/0
+  2026-12: 256649861 0/186/886/230
+  2027-1: 718396057 0/186/906/210
+  2027-2: 191561807 0/168/808/200
+  2027-3: 625616363 0/186/1116/0
+  2027-4: 22164047 0/180/1080/0
+  2027-5: 1046105491 0/186/1028/88
+  2027-6: 775222687 0/180/904/176
+  2027-7: 1056858427 0/186/940/176
+  2027-8: 1070696763 0/186/940/176
+  2027-9: 435101175 0/180/992/88
+  2027-10: 625616363 0/186/1116/0
+  2027-11: 22164047 0/180/1080/0
+  2027-12: 313549445 0/186/886/230
+  2028-1: 997630105 0/186/906/210
+  2028-2: 147008353 0/174/834/210
+us_boone_tou: Boone Power Time-of-Use | Boone Power, Indiana | 23:00–05:00 | weekend false | holidays - | proposal false | bands offPeak,mid,peak | - | -
+  2026-11: 486878499 0/180/780/300
+  2026-12: 771905077 0/186/806/310
+  2027-1: 771905077 0/186/806/310
+  2027-2: 579105791 0/168/728/280
+  2027-3: 771905077 0/186/806/310
+  2027-4: 486878499 0/180/780/300
+  2027-5: 771905077 0/186/806/310
+  2027-6: 486878499 0/180/780/300
+  2027-7: 771905077 0/186/806/310
+  2027-8: 771905077 0/186/806/310
+  2027-9: 486878499 0/180/780/300
+  2027-10: 771905077 0/186/806/310
+  2027-11: 486878499 0/180/780/300
+  2027-12: 771905077 0/186/806/310
+  2028-1: 771905077 0/186/806/310
+  2028-2: 991999761 0/174/754/290
+us_coweta_tou: Coweta-Fayette EMC Time-of-Use | Coweta-Fayette EMC | 23:00–05:00 | weekend false | holidays us_coweta | proposal false | bands offPeak,mid,peak | - | -
+  2026-11: 22164047 0/180/1080/0
+  2026-12: 427708175 0/186/896/220
+  2027-1: 788265251 0/186/916/200
+  2027-2: 98683983 0/168/808/200
+  2027-3: 625616363 0/186/1116/0
+  2027-4: 22164047 0/180/1080/0
+  2027-5: 625616363 0/186/1116/0
+  2027-6: 332355399 0/180/816/264
+  2027-7: 545357539 0/186/852/264
+  2027-8: 775830243 0/186/852/264
+  2027-9: 565036371 0/180/828/252
+  2027-10: 387636975 0/186/864/252
+  2027-11: 22164047 0/180/1080/0
+  2027-12: 742060933 0/186/886/230
+  2028-1: 39158681 0/186/906/210
+  2028-2: 820907617 0/174/834/210
+us_cobb_niteflex: Cobb EMC NiteFlex | Cobb EMC | 00:00–06:00 | weekend false | holidays - | proposal false | bands offPeak,mid,peak | - | -
+  2026-11: 845814895 0/180/600/480
+  2026-12: 198321659 0/186/620/496
+  2027-1: 198321659 0/186/620/496
+  2027-2: 601763671 0/168/560/448
+  2027-3: 198321659 0/186/620/496
+  2027-4: 845814895 0/180/600/480
+  2027-5: 198321659 0/186/620/496
+  2027-6: 845814895 0/180/600/480
+  2027-7: 198321659 0/186/620/496
+  2027-8: 198321659 0/186/620/496
+  2027-9: 845814895 0/180/600/480
+  2027-10: 198321659 0/186/620/496
+  2027-11: 845814895 0/180/600/480
+  2027-12: 198321659 0/186/620/496
+  2028-1: 198321659 0/186/620/496
+  2028-2: 691827939 0/174/580/464
+us_uns_tou: UNS Electric Time-of-Use | UniSource Energy Services | 09:00–15:00, 21:00–06:00 | weekend true | holidays us_shift | proposal false | bands offPeak,peak | - | -
+  2026-11: 731737767 0/1020/0/240
+  2026-12: 630448695 0/1038/0/264
+  2027-1: 897256039 0/1062/0/240
+  2027-2: 907204391 0/936/0/240
+  2027-3: 397776927 0/1026/0/276
+  2027-4: 738395767 0/996/0/264
+  2027-5: 234212103 0/1142/0/160
+  2027-6: 91072295 0/1084/0/176
+  2027-7: 34917111 0/1134/0/168
+  2027-8: 811090663 0/1126/0/176
+  2027-9: 511545143 0/1092/0/168
+  2027-10: 688943863 0/1134/0/168
+  2027-11: 187534479 0/1008/0/252
+  2027-12: 1070192719 0/1050/0/252
+  2028-1: 443230287 0/1050/0/252
+  2028-2: 1050751183 0/966/0/252
+us_vec_11: Vermont Electric Cooperative Time-of-Use | Vermont Electric Cooperative, 1.1 | 22:00–06:00 | weekend true | holidays - | proposal false | bands offPeak,peak | - | -
+  2026-11: 290691911 0/588/0/672
+  2026-12: 33314439 0/566/0/736
+  2027-1: 647182087 0/630/0/672
+  2027-2: 534086663 0/536/0/640
+  2027-3: 857822855 0/566/0/736
+  2027-4: 643857159 0/556/0/704
+  2027-5: 552924935 0/630/0/672
+  2027-6: 472546055 0/556/0/704
+  2027-7: 1052219079 0/598/0/704
+  2027-8: 158389959 0/598/0/704
+  2027-9: 721779463 0/556/0/704
+  2027-10: 647182087 0/630/0/672
+  2027-11: 969898759 0/556/0/704
+  2027-12: 1029133959 0/566/0/736
+  2028-1: 552924935 0/630/0/672
+  2028-2: 802938759 0/546/0/672
+us_vec_12: Vermont Electric Cooperative Time-of-Use Pilot | Vermont Electric Cooperative, 1.2 | 21:00–07:00 | weekend true | holidays us_evergy | proposal false | bands offPeak,mid,peak | - | -
+  2026-11: 369267127 0/700/400/160
+  2026-12: 599537455 0/686/440/176
+  2027-1: 502680951 0/742/400/160
+  2027-2: 512629303 0/616/400/160
+  2027-3: 589945611 0/658/460/184
+  2027-4: 337877871 0/644/440/176
+  2027-5: 833639799 0/742/400/160
+  2027-6: 528825199 0/644/440/176
+  2027-7: 448213807 0/686/440/176
+  2027-8: 107177775 0/686/440/176
+  2027-9: 856277907 0/672/420/168
+  2027-10: 301568339 0/714/420/168
+  2027-11: 244896147 0/672/420/168
+  2027-12: 398998283 0/658/460/184
+  2028-1: 312249683 0/714/420/168
+  2028-2: 56862163 0/630/420/168
+us_burlington_rt: Burlington Electric Time-of-Use | Burlington Electric Department, RT | 22:00–06:00 | weekend true | holidays us_evergy | proposal false | bands offPeak,peak | - | -
+  2026-11: 732438663 0/1260/0/0
+  2026-12: 718657223 0/598/0/704
+  2027-1: 524138311 0/662/0/640
+  2027-2: 534086663 0/536/0/640
+  2027-3: 857822855 0/566/0/736
+  2027-4: 732438663 0/1260/0/0
+  2027-5: 994671687 0/1302/0/0
+  2027-6: 980515447 0/996/0/264
+  2027-7: 882851383 0/1038/0/264
+  2027-8: 455128631 0/1038/0/264
+  2027-9: 268222095 0/1008/0/252
+  2027-10: 994671687 0/1302/0/0
+  2027-11: 732438663 0/1260/0/0
+  2027-12: 1029133959 0/566/0/736
+  2028-1: 552924935 0/630/0/672
+  2028-2: 802938759 0/546/0/672
+us_paloalto_e1tou: Palo Alto Time-of-Use | City of Palo Alto Utilities, E-1 TOU | 09:00–15:00 | weekend false | holidays - | proposal false | bands offPeak,mid,peak | - | -
+  2026-11: 43861975 0/360/600/300
+  2026-12: 758741871 0/372/620/310
+  2027-1: 758741871 0/372/620/310
+  2027-2: 723610791 0/336/560/280
+  2027-3: 758741871 0/372/620/310
+  2027-4: 43861975 0/360/600/300
+  2027-5: 758741871 0/372/620/310
+  2027-6: 43861975 0/360/600/300
+  2027-7: 758741871 0/372/620/310
+  2027-8: 758741871 0/372/620/310
+  2027-9: 43861975 0/360/600/300
+  2027-10: 758741871 0/372/620/310
+  2027-11: 43861975 0/360/600/300
+  2027-12: 758741871 0/372/620/310
+  2028-1: 758741871 0/372/620/310
+  2028-2: 993826879 0/348/580/290
+us_truckee_tou: Truckee Donner PUD Time-of-Use | Truckee Donner Public Utility District | 21:00–16:00 | weekend false | holidays - | proposal false | bands offPeak,peak | - | -
+  2026-11: 645297711 0/960/0/300
+  2026-12: 570363099 0/992/0/310
+  2027-1: 570363099 0/992/0/310
+  2027-2: 824245975 0/896/0/280
+  2027-3: 570363099 0/992/0/310
+  2027-4: 645297711 0/960/0/300
+  2027-5: 570363099 0/992/0/310
+  2027-6: 645297711 0/960/0/300
+  2027-7: 570363099 0/992/0/310
+  2027-8: 570363099 0/992/0/310
+  2027-9: 645297711 0/960/0/300
+  2027-10: 570363099 0/992/0/310
+  2027-11: 645297711 0/960/0/300
+  2027-12: 570363099 0/992/0/310
+  2028-1: 570363099 0/992/0/310
+  2028-2: 821916035 0/928/0/290
+us_alameda_ev: Alameda Municipal Power EV Time-of-Use | Alameda Municipal Power | 21:00–17:00 | weekend true | holidays us_pse | proposal false | bands offPeak,peak | - | -
+  2026-11: 479366999 0/1108/0/152
+  2026-12: 298984167 0/1126/0/176
+  2027-1: 22829847 0/1150/0/152
+  2027-2: 32778199 0/1024/0/152
+  2027-3: 468212439 0/1118/0/184
+  2027-4: 947636007 0/1084/0/176
+  2027-5: 328239879 0/1142/0/160
+  2027-6: 405686055 0/1084/0/176
+  2027-7: 191009511 0/1126/0/176
+  2027-8: 5825255 0/1126/0/176
+  2027-9: 560938807 0/1092/0/168
+  2027-10: 436871927 0/1134/0/168
+  2027-11: 968167255 0/1108/0/152
+  2027-12: 1010162391 0/1118/0/184
+  2028-1: 890526471 0/1142/0/160
+  2028-2: 716829575 0/1058/0/160
+us_healdsburg_e7: Healdsburg Time of Use | City of Healdsburg, E-7 | 19:30–13:30 | weekend false | holidays us_nerc | proposal false | bands offPeak,peak | - | -
+  2026-11: 1004305991 0/972/0/288
+  2026-12: 996374999 0/990/0/312
+  2027-1: 354598895 0/1002/0/300
+  2027-2: 196277959 0/888/0/288
+  2027-3: 1017060287 0/978/0/324
+  2027-4: 103910935 0/948/0/312
+  2027-5: 980622319 0/1002/0/300
+  2027-6: 444034583 0/948/0/312
+  2027-7: 296937943 0/990/0/312
+  2027-8: 180337111 0/990/0/312
+  2027-9: 107254831 0/960/0/300
+  2027-10: 665391575 0/990/0/312
+  2027-11: 1019242543 0/960/0/300
+  2027-12: 795642327 0/990/0/312
+  2028-1: 364319727 0/1002/0/300
+  2028-2: 432278639 0/918/0/300
+us_entergy_tx_tod: Entergy Texas Time of Day | Entergy Texas, RS-TOD | 10:00–13:00, 22:00–06:00 | weekend true | holidays us_shift | proposal false | bands offPeak,peak | - | -
+  2026-11: 451362311 0/940/0/320
+  2026-12: 1032825223 0/950/0/352
+  2027-1: 138648007 0/982/0/320
+  2027-2: 148596359 0/856/0/320
+  2027-3: 427125095 0/934/0/368
+  2027-4: 864308679 0/908/0/352
+  2027-5: 123869639 0/982/0/320
+  2027-6: 433270215 0/908/0/352
+  2027-7: 495983015 0/966/0/336
+  2027-8: 537332103 0/950/0/352
+  2027-9: 100859367 0/924/0/336
+  2027-10: 327641511 0/966/0/336
+  2027-11: 922934759 0/924/0/336
+  2027-12: 300775847 0/966/0/336
+  2028-1: 551500199 0/966/0/336
+  2028-2: 886612519 0/882/0/336
+us_tx_reliant_nights: Reliant Truly Free Nights (9 p.m.–6 a.m.) | Reliant | 21:00–06:00 | weekend false | holidays - | proposal false | bands offPeak,peak | - | -
+  2026-11: 140178815 0/360/0/900
+  2026-12: 557381635 0/372/0/930
+  2027-1: 557381635 0/372/0/930
+  2027-2: 1032147575 0/336/0/840
+  2027-3: 557381635 0/372/0/930
+  2027-4: 140178815 0/360/0/900
+  2027-5: 557381635 0/372/0/930
+  2027-6: 140178815 0/360/0/900
+  2027-7: 557381635 0/372/0/930
+  2027-8: 557381635 0/372/0/930
+  2027-9: 140178815 0/360/0/900
+  2027-10: 557381635 0/372/0/930
+  2027-11: 140178815 0/360/0/900
+  2027-12: 557381635 0/372/0/930
+  2028-1: 557381635 0/372/0/930
+  2028-2: 835152123 0/348/0/870
+us_tx_txu_ev_nights: TXU Free EV Nights | TXU Energy | 22:00–05:00 | weekend false | holidays - | proposal false | bands offPeak,peak | - | -
+  2026-11: 403815567 0/240/0/1020
+  2026-12: 47943947 0/248/0/1054
+  2027-1: 47943947 0/248/0/1054
+  2027-2: 939209111 0/224/0/952
+  2027-3: 47943947 0/248/0/1054
+  2027-4: 403815567 0/240/0/1020
+  2027-5: 47943947 0/248/0/1054
+  2027-6: 403815567 0/240/0/1020
+  2027-7: 47943947 0/248/0/1054
+  2027-8: 47943947 0/248/0/1054
+  2027-9: 403815567 0/240/0/1020
+  2027-10: 47943947 0/248/0/1054
+  2027-11: 403815567 0/240/0/1020
+  2027-12: 47943947 0/248/0/1054
+  2028-1: 47943947 0/248/0/1054
+  2028-2: 431223315 0/232/0/986
+us_tx_constellation: Constellation Free Power Hours | Constellation | 00:00–04:00 | weekend false | holidays - | proposal false | bands offPeak,peak | - | -
+  2026-11: 523636519 0/60/0/1200
+  2026-12: 545933975 0/62/0/1240
+  2027-1: 545933975 0/62/0/1240
+  2027-2: 1017303111 0/56/0/1120
+  2027-3: 545933975 0/62/0/1240
+  2027-4: 523636519 0/60/0/1200
+  2027-5: 545933975 0/62/0/1240
+  2027-6: 523636519 0/60/0/1200
+  2027-7: 545933975 0/62/0/1240
+  2027-8: 545933975 0/62/0/1240
+  2027-9: 523636519 0/60/0/1200
+  2027-10: 545933975 0/62/0/1240
+  2027-11: 523636519 0/60/0/1200
+  2027-12: 545933975 0/62/0/1240
+  2028-1: 545933975 0/62/0/1240
+  2028-2: 739392439 0/58/0/1160
+za_ekurhuleni_h: Tariff H (Residential Time of Use) | City of Ekurhuleni | 22:00–06:00 | weekend false | holidays za | proposal false | bands offPeak,mid,peak | - | -
+  2026-11: 629418569 0/512/538/210
+  2026-12: 450828273 0/530/562/210
+  2027-1: 830709911 0/558/544/200
+  2027-2: 846988663 0/464/512/200
+  2027-3: 352171789 0/548/554/200
+  2027-4: 216602559 0/502/548/210
+  2027-5: 226545275 0/540/552/210
+  2027-6: 384280767 0/502/548/210
+  2027-7: 527204565 0/512/570/220
+  2027-8: 28915835 0/540/552/210
+  2027-9: 385128895 0/502/548/210
+  2027-10: 655779707 0/540/552/210
+  2027-11: 727120035 0/484/556/220
+  2027-12: 807145457 0/530/562/210
+  2028-1: 226545275 0/540/552/210
+  2028-2: 225703565 0/474/534/210
+za_twk_tou: Small customer Time of Use | Theewaterskloof Municipality | 22:00–06:00 | weekend false | holidays - | proposal false | bands offPeak,mid,peak | - | -
+  2026-11: 525551965 0/532/518/210
+  2026-12: 1008090313 0/510/562/230
+  2027-1: 469432463 0/560/532/210
+  2027-2: 1046312327 0/480/496/200
+  2027-3: 586184905 0/510/562/230
+  2027-4: 388651699 0/500/540/220
+  2027-5: 122678671 0/560/532/210
+  2027-6: 1038983347 0/500/540/220
+  2027-7: 600065253 0/528/554/220
+  2027-8: 228276339 0/542/540/220
+  2027-9: 648976051 0/500/540/220
+  2027-10: 469432463 0/560/532/210
+  2027-11: 45682355 0/500/540/220
+  2027-12: 747765961 0/510/562/230
+  2028-1: 122678671 0/560/532/210
+  2028-2: 226120093 0/490/518/210
+ch_primeo_double: Doppeltarif | Primeo Energie | 21:00–06:00 | weekend true | holidays ch_primeo | proposal false | bands offPeak,peak | - | -
+  2026-11: 657411739 0/630/0/630
+  2026-12: 618494751 0/642/0/660
+  2027-1: 718364567 0/702/0/600
+  2027-2: 728312919 0/576/0/600
+  2027-3: 917291611 0/672/0/630
+  2027-4: 476405599 0/600/0/660
+  2027-5: 728623827 0/732/0/570
+  2027-6: 33210207 0/600/0/660
+  2027-7: 898113311 0/642/0/660
+  2027-8: 1039846175 0/642/0/660
+  2027-9: 357830495 0/600/0/660
+  2027-10: 873334363 0/672/0/630
+  2027-11: 777613151 0/600/0/660
+  2027-12: 893608419 0/612/0/690
+  2028-1: 919644763 0/672/0/630
+  2028-2: 398844635 0/588/0/630
+ch_primeo_aktiv: Primeo Aktiv | Primeo Energie | 12:00–17:00, 23:00–06:00 | weekend false | holidays - | proposal false | bands offPeak,mid,peak | - | -
+  2026-11: 583418115 0/540/540/180
+  2026-12: 966075685 0/558/558/186
+  2027-1: 966075685 0/558/558/186
+  2027-2: 719067583 0/504/504/168
+  2027-3: 966075685 0/558/558/186
+  2027-4: 927338755 0/540/540/180
+  2027-5: 636259621 0/558/558/186
+  2027-6: 927338755 0/540/540/180
+  2027-7: 636259621 0/558/558/186
+  2027-8: 636259621 0/558/558/186
+  2027-9: 927338755 0/540/540/180
+  2027-10: 966075685 0/558/558/186
+  2027-11: 583418115 0/540/540/180
+  2027-12: 966075685 0/558/558/186
+  2028-1: 966075685 0/558/558/186
+  2028-2: 187656161 0/522/522/174
+ch_ebl_double: Doppeltarif | EBL (Liestal) | 21:00–06:00 | weekend true | holidays ch_ebl | proposal false | bands offPeak,peak | - | -
+  2026-11: 657411739 0/630/0/630
+  2026-12: 618494751 0/642/0/660
+  2027-1: 718364567 0/702/0/600
+  2027-2: 728312919 0/576/0/600
+  2027-3: 917291611 0/672/0/630
+  2027-4: 476405599 0/600/0/660
+  2027-5: 728623827 0/732/0/570
+  2027-6: 33210207 0/600/0/660
+  2027-7: 898113311 0/642/0/660
+  2027-8: 1039846175 0/642/0/660
+  2027-9: 357830495 0/600/0/660
+  2027-10: 873334363 0/672/0/630
+  2027-11: 777613151 0/600/0/660
+  2027-12: 893608419 0/612/0/690
+  2028-1: 919644763 0/672/0/630
+  2028-2: 398844635 0/588/0/630
+ch_sak_double: Doppeltarif | SAK (St. Gallen, Appenzell) | 19:00–07:00 | weekend true | holidays - | proposal false | bands offPeak,peak | - | -
+  2026-11: 313799831 0/756/0/504
+  2026-12: 171853815 0/750/0/552
+  2027-1: 599015511 0/798/0/504
+  2027-2: 726160711 0/696/0/480
+  2027-3: 725223415 0/750/0/552
+  2027-4: 838693991 0/732/0/528
+  2027-5: 576032855 0/798/0/504
+  2027-6: 580187239 0/732/0/528
+  2027-7: 863969319 0/774/0/528
+  2027-8: 345116711 0/774/0/528
+  2027-9: 26817639 0/732/0/528
+  2027-10: 599015511 0/798/0/504
+  2027-11: 82883687 0/732/0/528
+  2027-12: 983730167 0/750/0/552
+  2028-1: 576032855 0/798/0/504
+  2028-2: 665172183 0/714/0/504
+ch_groupee_double: Double tarif | Groupe E | 12:00–17:00, 23:00–07:00 | weekend false | holidays - | proposal false | bands offPeak,peak | - | -
+  2026-11: 220771167 0/600/0/660
+  2026-12: 92900339 0/620/0/682
+  2027-1: 92900339 0/620/0/682
+  2027-2: 1034742839 0/560/0/616
+  2027-3: 92900339 0/620/0/682
+  2027-4: 220771167 0/600/0/660
+  2027-5: 92900339 0/620/0/682
+  2027-6: 220771167 0/600/0/660
+  2027-7: 92900339 0/620/0/682
+  2027-8: 92900339 0/620/0/682
+  2027-9: 220771167 0/600/0/660
+  2027-10: 92900339 0/620/0/682
+  2027-11: 220771167 0/600/0/660
+  2027-12: 92900339 0/620/0/682
+  2028-1: 92900339 0/620/0/682
+  2028-2: 327035083 0/580/0/638
+ch_romande_double: Double tarif | Romande Energie | 22:00–17:00 | weekend true | holidays - | proposal false | bands offPeak,peak | - | -
+  2026-11: 935166947 0/1050/0/210
+  2026-12: 575233915 0/1072/0/230
+  2027-1: 210719651 0/1092/0/210
+  2027-2: 452300663 0/976/0/200
+  2027-3: 875622267 0/1072/0/230
+  2027-4: 41345743 0/1040/0/220
+  2027-5: 123658147 0/1092/0/210
+  2027-6: 845021903 0/1040/0/220
+  2027-7: 345115279 0/1082/0/220
+  2027-8: 198110863 0/1082/0/220
+  2027-9: 544633551 0/1040/0/220
+  2027-10: 210719651 0/1092/0/210
+  2027-11: 1009619663 0/1040/0/220
+  2027-12: 71946107 0/1072/0/230
+  2028-1: 123658147 0/1092/0/210
+  2028-2: 447952931 0/1008/0/210
+ch_viteos_double: Double tarif | Viteos | 23:00–07:00 | weekend false | holidays - | proposal false | bands offPeak,peak | - | -
+  2026-11: 816732127 0/536/0/724
+  2026-12: 88465183 0/514/0/788
+  2027-1: 353441605 0/565/0/737
+  2027-2: 1058364575 0/484/0/692
+  2027-3: 893639455 0/514/0/788
+  2027-4: 315697055 0/504/0/756
+  2027-5: 190143557 0/565/0/737
+  2027-6: 639049631 0/504/0/756
+  2027-7: 461132293 0/533/0/769
+  2027-8: 426538847 0/546/0/756
+  2027-9: 907617183 0/504/0/756
+  2027-10: 353441605 0/565/0/737
+  2027-11: 164305823 0/504/0/756
+  2027-12: 570286879 0/514/0/788
+  2028-1: 190143557 0/565/0/737
+  2028-2: 452042783 0/494/0/724
+ch_oiken_double: Double tarif | OIKEN | 20:00–08:00 | weekend true | holidays - | proposal false | bands offPeak,peak | - | -
+  2026-11: 662748311 0/756/0/504
+  2026-12: 173514743 0/750/0/552
+  2027-1: 324585559 0/798/0/504
+  2027-2: 1060664647 0/696/0/480
+  2027-3: 1060331511 0/750/0/552
+  2027-4: 847406183 0/732/0/528
+  2027-5: 924981335 0/798/0/504
+  2027-6: 450487399 0/732/0/528
+  2027-7: 279711783 0/774/0/528
+  2027-8: 280428583 0/774/0/528
+  2027-9: 637412455 0/732/0/528
+  2027-10: 324585559 0/798/0/504
+  2027-11: 18195559 0/732/0/528
+  2027-12: 383508471 0/750/0/552
+  2028-1: 924981335 0/798/0/504
+  2028-2: 143802583 0/714/0/504
+ch_genedis_double: Double tarif | Genedis (Valais) | 12:00–17:00, 22:00–06:00 | weekend false | holidays - | proposal false | bands offPeak,peak | - | -
+  2026-11: 52982623 0/600/0/660
+  2026-12: 55798771 0/620/0/682
+  2027-1: 55798771 0/620/0/682
+  2027-2: 573074487 0/560/0/616
+  2027-3: 55798771 0/620/0/682
+  2027-4: 52982623 0/600/0/660
+  2027-5: 55798771 0/620/0/682
+  2027-6: 52982623 0/600/0/660
+  2027-7: 55798771 0/620/0/682
+  2027-8: 55798771 0/620/0/682
+  2027-9: 52982623 0/600/0/660
+  2027-10: 55798771 0/620/0/682
+  2027-11: 52982623 0/600/0/660
+  2027-12: 55798771 0/620/0/682
+  2028-1: 55798771 0/620/0/682
+  2028-2: 778291403 0/580/0/638
+ch_yverdon_double: Double tarif | Yverdon Énergies | 10:00–17:00, 22:00–07:00 | weekend true | holidays - | proposal false | bands offPeak,peak | - | -
+  2026-11: 614019047 0/924/0/336
+  2026-12: 28331879 0/934/0/368
+  2027-1: 768584615 0/966/0/336
+  2027-2: 1068248711 0/856/0/320
+  2027-3: 310038375 0/934/0/368
+  2027-4: 348727751 0/908/0/352
+  2027-5: 876252071 0/966/0/336
+  2027-6: 337521095 0/908/0/352
+  2027-7: 215967111 0/950/0/352
+  2027-8: 919209351 0/950/0/352
+  2027-9: 55814599 0/908/0/352
+  2027-10: 768584615 0/966/0/336
+  2027-11: 656976327 0/908/0/352
+  2027-12: 321245031 0/934/0/368
+  2028-1: 876252071 0/966/0/336
+  2028-2: 402388007 0/882/0/336
+ch_sefa_double: Double tarif | SEFA | 10:00–17:00, 22:00–06:00 | weekend true | holidays - | proposal false | bands offPeak,peak | - | -
+  2026-11: 325800595 0/882/0/378
+  2026-12: 746022411 0/888/0/414
+  2027-1: 401912403 0/924/0/378
+  2027-2: 344088119 0/816/0/360
+  2027-3: 48772619 0/888/0/414
+  2027-4: 23271791 0/864/0/396
+  2027-5: 588033619 0/924/0/378
+  2027-6: 792508783 0/864/0/396
+  2027-7: 408662319 0/906/0/396
+  2027-8: 676783407 0/906/0/396
+  2027-9: 416016751 0/864/0/396
+  2027-10: 401912403 0/924/0/378
+  2027-11: 414550383 0/864/0/396
+  2027-12: 353277451 0/888/0/414
+  2028-1: 588033619 0/924/0/378
+  2028-2: 731367123 0/840/0/378
+ch_thun_double: Doppeltarif | Energie Thun | 12:30–17:00, 22:00–06:00 | weekend false | holidays - | proposal false | bands offPeak,peak | - | -
+  2026-11: 122299043 0/570/0/690
+  2026-12: 305263861 0/589/0/713
+  2027-1: 305263861 0/589/0/713
+  2027-2: 216184575 0/532/0/644
+  2027-3: 305263861 0/589/0/713
+  2027-4: 122299043 0/570/0/690
+  2027-5: 305263861 0/589/0/713
+  2027-6: 122299043 0/570/0/690
+  2027-7: 305263861 0/589/0/713
+  2027-8: 305263861 0/589/0/713
+  2027-9: 122299043 0/570/0/690
+  2027-10: 305263861 0/589/0/713
+  2027-11: 122299043 0/570/0/690
+  2027-12: 305263861 0/589/0/713
+  2028-1: 305263861 0/589/0/713
+  2028-2: 605021009 0/551/0/667
+ch_eniwa_double: Doppeltarif | Eniwa | 12:00–17:00, 22:00–07:00 | weekend true | holidays - | proposal false | bands offPeak,peak | - | -
+  2026-11: 84106047 0/840/0/420
+  2026-12: 888340143 0/842/0/460
+  2027-1: 42049279 0/882/0/420
+  2027-2: 668902887 0/776/0/400
+  2027-3: 1039277743 0/842/0/460
+  2027-4: 552058135 0/820/0/440
+  2027-5: 346339071 0/882/0/420
+  2027-6: 320208151 0/820/0/440
+  2027-7: 717271255 0/862/0/440
+  2027-8: 327579863 0/862/0/440
+  2027-9: 169270551 0/820/0/440
+  2027-10: 42049279 0/882/0/420
+  2027-11: 65346839 0/820/0/440
+  2027-12: 197385903 0/842/0/460
+  2028-1: 346339071 0/882/0/420
+  2028-2: 219250559 0/798/0/420
+ch_bischofszell_double: Doppeltarif | TGB Bischofszell | 11:00–17:00, 23:00–05:00 | weekend true | holidays - | proposal false | bands offPeak,peak | - | -
+  2026-11: 855030935 0/756/0/504
+  2026-12: 319397879 0/750/0/552
+  2027-1: 818858071 0/798/0/504
+  2027-2: 932214087 0/696/0/480
+  2027-3: 803561463 0/750/0/552
+  2027-4: 773219431 0/732/0/528
+  2027-5: 43522135 0/798/0/504
+  2027-6: 644736103 0/732/0/528
+  2027-7: 440406055 0/774/0/528
+  2027-8: 72024103 0/774/0/528
+  2027-9: 160572519 0/732/0/528
+  2027-10: 818858071 0/798/0/504
+  2027-11: 883532903 0/732/0/528
+  2027-12: 932044791 0/750/0/552
+  2028-1: 43522135 0/798/0/504
+  2028-2: 738738391 0/714/0/504
+ch_glarusnord_double: Doppeltarif | TB Glarus Nord | 20:00–07:00 | weekend false | holidays - | proposal false | bands offPeak,peak | - | -
+  2026-11: 890416355 0/666/0/594
+  2026-12: 238030907 0/656/0/646
+  2027-1: 228274315 0/696/0/606
+  2027-2: 512926871 0/608/0/568
+  2027-3: 338636859 0/656/0/646
+  2027-4: 1018665415 0/908/0/352
+  2027-5: 971658151 0/966/0/336
+  2027-6: 969710023 0/908/0/352
+  2027-7: 834000263 0/950/0/352
+  2027-8: 56128903 0/950/0/352
+  2027-9: 841095623 0/908/0/352
+  2027-10: 228274315 0/696/0/606
+  2027-11: 574300079 0/640/0/620
+  2027-12: 671150139 0/656/0/646
+  2028-1: 863914123 0/696/0/606
+  2028-2: 2150691 0/624/0/594
+ch_horgen_double: Doppeltarif | Werke Horgen | 13:00–17:00, 23:00–07:00 | weekend false | holidays - | proposal false | bands offPeak,peak | - | -
+  2026-11: 1056198591 0/648/0/612
+  2026-12: 108730167 0/654/0/648
+  2027-1: 129452903 0/678/0/624
+  2027-2: 580859015 0/600/0/576
+  2027-3: 220788535 0/654/0/648
+  2027-4: 576410535 0/636/0/624
+  2027-5: 239858535 0/678/0/624
+  2027-6: 252122023 0/636/0/624
+  2027-7: 782704463 0/666/0/636
+  2027-8: 1035769679 0/666/0/636
+  2027-9: 140063655 0/636/0/624
+  2027-10: 129452903 0/678/0/624
+  2027-11: 778367911 0/636/0/624
+  2027-12: 545077047 0/654/0/648
+  2028-1: 239858535 0/678/0/624
+  2028-2: 714418199 0/618/0/600
+ch_koelliken_double: Doppeltarif | EWK Energie | 11:00–16:00, 19:00–07:00 | weekend true | holidays - | proposal false | bands offPeak,peak | - | -
+  2026-11: 108799291 0/966/0/294
+  2026-12: 36159683 0/980/0/322
+  2027-1: 1063763195 0/1008/0/294
+  2027-2: 1040473815 0/896/0/280
+  2027-3: 720105667 0/980/0/322
+  2027-4: 490670623 0/952/0/308
+  2027-5: 371032315 0/1008/0/294
+  2027-6: 424634911 0/952/0/308
+  2027-7: 971696607 0/994/0/308
+  2027-8: 321713631 0/994/0/308
+  2027-9: 814430751 0/952/0/308
+  2027-10: 1063763195 0/1008/0/294
+  2027-11: 59480607 0/952/0/308
+  2027-12: 786141379 0/980/0/322
+  2028-1: 371032315 0/1008/0/294
+  2028-2: 393558395 0/924/0/294
+ch_lutry_double: Double tarif | SI Lutry | 22:00–06:00 | weekend false | holidays - | proposal false | bands offPeak,peak | - | -
+  2026-11: 942045447 0/300/0/960
+  2026-12: 253580423 0/310/0/992
+  2027-1: 253580423 0/310/0/992
+  2027-2: 492995079 0/280/0/896
+  2027-3: 253580423 0/310/0/992
+  2027-4: 942045447 0/300/0/960
+  2027-5: 253580423 0/310/0/992
+  2027-6: 942045447 0/300/0/960
+  2027-7: 253580423 0/310/0/992
+  2027-8: 253580423 0/310/0/992
+  2027-9: 942045447 0/300/0/960
+  2027-10: 253580423 0/310/0/992
+  2027-11: 942045447 0/300/0/960
+  2027-12: 253580423 0/310/0/992
+  2028-1: 253580423 0/310/0/992
+  2028-2: 775085447 0/290/0/928
+ch_monthey_double: Double tarif | Monthey Énergies | 22:00–06:00 | weekend false | holidays - | proposal false | bands offPeak,peak | - | -
+  2026-11: 942045447 0/300/0/960
+  2026-12: 253580423 0/310/0/992
+  2027-1: 253580423 0/310/0/992
+  2027-2: 492995079 0/280/0/896
+  2027-3: 253580423 0/310/0/992
+  2027-4: 942045447 0/300/0/960
+  2027-5: 253580423 0/310/0/992
+  2027-6: 942045447 0/300/0/960
+  2027-7: 253580423 0/310/0/992
+  2027-8: 253580423 0/310/0/992
+  2027-9: 942045447 0/300/0/960
+  2027-10: 253580423 0/310/0/992
+  2027-11: 942045447 0/300/0/960
+  2027-12: 253580423 0/310/0/992
+  2028-1: 253580423 0/310/0/992
+  2028-2: 775085447 0/290/0/928
+ch_zermatt_double: Doppeltarif | EW Zermatt | 22:00–06:00 | weekend false | holidays - | proposal false | bands offPeak,peak | - | -
+  2026-11: 942045447 0/300/0/960
+  2026-12: 253580423 0/310/0/992
+  2027-1: 253580423 0/310/0/992
+  2027-2: 492995079 0/280/0/896
+  2027-3: 253580423 0/310/0/992
+  2027-4: 942045447 0/300/0/960
+  2027-5: 253580423 0/310/0/992
+  2027-6: 942045447 0/300/0/960
+  2027-7: 253580423 0/310/0/992
+  2027-8: 253580423 0/310/0/992
+  2027-9: 942045447 0/300/0/960
+  2027-10: 253580423 0/310/0/992
+  2027-11: 942045447 0/300/0/960
+  2027-12: 253580423 0/310/0/992
+  2028-1: 253580423 0/310/0/992
+  2028-2: 775085447 0/290/0/928
+ch_kallnach_double: Doppeltarif | Kallnach | 21:00–07:00 | weekend false | holidays - | proposal false | bands offPeak,peak | - | -
+  2026-11: 326151671 0/420/0/840
+  2026-12: 385866111 0/434/0/868
+  2027-1: 385866111 0/434/0/868
+  2027-2: 344349415 0/392/0/784
+  2027-3: 385866111 0/434/0/868
+  2027-4: 326151671 0/420/0/840
+  2027-5: 385866111 0/434/0/868
+  2027-6: 326151671 0/420/0/840
+  2027-7: 385866111 0/434/0/868
+  2027-8: 385866111 0/434/0/868
+  2027-9: 326151671 0/420/0/840
+  2027-10: 385866111 0/434/0/868
+  2027-11: 326151671 0/420/0/840
+  2027-12: 385866111 0/434/0/868
+  2028-1: 385866111 0/434/0/868
+  2028-2: 449719919 0/406/0/812
+ch_leukerbad_double: Doppeltarif | RELL | 22:00–06:00 | weekend false | holidays - | proposal false | bands offPeak,peak | - | -
+  2026-11: 942045447 0/300/0/960
+  2026-12: 253580423 0/310/0/992
+  2027-1: 253580423 0/310/0/992
+  2027-2: 492995079 0/280/0/896
+  2027-3: 253580423 0/310/0/992
+  2027-4: 942045447 0/300/0/960
+  2027-5: 253580423 0/310/0/992
+  2027-6: 942045447 0/300/0/960
+  2027-7: 253580423 0/310/0/992
+  2027-8: 253580423 0/310/0/992
+  2027-9: 942045447 0/300/0/960
+  2027-10: 253580423 0/310/0/992
+  2027-11: 942045447 0/300/0/960
+  2027-12: 253580423 0/310/0/992
+  2028-1: 253580423 0/310/0/992
+  2028-2: 775085447 0/290/0/928
+ch_susten_double: Doppeltarif | EDSH | 22:00–06:00 | weekend false | holidays - | proposal false | bands offPeak,peak | - | -
+  2026-11: 942045447 0/300/0/960
+  2026-12: 253580423 0/310/0/992
+  2027-1: 253580423 0/310/0/992
+  2027-2: 492995079 0/280/0/896
+  2027-3: 253580423 0/310/0/992
+  2027-4: 942045447 0/300/0/960
+  2027-5: 253580423 0/310/0/992
+  2027-6: 942045447 0/300/0/960
+  2027-7: 253580423 0/310/0/992
+  2027-8: 253580423 0/310/0/992
+  2027-9: 942045447 0/300/0/960
+  2027-10: 253580423 0/310/0/992
+  2027-11: 942045447 0/300/0/960
+  2027-12: 253580423 0/310/0/992
+  2028-1: 253580423 0/310/0/992
+  2028-2: 775085447 0/290/0/928
+jp_hepco_etime3: eタイム3プラス | 北海道電力 | 22:00–08:00 | weekend false | holidays - | proposal false | bands offPeak,mid,peak | - | -
+  2026-11: 820383763 0/420/540/300
+  2026-12: 145424941 0/434/558/310
+  2027-1: 145424941 0/434/558/310
+  2027-2: 1000638687 0/392/504/280
+  2027-3: 145424941 0/434/558/310
+  2027-4: 820383763 0/420/540/300
+  2027-5: 145424941 0/434/558/310
+  2027-6: 820383763 0/420/540/300
+  2027-7: 145424941 0/434/558/310
+  2027-8: 145424941 0/434/558/310
+  2027-9: 820383763 0/420/540/300
+  2027-10: 145424941 0/434/558/310
+  2027-11: 820383763 0/420/540/300
+  2027-12: 145424941 0/434/558/310
+  2028-1: 145424941 0/434/558/310
+  2028-2: 1009040633 0/406/522/290
+jp_tohoku_smart: よりそう＋スマートタイム | 東北電力 | 22:00–08:00 | weekend true | holidays jp_tohoku | proposal false | bands offPeak,peak | - | -
+  2026-11: 37429231 0/672/0/588
+  2026-12: 575959015 0/742/0/560
+  2027-1: 977318999 0/798/0/504
+  2027-2: 434744599 0/672/0/504
+  2027-3: 1068867447 0/686/0/616
+  2027-4: 389375015 0/700/0/560
+  2027-5: 190188631 0/798/0/504
+  2027-6: 874727351 0/644/0/616
+  2027-7: 504418223 0/714/0/588
+  2027-8: 1064732591 0/714/0/588
+  2027-9: 437322791 0/700/0/560
+  2027-10: 978614247 0/742/0/560
+  2027-11: 292747303 0/700/0/560
+  2027-12: 991170535 0/742/0/560
+  2028-1: 682545183 0/770/0/532
+  2028-2: 249037871 0/630/0/588
+jp_tohoku_nh: よりそう＋ナイト＆ホリデー | 東北電力 | 22:00–08:00 | weekend true | holidays jp_tohoku | proposal false | bands offPeak,peak | - | -
+  2026-11: 37429231 0/672/0/588
+  2026-12: 575959015 0/742/0/560
+  2027-1: 977318999 0/798/0/504
+  2027-2: 434744599 0/672/0/504
+  2027-3: 1068867447 0/686/0/616
+  2027-4: 389375015 0/700/0/560
+  2027-5: 190188631 0/798/0/504
+  2027-6: 874727351 0/644/0/616
+  2027-7: 504418223 0/714/0/588
+  2027-8: 1064732591 0/714/0/588
+  2027-9: 437322791 0/700/0/560
+  2027-10: 978614247 0/742/0/560
+  2027-11: 292747303 0/700/0/560
+  2027-12: 991170535 0/742/0/560
+  2028-1: 682545183 0/770/0/532
+  2028-2: 249037871 0/630/0/588
+jp_tohoku_night8: よりそう＋ナイト８ | 東北電力 | 23:00–07:00 | weekend false | holidays - | proposal false | bands offPeak,peak | - | -
+  2026-11: 36092167 0/300/0/960
+  2026-12: 290681991 0/310/0/992
+  2027-1: 290681991 0/310/0/992
+  2027-2: 954663431 0/280/0/896
+  2027-3: 290681991 0/310/0/992
+  2027-4: 36092167 0/300/0/960
+  2027-5: 290681991 0/310/0/992
+  2027-6: 36092167 0/300/0/960
+  2027-7: 290681991 0/310/0/992
+  2027-8: 290681991 0/310/0/992
+  2027-9: 36092167 0/300/0/960
+  2027-10: 290681991 0/310/0/992
+  2027-11: 36092167 0/300/0/960
+  2027-12: 290681991 0/310/0/992
+  2028-1: 290681991 0/310/0/992
+  2028-2: 323829127 0/290/0/928
+jp_tohoku_night10: よりそう＋ナイト10 | 東北電力 | 22:00–08:00 | weekend false | holidays - | proposal false | bands offPeak,peak | - | -
+  2026-11: 959505911 0/420/0/840
+  2026-12: 1064252799 0/434/0/868
+  2027-1: 1064252799 0/434/0/868
+  2027-2: 1050299111 0/392/0/784
+  2027-3: 1064252799 0/434/0/868
+  2027-4: 959505911 0/420/0/840
+  2027-5: 1064252799 0/434/0/868
+  2027-6: 959505911 0/420/0/840
+  2027-7: 1064252799 0/434/0/868
+  2027-8: 1064252799 0/434/0/868
+  2027-9: 959505911 0/420/0/840
+  2027-10: 1064252799 0/434/0/868
+  2027-11: 959505911 0/420/0/840
+  2027-12: 1064252799 0/434/0/868
+  2028-1: 1064252799 0/434/0/868
+  2028-2: 918897263 0/406/0/812
+jp_tohoku_night12: よりそう＋ナイト12 | 東北電力 | 21:00–09:00 | weekend false | holidays - | proposal false | bands offPeak,peak | - | -
+  2026-11: 152507111 0/540/0/720
+  2026-12: 597227127 0/558/0/744
+  2027-1: 597227127 0/558/0/744
+  2027-2: 197497799 0/504/0/672
+  2027-3: 597227127 0/558/0/744
+  2027-4: 152507111 0/540/0/720
+  2027-5: 597227127 0/558/0/744
+  2027-6: 152507111 0/540/0/720
+  2027-7: 597227127 0/558/0/744
+  2027-8: 597227127 0/558/0/744
+  2027-9: 152507111 0/540/0/720
+  2027-10: 597227127 0/558/0/744
+  2027-11: 152507111 0/540/0/720
+  2027-12: 597227127 0/558/0/744
+  2028-1: 597227127 0/558/0/744
+  2028-2: 954681175 0/522/0/696
+jp_hokuriku_night12: くつろぎナイト12 | 北陸電力 | 20:00–08:00 | weekend false | holidays jp_chugoku | proposal false | bands offPeak,mid,peak | - | -
+  2026-11: 814469055 0/540/216/504
+  2026-12: 63845223 0/558/240/504
+  2027-1: 195096495 0/558/312/432
+  2027-2: 201268407 0/504/240/432
+  2027-3: 223361871 0/558/216/528
+  2027-4: 398516159 0/540/216/504
+  2027-5: 322086831 0/558/312/432
+  2027-6: 708338599 0/540/192/528
+  2027-7: 400252775 0/558/240/504
+  2027-8: 813365095 0/558/240/504
+  2027-9: 402978775 0/540/240/480
+  2027-10: 298572671 0/558/264/480
+  2027-11: 813644759 0/540/240/480
+  2027-12: 168842087 0/558/240/504
+  2028-1: 637257623 0/558/288/456
+  2028-2: 617799703 0/522/192/504
+jp_chugoku_denka: 電化Styleコース | 中国電力 | 21:00–09:00 | weekend true | holidays jp_chugoku | proposal false | bands offPeak,peak | - | -
+  2026-11: 668026007 0/756/0/504
+  2026-12: 477401175 0/798/0/504
+  2027-1: 172806375 0/870/0/432
+  2027-2: 670258599 0/744/0/432
+  2027-3: 152635431 0/774/0/528
+  2027-4: 4940951 0/756/0/504
+  2027-5: 346570983 0/870/0/432
+  2027-6: 454480999 0/732/0/528
+  2027-7: 528148567 0/798/0/504
+  2027-8: 802297943 0/798/0/504
+  2027-9: 391326919 0/780/0/480
+  2027-10: 92240007 0/822/0/480
+  2027-11: 130790599 0/780/0/480
+  2027-12: 353947735 0/798/0/504
+  2028-1: 846391479 0/846/0/456
+  2028-2: 620939479 0/714/0/504
+jp_yonden_denka_e: でんかeプラン | 四国電力 | 23:00–09:00 | weekend true | holidays jp_chubu | proposal false | bands offPeak,peak | - | -
+  2026-11: 825431023 0/672/0/588
+  2026-12: 1060636591 0/714/0/588
+  2027-1: 585445407 0/770/0/532
+  2027-2: 962475287 0/672/0/504
+  2027-3: 874952567 0/686/0/616
+  2027-4: 44577831 0/700/0/560
+  2027-5: 197170263 0/798/0/504
+  2027-6: 817258423 0/644/0/616
+  2027-7: 475186095 0/714/0/588
+  2027-8: 89422767 0/714/0/588
+  2027-9: 72602663 0/700/0/560
+  2027-10: 962807783 0/742/0/560
+  2027-11: 47171623 0/700/0/560
+  2027-12: 684173231 0/714/0/588
+  2028-1: 403206119 0/742/0/560
+  2028-2: 648017967 0/630/0/588
+jp_yonden_hirutoku: 昼トクeプラン | 四国電力 | 09:00–15:00 | weekend false | holidays - | proposal false | bands offPeak,mid | - | -
+  2026-11: 1050195355 0/0/1260/0
+  2026-12: 393191345 0/0/1302/0
+  2027-1: 393191345 0/0/1302/0
+  2027-2: 884874351 0/0/1176/0
+  2027-3: 970896165 0/372/930/0
+  2027-4: 624303363 0/360/900/0
+  2027-5: 970896165 0/372/930/0
+  2027-6: 624303363 0/360/900/0
+  2027-7: 393191345 0/0/1302/0
+  2027-8: 393191345 0/0/1302/0
+  2027-9: 1050195355 0/0/1260/0
+  2027-10: 970896165 0/372/930/0
+  2027-11: 624303363 0/360/900/0
+  2027-12: 393191345 0/0/1302/0
+  2028-1: 393191345 0/0/1302/0
+  2028-2: 612414597 0/0/1218/0
+jp_kyuden_night: 電化でナイト・セレクト | 九州電力 | 22:00–08:00 | weekend false | holidays jp_chubu | proposal false | bands offPeak,mid,peak | - | -
+  2026-11: 1035338483 0/420/252/588
+  2026-12: 34710679 0/434/280/588
+  2027-1: 563305679 0/434/336/532
+  2027-2: 742521855 0/392/280/504
+  2027-3: 529689211 0/434/252/616
+  2027-4: 674440463 0/420/280/560
+  2027-5: 90349803 0/434/364/504
+  2027-6: 917116631 0/420/224/616
+  2027-7: 247464599 0/434/280/588
+  2027-8: 527621783 0/434/280/588
+  2027-9: 161543439 0/420/280/560
+  2027-10: 484562611 0/434/308/560
+  2027-11: 626126607 0/420/280/560
+  2027-12: 779187351 0/434/280/588
+  2028-1: 415918771 0/434/308/560
+  2028-2: 47096655 0/406/224/588
+jp_kyuden_jikantai: 時間帯別電灯 | 九州電力 | 22:00–08:00 | weekend false | holidays - | proposal false | bands offPeak,peak | - | -
+  2026-11: 959505911 0/420/0/840
+  2026-12: 1064252799 0/434/0/868
+  2027-1: 1064252799 0/434/0/868
+  2027-2: 1050299111 0/392/0/784
+  2027-3: 1064252799 0/434/0/868
+  2027-4: 959505911 0/420/0/840
+  2027-5: 1064252799 0/434/0/868
+  2027-6: 959505911 0/420/0/840
+  2027-7: 1064252799 0/434/0/868
+  2027-8: 1064252799 0/434/0/868
+  2027-9: 959505911 0/420/0/840
+  2027-10: 1064252799 0/434/0/868
+  2027-11: 959505911 0/420/0/840
+  2027-12: 1064252799 0/434/0/868
+  2028-1: 1064252799 0/434/0/868
+  2028-2: 918897263 0/406/0/812
+in_cg_tod: Domestic ToD (above 10 kW, smart meter) | CSERC | 09:00–17:00 | weekend false | holidays - | proposal false | bands offPeak,mid | - | -
+  2026-11: 598814587 0/480/780/0
+  2026-12: 824455585 0/496/806/0
+  2027-1: 824455585 0/496/806/0
+  2027-2: 707718703 0/448/728/0
+  2027-3: 824455585 0/496/806/0
+  2027-4: 598814587 0/480/780/0
+  2027-5: 824455585 0/496/806/0
+  2027-6: 598814587 0/480/780/0
+  2027-7: 824455585 0/496/806/0
+  2027-8: 824455585 0/496/806/0
+  2027-9: 598814587 0/480/780/0
+  2027-10: 824455585 0/496/806/0
+  2027-11: 598814587 0/480/780/0
+  2027-12: 824455585 0/496/806/0
+  2028-1: 824455585 0/496/806/0
+  2028-2: 983821909 0/464/754/0
+in_od_tod: ToD (above 10 kW, smart meter) | OERC | 08:00–16:00 | weekend false | holidays - | proposal false | bands offPeak,mid,peak | - | -
+  2026-11: 655377427 0/480/420/360
+  2026-12: 300678189 0/496/434/372
+  2027-1: 300678189 0/496/434/372
+  2027-2: 112472287 0/448/392/336
+  2027-3: 300678189 0/496/434/372
+  2027-4: 655377427 0/480/420/360
+  2027-5: 300678189 0/496/434/372
+  2027-6: 655377427 0/480/420/360
+  2027-7: 300678189 0/496/434/372
+  2027-8: 300678189 0/496/434/372
+  2027-9: 655377427 0/480/420/360
+  2027-10: 300678189 0/496/434/372
+  2027-11: 655377427 0/480/420/360
+  2027-12: 300678189 0/496/434/372
+  2028-1: 300678189 0/496/434/372
+  2028-2: 795421433 0/464/406/348
+au_endeavour_tou: Endeavour Energy network time of use (N71) | Endeavour Energy | 10:00–14:00 | weekend false | holidays au_nsw | proposal false | bands offPeak,mid,peak | - | -
+  2026-11: 1022892515 0/240/852/168
+  2026-12: 416995321 0/248/878/176
+  2027-1: 167823377 0/248/902/152
+  2027-2: 816864431 0/224/792/160
+  2027-3: 516725761 0/248/886/168
+  2027-4: 475794915 0/240/852/168
+  2027-5: 438553601 0/248/886/168
+  2027-6: 468868579 0/240/852/168
+  2027-7: 113709049 0/248/878/176
+  2027-8: 1064187897 0/248/878/176
+  2027-9: 233391579 0/240/844/176
+  2027-10: 590065673 0/248/894/160
+  2027-11: 574784987 0/240/844/176
+  2027-12: 86989825 0/248/886/168
+  2028-1: 438553601 0/248/886/168
+  2028-2: 759438533 0/232/818/168
+au_essential_tou: Essential Energy network Sun Soaker (BLNRSS2) | Essential Energy | 10:00–15:00, 22:00–07:00 | weekend false | holidays - | proposal false | bands offPeak,peak | - | -
+  2026-11: 153768919 0/660/0/600
+  2026-12: 368189807 0/682/0/620
+  2027-1: 368189807 0/682/0/620
+  2027-2: 1047807143 0/616/0/560
+  2027-3: 368189807 0/682/0/620
+  2027-4: 153768919 0/660/0/600
+  2027-5: 368189807 0/682/0/620
+  2027-6: 153768919 0/660/0/600
+  2027-7: 368189807 0/682/0/620
+  2027-8: 368189807 0/682/0/620
+  2027-9: 153768919 0/660/0/600
+  2027-10: 368189807 0/682/0/620
+  2027-11: 153768919 0/660/0/600
+  2027-12: 368189807 0/682/0/620
+  2028-1: 368189807 0/682/0/620
+  2028-2: 461179455 0/638/0/580
+au_sapn_tou: SA Power Networks time of use | SA Power Networks | 10:00–16:00 | weekend false | holidays - | proposal false | bands offPeak,mid,peak | - | -
+  2026-11: 695575091 0/360/180/720
+  2026-12: 503617085 0/372/186/744
+  2027-1: 503617085 0/372/186/744
+  2027-2: 594317087 0/336/168/672
+  2027-3: 503617085 0/372/186/744
+  2027-4: 695575091 0/360/180/720
+  2027-5: 503617085 0/372/186/744
+  2027-6: 695575091 0/360/180/720
+  2027-7: 503617085 0/372/186/744
+  2027-8: 503617085 0/372/186/744
+  2027-9: 695575091 0/360/180/720
+  2027-10: 503617085 0/372/186/744
+  2027-11: 695575091 0/360/180/720
+  2027-12: 503617085 0/372/186/744
+  2028-1: 503617085 0/372/186/744
+  2028-2: 333608233 0/348/174/696
+au_sapn_electrify: SA Power Networks Electrify | SA Power Networks | 10:00–16:00 | weekend false | holidays - | proposal false | bands offPeak,mid,peak | - | -
+  2026-11: 494011411 0/360/660/240
+  2026-12: 177658925 0/372/682/248
+  2027-1: 177658925 0/372/682/248
+  2027-2: 773042399 0/336/616/224
+  2027-3: 177658925 0/372/682/248
+  2027-4: 494011411 0/360/660/240
+  2027-5: 177658925 0/372/682/248
+  2027-6: 494011411 0/360/660/240
+  2027-7: 177658925 0/372/682/248
+  2027-8: 177658925 0/372/682/248
+  2027-9: 494011411 0/360/660/240
+  2027-10: 177658925 0/372/682/248
+  2027-11: 494011411 0/360/660/240
+  2027-12: 177658925 0/372/682/248
+  2028-1: 177658925 0/372/682/248
+  2028-2: 582077177 0/348/638/232
 dk_net: Nettarif | DataHub | 00:00–06:00 | weekend false | holidays - | proposal false | bands offPeak,mid,peak | - | -
   2026-11: 339888479 0/180/840/240
   2026-12: 623175411 0/186/868/248
@@ -5162,3 +6930,55 @@ us_versant 2026: 1-1 2-16 4-20 5-25 7-4 9-7 10-12 11-11 11-26 12-25
 us_versant 2027: 1-1 2-15 4-19 5-31 7-4 7-5 9-6 10-11 11-11 11-25 12-25
 us_versant 2028: 1-1 2-21 4-17 5-29 7-4 9-4 10-9 11-11 11-23 12-25
 us_versant 2029: 1-1 2-19 4-16 5-28 7-4 9-3 10-8 11-11 11-22 12-25
+us_xcel_mn 2026: 1-1 4-3 5-25 7-4 9-7 11-26 12-25
+us_xcel_mn 2027: 1-1 3-26 5-31 7-4 7-5 9-6 11-25 12-24 12-25 12-31
+us_xcel_mn 2028: 1-1 4-14 5-29 7-4 9-4 11-23 12-25
+us_xcel_mn 2029: 1-1 3-30 5-28 7-4 9-3 11-22 12-25
+us_duke_oh 2026: 1-1 2-16 4-3 5-25 7-4 9-7 10-12 11-11 11-26 12-25
+us_duke_oh 2027: 1-1 2-15 3-26 5-31 7-4 7-5 9-6 10-11 11-11 11-25 12-25
+us_duke_oh 2028: 1-1 2-21 4-14 5-29 7-4 9-4 10-9 11-11 11-23 12-25
+us_duke_oh 2029: 1-1 2-19 3-30 5-28 7-4 9-3 10-8 11-11 11-22 12-25
+us_nh 2026: 1-1 1-19 2-16 5-25 7-4 9-7 10-12 11-11 11-26 12-25
+us_nh 2027: 1-1 1-18 2-15 5-31 7-4 7-5 9-6 10-11 11-11 11-25 12-25
+us_nh 2028: 1-1 1-17 2-21 5-29 7-4 9-4 10-9 11-11 11-23 12-25
+us_nh 2029: 1-1 1-15 2-19 5-28 7-4 9-3 10-8 11-11 11-22 12-25
+us_ma 2026: 1-1 1-19 2-16 4-20 5-25 6-19 7-4 9-7 10-12 11-11 11-26 12-25
+us_ma 2027: 1-1 1-18 2-15 4-19 5-31 6-19 7-4 7-5 9-6 10-11 11-11 11-25 12-25
+us_ma 2028: 1-1 1-17 2-21 4-17 5-29 6-19 7-4 9-4 10-9 11-11 11-23 12-25
+us_ma 2029: 1-1 1-15 2-19 4-16 5-28 6-19 7-4 9-3 10-8 11-11 11-22 12-25
+us_pjm 2026: 1-1 5-25 7-4 9-7 11-26 12-25
+us_pjm 2027: 1-1 5-31 7-4 9-6 11-25 12-25
+us_pjm 2028: 1-1 5-29 7-4 9-4 11-23 12-25
+us_pjm 2029: 1-1 5-28 7-4 9-3 11-22 12-25
+us_cleco 2026: 5-25 7-4 9-7
+us_cleco 2027: 5-31 7-4 9-6
+us_cleco 2028: 5-29 7-4 9-4
+us_cleco 2029: 5-28 7-4 9-3
+us_coweta 2026: 1-1 7-4 9-7 12-25
+us_coweta 2027: 1-1 7-4 9-6 12-25
+us_coweta 2028: 1-1 7-4 9-4 12-25
+us_coweta 2029: 1-1 7-4 9-3 12-25
+us_lpea 2026: 11-26 12-25
+us_lpea 2027: 11-25 12-25
+us_lpea 2028: 11-23 12-25
+us_lpea 2029: 11-22 12-25
+jp_tohoku 2026: 1-1 1-2 1-3 1-4 4-30 5-1 5-2 12-29 12-30 12-31
+jp_tohoku 2027: 1-1 1-2 1-3 1-4 1-11 2-11 2-23 3-21 3-22 4-29 4-30 5-1 5-2 5-3 5-4 5-5 7-19 8-11 9-20 9-23 10-11 11-3 11-23 12-29 12-30 12-31
+jp_tohoku 2028: 1-1 1-2 1-3 1-4 4-30 5-1 5-2 12-29 12-30 12-31
+jp_tohoku 2029: 1-1 1-2 1-3 1-4 4-30 5-1 5-2 12-29 12-30 12-31
+jp_chugoku 2026: 1-1 1-2 1-3 1-4 5-1 5-2 12-30 12-31
+jp_chugoku 2027: 1-1 1-2 1-3 1-4 1-11 2-11 2-23 3-21 3-22 4-29 5-1 5-2 5-3 5-4 5-5 7-19 8-11 9-20 9-23 10-11 11-3 11-23 12-30 12-31
+jp_chugoku 2028: 1-1 1-2 1-3 1-4 5-1 5-2 12-30 12-31
+jp_chugoku 2029: 1-1 1-2 1-3 1-4 5-1 5-2 12-30 12-31
+ch_primeo 2026: 1-1 4-3 4-4 4-6 5-14 5-25 8-1 12-25
+ch_primeo 2027: 1-1 3-26 3-27 3-29 5-6 5-17 8-1 12-25
+ch_primeo 2028: 1-1 4-14 4-15 4-17 5-25 6-5 8-1 12-25
+ch_primeo 2029: 1-1 3-30 3-31 4-2 5-10 5-21 8-1 12-25
+ch_ebl 2026: 1-1 4-3 4-6 5-14 5-25 8-1 12-25 12-26
+ch_ebl 2027: 1-1 3-26 3-29 5-6 5-17 8-1 12-25 12-26
+ch_ebl 2028: 1-1 4-14 4-17 5-25 6-5 8-1 12-25 12-26
+ch_ebl 2029: 1-1 3-30 4-2 5-10 5-21 8-1 12-25 12-26
+au_nsw 2026: 1-1 4-3 4-6 4-25 6-8 10-5 12-25 12-26
+au_nsw 2027: 1-1 1-26 3-26 3-29 4-25 4-26 6-14 10-4 12-25 12-26 12-27 12-28
+au_nsw 2028: 1-1 4-14 4-17 4-25 6-12 10-2 12-25 12-26
+au_nsw 2029: 1-1 3-30 4-2 4-25 6-11 10-1 12-25 12-26

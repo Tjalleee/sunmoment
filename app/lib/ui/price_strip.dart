@@ -199,11 +199,11 @@ class PriceStrip extends StatelessWidget {
                     dear.isEmpty ? S.stroomkaartGeen : S.joinNames(dear)) +
                 switch (hours.where(isNow).firstOrNull?.rank) {
                   PriceRank.cheap =>
-                      ' ${S.veld(S.nuLabel, S.bandDal)}${S.zinPunt}',
+                      '${S.zinTussen}${S.veld(S.nuLabel, S.bandDal)}${S.zinPunt}',
                   PriceRank.normal =>
-                      ' ${S.veld(S.nuLabel, S.bandMidden)}${S.zinPunt}',
+                      '${S.zinTussen}${S.veld(S.nuLabel, S.bandMidden)}${S.zinPunt}',
                   PriceRank.expensive =>
-                      ' ${S.veld(S.nuLabel, S.bandPiek)}${S.zinPunt}',
+                      '${S.zinTussen}${S.veld(S.nuLabel, S.bandPiek)}${S.zinPunt}',
                   _ => '',
                 },
             child: Directionality(
@@ -457,6 +457,10 @@ class _HourTap extends StatefulWidget {
 class _HourTapState extends State<_HourTap> {
   DateTime? _picked;
 
+  /// The hour was picked with a screen reader's own step (swipe up or
+  /// down): it reads the new value itself.
+  bool _stepped = false;
+
   @override
   Widget build(BuildContext context) {
     if (!widget.enabled || widget.hours.isEmpty) return widget.builder(null);
@@ -470,8 +474,10 @@ class _HourTapState extends State<_HourTap> {
     int next(int step) => idx < 0
         ? (nowIdx < 0 ? 0 : nowIdx)
         : (idx + step).clamp(0, n - 1);
-    void go(int step) =>
-        setState(() => _picked = widget.hours[next(step)].startUtc);
+    void go(int step, {bool reader = false}) => setState(() {
+          _picked = widget.hours[next(step)].startUtc;
+          _stepped = reader;
+        });
     return Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
@@ -486,8 +492,8 @@ class _HourTapState extends State<_HourTap> {
                       widget.describe(widget.hours[next(1)], spoken: true),
                   decreasedValue:
                       widget.describe(widget.hours[next(-1)], spoken: true),
-                  onIncrease: () => go(1),
-                  onDecrease: () => go(-1),
+                  onIncrease: () => go(1, reader: true),
+                  onDecrease: () => go(-1, reader: true),
                   // GROUP-AP (round 7): a keyboard or a switch reaches the
                   // strip with Tab and steps through the hours with the
                   // arrow keys (in reading direction: right is later,
@@ -523,7 +529,10 @@ class _HourTapState extends State<_HourTap> {
                         .floor()
                         .clamp(0, n - 1);
                     final at = widget.hours[i].startUtc;
-                    setState(() => _picked = _picked == at ? null : at);
+                    setState(() {
+                      _picked = _picked == at ? null : at;
+                      _stepped = false;
+                    });
                   },
                   child: widget.builder(picked?.startUtc),
                 )))),
@@ -531,7 +540,9 @@ class _HourTapState extends State<_HourTap> {
           padding: const EdgeInsets.only(top: 4),
           child: picked != null
               ? Semantics(
-                  liveRegion: true,
+                  // Not again after a reader's own step: every swipe
+                  // was read twice.
+                  liveRegion: !_stepped,
                   child: Text(widget.describe(picked),
                       key: const ValueKey('stroomkaart_uur'),
                       semanticsLabel: widget.describe(picked, spoken: true),

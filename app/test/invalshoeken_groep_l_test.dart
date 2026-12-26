@@ -193,7 +193,7 @@ void main() {
           to: placeToUtc(DateTime(2026, 11, 7, 14)));
       expect(buildWeekMessage(best)!.title, startsWith('Beste wasdag'));
       expect(buildWeekMessage(best, laundry: false)!.title,
-          'Beste dag deze week: zaterdag');
+          'Beste dag voor je apparaten: zaterdag');
     });
 
     test('the callers ask the settings', () {

@@ -237,8 +237,9 @@ void main() {
       ..evMaxAmps = 40;
     expect(s.country, Country.nl);
     await _settings(t, s);
-    final chip = find.widgetWithText(ChoiceChip, '40\u00A0A');
-    expect(chip, findsOneWidget);
+    // The first of two: the lowest current can be the highest one too (a
+    // charger whose current cannot be changed).
+    final chip = find.widgetWithText(ChoiceChip, '40\u00A0A').first;
     expect(t.widget<ChoiceChip>(chip).selected, isTrue);
   });
 }

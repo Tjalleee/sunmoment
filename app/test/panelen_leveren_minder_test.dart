@@ -6,11 +6,13 @@ import 'package:shared_preferences/shared_preferences.dart';
 import 'package:shared_preferences_platform_interface/in_memory_shared_preferences_async.dart';
 import 'package:shared_preferences_platform_interface/shared_preferences_async_platform_interface.dart';
 import 'package:sunmoment/core/place_clock.dart';
+import 'package:sunmoment/data/countries.dart';
 import 'package:sunmoment/data/settings.dart';
 import 'package:sunmoment/data/yield_log.dart';
 import 'package:sunmoment/l10n/strings.dart';
 import 'package:sunmoment/ui/faq_data.dart';
 import 'package:sunmoment/ui/faq_screen.dart';
+import 'package:sunmoment/ui/faq_search.dart';
 import 'package:sunmoment/ui/today/extras.dart';
 
 /// Eight days of [actual] kWh where 10 were expected.
@@ -63,9 +65,10 @@ void main() {
       expect(faqLinks[answers[2]]?.single.$2,
           'https://energysavingtrust.org.uk/advice/solar-panels/',
           reason: l.name);
+      final entries = faqSearchEntries(l, faqFor(l, country: Country.nl));
       final hits = [
-        for (final (other, a) in list)
-          if (faqMatches([other, ...a].join('\n'), q)) other
+        for (final i in faqSearch(entries, regionWords(l, q)))
+          list[i].$1
       ];
       expect(hits, [q], reason: l.name);
     }

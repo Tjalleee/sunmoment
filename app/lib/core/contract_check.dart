@@ -531,7 +531,9 @@ ExportPreview? exportPreview(
   if (g.whileNetting != null && g.fromYear == null) return null;
   if (!(g.low > 0) || !(p.lessKwhPerYear > 0)) return null;
   final cap = p.exportedKwh * g.low;
-  final amount = min(p.lessKwhPerYear * g.low, cap).floor();
+  // A hair of slack: 100 kWh at 0.29 is 28.999999999999996 as a double.
+  final amount =
+      (min(p.lessKwhPerYear * g.low, cap) + 1e-9).floor();
   if (amount < 1) return null;
   return (amount: amount, currency: g.currency, fromYear: g.fromYear);
 }

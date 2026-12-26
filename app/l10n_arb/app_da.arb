@@ -103,7 +103,7 @@
   "@weekTitel": {
     "x-dart-only": true,
     "x-dart-reason": "call to weekdagLang",
-    "x-dart": "String weekTitel(int weekday) =>\n      'Ugens bedste vaskedag: ${weekdagLang(weekday)}';"
+    "x-dart": "String weekTitel(int weekday) =>\n      'Bedste vaskedag: ${weekdagLang(weekday)}';"
   },
   "weekTekst": "Mest sol omkring {venster}. Stadig usikkert: kig i appen den morgen.",
   "weerdata": "Vejrdata: Deutscher Wetterdienst (DWD), ICON-verdensmodellen, licens CC BY 4.0, lavet om til egne vejrfiler af SunMoment (Bunny.net). På Android nogle gange som reserve via Bright Sky. For en del af stederne også DMI (HARMONIE DINI) og ECMWF (IFS open data), licens CC BY 4.0, og i USA NOAA (HRRR). Omregnet til solstrøm af SunMoment. Typisk solår pr. sted: PVGIS, © Den Europæiske Union.",
@@ -187,11 +187,16 @@
   "besparingKop": "Ca. {amount} om året",
   "besparingModelKort": "Fra 2027, hvis vaskemaskine, opvaskemaskine og tørretumbler kører på egen solstrøm (gennemsnitlig husstand).",
   "besparingModelExtra": "Med en elvandvarmer eller elbil kan det være 40⁠–⁠370 € om året.",
-  "besparingAlgemeenKort": "Vaskemaskine, opvaskemaskine og tørretumbler kan tilsammen flytte ca. 50⁠–⁠220 kWh om året til de solrige timer. En kWh, du selv bruger, er ca. {gap} mere værd end en, du sælger.",
+  "besparingAlgemeenKort": "Vaskemaskine, opvaskemaskine og tørretumbler kan tilsammen flytte ca. {kwh} kWh om året til de solrige timer. En kWh, du selv bruger, er ca. {gap} mere værd end en, du sælger.",
   "besparingAlgemeenExtra": "Med en elvandvarmer eller elbil kan det være meget mere.",
   "wattPerPaneelKort": "Watt pr. panel (står i dit tilbud, fx 430)",
   "codeGekopieerd": "Kode kopieret.",
   "meldingenVolledig": "Beskeder hører til den fulde version.",
+  "widgetVolledig": "Widgetten hører til den fulde version.",
+  "autoBoilerVolledig": "Bil og varmt vand hører til den fulde version.",
+  "beurtenVolledig": "At holde styr på dine gange hører til den fulde version.",
+  "proefEinde": "Prøveperioden slutter: {dag} kl. {tijd}",
+  "proefDaarnaStil": "{einde}. Derefter stopper beskederne.",
   "panelenNaar": "",
   "@panelenNaar": {
     "x-dart-only": true,
@@ -643,7 +648,12 @@
   "gratisVragenKnop": "Kan du ikke betale lige nu? Brug SunMoment gratis.",
   "gratisVragenTitel": "Brug SunMoment gratis",
   "gratisVragenUitleg": "Alle fortjener at bruge deres egen sol eller billige timer klogt, også når der er stramt med pengene i en periode. Hver kWh egen solstrøm, du selv bruger, skal du ikke hente fra elnettet. Derfor kan du også bruge SunMoment gratis. Du får det hele på denne telefon, uden spørgsmål.",
-  "gratisVragenUitleg2": "Går det bedre senere? Så kan du altid købe eller give drikkepenge. Sådan hjælper du også andre, der ikke har råd.",
+  "gratisVragenUitleg2": "",
+  "@gratisVragenUitleg2": {
+    "x-dart-only": true,
+    "x-dart-reason": "$instellingen is not a simple parameter",
+    "x-dart": "String get gratisVragenUitleg2 =>\n      \"Går det bedre senere? Så kan du altid købe eller give drikkepenge ($instellingen → $volledigTitel). Sådan hjælper du også andre, der ikke har råd.\";"
+  },
   "gratisVragenJa": "Brug gratis",
   "gratisGekozen": "Du bruger SunMoment gratis. Dejligt, at du er med.",
   "gratisGekozenKort": "Du bruger SunMoment gratis.",
@@ -655,6 +665,7 @@
   "weerKortKnmi": "Vejr: KNMI",
   "weerKortKnmiDwd": "Vejr: KNMI og den tyske vejrtjeneste (DWD)",
   "knmiBron": "Kilde: KNMI, CC BY 4.0, bearbejdet",
+  "bronBewerkt": "Kilde: {bron}, bearbejdet",
   "weerKortVan": "Vejr: {namen}",
   "dmiBron": "Kilde: DMI, CC BY 4.0, bearbejdet",
   "ecmwfBron": "Denne tjeneste bygger på data og produkter fra European Centre for Medium-Range Weather Forecasts (ECMWF). Kilde: www.ecmwf.int, licens CC BY 4.0, bearbejdet af SunMoment. ECMWF hæfter ikke for fejl eller mangler i dataene, for deres tilgængelighed eller for skader ved brugen af dem.",
@@ -687,6 +698,15 @@
     "x-dart-reason": "parameter isToday (bool)",
     "x-dart": "String nietThuisOpDag(String names, {required bool isToday}) => isToday\n      ? \"$names: i dag er der ingen hjemme i dagtimerne.\"\n      : \"$names: i morgen er der ingen hjemme i dagtimerne.\";"
   },
+  "voorVertrek": "",
+  "@voorVertrek": {
+    "x-dart-only": true,
+    "x-dart-reason": "call to approxPercent",
+    "x-dart": "String voorVertrek(String name, int pct, int later) =>\n      \"$name: tænd lige før du går. Sol: ${approxPercent(pct)} (efter hjemkomst ${approxPercent(later)}). Kun hvis det er sikkert for dette apparat.\";"
+  },
+  "zodraThuis": "{name}: tænd, så snart du kommer hjem. For hver time senere er der mindre sol.",
+  "avondMaaktNietUit": "Når du kommer hjem, er solen næsten væk. Så er det lige meget, hvornår du tænder for noget.",
+  "eerderWegHint": "Går du tidligere hjemmefra? Så lad beskeden komme tidligere.",
   "thuisMetZon": "",
   "@thuisMetZon": {
     "x-dart-only": true,
@@ -760,7 +780,7 @@
   "opnieuwInstellen": "Indstil forfra",
   "plaatsCorsica": "Korsika er ikke med endnu. Der gælder andre regler for strøm, du sender tilbage til nettet, end på det franske fastland.",
   "tariefBandUitleg": "Appen regner din besparelse ud med din pris for de billige timer ovenfor, ikke med denne pris.",
-  "tariefBandLeeg": "Udfyld din pris for de billige og de dyre timer ovenfor. Så regner appen din besparelse ud.",
+  "tariefBandLeeg": "Udfyld din pris for de billige og de dyre timer ovenfor.",
   "tariefUurUitleg": "Hvad du i gennemsnit betaler pr. kWh, med afgifter og moms. Altså ikke kun det, der lægges oven på spotprisen.",
   "gesaldeerdTelt": "",
   "@gesaldeerdTelt": {
@@ -801,7 +821,13 @@
   "deNieuwUitleg": "Så får du måske ingen betaling for strøm, der sendes ud på nettet i timer med en spotpris under nul.",
   "de60Voorstel": "Forslag: 60 % af effekten, {watt}. Nye anlæg uden smartmåler må ofte ikke sende mere ud. Ret det, hvis det er anderledes hos dig.",
   "netUrenTitel": "Billige nettimer (§ 14a, modul 3)",
-  "netUrenUitleg": "Har du hos dit netselskab en tidsvariabel nettarif til din varmepumpe, ladeboks eller hjemmebatteri? Indtast de billige timer fra netselskabets prisblad. De er forskellige fra netselskab til netselskab; appen kender dem ikke selv.",
+  "netUrenUitleg": "Har du hos dit netselskab en tidsvariabel nettarif til din varmepumpe, ladeboks eller hjemmebatteri? Vælg dit netselskab. Står det ikke på listen, så indtast de billige timer fra selskabets prisblad.",
+  "netUrenOpRekening": "På din elregning står det ved »Netzbetreiber«. Det kan være et andet selskab end dit elselskab.",
+  "netUrenZoek": "Søg på navn eller sted",
+  "netUrenOmgeving": "I dit område",
+  "netUrenAlle": "Alle netselskaber",
+  "netUrenVanafDag": "Fra {datum} afhænger din nettarif af tidspunktet. Så planlægger appen i de billigere timer.",
+  "netUrenZelf": "Appen har ikke selskabets timer. Indtast dem selv fra prisbladet.",
   "netUrenToevoegen": "Tilføj timer",
   "netUrenGeen": "Ikke udfyldt",
   "deAdviesEigenApp": "Se i din egen pris-app; er prisen negativ dér, er det bedre ikke at sende strøm ud på nettet.",
@@ -814,7 +840,12 @@
   "boilerBalkonEenPrijs": "Varmt vand: dit altanpanel er for lille til vandvarmeren. Tidspunktet gør ingen forskel for din regning.",
   "boilerBalkonNacht": "Varmt vand: dit altanpanel er for lille til vandvarmeren. Lad det varme op om natten.",
   "uurEenheid": "t.",
-  "ogMeldingSchatting": "Det er et skøn: appen ved ikke, hvor fuldt dit batteri er. Se efter, hvor fuldt det er, og skriv det i appen.",
+  "ogMeldingSchatting": "",
+  "@ogMeldingSchatting": {
+    "x-dart-only": true,
+    "x-dart-reason": "$vandaag is not a simple parameter",
+    "x-dart": "String get ogMeldingSchatting =>\n      \"Det er et skøn: appen ved ikke, hvor fuldt dit batteri er. Se efter, hvor fuldt det er, og skriv det i appen ($vandaag → $ogStandKnop).\";"
+  },
   "ogOverApparaten": "",
   "@ogOverApparaten": {
     "x-dart-only": true,
@@ -831,9 +862,14 @@
     "x-dart": "String get contractHintUur =>\n      \"Står der »spotpris« eller »variabel pris« i din aftale, eller viser dit elselskabs app en pris pr. time eller pr. kvarter? Så vælg »$contractUur«.\";"
   },
   "contractUurWel": "Appen henter hver dag timepriserne for dit område og siger, hvornår dine apparater kører billigst.",
-  "telefoonKlokFout": "Uret på din telefon går forkert. Sæt tiden til automatisk, så passer tiderne i appen.",
+  "telefoonKlokFout": "Uret på din telefon går forkert. Sæt tiden til automatisk i telefonens indstillinger, så passer tiderne i appen.",
   "meldingAvondGemist": "Din aftenbesked er udeblevet {n, plural, one{én gang} other{{n} gange}} i de seneste dage. Ofte stopper telefonen appen for at spare på batteriet.",
-  "ogWaarschuwAlsMeldingenAan": "Virker, når beskeder er slået til.",
+  "ogWaarschuwAlsMeldingenAan": "",
+  "@ogWaarschuwAlsMeldingenAan": {
+    "x-dart-only": true,
+    "x-dart-reason": "$grpMeldingenThuis is not a simple parameter",
+    "x-dart": "String get ogWaarschuwAlsMeldingenAan =>\n      'Virker, når beskeder er slået til ($grpMeldingenThuis).';"
+  },
   "tijdNaKlokwissel": "{tijd} (maskinens ur ikke stillet om endnu? Så {oud})",
   "infoOver": "Forklaring: {onderwerp}",
   "jaarOpbrengstAnderePlek": "Tallet hører til dit tidligere bosted og tæller ikke med her. Ved du senere, hvad dine paneler producerede her på et år? Så skriv det.",
@@ -932,7 +968,7 @@
   "@weekTitelApparaten": {
     "x-dart-only": true,
     "x-dart-reason": "call to weekdagLang",
-    "x-dart": "String weekTitelApparaten(int weekday) =>\n      'Ugens bedste dag: ${weekdagLang(weekday)}';"
+    "x-dart": "String weekTitelApparaten(int weekday) =>\n      'Bedste dag til dine apparater: ${weekdagLang(weekday)}';"
   },
   "bewarenMislukt": "Det lykkedes ikke at gemme. Er din telefon fuld? Frigør lidt plads, og prøv igen.",
   "tijdVanTot": "fra {van} til {tot}",
@@ -1054,6 +1090,10 @@
   "koppelStapSparky": "Den lokale API er slået til fra firmware 95 (Flint: 105). Du kan tjekke det i Chargee-appen: Profile → My House → Local API. Appen læser kun en måler uden kryptering, som i Nederlandene og Belgien.",
   "koppelStapSmartGateways": "Forbind gatewayen til dit wifi, som vejledningen fra Smart Gateways siger. Skriv gatewayens IP-adresse her; du finder den i din router. Appen læser port 82.",
   "koppelStapEcoTracker": "Skriv din EcoTrackers IP-adresse her; du finder den i din router. Ingen forbindelse? Tjek i everHome-appen, om Lokaler HTTP-Server er slået til.",
+  "aqKoppelStapAdres": "Skriv enhedens IP-adresse her; du finder den i din router. Appen læser kun.",
+  "aqKoppelStapGoEController": "Slå den lokale HTTP-API v2 til for din Controller i go-e-appen. Skriv Controllerens IP-adresse her. Appen læser kun elnettet og solcellerne.",
+  "aqKoppelStapSmartEvse": "Skriv din SmartEVSE's IP-adresse. Appen læser den måler, der hedder EV METER i menuen; står den på Disabled, er der ingen effekt at læse.",
+  "aqKoppelMenu": "I producentens menu: {pad}. På et andet sprog kan det hedde noget andet.",
   "koppelStapEvcc": "Skriv IP-adressen på den enhed, som evcc kører på, her; du finder den i din router. Appen læser dit hjemmebatteri, dine paneler og hvad din ladeboks lader nu fra evcc, port 7070. Den styrer intet. Har evcc en netmåler, læser appen også, hvad den måler.",
   "koppelStapIammeter": "Forbind din IAMMETER med dit wifi. Skriv dens IP-adresse her; du finder den i din router. Appen læser kun effekten, uden IAMMETERs cloud.",
   "koppelStapIotawatt": "Kald serien for din nettilslutning Grid og den for dine paneler Solar i IoTaWatt. Slå »Allow negative values« til for Grid, så appen ser, når du leverer til nettet. Er der en adgangskode på din IoTaWatt? Så kan appen ikke læse den lige nu. Behold adgangskoden.",
@@ -1088,9 +1128,23 @@
   "uitnodigingBericht": "",
   "@uitnodigingBericht": {
     "x-dart-only": true,
-    "x-dart-reason": "$uitnodigingGeldig is not a simple parameter",
-    "x-dart": "String uitnodigingBericht(String code) =>\n      '$uitnodigingGeldig ${huisBericht(code)}';",
+    "x-dart-reason": "parameter appSite (String?)",
+    "x-dart": "String uitnodigingBericht(String code, {String? appSite}) => [\n        '$uitnodigingGeldig ${huisBericht('')}'.trimRight(),\n        appSite == null\n            ? uitnodigingNieuweApp\n            : '$uitnodigingNieuweApp\\n$appSite',\n        code,\n      ].join('\\n\\n');",
     "x-inherited": true
+  },
+  "uitnodigingNieuweApp": "",
+  "@uitnodigingNieuweApp": {
+    "x-dart-only": true,
+    "x-dart-reason": "$alElders is not a simple parameter",
+    "x-dart": "String get uitnodigingNieuweApp =>\n      \"Har du ikke SunMoment på din telefon endnu? Installer appen, tryk på »$alElders« på den første skærm, og indsæt koden.\";"
+  },
+  "uitnodigingEerstApp": "Har den anden telefon ikke SunMoment endnu? Installer først appen dér. Koden virker kun i 10 minutter.",
+  "huisUitlegPrijs": "Forbind telefonerne i dit hjem. Så kan du se, hvad andre allerede har startet. Alt er krypteret; vi kan ikke læse det.",
+  "huisAlleenZonPrijs": "",
+  "@huisAlleenZonPrijs": {
+    "x-dart-only": true,
+    "x-dart-reason": "$alGedaan is not a simple parameter",
+    "x-dart": "String get huisAlleenZonPrijs =>\n      \"Resten af husstanden kan se, hvad du startede i dag eller i går og hvornår, også »$alGedaan«. Det, du sparer, tæller kun på din egen telefon. »$vandaagNiet« er kun din.\";"
   },
   "koppelShellyKanalen": "Læg alle kanaler sammen",
   "koppelShellyKanalenHulp": "Din Shelly har flere kanaler. Måler de tilsammen hele huset? Slå det til. Måler en kanal kun solpanelerne eller ét apparat? Lad det være slået fra.",
@@ -1138,7 +1192,12 @@
   "liveMinderZon": "Dine paneler giver lige nu mindre end ventet.",
   "liveOmvormerStoring": "Din inverter melder en fejl. Se i dens egen app, eller ring til din installatør.",
   "batterijCheckVraag": "Hvad ville et hjemmebatteri gøre?",
-  "batterijCheckUitkomst": "Med et batteri på {size} kWh: omkring {low}–{high} kWh om dagen fra batteriet til dit hjem de næste {n} dage.",
+  "batterijCheckUitkomst": "",
+  "@batterijCheckUitkomst": {
+    "x-dart-only": true,
+    "x-dart-reason": "call to oneOrRange",
+    "x-dart": "String batterijCheckUitkomst(String size, String low, String high, int n) =>\n      \"Med et batteri på $size\\u00A0kWh: omkring ${oneOrRange(low, high)}\\u00A0kWh om dagen fra batteriet til dit hjem de næste $n dage.\";"
+  },
   "batterijCheckGeen": "De næste dage er der for lidt sol til overs til at lade et batteri.",
   "batterijCheckUitleg": "Et skøn ud fra vejrudsigten og det forbrug, appen regner med (90 % brugbart, 89 % virkningsgrad). Ikke et købsråd og intet om tilbagebetalingstid.",
   "autoKmKnop": "Ud fra kilometer",
@@ -1369,10 +1428,10 @@
   "amKoppelWachtwoordGevraagd": "Denne enhed beder om en adgangskode. Appen logger ikke ind, så den kan ikke læse den lige nu.",
   "amKoppelWachtwoordInvullen": "Denne enhed beder om en adgangskode eller et token. Udfyld det nedenfor, og tryk på Test igen.",
   "amKoppelBezet": "Enheden svarer, men andre apps læser den lige nu. Prøv igen om et minut.",
-  "amKoppelMeterPin": "Din WattWächter får endnu ingen effekt fra din måler. Sidder den på målerens optiske port? Giver den stadig intet, så lås først din målers PIN op.",
+  "amKoppelMeterPin": "Din WattWächter får endnu ingen effektmåling fra din måler. Sidder den på målerens optiske port? Giver den stadig intet, så lås først din målers PIN op.",
   "amKoppelEsphomeNamen": "Din ESPHome-læser har ingen sensorer med navnene »Power Consumed« og »Power Produced«. Appen læser kun de navne, som SlimmeLezer har dem.",
   "amKoppelLocalNaam": "Virker navnet ikke? Så skriv IP-adressen; du finder den i din router.",
-  "amKoppelShellyGeenEm": "Denne Shelly har ingen energimåler, som appen læser. Appen læser en Shelly Pro 3EM, Pro EM eller EM Gen3.",
+  "amKoppelShellyGeenEm": "Denne Shelly har ingen energimåler, som appen læser. Appen læser en Shelly EM, 3EM, Pro 3EM, Pro EM eller EM Gen3.",
   "amKoppelGeenMeterData": "Enheden svarer, men får ingen data fra din måler lige nu. Sidder den rigtigt på målerens port? Prøv igen om et minut.",
   "amKoppelHaGeenSensoren": "Home Assistant svarer, men dit energidashboard kender endnu ikke nettet, panelerne eller batteriet. Sæt dem op der, og tryk på Test igen.",
   "amKoppelTasmotaPad": "Appen kan ikke finde den værdi i din Tasmota-enhed. Den giver: {paden}. Skriv en af dem under Måleværdi.",
@@ -1394,7 +1453,7 @@
   "hcOntkoppelVraag": "Nøglen til Home Connect fjernes fra denne telefon. Dine maskiner mærker intet. Den tilladelse, du gav, gælder hos Home Connect, indtil du trækker den tilbage der.",
   "hcKlaarOm": "Færdig kl. {tijd} (ifølge din maskine)",
   "hcStartOm": "Starter kl. {tijd} (ifølge din maskine)",
-  "hcNaAdvies": "Det er {duur} efter rådet.",
+  "hcNaAdvies": "Det er {duur} senere end anbefalet.",
   "hcVoorAdvies": "Det er {duur} før rådet.",
   "hcZoalsAdvies": "Det er præcis rådet.",
   "hcGeenEindtijd": "Din maskine har ingen sluttid endnu.",
@@ -1553,6 +1612,9 @@
   },
   "proefEenRegel": "{dagen} dage gratis, derefter betaler du én gang, hvis du vil.",
   "kiesEerstPlaats": "Vælg først din by.",
+  "kiesPlaatsUitLijst": "Tryk på din by på listen.",
+  "zonVoorbijVandaag": "Solen er forbi for i dag.",
+  "zonnigsteUrenVoorbij": "Dagens mest solrige timer er forbi.",
   "nogGratis": "{days, plural, one{{days} dag gratis tilbage} other{{days} dage gratis tilbage}}",
   "weerKort": "Vejr: den tyske vejrtjeneste (DWD)",
   "prijsRedenMinstDuur": "Det billigste tidspunkt, der passer.",
@@ -1655,7 +1717,12 @@
   "maandBlokken": "Her afhænger din pris af, hvor meget strøm du bruger om måneden, ikke af tidspunktet.",
   "terugleverenLevertNiets": "Her får du intet for den strøm, du sender ud på nettet. Hver kWh, du selv bruger, sparer den fulde strømpris.",
   "terugleverenMinder": "Her får du mindre for den strøm, du sælger, end strøm fra nettet koster. Det betaler sig altså at bruge den selv.",
-  "terugkoopEigen": "Her står betalingen for strøm, du sender ud på nettet, i din egen aftale med dit elselskab. Indtast den ved dine priser, så viser appen, hvad det giver at bruge strømmen selv.",
+  "terugkoopEigen": "",
+  "@terugkoopEigen": {
+    "x-dart-only": true,
+    "x-dart-reason": "$instellingen is not a simple parameter",
+    "x-dart": "String get terugkoopEigen =>\n      \"Her står betalingen for strøm, du sender ud på nettet, i din egen aftale med dit elselskab. Indtast den ved dine priser ($instellingen → $stroomEnPrijs), så viser appen, hvad det giver at bruge strømmen selv.\";"
+  },
   "regelPiekNetbedrijf": "En del af din nettarif afhænger af, hvor meget strøm du bruger på én gang. Dit netselskab bestemmer, hvordan det måles. Mange store apparater på én gang gør den som regel dyrere.",
   "regelPiekBlokken": "En del af din nettarif afhænger af din aftalte effekt pr. tidsblok. Den er gennemsnittet af dine fem højeste kvarterer pr. tidsblok, målt fra oktober til september. Går du over, betaler du ekstra for overskridelsen. Mange store apparater på én gang gør den dyrere. Du kan bede dit netselskab om at ændre den aftalte effekt.",
   "piekNotitieAlgemeen": "Efter hinanden, ikke på én gang: så holder du dit højeste forbrug lavt og dermed en del af din nettarif.",
@@ -1812,6 +1879,14 @@
     "x-dart-reason": "parameter from (String?), to (String?)",
     "x-dart": "String autoRest(String kwh, {String? from, String? to}) =>\n      from == null || to == null ? \"Resten (${approxKwh(kwh)}) kommer fra nettet.\" : \"Resten (${approxKwh(kwh)}): fra kl. $from til $to.\";"
   },
+  "autoOp1FaseMeer": "På 1 fase kommer der mere fra dit tag.",
+  "autoWeinigZon": "",
+  "@autoWeinigZon": {
+    "x-dart-only": true,
+    "x-dart-reason": "parameter today (bool)",
+    "x-dart": "String autoWeinigZon(String from, String to, {required bool today}) =>\n      \"Bil: der er kun lidt sol til overs ${today ? 'i dag' : 'i morgen'}. Skal du oplade alligevel? Der er mest sol fra kl. $from til $to.\";"
+  },
+  "ampMinUitleg": "Kan ladestrømmen ikke sættes lavere? Vælg så den samme som ovenfor.",
   "autoDeelsNet": "En del kommer fra nettet.",
   "autoZelf": "Ja, min ladeboks klarer det selv",
   "warmtepompProgramma": "Varmt vand: sæt varmepumpens varmtvandsprogram til kl. {from}⁠–⁠{to}.",
@@ -2041,8 +2116,8 @@
   "tipEigenDroger": "",
   "@tipEigenDroger": {
     "x-dart-only": true,
-    "x-dart-reason": "$grpApparaten is not a simple parameter",
-    "x-dart": "String get tipEigenDroger =>\n      \"Regnet med din tørretumbler (se $grpApparaten).\";"
+    "x-dart-reason": "$instellingen is not a simple parameter",
+    "x-dart": "String get tipEigenDroger =>\n      \"Regnet med din tørretumbler (se $instellingen → $grpApparaten).\";"
   },
   "uurGeenZon": "Med solceller planlægger appen efter din egen sol: i solrige timer er din egen strøm billigst. På grå dage kan du se i dit elselskabs app.",
   "uurGeenLeverancier": "Se de billige timer i dit elselskabs app.",
@@ -2122,7 +2197,12 @@
   },
   "meldingOplossen": "Løs det",
   "batterijVooraf": "Din telefon begrænser denne apps batteriforbrug. En besked kan så komme for sent eller slet ikke. Sæt appens batteriforbrug til »Ubegrænset«.",
-  "proefLaterStarten": "Du kan også starte prøveperioden senere, når solen er tilbage. Indtil da er dagens mest solrige tidspunkt stadig gratis.",
+  "proefLaterStarten": "",
+  "@proefLaterStarten": {
+    "x-dart-only": true,
+    "x-dart-reason": "parameter zon (bool)",
+    "x-dart": "String proefLaterStarten({required bool zon}) =>\n      \"Du kan også starte prøveperioden senere, når solen er tilbage.${zon ? ' Indtil da er dagens mest solrige tidspunkt stadig gratis.' : ''}\";"
+  },
   "proefNietsGemeten": "I din prøveperiode på {dagen} dage er der endnu ikke talt en kørsel eller et tip: der har kun været lidt sol.",
   "proefNietsGeteld": "I din prøveperiode på {dagen} dage er der endnu ikke talt en kørsel eller et tip.",
   "thuisWisselt": "Skifter fra dag til dag",
@@ -2134,6 +2214,11 @@
     "x-dart": "String get thuisWisseltMeer =>\n      \"Et særskilt tidspunkt for hver dag vælger du under $instellingen → $grpMeldingenThuis → $grpThuisWeg.\";"
   },
   "hintNacht": "Helst ikke om natten?",
+  "nieuwTijden": "Appen vælger nu dine starttider mere præcist. De kan derfor være anderledes, end du er vant til.",
+  "nieuwOverdagWeg": "Ingen hjemme om dagen? Appen siger nu, hvad du bedst gør, før du går, og når du kommer hjem.",
+  "nieuwAutoZon": "Din bil får nu oftere en ladetid på din egen sol.",
+  "nieuwLangApparaat": "En poolpumpe eller et andet apparat, der kører i timevis, får nu de mest solrige timer.",
+  "nieuwTimerStap": "Går din timer i trin på 2 eller 3 timer? Det kan du nu angive ved dine apparater. Så passer rådet til din timer.",
   "nieuwKoppelenZon": "Nyt: forbind din måler, inverter eller dit hjemmebatteri, som regel på dit eget wifi. Så viser appen, hvad dine paneler faktisk giver lige nu, og hvad der er tilovers.",
   "nieuwKoppelenAccu": "Nyt: forbind din inverter eller dit batteri, som regel på dit eget wifi. Så viser appen, hvor fuldt dit batteri faktisk er lige nu, og hvad dine paneler giver.",
   "nieuwKoppelenMeter": "Nyt: forbind din smarte måler på dit eget wifi. Så viser appen, hvad dit hjem tager fra nettet lige nu. Kun læsning, kun hjemme.",
@@ -2239,7 +2324,7 @@
     "x-dart": "String eersteWeekBedrag(String kop) =>\n      '$kop kan det give. Hvad det giver hos dig, ser du efter et par uger under $overzichtTitel.';"
   },
   "proefBegonnenTitel": "Din prøveperiode er begyndt",
-  "proefBegonnenTekst": "Appen kan nu virkelig hjælpe dig. Derfor løber din gratis prøveperiode på {dagen} dage fra i dag. Ville du bare prøve appen? Sæt dine indstillinger tilbage inden for {proberen, plural, one{{proberen} dag} other{{proberen} dage}}, så tæller denne prøveperiode ikke. Det kan du kun gøre én gang.",
+  "proefBegonnenTekst": "Appen kan nu virkelig hjælpe dig. Derfor løber din gratis prøveperiode på {dagen} dage fra i dag. Ville du bare prøve appen? Sæt dine indstillinger ({pad}) tilbage inden for {proberen, plural, one{{proberen} dag} other{{proberen} dage}}, så tæller denne prøveperiode ikke. Det kan du kun gøre én gang.",
   "avondNachtStil": "Ingen planlægning mellem {van} og {tot} er slået til. Derfor kommer denne besked ikke: appen planlægger så intet om natten.",
   "avondNachtBuitenStil": "Ingen planlægning mellem {van} og {tot} er slået til. Denne besked kommer kun for en billig nat uden for de timer.",
   "stilleUrenAuto": "Gælder ikke for bilen: den lader lydløst.",
@@ -2273,7 +2358,12 @@
   "huisNaamNieuw": "Navn på det nye hus",
   "huisNaamThuis": "Hjemme",
   "huisNaamVakantie": "Sommerhus",
-  "huisNieuwStart": "Det nye hus starter med de samme indstillinger, uden log. Vælg derefter husets sted og paneler i Indstillinger.",
+  "huisNieuwStart": "",
+  "@huisNieuwStart": {
+    "x-dart-only": true,
+    "x-dart-reason": "$grpPlaatsPanelen is not a simple parameter",
+    "x-dart": "String get huisNieuwStart =>\n      \"Det nye hus starter med de samme indstillinger, uden log. Vælg derefter husets sted og paneler i Indstillinger ($grpPlaatsPanelen).\";"
+  },
   "huisWisselMislukt": "Skiftet lykkedes ikke. Du bliver i {name}. Prøv igen senere.",
   "huisWisselVraag": "Skift til {name}? Appen starter forfra med husets indstillinger og log.",
   "huisWisselen": "Skift",
@@ -2333,7 +2423,7 @@
   },
   "voorproefStaffels": "Nogle elselskaber opkræver gebyret for salg af strøm i trin: Over et vist antal kWh betaler du et højere beløb. Dit eget elselskab kan fortælle dig, hvordan det er for dig.",
   "balkonTitel": "Hvad giver {watt} W på min altan?",
-  "balkonUitleg": "Kun en prøve: dine indstillinger ændres ikke. Appen regner med almindelige solpaneler på 430 Wp hver. Vælg herunder, hvor stærkt dit anlæg er.",
+  "balkonUitleg": "Kun en prøve: dine indstillinger ændres ikke. Appen regner med almindelige solpaneler på 430 Wp hver. Vælg herunder, hvor stærkt dit sæt er.",
   "balkonRechtop": "Lodret (på altanrækværket)",
   "balkonSchuin": "Skråt (på jorden eller et fladt tag)",
   "balkonJaar": "",
@@ -2704,7 +2794,7 @@
   "@winterTekst": {
     "x-dart-only": true,
     "x-dart-reason": "parameter balkon (bool)",
-    "x-dart": "String winterTekst(int maand, {bool balkon = false}) => balkon\n      ? 'Dit altansolcelleanlæg får lidt sol indtil omkring ${maandNaam(maand)}. På en solrig dag ser du stadig det bedste tidspunkt her.'\n      : 'Dit tag får lidt sol indtil omkring ${maandNaam(maand)}. På en solrig dag ser du stadig det bedste tidspunkt her.';"
+    "x-dart": "String winterTekst(int maand, {bool balkon = false}) => balkon\n      ? 'Dit altansolcelleanlæg får lidt sol indtil omkring ${maandNaam(maand)}. På en solrig dag ser du stadig det bedste tidspunkt her.'\n      : 'Dine paneler får lidt sol indtil omkring ${maandNaam(maand)}. På en solrig dag ser du stadig det bedste tidspunkt her.';"
   },
   "netTip": "Godt for elnettet: brug så lidt strøm som muligt mellem {van} og {tot}. Lys, tv og bærbar er ikke noget problem.",
   "netTipBron": "Kilde: den nederlandske regering (Rijksoverheid)",
@@ -2736,7 +2826,7 @@
   "onlineStuurtZone": "Sendt: din priszone og datoen",
   "onlineStuurtNetbedrijf": "Sendt: dit netselskab",
   "onlineStuurtNiets": "Sendt: intet om dig",
-  "onlineStuurtHuis": "Sendt: din husstands og denne telefons nummer og et kontroltal. Resten er krypteret.",
+  "onlineStuurtHuis": "Sendt: en tilfældig kode for din husstand og for denne telefon (ikke dit telefonnummer) og et kontroltal. Resten er krypteret.",
   "onlineGelukt": "Lykkedes",
   "onlineNietNieuw": "Lykkedes, intet nyt",
   "onlineMislukt": "Mislykkedes",
@@ -2762,7 +2852,7 @@
     "x-dart-reason": "call to approxKwh",
     "x-dart": "String waaromGewoon(String kwh, int pct, String van, String tot) =>\n      'På et almindeligt tidspunkt (start mellem $van og $tot) er det ${approxKwh(kwh)} i gennemsnit (${approxPercent(pct)}).';"
   },
-  "regelBesteStart": "Appen prøver hver halve time og vælger den start, hvor solen dækker kørslerne bedst.",
+  "regelBesteStart": "Appen sammenligner starttider med en halv times mellemrum og vælger den start, hvor solen dækker kørslerne bedst.",
   "regelNaWas": "Tørretumbleren starter først, når vaskemaskinen er færdig.",
   "regelNaVenster": "",
   "@regelNaVenster": {
@@ -2856,6 +2946,7 @@
   "beveiligingMail": "Sikkerhedsproblem? Skriv til os.",
   "meldingAanzetten": "Slå til",
   "urenOntbreken": "Vælg, hvilke timer der er billigere. Indtil da regner appen med én pris.",
+  "urenVerlopen": "Appen er ikke sikker på, at dine timer ({naam}) stadig passer. Opdater appen, eller indtast selv dine billige timer. Indtil da regner appen med én pris.",
   "urenKiezen": "Vælg dine billige timer",
   "uurprijzenNogNiet": "Timepriserne for denne dag er her ikke endnu. Priserne for i morgen kommer som regel i løbet af eftermiddagen eller aftenen.",
   "dektMetZon": "",
@@ -3084,6 +3175,7 @@
   "bandLaag": "Gratis eller meget billigt",
   "bandDal": "Billige timer",
   "bandMidden": "Almindelige timer",
+  "waaromDeelsGoedkoop": "En del af programmet kører i de billige timer ({tijd}).",
   "bandPiek": "Dyre timer",
   "bandNaam": "",
   "@bandNaam": {
@@ -3148,7 +3240,7 @@
   "@meldingDag": {
     "x-dart-only": true,
     "x-dart-reason": "parameter n (DayNote)",
-    "x-dart": "String meldingDag(DayNote n, String tijd) => switch (n) {\n        DayNote.planned => 'Besked planlagt kl. $tijd.',\n        DayNote.sent => 'Besked sendt kl. $tijd.',\n        DayNote.heldBack => 'Beskeden fra kl. $tijd er ikke kommet endnu: Android holder den tilbage.',\n        DayNote.off => 'Ingen besked: morgenbeskeden er slået fra.',\n        DayNote.quiet => 'Ingen besked: beskeder er på pause.',\n        DayNote.noForecast => 'Ingen besked: der var ingen vejrudsigt endnu.',\n        DayNote.trialOver => 'Ingen besked: prøveperioden er slut.',\n        DayNote.trialNotStarted => 'Ingen besked: prøveperioden er ikke startet endnu.',\n        DayNote.otherZone => 'Ingen besked: din telefon var i en anden tidszone.',\n        DayNote.noGoodMoment => 'Ingen besked: intet godt tidspunkt med sol.',\n        DayNote.rhythm => 'Ingen besked: ikke en af dine mest solrige dage.',\n        // u2msg (D70): the steady sun, not the rhythm.\n        DayNote.steady => 'Ingen besked: samme sol som dagene før, der allerede fik en.',\n        DayNote.notRun => 'Ingen besked: appen fik ikke mulighed for at planlægge.',\n      };"
+    "x-dart": "String meldingDag(DayNote n, String tijd) => switch (n) {\n        DayNote.planned => 'Besked planlagt kl. $tijd.',\n        DayNote.sent => 'Besked sendt kl. $tijd.',\n        DayNote.heldBack => 'Beskeden fra kl. $tijd er ikke kommet endnu: Android holder den tilbage.',\n        DayNote.off => 'Ingen besked: morgenbeskeden er slået fra.',\n        DayNote.quiet => 'Ingen besked: beskeder er på pause.',\n        DayNote.noForecast => 'Ingen besked: der var ingen vejrudsigt endnu.',\n        DayNote.trialOver => 'Ingen besked: prøveperioden er slut.',\n        DayNote.trialNotStarted => 'Ingen besked: prøveperioden er ikke startet endnu.',\n        DayNote.otherZone => 'Ingen besked: din telefon var i en anden tidszone.',\n        DayNote.noGoodMoment => 'Ingen besked: intet godt tidspunkt med sol.',\n        DayNote.rhythm => 'Ingen besked: ikke en af dine mest solrige dage.',\n        // u2msg (D70): the steady sun, not the rhythm.\n        DayNote.steady => 'Ingen besked: samme sol som dagene før, hvor du allerede fik en.',\n        DayNote.notRun => 'Ingen besked: appen fik ikke mulighed for at planlægge.',\n      };"
   },
   "meldingPerDag": "Pr. dag",
   "checkAllesGoed": "På denne telefon er alt klar til beskeden.",
@@ -3265,6 +3357,7 @@
     "x-dart": "String ogPastNiet(String names, {required bool isToday}) =>\n      isToday ? 'Ikke plads i batteriet i dag: $names.' : 'Ikke plads i batteriet i morgen: $names.';"
   },
   "ogTeZwaar": "For kraftig til din inverter: {names}.",
+  "ogKoudeWas": "En kold vask varmer ikke vandet op og bruger meget mindre strøm.",
   "ogMeldingTitel": "Det bliver stramt i morgen",
   "ogMeldingTekst": "",
   "@ogMeldingTekst": {
@@ -3579,7 +3672,7 @@
   "opbrengstVraag": "Hvor mange kWh viste appen til din inverter for i går?",
   "opbrengstVeld": "Gårsdagens produktion",
   "waakhondUitlegTitel": "Hvad gør produktionsvagten?",
-  "waakhondUitleg": "Hver dag regner appen ud, hvor meget strøm dine paneler burde producere.\n\nSkriv af og til ind, hvad appen til din inverter viser. Så sammenligner produktionsvagten de to tal. Kun dage med nok sol tæller.\n\nNår du har skrevet mindst 5 af den slags dage ind, sætter produktionsvagten gennemsnittet af dine indtastede dage fra de sidste 4 måneder op mod det forventede. Du ser resultatet her på skærmen I dag. Er det tydeligt for lavt, kan noget være galt: en inverter, der falder ud igen og igen, et defekt panel, snavs eller ny skygge.\n\nDet, du skriver ind, bruger appen også til at justere prognosen. De seneste dage tæller mest.\n\nSkriver du intet ind, gør produktionsvagten ingenting.",
+  "waakhondUitleg": "Hver dag regner appen ud, hvor meget strøm dine paneler burde producere.\n\nSkriv af og til ind, hvad appen til din inverter viser. Så sammenligner produktionsvagten de to tal. Kun dage med nok sol tæller.\n\nNår du har skrevet mindst 5 af den slags dage ind, sætter produktionsvagten gennemsnittet af de seneste dage, du har skrevet ind (højst 20), op mod det forventede. Du ser resultatet her på skærmen I dag. Er det tydeligt for lavt, kan noget være galt: en inverter, der falder ud igen og igen, et defekt panel, snavs eller ny skygge.\n\nDet, du skriver ind, bruger appen også til at justere prognosen. De seneste dage tæller mest.\n\nSkriver du intet ind, gør produktionsvagten ingenting.",
   "begrepen": "Forstået",
   "opslaan": "Gem",
   "annuleren": "Annuller",
@@ -3628,6 +3721,7 @@
   "widgetPinKnop": "Tilføj widget",
   "nietNu": "Ikke nu",
   "feedbackTitel": "Feedback og hjælp",
+  "feedbackRij": "Send os en besked",
   "feedbackUitleg": "Er der noget galt, eller har du en idé? Din besked sendes via din egen mail- eller beskedapp. Skriv gerne på dansk.",
   "feedbackNaar": "Vores e-mailadresse: {email}",
   "feedbackSoort": "",
@@ -3750,8 +3844,8 @@
   },
   "timerStapVraag": "Hvilke trin går din timer i?",
   "timerStapHint": "Først halve timer og senere hele? Vælg så »{uur}«.",
-  "timerMerkStapEerstHalf": "Over {grens} går denne maskine i hele timer. Vælg »{uur}« ved trinene.",
-  "timerMerkStapVan": "Denne maskine går i trin på {uren}.",
+  "timerMerkStapEerstHalf": "Over {grens} går timeren på denne maskine i hele timer. Vælg »{uur}« ved trinene.",
+  "timerMerkStapVan": "Timeren på denne maskine går i trin på {uren}.",
   "timerMerkMaxVerschilt": "Hvor langt frem den går, afhænger af modellen.",
   "timerLetOpKop": "Gør maskinen noget andet?",
   "timerLetOpStart": "Tæller den ikke ned? Se efter, om døren er lukket helt, og om du har trykket på start.",
@@ -3779,6 +3873,12 @@
   "timerMerkGeenSchakelaar": "Sæt ikke et tænd/sluk-ur eller en anden kontakt mellem stikkontakten og maskinen. Det forbyder vejledningen.",
   "timerMerkTeKort": "Er tiden kortere end programmet? Så starter den med det samme.",
   "timerMerkVenster": "Du vælger et starttidspunkt og et sluttidspunkt på uret. Tag dem fra appen.",
+  "timerStapZelfAan": "{naam}: passer ikke ind i soltimerne med timertrin på {stap}. Du kan selv tænde kl. {tijd}.",
+  "timerMerkVensterStart": "Du vælger kun et starttidspunkt på uret. Tag det fra appen.",
+  "timerMerkVensterUren": "Du vælger et starttidspunkt på uret og derefter et antal timer. Tæl timerne fra start til slut i appen.",
+  "timerMerkStopKnop": "Vil du annullere? Tryk på timerknappen en gang til.",
+  "timerMerkSlotOpen": "Er ladeboksen låst? Så starter opladningen ikke. Lås den op først.",
+  "timerMerkLaadklep": "Sæt kablet i, og lås bilen. Tryk så inden for et minut på knappen i ladeklappen. Først da venter bilen.",
   "timerLetOpSchakelklok": "Slut ikke en vaskemaskine, tørretumbler eller opvaskemaskine til et tænd/sluk-ur eller et smart stik. Mange producenter forbyder det. Brug timeren på selve maskinen.",
   "timerMerkFout": "Har du {modellen}, lavet fra august til november 2024? Så kan en fejl få den til at starte med det samme. Producenten reparerer det gratis.",
   "timerMerkStap10": "Denne maskine indstilles i trin på ti minutter.",
@@ -3836,8 +3936,20 @@
     "x-dart": "String get backupTerugzetten =>\n      'Vil du gendanne? Tryk på »$verhuisOpenen«, og vælg den nyeste fil i den mappe.';"
   },
   "backupIphone": "På din iPhone eller iPad er dine data med i enhedens egen backup (iCloud eller din computer), hvis du har den slået til.",
+  "tochThuis": "",
+  "@tochThuis": {
+    "x-dart-only": true,
+    "x-dart-reason": "parameter isToday (bool)",
+    "x-dart": "String tochThuis({required bool isToday}) => isToday\n      ? \"I dag er der alligevel nogen hjemme\"\n      : \"I morgen er der alligevel nogen hjemme\";"
+  },
+  "nogEenWas": "Har du en vask mere? Start den mellem {van} og {tot}, så kører den også mest på sol.",
+  "nogTeKomen": "",
+  "@nogTeKomen": {
+    "x-dart-only": true,
+    "x-dart-reason": "call to approxKwh",
+    "x-dart": "String nogTeKomen(String kwh) => \"Stadig på vej: ${approxKwh(kwh)}.\";"
+  },
   "ookGoed": "Også godt: start kl. {tijd}",
-  "ookGoedVoor": "{apparaat}: også godt at starte kl. {tijd}",
   "betereVertalingLink": "Bedre oversættelse? Giv os besked",
   "regelWaardeBesparing": "En kWh, du selv bruger, er omkring {bedrag} mere værd end en kWh, du sender ud på nettet.",
   "regelWaardeSchatting": "Det er et forsigtigt skøn. Vi har selv regnet det ud med kilden nedenfor.",
@@ -3907,6 +4019,26 @@
   "regelFeitHelft": "Du må normalt sælge op til halvdelen af strømmen fra dit tag til nettet. Som husstand skal du ikke registrere en virksomhed for det.",
   "regelFeitKortingOverTitel": "Skattefradrag tilbage fra tidligere år?",
   "regelFeitKortingOver": "Der er ikke længere føderalt skattefradrag for solceller, der er installeret efter 2025. Har du noget tilbage af et tidligere fradrag? Du kan tage det med til din næste selvangivelse.",
+  "regelFeitOudeDatumTitel": "Den gamle ordning slutter på en fast dag",
+  "regelFeitOudeDatum": "Har du stadig den gamle ordning, hvor strøm, du sender ud, trækkes fra dit forbrug? Den slutter for alle på den dato, der står her. Derefter er det klogere selv at bruge solstrømmen.",
+  "regelFeitMeldNaTitel": "Nye solceller? Tilmeld dem",
+  "regelFeitMeldNa": "Tilmeld nye solceller: {naam}. Gør du det inden for fire uger efter start, overholder du fristen.",
+  "regelFeitMeldVoorTitel": "Tilmeld først, tænd bagefter",
+  "regelFeitMeldVoor": "Tilmeld solceller, før de begynder at lave strøm: {naam}. Ofte gør installatøren det. Spørg om det.",
+  "regelFeitNulBtwTitel": "Ingen moms på solceller derhjemme",
+  "regelFeitNulBtw": "Får du installeret solceller på dit hus? Så betaler du ikke moms af solcellerne og installationen.",
+  "regelFeitKleinBelastingvrijTitel": "Lille anlæg? Ingen indkomstskat",
+  "regelFeitKleinBelastingvrij": "Sælger du strøm fra solceller på dit eget hus? Med et lille anlæg betaler du ikke indkomstskat af det. Kilden fortæller, op til hvilken størrelse det gælder.",
+  "regelFeitTwintigJaarTitel": "Betalingen løber i 20 år",
+  "regelFeitTwintigJaar": "Den lovbestemte betaling for strøm, du sender ud, løber i 20 år. Find ud af, hvornår din slutter. Så kan du vælge noget nyt i tide.",
+  "regelFeitUurMarktTitel": "Betalingen følger prisen lige nu",
+  "regelFeitUurMarkt": "Har du ingen anden aftale med dit netselskab? Så følger betalingen for strøm, du sender ud, markedsprisen i det øjeblik. I solrige timer kan den være lav. Små anlæg beholder en mindstebetaling.",
+  "regelFeitOpAfstandTitel": "Solceller skrues ned på afstand i en nødsituation",
+  "regelFeitOpAfstand": "Nye solceller skal kunne skrues ned eller slukkes på afstand. Det sker kun i en nødsituation på elnettet, som sidste udvej. Nogle gange gælder det først fra en bestemt størrelse.",
+  "regelFeitStopcontactTitel": "Solstrøm, når strømmen går",
+  "regelFeitStopcontact": "Er strømmen gået? Mange solcelleanlæg har en nødfunktion med sin egen stikkontakt. Find allerede nu ud af, hvor stikkontakten sidder, og hvordan du tænder nødfunktionen.",
+  "regelFeitSteunTitel": "Støtte til solceller derhjemme",
+  "regelFeitSteun": "Der er støtte til solceller på dit hus: {naam}. Se hos kilden, om du kan få den. Gør det, før du bestiller noget.",
   "eenvoudigeWeergave": "Enkel visning",
   "eenvoudigeWeergaveUitleg": "Viser kun, hvad du skal gøre nu, med stor tekst.",
   "meerContrast": "Mere kontrast",
@@ -4052,7 +4184,7 @@
     "x-dart": "String specialWaarom(bool avoid, String from, String to) => avoid\n      ? 'Du bad om ikke at bruge strøm i dag fra $from til $to. Appen planlægger intet da.'\n      : 'Du har angivet, at strøm er gratis eller ekstra billig i dag fra $from til $to. Appen vælger de timer, når den kan.';"
   },
   "prijsVanafKnop": "Ny pris fra en dato",
-  "prijsVanafUitleg": "For eksempel en ny aftale fra 1. januar. Indtil den dag regner appen med din pris nu, derefter med den nye. Det, du sparede i tidligere år, tælles stadig med den gamle pris. Men det, du sparede i det år før den dag, tælles derefter med den nye pris.",
+  "prijsVanafUitleg": "For eksempel en ny aftale fra 1. januar. Dagen må også ligge i fortiden. Indtil den dag regner appen med din pris nu, derefter med den nye. Det, du sparede i tidligere år, tælles stadig med den gamle pris. Men det, du sparede i det år før den dag, tælles derefter med den nye pris.",
   "prijsVanafDag": "Fra",
   "prijsVanafRegel": "Fra {datum}: {bedragen}",
   "margeRand": "Appen holder sig {min} minutter fra starten og slutningen af de billige timer, hvis programmet stadig kan nå det. Uret i din måler kan gå lidt forkert. De {min} minutter er appens eget valg.",
@@ -4092,7 +4224,7 @@
   "alNetUrenAlEr": "De timer står der allerede.",
   "alNetUrenAfgerond": "Afrundet til hele kvarter: {uren}.",
   "blokHalf": "Vælg både et start- og et sluttidspunkt. Ellers tæller denne blok ikke med.",
-  "prijsAndereOok": "Skriv også den anden pris, så regner vi din besparelse ud.",
+  "prijsAndereOok": "Skriv også den anden pris.",
   "contractLiepKop": "Din aftale løb til {datum}. Passer dine billige timer og din pris stadig?",
   "vergelijkUurGoedkoperSchatting": "",
   "@vergelijkUurGoedkoperSchatting": {
@@ -4106,7 +4238,9 @@
     "x-dart-reason": "call to approx",
     "x-dart": "String vergelijkVastGoedkoperSchatting(String verschil) =>\n      \"Med de timepriser, appen kender nu, ville denne faste pris være ${approx(verschil)} pr. kWh lavere. En eller to dage siger ikke meget om et helt år.\";"
   },
+  "gisterenAlGezet": "Har du allerede indstillet timeren i aftes? Så lad den være.",
   "meldingLaterKlaar": "Indstiller du den senere? Vælg den indstilling, der gør den færdig omkring kl. {tijd}.",
+  "meldingLaterApp": "Indstiller du den senere? Så ser du den rigtige indstilling i appen.",
   "avondLaatRond": "{name}: lad den starte i morgen omkring kl. {tijd}.",
   "prijsVanafKosten": "Ændrer dit gebyr for solgt strøm sig også? Ret det selv på den dag.",
   "widgetTijdWeinigUit": "Tidspunktet ændrer ikke meget på din regning",
@@ -4127,7 +4261,14 @@
     "x-dart-reason": "parameter isToday (bool)",
     "x-dart": "String waaromWachtZonniger(String dag, String kwhDag, String kwhNu,\n          {required bool isToday}) =>\n      \"$dag kan en kørsel med et apparat få ${approxKwh(kwhDag)} egen sol, ${isToday ? 'i dag' : 'i morgen'} ${approxKwh(kwhNu)}. ${isToday ? 'I dag' : 'I morgen'} er der ikke et godt solrigt tidspunkt til dine apparater, men det er der sandsynligvis den dag.\";"
   },
-  "zelfdePanelenUitleg": "Samme paneler? Så sletter appen skyggen og det, den har lært om dine paneler. Dine paneler og dit batteri bliver.",
+  "zelfdePanelenUitleg": "",
+  "@zelfdePanelenUitleg": {
+    "x-dart-only": true,
+    "x-dart-reason": "parameter batterij (bool)",
+    "x-dart": "String zelfdePanelenUitleg({required bool batterij}) =>\n      \"Samme paneler? Så sletter appen skyggen og det, den har lært om dine paneler. Dine paneler${batterij ? ' og dit batteri' : ''} bliver.\";"
+  },
+  "verhuisOokGewist": "Slettes også: {namen}.",
+  "verhuisDakOokGewist": "Med »{ja}« slettes også: {namen}.",
   "detailBereik": "Vælg et tal fra {van} til {tot} {eenheid}.",
   "verhuisPrijzenWeg": "Dine egne elpriser og dine svar om din aftale slettes også.",
   "timerReiktTeKort": "Denne timer rækker ikke længere end programmet varer. Så giver appen et tidspunkt, hvor du selv tænder den.",
@@ -4145,7 +4286,12 @@
   "regelPiekReferentie": "Nettarif over din referenceeffekt",
   "regelUiterlijkVanaf": "Gælder senest fra {datum}. I nogle netområder tidligere.",
   "netbedrijfVerhuisd": "Du er flyttet. Måske har du nu et andet netselskab.",
-  "autoFaseUitleg": "Det handler om, hvordan din bil lader, ikke om husets tilslutning. Ved du det ikke? Vælg 1 fase.",
+  "autoFaseUitleg": "",
+  "@autoFaseUitleg": {
+    "x-dart-only": true,
+    "x-dart-reason": "parameter noordAmerika (bool)",
+    "x-dart": "String autoFaseUitleg({bool noordAmerika = false}) =>\n      \"Det handler om, hvordan din bil lader, ikke om husets tilslutning. Ved du det ikke? Vælg 1 fase.\";"
+  },
   "ampUitleg": "Det står i appen eller på typeskiltet på din ladeboks. Lader bilen selv med mindre strøm, så vælg det, bilen kan klare.",
   "autoGemeten": "Målt af din ladeboks: {kw} kW.",
   "autoGemetenOvernemen": "Brug den",
@@ -4198,17 +4344,18 @@
   "vergelijkGoedkoopHoger": "Prisen i de billige timer er højere end i de dyre timer. Passer det?",
   "somTipDoeIk": "Et tip tæller med, så snart du trykker på »{doeIk}«.",
   "gratisVoorJouProefAl": "Du har ingen solceller og betaler den samme pris hele dagen. Så er der intet at låse op: alt i appen forbliver gratis. Får du solceller, billige timer eller timepriser, starter der ingen ny gratis prøveperiode. Din tidligere prøveperiode gælder stadig.",
+  "gratisVoorJouUurGeen": "Du har ingen solceller, og appen kan ikke vise dine timepriser. Så længe det er sådan, forbliver alt i appen gratis.",
   "verhuisFoutTeGroot": "Denne fil er for stor. En fil fra SunMoment er meget mindre. Vælg den fil, din gamle telefon lavede.",
   "bronnenData": "Steder: GeoNames (CC BY 4.0). Apparaters strømforløb: REFIT, University of Strathclyde (CC BY 4.0). Solår pr. sted: PVGIS, © Den Europæiske Union. Appen har bearbejdet disse data.",
   "terugleverGrensUitlegPlan": "Tom = ingen grænse. Dit netselskab eller din installatør ved det. Appen lægger så hellere tunge apparater i de timer, hvor din sol kommer over grænsen.",
   "eigenGrens": "Maksimal effekt for din tilslutning",
-  "eigenGrensUitleg": "Tom = ingen grænse. For eksempel din hovedsikring eller effekten i din aftale. Appen advarer, når din plan i alt kommer over grænsen. Den flytter ikke noget selv. I kW: 3 × 25 A er ca. 17 kW, 1 × 40 A ca. 9 kW.",
+  "eigenGrensUitleg": "Tom = ingen grænse. For eksempel din hovedsikring eller effekten i din aftale. Appen advarer, når din plan i alt kommer over grænsen. Kun bilen får så et andet tidspunkt eller en lavere ladestrøm; resten bliver stående. I kW: 3 × 25 A er ca. 17 kW, 1 × 40 A ca. 9 kW.",
   "eigenGrensNotitie": "Efter hinanden, ikke samtidig: det hjælper dig med at holde dig under din grænse på {kw}.",
   "eigenGrensBoven": "Omkring {tijd} trækker din plan i alt cirka {kw}. Det er mere end din grænse på {grens}. Start et apparat senere.",
   "eigenGrensTegelijk": "Samtidig: {lijst}. Appen lægger et skøn over resten af husets forbrug oveni.",
   "eigenGrensDeAuto": "bilen",
   "eigenGrensDeBoiler": "varmtvandsbeholderen",
-  "eigenGrensAuto": "Lader bilen på det tidspunkt? Vælg en lavere ladestrøm, eller lad senere.",
+  "eigenGrensAuto": "Lader bilen på det tidspunkt? Vælg en lavere ladestrøm ({pad}), eller lad senere.",
   "klaarVoor": "Færdig før",
   "klaarVoorUitleg": "Skal den være færdig til tiden? Så vælger appen det bedste tidspunkt, der slutter før.",
   "klaarVoorGeen": "Intet fast tidspunkt",
@@ -4285,16 +4432,31 @@
     "x-dart-reason": "parameter isToday (bool)",
     "x-dart": "String ogGeneratorNietNodig({required bool isToday}) =>\n      \"Generator: ikke nødvendig ${isToday ? 'i dag' : 'i morgen'}. Solen fylder batteriet alligevel.\";"
   },
-  "ogWeerVoor": "Vejret gælder for {plaats}. Er du et andet sted? Vælg stedet under Indstillinger.",
+  "ogWeerVoor": "",
+  "@ogWeerVoor": {
+    "x-dart-only": true,
+    "x-dart-reason": "$instellingen is not a simple parameter",
+    "x-dart": "String ogWeerVoor(String plaats) =>\n      \"Vejret gælder for $plaats. Er du et andet sted? Vælg stedet ($instellingen → $grpPlaatsPanelen → $grpPlaats).\";"
+  },
   "panelenMeerDan": "Mere end {max}? Vælg {max}. Under {pad} lægger du resten på en anden tagflade.",
   "aannamePanelenGeschat": "Antallet af paneler er et skøn: du vidste det ikke endnu, da du satte appen op.",
   "accuStandHuisUitleg": "Se i appen til dit batteri eller din inverter. Skriv den procent, der står der.",
   "allInZonderNettarief": "Nettariffen fra dit netselskab kommer oveni. Appen regner den med.",
-  "frAchtUren": "I Frankrig har en måler med billige timer 8 billige timer om dagen. Du skrev {duur}. Mangler der en blok, for eksempel om eftermiddagen?",
+  "frAchtUren": "",
+  "@frAchtUren": {
+    "x-dart-only": true,
+    "x-dart-reason": "call to datumEind",
+    "x-dart": "String frAchtUren(String duur) =>\n      \"I Frankrig har en måler med billige timer 8 billige timer om dagen. Du skrev ${datumEind(duur)} Mangler der en blok, for eksempel om eftermiddagen?\";"
+  },
   "totaalBeurten": "{runs}× på egen sol",
   "hetHelePlan": "Hele planen",
   "gebruiktAanname": "Det er en almindelig kørsel: appen går ud fra dette forbrug.",
-  "aannameProgramma": "{naam}: for appen varer et program {duur}.",
+  "aannameProgramma": "",
+  "@aannameProgramma": {
+    "x-dart-only": true,
+    "x-dart-reason": "call to datumEind",
+    "x-dart": "String aannameProgramma(String naam, String duur) =>\n      \"$naam: for appen varer et program ${datumEind(duur)}\";"
+  },
   "timerAndersKop": "Passer det ikke helt?",
   "timerAndersUitleg": "Kan din maskine kun indstille et starttidspunkt, fx start kl. 10:00? Vælg så »{geen}«, og indstil tiden selv. Appen planlægger så kun på dage, hvor nogen er hjemme. Kan din timer ikke stilles så kort, som appen siger? Så tænd maskinen på selve tidspunktet.",
   "accuStekkerNietVol": "",
@@ -4376,6 +4538,7 @@
   "iKwpEenheid": "kWp",
   "lGrijsBeste": "{apparaat}: hvis det skal være, helst kl. {tijd}",
   "lVoorDeZon": "Før solen, så tørretumbleren får solen.",
+  "bwZonEnPrijs": "Valgt efter både sol og elpris.",
   "sJaarBedragFout": "Skriv et beløb pr. år, med komma eller punktum.",
   "sGetalGroterDanNul": "Skriv et tal over 0.",
   "zAccuAannamesEigen": "",
@@ -4427,6 +4590,21 @@
   },
   "vWaakhondGrens": "Du har angivet en grænse for, hvor meget du må sende til nettet. På solrige dage kan den grænse bremse dine paneler. Så er et lavere udbytte normalt.",
   "vCsvLeeg": "Der er ingen kørsler i din log endnu. Der er altså ikke noget at dele.",
+  "aiStapGevolg": "Derfor starter den omkring kl. {echt} og ikke på det bedste tidspunkt, omkring kl. {best}.",
+  "aiStapPrecies": "Indstiller du timeren kl. {tijd}, starter den på det bedste tidspunkt.",
+  "aiMorgenAan": "Tænd i morgen kl. {tijd}.",
+  "aiStilSamen": "",
+  "@aiStilSamen": {
+    "x-dart-only": true,
+    "x-dart-reason": "parameter isToday (bool)",
+    "x-dart": "String aiStilSamen(String namen, String van, String tot,\n          {required bool isToday}) =>\n      '${isToday ? 'Intet tidspunkt i dag til: $namen.' : 'Intet tidspunkt i morgen til: $namen.'} Du vil ikke have noget planlagt mellem $van og $tot.';"
+  },
+  "aiAccuRijDag": "",
+  "@aiAccuRijDag": {
+    "x-dart-only": true,
+    "x-dart-reason": "parameter isToday (bool)",
+    "x-dart": "String aiAccuRijDag(String name, String tijd, {required bool isToday}) =>\n      isToday ? \"$name: i dag på batteriet, fra kl. $tijd\" : \"$name: i morgen på batteriet, fra kl. $tijd\";"
+  },
   "liveOverGenoeg": "{kw} kW til overs nu, nok til: {namen}.",
   "klokVerzetOp": "{datum} stilles uret en time. Se her igen til den tid: Tiden kan være en anden.",
   "meldTijdTip": "Du starter som regel dine apparater omkring kl. {tijd}. Beskeden kan komme lige før.",
@@ -4449,5 +4627,21 @@
   "perMaand": "Måned for måned",
   "perMaandTelefoon": "Det er kørslerne fra denne telefon.",
   "perMaandEerder": "Appen kender ikke længere måneden for ældre kørsler. De tæller med i »{sinds}«.",
-  "eersteBeurt": "Første kørsel: {maand}"
+  "eersteBeurt": "Første kørsel: {maand}",
+  "prijsVerwachtingOud": "Timepriserne her er en prognose fra {tijd}. Der er ikke en nyere lige nu, så priserne kan blive anderledes.",
+  "backupLogBestand": "Mangler du ældre poster? Vælg så »{bestand}«. Den er fra før, loggen blev beskadiget.",
+  "logBeschadigd": "En del af din log var beskadiget og kunne ikke læses. Derfor kan der mangle ældre poster her. Fra nu af tæller appen videre som normalt.",
+  "opbrengstTitelDag": "Skriv dine panelers produktion ind",
+  "opbrengstVraagDag": "Hvor mange kWh viser appen til din inverter for denne dag?",
+  "opbrengstKlopt": "Appen forventede {verwacht} den dag. Det er en stor forskel. Er tallet og dagen rigtige? Så tryk på »{knop}« én gang til.",
+  "antwoordFactor": "",
+  "@antwoordFactor": {
+    "x-dart-only": true,
+    "x-dart-reason": "parameter lager (bool)",
+    "x-dart": "String antwoordFactor(int pct, String vraag, {required bool lager}) => lager\n      ? \"Appen forventer nu ${percent(pct)} mindre. Det kommer af dine svar på »$vraag«.\"\n      : \"Appen forventer nu ${percent(pct)} mere. Det kommer af dine svar på »$vraag«.\";"
+  },
+  "tipLijnLijst": "Hæng tøjet ud på en varm dag med sol i stedet for at bruge tørretumbleren.",
+  "grafiekVerwachtGemeten": "I de timer, der er målt, forventede appen {kwh} sol.",
+  "csvBereik": "Filen indeholder dine kørsler fra de seneste {dagen} dage.",
+  "bespaardBekend": "Sparet i de kørsler, hvor prisen er kendt: {bedrag}."
 }

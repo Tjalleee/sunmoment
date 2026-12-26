@@ -14,6 +14,7 @@ import '../../config.dart' show playStoreUrl;
 import '../../core/day_plan.dart' show TimerKind;
 import '../../core/day_sentence.dart' show smallAfterColon;
 import '../../core/place_clock.dart';
+import '../../core/shift_share.dart' show shiftShareOf;
 import '../../billing/shop.dart';
 import '../../data/access.dart';
 import '../../data/earn_back.dart';
@@ -203,8 +204,9 @@ class _FirstWeekCardState extends State<FirstWeekCard> {
   if (!s.hasPanels || s.offGrid != null) return null;
   final c = s.savings;
   final g = c.gap;
+  final share = shiftShareOf(s.toPvSystem(), s.lat, s.lon);
   if (c.own && g != null && g.fromYear == null && !s.exportHourlyHere) {
-    return S.besparingDelenEigen(g);
+    return S.besparingDelenEigen(g, share: share);
   }
   return S.besparingDelen(s.country,
       cc: s.placeCc,
@@ -212,7 +214,8 @@ class _FirstWeekCardState extends State<FirstWeekCard> {
       adm: s.placeAdm,
       town: s.ruleTown,
       legacyNetting: s.legacyNetting,
-      plugIn: s.plugInSolar);
+      plugIn: s.plugInSolar,
+      share: share);
 }
 
 /// Fixer 2: what the amount of [_amount] rests on ("Vanaf 2027, als je

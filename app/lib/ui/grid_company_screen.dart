@@ -67,7 +67,7 @@ class _GridCompanyScreenState extends State<GridCompanyScreen> {
             children: [
               Text(
                   widget.moved
-                      ? '${S.netbedrijfVerhuisd} ${S.netbedrijfHint}'
+                      ? '${S.netbedrijfVerhuisd}${S.zinTussen}${S.netbedrijfHint}'
                       : S.netbedrijfHint,
                   key: const ValueKey('netbedrijf_hint'),
                   style: note),
@@ -109,7 +109,9 @@ class _GridCompanyScreenState extends State<GridCompanyScreen> {
                   child: TextButton(
                     style: startEdgeLink(),
                     onPressed: () =>
-                        setState(() => _list = DkGridStore.fetchIndex()),
+                        setState(() {
+                          _list = DkGridStore.fetchIndex();
+                        }),
                     child: Text(S.opnieuw),
                   ),
                 ),

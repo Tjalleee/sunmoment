@@ -17,6 +17,7 @@ import '../core/price_advice.dart'
 import '../core/sun_week.dart';
 import '../data/earn_back.dart'
     show HourlyWorth, hourlyKeptHere, sunMoneyByYear;
+import '../data/log_damage.dart';
 import '../data/measured_log.dart';
 import '../data/countries.dart';
 import '../data/day_prices.dart';
@@ -27,6 +28,8 @@ import '../data/tibber_prices.dart' show tibberActive;
 import '../data/shift_log.dart';
 import '../data/sun_log.dart';
 import '../l10n/strings.dart';
+import 'calm_column.dart';
+import 'settings/price_change.dart' show canTakeNewPrice, takeNewPrice;
 import 'settings_screen.dart';
 import 'balcony_trial.dart';
 import 'contract_fields.dart'
@@ -146,12 +149,16 @@ class SavingsScreen extends StatefulWidget {
 
   /// Afgewezen-A: Today's days, for the battery check (none: no check).
   final List<DayData> days;
+
+  /// Group BR: the full version is closed, so no run can be noted.
+  final bool locked;
   const SavingsScreen(
       {super.key,
       required this.settings,
       required this.log,
       this.together = false,
-      this.days = const []});
+      this.days = const [],
+      this.locked = false});
 
   @override
   State<SavingsScreen> createState() => _SavingsScreenState();
@@ -189,6 +196,11 @@ class _SavingsScreenState extends State<SavingsScreen> {
       // u1price (S5): the same floor as Today ([trivialMoney]).
       final m = !trivialMoney(cur, t.money) && cur != null
           ? moneyText(cur, t.money!)
+          : null;
+      // One run from before the price was filled in hid the money of every
+      // later one for good.
+      final known = m == null && cur != null && !trivialMoney(cur, t.knownMoney)
+          ? moneyText(cur, t.knownMoney!)
           : null;
       final text = m != null ? S.maandBespaard(m) : S.approxKwh(kwhText(t.kwh));
       return Card(
@@ -243,6 +255,13 @@ class _SavingsScreenState extends State<SavingsScreen> {
                             ],
                           )),
               ]),
+              if (known != null) ...[
+                const SizedBox(height: 4),
+                Text(S.bespaardBekend(known),
+                    key: ValueKey(
+                        'bekend_${(key as ValueKey<String>).value}'),
+                    style: theme.textTheme.bodyMedium),
+              ],
             ],
           ),
         ),
@@ -488,6 +507,9 @@ class _SavingsScreenState extends State<SavingsScreen> {
         log.entries, log.own, today.year, today.month, kwhOf,
         usedOf: usedOf);
     final total = log.lifetimeKwhOr(kwhOf);
+    // Nothing counted yet: how a run gets here, and no explanation of
+    // figures that are not on the screen.
+    final empty = total <= 0 && log.entries.isEmpty;
     // The own runs per month, for "Per maand" and the first run's month.
     final sunMonths = log.monthHistory(kwhOf);
     final firstMonth = sunMonths.complete && sunMonths.months.isNotEmpty
@@ -725,7 +747,10 @@ class _SavingsScreenState extends State<SavingsScreen> {
     // one above it.
     List<String> extraLine(double kwh, double saved) => [
           if (s.offGrid == null && saved >= 0.005 && saved < kwh - 0.05)
-            S.extraTijdstipKwh(S.approxKwh(whyKwh(saved))),
+            // From 10 kWh whole, as the line above it: not "27,00" below
+            // "40".
+            S.extraTijdstipKwh(
+                S.approxKwh(saved < 10 ? whyKwh(saved) : kwhText(saved))),
         ];
     List<String> linesOf(int runs, int days, double kwh, bool samen,
             double saved) =>
@@ -814,10 +839,12 @@ class _SavingsScreenState extends State<SavingsScreen> {
         padding: EdgeInsets.fromLTRB(
             16, 12, 16, 16 + MediaQuery.viewPaddingOf(context).bottom),
         children: [
+          const LogDamageCard(),
           if (s.hasPanels) ...[
           // Kernflow B11 (§5): the figure is without a home battery until
           // one is filled in; one grey line says so, at the top.
           if (s.battery == BatteryKind.none && s.offGrid == null) ...[
+            if (!empty) ...[
             Text(
                 // "←" in paths where the text reads from the right.
                 S.batterijNietGerekend('${S.instellingen} '
@@ -831,9 +858,6 @@ class _SavingsScreenState extends State<SavingsScreen> {
                 Icons.battery_charging_full_outlined, S.accuInvullen,
                 _openBattery),
             const SizedBox(height: 12),
-            if (kBatteryCheck && widget.days.isNotEmpty) ...[
-              BatteryCheckCard(settings: s, days: widget.days),
-              const SizedBox(height: 12),
             ],
           ],
           // c5pkg5 (concurrentie p7): a plug-in battery without its size:
@@ -877,7 +901,11 @@ class _SavingsScreenState extends State<SavingsScreen> {
                       S.zonweek(0),
                       // GROUP-O (angle 143): nothing counted yet, ever:
                       // say how a run gets here, in the buttons' words.
-                      if (total <= 0 && log.entries.isEmpty)
+                      // Group BR: after the trial those buttons are not
+                      // there, and why the week stays empty is said.
+                      if (widget.locked)
+                        S.beurtenVolledig
+                      else if (empty)
                         S.zonweekLeegUitleg(S.timerGezet, S.gedaan),
                     ]
                   : [
@@ -976,6 +1004,15 @@ class _SavingsScreenState extends State<SavingsScreen> {
                 kwhOf: kwhOf,
                 today: today,
                 onOpenTariff: _openTariff),
+          // Below what the user's own runs did: that is what the screen is
+          // opened for, a battery they do not have comes after it.
+          if (s.battery == BatteryKind.none &&
+              s.offGrid == null &&
+              kBatteryCheck &&
+              widget.days.isNotEmpty) ...[
+            BatteryCheckCard(settings: s, days: widget.days),
+            const SizedBox(height: 12),
+          ],
           // R3-D (review 6, §3.15): the way to enter yesterday's yield
           // lives here; Today shows it at most once a month.
           if (s.hasPanels && s.offGrid == null)
@@ -995,14 +1032,16 @@ class _SavingsScreenState extends State<SavingsScreen> {
           // Fixer 47 (review 121): with a battery of a known size the
           // money is what the house takes less from the grid
           // ([sunSavingWhy]); the "Geld: …" half does not hold then.
-          Text(S.overzichtUitleg(geld: moneyBasis && !batteryCounted),
-              style: muted),
-          KwhInfoLink(washerRunKwh: s.washerRunKwh),
-          // R3-B (review 6, §10.2): which number you can check yourself.
-          const SelfCheckLines(),
+          if (!empty) ...[
+            Text(S.overzichtUitleg(geld: moneyBasis && !batteryCounted),
+                style: muted),
+            KwhInfoLink(washerRunKwh: s.washerRunKwh),
+            // R3-B (review 6, §10.2): which number you can check yourself.
+            SelfCheckLines(offGrid: s.offGrid != null),
+          ],
           // What "saved" is compared with (product decision, 6 November
           // 2026): only the extra own sun over an ordinary moment.
-          if (moneyBasis) ...[
+          if (moneyBasis && !empty) ...[
             const SizedBox(height: 4),
             Text(
                 s.homeBatterySpec != null
@@ -1023,9 +1062,13 @@ class _SavingsScreenState extends State<SavingsScreen> {
           // battery's size the saving is counted with the battery; without
           // it there is no amount, and [why] says so (NoMoney.battery).
           ],
-          if (snap.data case final ShiftLog shift)
-            ..._shiftPart(shift, theme, muted,
-                sunMonths: s.hasPanels && sunMonths.months.length > 1),
+          // Read a moment after the page: what stands under it gives way
+          // calmly.
+          CalmColumn(key: const ValueKey('overzicht_uren'), children: [
+            if (snap.data case final ShiftLog shift)
+              ..._shiftPart(shift, theme, muted,
+                  sunMonths: s.hasPanels && sunMonths.months.length > 1),
+          ]),
           // r4-m3 (review 4, #51): what a balcony set would give, as a
           // trial that changes no settings.
           // Not where a plug-in set may not use a plug (review 16, DK).
@@ -1449,8 +1492,9 @@ class _ContractCompareCardState extends State<ContractCompareCard> {
 
   /// B1: the export part, under the price part; alone ([first]) for
   /// homes with own cheap hours (8 Dec 2026).
+  /// [buttonAbove]: the button to the own prices already stands above.
   List<Widget> _exportPart(ThemeData theme, TextStyle? muted,
-      {bool first = false}) {
+      {bool first = false, bool buttonAbove = false}) {
     final cur = s.currency!;
     final own = _own;
     final costs = _withCosts;
@@ -1462,37 +1506,40 @@ class _ContractCompareCardState extends State<ContractCompareCard> {
       Text(S.terugVergelijkUitleg, style: theme.textTheme.bodyMedium),
       if (own?.export != null) ...[
         const SizedBox(height: 4),
-        Text(S.terugVergelijkJouw(perKwhMoney(cur, own!.export!)),
+        Text(S.terugVergelijkJouw(typedPerKwh(cur, own!.export!)),
             key: const ValueKey('terug_vergelijk_jouw'),
             style: theme.textTheme.bodyMedium),
       ],
       if (costs && !ownFixed && own?.exportCost != null) ...[
         const SizedBox(height: 4),
-        Text(S.terugVergelijkJouwKosten(perKwhMoney(cur, own!.exportCost!)),
+        Text(S.terugVergelijkJouwKosten(typedPerKwh(cur, own!.exportCost!)),
             key: const ValueKey('terug_vergelijk_jouw_kosten'),
             style: theme.textTheme.bodyMedium),
       ],
-      if (ownFixed)
-        _yearField(
-            _ownFixed, S.terugVergelijkJouwVast, 'terug_vergelijk_eigen_vast'),
-      _field(_xPay, S.terugVergelijkVergoeding, 'terug_vergelijk_vergoeding',
-          zeroOk: true),
-      if (costs) ...[
-        _field(_xCost, S.terugVergelijkKosten, 'terug_vergelijk_kosten',
+      // As the price part: no fields before the own export pay is known.
+      if (own?.export != null) ...[
+        if (ownFixed)
+          _yearField(
+              _ownFixed, S.terugVergelijkJouwVast, 'terug_vergelijk_eigen_vast'),
+        _field(_xPay, S.terugVergelijkVergoeding, 'terug_vergelijk_vergoeding',
             zeroOk: true),
-        _yearField(_xFixed, S.terugVergelijkVast, 'terug_vergelijk_vast'),
+        if (costs) ...[
+          _field(_xCost, S.terugVergelijkKosten, 'terug_vergelijk_kosten',
+              zeroOk: true),
+          _yearField(_xFixed, S.terugVergelijkVast, 'terug_vergelijk_vast'),
+        ],
+        // Last year's export from the bill: the field of Settings, here too
+        // (the same stored value).
+        Padding(
+          padding: const EdgeInsets.only(top: 8),
+          child: ExportedKwhField(
+              key: const ValueKey('terug_vergelijk_kwh'),
+              settings: s,
+              onChanged: () {
+                if (mounted) setState(() {});
+              }),
+        ),
       ],
-      // Last year's export from the bill: the field of Settings, here too
-      // (the same stored value).
-      Padding(
-        padding: const EdgeInsets.only(top: 8),
-        child: ExportedKwhField(
-            key: const ValueKey('terug_vergelijk_kwh'),
-            settings: s,
-            onChanged: () {
-              if (mounted) setState(() {});
-            }),
-      ),
       const SizedBox(height: 8),
       Semantics(
         liveRegion: true,
@@ -1501,7 +1548,7 @@ class _ContractCompareCardState extends State<ContractCompareCard> {
             style: theme.textTheme.bodyMedium
                 ?.copyWith(fontWeight: FontWeight.w600)),
       ),
-      if (own?.export == null)
+      if (own?.export == null && !buttonAbove)
         Align(
           alignment: AlignmentDirectional.centerStart,
           child: TextButton.icon(
@@ -1515,8 +1562,10 @@ class _ContractCompareCardState extends State<ContractCompareCard> {
             },
           ),
         ),
-      const SizedBox(height: 4),
-      Text(S.terugVergelijkGrens, style: muted),
+      if (own?.export != null) ...[
+        const SizedBox(height: 4),
+        Text(S.terugVergelijkGrens, style: muted),
+      ],
     ];
   }
 
@@ -1617,8 +1666,8 @@ class _ContractCompareCardState extends State<ContractCompareCard> {
       margin: const EdgeInsets.only(bottom: 12),
       child: Padding(
         padding: const EdgeInsets.all(16),
-        child: Column(
-          crossAxisAlignment: CrossAxisAlignment.start,
+        child: CalmColumn(
+          stretch: false,
           children: [
             if (widget.showTitle) ...[
               Semantics(header: true, child: Text(S.contractCheckTitel,
@@ -1640,16 +1689,17 @@ class _ContractCompareCardState extends State<ContractCompareCard> {
               const SizedBox(height: 4),
               Text(
                   S.vergelijkJouwPrijs(
-                      perKwhMoney(s.currency!, s.ownPrice!)),
+                      typedPerKwh(s.currency!, s.ownPrice!)),
                   style: theme.textTheme.bodyMedium),
             ],
-            // 14 Dec 2026: without the own price the fields below can
-            // compare nothing yet: that line and its button come first.
-            if (needsOwn) ...outcome,
-            _field(_a, hourly ? S.vergelijkGemiddeld : S.vergelijkGoedkoop,
-                'vergelijk_a'),
-            _field(_b, hourly ? S.vergelijkVast : S.vergelijkDuur,
-                'vergelijk_b'),
+            // Without the own price nothing can be compared: that line and
+            // its button only; the fields come once the price is there.
+            if (needsOwn) ...outcome else ...[
+              _field(_a, hourly ? S.vergelijkGemiddeld : S.vergelijkGoedkoop,
+                  'vergelijk_a'),
+              _field(_b, hourly ? S.vergelijkVast : S.vergelijkDuur,
+                  'vergelijk_b'),
+            ],
             // EIGEN-PRIJS: not with the own Tibber price (all in).
             if (hourly &&
                 allInCurrencies.contains(s.currency) &&
@@ -1687,10 +1737,13 @@ class _ContractCompareCardState extends State<ContractCompareCard> {
                   key: const ValueKey('vergelijk_formule_uitleg'),
                   style: muted),
             if (!needsOwn) ...outcome,
-            const SizedBox(height: 4),
-            Text(S.vergelijkGrens, style: muted),
+            if (!needsOwn) ...[
+              const SizedBox(height: 4),
+              Text(S.vergelijkGrens, style: muted),
+            ],
             // Round C2 (B1): the export side, with panels.
-            if (showsExportCompare(s)) ..._exportPart(theme, muted),
+            if (showsExportCompare(s))
+              ..._exportPart(theme, muted, buttonAbove: needsOwn),
             // 8 Dec 2026: paid the hourly price for export: no sum with
             // one export pay per kWh, one line instead.
             if (showsExportHourlyLine(s)) ...[
@@ -1701,6 +1754,54 @@ class _ContractCompareCardState extends State<ContractCompareCard> {
                   key: const ValueKey('terug_vergelijk_uurprijs'),
                   style: theme.textTheme.bodyMedium),
             ],
+          ],
+        ),
+      ),
+    );
+  }
+}
+
+/// Said once at the top: a log was damaged, so older entries may be missing
+/// from the totals below ([LogDamage]).
+class LogDamageCard extends StatefulWidget {
+  const LogDamageCard({super.key});
+
+  @override
+  State<LogDamageCard> createState() => _LogDamageCardState();
+}
+
+class _LogDamageCardState extends State<LogDamageCard> {
+  bool _show = false;
+
+  @override
+  void initState() {
+    super.initState();
+    LogDamage.unread().then((v) {
+      if (mounted && v) setState(() => _show = true);
+    });
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    if (!_show) return const SizedBox.shrink();
+    return Card(
+      key: const ValueKey('log_beschadigd'),
+      margin: const EdgeInsets.only(bottom: 12),
+      child: Padding(
+        padding: const EdgeInsets.fromLTRB(16, 12, 16, 8),
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.stretch,
+          children: [
+            Text(S.logBeschadigd),
+            EndButtons(children: [
+              TextButton(
+                  key: const ValueKey('log_beschadigd_ok'),
+                  onPressed: () {
+                    setState(() => _show = false);
+                    LogDamage.read();
+                  },
+                  child: Text(S.begrepen)),
+            ]),
           ],
         ),
       ),
@@ -1735,6 +1836,14 @@ class _PricesChangedCardState extends State<PricesChangedCard> {
         builder: (_) =>
             SettingsScreen(settings: widget.settings, openTariff: true)));
     // Looked at (changed or not): the prices count as checked today.
+    await _done();
+  }
+
+  /// The new price from its own day on: the savings of the days before
+  /// keep the old one.
+  Future<void> _newPrice() async {
+    if (!await takeNewPrice(context, widget.settings)) return;
+    settingsReplanned.value++;
     await _done();
   }
 
@@ -1780,6 +1889,14 @@ class _PricesChangedCardState extends State<PricesChangedCard> {
               ),
               const SizedBox(height: 8),
               Text(S.prijzenVeranderdTekst, style: theme.textTheme.bodyMedium),
+              if (canTakeNewPrice(widget.settings))
+                Align(
+                  alignment: AlignmentDirectional.centerStart,
+                  child: TextButton(
+                      key: const ValueKey('prijzen_nieuw'),
+                      onPressed: _newPrice,
+                      child: Text(S.prijsVanafKnop)),
+                ),
               EndButtons(
                 children: [
                   TextButton(
@@ -1912,8 +2029,7 @@ class _ExportPreviewCardState extends State<_ExportPreviewCard> {
         // Ends with the 48 dp "Invullen"/"Aanpassen" link: less padding
         // under it, so the card does not look empty at the bottom.
         padding: const EdgeInsets.fromLTRB(16, 16, 16, 4),
-        child: Column(
-          crossAxisAlignment: CrossAxisAlignment.stretch,
+        child: CalmColumn(
           children: [
             Semantics(header: true, child: Text(S.voorproefTitel,
                 style: theme.textTheme.titleSmall

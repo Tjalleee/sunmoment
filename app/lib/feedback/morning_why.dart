@@ -217,6 +217,12 @@ enum NotificationFix {
 
   /// The list of apps with battery optimisation.
   battery,
+
+  /// The app's own switches (Settings, the messages part).
+  messages,
+
+  /// "SunMoment volledig" in Settings.
+  full,
 }
 
 /// The page on dontkillmyapp.com for this phone's maker (from the device

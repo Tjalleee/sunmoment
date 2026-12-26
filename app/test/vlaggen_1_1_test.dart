@@ -742,7 +742,8 @@ void main() {
       // P062-1: the language's own full stop between the two parts.
       expect(
           find.text('${S.prijsMeldingNegatief}${S.zinPunt}${S.zinTussen}'
-              '${S.prijsMeldingEigenPrijs}'),
+              '${S.prijsMeldingEigenPrijs} '
+              '(${S.stroomEnPrijs} → ${S.allInTitel})'),
           findsOneWidget);
     });
   });

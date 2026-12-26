@@ -48,6 +48,10 @@ List<int> evAmpChoices(String? cc) => [
       if (cc == 'US') ...[40, 48],
     ];
 
+/// Whether a lower charging current than [amps] can be chosen at the place.
+bool lowerAmpsThan(int amps, String? cc) =>
+    evAmpChoices(cc).any((a) => a < amps);
+
 /// The highest current Settings keeps (see [evAmpChoices]).
 const kEvMaxAmps = 48;
 

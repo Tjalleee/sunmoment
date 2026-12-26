@@ -405,6 +405,14 @@ class SunMomentPlugin: NSObject, FlutterPlugin, FlutterSceneLifeCycleDelegate,
     // Open points 16 Nov (cycle 2 round 6, open 2): too big, unreadable or
     // not UTF-8 text answers "unreadable", so the app can say so;
     // cancelling stays nil.
+    // The size first: a film picked by mistake would otherwise be read into
+    // memory whole, and iOS stops an app that takes that much.
+    let size = (try? url.resourceValues(forKeys: [.fileSizeKey]))?.fileSize ?? 0
+    if size > pickMax {
+      try? FileManager.default.removeItem(at: url)
+      result?(FlutterError(code: "tooBig", message: nil, details: nil))
+      return
+    }
     let data = try? Data(contentsOf: url)
     // Update 1 (u1house, audit 30 dim. 20): the picker gave a copy
     // (asCopy) in this app's own Inbox folder: read once, then removed, so
@@ -514,7 +522,16 @@ class SunMomentPlugin: NSObject, FlutterPlugin, FlutterSceneLifeCycleDelegate,
     if let item = connectionOptions?.shortcutItem {
       return Self.take(item)
     }
+    // Or by a tap on the widget.
+    if let urls = connectionOptions?.urlContexts {
+      return Self.take(urls.map { $0.url })
+    }
     return false
+  }
+
+  /// A tap on the widget while the app runs or waits in the background.
+  func scene(_ scene: UIScene, openURLContexts URLContexts: Set<UIOpenURLContext>) -> Bool {
+    Self.take(URLContexts.map { $0.url })
   }
 
   func windowScene(
@@ -536,6 +553,23 @@ class SunMomentPlugin: NSObject, FlutterPlugin, FlutterSceneLifeCycleDelegate,
 
   private static func take(_ item: UIApplicationShortcutItem) -> Bool {
     guard let action = item.userInfo?["action"] as? String else { return false }
+    pendingAction = action
+    return true
+  }
+
+  /// The day the widget showed ("sunmoment://morgen",
+  /// SunMomentWidget.swift), as the Android widget hands over. Any app can
+  /// open such a link, so only a day to look at: nothing is logged or
+  /// shared from a link. "sunmoment://open" only opens the app.
+  static func dayAction(_ url: URL) -> String? {
+    guard url.scheme == "sunmoment", let host = url.host,
+      ["vandaag", "morgen", "beste"].contains(host)
+    else { return nil }
+    return host
+  }
+
+  private static func take(_ urls: [URL]) -> Bool {
+    guard let action = urls.compactMap({ dayAction($0) }).first else { return false }
     pendingAction = action
     return true
   }
@@ -569,7 +603,7 @@ private class ShareText: NSObject, UIActivityItemSource {
 /// NSBonjourServices; no multicast entitlement needed), for "ms"
 /// milliseconds. Each service found is resolved to its address by a
 /// short TCP connection, which is closed at once. Answers a list of
-/// ["host": String, "port": Int, "txt": [String: String]]. All on the
+/// ["host": String, "port": Int, "txt": [String: String], "name": String]. All on the
 /// main queue; nothing leaves the home network.
 final class BonjourSearch {
   private static var running: [BonjourSearch] = []
@@ -616,7 +650,7 @@ final class BonjourSearch {
     else { return }
     var txt: [String: String] = [:]
     if case .bonjour(let record) = item.metadata { txt = record.dictionary }
-    found[name] = ["txt": txt]
+    found[name] = ["txt": txt, "name": name]
     let connection = NWConnection(to: item.endpoint, using: .tcp)
     connections.append(connection)
     connection.stateUpdateHandler = { [weak self, weak connection] state in

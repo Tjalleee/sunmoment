@@ -19,6 +19,7 @@ import '../../data/day_prices.dart' show kTomorrowPricesFromHour;
 import '../../data/access.dart';
 import '../../data/settings.dart';
 import '../../feedback/error_log.dart';
+import '../notifications.dart' show Notifications;
 import 'common.dart';
 import 'message_policy.dart' show offGridWarns, priceMorningPossible;
 import 'pipeline.dart';
@@ -175,6 +176,44 @@ Future<void> Function() registerCatchUp = () async {
     existingWorkPolicy: ExistingWorkPolicy.keep,
   );
 };
+
+/// A run marked done, left alone or taken back outside the app (the
+/// widget, a button in a message) while a message about today still has to
+/// come: one more run on Android, so that message no longer asks for it.
+/// After the minute of "Ongedaan maken" on the widget; a next tap starts
+/// the wait again (REPLACE).
+const afterTapTask = 'app.sunmoment.after_tap';
+const afterTapDelay = Duration(seconds: 90);
+
+/// Registers [afterTapTask]; replaceable in tests, as [registerCatchUp].
+@visibleForTesting
+Future<void> Function() registerAfterTap = () async {
+  if (_inFlutterTest) return;
+  await Workmanager().registerOneOffTask(
+    afterTapTask,
+    afterTapTask,
+    initialDelay: afterTapDelay,
+    existingWorkPolicy: ExistingWorkPolicy.replace,
+  );
+};
+
+/// Whether a message still to come today may name what is tapped now
+/// ([Notifications.awaitsToday]); [price]: the plan is on the price. Asked
+/// before the tap is handled: that may take such a message away. Android
+/// only: iOS has no run after a tap. Never throws.
+Future<bool> awaitsReplan({required bool price}) async =>
+    defaultTargetPlatform == TargetPlatform.android &&
+    await Notifications.awaitsToday(placeNow(), price: price);
+
+/// [registerAfterTap] on Android only. Never throws.
+Future<void> replanAfterTap() async {
+  if (defaultTargetPlatform != TargetPlatform.android) return;
+  try {
+    await registerAfterTap();
+  } catch (e) {
+    await logError('bg.schedule', e, typeOnly: true);
+  }
+}
 
 final bool _inFlutterTest = () {
   try {

@@ -55,6 +55,16 @@ Future<void> closeHourlyNoPrices() async {
   }
 }
 
+/// A move to another country: "De app kent ze voor jouw plek nog niet" was
+/// closed about the old place, so it may come once for the new one.
+Future<void> reopenHourlyNoPrices() async {
+  try {
+    await SharedPreferencesAsync().remove(hourlyNoPricesSeenKey);
+  } catch (e) {
+    await logError('keep.seen', e, typeOnly: true);
+  }
+}
+
 /// How long after the end of net metering the notice may still come (own
 /// choice: January and February, for who opens the app late).
 const nettingEndedDays = 59;

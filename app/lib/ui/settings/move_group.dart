@@ -87,7 +87,7 @@ class MoveGroup extends StatelessWidget {
             ])),
           if (backup.on && backup.folderName != null)
             S.allesWissenBackupMap(backup.folderName!),
-        ].join(' '),
+        ].join(S.zinTussen),
         no: S.annuleren,
         yes: S.wissenKnop,
         yesKey: const ValueKey('opnieuw_beginnen_ja'),

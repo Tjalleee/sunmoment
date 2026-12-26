@@ -9,6 +9,8 @@ import '../core/price_plan.dart';
 import '../core/run_clock.dart';
 import '../core/run_view.dart';
 import '../core/week_ahead.dart';
+import '../core/when_away.dart';
+import '../data/settings.dart' show Settings, timerUnknown;
 import '../l10n/strings.dart';
 
 // The texts of the morning, evening and weekly messages: pure functions,
@@ -126,6 +128,9 @@ String withEveningBattery(String body, String? line) {
 /// [greyAfter]: grey days follow tomorrow ([WeekOutlook.grabDay]); the
 /// message then ends with that instead of "tap for your plan".
 ///
+/// [byHand]: a second machine is switched on by hand (handStartsFor): the
+/// message then also ends with the way to the plan.
+///
 /// [unknownAll]: nobody answered the timer question yet ([timerUnknown]).
 /// Logic round 3 (15 November 2026): then the act is a clock time, as the
 /// morning message and Today say it (kernflow, choice 1: never a guessed
@@ -136,6 +141,7 @@ String withEveningBattery(String body, String? line) {
   DateTime deliveryUtc, {
   bool greyAfter = false,
   bool unknownAll = false,
+  bool byHand = false,
 }) {
   if (tomorrowPlan.verdict == DayVerdict.weinigZon ||
       tomorrowPlan.windowStartUtc == null ||
@@ -145,7 +151,7 @@ String withEveningBattery(String body, String? line) {
   final window =
       windowText(tomorrowPlan.windowStartUtc!, tomorrowPlan.windowEndUtc!);
   final title = S.avondTitel(
-      sunny: tomorrowPlan.verdict == DayVerdict.zonnig, window: window);
+      sunny: tomorrowPlan.sky == DayVerdict.zonnig, window: window);
 
   // update 4 (a50 #9): the lead by Today's rule ([leadFirst]): a timer
   // that can be set tonight before a run without one.
@@ -162,6 +168,10 @@ String withEveningBattery(String body, String? line) {
     _ when unknown => S.avondLaatRond(name, clockAt(first.steadyStartUtc)),
     // Beyond the timer's reach tonight: a whole sentence (review 6, §5.2),
     // "vanavond hoeft niets. Zet de timer morgenochtend."
+    _ when first.settableFromUtc != null &&
+            handStartInMorning(
+                first.settableFromUtc!, first.run.startUtc, deliveryUtc) =>
+      S.avondStartOm(name, clockAt(first.shownStartUtc)),
     _ when first.settableFromUtc != null => timerFromText(
         first.settableFromUtc!, deliveryUtc,
         nextMorning: () => S.avondHoeftNiets(name),
@@ -180,7 +190,7 @@ String withEveningBattery(String body, String? line) {
   // More appliances: the plan in the app has them all.
   final more = greyAfter
       ? S.grijsNa
-      : tomorrowPlan.runs.length > 1
+      : tomorrowPlan.runs.length > 1 || byHand
           ? S.tikVoorPlan
           : '';
   // Beyond the timer's reach tonight: no act to lead with.
@@ -286,9 +296,9 @@ String _tooFar(String name, DateTime settableFromUtc, DateTime nowUtc,
 String _vanaf(String name, String hhmm, bool otherDay) =>
     otherDay ? S.fAvondVanafMorgen(name, hhmm) : S.avondVanaf(name, hhmm);
 
-/// The winter Sunday message: "Beste wasdag deze week: donderdag".
+/// The winter Sunday message: "Beste wasdag: donderdag".
 /// GROUP-L (angle 119): without a washing machine or dryer ([laundry]
-/// false) "Beste dag deze week: donderdag".
+/// false) "Beste dag voor je apparaten: donderdag".
 ({String title, String body})? buildWeekMessage(DayOutlook? best,
     {bool laundry = true}) {
   if (best == null || best.fromUtc == null) return null;
@@ -338,7 +348,7 @@ String _vanaf(String name, String hhmm, bool otherDay) =>
     return null;
   }
   final title = S.ochtendTitel(
-      sunny: plan.verdict == DayVerdict.zonnig,
+      sunny: plan.sky == DayVerdict.zonnig,
       window: windowText(plan.windowStartUtc!, plan.windowEndUtc!));
 
   final upcoming = leadFirst([
@@ -373,6 +383,31 @@ String _vanaf(String name, String hhmm, bool otherDay) =>
     sunReason(plan),
   ];
   return (title: _noStop(sentence.head), body: _fitTail(parts, more));
+}
+
+/// "Vaatwasser: zet aan vlak voor je weggaat. …": one line for Today and
+/// the morning message ([leaveStarts]).
+String leaveLine(LeaveStart l) => S.voorVertrek(S.applianceName(l.applianceId),
+    (l.share * 100).round(), (l.eveningShare * 100).round());
+
+/// The morning message of a day nobody is home with nothing on a timer:
+/// what to switch on before leaving ([leaveStarts]). Null without any, or
+/// when it comes more than an hour after people usually leave.
+({String title, String body})? buildLeaveMessage(
+    Settings s, DayPlan plan, DateTime day, DateTime notifyUtc,
+    {Set<String> except = const {}}) {
+  if (plan.runs.isNotEmpty || plan.windowStartUtc == null) return null;
+  final starts = [
+    for (final l in leaveStarts(s, plan, day, except: except))
+      if (notifyUtc.isBefore(l.startUtc.add(const Duration(hours: 1)))) l
+  ];
+  if (starts.isEmpty) return null;
+  return (
+    title: S.ochtendTitel(
+        sunny: plan.sky == DayVerdict.zonnig,
+        window: windowText(plan.windowStartUtc!, plan.windowEndUtc!)),
+    body: starts.map(leaveLine).join('\n')
+  );
 }
 
 /// Kernflow B1: whether [v] gets the clock-time act ("Weet ik niet").
@@ -425,8 +460,13 @@ String _fitTail(List<String> parts, String more) {
 /// Kernflow B1: the later lines in the sentence's words, and the clock
 /// time to aim for when it is read later ("Zet je hem later? Kies de
 /// stand waarmee hij rond 09:30 start.").
+///
+/// [byHand]: the machines to switch on by hand (handStartsFor), as Today
+/// says them under the plan.
 String morningBodyWithPlan(String body, DayPlan plan, DateTime nowUtc,
-    {Set<String> unknownIds = const {}, bool unknownAll = false}) {
+    {Set<String> unknownIds = const {},
+    bool unknownAll = false,
+    Map<String, DateTime> byHand = const {}}) {
   final upcoming = leadFirst([
     for (final v in runViews(plan, nowUtc))
       if (!v.over) v,
@@ -442,8 +482,13 @@ String morningBodyWithPlan(String body, DayPlan plan, DateTime nowUtc,
   // appliances, where "hem" read as the last one named (the dryer).
   // fixer 22 (r56): a timer that counts to the end ("klaar over") is set
   // by the finish time, so the line names that one.
+  // A timer in steps of two hours or more: twenty minutes later no setting
+  // ends near that time, and Today names another one. So the line points
+  // to the app.
   final later = relative == null
       ? null
+      : relative.run.appliance.timerStep >= const Duration(hours: 2)
+      ? S.meldingLaterApp
       : relative.instr.kind == TimerKind.readyIn
           ? S.meldingLaterKlaar(clockAt(relative.readyUtc))
           : S.meldingLaterStart(clockAt(relative.shownStartUtc));
@@ -462,6 +507,7 @@ String morningBodyWithPlan(String body, DayPlan plan, DateTime nowUtc,
               }),
       if (later != null && identical(relative, v)) later,
     ],
+    for (final e in byHand.entries) handSentence(e.key, e.value).line(''),
   ];
   // The way to the plan never falls away (also after "Daarna minder
   // zon."); it stands last.
@@ -473,6 +519,44 @@ String morningBodyWithPlan(String body, DayPlan plan, DateTime nowUtc,
     if (upcoming.length > 1) S.tikVoorPlan.trim(),
   ];
   return tail.isEmpty ? body : '$first\n${tail.join('\n')}';
+}
+
+/// Group BL: the lines of a morning message ([title] over [body]) once the
+/// runs in [done] are set: without their act, clock times and "Zet je hem
+/// later?", so "Genoteerd" is followed by what is left. Before, the first
+/// line under "Wasmachine: timer gezet." still said "Wasmachine: zet de
+/// timer op 5 uur". A block starts at a line with the name of an appliance
+/// in [ids] and runs to the next one, or to "Tik voor je hele plan". As it
+/// was when none of the runs in [open] has a line of its own.
+String messageWithoutDone(String title, String body,
+    {required Set<String> done,
+    required Iterable<String> open,
+    required Iterable<String> ids}) {
+  final whole = '$title\n$body';
+  final names = {for (final id in ids) id: S.applianceName(id)};
+  String? nameOf(String line) {
+    for (final e in names.entries) {
+      if (!line.startsWith(e.value)) continue;
+      final rest = line.substring(e.value.length).trimLeft();
+      if (rest.startsWith(':') || rest.startsWith('：')) return e.key;
+    }
+    return null;
+  }
+
+  final kept = <String>[];
+  final left = <String>{};
+  var drop = false;
+  for (final line in whole.split('\n')) {
+    final id = nameOf(line);
+    if (id != null) {
+      drop = done.contains(id);
+      if (!drop) left.add(id);
+    } else if (line == S.tikVoorPlan.trim()) {
+      drop = false;
+    }
+    if (!drop) kept.add(line);
+  }
+  return open.any(left.contains) ? kept.join('\n') : whole;
 }
 
 /// The most runs the morning message names when opened
@@ -504,8 +588,7 @@ const maxMorningLines = 3;
   final first = price.runs.first;
   final title = cheap == null
       ? S.planVoor(isToday: !first.nextDay)
-      : first.overnight ||
-              placeFields(cheap.fromUtc).hour >= kAwakeUntilHour
+      : cheapSpanAtNight(first, cheap)
           ? S.prijsVannachtTitel(windowText(cheap.fromUtc, cheap.toUtc))
           : S.prijsGoedkoopTitel(windowText(cheap.fromUtc, cheap.toUtc),
               isToday: !first.nextDay);
@@ -612,6 +695,36 @@ DateTime priceMorningAt(DayPlan plan, DateTime notifyUtc,
   return from;
 }
 
+/// The morning message on the price: when it goes out ([priceMorningAt])
+/// and the plan as Today makes it at that moment ([planAt]). Before, a
+/// message that waited until the evening told the plan of the morning: a
+/// machine Today had by then could be missing, and the times differ.
+({PricePlan? price, DayPlan? plan, DateTime atUtc}) priceMorningPlan(
+    Settings s,
+    DateTime notifyUtc,
+    PricePlan? Function(DateTime nowUtc) planAt) {
+  var atUtc = notifyUtc;
+  var price = planAt(atUtc);
+  if (price == null || price.runs.isEmpty) {
+    return (price: price, plan: null, atUtc: atUtc);
+  }
+  var plan = pricePlanAsDay(price, s);
+  // The later plan may begin with another run, set at another moment.
+  for (var i = 0; i < 3; i++) {
+    final later = priceMorningAt(plan, atUtc,
+        unknownIds: s.timerUnknownIds,
+        unknownAll: timerUnknown(s),
+        quiet: s.quietRange);
+    if (later == atUtc) break;
+    atUtc = later;
+    final then = planAt(atUtc);
+    if (then == null || then.runs.isEmpty) break;
+    price = then;
+    plan = pricePlanAsDay(then, s);
+  }
+  return (price: price, plan: plan, atUtc: atUtc);
+}
+
 /// A morning message stays short ([kMorningMax]): the clock time after
 /// the act ("Klaar rond 11:40.") only when it fits; the act itself always.
 ///
@@ -656,6 +769,10 @@ String _morningLine(RunView first, DateTime nowUtc,
   // and the evening message say.
   final clockAct = unknown && !instr.startNow;
   if (!clockAct && !instr.startNow && first.settableFromUtc != null) {
+    if (handStartInMorning(
+        first.settableFromUtc!, first.run.startUtc, nowUtc)) {
+      return '${S.avondStartOm(name, clockAt(first.shownStartUtc))}$dekt';
+    }
     return '${_tooFar(name, first.settableFromUtc!, nowUtc, night: night)}'
         '$dekt';
   }

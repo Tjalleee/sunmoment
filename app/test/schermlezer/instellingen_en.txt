@@ -73,16 +73,16 @@
 [knop] No timer
 [knop] Don't know
 [knop] How do I see this on my machine?
-[schakelaar; uit] Only when someone is home / It may run on its timer while you are out.
+[schakelaar; uit] Washing machine: Only when someone is home / It may run on its timer while you are out.
 [tekst] For safety, better not to run appliances while you sleep or are out. Only use the timer if that is safe for your appliance. Make sure you have a working smoke alarm.
-[knop] Ready by / No fixed time · Must it be done in time? Then the app picks the best moment that ends before it.
-[uitklapper] More details / 2 h · 0.65 kWh (hint: Collapsed)
+[knop] Washing machine: Ready by / No fixed time · Must it be done in time? Then the app picks the best moment that ends before it.
+[uitklapper] Washing machine: More details / 2 h · 0.65 kWh (hint: Collapsed)
 [kop] Dishwasher
 [schakelaar; aan] Dishwasher has the same timer as the washing machine
-[schakelaar; uit] Only when someone is home / It may run on its timer while you are out.
+[schakelaar; uit] Dishwasher: Only when someone is home / It may run on its timer while you are out.
 [tekst] For safety, better not to run appliances while you sleep or are out. Only use the timer if that is safe for your appliance. Make sure you have a working smoke alarm.
-[knop] Ready by / No fixed time · Must it be done in time? Then the app picks the best moment that ends before it.
-[uitklapper] More details / 2 h 30 min · 0.90 kWh (hint: Collapsed)
+[knop] Dishwasher: Ready by / No fixed time · Must it be done in time? Then the app picks the best moment that ends before it.
+[uitklapper] Dishwasher: More details / 2 h 30 min · 0.90 kWh (hint: Collapsed)
 [kop] Tumble dryer
 [schakelaar; uit] Dryer has the same timer as the washing machine
 [kop] What kind of timer does your dryer have?
@@ -91,10 +91,10 @@
 [knop] End time (e.g. done at 14:00)
 [knop] No timer
 [knop] Don't know
-[schakelaar; aan] Only when someone is home / Then we only plan it when someone is home. On a day you are out, it waits until you are back.
+[schakelaar; aan] Tumble dryer: Only when someone is home / Then we only plan it when someone is home. On a day you are out, it waits until you are back.
 [tekst] For safety, better not to run appliances while you sleep or are out. Only use the timer if that is safe for your appliance. Make sure you have a working smoke alarm.
-[knop] Ready by / No fixed time · Must it be done in time? Then the app picks the best moment that ends before it.
-[uitklapper] More details / 2 h 30 min · 3.00 kWh (hint: Collapsed)
+[knop] Tumble dryer: Ready by / No fixed time · Must it be done in time? Then the app picks the best moment that ends before it.
+[uitklapper] Tumble dryer: More details / 2 h 30 min · 3.00 kWh (hint: Collapsed)
 [knop] Add your own appliance
 [kop] What do you like to charge with solar power?
 [tekst] The Today screen then shows when your panels give enough for it. What each charger uses is an estimate.
@@ -126,7 +126,7 @@
 [knop] No
 [knop; gekozen] Don't know
 [invoerveld] Maximum power of your connection
-[tekst] Empty = no limit. For example your main fuse or the power in your contract. The app warns when your plan goes above it all together. It moves nothing by itself. In kW: 3 × 25 A is about 17 kW, 1 × 40 A about 9 kW.
+[tekst] Empty = no limit. For example your main fuse or the power in your contract. The app warns when your plan goes above it all together. Only the car then gets another time or a lower charging current; the rest stays. In kW: 3 × 25 A is about 17 kW, 1 × 40 A about 9 kW.
 [knop] Notifications and home / morning 07:30 · Someone home in the day (hint: Expanded)
 [kop] Notifications
 [tekst] morning 07:30
@@ -174,6 +174,7 @@
 [knop] Make and share file
 [knop] Open file
 [knop] Export log as a spreadsheet (CSV)
+[tekst] The file holds your runs of the last 70 days.
 [schakelaar; uit] Automatic backup / The app puts a copy of your data in a folder you choose, for example Documents or your SD card. It does this when you open the app: once a week, and after a change at most once a day. The newest 2 copies are kept. Before you open a file, the app also puts a copy there. It stays until you delete it yourself. You need no account and the app sends nothing to us. Is the folder only on this phone? Then the copy is gone if your phone is lost or broken. So it is better to choose your SD card, or now and then put the files somewhere else.
 [schakelaar; uit, uitgeschakeld] Also take the device keys (encrypted) / Then you do not have to link your devices again on a new phone. The keys go into your file encrypted, with a passphrase only you know.
 [knop] Add a second home / A holiday home, for example. Each home has its own place, panels, appliances and log.
@@ -200,6 +201,6 @@
 [knop] Good to know
 [knop] What does the app assume?
 [knop] Glossary
-[knop] Feedback & help
+[knop] Feedback & help / Send us a message
 [knop] Security problem? Email us.
 [knop] Privacy & sources

@@ -50,9 +50,28 @@ bool pricesCardDue({required DateTime today, required DateTime seen}) {
   return t.month == DateTime.january && d.year < t.year;
 }
 
+/// With a new price planned this soon, no question whether the prices
+/// changed (own choice, no source).
+const plannedPriceQuietDays = 60;
+
+/// Whether the contract of [s] ended before [today] and the prices were
+/// last looked at ([seen]) while it still ran: they are most likely the
+/// old contract's.
+bool pricesFromOldContract(Settings s,
+    {required DateTime today, required DateTime seen}) {
+  final e = s.contractEnd;
+  if (e == null) return false;
+  final end = DateTime(e.year, e.month, e.day);
+  return DateTime(today.year, today.month, today.day).isAfter(end) &&
+      !DateTime(seen.year, seen.month, seen.day).isAfter(end);
+}
+
 /// Whether the card is due now for [s]. New or changed prices are noted
-/// from today (and are not due). Never fails: false on any error.
-Future<bool> pricesCardDueNow(Settings s, {DateTime? today}) async {
+/// from today (and are not due). Not with a new price planned within
+/// [plannedPriceQuietDays], nor while the card about the contract's end
+/// ([contractCard]) asks the same. Never fails: false on any error.
+Future<bool> pricesCardDueNow(Settings s,
+    {DateTime? today, Future<bool> Function()? contractCard}) async {
   if (s.offGrid != null) return false;
   final fp = pricesFingerprint(s);
   if (fp == null) return false;
@@ -68,7 +87,17 @@ Future<bool> pricesCardDueNow(Settings s, {DateTime? today}) async {
       await _store(fp, now);
       return false;
     }
-    return pricesCardDue(today: now, seen: seen);
+    if (!pricesCardDue(today: now, seen: seen) &&
+        !pricesFromOldContract(s, today: now, seen: seen)) {
+      return false;
+    }
+    final plan = s.priceChangeHere;
+    if (plan != null &&
+        !plan.done &&
+        daysBetween(now, plan.from) <= plannedPriceQuietDays) {
+      return false;
+    }
+    return !(await contractCard?.call() ?? false);
   } catch (_) {
     return false;
   }

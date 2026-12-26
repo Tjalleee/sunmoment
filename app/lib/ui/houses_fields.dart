@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 
 import '../config.dart';
+import '../data/measure_log.dart';
 import '../data/profiles.dart';
 import '../devices/smart_plug.dart' show SmartPlugs, smartPlugAvailable;
 import '../l10n/strings.dart';
@@ -71,7 +72,9 @@ class _HousesFieldsState extends State<HousesFields> {
     setState(() => _busy = true);
     try {
       await widget.beforeSwitch();
+      await MeasureLog.flush();
       await Houses.switchTo(h.id);
+      await MeasureLog.reloadFromStore();
       // Review-N3188: the plugs belong to the house (data/profiles.dart).
       if (smartPlugAvailable) await SmartPlugs.load();
       await widget.onSwitched();
@@ -86,7 +89,7 @@ class _HousesFieldsState extends State<HousesFields> {
     final name = await askHouseName(context,
         title: S.huisHernoemen, initial: h.name);
     if (name == null) return;
-    widget.onChanged(await Houses.rename(h.id, name));
+    await _change(() => Houses.rename(h.id, name));
   }
 
   Future<void> _remove(House h) async {
@@ -99,7 +102,21 @@ class _HousesFieldsState extends State<HousesFields> {
         yesKey: const ValueKey('huis_weg_ok'),
         destructive: true);
     if (!ok) return;
-    widget.onChanged(await Houses.remove(h.id));
+    await _change(() => Houses.remove(h.id));
+  }
+
+  /// A new name or a removal that could not be kept (a full phone) is said;
+  /// before, the list just stayed as it was.
+  Future<void> _change(Future<Houses> Function() change) async {
+    if (!mounted) return;
+    final messenger = ScaffoldMessenger.of(context);
+    try {
+      final now = await change();
+      if (mounted) widget.onChanged(now);
+    } catch (e) {
+      await logError('houses.change', e, typeOnly: true);
+      if (messenger.mounted) showSaidBar(messenger, S.bewarenMislukt);
+    }
   }
 
   @override
@@ -188,7 +205,9 @@ class _AddHouseTileState extends State<AddHouseTile> {
     setState(() => _busy = true);
     try {
       await widget.beforeSwitch();
+      await MeasureLog.flush();
       await Houses.addHouse(currentName: names.$1, newName: names.$2);
+      await MeasureLog.reloadFromStore();
       await widget.onSwitched();
     } catch (e) {
       await logError('houses.add', e, typeOnly: true);

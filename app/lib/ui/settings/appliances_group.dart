@@ -62,8 +62,12 @@ class AppliancesGroup extends SettingsGroup {
               setState(() => id == ApplianceId.dryer.id
                   ? s.dryerMayRunAway = !on
                   : on
-                      ? s.attendedOnly.add(id)
+                      ? s.setAwayAnswer(id, false)
                       : s.attendedOnly.remove(id));
+              save();
+            },
+            onAway: (id, yes) {
+              setState(() => s.setAwayAnswer(id, yes));
               save();
             },
             // A-15 (cluster gamma, kReadyBy): "Klaar vóór …".

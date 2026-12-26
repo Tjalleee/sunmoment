@@ -27,8 +27,9 @@ void main() {
       'correction of a few seconds', () {
     final receive = between(kotlin('ClockChangeReceiver'),
         'override fun onReceive', 'private fun enqueueRun');
-    final redraw = receive.indexOf('SunMomentWidgetProvider.refreshAll');
-    expect(redraw, greaterThan(receive.indexOf('clockJumped(context)')));
+    final redraw = receive.indexOf('SunMomentWidgetProvider.refreshAll',
+        receive.indexOf('clockJumped(context)'));
+    expect(redraw, isNonNegative);
     expect(redraw, lessThan(receive.indexOf('DELAY_SECONDS)', redraw)));
   });
 

@@ -103,6 +103,14 @@ String? deviceBrandKey(DeviceConfig d) => switch (d.protocol) {
       DeviceProtocol.solarAssistant => 'solarAssistant',
       DeviceProtocol.sunStrongPvs => 'sunStrong',
       DeviceProtocol.boschK40 => 'boschK40',
+      DeviceProtocol.iometer => 'iometer',
+      DeviceProtocol.stromleser => 'stromleser',
+      DeviceProtocol.smartstuffP1 => 'smartstuff',
+      DeviceProtocol.dsmrLogger => 'dsmrLogger',
+      DeviceProtocol.cozifyHan => 'cozifyHan',
+      DeviceProtocol.goEController => 'goEController',
+      DeviceProtocol.openEvse => 'openEvse',
+      DeviceProtocol.smartEvse => 'smartEvse',
       DeviceProtocol.foxEssCloud => 'foxEssCloud',
       DeviceProtocol.senecConnect => 'senecConnect',
       DeviceProtocol.victronVrm => 'victronVrm',
@@ -669,7 +677,7 @@ class LiveService {
   /// found and it reads at the new address, it takes [d]'s place.
   Future<void> _refind(DeviceConfig d) async {
     if (!DeviceRefinder.canRefind(d)) return;
-    final id = normalId(d.serial)!;
+    final id = DeviceRefinder.idOf(d)!;
     final now = clock.now().toUtc();
     final last = _refindAt[id];
     // Group T: a search "in the future" (the clock was set back) is no
@@ -855,6 +863,12 @@ class LiveService {
     for (final p in DeviceProtocol.values)
       if (p.kind == DeviceKind.p1) p.brand,
   };
+
+  /// Group AQ: the meters that may measure the panels too. Not a brand
+  /// that also makes inverters read here (KOSTAL): those are panels
+  /// of their own.
+  static final Set<String> _panelMeters =
+      _meterBrands.difference(const {'KOSTAL'});
   static int _meterFirst(LiveReading r) =>
       _meterBrands.contains(r.source) ? 0 : 1;
 
@@ -902,8 +916,14 @@ class LiveService {
     // Owner, 19 Dec 2026: evcc's pvPower is "Sum of all solar meters",
     // which are usually the same inverters linked here: like a Victron,
     // the larger of the two, never both.
+    // Group AQ (25 December 2026): two such totals (evcc next to Home
+    // Assistant) are the same panels twice: the largest of them, not
+    // their sum. A meter's own panels channel (IoTaWatt, Neurio, YouLess
+    // S0, go-e Controller) measures the inverter linked here as well: the
+    // larger of the two, as for a total.
     double? pv;
     double? victronPv;
+    final totals = <String, double>{};
     for (final r in rs) {
       final p = r.pvW;
       if (p == null) continue;
@@ -911,11 +931,14 @@ class LiveService {
       // panels as the inverter: the larger, never both.
       // KOPPEL-WERELD: Home Assistant's solar sensors are the owner's
       // inverters too (often the very ones linked here).
-      if (_pvTotals.contains(r.source)) {
-        victronPv = (victronPv ?? 0) + p;
+      if (_pvTotals.contains(r.source) || _panelMeters.contains(r.source)) {
+        totals[r.source] = (totals[r.source] ?? 0) + p;
       } else {
         pv = (pv ?? 0) + p;
       }
+    }
+    for (final t in totals.values) {
+      if (victronPv == null || t > victronPv) victronPv = t;
     }
     if (victronPv != null) {
       pv = pv == null || victronPv > pv ? victronPv : pv;
@@ -934,7 +957,9 @@ class LiveService {
     // battery of the two, at twice its power). A device that measures the
     // battery itself wins, as the meter wins for the grid.
     final direct = anyBattery.where((r) => !_batteryHubs.contains(r.source));
-    final withBattery = direct.isEmpty ? anyBattery : direct;
+    // Group AQ: two of them (evcc and Home Assistant) read the same
+    // battery: the first alone, never both added.
+    final withBattery = direct.isEmpty ? anyBattery.take(1) : direct;
     final bat = withBattery.isEmpty ? null : withBattery.first;
     final at = rs.map((r) => r.at).reduce((a, b) => a.isBefore(b) ? a : b);
     // The car chargers: from whichever device says it. Verbeteringen E

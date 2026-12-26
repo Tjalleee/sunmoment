@@ -296,7 +296,9 @@ void main() {
       await t.ensureVisible(find.text(S.zelfdeTimerVaatwasser));
       await t.pump();
       await t.tap(find.text(S.zelfdeTimerVaatwasser));
+      // Its question opens in 300 ms.
       await t.pump();
+      await t.pump(const Duration(milliseconds: 400));
       expect(find.text(S.timerVraagVaatwasser), findsOneWidget);
       // The dishwasher's own chips (the dryer has a timer row too now).
       final startOver = find.descendant(

@@ -17,6 +17,7 @@ import '../data/settings.dart';
 import '../feedback/feedback_kind.dart';
 import '../feedback/feedback_screen.dart';
 import '../l10n/strings.dart';
+import 'calm_column.dart';
 import 'content_width.dart';
 import 'icon_scale.dart';
 import 'place_picker.dart' show menuArrow;
@@ -212,8 +213,7 @@ class _PanelsQuestionState extends State<PanelsQuestion> {
   Widget build(BuildContext context) {
     final w = widget;
     final offGridShown = w.withOffGrid && (!w.large || _other);
-    return Column(
-      crossAxisAlignment: CrossAxisAlignment.stretch,
+    return CalmColumn(
       children: [
         if (w.large)
           Semantics(
@@ -353,6 +353,18 @@ bool cheapHoursMissing(Contract? c, TariffPlace place) =>
     !(weekendBlocksEnabled && c.weekendBlocks.isNotEmpty) &&
     !(seasonBlocksEnabled && c.seasonBlocks.isNotEmpty);
 
+/// Why the plan counts with one price while [cheapHoursMissing]: the hours
+/// were never chosen, or the chosen tariff no longer holds (its dates are
+/// over, or this version of the app is too old to stand for it).
+String cheapHoursMissingText(Contract? c, TariffPlace place) {
+  final gone = tariffPresets
+      .where((p) => p.id == c?.preset && !p.shownOn(placeNow()))
+      .firstOrNull;
+  return gone == null
+      ? S.urenOntbreken
+      : S.urenVerlopen(S.tariefNaam(gone.id, gone.name));
+}
+
 /// "22:00" for minutes after midnight.
 String _hm(int m) => hhmm(DateTime(2000, 1, 1, m ~/ 60 % 24, m % 60));
 
@@ -364,6 +376,8 @@ bool _sameName(List<TouPreset> all, TouPreset p) => all.any((o) =>
 
 String presetSummary(TouPreset p, {DateTime? now}) {
   final hours = p.cheapHoursOn(now);
+  // A plan that is cheap in some months only: nothing to say in the rest.
+  if (hours.isEmpty) return '';
   final weekend = _weekendCheapOn(p, hours, now ?? placeNow());
   // R12 #13: cheap the whole day reads "12:00 AM–12:00 AM" on a 12-hour
   // clock: said in words.
@@ -708,9 +722,11 @@ class _ContractFieldsState extends State<ContractFields> {
       // the old text in its field when only the entries change).
       KeyedSubtree(
         key: ValueKey('$key-${_hm(60)}'),
-        child: DropdownMenu<int>(
-        key: ValueKey(key),
+        child: sizedMenu(
         width: scaledMenuWidth(context, 150),
+        menu: DropdownMenu<int>(
+        key: ValueKey(key),
+        expandedInsets: EdgeInsets.zero,
         // Fixer 19: the list grows with large text (the rows do), up to
         // 60 % of the screen, so more than three times stay in view.
         menuHeight: _menuHeight(context),
@@ -727,7 +743,7 @@ class _ContractFieldsState extends State<ContractFields> {
         onSelected: (m) {
           if (m != null) onSelected(m);
         },
-      ));
+      )));
 
   static double _menuHeight(BuildContext context) {
     final grown = MediaQuery.textScalerOf(context).scale(300);
@@ -908,8 +924,7 @@ class _ContractFieldsState extends State<ContractFields> {
         label: label,
         selected: c.kind == k,
         onTap: () => _kind(k));
-    return Column(
-      crossAxisAlignment: CrossAxisAlignment.stretch,
+    return CalmColumn(
       children: [
         choice(ContractKind.single, S.contractEen),
         choice(ContractKind.timeOfUse, S.contractVast),
@@ -1020,7 +1035,7 @@ class _ContractFieldsState extends State<ContractFields> {
                   ? '${S.tariefNaam(p.id, p.name)} (${keepRanges(clockTexts(p.cheapHoursOn(null)))})'
                   : S.tariefNaam(p.id, p.name),
               subtitle: [
-                presetSummary(p),
+                if (presetSummary(p) case final t when t.isNotEmpty) t,
                 // The rule book: what holds with these hours.
                 if (p.remark == 'freeCap24') S.gratisTot24Kwh,
                 if (p.proposal) S.nlVoorstel,
@@ -1210,7 +1225,7 @@ class _ContractFieldsState extends State<ContractFields> {
           if (cheapHoursMissing(c, widget.place))
             Padding(
               padding: const EdgeInsets.only(top: 8),
-              child: Text(S.urenOntbreken,
+              child: Text(cheapHoursMissingText(c, widget.place),
                   key: const ValueKey('uren_ontbreken'), style: note),
             ),
         ],

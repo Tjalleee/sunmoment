@@ -27,12 +27,17 @@ void main() {
     expect(await GreyRun.note(_d(8), grey: true), isTrue);
     // Not again in the same run.
     expect(await GreyRun.note(_d(9), grey: true), isFalse);
-    // A sunny day ends the run; a new week of grey brings it back.
+    // A sunny day ends the run; another week of grey soon after says
+    // nothing new.
     expect(await GreyRun.note(_d(10), grey: false), isFalse);
-    for (var d = 11; d <= 16; d++) {
+    for (var d = 11; d <= 31; d++) {
       expect(await GreyRun.note(_d(d), grey: true), isFalse, reason: _d(d));
     }
-    expect(await GreyRun.note(_d(17), grey: true), isTrue);
+    // Two months later a new run brings it back.
+    for (var d = 1; d <= 6; d++) {
+      expect(await GreyRun.note('2027-02-0$d', grey: true), isFalse);
+    }
+    expect(await GreyRun.note('2027-02-07', grey: true), isTrue);
   });
 
   // Batch UI (P037-2): up to four days between two looks keep the run.

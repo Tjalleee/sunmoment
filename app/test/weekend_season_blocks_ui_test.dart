@@ -56,6 +56,8 @@ Future<void> _tap(WidgetTester t, String key) async {
   await t.ensureVisible(f);
   await t.tap(f);
   await t.pump();
+  // What comes with it opens in 300 ms.
+  await t.pump(const Duration(milliseconds: 400));
 }
 
 /// Picks [minute] in the hour menu [key], as a tap on its entry does.
@@ -64,6 +66,7 @@ Future<void> _pick(WidgetTester t, String key, int minute) async {
   await t.ensureVisible(f);
   t.widget<DropdownMenu<int>>(f).onSelected!(minute);
   await t.pump();
+  await t.pump(const Duration(milliseconds: 400));
 }
 
 void main() {

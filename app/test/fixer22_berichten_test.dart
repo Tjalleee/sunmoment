@@ -12,6 +12,7 @@ import 'package:sunmoment/core/price_advice.dart' show CheapRun;
 import 'package:sunmoment/core/price_plan.dart';
 import 'package:sunmoment/core/run_view.dart';
 import 'package:sunmoment/data/savings.dart';
+import 'package:sunmoment/data/settings.dart';
 import 'package:sunmoment/l10n/strings.dart';
 import 'package:sunmoment/ui/settings/price_change.dart';
 
@@ -111,7 +112,12 @@ void main() {
           price: 0.25, export: 0.05, exportCost: cost, currency: 'EUR');
       await withClock(Clock.fixed(DateTime(2026, 11, 27, 10)), () async {
         await t.pumpWidget(_app(Scaffold(
-            body: PriceChangeRow(own: own, pending: null, onChanged: (_) {}))));
+            body: PriceChangeRow(
+                settings: Settings(
+                    placeName: 'Utrecht', lat: 52.1, lon: 5.1, ownTariff: own),
+                own: own,
+                pending: null,
+                onChanged: (_) {}))));
         await t.tap(find.byKey(const ValueKey('prijs_vanaf_knop')));
         await t.pumpAndSettle();
         expect(find.byKey(const ValueKey('prijs_vanaf_kosten')),

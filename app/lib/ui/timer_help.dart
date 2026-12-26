@@ -9,11 +9,13 @@ import '../config.dart' show timerBrandsEnabled;
 import '../core/day_plan.dart' show TimerKind;
 import '../data/timer_brands.dart';
 import '../l10n/strings.dart';
+import 'app_icon.dart';
 import 'content_width.dart';
 import 'section_heading.dart';
 import 'info_screens.dart' show NumberBadge;
 import 'modal_motion.dart' show FoldInView;
 import 'whole_words.dart';
+import 'why_text.dart' show oneStop;
 
 /// The steps at the machine, then each kind of timer in the words of the
 /// timer question, with how to recognise it. Text only.
@@ -24,8 +26,8 @@ class TimerHelpScreen extends StatelessWidget {
   Widget build(BuildContext context) {
     final theme = Theme.of(context);
     final kinds = [
-      (S.timerKlaarOver, '${S.timerKlaarOverUitleg} ${S.timerHerkenKlaarOver}'),
-      (S.timerStartOver, '${S.timerStartOverUitleg} ${S.timerHerkenStartOver}'),
+      (S.timerKlaarOver, '${S.timerKlaarOverUitleg}${S.zinTussen}${S.timerHerkenKlaarOver}'),
+      (S.timerStartOver, '${S.timerStartOverUitleg}${S.zinTussen}${S.timerHerkenStartOver}'),
       (S.timerEindtijd, S.timerEindtijdUitleg),
       (S.timerGeen, S.timerGeenUitleg),
       // P055-2 and P054-5 (open findings, 30 Nov 2026): a start clock
@@ -145,10 +147,24 @@ class TimerBrandList extends StatefulWidget {
 
 class _TimerBrandListState extends State<TimerBrandList> {
   TimerMachine? _only;
+  final _search = TextEditingController();
+  String _query = '';
+
+  @override
+  void dispose() {
+    _search.dispose();
+    super.dispose();
+  }
 
   @override
   Widget build(BuildContext context) {
     final theme = Theme.of(context);
+    final shown = [
+      for (final brand in timerBrandsFor(_query))
+        if (timerBrandModels(brand)
+            .any((e) => _only == null || e.appliance == _only))
+          brand,
+    ];
     return Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
@@ -166,6 +182,34 @@ class _TimerBrandListState extends State<TimerBrandList> {
           child: Text(S.timerMerkIntro, style: theme.textTheme.bodyMedium),
         ),
         Padding(
+          padding: const EdgeInsets.only(bottom: 12),
+          child: TextField(
+            key: const ValueKey('timer_zoek_merk'),
+            controller: _search,
+            textInputAction: TextInputAction.search,
+            autocorrect: false,
+            enableSuggestions: false,
+            onTapOutside: (_) => FocusManager.instance.primaryFocus?.unfocus(),
+            decoration: InputDecoration(
+              labelText: S.koppelZoekMerk,
+              prefixIcon: const AppIcon(Icons.search),
+              suffixIcon: _query.isEmpty
+                  ? null
+                  : IconButton(
+                      key: const ValueKey('timer_zoek_wis'),
+                      tooltip:
+                          MaterialLocalizations.of(context).clearButtonTooltip,
+                      icon: const AppIcon(Icons.clear),
+                      onPressed: () {
+                        _search.clear();
+                        setState(() => _query = '');
+                      },
+                    ),
+            ),
+            onChanged: (v) => setState(() => _query = v),
+          ),
+        ),
+        Padding(
           padding: const EdgeInsets.only(bottom: 8),
           child: Wrap(
             spacing: 8,
@@ -181,16 +225,29 @@ class _TimerBrandListState extends State<TimerBrandList> {
             ],
           ),
         ),
+        // How many brands are left, read out as the user types.
+        if (_query.trim().isNotEmpty)
+          Padding(
+            padding: const EdgeInsets.only(bottom: 8),
+            child: Semantics(
+              liveRegion: true,
+              child: Text(
+                  shown.isEmpty
+                      ? S.koppelZoekGeen
+                      : S.koppelZoekAantal(shown.length),
+                  key: const ValueKey('timer_zoek_aantal'),
+                  style: theme.textTheme.bodyMedium),
+            ),
+          ),
+        if (shown.isNotEmpty)
         Card(
           key: const ValueKey('timer_merken'),
           margin: const EdgeInsets.only(bottom: 12),
           clipBehavior: Clip.antiAlias,
           child: Column(
             children: [
-              for (final brand in timerBrands)
-                if (timerBrandModels(brand)
-                    .any((e) => _only == null || e.appliance == _only))
-                  TimerBrandTile(brand: brand, only: _only),
+              for (final brand in shown)
+                TimerBrandTile(brand: brand, only: _only),
             ],
           ),
         ),
@@ -208,6 +265,7 @@ String timerMachineName(TimerMachine m) => switch (m) {
       TimerMachine.waterHeater => S.autoBoilerTitel(car: false, boiler: true),
       TimerMachine.airco => S.apparaatAirco,
       TimerMachine.car => S.autoBoilerTitel(car: true, boiler: false),
+      TimerMachine.charger => S.koppelGroepLaadpaal,
       TimerMachine.poolPump => S.voorbeeldZwembadpomp,
       TimerMachine.dehumidifier => S.voorbeeldOntvochtiger,
       TimerMachine.riceCooker => S.apparaatRijstkoker,
@@ -282,6 +340,10 @@ List<String> timerBrandLines(TimerBrandEntry e) {
       S.timerMerkNaam(e.buttonName),
     if (e.clockWindow)
       S.timerMerkVenster
+    else if (e.startClock)
+      S.timerMerkVensterStart
+    else if (e.startPlusHours)
+      S.timerMerkVensterUren
     else ...[
       meaning,
       S.timerMerkKies(choice),
@@ -304,6 +366,7 @@ List<String> timerBrandLines(TimerBrandEntry e) {
         TimerCancel.pauseThenZero => S.timerMerkStopPauze,
         TimerCancel.holdStart => S.timerMerkStopStart,
         TimerCancel.holdTimer => S.timerMerkStopTimer,
+        TimerCancel.pressTimer => S.timerMerkStopKnop,
         TimerCancel.otherProgramme => S.timerMerkStopProgramma,
       },
     if (e.extraPressStarts) S.timerMerkStopMeteen,
@@ -314,8 +377,11 @@ List<String> timerBrandLines(TimerBrandEntry e) {
         TimerPowerCut.clockKeeps => S.timerMerkStroomBlijft,
       },
     if (e.oneScheduleOnly) S.timerMerkEenSchema,
+    if (e.unlockFirst) S.timerMerkSlotOpen,
+    if (e.flapButton) S.timerMerkLaadklep,
     if (e.noTimerPlug) S.timerMerkGeenSchakelaar,
-  ];
+    // An hour written as an abbreviation ("3 t.") brings its own stop.
+  ].map(oneStop).toList();
 }
 
 /// Opens [TimerHelpScreen].

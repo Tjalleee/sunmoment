@@ -41,6 +41,11 @@ String? batteryRowText(DayPlan plan, String applianceId,
   final run = plan.batteryRunOf(applianceId);
   if (run == null) return null;
   final name = S.applianceName(applianceId), at = clockAt(run.startUtc);
+  // In winter the sun is off the panels at noon: such a run starts at 14:00,
+  // which is no evening.
+  if (placeFields(run.startUtc).hour < 17) {
+    return S.aiAccuRijDag(name, at, isToday: isToday);
+  }
   return isToday ? S.accuRij(name, at) : S.accuRijMorgen(name, at);
 }
 

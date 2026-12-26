@@ -57,6 +57,7 @@ final Map<IconData, (IconData, double)> symbolFor = {
   Icons.check_circle_outline: (Symbols.check_circle, 0),
   Icons.sticky_note_2_outlined: (Symbols.sticky_note_2, 0),
   Icons.handyman_outlined: (Symbols.handyman, 0),
+  Icons.chevron_left: (Symbols.chevron_left, 0),
   Icons.chevron_right: (Symbols.chevron_right, 0),
   Icons.close: (Symbols.close, 0),
   Icons.clear: (Symbols.close, 0),

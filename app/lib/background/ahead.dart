@@ -1,5 +1,6 @@
 import 'dart:convert';
 
+import 'package:clock/clock.dart';
 import 'package:flutter/foundation.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
@@ -7,6 +8,7 @@ import '../core/day_inputs.dart';
 import '../core/day_plan.dart';
 import '../core/nudge_budget.dart';
 import '../core/place_clock.dart';
+import '../core/price_plan.dart';
 import '../core/pv_system.dart';
 import '../core/week_ahead.dart';
 import '../data/settings.dart';
@@ -14,8 +16,15 @@ import '../feedback/morning_why.dart';
 import '../l10n/strings.dart';
 import 'notifications.dart';
 import 'nudge_log.dart';
-import 'scheduler/common.dart' show morningCarLine, withSteadyOpener;
-import 'scheduler/message_policy.dart' show eveningOutOfReach, startNudgeFor;
+import 'scheduler/common.dart' show morningCarLine, noSunPlan, withSteadyOpener;
+import 'scheduler/message_policy.dart'
+    show
+        cheapNowFor,
+        cheapNowOn,
+        eveningOutOfReach,
+        priceMorningMessageFor,
+        quietKeepsNightFree,
+        startNudgeFor;
 
 /// iOS (internal notes, 2c) and, as a safety net, Android (R11B, review 11,
 /// #3). iOS has no exact background moment for an app: a background
@@ -35,10 +44,10 @@ import 'scheduler/message_policy.dart' show eveningOutOfReach, startNudgeFor;
 /// comes says no times: "Vandaag misschien zon" + "Open SunMoment voor
 /// het plan van vandaag". Only days the user's rhythm would pick
 /// ([worthNudge], the same budget as the regular messages), with a plan in
-/// the sun; not on quiet days, not after the trial, not without panels
-/// (the plan is then on the price, and exchange prices are published a
-/// day ahead only, so for the days after the next one there are no
-/// prices yet to set a message on).
+/// the sun; not on quiet days, not after the trial. Where the plan is on the
+/// price: only with fixed cheap hours (exchange prices are published a day
+/// ahead only, so for the days after the next one there are none yet to
+/// set a message on).
 
 /// How old a forecast may be for a message with times in it, counted from
 /// when it was fetched.
@@ -103,8 +112,38 @@ List<AheadMessage> aheadMessages(
   if (!s.morningNotification && !eveningOnly) return const [];
   // Kernflow B9 (§3.6): after "Klopt", no daily message.
   if (s.timingQuiet) return const [];
-  // No panels (on the grid): the plan is on the price.
-  if (!s.hasPanels && s.offGrid == null) return const [];
+  // The plan is on the price ([noSunPlan]: no panels, or exporting pays
+  // more than own use): never a message about the sun, but one on the
+  // fixed cheap hours, which are known days ahead.
+  if (noSunPlan(s)) {
+    // Hourly prices are published a day ahead: nothing true to say yet.
+    if (s.dynamicContract || s.tariffSchedule == null) return const [];
+    if (s.notifyWhen == NotifyWhen.moment && cheapNowOn(s)) {
+      return _cheapNowAhead(s,
+          now: now,
+          lockAtUtc: lockAtUtc,
+          decided: decided,
+          plannedAt: plannedAt);
+    }
+    if (eveningOnly) {
+      return _priceEveningsAhead(s,
+          now: now,
+          eveningFrom: eveningFrom,
+          lockAtUtc: lockAtUtc,
+          nudgedBefore: nudgedBefore,
+          nudgedDays: nudgedDays,
+          decided: decided,
+          plannedAt: plannedAt);
+    }
+    return _priceMessagesAhead(s,
+        now: now,
+        firstDay: firstDay,
+        lockAtUtc: lockAtUtc,
+        nudgedBefore: nudgedBefore,
+        nudgedDays: nudgedDays,
+        decided: decided,
+        plannedAt: plannedAt);
+  }
   // Review 5, §2.13 (r5-e): what was decided per day, for "Melding komt
   // niet?" (feedback/morning_why.dart); a planned day is [MorningWhy.planned].
   void why(DateTime day, MorningWhy w) => decided?[day] = w;
@@ -231,7 +270,9 @@ List<AheadMessage> aheadMessages(
           ? null
           : buildEveningMessage(plan, deliveryUtc,
               greyAfter: week.grabDay(index) != null,
-              unknownAll: timerUnknown(s));
+              unknownAll: timerUnknown(s),
+              byHand: handStartsFor(s, plan, day, fromUtc: deliveryUtc)
+                  .isNotEmpty);
       if (msg == null) {
         // P046-2: not "off": the evening message is on.
         why(day, tooOld ? MorningWhy.noForecast : MorningWhy.noGoodMoment);
@@ -285,12 +326,26 @@ List<AheadMessage> aheadMessages(
           carLine: greyAfter ? null : morningCarLine(s, inputs, notifyUtc),
           unknownIds: s.timerUnknownIds,
           unknownAll: timerUnknown(s));
+      final leave =
+          msg == null ? buildLeaveMessage(s, plan, day, notifyUtc) : null;
+      if (leave != null) {
+        why(day, MorningWhy.planned);
+        out.add(AheadMessage(
+            day: day,
+            title: leave.title,
+            body: opener(leave.body),
+            expiresUtc: plan.windowStartUtc,
+            steady: streak));
+        continue;
+      }
       if (msg == null) {
         why(day, MorningWhy.noGoodMoment);
         continue;
       }
       final body = morningBodyWithPlan(msg.body, plan, notifyUtc,
-          unknownIds: s.timerUnknownIds, unknownAll: timerUnknown(s));
+          unknownIds: s.timerUnknownIds,
+          unknownAll: timerUnknown(s),
+          byHand: handStartsFor(s, plan, day, fromUtc: notifyUtc));
       why(day, MorningWhy.planned);
       out.add(AheadMessage(
           day: day,
@@ -318,6 +373,191 @@ List<AheadMessage> aheadMessages(
           // there the evening or the day after.
           expiresUtc: _endOfDayUtc(day)));
     }
+  }
+  return out;
+}
+
+/// The morning messages on the price ([buildPriceMorningMessage]) set
+/// ahead, as the regular one (_schedulePriceMorning), on the fixed cheap
+/// hours. The same rhythm as [priceNudgeAllowed], with the days chosen
+/// here counted too.
+List<AheadMessage> _priceMessagesAhead(
+  Settings s, {
+  required DateTime now,
+  required DateTime firstDay,
+  required DateTime? lockAtUtc,
+  required Map<String, int> nudgedBefore,
+  required Set<String> nudgedDays,
+  Map<DateTime, MorningWhy>? decided,
+  Map<DateTime, DateTime>? plannedAt,
+}) {
+  final perWeek = s.nudgeRhythm.perWeek;
+  final unknownAll = timerUnknown(s);
+  final chosen = {...nudgedDays};
+  final out = <AheadMessage>[];
+  for (var index = 1; index <= aheadMaxDays; index++) {
+    final day = DateTime(now.year, now.month, now.day + index);
+    if (day.isBefore(DateTime(firstDay.year, firstDay.month, firstDay.day))) {
+      continue;
+    }
+    void why(MorningWhy w) => decided?[day] = w;
+    if (s.quietOn(day)) {
+      why(MorningWhy.quiet);
+      continue;
+    }
+    final notifyUtc = placeDateUtc(
+        day.year, day.month, day.day, s.notifyHour, s.notifyMinute);
+    // As that morning sees it: some grid hours hold for a season only.
+    final (:price, :plan, :atUtc) = priceMorningPlan(
+        s,
+        notifyUtc,
+        (at) => withClock(
+            Clock.fixed(at),
+            () => s.tariffSchedule == null
+                ? null
+                : pricePlan(s, day, nowUtc: at, isToday: true)));
+    if (lockAtUtc != null && !atUtc.isBefore(lockAtUtc)) {
+      why(MorningWhy.trialOver);
+      continue;
+    }
+    final msg = plan == null
+        ? null
+        : priceMorningMessageFor(s, price!, plan, atUtc);
+    if (msg == null) {
+      why(MorningWhy.noGoodMoment);
+      continue;
+    }
+    if (!_priceRhythm(day, perWeek, nudgedBefore, chosen, out)) {
+      why(MorningWhy.rhythm);
+      continue;
+    }
+    chosen.add(isoDay(day));
+    why(MorningWhy.planned);
+    // At the message time, or later the same day when the timer reaches
+    // the cheap hours only then.
+    final later = atUtc == notifyUtc ? null : atUtc;
+    if (later != null) plannedAt?[day] = placeTime(later);
+    out.add(AheadMessage(
+        day: day,
+        title: msg.title,
+        body: morningBodyWithPlan(msg.body, plan!, atUtc,
+            unknownIds: s.timerUnknownIds, unknownAll: unknownAll),
+        runs: morningActionRuns(plan, atUtc,
+            unknownIds: s.timerUnknownIds, unknownAll: unknownAll),
+        expiresUtc: plan.windowEndUtc,
+        atUtc: later));
+  }
+  return out;
+}
+
+/// The rule of [priceNudgeAllowed] for a [day] ahead: [chosen] are the days
+/// with a message, [out] the ones chosen here.
+bool _priceRhythm(DateTime day, int perWeek, Map<String, int> nudgedBefore,
+    Set<String> chosen, List<AheadMessage> out) {
+  if (perWeek >= 7 || chosen.contains(isoDay(day))) return true;
+  DateTime back(int i) => DateTime(day.year, day.month, day.day - i);
+  final before = (nudgedBefore[isoDay(day)] ?? 0) +
+      out.where((m) => !m.day.isBefore(back(6))).length;
+  return before < perWeek &&
+      ![for (var i = 1; i < 7 ~/ perWeek; i++) isoDay(back(i))]
+          .any(chosen.contains);
+}
+
+/// "Op het moment zelf" on the price: "Nu goedkoop" ([cheapNowFor]) for
+/// the days after today, as the morning run of each day would set it. The
+/// regular one is about today only.
+List<AheadMessage> _cheapNowAhead(
+  Settings s, {
+  required DateTime now,
+  required DateTime? lockAtUtc,
+  Map<DateTime, MorningWhy>? decided,
+  Map<DateTime, DateTime>? plannedAt,
+}) {
+  final out = <AheadMessage>[];
+  for (var index = 1; index <= aheadMaxDays; index++) {
+    final day = DateTime(now.year, now.month, now.day + index);
+    final fromUtc = placeDateUtc(day.year, day.month, day.day, 5, 15);
+    // Some grid hours hold for a season only.
+    final msg = withClock(Clock.fixed(fromUtc),
+        () => cheapNowFor(s, day, nowUtc: fromUtc, lockAtUtc: lockAtUtc));
+    if (msg == null) {
+      decided?[day] = s.quietOn(day)
+          ? MorningWhy.quiet
+          : lockAtUtc != null && !fromUtc.isBefore(lockAtUtc)
+              ? MorningWhy.trialOver
+              : MorningWhy.noGoodMoment;
+      continue;
+    }
+    decided?[day] = MorningWhy.planned;
+    plannedAt?[day] = placeTime(msg.atUtc);
+    out.add(AheadMessage(
+        day: day,
+        title: msg.title,
+        body: msg.body,
+        expiresUtc: msg.untilUtc,
+        atUtc: msg.atUtc,
+        cheapNow: true));
+  }
+  return out;
+}
+
+/// "De avond ervoor" on the price: the messages about a cheap night
+/// ([buildPriceEveningMessage]) set ahead, as _schedulePriceEvening makes
+/// them, from the evening [eveningFrom] on. The day of such a message is
+/// its own evening.
+List<AheadMessage> _priceEveningsAhead(
+  Settings s, {
+  required DateTime now,
+  required DateTime? eveningFrom,
+  required DateTime? lockAtUtc,
+  required Map<String, int> nudgedBefore,
+  required Set<String> nudgedDays,
+  Map<DateTime, MorningWhy>? decided,
+  Map<DateTime, DateTime>? plannedAt,
+}) {
+  if (quietKeepsNightFree(s)) return const [];
+  final chosen = {...nudgedDays};
+  final out = <AheadMessage>[];
+  for (var index = 1; index <= aheadMaxDays; index++) {
+    final day = DateTime(now.year, now.month, now.day + index);
+    // The regular evening message speaks for the evenings before that.
+    if (eveningFrom != null && day.isBefore(eveningFrom)) continue;
+    void why(MorningWhy w) => decided?[day] = w;
+    if (s.quietOn(day)) {
+      why(MorningWhy.quiet);
+      continue;
+    }
+    final atUtc = placeDateUtc(
+        day.year, day.month, day.day, s.eveningHour, s.eveningMinute);
+    if (lockAtUtc != null && !atUtc.isBefore(lockAtUtc)) {
+      why(MorningWhy.trialOver);
+      continue;
+    }
+    final msg = withClock(Clock.fixed(atUtc), () {
+      final price = pricePlan(s, day, nowUtc: atUtc, isToday: true);
+      return price == null || price.runs.isEmpty
+          ? null
+          : buildPriceEveningMessage(price, pricePlanAsDay(price, s), atUtc,
+              unknownIds: s.timerUnknownIds, unknownAll: timerUnknown(s));
+    });
+    if (msg == null) {
+      why(MorningWhy.noGoodMoment);
+      continue;
+    }
+    if (!_priceRhythm(
+        day, s.nudgeRhythm.perWeek, nudgedBefore, chosen, out)) {
+      why(MorningWhy.rhythm);
+      continue;
+    }
+    chosen.add(isoDay(day));
+    why(MorningWhy.planned);
+    plannedAt?[day] = placeTime(atUtc);
+    out.add(AheadMessage(
+        day: day,
+        title: msg.title,
+        body: msg.body,
+        atUtc: atUtc,
+        evening: true));
   }
   return out;
 }
@@ -351,7 +591,8 @@ Future<void> planAhead(
   final decided = <DateTime, MorningWhy>{};
   final plannedAt = <DateTime, DateTime>{};
   final nudgedDays = <String>{
-    for (var i = 1; i <= aheadMaxDays; i++)
+    // Also the last days: the price rhythm looks back ([priceNudgeAllowed]).
+    for (var i = -6; i <= aheadMaxDays; i++)
       if (log.contains(isoDay(DateTime(today.year, today.month, today.day + i))))
         isoDay(DateTime(today.year, today.month, today.day + i)),
   };
@@ -373,13 +614,25 @@ Future<void> planAhead(
   // for the regular ones).
   final last = await NudgeLog.lastBeforeQuietAmong({
     for (final m in messages0)
-      isoDay(m.day): placeTime(m.atUtc ??
+      if (!m.cheapNow)
+        isoDay(m.day): placeTime(m.atUtc ??
           placeDateUtc(m.day.year, m.day.month, m.day.day,
               s.notifyHour, s.notifyMinute)),
   });
   final messages = [
     for (final m in messages0)
-      isoDay(m.day) == last ? m.withBody('${m.body}\n${S.laatsteVoorStil}') : m,
+      // Group BR: the last day of the trial says so, instead.
+      if (trialEndLine(
+              m.atUtc ??
+                  placeDateUtc(m.day.year, m.day.month, m.day.day,
+                      s.notifyHour, s.notifyMinute),
+              lockAtUtc)
+          case final line?)
+        m.withBody('${m.body}\n$line')
+      else
+        isoDay(m.day) == last
+            ? m.withBody('${m.body}\n${S.laatsteVoorStil}')
+            : m,
   ];
   final set = await scheduleAheadMessages(messages,
       hour: s.notifyHour, minute: s.notifyMinute);
@@ -389,17 +642,19 @@ Future<void> planAhead(
   // one goes at the message time.
   final startDays = {
     for (final m in messages)
-      if (!m.evening && m.atUtc != null) isoDay(m.day)
+      if (!m.evening && !m.cheapNow && m.atUtc != null) isoDay(m.day)
   };
   await AheadLog.keep([
     for (final m in set)
       (
         day: isoDay(m.day),
-        kind: m.evening
-            ? aheadEvening
-            : startDays.contains(isoDay(m.day))
-                ? aheadStart
-                : aheadMorning,
+        kind: m.cheapNow
+            ? aheadCheapNow
+            : m.evening
+                ? aheadEvening
+                : startDays.contains(isoDay(m.day))
+                    ? aheadStart
+                    : aheadMorning,
         atUtc: m.atUtc!,
         steady: m.steady,
       ),
@@ -448,7 +703,7 @@ Future<void> keepStartsAhead(List<AheadMessage> messages,
             came(e.value))
           e.key: e.value as String,
       for (final m in messages)
-        if (m.atUtc != null && !m.evening)
+        if (m.atUtc != null && !m.evening && !m.cheapNow)
           isoDay(m.day): m.atUtc!.toUtc().toIso8601String(),
     };
     if (kept.isEmpty) {
@@ -507,6 +762,12 @@ Future<void> dropFutureStartsAhead() async {
     // Only a guard against a second message.
   }
 }
+
+/// Whether a message set ahead for [day] at its own moment is still to
+/// come: a run on that day takes it away with the others set ahead, so the
+/// day's regular message must take its place.
+Future<bool> aheadLaterOn(DateTime day) async =>
+    await startAheadSetFor(day) && !await cameAheadOn(day);
 
 /// Whether a start message set ahead for [day] was due by now.
 Future<bool> cameAheadOn(DateTime day) async {

@@ -128,6 +128,18 @@ class RunnerTests: XCTestCase {
       SyncCrypto.ecdh(privateKey: unhex(ecdhPrivA), peerPublicKey: pub))
   }
 
+  /// The widget's link opens a day, and nothing else: any app can open it.
+  func testWidgetLinkOnlyChoosesADay() {
+    func action(_ s: String) -> String? { SunMomentPlugin.dayAction(URL(string: s)!) }
+    XCTAssertEqual(action("sunmoment://morgen"), "morgen")
+    XCTAssertEqual(action("sunmoment://vandaag"), "vandaag")
+    XCTAssertEqual(action("sunmoment://beste"), "beste")
+    XCTAssertNil(action("sunmoment://open"))
+    XCTAssertNil(action("sunmoment://delen"))
+    XCTAssertNil(action("sunmoment://aan%7C2026-12-25%7Cwasmachine"))
+    XCTAssertNil(action("https://morgen"))
+  }
+
   func testRandom() {
     let a = SyncCrypto.random(64)
     XCTAssertEqual(a?.count, 64)

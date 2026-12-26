@@ -159,6 +159,9 @@ void main() {
 
     test('guard: the dryer that waits for the washing machine says so',
         () async {
+      // Wholly on the sun: below that the line about the window comes first.
+      debugNoClouds = true;
+      addTearDown(() => debugNoClouds = false);
       final s = _utrecht()
         ..someoneHome = false
         ..homecomingHour = 15;
@@ -436,7 +439,10 @@ void main() {
         final screen = _texts(t);
         expect(screen, contains('Start rond 23:00'));
         final text = (await share(t))!;
-        expect(text, startsWith('Weinig zon vandaag. Goedkoop: 23:00–07:00.'));
+        expect(
+            text,
+            startsWith('wo 18 nov.\n'
+                'Weinig zon vandaag. Goedkoop: 23:00–07:00.'));
         expect(text, contains('Vaatwasser: start 23:00, klaar rond 01:30.'));
         expect(text, contains('Wasmachine: start '));
         // The head names the cheap hours: no second heading.

@@ -3,6 +3,7 @@ import 'dart:async';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 
+import '../background/scheduler/common.dart' show noSunPlan;
 import '../config.dart'
     show chartsEnabled, housesEnabled, kSafePair, shareSettingsChoiceEnabled;
 import '../core/place_clock.dart';
@@ -17,6 +18,7 @@ import '../sync/invite.dart';
 import '../sync/phone_name.dart';
 import '../sync/shared_settings.dart';
 import '../sync/sync.dart';
+import 'calm_column.dart';
 import 'content_width.dart';
 import 'home.dart';
 import 'icon_scale.dart';
@@ -161,7 +163,12 @@ List<Duration> pollDelays() {
 class _HouseholdScreenState extends State<HouseholdScreen> {
   Household? _h;
   bool _loaded = false;
+
+  /// The plan of this phone is on the price ([noSunPlan]): no words about
+  /// runs on solar power.
+  bool _onPrice = false;
   bool _entering = false;
+  final _scroll = ScrollController();
   bool _busy = false;
   // 16.14.2: read at build, so a change of language shows in the new one.
   String Function()? _error;
@@ -247,6 +254,7 @@ class _HouseholdScreenState extends State<HouseholdScreen> {
   void dispose() {
     _poll?.cancel();
     _lifecycle?.dispose();
+    _scroll.dispose();
     _code.dispose();
     if (_secured) unawaited(SystemChannel.secureScreen(false));
     super.dispose();
@@ -336,8 +344,10 @@ class _HouseholdScreenState extends State<HouseholdScreen> {
     } catch (e) {
       await logError('houses.load', e, typeOnly: true);
     }
+    final own = await Settings.load().catchError((Object _) => null);
     if (mounted) {
       setState(() {
+        _onPrice = own != null && noSunPlan(own);
         _h = h;
         _shared = shared;
         _sharedNames = sharedNames;
@@ -530,6 +540,12 @@ class _HouseholdScreenState extends State<HouseholdScreen> {
     try {
       await startHousehold();
       await _reload();
+    } catch (e) {
+      // Not kept (a full phone): said, instead of a button that seems to do
+      // nothing.
+      await logError('sync.start', e, typeOnly: true);
+      if (mounted) _say(S.bewarenMislukt);
+      return;
     } finally {
       if (mounted) setState(() => _busy = false);
     }
@@ -791,13 +807,14 @@ class _HouseholdScreenState extends State<HouseholdScreen> {
                 if (_h != null) await _syncNow(tell: true);
               },
               child: ListView(
+                controller: _scroll,
                 physics: const AlwaysScrollableScrollPhysics(),
                 // Spacing standard (21 Nov 2026): 12 at the top, 12 between
                 // blocks, 4 between the muted lines of what is shared.
                 padding: EdgeInsets.fromLTRB(
                     16, 12, 16, 16 + MediaQuery.viewPaddingOf(context).bottom),
                 children: [
-                  Text(S.huisUitleg),
+                  Text(_onPrice ? S.huisUitlegPrijs : S.huisUitleg),
                   const SizedBox(height: 12),
                   if (h == null && _lost) ...[
                     Container(
@@ -828,6 +845,15 @@ class _HouseholdScreenState extends State<HouseholdScreen> {
                     ),
                     const SizedBox(height: 12),
                   ],
+                  // The start buttons and the code field take turns in one
+                  // calm movement; each line its own node, as in the list.
+                  if (h == null || entering)
+                    Semantics(
+                        container: true,
+                        explicitChildNodes: true,
+                        child: CalmColumn(
+                            key: const ValueKey('huis_beginnen'),
+                            children: [
                   if (h == null && !_entering) ...[
                     // Before linking, not only after: what else goes to
                     // the housemates once the code is made or entered.
@@ -944,6 +970,7 @@ class _HouseholdScreenState extends State<HouseholdScreen> {
                       ),
                     if (h != null) const SizedBox(height: 12),
                   ],
+                  ])),
                   if (h != null) ...[
                     // How it stands: linked or not yet, when last updated.
                     Card(
@@ -1113,6 +1140,16 @@ class _HouseholdScreenState extends State<HouseholdScreen> {
                             : (on) async {
                                 setState(() => _shareSettings = on);
                                 await SettingsSharePref.set(on);
+                                // Read back: a choice that was not kept
+                                // must not look kept (the settings would
+                                // still go out with the switch off).
+                                final kept = await SettingsSharePref.on();
+                                if (kept != on) {
+                                  if (!mounted) return;
+                                  setState(() => _shareSettings = kept);
+                                  _say(S.bewarenMislukt);
+                                  return;
+                                }
                                 if (mounted && !_busy) unawaited(_syncNow());
                               },
                       ),
@@ -1130,13 +1167,20 @@ class _HouseholdScreenState extends State<HouseholdScreen> {
                             : (on) async {
                                 setState(() => _shareMeasure = on);
                                 await MeasureSharePref.set(on);
+                                final kept = await MeasureSharePref.on();
+                                if (kept != on) {
+                                  if (!mounted) return;
+                                  setState(() => _shareMeasure = kept);
+                                  _say(S.bewarenMislukt);
+                                  return;
+                                }
                                 if (mounted && !_busy) unawaited(_syncNow());
                               },
                       ),
                     // Review 5, §3.4 (r5-c): what counts, and what is
                     // shared of a run that did not.
                     const SizedBox(height: 4),
-                    Text(S.huisAlleenZon,
+                    Text(_onPrice ? S.huisAlleenZonPrijs : S.huisAlleenZon,
                         key: const ValueKey('huis_alleen_zon'),
                         style: theme.textTheme.bodySmall),
                     // Review 5, §2.4 (r5-c): the link belongs to one house.
@@ -1243,7 +1287,19 @@ class _HouseholdScreenState extends State<HouseholdScreen> {
                       const SizedBox(height: 8),
                       OutlinedButton(
                         style: OutlinedButton.styleFrom(minimumSize: wide),
-                        onPressed: () => setState(() => _entering = true),
+                        // The field opens at the top of the page.
+                        onPressed: () {
+                          setState(() => _entering = true);
+                          if (_scroll.hasClients) {
+                            final d = SunMotion.of(context, kExpandDuration);
+                            if (d == Duration.zero) {
+                              _scroll.jumpTo(0);
+                            } else {
+                              _scroll.animateTo(0,
+                                  duration: d, curve: kExpandCurve);
+                            }
+                          }
+                        },
                         child: Text(S.huisHebCode),
                       ),
                     ],

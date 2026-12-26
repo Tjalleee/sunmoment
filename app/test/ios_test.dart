@@ -21,6 +21,8 @@ import 'package:sunmoment/core/place_clock.dart';
 import 'package:sunmoment/core/weather_source.dart';
 import 'package:sunmoment/data/access.dart';
 import 'package:sunmoment/data/brightsky.dart';
+import 'package:sunmoment/data/countries.dart';
+import 'package:sunmoment/data/places.dart' show Region;
 import 'package:sunmoment/data/settings.dart';
 import 'package:sunmoment/feedback/morning_why.dart' show DayNote;
 import 'package:sunmoment/l10n/strings.dart';
@@ -301,6 +303,28 @@ void main() {
   });
 
   group('purchase card on iOS', () {
+    testWidgets('promises the sunniest moment only where it stays free',
+        (t) async {
+      _ios();
+      shop = _AppleShop();
+      // An old netting scheme: nothing stays free after the trial.
+      final s = Settings(
+          country: Country.be,
+          placeRegion: Region.wallonia,
+          placeName: 'Namur',
+          lat: 50.47,
+          lon: 4.87,
+          legacyNetting: true);
+      await t.pumpWidget(_app(Scaffold(
+          body: ListView(
+              children: [PaywallCard(settings: s, onUnlocked: () {})]))));
+      await _settle(t);
+      expect(find.byKey(const ValueKey('proef_aanbod')), findsOneWidget);
+      expect(find.text(S.proefStartUitleg(21)), findsNothing);
+      expect(find.text(S.proefStartKort(21)), findsOneWidget);
+      debugDefaultTargetPlatformOverride = null;
+    });
+
     testWidgets('offers the trial with its length, what closes and the price',
         (t) async {
       _ios();

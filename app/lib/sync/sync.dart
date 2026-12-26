@@ -6,6 +6,7 @@ import 'package:flutter/services.dart';
 import 'package:http/http.dart' as http;
 import 'package:shared_preferences/shared_preferences.dart';
 
+import '../background/scheduler/common.dart' show noSunPlan;
 import '../background/widget_sync.dart';
 import '../config.dart';
 import '../core/appliance_spec.dart';
@@ -18,6 +19,7 @@ import '../data/net_log.dart';
 import '../data/os_http.dart';
 import '../data/profiles.dart';
 import '../data/settings.dart';
+import '../data/shift_log.dart';
 import '../data/sun_log.dart';
 import '../feedback/error_log.dart';
 import 'crypto.dart';
@@ -121,6 +123,13 @@ String fromWire(String entryOrId, String tag) {
 /// only; it counts as no saving anywhere. "Vandaag niet" stays personal.
 /// Additive: 'v' stays 1.
 ///
+/// And 'cheap', the runs this phone started in the cheap hours today and
+/// yesterday ([ShiftLog.shareable]: entry -> start in UTC ms, 0 when not
+/// known), so two phones in a home without panels know each other's runs.
+/// Today's also go into 'done': an app version that does not know 'cheap'
+/// ignores it and shows the run as "Al gedaan". Never the kWh or money.
+/// Additive: 'v' stays 1.
+///
 /// Grafieken (21 Dec 2026): and 'measure', what this phone's linked
 /// devices measured, added after the block is fitted ([withMeasure]).
 @visibleForTesting
@@ -129,9 +138,16 @@ Map<String, dynamic> buildPayload(SunLog log, PlanContext ctx,
     {DateTime? nowUtc,
     Map<String, dynamic>? settings,
     List<String> doneToday = const [],
+    Map<String, DateTime?> cheap = const {},
     String name = '',
     Map<String, String> ownKeys = const {}}) {
   final own = log.ownWithin(localToday);
+  final dayKey = SunLog.dayKey(localToday);
+  final done = {
+    for (final id in doneToday) '$dayKey|$id',
+    for (final e in cheap.keys)
+      if (e.startsWith('$dayKey|')) e,
+  };
   final kwh = <String, double>{};
   String w(String e) => toWire(e, tag, ownKeys);
   for (final e in own) {
@@ -159,10 +175,12 @@ Map<String, dynamic> buildPayload(SunLog log, PlanContext ctx,
     // Review 6, §13.4 (R3-F): the name the user gave this phone, when
     // there is one (sync/phone_name.dart).
     if (name.isNotEmpty) 'name': name,
-    if (doneToday.isNotEmpty)
-      'done': [
-        for (final id in doneToday) w('${SunLog.dayKey(localToday)}|$id')
-      ],
+    if (done.isNotEmpty) 'done': [for (final e in done) w(e)],
+    if (cheap.isNotEmpty)
+      'cheap': {
+        for (final e in cheap.entries)
+          w(e.key): e.value?.millisecondsSinceEpoch ?? 0
+      },
   };
 }
 
@@ -178,6 +196,26 @@ Set<String> doneTodayOf(Object? raw, DateTime localToday, String tag,
       if (e is String && SunLog.entryPattern.hasMatch(e) && e.startsWith('$day|'))
         fromMate(e.substring(day.length + 1), tag, byWire, otherInstall: true)!
   };
+}
+
+/// The runs a housemate's block says it started in the cheap hours
+/// ('cheap', [buildPayload]), as this phone keeps them (entry -> start,
+/// null when not known). Anything of another form is left out.
+@visibleForTesting
+Map<String, DateTime?> cheapRunsOf(
+    Object? raw, String? Function(String entry) mate) {
+  if (raw is! Map) return const {};
+  final out = <String, DateTime?>{};
+  for (final e in raw.entries) {
+    if (e.key is! String || !SunLog.entryPattern.hasMatch(e.key as String)) {
+      continue;
+    }
+    final key = mate(e.key as String);
+    // An own appliance of that phone that is not here: nothing to plan.
+    if (key == null || key.contains('@')) continue;
+    out[key] = _startsOf({key: e.value == 0 ? null : e.value}, [key])[key];
+  }
+  return out;
 }
 
 /// A phone counts as a housemate when it wrote its block within this many
@@ -767,6 +805,12 @@ Future<SyncResult?> _sync({http.Client? client, required String url}) async {
     final sharedBy = <String, Map<String, dynamic>>{};
     // Review 5, §3.4: what the housemates marked "Al gedaan" today.
     final doneByOthers = <String>{};
+    // What the housemates started in the cheap hours ([ShiftLog.mates]).
+    final cheapBefore = (await ShiftLog.load()).mates;
+    final cheapBy = <String, Map<String, DateTime?>>{};
+    // Without a plan on the sun such a run is shown with its start; with
+    // one it (also) counts as "Al gedaan", which the sun's rows know.
+    final priceOnly = noSunPlan(settings);
     // Review 6, §13.4 (R3-F): the names of the phones still in use.
     final names = <String, String>{};
     // Grafieken: what the housemates' phones measured ([withMeasure]).
@@ -789,6 +833,7 @@ Future<SyncResult?> _sync({http.Client? client, required String url}) async {
       final pAt = p['at'];
       if (olderBlock(pAt, mateAt[d.key], nowUtc)) {
         stale.add(d.key);
+        if (cheapBefore[d.key] case final kept?) cheapBy[d.key] = kept;
         final name = await PhoneNames.otherIn(d.key);
         final sameInstall = p['tag'] is String && p['tag'] == tag;
         if (!sameInstall &&
@@ -807,6 +852,8 @@ Future<SyncResult?> _sync({http.Client? client, required String url}) async {
       // there must not stay here through this old copy.
       if (p['moved'] == true) {
         moved = true;
+        // Of today and yesterday only: soon gone by itself.
+        if (cheapBefore[d.key] case final kept?) cheapBy[d.key] = kept;
         if (movedBy == null || movedBy.isEmpty) {
           movedBy = await PhoneNames.otherIn(d.key);
         }
@@ -857,7 +904,12 @@ Future<SyncResult?> _sync({http.Client? client, required String url}) async {
       if (sharedDataOf(p['settings']) case final shared? when mateActive) {
         sharedBy[d.key] = shared;
       }
-      doneByOthers.addAll(doneTodayOf(p['done'], today, tag, byWire));
+      final cheap = cheapRunsOf(p['cheap'], mate);
+      // Not this install's own old slot: those runs are in the log here.
+      if (cheap.isNotEmpty && p['tag'] != tag) cheapBy[d.key] = cheap;
+      final todayKey = SunLog.dayKey(today);
+      doneByOthers.addAll(doneTodayOf(p['done'], today, tag, byWire).where(
+          (id) => !priceOnly || !cheap.containsKey('$todayKey|$id')));
       // Grafieken: a phone still in use, not this install's old slot
       // (that one measured here: it would count twice).
       if (p['measure'] case final Map m when mateActive) {
@@ -910,6 +962,13 @@ Future<SyncResult?> _sync({http.Client? client, required String url}) async {
     if (devicesKnown) {
       before ??= await SunLog.load();
       final todayKey = SunLog.dayKey(today);
+      for (final d in cheapBefore.entries) {
+        if (devices.containsKey(d.key)) continue;
+        cheapBy[d.key] = {
+          for (final e in d.value.entries)
+            if (!e.key.startsWith('$todayKey|')) e.key: e.value
+        };
+      }
       bool keep(String e) =>
           e.length >= 10 && e.substring(0, 10).compareTo(todayKey) < 0;
       for (final slot in before.mates.keys) {
@@ -942,6 +1001,7 @@ Future<SyncResult?> _sync({http.Client? client, required String url}) async {
     final full = buildPayload(log, settings.planContext(), tag, today,
         settings: sharedSettingsOf(settings, tag: tag, ownKeys: ownKeys),
         doneToday: ownDone,
+        cheap: (await ShiftLog.load()).shareable(today),
         name: await PhoneNames.own(),
         ownKeys: ownKeys);
     // Update 1 (audit 30, dim. 18): after a housemate's "new pairing
@@ -1003,9 +1063,26 @@ Future<SyncResult?> _sync({http.Client? client, required String url}) async {
           doneChanged++;
         }
       }
-      for (final id in gone) {
-        if (!log.isLogged(today, id)) {
-          await markWidgetRunDone(today, id, done: false);
+      // The same for a run they started in the cheap hours, or took back.
+      final cheap = await ShiftLog.setMates(cheapBy, today);
+      if (cheap.changed) {
+        doneChanged += cheap.added.length + cheap.gone.length;
+        // A new start, or a run of last evening, moves the plan too.
+        if (cheap.added.isEmpty && cheap.gone.isEmpty) doneChanged++;
+      }
+      for (final id in cheap.added) {
+        await markWidgetRunDone(today, id);
+      }
+      final left = {...gone, ...cheap.gone};
+      if (left.isNotEmpty) {
+        final skips = await DaySkips.load(today);
+        final shift = await ShiftLog.load();
+        for (final id in left) {
+          if (!log.isLogged(today, id) &&
+              !skips.containsKey(id) &&
+              !shift.isStarted(SunLog.dayKey(today), id)) {
+            await markWidgetRunDone(today, id, done: false);
+          }
         }
       }
     } catch (e) {
@@ -1496,12 +1573,15 @@ Future<void> _forgetHouseholdTraces() async {
   try {
     final now = placeNow();
     final today = DateTime(now.year, now.month, now.day);
-    final (added: _, :gone) =
-        await DaySkips.setFromHousemates(today, const {});
+    final skips = await DaySkips.setFromHousemates(today, const {});
+    // And what they started in the cheap hours ([ShiftLog.mates]).
+    final cheap = await ShiftLog.setMates(const {}, today);
+    final gone = {...skips.gone, ...cheap.gone};
     if (gone.isNotEmpty) {
       final log = await SunLog.load();
+      final left = await DaySkips.load(today);
       for (final id in gone) {
-        if (!log.isLogged(today, id)) {
+        if (!log.isLogged(today, id) && !left.containsKey(id)) {
           await markWidgetRunDone(today, id, done: false);
         }
       }

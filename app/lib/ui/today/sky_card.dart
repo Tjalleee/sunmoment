@@ -51,7 +51,7 @@ bool darkMonth(int month, {required bool southern}) =>
 /// line-dry tip; review 4, item 8).
 bool washingWeather(DayData day,
     {required double latitude, DateTime? nowUtc}) {
-  if (!day.hasForecast || day.plan.verdict != DayVerdict.zonnig) return false;
+  if (!day.hasForecast || day.plan.sky != DayVerdict.zonnig) return false;
   if (latitude.abs() >= kTropicLatitudeDeg &&
       darkMonth(day.day.month, southern: latitude < 0)) {
     return false;

@@ -14,7 +14,12 @@ import '../whole_words.dart';
 import 'settings_group.dart';
 
 class WidgetPinRow extends StatefulWidget {
-  const WidgetPinRow({super.key});
+  const WidgetPinRow({super.key, this.openFull});
+
+  /// Group BR: the full version is closed. The row then says that the
+  /// widget belongs to it and leads there; before, it put a widget on the
+  /// home screen that only said the trial was over.
+  final VoidCallback? openFull;
 
   @override
   State<WidgetPinRow> createState() => _WidgetPinRowState();
@@ -88,8 +93,14 @@ class _WidgetPinRowState extends State<WidgetPinRow> {
           contentPadding: EdgeInsets.zero,
           leading: const AppIcon(Icons.widgets_outlined),
           title: WholeWordsText(S.widgetPinTitel),
-          trailing: const AppIcon(Icons.chevron_right),
-          onTap: _add,
+          subtitle: widget.openFull == null
+              ? null
+              : WholeWordsText(S.widgetVolledig,
+                  key: const ValueKey('widget_volledig')),
+          trailing: AppIcon(widget.openFull == null
+              ? Icons.chevron_right
+              : Icons.lock_outline),
+          onTap: widget.openFull ?? _add,
         ),
       ],
     );

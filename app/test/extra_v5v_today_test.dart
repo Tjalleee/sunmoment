@@ -139,7 +139,9 @@ void main() {
       '"Geen verbinding" with a button', () async {
     await withClock(Clock.fixed(eight), () async {
       await acties.setUpPhone();
-      await _keep(fetched: acties.at(6, 0), fromDay: 26);
+      // Of last evening: one of this morning shows sooner, without the
+      // note (test/groep_al_vroeg_test.dart).
+      await _keep(fetched: acties.at(19, 0, day: 26), fromDay: 26);
       final s = acties.settings();
       await s.save();
       await Access.startTrialIfNeeded();

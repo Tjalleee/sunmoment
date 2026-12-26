@@ -19,6 +19,7 @@ import '../../l10n/strings.dart';
 import '../../sync/household.dart';
 import '../adaptive.dart';
 import '../announce.dart';
+import '../calm_column.dart';
 import '../icon_scale.dart';
 import '../theme.dart';
 import '../whole_words.dart';
@@ -82,13 +83,46 @@ abstract interface class SettingsHost {
 
   Future<void> save();
   Future<bool> enableNotifications(void Function() apply, void Function() undo);
-  Future<void> eveningOnForAway();
+  Future<void> eveningOnForAway({String? what, VoidCallback? undo});
   void restartWith(Settings imported);
+
+  /// Opens the group "SunMoment volledig" and scrolls to it.
+  void openFullGroup();
 
   /// Update 2 (u2settings, D8): the messages, the widget and the
   /// shortcuts planned again now, when the settings changed since the
   /// last time (a pause must hold at once, not only once Settings closes).
   Future<void> replanNow();
+}
+
+/// Group BR: the lock line of a part of Settings that belongs to the full
+/// version ("Auto en boiler horen bij de volledige versie.") with the way
+/// to it, as the messages group has.
+class FullVersionLine extends StatelessWidget {
+  const FullVersionLine({super.key, required this.text, required this.onOpen});
+  final String text;
+
+  /// Opens "SunMoment volledig" ([SettingsHost.openFullGroup]).
+  final VoidCallback onOpen;
+
+  @override
+  Widget build(BuildContext context) => Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          IconLine(
+            icon: (size) => AppIcon(Icons.lock_outline,
+                size: size,
+                color: Theme.of(context).colorScheme.onSurfaceVariant),
+            child: Text(text),
+          ),
+          TextButton(
+            style: startEdgeLink(),
+            onPressed: onOpen,
+            child: Text(S.volledigTitel),
+          ),
+          const SizedBox(height: 4),
+        ],
+      );
 }
 
 /// One group of the Settings screen. Not a widget: [build] is called by
@@ -137,7 +171,8 @@ abstract class SettingsGroup {
   Future<bool> enableNotifications(
           void Function() apply, void Function() undo) =>
       host.enableNotifications(apply, undo);
-  Future<void> eveningOnForAway() => host.eveningOnForAway();
+  Future<void> eveningOnForAway({String? what, VoidCallback? undo}) =>
+      host.eveningOnForAway(what: what, undo: undo);
   void restartWith(Settings imported) => host.restartWith(imported);
   Future<void> replanNow() => host.replanNow();
 }
@@ -239,6 +274,28 @@ void settingsChanged(SettingsHost host, String what, VoidCallback undo,
     {String? extra, Object? steps}) {
   final messenger = ScaffoldMessenger.maybeOf(host.context);
   if (messenger == null) return;
+  final said = extra == null
+      ? S.gewijzigd(what)
+      : '${S.gewijzigd(what)}. $extra';
+  // The next − or + of a run: the bar stays where it is and only its
+  // words change, instead of coming in again at every tap. In its last
+  // seconds a new bar comes, so there is always time to undo.
+  if (steps != null &&
+      stepsUndoShowing(steps) &&
+      identical(_stepsHost, host) &&
+      _stepsAge.elapsed < const Duration(seconds: 5)) {
+    _stepsText.value = said;
+    _stepsUndo = undo;
+    return;
+  }
+  // A text and an undo of its own for each bar: one on its way out keeps
+  // the words it had.
+  final text = _stepsText = ValueNotifier(said);
+  _stepsUndo = undo;
+  _stepsHost = host;
+  _stepsAge
+    ..reset()
+    ..start();
   messenger
     ..clearSnackBars()
     // Animation pass: swapped in place, one entry, not out-then-in.
@@ -251,14 +308,13 @@ void settingsChanged(SettingsHost host, String what, VoidCallback undo,
         // Update 2 (u2settings, D38): with an action a bar persists by
         // default (it never timed out and followed the user to Today).
         persist: keepBar(host.context),
-        content: Text(extra == null
-            ? S.gewijzigd(what)
-            : '${S.gewijzigd(what)}. $extra'),
+        content: ValueListenableBuilder<String>(
+            valueListenable: text, builder: (_, said, _) => Text(said)),
         action: BarAction(
             label: S.ongedaanMaken,
             onPressed: () {
               if (!host.mounted) return;
-              host.setState(undo);
+              host.setState(_stepsUndo ?? undo);
               host.save();
               announce(host.context, S.ongedaanGemaakt);
             }),
@@ -271,6 +327,10 @@ void settingsChanged(SettingsHost host, String what, VoidCallback undo,
 /// ([settingsChanged] `steps`), while it shows.
 ScaffoldFeatureController<SnackBar, SnackBarClosedReason>? _stepsBar;
 Object? _stepsKind;
+SettingsHost? _stepsHost;
+VoidCallback? _stepsUndo;
+ValueNotifier<String> _stepsText = ValueNotifier('');
+final _stepsAge = Stopwatch();
 
 /// Fixer 12: the "Ongedaan maken" of a run of [kind] steps still shows.
 /// Once it timed out or another bar replaced it, the next step starts a
@@ -503,8 +563,28 @@ class _SettingsGroupCardState extends State<SettingsGroupCard>
     super.dispose();
   }
 
+  /// The fields as last built, shown while the group is closed: a change
+  /// anywhere on the screen builds the open group in that frame, and the
+  /// closed ones after it, one per frame ([_SettingsGroupWarmUp]). All
+  /// seven in one frame made every switch stutter on a slow phone.
+  Widget? _held;
+  bool _outdated = false;
+
+  @override
+  void didUpdateWidget(SettingsGroupCard old) {
+    super.didUpdateWidget(old);
+    if (_held == null || _expanded || _size.value > 0) return;
+    if (!_outdated) _SettingsGroupWarmUp.add(this);
+    _outdated = true;
+  }
+
   void _warm() {
-    if (mounted && !_keep) setState(() => _keep = true);
+    if (mounted && (!_keep || _outdated)) {
+      setState(() {
+        _keep = true;
+        _outdated = false;
+      });
+    }
   }
 
   void _otherOpened() {
@@ -550,8 +630,13 @@ class _SettingsGroupCardState extends State<SettingsGroupCard>
   void _changed(bool expanded) {
     // lux-4: a field in the group that closes lets go, so the keyboard
     // does not stay up over the group that opens (on Android a tap
-    // outside a field keeps its focus).
-    FocusManager.instance.primaryFocus?.unfocus();
+    // outside a field keeps its focus). Only a field: with a keyboard the
+    // focus is on this heading, and stays there.
+    final focus = FocusManager.instance.primaryFocus;
+    if (focus?.context?.findAncestorWidgetOfExactType<EditableText>() !=
+        null) {
+      focus!.unfocus();
+    }
     final open = _open;
     if (open == null || widget.key == null) return;
     if (SettingsAccordion.debugKeepOpen || SettingsAccordion.debugAllOpen) {
@@ -650,7 +735,19 @@ class _SettingsGroupCardState extends State<SettingsGroupCard>
   /// after the screen and kept while closed ([_keep]): no build in the
   /// frame of the tap, nothing that grows once open.
   Widget _body() {
-    final built = _keep || _expanded || _size.value > 0;
+    final open = _expanded || _size.value > 0;
+    if (open) _outdated = false;
+    if ((_keep || open) && (!_outdated || _held == null)) {
+      _held = Padding(
+        // Spacing standard (21 Nov 2026): 12 under the heading, 16
+        // at the bottom of the card.
+        padding: const EdgeInsets.fromLTRB(16, 8, 16, 16),
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.stretch,
+          children: widget.children,
+        ),
+      );
+    }
     return AnimatedBuilder(
       animation: _size,
       builder: (context, child) {
@@ -666,17 +763,7 @@ class _SettingsGroupCardState extends State<SettingsGroupCard>
           ),
         );
       },
-      child: built
-          ? Padding(
-              // Spacing standard (21 Nov 2026): 12 under the heading, 16
-              // at the bottom of the card.
-              padding: const EdgeInsets.fromLTRB(16, 8, 16, 16),
-              child: Column(
-                crossAxisAlignment: CrossAxisAlignment.stretch,
-                children: widget.children,
-              ),
-            )
-          : const SizedBox.shrink(),
+      child: _held ?? const SizedBox.shrink(),
     );
   }
 
@@ -688,8 +775,8 @@ class _SettingsGroupCardState extends State<SettingsGroupCard>
     // Kernflow A5: a part of one of the seven groups: a heading (unless
     // it is the group's own title) and the fields, always open.
     if (SettingsFlat.maybeOf(context) case final flat?) {
-      return Column(
-        crossAxisAlignment: CrossAxisAlignment.stretch,
+      // Rows that come and go with a choice open and close calmly.
+      return CalmColumn(
         children: [
           if (title != flat.title) ...[
             SettingsPartTitle(title),
@@ -766,6 +853,37 @@ class _SettingsGroupCardState extends State<SettingsGroupCard>
   }
 }
 
+/// Around the groups: knows whether the screen is still coming in
+/// ([_SettingsGroupWarmUp] waits for that). Its own widget, so a change of
+/// the route builds nothing else again.
+class SettingsArriving extends StatefulWidget {
+  final Widget child;
+  const SettingsArriving({super.key, required this.child});
+
+  static bool isSo(BuildContext context) {
+    final a = context
+        .findAncestorStateOfType<_SettingsArrivingState>()
+        ?._animation;
+    return a != null && a.isAnimating;
+  }
+
+  @override
+  State<SettingsArriving> createState() => _SettingsArrivingState();
+}
+
+class _SettingsArrivingState extends State<SettingsArriving> {
+  Animation<double>? _animation;
+
+  @override
+  void didChangeDependencies() {
+    super.didChangeDependencies();
+    _animation = ModalRoute.of(context)?.animation;
+  }
+
+  @override
+  Widget build(BuildContext context) => widget.child;
+}
+
 /// Builds what is inside the closed groups, one group per frame, once the
 /// screen is up ([_SettingsGroupCardState._keep]).
 abstract final class _SettingsGroupWarmUp {
@@ -785,6 +903,12 @@ abstract final class _SettingsGroupWarmUp {
     SchedulerBinding.instance.addPostFrameCallback((_) {
       _planned = false;
       if (_waiting.isEmpty) return;
+      // Not while the screen still slides in: seven heavy frames made that
+      // motion stutter. A group tapped before is built by the tap.
+      if (SettingsArriving.isSo(_waiting.first.context)) {
+        _plan();
+        return;
+      }
       _waiting.removeAt(0)._warm();
       _plan();
       SchedulerBinding.instance.scheduleFrame();

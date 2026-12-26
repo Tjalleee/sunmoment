@@ -124,10 +124,10 @@ void main() {
 
   group('P1 "Zet de timer morgenochtend" never above a timer to set now',
       () {
-    // A 24-hour washer timer reaches tomorrow's run at 22:00; a dryer
+    // A 24-hour washer timer reaches tomorrow's run at 22:00; a dishwasher
     // with a 3-hour timer does not.
-    const shortDryer = Appliance(
-        id: 'wasdroger',
+    const shortTimer = Appliance(
+        id: 'vaatwasser',
         peakKw: 0.8,
         programDuration: Duration(minutes: 150),
         peakDuration: Duration(minutes: 150),
@@ -140,7 +140,7 @@ void main() {
         maxSurplusKw: 3,
         runs: [
           PlannedRun(appliance: Appliance.washer, startUtc: _at(11)),
-          PlannedRun(appliance: shortDryer, startUtc: _at(13)),
+          PlannedRun(appliance: shortTimer, startUtc: _at(13)),
         ]);
 
     PlanRows rows({bool timerUnknown = false}) {
@@ -160,11 +160,11 @@ void main() {
       final r = rows();
       expect(r.morningNote, isFalse);
       final washer = r.rows.firstWhere((x) => x.applianceId == 'wasmachine');
-      final dryer = r.rows.firstWhere((x) => x.applianceId == 'wasdroger');
+      final dish = r.rows.firstWhere((x) => x.applianceId == 'vaatwasser');
       expect(washer.action, PlanRowAction.instruction);
       expect(washer.line, startsWith('Zet de timer op'));
       // Not the bare start: "Nog te ver weg … vanaf …" with its reminder.
-      expect(dryer.action, PlanRowAction.beyondRange);
+      expect(dish.action, PlanRowAction.beyondRange);
     });
 
     test('timer not chosen yet: no timer note above "Laat hem … starten"', () {

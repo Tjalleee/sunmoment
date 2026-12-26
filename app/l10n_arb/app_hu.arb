@@ -103,7 +103,7 @@
   "@weekTitel": {
     "x-dart-only": true,
     "x-dart-reason": "call to weekdagLang",
-    "x-dart": "String weekTitel(int weekday) =>\n      'A hét legjobb mosónapja: ${weekdagLang(weekday)}';"
+    "x-dart": "String weekTitel(int weekday) =>\n      'A legjobb mosónap: ${weekdagLang(weekday)}';"
   },
   "weekTekst": "A legtöbb napsütés {venster} körül. Még bizonytalan: reggel nézd meg az appot.",
   "weerdata": "Időjárási adatok: Deutscher Wetterdienst (DWD), ICON globális modell, CC BY 4.0 licenc, ezekből a SunMoment saját időjárási fájlokat készít (Bunny.net). Androidon néha tartalékként a Bright Sky révén. A helyek egy részén a DMI (HARMONIE DINI) és az ECMWF (IFS open data) is, CC BY 4.0 licenc, az Egyesült Államokban pedig a NOAA (HRRR). Napenergiára a SunMoment számítja át. Tipikus napos év helyenként: PVGIS, © Európai Unió.",
@@ -187,11 +187,16 @@
   "besparingKop": "Kb. {amount} évente",
   "besparingModelKort": "2027-től, ha a mosógép, a mosogatógép és a szárítógép saját napenergiával megy (átlagos háztartás).",
   "besparingModelExtra": "Villanybojlerrel vagy elektromos autóval évi 40⁠–⁠370 € is lehet.",
-  "besparingAlgemeenKort": "A mosógép, a mosogatógép és a szárítógép együtt évente kb. 50⁠–⁠220 kWh-t tud a napos órákba áttenni. A saját magad által felhasznált kWh kb. {gap} összeggel többet ér, mint a hálózatba betáplált.",
+  "besparingAlgemeenKort": "A mosógép, a mosogatógép és a szárítógép együtt évente kb. {kwh} kWh-t tud a napos órákba áttenni. A saját magad által felhasznált kWh kb. {gap} összeggel többet ér, mint a hálózatba betáplált.",
   "besparingAlgemeenExtra": "Villanybojlerrel vagy elektromos autóval sokkal több is lehet.",
   "wattPerPaneelKort": "Watt panelenként (az árajánlaton, pl. 430)",
   "codeGekopieerd": "Kód másolva.",
   "meldingenVolledig": "Az értesítések a teljes verzió részei.",
+  "widgetVolledig": "A widget a teljes verzió része.",
+  "autoBoilerVolledig": "Az autó és a bojler a teljes verzió része.",
+  "beurtenVolledig": "Az indítások számlálása a teljes verzió része.",
+  "proefEinde": "A próbaidőszak vége: {dag}, {tijd}",
+  "proefDaarnaStil": "{einde}. Utána nem jön több értesítés.",
   "panelenNaar": "",
   "@panelenNaar": {
     "x-dart-only": true,
@@ -637,7 +642,12 @@
   "gratisVragenKnop": "Most nem tudod kifizetni? Használd ingyen a SunMomentet.",
   "gratisVragenTitel": "A SunMoment ingyenes használata",
   "gratisVragenUitleg": "Mindenki megérdemli, hogy okosan használja a saját napenergiáját vagy az olcsó órákat, akkor is, ha épp szűkös a pénz. Minden saját napelemes kWh-t, amit magad használsz el, nem kell a hálózatból venned. Ezért a SunMomentet ingyen is használhatod. Mindent megkapsz ezen a telefonon, kérdések nélkül.",
-  "gratisVragenUitleg2": "Később jobban mennek a dolgok? Akkor bármikor megveheted vagy adhatsz borravalót. Így azoknak is segítesz, akik nem tudják megfizetni.",
+  "gratisVragenUitleg2": "",
+  "@gratisVragenUitleg2": {
+    "x-dart-only": true,
+    "x-dart-reason": "$instellingen is not a simple parameter",
+    "x-dart": "String get gratisVragenUitleg2 =>\n      \"Később jobban mennek a dolgok? Akkor bármikor megveheted vagy adhatsz borravalót ($instellingen → $volledigTitel). Így azoknak is segítesz, akik nem tudják megfizetni.\";"
+  },
   "gratisVragenJa": "Ingyenes használat",
   "gratisGekozen": "Ingyen használod a SunMomentet. Örülünk, hogy velünk vagy.",
   "gratisGekozenKort": "Ingyen használod a SunMomentet.",
@@ -649,6 +659,7 @@
   "weerKortKnmi": "Időjárás: KNMI",
   "weerKortKnmiDwd": "Időjárás: KNMI és Német Meteorológiai Szolgálat (DWD)",
   "knmiBron": "Forrás: KNMI, CC BY 4.0, módosítva",
+  "bronBewerkt": "Forrás: {bron}, módosítva",
   "weerKortVan": "Időjárás: {namen}",
   "dmiBron": "Forrás: DMI, CC BY 4.0, módosítva",
   "ecmwfBron": "Ez a szolgáltatás az European Centre for Medium-Range Weather Forecasts (ECMWF) adatain és termékein alapul. Forrás: www.ecmwf.int, CC BY 4.0 licenc, a SunMoment módosította. Az ECMWF nem felel az adatok hibáiért vagy hiányaiért, az elérhetőségükért, sem a használatukból eredő károkért.",
@@ -681,6 +692,15 @@
     "x-dart-reason": "parameter isToday (bool)",
     "x-dart": "String nietThuisOpDag(String names, {required bool isToday}) => isToday\n      ? \"$names: ma napközben senki sincs otthon.\"\n      : \"$names: holnap napközben senki sem lesz otthon.\";"
   },
+  "voorVertrek": "",
+  "@voorVertrek": {
+    "x-dart-only": true,
+    "x-dart-reason": "call to approxPercent",
+    "x-dart": "String voorVertrek(String name, int pct, int later) =>\n      \"$name: kapcsold be közvetlenül indulás előtt. Nap: ${approxPercent(pct)} (hazaérkezés után ${approxPercent(later)}). Csak akkor, ha ez ennél a gépnél biztonságos.\";"
+  },
+  "zodraThuis": "{name}: kapcsold be, amint hazaérsz. Minden órával később kevesebb a nap.",
+  "avondMaaktNietUit": "Mire hazaérsz, a nap már majdnem eltűnt. Akkor már mindegy, mikor kapcsolsz be valamit.",
+  "eerderWegHint": "Korábban indulsz? Akkor kérd korábbra az értesítést.",
   "thuisMetZon": "",
   "@thuisMetZon": {
     "x-dart-only": true,
@@ -754,7 +774,7 @@
   "opnieuwInstellen": "Beállítás újra",
   "plaatsCorsica": "Korzika még nincs benne. Ott a hálózatba visszatáplált áramra más szabályok vonatkoznak, mint Franciaország szárazföldi részén.",
   "tariefBandUitleg": "Az app a fenti olcsó órákra megadott árral számolja a megtakarításodat, nem ezzel az árral.",
-  "tariefBandLeeg": "Add meg fent az olcsó és a drága órák árát. Akkor az app kiszámolja a megtakarításodat.",
+  "tariefBandLeeg": "Add meg fent az olcsó és a drága órák árát.",
   "tariefUurUitleg": "Amennyit átlagosan fizetsz egy kWh-ért, adóval és áfával együtt. Tehát nem csak azt, ami a tőzsdei ár fölé jön.",
   "gesaldeerdTelt": "",
   "@gesaldeerdTelt": {
@@ -795,7 +815,13 @@
   "deNieuwUitleg": "Akkor a nulla alatti tőzsdei árú órákban lehet, hogy nem kapsz díjat a hálózatba táplált áramért.",
   "de60Voorstel": "Javaslat: a teljesítmény 60%-a, {watt}. Az okosmérő nélküli új rendszerek gyakran nem táplálhatnak be többet. Módosítsd, ha nálad másképp van.",
   "netUrenTitel": "Olcsó hálózati órák (§ 14a, 3. modul)",
-  "netUrenUitleg": "Van a hálózati elosztódnál időben változó hálózati díjad a hőszivattyúra, töltőre vagy házi akkumulátorra? Add meg az olcsó órákat a hálózati elosztó díjtáblázatából. Ezek elosztónként eltérnek; az app magától nem ismeri őket.",
+  "netUrenUitleg": "Van a hálózati elosztódnál időben változó hálózati díjad a hőszivattyúra, töltőre vagy házi akkumulátorra? Válaszd ki a hálózati elosztódat. Ha nincs a listában, add meg az olcsó órákat a díjtáblázatából.",
+  "netUrenOpRekening": "A villanyszámládon a „Netzbetreiber” szónál találod. Ez más cég is lehet, mint az áramszolgáltatód.",
+  "netUrenZoek": "Keresés név vagy hely szerint",
+  "netUrenOmgeving": "A környékeden",
+  "netUrenAlle": "Az összes hálózati elosztó",
+  "netUrenVanafDag": "{datum}: ettől a naptól a hálózati díjad a napszaktól függ. Az app akkor az olcsóbb órákra tervez.",
+  "netUrenZelf": "Ennek a cégnek az órái nincsenek az appban. Add meg őket a díjtáblázatból.",
   "netUrenToevoegen": "Órák hozzáadása",
   "netUrenGeen": "Nincs megadva",
   "deAdviesEigenApp": "Nézd meg a saját árazó appodat; ha ott negatív az ár, jobb nem betáplálni.",
@@ -808,7 +834,12 @@
   "boilerBalkonEenPrijs": "Bojler: az erkélyes napelemed túl kicsi a bojlerhez. Az időpont nem változtat a számládon.",
   "boilerBalkonNacht": "Bojler: az erkélyes napelemed túl kicsi a bojlerhez. Hagyd éjjel fűteni.",
   "uurEenheid": "óra",
-  "ogMeldingSchatting": "Ez csak becslés: az app nem tudja, mennyire van tele az akkud. Nézd meg, mennyire van tele, és írd be az appba.",
+  "ogMeldingSchatting": "",
+  "@ogMeldingSchatting": {
+    "x-dart-only": true,
+    "x-dart-reason": "$vandaag is not a simple parameter",
+    "x-dart": "String get ogMeldingSchatting =>\n      \"Ez csak becslés: az app nem tudja, mennyire van tele az akkud. Nézd meg, mennyire van tele, és írd be az appba ($vandaag → $ogStandKnop).\";"
+  },
   "ogOverApparaten": "",
   "@ogOverApparaten": {
     "x-dart-only": true,
@@ -825,9 +856,14 @@
     "x-dart": "String get contractHintUur =>\n      \"A szerződésedben az áll, hogy „dinamikus”, vagy a szolgáltatód appja óránként vagy negyedóránként mutat árat? Akkor válaszd ezt: „$contractUur”.\";"
   },
   "contractUurWel": "Az app minden nap letölti a környéked óránkénti árait, és megmondja, mikor működnek a készülékeid a legolcsóbban.",
-  "telefoonKlokFout": "A telefonod órája rosszul jár. Állítsd az időt automatikusra, és az app időpontjai helyesek lesznek.",
+  "telefoonKlokFout": "A telefonod órája rosszul jár. A telefon beállításaiban állítsd az időt automatikusra, és az app időpontjai helyesek lesznek.",
   "meldingAvondGemist": "Az esti értesítés az elmúlt napokban {n} alkalommal nem jött meg. A telefon gyakran leállítja az appot, hogy kímélje az akkumulátort.",
-  "ogWaarschuwAlsMeldingenAan": "Akkor működik, ha az értesítések be vannak kapcsolva.",
+  "ogWaarschuwAlsMeldingenAan": "",
+  "@ogWaarschuwAlsMeldingenAan": {
+    "x-dart-only": true,
+    "x-dart-reason": "$grpMeldingenThuis is not a simple parameter",
+    "x-dart": "String get ogWaarschuwAlsMeldingenAan =>\n      'Akkor működik, ha az értesítések be vannak kapcsolva ($grpMeldingenThuis).';"
+  },
   "tijdNaKlokwissel": "{tijd} (még nem állt át a gép órája? Akkor {oud})",
   "infoOver": "Magyarázat: {onderwerp}",
   "jaarOpbrengstAnderePlek": "Ez a szám a korábbi lakóhelyedhez tartozik, itt nem számít bele. Ha tudod, mennyit termeltek itt a paneleid egy év alatt, írd be.",
@@ -926,7 +962,7 @@
   "@weekTitelApparaten": {
     "x-dart-only": true,
     "x-dart-reason": "call to weekdagLang",
-    "x-dart": "String weekTitelApparaten(int weekday) =>\n      'A hét legjobb napja: ${weekdagLang(weekday)}';"
+    "x-dart": "String weekTitelApparaten(int weekday) =>\n      'A legjobb nap a készülékeidnek: ${weekdagLang(weekday)}';"
   },
   "bewarenMislukt": "A mentés nem sikerült. Megtelt a telefonod? Szabadíts fel egy kis helyet, és próbáld újra.",
   "tijdVanTot": "{van} és {tot} között",
@@ -1043,6 +1079,10 @@
   "koppelStapSparky": "A helyi API a 95-ös firmware-től be van kapcsolva (Flint: 105). A Chargee appban ellenőrizheted: Profile → My House → Local API. Az app csak titkosítás nélküli mérőt olvas, mint Hollandiában és Belgiumban.",
   "koppelStapSmartGateways": "Csatlakoztasd az átjárót a wifidhez a Smart Gateways útmutatója szerint. Írd be ide az átjáró IP-címét; a routeredben találod. Az app a 82-es portot olvassa.",
   "koppelStapEcoTracker": "Írd be ide az EcoTrackered IP-címét; a routeredben találod. Nincs kapcsolat? Nézd meg az everHome appban, hogy be van-e kapcsolva a Lokaler HTTP-Server.",
+  "aqKoppelStapAdres": "Írd ide az eszköz IP-címét; a routeredben találod. Az app csak olvas.",
+  "aqKoppelStapGoEController": "A go-e appban kapcsold be a Controller helyi HTTP API v2 felületét. Írd ide a Controller IP-címét. Az app csak a hálózatot és a napelemeket olvassa.",
+  "aqKoppelStapSmartEvse": "Írd be a SmartEVSE IP-címét. Az app azt a mérőt olvassa, amelynek a menüben EV METER a neve; ha az Disabled, nincs leolvasható teljesítmény.",
+  "aqKoppelMenu": "A gyártó menüjében: {pad}. Más nyelven más lehet a neve.",
   "koppelStapEvcc": "Írd ide annak az eszköznek az IP-címét, amelyen az evcc fut; a routeredben találod. Az app az evcc-ből olvassa a házi akkumulátorodat, a paneleidet és azt, amit a töltőd most tölt, 7070-es port. Semmit sem vezérel. Ha az evcc-nek van hálózati mérője, az app azt is olvassa, amit az mér.",
   "koppelStapIammeter": "Csatlakoztasd az IAMMETER-t a wifidhez. Írd be ide az IP-címét; a routeredben találod. Az app csak a teljesítményt olvassa, az IAMMETER felhője nélkül.",
   "koppelStapIotawatt": "Az IoTaWattban nevezd el a hálózati csatlakozásod sorozatát Gridnek, a paneleidét pedig Solarnak. Kapcsold be Gridnél az „Allow negative values” opciót, hogy az app lássa, mikor táplálsz vissza. Van jelszó az IoTaWattodon? Akkor az app egyelőre nem tudja olvasni. Hagyd meg a jelszót.",
@@ -1082,9 +1122,23 @@
   "uitnodigingBericht": "",
   "@uitnodigingBericht": {
     "x-dart-only": true,
-    "x-dart-reason": "$uitnodigingGeldig is not a simple parameter",
-    "x-dart": "String uitnodigingBericht(String code) =>\n      '$uitnodigingGeldig ${huisBericht(code)}';",
+    "x-dart-reason": "parameter appSite (String?)",
+    "x-dart": "String uitnodigingBericht(String code, {String? appSite}) => [\n        '$uitnodigingGeldig ${huisBericht('')}'.trimRight(),\n        appSite == null\n            ? uitnodigingNieuweApp\n            : '$uitnodigingNieuweApp\\n$appSite',\n        code,\n      ].join('\\n\\n');",
     "x-inherited": true
+  },
+  "uitnodigingNieuweApp": "",
+  "@uitnodigingNieuweApp": {
+    "x-dart-only": true,
+    "x-dart-reason": "$alElders is not a simple parameter",
+    "x-dart": "String get uitnodigingNieuweApp =>\n      \"Még nincs SunMoment a telefonodon? Telepítsd az appot, koppints az első képernyőn erre: „$alElders”, és illeszd be a kódot.\";"
+  },
+  "uitnodigingEerstApp": "A másik telefonon még nincs SunMoment? Előbb telepítsd ott az appot. A kód csak 10 percig működik.",
+  "huisUitlegPrijs": "Kapcsold össze az otthonod telefonjait. Így látod, mit indított el már valaki más. Minden titkosítva van; mi nem tudjuk elolvasni.",
+  "huisAlleenZonPrijs": "",
+  "@huisAlleenZonPrijs": {
+    "x-dart-only": true,
+    "x-dart-reason": "$alGedaan is not a simple parameter",
+    "x-dart": "String get huisAlleenZonPrijs =>\n      \"A háztartás többi tagja látja, mit indítottál el ma vagy tegnap és mikor, a „$alGedaan” jelzést is. A megtakarításod csak a saját telefonodon számít. A „$vandaagNiet” csak a tiéd.\";"
   },
   "koppelShellyKanalen": "Összes csatorna összeadása",
   "koppelShellyKanalenHulp": "A Shellydnek több csatornája van. Együtt az egész házat mérik? Kapcsold be ezt. Valamelyik csatorna csak a napelemeket vagy egy készüléket mér? Hagyd kikapcsolva.",
@@ -1132,7 +1186,12 @@
   "liveMinderZon": "A paneleid most kevesebbet adnak, mint várható volt.",
   "liveOmvormerStoring": "Az invertered hibát jelez. Nézd meg a saját appjában, vagy hívd a szerelődet.",
   "batterijCheckVraag": "Mit adna egy házi akkumulátor?",
-  "batterijCheckUitkomst": "Egy {size} kWh-s akkuval: naponta kb. {low}–{high} kWh az akkuból az otthonodnak a következő {n} napon.",
+  "batterijCheckUitkomst": "",
+  "@batterijCheckUitkomst": {
+    "x-dart-only": true,
+    "x-dart-reason": "call to oneOrRange",
+    "x-dart": "String batterijCheckUitkomst(String size, String low, String high, int n) =>\n      \"Egy $size\\u00A0kWh-s akkuval: naponta kb. ${oneOrRange(low, high)}\\u00A0kWh az akkuból az otthonodnak a következő $n napon.\";"
+  },
   "batterijCheckGeen": "A következő napokban túl kevés nap marad meg egy akku töltéséhez.",
   "batterijCheckUitleg": "Becslés az időjárás-előrejelzésből és abból a fogyasztásból, amellyel az app számol (90% használható, 89% hatásfok). Nem vásárlási tanács, és semmit nem mond a megtérülésről.",
   "autoKmKnop": "Kilométerből",
@@ -1396,7 +1455,7 @@
   "amKoppelMeterPin": "A WattWächtered még nem kap teljesítményadatot a mérőórádtól. Rajta van a mérőóra optikai portján? Ha még így sem ad semmit, előbb oldd fel a mérőórád PIN-kódját.",
   "amKoppelEsphomeNamen": "Az ESPHome-olvasódnak nincs „Power Consumed” és „Power Produced” nevű érzékelője. Az app csak ezeket a neveket olvassa, ahogy a SlimmeLezeren vannak.",
   "amKoppelLocalNaam": "Nem működik a névvel? Akkor írd be az IP-címet; a routeredben találod.",
-  "amKoppelShellyGeenEm": "Ennek a Shellynek nincs olyan energiamérője, amelyet az app kiolvas. Az app egy Shelly Pro 3EM-et, Pro EM-et vagy EM Gen3-at olvas.",
+  "amKoppelShellyGeenEm": "Ennek a Shellynek nincs olyan energiamérője, amelyet az app kiolvas. Az app ezeket olvassa ki: Shelly EM, 3EM, Pro 3EM, Pro EM és EM Gen3.",
   "amKoppelGeenMeterData": "Az eszköz válaszol, de most nem kap adatot a mérőórádtól. Jól csatlakozik a mérőóra portjára? Próbáld újra egy perc múlva.",
   "amKoppelHaGeenSensoren": "A Home Assistant válaszol, de az Energia irányítópultod még nem ismer hálózatot, paneleket vagy akkumulátort. Állítsd be őket ott, és koppints újra a Teszt gombra.",
   "amKoppelTasmotaPad": "Az app nem találja ezt az értéket a Tasmota-eszközödben. Ezeket adja: {paden}. Írd be valamelyiket a Mért érték mezőbe.",
@@ -1577,6 +1636,9 @@
   },
   "proefEenRegel": "{dagen} nap ingyen, utána egyszeri fizetés, ha szeretnéd.",
   "kiesEerstPlaats": "Előbb válaszd ki a településed.",
+  "kiesPlaatsUitLijst": "Koppints a településedre a listában.",
+  "zonVoorbijVandaag": "A mai napsütésnek vége.",
+  "zonnigsteUrenVoorbij": "A mai legnaposabb órák már elmúltak.",
   "nogGratis": "Még {days} nap ingyen",
   "weerKort": "Időjárás: Német Meteorológiai Szolgálat (DWD)",
   "prijsRedenMinstDuur": "A legolcsóbb megfelelő időpont.",
@@ -1679,7 +1741,12 @@
   "maandBlokken": "Itt az árad attól függ, mennyi áramot használsz havonta, nem az időponttól.",
   "terugleverenLevertNiets": "Itt semmit sem kapsz a betáplált áramért. Minden kWh, amit magad használsz el, a teljes áramárat spórolja meg.",
   "terugleverenMinder": "Itt a betáplált áramért kevesebbet kapsz, mint amennyibe a hálózati áram kerül. A saját felhasználás tehát megéri.",
-  "terugkoopEigen": "Itt a hálózatba táplált áram átvételi ára a saját szerződésedben szerepel a szolgáltatóddal. Add meg az áraidnál, és az app megmutatja, mennyit ér a saját áram használata.",
+  "terugkoopEigen": "",
+  "@terugkoopEigen": {
+    "x-dart-only": true,
+    "x-dart-reason": "$instellingen is not a simple parameter",
+    "x-dart": "String get terugkoopEigen =>\n      \"Itt a hálózatba táplált áram átvételi ára a saját szerződésedben szerepel a szolgáltatóddal. Add meg az áraidnál ($instellingen → $stroomEnPrijs), és az app megmutatja, mennyit ér a saját áram használata.\";"
+  },
   "regelPiekNetbedrijf": "A hálózati díjad egy része attól függ, mennyi áramot használsz egyszerre. Hogy ezt hogyan mérik, azt a hálózati elosztó dönti el. Sok nagy készülék egyszerre általában drágábbá teszi.",
   "regelPiekBlokken": "A hálózati díjad egy része az idősávonként megállapodott teljesítménytől függ. Ez az idősávonkénti öt legnagyobb negyedórád átlaga, októbertől szeptemberig mérve. Ha túlléped, a többletért külön fizetsz. Sok nagy készülék egyszerre drágábbá teszi. A hálózati elosztótól kérheted a megállapodott teljesítmény módosítását.",
   "piekNotitieAlgemeen": "Egymás után, ne egyszerre: így a legnagyobb fogyasztásod alacsony marad, és vele a hálózati díjad egy része is.",
@@ -1841,6 +1908,14 @@
     "x-dart-reason": "parameter from (String?), to (String?)",
     "x-dart": "String autoRest(String kwh, {String? from, String? to}) =>\n      from == null || to == null ? \"A többi (${approxKwh(kwh)}) a hálózatból jön.\" : \"A többi (${approxKwh(kwh)}): $from és $to között.\";"
   },
+  "autoOp1FaseMeer": "1 fázison több jön a tetődről.",
+  "autoWeinigZon": "",
+  "@autoWeinigZon": {
+    "x-dart-only": true,
+    "x-dart-reason": "parameter today (bool)",
+    "x-dart": "String autoWeinigZon(String from, String to, {required bool today}) =>\n      \"Autó: ${today ? 'ma' : 'holnap'} kevés napsütés marad. Mégis töltened kell? $from és $to között van a legtöbb napsütés.\";"
+  },
+  "ampMinUitleg": "Nem tudod csökkenteni a töltőáramot? Akkor válaszd ugyanazt, mint fent.",
   "autoDeelsNet": "Egy része a hálózatból jön.",
   "autoZelf": "Igen, a töltőm magától intézi",
   "warmtepompProgramma": "Meleg víz: állítsd a hőszivattyú melegvíz-programját {from}⁠–⁠{to} közé.",
@@ -2070,8 +2145,8 @@
   "tipEigenDroger": "",
   "@tipEigenDroger": {
     "x-dart-only": true,
-    "x-dart-reason": "$grpApparaten is not a simple parameter",
-    "x-dart": "String get tipEigenDroger =>\n      \"A te szárítógépeddel számolva (lásd: $grpApparaten).\";"
+    "x-dart-reason": "$instellingen is not a simple parameter",
+    "x-dart": "String get tipEigenDroger =>\n      \"A te szárítógépeddel számolva (lásd: $instellingen → $grpApparaten).\";"
   },
   "uurGeenZon": "Napelemmel az app a saját napenergiádra tervez: a napos órákban a saját áramod a legolcsóbb. Szürke napokon nézd meg a szolgáltatód appjában.",
   "uurGeenLeverancier": "Az olcsó órákat a szolgáltatód appjában találod.",
@@ -2151,7 +2226,12 @@
   },
   "meldingOplossen": "Javítás",
   "batterijVooraf": "A telefonod korlátozza az app akkuhasználatát. Egy értesítés így késve vagy egyáltalán nem érkezhet meg. Állítsd az app akkuhasználatát „Korlátlan” értékre.",
-  "proefLaterStarten": "A próbaidőszakot később is elindíthatod, amikor visszatér a nap. Addig a mai nap legnaposabb pillanata ingyenes marad.",
+  "proefLaterStarten": "",
+  "@proefLaterStarten": {
+    "x-dart-only": true,
+    "x-dart-reason": "parameter zon (bool)",
+    "x-dart": "String proefLaterStarten({required bool zon}) =>\n      \"A próbaidőszakot később is elindíthatod, amikor visszatér a nap.${zon ? ' Addig a mai nap legnaposabb pillanata ingyenes marad.' : ''}\";"
+  },
   "proefNietsGemeten": "",
   "@proefNietsGemeten": {
     "x-dart-only": true,
@@ -2173,6 +2253,11 @@
     "x-dart": "String get thuisWisseltMeer =>\n      \"Minden napra saját időpontot itt választhatsz: $instellingen → $grpMeldingenThuis → $grpThuisWeg.\";"
   },
   "hintNacht": "Inkább ne éjjel?",
+  "nieuwTijden": "Az app mostantól pontosabban választja ki az indítási időket. Ezért eltérhetnek attól, amit megszoktál.",
+  "nieuwOverdagWeg": "Napközben nincs otthon senki? Az app most megmondja, mit érdemes tenni indulás előtt, és mit, amikor hazaérsz.",
+  "nieuwAutoZon": "Az autód mostantól gyakrabban kap töltési időt a saját napenergiádból.",
+  "nieuwLangApparaat": "A medencepumpa vagy más, órákig működő készülék mostantól a legnaposabb órákat kapja.",
+  "nieuwTimerStap": "Az időzítőd 2 vagy 3 órás lépésekben állítható? Ezt most már megadhatod a készülékeidnél. Így a tanács illik az időzítődhöz.",
   "nieuwKoppelenZon": "Újdonság: csatlakoztasd a mérődet, az invertert vagy a házi akkumulátort, többnyire a saját wifiden. Akkor az app megmutatja, mennyit adnak most valójában a paneleid, és mennyi marad.",
   "nieuwKoppelenAccu": "Újdonság: csatlakoztasd az invertert vagy az akkumulátort, többnyire a saját wifiden. Akkor az app megmutatja, mennyire van most valójában tele az akkumulátorod, és mennyit adnak a paneleid.",
   "nieuwKoppelenMeter": "Újdonság: csatlakoztasd az okosmérődet a saját wifiden. Akkor az app megmutatja, mennyit vesz most az otthonod a hálózatból. Csak olvasás, csak otthon.",
@@ -2278,7 +2363,7 @@
     "x-dart": "String eersteWeekBedrag(String kop) =>\n      '$kop: ennyit hozhat. Hogy nálad mennyit hoz, néhány hét múlva itt látod: $overzichtTitel.';"
   },
   "proefBegonnenTitel": "Elkezdődött a próbaidőszakod",
-  "proefBegonnenTekst": "Az app most már tényleg tud segíteni. Ezért mától fut az ingyenes, {dagen} napos próbaidőszakod. Csak ki akartad próbálni? Állítsd vissza a beállításaidat {proberen} napon belül, és ez a próbaidőszak nem számít bele. Erre csak egyszer van lehetőség.",
+  "proefBegonnenTekst": "Az app most már tényleg tud segíteni. Ezért mától fut az ingyenes, {dagen} napos próbaidőszakod. Csak ki akartad próbálni? Állítsd vissza a beállításaidat ({pad}) {proberen} napon belül, és ez a próbaidőszak nem számít bele. Erre csak egyszer van lehetőség.",
   "avondNachtStil": "",
   "@avondNachtStil": {
     "x-dart-only": true,
@@ -2327,7 +2412,12 @@
   "huisNaamNieuw": "Az új ház neve",
   "huisNaamThuis": "Otthon",
   "huisNaamVakantie": "Nyaraló",
-  "huisNieuwStart": "Az új ház ugyanazokkal a beállításokkal indul, napló nélkül. Utána a beállításokban válaszd ki a ház helyét és paneleit.",
+  "huisNieuwStart": "",
+  "@huisNieuwStart": {
+    "x-dart-only": true,
+    "x-dart-reason": "$grpPlaatsPanelen is not a simple parameter",
+    "x-dart": "String get huisNieuwStart =>\n      \"Az új ház ugyanazokkal a beállításokkal indul, napló nélkül. Utána a beállításokban ($grpPlaatsPanelen) válaszd ki a ház helyét és paneleit.\";"
+  },
   "huisWisselMislukt": "A váltás nem sikerült. Továbbra is ez a ház van használatban: {name}. Próbáld újra később.",
   "huisWisselVraag": "Átváltasz erre: {name}? Az app újraindul annak a háznak a beállításaival és naplójával.",
   "huisWisselen": "Váltás",
@@ -2748,7 +2838,7 @@
   "@winterTekst": {
     "x-dart-only": true,
     "x-dart-reason": "parameter balkon (bool)",
-    "x-dart": "String winterTekst(int maand, {bool balkon = false}) => balkon\n      ? 'Az erkélyes napelemkészleted nagyjából ${const ['januárig', 'februárig', 'márciusig', 'áprilisig', 'májusig', 'júniusig', 'júliusig', 'augusztusig', 'szeptemberig', 'októberig', 'novemberig', 'decemberig'][maand - 1]} kevés napot kap. Napos napon azonban itt is látod a legjobb időpontot.'\n      : 'A tetőd nagyjából ${const ['januárig', 'februárig', 'márciusig', 'áprilisig', 'májusig', 'júniusig', 'júliusig', 'augusztusig', 'szeptemberig', 'októberig', 'novemberig', 'decemberig'][maand - 1]} kevés napot kap. Napos napon azonban itt is látod a legjobb időpontot.';"
+    "x-dart": "String winterTekst(int maand, {bool balkon = false}) => balkon\n      ? 'Az erkélyes napelemkészleted nagyjából ${const ['januárig', 'februárig', 'márciusig', 'áprilisig', 'májusig', 'júniusig', 'júliusig', 'augusztusig', 'szeptemberig', 'októberig', 'novemberig', 'decemberig'][maand - 1]} kevés napot kap. Napos napon itt továbbra is látod a legjobb időpontot.'\n      : 'A paneleid nagyjából ${const ['januárig', 'februárig', 'márciusig', 'áprilisig', 'májusig', 'júniusig', 'júliusig', 'augusztusig', 'szeptemberig', 'októberig', 'novemberig', 'decemberig'][maand - 1]} kevés napot kapnak. Napos napon itt továbbra is látod a legjobb időpontot.';"
   },
   "netTip": "Jó a hálózatnak: {van} és {tot} között használj minél kevesebb áramot. A világítás, a tévé és a laptop nem gond.",
   "netTipBron": "Forrás: holland kormány (Rijksoverheid)",
@@ -2900,6 +2990,7 @@
   "beveiligingMail": "Biztonsági probléma? Írj nekünk e-mailt.",
   "meldingAanzetten": "Bekapcsolás",
   "urenOntbreken": "Válaszd ki, mely órák olcsóbbak. Addig az app egy árral számol.",
+  "urenVerlopen": "Az app nem biztos abban, hogy az óráid ({naam}) még helyesek. Frissítsd az appot, vagy add meg te az olcsó óráidat. Addig az app egy árral számol.",
   "urenKiezen": "Válaszd ki az olcsó órákat",
   "uurprijzenNogNiet": "Erre a napra még nincsenek órás árak. A holnapi árak általában délután vagy este érkeznek.",
   "dektMetZon": "",
@@ -3128,6 +3219,7 @@
   "bandLaag": "Ingyenes vagy nagyon olcsó",
   "bandDal": "Olcsó órák",
   "bandMidden": "Átlagos órák",
+  "waaromDeelsGoedkoop": "A program egy része az olcsó órákban fut ({tijd}).",
   "bandPiek": "Drága órák",
   "bandNaam": "",
   "@bandNaam": {
@@ -3309,6 +3401,7 @@
     "x-dart": "String ogPastNiet(String names, {required bool isToday}) =>\n      isToday ? 'Ma nem fér bele az akkuba: $names.' : 'Holnap nem fér bele az akkuba: $names.';"
   },
   "ogTeZwaar": "Túl erős az invertered számára: {names}.",
+  "ogKoudeWas": "A hideg mosás nem melegíti a vizet, és sokkal kevesebb áram kell hozzá.",
   "ogMeldingTitel": "Holnap szűkös lesz az áram",
   "ogMeldingTekst": "",
   "@ogMeldingTekst": {
@@ -3360,7 +3453,12 @@
   "schattingZekerHoog": "Megbízhatóság: magas.",
   "schattingZekerMiddel": "Megbízhatóság: közepes. Irányként használd a becslést, ne ígéretként.",
   "schattingZekerLaag": "Megbízhatóság: alacsony. Csak durva irányként használd a becslést.",
-  "schattingBijgewerkt": "Ezek a számok frissítve: {datum}.",
+  "schattingBijgewerkt": "",
+  "@schattingBijgewerkt": {
+    "x-dart-only": true,
+    "x-dart-reason": "call to datumEind",
+    "x-dart": "String schattingBijgewerkt(String datum) =>\n      \"Ezek a számok frissítve: ${datumEind(datum)}\";"
+  },
   "schattingBronnenUitleg": "A becslés a saját munkánk, nyílt adatokból készült. Ezeket az adatokat feldolgoztuk. Az adatok készítői a becslést nem készítették és nem hagyták jóvá.",
   "schattingNiet": "Rólad semmi nem megy el: az app csak az árzónád fájlját tölti le, ami ott mindenkinek ugyanaz. Mint minden kérésnél, a szerver látja az IP-címedet (lásd az adatvédelmi nyilatkozatot). Nem használunk fizetős tőzsdei adatot, csak licenccel vagy írásos engedéllyel rendelkező nyílt adatot.",
   "schattingTwijfel": "Bizonytalan vagy? Nézd meg a szolgáltatód appjában: ott a valódi árad.",
@@ -3618,7 +3716,7 @@
   "opbrengstVraag": "Hány kWh-t mutatott az inverter appja tegnapra?",
   "opbrengstVeld": "Tegnapi termelés",
   "waakhondUitlegTitel": "Mit csinál a figyelő?",
-  "waakhondUitleg": "Az app minden nap kiszámolja, mennyi áramot kellene termelniük a paneleidnek.\n\nIdőnként add meg, mit mutat az inverter appja. A figyelő ezután összeveti a két számot. Csak az elég napos napok számítanak.\n\nHa már legalább 5 ilyen napot megadtál, a figyelő az utolsó 4 hónap megadott napjainak átlagát összeveti a várttal. Az eredményt itt látod, a Ma képernyőn. Ha egyértelműen túl alacsony, valami gond lehet: egy inverter, amely folyton kiesik, egy hibás panel, szennyeződés vagy új árnyék.\n\nAz app azt is felhasználja, amit megadsz, hogy pontosítsa az előrejelzést. A legutóbbi napok számítanak a legjobban.\n\nHa semmit sem adsz meg, a figyelő nem csinál semmit.",
+  "waakhondUitleg": "Az app minden nap kiszámolja, mennyi áramot kellene termelniük a paneleidnek.\n\nIdőnként add meg, mit mutat az inverter appja. A figyelő ezután összeveti a két számot. Csak az elég napos napok számítanak.\n\nHa már legalább 5 ilyen napot megadtál, a figyelő az utoljára megadott napok (legfeljebb 20) átlagát összeveti a várttal. Az eredményt itt látod, a Ma képernyőn. Ha egyértelműen túl alacsony, valami gond lehet: egy inverter, amely folyton kiesik, egy hibás panel, szennyeződés vagy új árnyék.\n\nAz app azt is felhasználja, amit megadsz, hogy pontosítsa az előrejelzést. A legutóbbi napok számítanak a legjobban.\n\nHa semmit sem adsz meg, a figyelő nem csinál semmit.",
   "begrepen": "Értem",
   "opslaan": "Mentés",
   "annuleren": "Mégse",
@@ -3667,6 +3765,7 @@
   "widgetPinKnop": "Widget hozzáadása",
   "nietNu": "Most nem",
   "feedbackTitel": "Visszajelzés és súgó",
+  "feedbackRij": "Írj nekünk üzenetet",
   "feedbackUitleg": "Valami nem jó, vagy van egy ötleted? Az üzeneted a saját levelező- vagy üzenetküldő appodon keresztül megy. Nyugodtan írj magyarul.",
   "feedbackNaar": "E-mail-címünk: {email}",
   "feedbackSoort": "",
@@ -3789,15 +3888,15 @@
   },
   "timerStapVraag": "Milyen lépésekben állítható az időzítőd?",
   "timerStapHint": "Először félórás, később egész órás lépésekben? Akkor ezt válaszd: „{uur}”.",
-  "timerMerkStapEerstHalf": "{grens} felett ez a gép egész órás lépésekben állítható. Lépésnek ezt válaszd: „{uur}”.",
-  "timerMerkStapVan": "Ennek a gépnek a lépésköze: {uren}.",
+  "timerMerkStapEerstHalf": "{grens} felett ennek a gépnek az időzítője egész órás lépésekben állítható. Lépésnek ezt válaszd: „{uur}”.",
+  "timerMerkStapVan": "A gép időzítőjének lépésköze: {uren}.",
   "timerMerkMaxVerschilt": "Hogy meddig állítható előre, az a típustól függ.",
   "timerLetOpKop": "Mást csinál a gép?",
   "timerLetOpStart": "Nem számol vissza? Nézd meg, hogy jól be van-e csukva az ajtó, és megnyomtad-e a startot.",
   "timerLetOpMeteen": "Azonnal elindul? Akkor a választott idő rövidebb a programnál. Válassz hosszabbat.",
   "timerLetOpUit": "Kikapcsoltad, vagy áramszünet volt? Ilyenkor az időzítés gyakran elvész. Állítsd be újra.",
   "timerLetOpSlot": "Nem reagálnak a gombok? Lehet, hogy be van kapcsolva a gyerekzár. Gyakran úgy oldható fel, hogy pár másodpercig nyomva tartod a lakatos gombot.",
-  "timerLetOpWasmiddel": "Sokáig kell várnia a mosásnak? Akkor inkább mosóport használj, ne folyékony mosószert.",
+  "timerLetOpWasmiddel": "Sokáig kell várnia a szennyesnek? Akkor inkább mosóport használj, ne folyékony mosószert.",
   "accuVeilig": "Kerékpár, roller vagy robogó akkuját csak akkor töltsd, ha otthon és ébren vagy. Ha tele van, húzd ki a töltőt.",
   "voorbeeldAirco": "Mobil klíma",
   "voorbeeldBroodbakmachine": "Kenyérsütő gép",
@@ -3818,6 +3917,12 @@
   "timerMerkGeenSchakelaar": "Ne tegyél időkapcsolót vagy más kapcsolót a konnektor és a gép közé. A használati útmutató tiltja.",
   "timerMerkTeKort": "Rövidebb az idő, mint a program? Akkor azonnal elindul.",
   "timerMerkVenster": "Az órán egy kezdési és egy befejezési időt választasz. Vedd át őket az appból.",
+  "timerStapZelfAan": "{naam}: ha az időzítő lépésköze {stap}, nem fér bele a napos órákba. Kézzel bekapcsolhatod ekkor: {tijd}.",
+  "timerMerkVensterStart": "Az órán csak egy kezdési időt választasz. Vedd át az appból.",
+  "timerMerkVensterUren": "Az órán egy kezdési időt választasz, majd az órák számát. Számold meg az órákat a kezdéstől a befejezésig az appban.",
+  "timerMerkStopKnop": "Törölnéd? Nyomd meg még egyszer az időzítő gombját.",
+  "timerMerkSlotOpen": "Le van zárva a töltő? Akkor nem indul el a töltés. Előbb oldd fel.",
+  "timerMerkLaadklep": "Csatlakoztasd a kábelt, és zárd be az autót. Utána egy percen belül nyomd meg a töltőfedél gombját. Az autó csak ezután vár.",
   "timerLetOpSchakelklok": "Ne csatlakoztasd a mosógépet, a szárítógépet vagy a mosogatógépet időkapcsolóhoz vagy okoskonnektorhoz. Sok gyártó tiltja. Használd a gép saját időzítőjét.",
   "timerMerkFout": "{modellen} típusod van, 2024 augusztusa és novembere között gyártva? Egy hiba miatt azonnal elindulhat. A gyártó ingyen megjavítja.",
   "timerMerkStap10": "Ez a gép tízperces lépésekben állítható.",
@@ -3875,8 +3980,20 @@
     "x-dart": "String get backupTerugzetten =>\n      'Visszaállítás: koppints erre: „$verhuisOpenen”, és válaszd a mappa legújabb fájlját.';"
   },
   "backupIphone": "iPhone-on vagy iPaden az adataid benne vannak a készülék saját biztonsági mentésében (iCloud vagy a számítógéped), ha be van kapcsolva.",
+  "tochThuis": "",
+  "@tochThuis": {
+    "x-dart-only": true,
+    "x-dart-reason": "parameter isToday (bool)",
+    "x-dart": "String tochThuis({required bool isToday}) => isToday\n      ? \"Ma mégis otthon lesz valaki\"\n      : \"Holnap mégis otthon lesz valaki\";"
+  },
+  "nogEenWas": "Van még egy adag mosnivalód? Indítsd {van} és {tot} között, akkor az is nagyrészt napenergiával megy.",
+  "nogTeKomen": "",
+  "@nogTeKomen": {
+    "x-dart-only": true,
+    "x-dart-reason": "call to approxKwh",
+    "x-dart": "String nogTeKomen(String kwh) => \"Ma még várható: ${approxKwh(kwh)}.\";"
+  },
   "ookGoed": "Az is jó: indítás {tijd}-kor",
-  "ookGoedVoor": "{apparaat} – az is jó: indítás {tijd}-kor",
   "betereVertalingLink": "Jobb fordítás? Szólj nekünk",
   "regelWaardeBesparing": "Egy saját magad által felhasznált kWh körülbelül {bedrag} összeggel többet ér, mint egy hálózatba visszatáplált kWh.",
   "regelWaardeSchatting": "Ez óvatos becslés. Mi magunk számoltuk ki az alábbi forrás alapján.",
@@ -3925,7 +4042,7 @@
   "regelFeitGeenBtwTitel": "Most nincs áfa a napelemen és az akkumulátoron",
   "regelFeitGeenBtw": "Napelemet vagy házi akkumulátort szereltetsz fel? Most nem fizetsz áfát. Utána 5% lesz. Ha szerelés nélkül veszed, fizetsz áfát.",
   "regelFeitPiekVergoedingTitel": "Többet kapsz a csúcsidőben betáplált áramért",
-  "regelFeitPiekVergoeding": "A hálózati cégeknek fizetniük kell a csúcsidőben betáplált áramért. Kérdezd meg a szolgáltatódat, melyek ezek az órák, és mennyit kapsz.",
+  "regelFeitPiekVergoeding": "A hálózati elosztóknak fizetniük kell a csúcsidőben betáplált áramért. Kérdezd meg a szolgáltatódat, melyek ezek az órák, és mennyit kapsz.",
   "regelFeitUurprijsTitel": "Óránkénti ár választása",
   "regelFeitUurprijs": "Még havi árat kapsz a betáplált áramért? Kérhetsz óránkénti árat a szolgáltatódtól. Ekkor a megmaradt összeg nagyobb részét fizethetik ki. A havi árra már nem lehet visszatérni.",
   "regelFeitAftrekTitel": "Adókedvezmény a 2026-os napelemre",
@@ -3935,7 +4052,7 @@
   "regelFeitVerlooptTitel": "Lejár a jóváírásod",
   "regelFeitVerloopt": "A betáplált áramért kapott jóváírás {maanden} hónapig érvényes. Utána már nem vonják le a számládból. Használd fel időben.",
   "regelFeitAnderHuisTitel": "Jóváírás egy másik otthonra",
-  "regelFeitAnderHuis": "Maradt jóváírásod a betáplált áramból? Egy másik, a nevedre szóló otthonnál is felhasználhatod, ugyanannál a hálózati cégnél vagy szolgáltatónál. Kérdezz rá.",
+  "regelFeitAnderHuis": "Maradt jóváírásod a betáplált áramból? Egy másik, a nevedre szóló otthonnál is felhasználhatod, ugyanannál a hálózati elosztónál vagy szolgáltatónál. Kérdezz rá.",
   "regelFeitPerMaandTitel": "Havonta számolják el",
   "regelFeitPerMaand": "A betáplált áramot csak az ugyanabban a hónapban a hálózatból vett árammal számolják össze. A napos hónapokban ezért minél többet használj fel magad.",
   "regelFeitAanmeldenTitel": "Jelentsd be a napelemeidet",
@@ -3946,6 +4063,26 @@
   "regelFeitHelft": "Általában a tetőd áramának legfeljebb a felét adhatod el a hálózatnak. Háztartásként ehhez nem kell vállalkozást bejegyeztetned.",
   "regelFeitKortingOverTitel": "Maradt adójóváírásod korábbról?",
   "regelFeitKortingOver": "A 2025 után felszerelt napelemre már nincs szövetségi adójóváírás. Maradt még valami a korábbi jóváírásból? Átviheted a következő bevallásodba.",
+  "regelFeitOudeDatumTitel": "A régi rendszer egy adott napon véget ér",
+  "regelFeitOudeDatum": "Még a régi rendszerben vagy, ahol a betáplált áramot levonják a fogyasztásodból? Ez mindenkinél az itt látható napon ér véget. Utána jobban megéri magadnak felhasználni a napenergiát.",
+  "regelFeitMeldNaTitel": "Új napelem? Jelentsd be",
+  "regelFeitMeldNa": "Jelentsd be az új napelemet: {naam}. Ha az indulás utáni négy héten belül megteszed, időben vagy.",
+  "regelFeitMeldVoorTitel": "Előbb bejelentés, aztán bekapcsolás",
+  "regelFeitMeldVoor": "Jelentsd be a napelemet, mielőtt áramot termelne: {naam}. Ezt gyakran a szerelő cég intézi. Kérdezz rá.",
+  "regelFeitNulBtwTitel": "Nincs áfa az otthoni napelemen",
+  "regelFeitNulBtw": "Napelemet szereltetsz a házadra? A napelem és a szerelés után nem fizetsz áfát.",
+  "regelFeitKleinBelastingvrijTitel": "Kis rendszer? Nincs jövedelemadó",
+  "regelFeitKleinBelastingvrij": "Eladod a saját házadon lévő napelem áramát? Kis rendszernél ez után nem fizetsz jövedelemadót. A forrásban látod, mekkora méretig érvényes.",
+  "regelFeitTwintigJaarTitel": "A térítés 20 évig jár",
+  "regelFeitTwintigJaar": "A betáplált áramért járó törvényi térítés 20 évig tart. Nézd meg, nálad mikor ér véget. Így időben választhatsz valami újat.",
+  "regelFeitUurMarktTitel": "A térítés az adott pillanat árát követi",
+  "regelFeitUurMarkt": "Nincs más megállapodásod a hálózati elosztóval? Akkor a betáplált áramért járó térítés az adott pillanat piaci árát követi. Napos órákban ez alacsony lehet. A kis rendszereknél marad egy minimális térítés.",
+  "regelFeitOpAfstandTitel": "Napelem távoli visszafogása vészhelyzetben",
+  "regelFeitOpAfstand": "Az új napelemeket távolról vissza kell tudni fogni vagy ki kell tudni kapcsolni. Ez csak a hálózat vészhelyzetében történik meg, végső eszközként. Néha csak bizonyos mérettől érvényes.",
+  "regelFeitStopcontactTitel": "Napenergia áramszünet idején",
+  "regelFeitStopcontact": "Áramszünet van? Sok napelemes rendszernek van vészüzemmódja saját konnektorral. Már most nézd meg, hol van ez a konnektor, és hogyan kapcsolható be a vészüzemmód.",
+  "regelFeitSteunTitel": "Támogatás otthoni napelemre",
+  "regelFeitSteun": "Van támogatás a házadra szerelt napelemre: {naam}. Nézd meg a forrásban, hogy megkaphatod-e. Tedd meg, mielőtt bármit megrendelsz.",
   "eenvoudigeWeergave": "Egyszerű nézet",
   "eenvoudigeWeergaveUitleg": "Csak azt mutatja, mit kell most tenned, nagy betűkkel.",
   "meerContrast": "Nagyobb kontraszt",
@@ -4096,7 +4233,7 @@
     "x-dart": "String specialWaarom(bool avoid, String from, String to) => avoid\n      ? 'Azt jelezted, hogy ma $from és $to között inkább nem használnál áramot. Az app ekkorra nem tervez semmit.'\n      : 'Azt adtad meg, hogy ma $from és $to között ingyenes vagy nagyon olcsó az áram. Az app ezeket az órákat választja, ha lehet.';"
   },
   "prijsVanafKnop": "Új ár egy naptól",
-  "prijsVanafUitleg": "Például új szerződés január 1-jétől. Addig a napig az app a mostani áraddal számol, utána az újjal. Amit a korábbi években megtakarítottál, az továbbra is a régi áron számít. Amit abban az évben, még a váltás napja előtt takarítottál meg, az is az új áron számít.",
+  "prijsVanafUitleg": "Például új szerződés január 1-jétől. A nap lehet a múltban is. Addig a napig az app a mostani áraddal számol, utána az újjal. Amit a korábbi években megtakarítottál, az továbbra is a régi áron számít. Amit abban az évben, még a váltás napja előtt takarítottál meg, az is az új áron számít.",
   "prijsVanafDag": "Ettől a naptól",
   "prijsVanafRegel": "{datum} napjától: {bedragen}",
   "margeRand": "Az app {min} percre marad az olcsó órák elejétől és végétől, ha a program így is belefér. A mérőd órája kicsit eltérhet. Ez a {min} perc az app saját választása.",
@@ -4136,11 +4273,18 @@
   "alNetUrenAlEr": "Ezek az órák már szerepelnek a listában.",
   "alNetUrenAfgerond": "Egész negyedórákra kerekítve: {uren}.",
   "blokHalf": "Válassz kezdő és záró időpontot is. Különben ez a sáv nem számít.",
-  "prijsAndereOok": "Add meg a másik árat is, és kiszámoljuk a megtakarításodat.",
-  "contractLiepKop": "A szerződésed eddig tartott: {datum}. Még jók a kedvezményes óráid és az árad?",
+  "prijsAndereOok": "Add meg a másik árat is.",
+  "contractLiepKop": "",
+  "@contractLiepKop": {
+    "x-dart-only": true,
+    "x-dart-reason": "call to datumEind",
+    "x-dart": "String contractLiepKop(String datum) =>\n      \"A szerződésed eddig tartott: ${datumEind(datum)} Még jók a kedvezményes óráid és az árad?\";"
+  },
   "vergelijkUurGoedkoperSchatting": "Az órás árakkal, amelyeket az app most ismer, kWh-nként kb. {verschil} összeggel kevesebbet fizetnél, mint ezzel a fix árral. Egy-két nap keveset mond egy egész évről.",
   "vergelijkVastGoedkoperSchatting": "Az órás árakkal, amelyeket az app most ismer, ez a fix ár kWh-nként kb. {verschil} összeggel alacsonyabb lenne. Egy-két nap keveset mond egy egész évről.",
+  "gisterenAlGezet": "Már tegnap este beállítottad az időzítőt? Hagyd úgy.",
   "meldingLaterKlaar": "Később állítod be? Válaszd azt a beállítást, amellyel {tijd} körül kész lesz.",
+  "meldingLaterApp": "Később állítod be? Az appban akkor a megfelelő beállítást látod.",
   "avondLaatRond": "{name}: indítsd holnap {tijd} körül.",
   "prijsVanafKosten": "A visszatáplálási költség is változik? Azon a napon írd át magad.",
   "widgetTijdWeinigUit": "Az időpont keveset változtat a számládon",
@@ -4161,7 +4305,14 @@
     "x-dart-reason": "parameter isToday (bool)",
     "x-dart": "String waaromWachtZonniger(String dag, String kwhDag, String kwhNu,\n          {required bool isToday}) =>\n      \"$dag egy gépi menet ${approxKwh(kwhDag)} saját napenergiát kaphat, ${isToday ? 'ma' : 'holnap'} ${approxKwh(kwhNu)}-t. ${isToday ? 'Ma' : 'Holnap'} nincs jó napos időpont a készülékeidnek, azon a napon valószínűleg lesz.\";"
   },
-  "zelfdePanelenUitleg": "Ugyanazok a panelek? Ekkor az app törli az árnyékot és azt, amit a paneleidről tanult. A paneleid és az akkumulátorod megmarad.",
+  "zelfdePanelenUitleg": "",
+  "@zelfdePanelenUitleg": {
+    "x-dart-only": true,
+    "x-dart-reason": "parameter batterij (bool)",
+    "x-dart": "String zelfdePanelenUitleg({required bool batterij}) =>\n      \"Ugyanazok a panelek? Ekkor az app törli az árnyékot és azt, amit a paneleidről tanult. A paneleid${batterij ? ' és az akkumulátorod' : ''} megmarad.\";"
+  },
+  "verhuisOokGewist": "Ez is törlődik: {namen}.",
+  "verhuisDakOokGewist": "„{ja}” esetén ez is törlődik: {namen}.",
   "detailBereik": "Adj meg egy számot {van} és {tot} {eenheid} között.",
   "verhuisPrijzenWeg": "A saját áramáraid és a szerződésedről adott válaszaid is törlődnek.",
   "timerReiktTeKort": "Ez az időzítő nem ér tovább, mint amennyi ideig a program tart. Ilyenkor az app megad egy időpontot, amikor magad kapcsolod be.",
@@ -4177,9 +4328,19 @@
   "regelStekkerVlaanderen": "{watts} watt alatt és digitális mérővel nem kell bejelentened a készletet. {watts} watttól, vagy régi mérővel, jelentsd be a hálózat üzemeltetőjénél.",
   "nlDalNietAltijdGoedkoper": "Nézd meg azt is, hogy az olcsó órák tényleg olcsóbbak-e. Sok szolgáltatónál ugyanannyiba kerülnek.",
   "regelPiekReferentie": "Hálózati díj a referencia-teljesítményed felett",
-  "regelUiterlijkVanaf": "Legkésőbb ettől érvényes: {datum}. Egyes hálózati területeken korábban.",
+  "regelUiterlijkVanaf": "",
+  "@regelUiterlijkVanaf": {
+    "x-dart-only": true,
+    "x-dart-reason": "call to datumEind",
+    "x-dart": "String regelUiterlijkVanaf(String datum) =>\n      \"Legkésőbb ettől érvényes: ${datumEind(datum)} Egyes hálózati területeken korábban.\";"
+  },
   "netbedrijfVerhuisd": "Elköltöztél. Lehet, hogy most más a hálózati elosztód.",
-  "autoFaseUitleg": "Arról van szó, hogyan töltődik az autód, nem a ház bekötéséről. Nem tudod? Válaszd az 1 fázist.",
+  "autoFaseUitleg": "",
+  "@autoFaseUitleg": {
+    "x-dart-only": true,
+    "x-dart-reason": "parameter noordAmerika (bool)",
+    "x-dart": "String autoFaseUitleg({bool noordAmerika = false}) =>\n      \"Arról van szó, hogyan töltődik az autód, nem a ház bekötéséről. Nem tudod? Válaszd az 1 fázist.\";"
+  },
   "ampUitleg": "Ezt az appban vagy a töltőd adattábláján találod. Ha az autód kisebb árammal tölt, azt válaszd, amit az autó bír.",
   "autoGemeten": "A töltőd mérte: {kw} kW.",
   "autoGemetenOvernemen": "Átveszem",
@@ -4232,17 +4393,18 @@
   "vergelijkGoedkoopHoger": "Az olcsó órákban magasabb az ár, mint a drága órákban. Ez így helyes?",
   "somTipDoeIk": "Egy tipp akkor számít, amikor a „{doeIk}” gombra koppintasz.",
   "gratisVoorJouProefAl": "Nincsenek napelemeid, és egész nap ugyanazt az árat fizeted. Így nincs mit feloldanod: az appban minden ingyenes marad. Ha napelem, olcsó órák vagy órás árak kerülnek be, nem indul új ingyenes próbaidőszak. A korábbi próbaidőszakod marad érvényben.",
+  "gratisVoorJouUurGeen": "Nincsenek napelemeid, és az app nem tudja mutatni az órás áraidat. Amíg ez így van, az appban minden ingyenes marad.",
   "verhuisFoutTeGroot": "Ez a fájl túl nagy. Egy SunMoment-fájl sokkal kisebb. Válaszd a régi telefonon készített fájlt.",
   "bronnenData": "Települések: GeoNames (CC BY 4.0). Készülékek áramfelvételének lefutása: REFIT, University of Strathclyde (CC BY 4.0). Napév településenként: PVGIS, © Európai Unió. Az app feldolgozta ezeket az adatokat.",
   "terugleverGrensUitlegPlan": "Üres = nincs korlát. A hálózati elosztód vagy a telepítőd tudja. Az app ilyenkor a nagy fogyasztókat inkább azokra az órákra teszi, amikor a paneleid ennél többet adnának a hálózatba.",
   "eigenGrens": "A csatlakozásod legnagyobb teljesítménye",
-  "eigenGrensUitleg": "Üres = nincs korlát. Például a főbiztosítékod vagy a szerződésedben lévő teljesítmény. Az app figyelmeztet, ha a terved összesen a korlát fölé ér. Magától semmit sem tesz át. kW-ban: 3 × 25 A kb. 17 kW, 1 × 40 A kb. 9 kW.",
+  "eigenGrensUitleg": "Üres = nincs korlát. Például a főbiztosítékod vagy a szerződésedben lévő teljesítmény. Az app figyelmeztet, ha a terved összesen a korlát fölé ér. Ilyenkor csak az autó kap más időpontot vagy kisebb töltőáramot, a többi marad. kW-ban: 3 × 25 A kb. 17 kW, 1 × 40 A kb. 9 kW.",
   "eigenGrensNotitie": "Egymás után, nem egyszerre: így könnyebb a {kw} határod alatt maradni.",
   "eigenGrensBoven": "{tijd} körül a terved összesen kb. {kw} teljesítményt vesz fel. Ez több, mint a {grens} korlátod. Egy készüléket indíts később.",
   "eigenGrensTegelijk": "Egyszerre: {lijst}. Az app hozzáadja a ház többi fogyasztásának becslését is.",
   "eigenGrensDeAuto": "az autó",
   "eigenGrensDeBoiler": "a bojler",
-  "eigenGrensAuto": "Akkor tölt az autó? Válassz kisebb töltőáramot, vagy tölts később.",
+  "eigenGrensAuto": "Akkor tölt az autó? Válassz kisebb töltőáramot ({pad}), vagy tölts később.",
   "klaarVoor": "Legkésőbb ekkor kész",
   "klaarVoorUitleg": "Időben kész kell lennie? Akkor az app azt a legjobb időpontot választja, amely előtte véget ér.",
   "klaarVoorGeen": "Nincs megadott idő",
@@ -4266,7 +4428,12 @@
   "contractTot": "Szerződés lejárata",
   "contractTotUitleg": "Beírod a lejárat napját? Akkor nagyjából hat héttel előtte kapsz egyetlen nyugodt kártyát, hogy átnézd a szerződésed.",
   "nietIngevuld": "Nincs kitöltve",
-  "contractEindeKop": "A szerződésed eddig tart: {datum}. Jó alkalom, hogy nyugodtan átnézd:",
+  "contractEindeKop": "",
+  "@contractEindeKop": {
+    "x-dart-only": true,
+    "x-dart-reason": "call to datumEind",
+    "x-dart": "String contractEindeKop(String datum) =>\n      \"A szerződésed eddig tart: ${datumEind(datum)} Jó alkalom, hogy nyugodtan átnézd:\";"
+  },
   "contractKijkUren": "vannak-e benne olcsóbb órák, és melyek",
   "contractKijkTerug": "mennyibe kerül vagy mennyit hoz a betáplált áram",
   "contractKijkSoort": "fix ár vagy óránkénti ár",
@@ -4319,7 +4486,12 @@
     "x-dart-reason": "parameter isToday (bool)",
     "x-dart": "String ogGeneratorNietNodig({required bool isToday}) =>\n      \"Aggregátor: ${isToday ? 'ma' : 'holnap'} nem kell. A nap így is feltölti az akkut.\";"
   },
-  "ogWeerVoor": "Az időjárás erre a helyre szól: {plaats}. Máshol vagy? Válaszd ki a helyet a beállításokban.",
+  "ogWeerVoor": "",
+  "@ogWeerVoor": {
+    "x-dart-only": true,
+    "x-dart-reason": "$instellingen is not a simple parameter",
+    "x-dart": "String ogWeerVoor(String plaats) =>\n      \"Az időjárás erre a helyre szól: $plaats. Máshol vagy? Válaszd ki a helyet ($instellingen → $grpPlaatsPanelen → $grpPlaats).\";"
+  },
   "panelenMeerDan": "Több mint {max}? Válassz {max} darabot. A többit második tetőfelületként adod meg itt: {pad}.",
   "aannamePanelenGeschat": "A panelek száma becslés: a beállításkor még nem tudtad.",
   "accuStandHuisUitleg": "Nézd meg az akkumulátor vagy az inverter appjában. Írd be az ott látható százalékot.",
@@ -4410,6 +4582,7 @@
   "iKwpEenheid": "kWp",
   "lGrijsBeste": "{apparaat} – ha muszáj, legjobb {tijd}-kor",
   "lVoorDeZon": "A napos órák előtt, hogy a napsütés a szárítógépnek maradjon.",
+  "bwZonEnPrijs": "A napsütés és az áramár alapján választva.",
   "sJaarBedragFout": "Adj meg egy évi összeget, vesszővel vagy ponttal.",
   "sGetalGroterDanNul": "Adj meg 0-nál nagyobb számot.",
   "zAccuAannamesEigen": "",
@@ -4471,6 +4644,21 @@
   },
   "vWaakhondGrens": "Megadtál egy határt arra, mennyit táplálhatsz vissza a hálózatba. Napos napokon ez a határ visszafoghatja a paneleidet. Ilyenkor a kisebb termelés normális.",
   "vCsvLeeg": "A naplódban még nincsenek indítások, ezért még nincs mit megosztani.",
+  "aiStapGevolg": "Ezért {echt} körül indul, és nem a legjobb időpontban, {best} körül.",
+  "aiStapPrecies": "Ha az időzítőt ekkor állítod be: {tijd}, a legjobb időpontban indul.",
+  "aiMorgenAan": "Kapcsold be holnap {tijd}-kor.",
+  "aiStilSamen": "",
+  "@aiStilSamen": {
+    "x-dart-only": true,
+    "x-dart-reason": "parameter isToday (bool)",
+    "x-dart": "String aiStilSamen(String namen, String van, String tot,\n          {required bool isToday}) =>\n      '${isToday ? 'Ma nincs megfelelő időpont ezekhez: $namen.' : 'Holnap nincs megfelelő időpont ezekhez: $namen.'} $van és $tot között nem szeretnél semmit betervezni.';"
+  },
+  "aiAccuRijDag": "",
+  "@aiAccuRijDag": {
+    "x-dart-only": true,
+    "x-dart-reason": "parameter isToday (bool)",
+    "x-dart": "String aiAccuRijDag(String name, String tijd, {required bool isToday}) =>\n      isToday ? \"$name: ma az akkuból, $tijd után\" : \"$name: holnap az akkuból, $tijd után\";"
+  },
   "liveOverGenoeg": "Most {kw} kW a felesleg, elég ehhez: {namen}.",
   "klokVerzetOp": "{datum}: egy órával átállítják az órát. Akkor nézd meg itt újra: az idő más lehet.",
   "meldTijdTip": "A gépeidet többnyire {tijd} körül indítod. Az értesítés jöhet közvetlenül előtte.",
@@ -4492,6 +4680,22 @@
   },
   "perMaand": "Hónapról hónapra",
   "perMaandTelefoon": "Ezek ennek a telefonnak az indításai.",
-  "perMaandEerder": "A régebbi indítások hónapját az app már nem tudja. A(z) „{sinds}” részben benne vannak.",
-  "eersteBeurt": "Első indítás: {maand}"
+  "perMaandEerder": "A régebbi indítások hónapját az app már nem tudja. Itt azért beleszámítanak: „{sinds}”.",
+  "eersteBeurt": "Első indítás: {maand}",
+  "prijsVerwachtingOud": "Az itt látható órás árak előrejelzések (utolsó frissítés: {tijd}). Most nincs újabb, ezért az árak eltérhetnek.",
+  "backupLogBestand": "Hiányoznak régebbi bejegyzések? Akkor válaszd ezt: „{bestand}”. Ez még a napló sérülése előtt készült.",
+  "logBeschadigd": "A naplód egy része megsérült, és nem lehetett elolvasni. Ezért itt hiányozhatnak régebbi bejegyzések. Az app mostantól a szokásos módon számol tovább.",
+  "opbrengstTitelDag": "Add meg a paneleid termelését",
+  "opbrengstVraagDag": "Hány kWh-t mutat az inverter appja erre a napra?",
+  "opbrengstKlopt": "Az app aznapra ezt várta: {verwacht}. Ez nagy eltérés. Jó a szám és a nap? Akkor koppints még egyszer erre: „{knop}”.",
+  "antwoordFactor": "",
+  "@antwoordFactor": {
+    "x-dart-only": true,
+    "x-dart-reason": "parameter lager (bool)",
+    "x-dart": "String antwoordFactor(int pct, String vraag, {required bool lager}) => lager\n      ? \"Az app most ${percent(pct)}-kal kevesebbet vár. Ez a válaszaidból jön erre: „$vraag”.\"\n      : \"Az app most ${percent(pct)}-kal többet vár. Ez a válaszaidból jön erre: „$vraag”.\";"
+  },
+  "tipLijnLijst": "Meleg, napos napon a szabadban teregess a szárítógép helyett.",
+  "grafiekVerwachtGemeten": "A mért órákban az app ennyi napot várt: {kwh}.",
+  "csvBereik": "A fájlban az elmúlt {dagen} nap indításai vannak.",
+  "bespaardBekend": "Megtakarítás azoknál az indításoknál, amelyeknek ismert az ára: {bedrag}."
 }

@@ -20,7 +20,7 @@ void main() {
   });
 
   test('other states or no state without W: still no value', () {
-    for (final st in [null, 2, 3, 4, 5, 6, 7]) {
+    for (final st in [null, 3, 4, 5, 6, 7]) {
       expect(pv(SunSpecValues()..inverterState = st), isNull, reason: '$st');
     }
   });

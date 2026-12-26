@@ -5,6 +5,7 @@ import '../devices/live_service.dart';
 import '../devices/smart_plug.dart' show smartPlugAllowedFor;
 import '../core/live_reading.dart' show LiveReading;
 import 'package:flutter/material.dart';
+import 'package:flutter/scheduler.dart' show SchedulerPhase;
 import 'package:flutter/services.dart';
 
 import 'package:shared_preferences/shared_preferences.dart';
@@ -14,11 +15,12 @@ import '../core/headline.dart';
 import '../core/place_clock.dart';
 import '../core/regelboek.dart' show ExportBasis;
 import '../core/small_devices.dart' show SmallDevice, smallDevicesFitting;
-import '../core/solar_position.dart' show sunDownAfter;
+import '../core/solar_position.dart' show solarPosition, sunDownAfter;
 import '../core/price_advice.dart';
 import '../background/notifications.dart'
     show notificationTab;
 import '../background/notification_actions.dart' show runActionLabel;
+import '../background/messages.dart' show leaveLine;
 import '../background/scheduler.dart';
 import '../background/widget_sync.dart';
 import '../core/boiler_price.dart' show boilerCheapWindow;
@@ -40,6 +42,7 @@ import '../core/day_sentence.dart';
 import '../core/sun_week.dart';
 import '../core/weather_source.dart';
 import '../core/week_ahead.dart';
+import '../core/when_away.dart';
 import '../data/brightsky.dart';
 import '../data/day_skips.dart';
 import '../data/knmi_nl.dart' show KnmiUse;
@@ -87,7 +90,7 @@ import '../data/savings.dart' show worthNow;
 import '../sync/sync.dart';
 import 'content_width.dart';
 import 'houses_fields.dart' show HouseTitle;
-import 'contract_fields.dart' show cheapHoursMissing;
+import 'contract_fields.dart' show cheapHoursMissing, cheapHoursMissingText;
 import '../core/price_plan.dart'
     show PricePlan, priceTimeMatters, pricePlan, pricePlanAsDay;
 import 'why_sheet.dart';
@@ -98,6 +101,7 @@ import 'today/hints.dart';
 import 'today/quiet_card.dart';
 import 'today/messages_off_line.dart';
 import 'today/ask_cards.dart';
+import 'today/away_question.dart';
 import 'today/banners.dart';
 import 'today/day_cards.dart';
 import 'today/live_line.dart' show LiveFit;
@@ -121,13 +125,14 @@ import '../config.dart';
 import '../data/simple_view.dart';
 import 'today/simple_view.dart';
 import 'more_menu.dart';
+import 'calm_column.dart';
 import 'charts_screen.dart';
 import '../data/measure_log.dart';
 import 'today/netting_card.dart';
 import 'today/household_ask.dart';
 import 'today/today_controller.dart';
 import 'today/today_controller.dart' as today_controller
-    show todayRefreshDue, tomorrowFirst;
+    show todayRefreshDue, tomorrowFirst, offlineRetryWait;
 import 'today/today_model.dart';
 import 'today/week_strip.dart';
 import 'today/german_price_card.dart';
@@ -141,6 +146,7 @@ import 'open_link.dart';
 import 'safe_start_card.dart' show settingsPath;
 import 'bar_action.dart';
 
+export 'calm_column.dart' show dayPartTransition;
 // Moved to setup_fields.dart (next to parseYearlyKwh); still importable
 // from here.
 export 'setup_fields.dart' show parseDayKwh;
@@ -243,7 +249,16 @@ class _TodayScreenState extends State<TodayScreen>
   /// Batch UI (P016-2): the page's scroll, so a tap on "Morgen" low on
   /// the page (the coming days, the sky card) shows tomorrow from its top
   /// instead of somewhere in its middle.
-  final _scroll = ScrollController();
+  /// What appears or goes above the part on the screen moves nothing in it
+  /// ([CalmColumn]).
+  final _scroll = CalmScrollController();
+
+  /// "Vandaag" or "Morgen" tapped: the buttons stay under the finger, also
+  /// when the other day is too short for where the page is.
+  void _tapTab(int tab) {
+    _scroll.stay();
+    _chooseTab(tab);
+  }
 
   void _tomorrowFromBelow() {
     // Animation pass (27 Nov): to the top first, then the day; far down
@@ -257,6 +272,8 @@ class _TodayScreenState extends State<TodayScreen>
         unawaited(_scroll.animateTo(0,
             duration: const Duration(milliseconds: 220),
             curve: Curves.easeOutCubic));
+        // The motion goes on to the top; a shorter day does not cut it off.
+        _scroll.stay();
       }
     }
     _chooseTab(1);
@@ -304,7 +321,17 @@ class _TodayScreenState extends State<TodayScreen>
 
   /// The controller changed what is shown: build again.
   void _onChanged() {
-    if (mounted) setState(() {});
+    if (!mounted) return;
+    final binding = WidgetsBinding.instance;
+    if (binding.schedulerPhase == SchedulerPhase.persistentCallbacks) {
+      // Settings that closes plans again while the screen is being built:
+      // shown right after that frame.
+      binding.addPostFrameCallback((_) {
+        if (mounted) setState(() {});
+      });
+      return;
+    }
+    setState(() {});
   }
 
   @override
@@ -323,7 +350,36 @@ class _TodayScreenState extends State<TodayScreen>
 
   Timer? _tick;
 
+  /// The last touch on this screen, for [TodayController.inUse].
+  DateTime? _touchedAt;
+
+  bool _inUse() {
+    final at = _touchedAt;
+    return at != null &&
+        utcNow().difference(at).abs() < const Duration(minutes: 2);
+  }
+
   Settings get s => widget.settings;
+
+  /// How many times Today tried again by itself without a connection
+  /// ([_keepCurrent]); 0 again once a forecast came in.
+  int _offlineTries = 0;
+
+  /// Tries again by itself while the screen says there is no connection:
+  /// before, it kept saying so for half an hour after the network was
+  /// back, unless the user pulled down.
+  void _retryOffline() {
+    _offlineTries++;
+    _refresh();
+    unawaited(_future.then((loaded) {
+      final f = loaded.forecast;
+      if (f.typical || f.staleSinceUtc != null) return;
+      _offlineTries = 0;
+      // The messages and the widget were planned without it too.
+      unawaited(runMorningPipeline()
+          .catchError((Object e) => logError('fg.pipeline', e)));
+    }, onError: (Object _) {}));
+  }
 
   /// The screen can stay alive for hours (Android keeps the activity, a tap
   /// on the notification brings it back). Relative instructions ("klaar
@@ -342,6 +398,11 @@ class _TodayScreenState extends State<TodayScreen>
     if (today_controller.todayRefreshDue(placeNow(), c.loadedAt)) {
       _refresh();
       unawaited(_syncHousemates());
+      return true;
+    } else if (c.showsError &&
+        placeNow().difference(c.loadedAt) >=
+            today_controller.offlineRetryWait(_offlineTries)) {
+      _retryOffline();
       return true;
     } else {
       // Only redraws: the "nu" line and the late-run times follow the
@@ -362,6 +423,8 @@ class _TodayScreenState extends State<TodayScreen>
       LiveService.instance.stop();
     }
     if (state == AppLifecycleState.resumed) {
+      // Opened again: the screen picks the day.
+      _touchedAt = null;
       _startTick();
       LiveService.instance.start(s.devices,
           batteryKwh: s.homeBatterySpec?.capacityKwh, panelKwp: s.totalKwp,
@@ -380,6 +443,12 @@ class _TodayScreenState extends State<TodayScreen>
         // R3-D (review 6, §2.13): no plan yet (no internet at the first
         // start): try again without a tap.
         c.showsError = false;
+        _refresh(force: true);
+        unawaited(_syncHousemates());
+      } else if (phoneClockWrong()) {
+        // Perhaps back from setting the clock right, as the note asks: only
+        // a new answer of the weather server tells. Before, the note stayed
+        // for up to half an hour after the clock was right.
         _refresh(force: true);
         unawaited(_syncHousemates());
       } else if (!_keepCurrent()) {
@@ -426,6 +495,13 @@ class _TodayScreenState extends State<TodayScreen>
     // wasmachine aan?" pinned before ronde 7, which opened Today).
     if (action == 'vandaag') {
       if (_tab != 0) _chooseTab(0);
+      return;
+    }
+    // The links on Android's notification and App info pages
+    // (SettingsLinkActivity.kt).
+    if (action == 'meldingen' || action == 'instellingen') {
+      await _openSettings(
+          at: action == 'meldingen' ? SettingsSpot.messages : null);
       return;
     }
     final TodayData loaded;
@@ -492,12 +568,20 @@ class _TodayScreenState extends State<TodayScreen>
         : clock
             ? view.handStartUtc
             : view.shownStartUtc;
-    final done = await logRun(today, id, RunSource.shortcut,
-        shownStartUtc: shown,
-        kwhOf: kwhOf,
-        savedKwh:
-            _savedKwh(loaded.days.first.plan, id, shown));
+    final LogResult done;
+    try {
+      done = await logRun(today, id, RunSource.shortcut,
+          shownStartUtc: shown,
+          kwhOf: kwhOf,
+          savedKwh: _savedKwh(loaded.days.first.plan, id, shown));
+    } catch (e) {
+      // Not kept (a full phone): the tap on the app icon is not silently
+      // lost, as on the card.
+      _shortcutNotKept(e);
+      return;
+    }
     final total = done.total;
+    _replanMessages();
     if (!mounted) return;
     _recompute(keepTab: true);
     final said = runActionLabel(id, timer: timer);
@@ -514,13 +598,27 @@ class _TodayScreenState extends State<TodayScreen>
       action: BarAction(
         label: S.ongedaanMaken,
         onPressed: () async {
-          await unlogRun(today, id, RunSource.shortcut, kwhOf: kwhOf);
+          try {
+            await unlogRun(today, id, RunSource.shortcut, kwhOf: kwhOf);
+          } catch (e) {
+            _shortcutNotKept(e);
+            return;
+          }
+          _replanMessages();
           _recompute(keepTab: true);
         },
       ),
     ));
     // R11B (review 11, #6): the rating is asked when the app comes back
     // ([askReviewIfDue]), not at the tap.
+  }
+
+  void _shortcutNotKept(Object e) {
+    unawaited(logError('today.shortcut', e, typeOnly: true));
+    if (!mounted) return;
+    announce(context, S.nietBewaard, alsoShown: true);
+    ScaffoldMessenger.maybeOf(context)
+        ?.showSnackBar(SnackBar(content: Text(S.nietBewaard)));
   }
 
   /// Opened from a notification: show the day it is about. Tomorrow only
@@ -658,6 +756,7 @@ class _TodayScreenState extends State<TodayScreen>
         settings: widget.settings,
         weather: widget.weather,
         autoTomorrow: widget.autoTomorrow)
+      ..inUse = _inUse
       ..addListener(_onChanged)
       ..start();
     notificationTab.addListener(_onNotificationTab);
@@ -691,6 +790,7 @@ class _TodayScreenState extends State<TodayScreen>
       isToday: _tab == 0,
       someoneHome: s.homeOn(day.day),
       homecomingHour: s.homecomingOn(day.day),
+      oneAtATime: s.oneMachineAtATime,
       // fixer 36 (r91): as pricePlan, someone home tomorrow.
       nextDayHome: s.homeOn(
           DateTime(day.day.year, day.day.month, day.day.day + 1)),
@@ -987,6 +1087,41 @@ class _TodayScreenState extends State<TodayScreen>
     return S.boilerZonderPanelenVenster(nextDay ? S.morgenTijd(hours) : hours);
   }
 
+  /// Tomorrow's tab, on a day without sun for the car: the cheap hours of
+  /// the charge after that day. Before, it said to charge "whenever it
+  /// suits you" beside today's "charge from 23:00, then it is cheapest".
+  /// Hourly prices of that night come tomorrow.
+  String? _evPriceLineNext(TodayData loaded, DayData day) {
+    if (day.ev != null || !day.hasForecast || !s.carHomeOn(day.day)) {
+      return null;
+    }
+    if (s.dynamicContract) {
+      return loaded.prices.any((d) => d.isNotEmpty)
+          ? S.autoPrijzenNogNiet
+          : null;
+    }
+    final noon =
+        placeDateUtc(day.day.year, day.day.month, day.day.day, 12);
+    final slots = _evSlots(loaded, noon);
+    if (slots == null || slots.isEmpty) return null;
+    final kwh = s.evKwh;
+    final readyBy =
+        evReadyBy(noon, s.evReadyHour, minute: s.evReadyMinuteUsed);
+    final a = evCheapAdvice(
+        slots: slots,
+        nowUtc: noon,
+        readyByUtc: readyBy,
+        need: kwh == null
+            ? null
+            : evChargeTime(kwh.toDouble(),
+                evChargeKw(s.evPhases, s.evMaxAmps, cc: s.placeCc)));
+    if (a == null || a.tooShort) return null;
+    final from = clockAt(a.fromUtc), to = clockAt(a.toUtc);
+    return kwh != null && evPartDear(slots, a)
+        ? S.autoGoedkoopTeKort(from, to, '$kwh')
+        : S.autoGoedkoop(from, to, kwh: kwh == null ? null : '$kwh');
+  }
+
   /// Set by [_evPriceLineBase]: its line says the time is too short.
   bool _evLineTooShort = false;
 
@@ -1025,6 +1160,12 @@ class _TodayScreenState extends State<TodayScreen>
         EvNoAdvice.noPricesYet => S.autoPrijzenNogNiet,
         // A missing hour in the prices: no promise that they come later.
         EvNoAdvice.gap => null,
+        // The last hour or two before the car must be full: too short to
+        // choose in. The next charge is up to tomorrow's prices.
+        EvNoAdvice.flat
+            when s.dynamicContract &&
+                readyBy.difference(nowUtc) < const Duration(hours: 2) =>
+          S.autoPrijzenNogNiet,
         // Cheap hours after the car must be full: the prices do differ.
         EvNoAdvice.flat =>
           _evPriceOnly &&
@@ -1059,7 +1200,7 @@ class _TodayScreenState extends State<TodayScreen>
       // the price in it, a later start would not fill the car. Then the
       // usual line below, with "after the appliances".
       if (slow != null &&
-          !evOverlapsRuns(slow.window, _priceRunsToday(loaded, nowUtc))) {
+          !evOverlapsRuns(slow.window, _runsBesideCar(loaded, nowUtc))) {
         // Review (car): a low current loses relatively more in the car's
         // charger (Reick et al., "Influence of Charging Losses on Energy
         // Consumption and CO2 Emissions of Battery-Electric Vehicles",
@@ -1075,7 +1216,7 @@ class _TodayScreenState extends State<TodayScreen>
     if (kwh == null &&
         evCheapAllAlong(slots, a, nowUtc: nowUtc, readyByUtc: readyBy)) {
       final free = S.autoGoedkoopHeleTijd(to);
-      return evOverlapsRuns(a, _priceRunsToday(loaded, nowUtc))
+      return evOverlapsRuns(a, _runsBesideCar(loaded, nowUtc))
           ? '$free${S.zinTussen}${S.autoNaApparaten}'
           : free;
     }
@@ -1087,10 +1228,16 @@ class _TodayScreenState extends State<TodayScreen>
     // R6-C (review 6, §1.10): the car and the appliances on the price in
     // the same hours: not at the same time (the month's peak in Flanders,
     // the main fuse on a small connection).
-    return evOverlapsRuns(a, _priceRunsToday(loaded, nowUtc))
+    return evOverlapsRuns(a, _runsBesideCar(loaded, nowUtc))
         ? '$line${S.zinTussen}${S.autoNaApparaten}'
         : line;
   }
+
+  /// [_priceRunsToday] without the runs that fit beside the car
+  /// ([runsBesideCar]).
+  List<CheapRun> _runsBesideCar(TodayData loaded, DateTime nowUtc) =>
+      runsBesideCar(
+          s, _priceRunsToday(loaded, nowUtc), loaded.days.first.day);
 
   /// Today's runs on the price, as the cheap-hours card plans them: what
   /// the car's lines must not overlap (R6-C, review 6, §1.10).
@@ -1158,7 +1305,7 @@ class _TodayScreenState extends State<TodayScreen>
         chargeKw: evChargeKw(s.evPhases, s.evMaxAmps, cc: s.placeCc),
         // Cycle 3, group Q (angle 166): not at the same time as a run on
         // the price, as [_evPriceLine].
-        runs: _priceRunsToday(loaded, nowUtc),
+        runs: _runsBesideCar(loaded, nowUtc),
         carPath: carSettingsPath(s));
   }
 
@@ -1234,6 +1381,7 @@ class _TodayScreenState extends State<TodayScreen>
       // r5-b (review 5, §3.3): "Vandaag niet" / "Al gedaan" on the price
       // plan too, kept as on the sunny card.
       skipped: _tab == 0 ? loaded.marks.skipped : const {},
+      byMate: _tab == 0 ? loaded.marks.byMate : const {},
       onSkip: _tab == 0 ? (id, kind) => _skip(day.day, id, kind) : null,
       firstWeek: firstWeekOfUse(loaded.access, utcNow()),
       onOpenPrices: () => _openSettings(tariff: true),
@@ -1253,6 +1401,7 @@ class _TodayScreenState extends State<TodayScreen>
           : null,
       // Review 6, §3.3 (R6-D2): the night hint turned the quiet hours on.
       onSettingsChanged: _timersChanged,
+      onRunsChanged: _replanMessages,
       // Without panels only where the time matters: with one price all
       // day the timer changes nothing.
       // The questions left to Today (appliances, timers, someone home,
@@ -1287,12 +1436,31 @@ class _TodayScreenState extends State<TodayScreen>
     );
   }
 
+  /// The messages still to come leave a run marked done alone, and name
+  /// one taken back again.
+  void _replanMessages() => unawaited(runMorningPipeline()
+      .catchError((Object e) => logError('fg.pipeline', e)));
+
   /// The timer answers change the notifications too: plan them again in
   /// the background.
   void _timersChanged() {
     _recompute();
     unawaited(runMorningPipeline()
         .catchError((Object e) => logError('fg.pipeline', e)));
+  }
+
+  /// The long timer card goes, and with it the button that was tapped: up
+  /// to the plan it was for, in the same motion.
+  void _timersAnswered() {
+    _timersChanged();
+    if (!_scroll.hasClients || _scroll.offset <= 0) return;
+    if (MediaQuery.maybeDisableAnimationsOf(context) ?? false) {
+      _scroll.jumpTo(0);
+    } else {
+      _scroll.stay();
+      unawaited(_scroll.animateTo(0,
+          duration: kExpandDuration, curve: kExpandCurve));
+    }
   }
 
   /// advies N7: "Klopt" under the assumption chips: the row goes for good.
@@ -1305,7 +1473,8 @@ class _TodayScreenState extends State<TodayScreen>
     if (!mounted) return;
     // Fixer 2: a tap by mistake can be undone, as elsewhere on Today.
     // Group J (v2): said on iPhone too (VoiceOver skips the bar).
-    announce(context, '${S.aannameChipsKlopt} ${S.ongedaanMaken}.',
+    announce(context, '${S.aannameChipsKlopt}${S.zinPunt}${S.zinTussen}'
+        '${S.ongedaanMaken}${S.zinPunt}',
         alsoShown: true);
     ScaffoldMessenger.of(context).showSnackBar(SnackBar(
       content: Text(S.aannameChipsKlopt),
@@ -1327,7 +1496,8 @@ class _TodayScreenState extends State<TodayScreen>
       bool contract = false,
       bool full = false,
       bool battery = false,
-      bool panelDetails = false}) async {
+      bool panelDetails = false,
+      SettingsSpot? at}) async {
     // update 4 (u4settings, a50 #26): Settings plans again itself when
     // something changed (also on Home while it was open), and Today
     // follows through [settingsReplanned] with the tab kept. Only when it
@@ -1341,7 +1511,8 @@ class _TodayScreenState extends State<TodayScreen>
             openContract: contract,
             openFull: full,
             openBattery: battery,
-            openPanelDetails: panelDetails)));
+            openPanelDetails: panelDetails,
+            openAt: at)));
     if (settingsReplanned.value != runs) return;
     // The new plan at once; notifications and widget follow in the
     // background (a slow network must not hold the screen).
@@ -1366,7 +1537,9 @@ class _TodayScreenState extends State<TodayScreen>
           ),
         ],
       )),
-      body: ContentWidth(
+      body: Listener(
+        onPointerDown: (_) => _touchedAt = utcNow(),
+        child: ContentWidth(
         twoColumns: true,
         child: FutureBuilder<TodayData>(
         future: _future,
@@ -1410,8 +1583,33 @@ class _TodayScreenState extends State<TodayScreen>
           final f = snap.data!.forecast;
           c.showsError =
               f.typical || (f.staleSinceUtc != null && !f.staleOnline);
-          return fade('inhoud', _page(context, _viewOf(snap.data!)));
+          // However the forecast came in: the next outage starts anew.
+          if (!c.showsError) _offlineTries = 0;
+          return fade(
+              'inhoud',
+              Stack(children: [
+                _page(context, _viewOf(snap.data!)),
+                // The plan of a few hours ago shows while the new
+                // forecast comes in: a thin line above it says so, and
+                // nothing below it moves.
+                ValueListenableBuilder<bool>(
+                  valueListenable: c.refreshing,
+                  builder: (context, busy, _) => busy
+                      ? Positioned(
+                          top: 0,
+                          left: 0,
+                          right: 0,
+                          child: LinearProgressIndicator(
+                              key: const ValueKey('weerbericht_bezig'),
+                              minHeight: 3,
+                              value: still ? 1 : null,
+                              semanticsLabel: S.vandaagLaden,
+                              semanticsValue: ''))
+                      : const SizedBox.shrink(),
+                ),
+              ]));
         },
+      ),
       ),
       ),
     );
@@ -1452,18 +1650,25 @@ class _TodayScreenState extends State<TodayScreen>
         padding: EdgeInsets.fromLTRB(
             16, 12, 16, 16 + MediaQuery.viewPaddingOf(context).bottom),
         children: [
-          ..._banners(v),
-          // Update 1, E6 (u1today): the essence, one calm line at the top
-          // in the first week; then gone.
-          if (!simple) ?_essenceLine(v, note),
-          _dateLine(v),
-          // The chosen day shows a check mark and a firm sun edge,
-          // not only a pale tint (review 4, item 23).
-          if (_dayTabsShown(v)) ...[
-            _dayTabs(context),
-            const SizedBox(height: 12),
-          ],
-          AnimatedSwitcher(
+          // A note that comes or goes opens or closes calmly.
+          CalmColumn(children: [
+            ..._banners(v),
+            // Update 1, E6 (u1today): the essence, one calm line at the top
+            // in the first week; then gone.
+            if (!simple) ?_essenceLine(v, note),
+            _dateLine(v),
+            // The chosen day shows a check mark and a firm sun edge,
+            // not only a pale tint (review 4, item 23).
+            if (_dayTabsShown(v))
+              Padding(
+                  key: const ValueKey('dag_knoppen'),
+                  padding: const EdgeInsets.only(bottom: 12),
+                  child: _dayTabs(context)),
+          ]),
+          // "Aangezet" on one row can make the card above it shorter or
+          // longer: the row stays under the finger.
+          HoldTapped(
+            child: AnimatedSwitcher(
             duration: still
                 ? Duration.zero
                 : const Duration(milliseconds: 220),
@@ -1477,6 +1682,7 @@ class _TodayScreenState extends State<TodayScreen>
             // on a tall and a short day.
             transitionBuilder: dayPartTransition,
             child: dayPart,
+          ),
           ),
           // Spacing standard (21 Nov 2026): the last block above carries
           // its 12; the foot follows it, the list's padding ends it.
@@ -1494,6 +1700,26 @@ class _TodayScreenState extends State<TodayScreen>
   /// placeNow), not the phone's.
   Widget _dateLine(_DayView v) {
     final theme = Theme.of(context);
+    final style = theme.textTheme.titleSmall
+        ?.copyWith(color: theme.colorScheme.onSurfaceVariant);
+    // Large letters: one day's date can take a line more than the other's.
+    // The room is for the longest, so the day buttons under it never move.
+    final room = [
+      for (final d in v.loaded.days.take(2))
+        ExcludeSemantics(
+          child: Opacity(
+            opacity: 0,
+            child: RichText(
+              text: TextSpan(
+                  text: S.datumLang(d.day),
+                  style: asShown(
+                      context, DefaultTextStyle.of(context).style.merge(style))),
+              textScaler: MediaQuery.textScalerOf(context),
+              locale: Localizations.maybeLocaleOf(context),
+            ),
+          ),
+        ),
+    ];
     return Padding(
       key: const ValueKey('dag_datum'),
       padding: const EdgeInsets.only(bottom: 8),
@@ -1507,11 +1733,10 @@ class _TodayScreenState extends State<TodayScreen>
         switchOutCurve: Curves.easeInCubic,
         layoutBuilder: (current, previous) => Stack(
             alignment: AlignmentDirectional.centerStart,
-            children: [...previous, ?current]),
+            children: [...room, ...previous, ?current]),
         child: Text(S.datumLang(v.day.day),
             key: ValueKey(v.day.day),
-            style: theme.textTheme.titleSmall
-                ?.copyWith(color: theme.colorScheme.onSurfaceVariant)),
+            style: style),
       ),
     );
   }
@@ -1583,19 +1808,24 @@ class _TodayScreenState extends State<TodayScreen>
             // Review 7, fix 1: the day's kWh left the card; it is here
             // (not on a grey day: a second "Meer details" for a figure
             // that says nothing then).
-            if (day.plan.verdict != DayVerdict.weinigZon) _dayKwhLine(day),
+            if (day.plan.sky != DayVerdict.weinigZon) _dayKwhLine(day),
             // r5-g: what does not fit in the sun today (and when the
             // dryer can tomorrow), off the plan's foot.
             if (planShown)
               ..._noRoomText(day.plan,
                   tomorrow: _tomorrowPlan(loaded),
                   lineDry: _lineDryAdvice(day, loaded),
-                  explained: _readyByNoFit(day)),
+                  explained: {
+                    ...waitingForHome(s, day.plan, day.day),
+                    ..._readyByNoFit(day),
+                    ..._handStarts(day, nowUtc: utcNow()).keys,
+                  }),
             // c5pkg6 (p3-B): what waits for someone at home, with the
             // next home day with sun in the forecast, never silent.
-            if (planShown)
+            if (planShown) ...[
               ..._notHomeLines(day, loaded,
                   lineDry: _lineDryAdvice(day, loaded)),
+            ],
             ?day.explanation,
             // Not on the typical day (no forecast): no cloud cover was
             // estimated (u1today, dim 14 low).
@@ -1639,7 +1869,10 @@ class _TodayScreenState extends State<TodayScreen>
                           !away &&
                           !_sunQuiet &&
                           day.hasForecast &&
-                          _greyBatteryLine(day.plan))))
+                          // As [_planCards] without runs: its battery line
+                          // says it there.
+                          (day.plan.runs.isEmpty ||
+                              _greyBatteryLine(day.plan)))))
                 ...const <String>[]
               else if (day.plan.battery != null)
                 // 7.19.1: no clock times on the "gewone dag".
@@ -1653,6 +1886,9 @@ class _TodayScreenState extends State<TodayScreen>
               else
                 '${S.batterijNotitie}${S.zinTussen}${S.batterijNietOplost}',
           ], extras: [
+            // One day at home, off the usual rhythm.
+            if (planShown && day.plan.runs.isNotEmpty)
+              ?_homeDayButton(day, close: true),
             // The heat line says "(schatting)": the way to how it is
             // estimated (internal notes, "Warmte"), as the why sheet.
             if (day.explanationIsHeat)
@@ -1710,7 +1946,7 @@ class _TodayScreenState extends State<TodayScreen>
         s.offGrid == null &&
         planShown) {
       String kw(double v) => unitText('${S.decimalShort(v)}\u00A0kW');
-      final block = s.boilerClockOn(day.day, day.plan.heatingKw);
+      final block = s.boilerClockShown;
       final d = day.day;
       StackedPeak? overAt({required bool stacked}) => overPowerLimit(
           day.plan,
@@ -1744,7 +1980,13 @@ class _TodayScreenState extends State<TodayScreen>
           if (over.car) S.eigenGrensDeAuto,
           if (over.boiler) S.eigenGrensDeBoiler,
         ])));
-        if (over.car) out.add(S.eigenGrensAuto);
+        // Only with a lower current to choose: never for a charger that
+        // picks its own hours, or at the lowest current already.
+        if (over.car &&
+            s.evPhases > 0 &&
+            lowerAmpsThan(s.evMaxAmps, s.placeCc)) {
+          out.add(S.eigenGrensAuto(carSettingsPath(s)));
+        }
       } else if (day.plan.runs.length > 1 &&
           !s.country.hasPeakChargeIn(s.region) &&
           // One load alone already above the limit: "na elkaar" would
@@ -1793,9 +2035,58 @@ class _TodayScreenState extends State<TodayScreen>
     final total = dayKwh(day.steps, day.acKw);
     // update 4 (a50 #42): kwhText cuts at 9,95, so 9,97 reads "10", not "10,0".
     final kwh = kwhText(total);
-    return s.plugInSolar
+    final line = s.plugInSolar
         ? S.balkonVerwacht(kwh, isToday: _tab == 0)
         : S.dakVerwacht(kwh, isToday: _tab == 0);
+    // During the day: what is still ahead of it. Not before the sun is on
+    // the panels (the same number twice), nor once it is over.
+    if (_tab != 0) return line;
+    final left = kwhStillToCome(day.steps, day.acKw, utcNow());
+    final leftText = kwhText(left);
+    if (left < kStillToComeMinKwh || leftText == kwh) return line;
+    return S.zinnen('$line${S.zinPunt}', S.nogTeKomen(leftText));
+  }
+
+  /// Under a washing machine that was started today: "Heb je nog een was?
+  /// Start die tussen 13:00 en 14:30 …" ([anotherRunOnSun]), or null. Only
+  /// where using the sun yourself pays, with a real forecast, and while
+  /// someone is there to fill the machine again.
+  String? _anotherWashLine(DayData day, PlanRowModel row,
+      Map<String, DateTime?> started, Map<String, SkipKind> skipped) {
+    final first = started[Appliance.washer.id];
+    if (_tab != 0 ||
+        row.applianceId != Appliance.washer.id ||
+        !row.logged ||
+        row.loggedTimer ||
+        first == null ||
+        !day.hasForecast ||
+        c.typicalShown ||
+        s.offGrid != null ||
+        s.timingQuiet ||
+        s.planOnPriceOnly) {
+      return null;
+    }
+    var from = utcNow();
+    if (!s.homeOn(day.day)) {
+      final h = s.homecomingOn(day.day);
+      if (h == null) return null;
+      final home = placeDateUtc(day.day.year, day.day.month, day.day.day, h);
+      if (home.isAfter(from)) from = home;
+    }
+    final found = anotherRunOnSun(day.plan, row.view.run.appliance,
+        firstStartUtc: first,
+        notBeforeUtc: from,
+        others: [
+          for (final r in day.plan.runs)
+            if (r.appliance.id != Appliance.washer.id &&
+                !skipped.containsKey(r.appliance.id))
+              PlannedRun(
+                  appliance: r.appliance,
+                  startUtc: started[r.appliance.id] ?? r.startUtc),
+        ]);
+    return found == null
+        ? null
+        : S.nogEenWas(clockAt(found.fromUtc), clockAt(found.lastUtc));
   }
 
   /// The plan, or the paywall. Until the user has said which timer the
@@ -1809,12 +2100,13 @@ class _TodayScreenState extends State<TodayScreen>
         :away,
         :ask,
         :askTimers) = v;
+    if (ask != null || s.nettingAsked) _askSeenDay = isoDay(placeNow());
     return [
       // r5-g (review 5, §5.1): only "Kies eerst je timer" above the plan
       // (the plan needs it); every other question waits in the one queue
       // below it ([_notices]).
       if (askTimers) ...[
-        askCard(ask!, s, _timersChanged, greyDay: lowSun),
+        askCard(ask!, s, _timersAnswered, greyDay: lowSun),
         const SizedBox(height: 12),
       ],
       // Kernflow B9 (§3.6): where everyone nets, the honest sentence
@@ -1906,10 +2198,13 @@ class _TodayScreenState extends State<TodayScreen>
                 ),
               // Fixer 2: "Vandaag mis je niets" only where no cheap
               // hours come today; else no claim, only that it is over.
-              Text(s.timingQuiet ||
-                      greyCheapWindows(s, _tab,
-                              hours: _hoursOf(loaded, _tab)) ==
-                          null
+              // Nor "er is weinig zon" under "Zonnige dag": the heat pump
+              // took the sun, the line above says so.
+              Text((day.plan.sky == DayVerdict.weinigZon) &&
+                      (s.timingQuiet ||
+                          greyCheapWindows(s, _tab,
+                                  hours: _hoursOf(loaded, _tab)) ==
+                              null)
                   ? S.proefVoorbijGrijs
                   : S.proefVoorbijTitel),
               TextButton(
@@ -2027,6 +2322,7 @@ class _TodayScreenState extends State<TodayScreen>
             s.offGrid == null &&
             cheapHoursMissing(s.contract, s.tariffPlace))
           _Aside(HoursMissingLine(
+              text: cheapHoursMissingText(s.contract, s.tariffPlace),
               onOpen: () => _openSettings(contract: true))),
         // Off-grid: the battery instead of money (also on the
         // free day after the trial).
@@ -2093,8 +2389,11 @@ class _TodayScreenState extends State<TodayScreen>
                   // no "Zet nu de timer" above "Het tijdstip maakt niet uit".
                   !_sunQuiet &&
                   _tab == 0
-              ? _nextLine(day, loaded.marks.doneToday, loaded.marks.skipped)
-              : null,
+              ? _nextLine(day, loaded.marks.doneToday, loaded.marks.skipped) ??
+                  _sunOverLine(day)
+              : heroAct == null && _tab == 0 && !away
+                  ? _sunOverLine(day)
+                  : null,
       // E2 (moment group, [kMomentWord]): "Heel goed moment" / "Goed
       // moment" for the act's moment.
       momentWord: unlocked && !lowSun && !away && !_sunQuiet
@@ -2189,6 +2488,7 @@ class _TodayScreenState extends State<TodayScreen>
       // day: the card's head.
       // Grafieken ([kCharts]): under today's live line.
       onCharts: _tab == 0 && chartsEnabled ? _openCharts : null,
+      onLowYieldHelp: () => openLowYieldHelp(context, s.country),
       // Verbeteringen E (E4): "een goed moment" from the lightest of the
       // user's own appliances; E23: today's price hours for the car.
       adviseMinKw: _adviseMinKw(),
@@ -2307,9 +2607,11 @@ class _TodayScreenState extends State<TodayScreen>
           data: day,
           settings: s,
           typical: loaded.forecast.typical,
-          evPrice: tonight && s.evPhases > 0 && s.offGrid == null
-              ? _evPriceLine(loaded)
-              : null,
+          evPrice: s.evPhases == 0 || s.offGrid != null
+              ? null
+              : tonight
+                  ? _evPriceLine(loaded)
+                  : _evPriceLineNext(loaded, day),
           // R3-C (review 6, §8.1): today only, as the cheap hours.
           evRest: tonight && s.evPhases > 0 && s.offGrid == null
               ? (rest, after) => _evRestLine(loaded, rest, after) // u1price (C17)
@@ -2498,7 +2800,11 @@ class _TodayScreenState extends State<TodayScreen>
                   );
             }),
       BoxCandidate(BoxCard.firstWeek,
-          due: () => FirstWeekCard.due(loaded.access),
+          // Not where no day ahead has a sunny moment to wait for: it
+          // tells of sunny days with a start time and of money.
+          due: () => setTooSmallAhead(loaded)
+              ? false
+              : FirstWeekCard.due(loaded.access),
           build: (_) => FirstWeekCard(
               key: ValueKey('week1_${loaded.days.first.day}'),
               settings: s,
@@ -2529,6 +2835,7 @@ class _TodayScreenState extends State<TodayScreen>
                   settings: s,
                   // Group "seizoen" (N12 with N2, [kMonthWeatherLine]).
                   weather: loaded.notices.monthSun,
+                  year: _yearLine(month, loaded.sun),
                   onClose: () => _closeMonth(month),
                   onOpen: () => _openSavings(loaded))
               : ZonweekCard.shows(s, loaded.sun)
@@ -2597,7 +2904,9 @@ class _TodayScreenState extends State<TodayScreen>
       // Kernflow B13: a housemate, after the third.
       BoxCandidate(BoxCard.household,
           due: () => HouseholdAskCard.due(
-              ownRuns: loaded.sun.own.length,
+              // In a home without panels the runs are in the cheap hours.
+              ownRuns:
+                  loaded.sun.own.length + (loaded.marks.shift?.entries.length ?? 0),
               linked: loaded.household != null),
           build: (_) => HouseholdAskCard(onChanged: _recompute)),
       // Bought, and the measured saving reached the price: once.
@@ -2800,13 +3109,13 @@ class _TodayScreenState extends State<TodayScreen>
     // least 40.
     final scale = MediaQuery.textScalerOf(context).scale(1);
     final height = (24 * scale + 16).clamp(40.0, 96.0);
+    final mark = scaledIconSize(context, 18);
     return SegmentedButton<int>(
-      showSelectedIcon: true,
-      selectedIcon: AppIcon(Icons.check,
-          size: scaledIconSize(context, 18),
-          color: SunColors.of(context).sunText),
+      showSelectedIcon: false,
       style: ButtonStyle(
         minimumSize: WidgetStatePropertyAll(Size(48, height)),
+        padding: const WidgetStatePropertyAll(
+            EdgeInsets.symmetric(horizontal: 4)),
         // Animation pass (27 Nov): the fill and edge change at once when
         // the phone asks for no animations.
         animationDuration:
@@ -2825,14 +3134,31 @@ class _TodayScreenState extends State<TodayScreen>
       ),
       segments: [
         // Large letters on a small phone: whole words, never "Vandaa/g".
-        ButtonSegment(value: 0, label: WholeWords(child: Text(S.vandaag))),
-        ButtonSegment(value: 1, label: WholeWords(child: Text(S.morgen))),
+        // The check mark has its place before the word and the same room
+        // after it: both words are in the middle, and stay where they are
+        // when the mark moves to the other day.
+        for (final (i, day) in [S.vandaag, S.morgen].indexed)
+          ButtonSegment(
+              value: i,
+              label: Row(mainAxisSize: MainAxisSize.min, children: [
+                SizedBox(
+                    width: mark + 4,
+                    child: _tab == i
+                        ? Align(
+                            alignment: AlignmentDirectional.centerStart,
+                            child: AppIcon(Icons.check,
+                                size: mark,
+                                color: SunColors.of(context).sunText))
+                        : null),
+                Flexible(child: WholeWords(child: Text(day))),
+                SizedBox(width: mark + 4),
+              ])),
       ],
       selected: {_tab},
       onSelectionChanged: (v) {
         // BACKLOG-UI (review 6, §17.5, kNewLook): a click on the day.
         if (newLookEnabled) unawaited(HapticFeedback.selectionClick());
-        _chooseTab(v.first);
+        _tapTab(v.first);
       },
     );
   }
@@ -3073,7 +3399,9 @@ class _TodayScreenState extends State<TodayScreen>
     if (s.offGrid != null || !day.hasForecast) return null;
     if (!s.homeOn(day.day)) return null;
     final plan = day.plan;
-    if (plan.verdict == DayVerdict.weinigZon) return null;
+    // A set too small for the appliances on a bright day: the small things
+    // are then the only thing it can run, so the line is needed most.
+    if (plan.sky == DayVerdict.weinigZon) return null;
     var w = _surplusWindow(day);
     // The stretch holds at least this much (its watts are rounded down
     // to 50 W, which may fall under what the chargers need).
@@ -3161,11 +3489,11 @@ class _TodayScreenState extends State<TodayScreen>
 
   /// [smallSurplusLeft] for [day]: the plan's runs, the car and the
   /// second car in their windows and the boiler in the block its card
-  /// shows ([Settings.boilerClockNow]).
+  /// shows ([Settings.boilerClockShown]).
   List<double> _smallLeft(DayData day) {
     final plan = day.plan;
-    // The block as the boiler card shows it ([Settings.boilerClockOn]).
-    final block = s.boilerClockOn(day.day, plan.heatingKw);
+    // The block as the boiler card shows it ([Settings.boilerClockShown]).
+    final block = s.boilerClockShown;
     final p = s.boilerProfileNow;
     return smallSurplusLeft(
         steps: day.steps,
@@ -3272,6 +3600,14 @@ class _TodayScreenState extends State<TodayScreen>
     return month;
   }
 
+  /// The whole year on December's card ([yearLineFor]).
+  String? _yearLine(SunMonth month, SunLog log) {
+    if (month.month != 12) return null;
+    final ctx = s.planContext();
+    return yearLineFor(month,
+        log.monthHistory((id) => ctx.sunRunKwh(id, log.foreignKwh)));
+  }
+
   /// [_forecastAt] as the stale banner writes a moment ("09:12").
   String? get _forecastSince =>
       _forecastAt == null ? null : sinceLabel(placeFields(_forecastAt!));
@@ -3304,8 +3640,8 @@ class _TodayScreenState extends State<TodayScreen>
           await Navigator.of(context).push(MaterialPageRoute<void>(
               builder: (_) => TipsScreen(
                   settings: s,
-                  sunny: day.hasForecast &&
-                      day.plan.verdict == DayVerdict.zonnig)));
+                  // A sunny frost day dries nothing outside.
+                  sunny: washingWeather(day, latitude: s.lat))));
         };
 
   /// The overview "Op eigen zon"; the tariff may change there.
@@ -3315,7 +3651,8 @@ class _TodayScreenState extends State<TodayScreen>
             settings: s,
             log: loaded.sun,
             together: (loaded.household?.others ?? 0) > 0,
-            days: loaded.days)));
+            days: loaded.days,
+            locked: !loaded.access.unlocked(utcNow()))));
     _recompute(keepTab: true);
   }
 
@@ -3454,7 +3791,7 @@ class _TodayScreenState extends State<TodayScreen>
     // zone, one line that the times are the home's.
     return text == null
         ? null
-        : withHomeTimeNote(text,
+        : withHomeTimeNote(withDate(text, loaded.days[tab].day),
             phoneAway: !phoneInPlaceZone(), enabled: shareHomeTimeEnabled);
   }
 
@@ -3683,15 +4020,14 @@ class _TodayScreenState extends State<TodayScreen>
             : S.tijdWeinigUitVoor(S.applianceName(a.id), van, tot);
       }
     }
-    if (!alsoGoodEnabled) return null;
+    // Without an act in the head (tomorrow, before the timer question) no
+    // first start is named above this line: "also good" beside nothing.
+    if (!alsoGoodEnabled || act == null) return null;
     final found = alsoGoodOnSun(plan, main.run,
         notBeforeUtc: from, aroundUtc: main.shownStartUtc);
     if (found == null) return null;
     final at = clockAt(found.startUtc);
-    // The head names the appliance already; else the line does.
-    return act != null
-        ? S.ookGoed(at)
-        : S.ookGoedVoor(S.applianceName(a.id), at);
+    return S.ookGoed(at);
   }
 
   /// E2 (moment group, [kMomentWord]): the word for the moment of the
@@ -3804,7 +4140,7 @@ class _TodayScreenState extends State<TodayScreen>
         applianceId: lead.appliance.id,
         startMs: lead.startUtc.millisecondsSinceEpoch,
         fetchedMs: loaded.forecast.fetchedUtc?.millisecondsSinceEpoch,
-        inputs: settingsPrint(s.toJson()));
+        inputs: adviceInputs(s.toJson()));
     final key = '${mark.day}|${mark.applianceId}|${mark.startMs}|'
         '${mark.fetchedMs}|${mark.inputs}';
     if (key != _shiftNoted) {
@@ -3832,6 +4168,22 @@ class _TodayScreenState extends State<TodayScreen>
     return was == null || was == lead.startUtc
         ? null
         : S.adviesVerschoven(clockAt(lead.startUtc), clockAt(was));
+  }
+
+  /// In the evening, on today's card: its sun hours are over. Else the
+  /// big "10:00 – 18:00" stood there at half past six as if it were to
+  /// come (the only card left after the trial).
+  Widget? _sunOverLine(DayData day) {
+    final to = day.plan.windowEndUtc;
+    return to == null || utcNow().isBefore(to)
+        ? null
+        : NextLine(
+            key: const ValueKey('zon_voorbij'),
+            icon: Icons.bedtime_outlined,
+            text: solarPosition(utcNow(), s.lat, s.lon).isUp
+                // Still light (a summer evening, the midnight sun).
+                ? S.zonnigsteUrenVoorbij
+                : S.zonVoorbijVandaag);
   }
 
   /// The one line in the day's card: what to do now, what comes next, or
@@ -4138,14 +4490,22 @@ class _TodayScreenState extends State<TodayScreen>
     // the morning message (core/headline.dart).
     final head = greyHeadline(week, _tab, utcNow(),
         tooLittle: day.plan.tooLittleSun, offGrid: offGrid);
-    if (head.kind == HeadKind.tooLittle) {
+    // Cheap hours still to come go first, as in the shared text and the
+    // morning message: "switch them on when it suits you" stood right above
+    // the plan's rows on those hours. Above the least dear moment only that
+    // the panels give too little.
+    if (head.kind == HeadKind.tooLittle &&
+        (leastDear || greyCheapSpans(s, tab, hours: hours) == null)) {
       // Review (a11y): the grey day's main line is a heading for screen
       // readers, as the sunny day's head is.
       return withWhy(Padding(
         padding: const EdgeInsets.only(top: 4),
         child: Semantics(
           header: true,
-          child: Text(S.teWeinigZon(isToday: _tab == 0),
+          child: Text(
+              leastDear
+                  ? S.teWeinigZonKort
+                  : S.teWeinigZon(isToday: _tab == 0),
               key: const ValueKey('te_weinig_zon'),
               style: theme.textTheme.bodyLarge
                   ?.copyWith(fontWeight: FontWeight.w600)),
@@ -4165,7 +4525,7 @@ class _TodayScreenState extends State<TodayScreen>
         leastDear ? null : greyCheapSpans(s, tab, hours: hours);
     final cheapWindows = cheapSpans
         ?.map((w) => windowText(w.fromUtc, w.toUtc))
-        .join(', ');
+        .join(S.listSeparator);
     final ownFirst =
         head.kind == HeadKind.batteryTight || cheapWindows != null;
     // update 4 (a50 #5): only the shared head's day. The old fallback
@@ -4191,9 +4551,14 @@ class _TodayScreenState extends State<TodayScreen>
     // Group AK (round 7): a moment that has begun says its rest, from
     // now ("Moet het vandaag? 13:10–14:00." at 13:07), not a start that
     // is gone ("12:00–14:00").
-    final mustToday = restOfWindow(
+    final rest = restOfWindow(
         week.leastBadWindow(_tab, utcNow(), offGrid: offGrid != null),
         utcNow());
+    // The last few minutes of it are no moment for a run any more.
+    final mustToday =
+        rest == null || rest.$2.difference(rest.$1).inMinutes < 45
+            ? null
+            : rest;
     // Group L (L5): today only the moments still ahead.
     final greyRunsShown = [
       for (final r in day.plan.greyRuns)
@@ -4244,7 +4609,10 @@ class _TodayScreenState extends State<TodayScreen>
                 text: '\n${_lowSunLine(week, _tab, weekdayNames: false, windowSaid: bestChance, offGrid: offGrid, hours: hours)}'),
           // R5-B (user test, 4): what must run today anyway (the
           // dishes): the least bad moment, as one line.
-          if (mustToday case final w? when !leastDear && !cheapIsPlan)
+          // Not beside a moment per appliance: "13:00-15:00" above "the
+          // dishwasher best at 10:30" were two answers to one question.
+          if (mustToday case final w?
+              when !leastDear && !cheapIsPlan && greyRunsShown.isEmpty)
             TextSpan(
                 text: '\n${keepRanges(S.moetHetVandaag(windowText(w.$1, w.$2), isToday: _tab == 0))}'),
           // Group L (L5): the best start per appliance that must run
@@ -4265,7 +4633,8 @@ class _TodayScreenState extends State<TodayScreen>
           S.widgetBesteKans(
               spokenWindow(head.day!.fromUtc!, head.day!.toUtc!)));
     }
-    if (mustToday case final w? when !leastDear && !cheapIsPlan) {
+    if (mustToday case final w?
+        when !leastDear && !cheapIsPlan && greyRunsShown.isEmpty) {
       spoken = spoken.replaceFirst(
           S.moetHetVandaag(windowText(w.$1, w.$2), isToday: _tab == 0),
           S.moetHetVandaag(spokenWindow(w.$1, w.$2), isToday: _tab == 0));
@@ -4335,7 +4704,9 @@ class _TodayScreenState extends State<TodayScreen>
         if (!(lineDry && id == Appliance.dryer.id))
           id: ?batteryRowText(plan, id, isToday: _tab == 0),
     };
-    final noRoomText = _noRoomText(plan, tomorrow: tomorrow, lineDry: lineDry);
+    final waiting = waitingForHome(s, plan, day.day);
+    final noRoomText = _noRoomText(plan,
+        tomorrow: tomorrow, lineDry: lineDry, explained: waiting);
     final noRoomLine = noRoomText.isEmpty
         ? null
         : Padding(
@@ -4360,15 +4731,28 @@ class _TodayScreenState extends State<TodayScreen>
       // is home; the next home day with sun follows in the same line.
       final homeDay = _notHomeSunDay(day, week, lineDry: lineDry);
       return [
+        // First what can be done: switching it on as people leave.
+        ..._leavePart(day, except: {...started.keys, ...skipped.keys}),
         if (noRoomLine == null ||
+            waiting.isNotEmpty ||
             plan.skipped.containsValue(SkipReason.notHome))
           Padding(
             padding: const EdgeInsets.only(bottom: 12),
             child: Text(
-              [s.emptyPlanText, ?homeDay].join(S.zinTussen),
+              [
+                s.emptyPlanText,
+                ?homeDay,
+                if (day.hasForecast &&
+                    !c.typicalShown &&
+                    leaveStarts(s, plan, day.day).isEmpty &&
+                    eveningAllTheSame(s, plan, day.day))
+                  S.avondMaaktNietUit,
+              ].join(S.zinTussen),
               style: Theme.of(context).textTheme.bodySmall,
             ),
           ),
+        ?_homeDayButton(day),
+        ?_homeDayLine(day),
         ?noRoomLine,
         ...batteryRows,
         // R3-B (review 6, §6.6): the one battery line.
@@ -4483,6 +4867,8 @@ class _TodayScreenState extends State<TodayScreen>
         _batteryPlanRow(day, id, fromBattery[id]!,
             started: started, isLast: id == batteryIds.last),
     ]));
+    cards.addAll(_handStartLines(day,
+        nowUtc: nowUtc, started: started, skipped: skipped));
     // Kernflow A3: nothing under the plan but the home battery. The kWh
     // or the money is in each run's "Waarom?"; what does not fit in the
     // sun and the capacity tariff are under "Meer details" ([_dayPart]).
@@ -4495,7 +4881,42 @@ class _TodayScreenState extends State<TodayScreen>
         case final foot?) {
       cards.add(foot);
     }
+    // An appliance without a timer beside the plan of the others.
+    cards.addAll(
+        _leavePart(day, except: {...started.keys, ...skipped.keys}));
+    if (_homeDayLine(day) case final line?) cards.add(line);
     return cards;
+  }
+
+  /// The appliances to switch on by hand ([handStartsFor]), said under the
+  /// plan because there is something to do.
+  Map<String, DateTime> _handStarts(DayData day,
+      {required DateTime nowUtc,
+      Map<String, DateTime?> started = const {},
+      Map<String, SkipKind> skipped = const {}}) {
+    return handStartsFor(s, day.plan, day.day,
+        fromUtc: nowUtc, except: {...started.keys, ...skipped.keys});
+  }
+
+  List<Widget> _handStartLines(DayData day,
+      {required DateTime nowUtc,
+      required Map<String, DateTime?> started,
+      required Map<String, SkipKind> skipped}) {
+    final starts = _handStarts(day,
+        nowUtc: nowUtc, started: started, skipped: skipped);
+    return [
+      for (final a in s.toAppliances())
+        if (starts[a.id] case final at?)
+          Padding(
+            padding: const EdgeInsets.only(bottom: 12),
+            child: Text(
+                S.timerStapZelfAan(S.applianceName(a.id),
+                    S.halveUren(a.timerStep.inMinutes),
+                    hhmm(placeTime(at))),
+                key: ValueKey('zelf_aan_${a.id}'),
+                style: Theme.of(context).textTheme.bodyLarge),
+          ),
+    ];
   }
 
   /// N1 machine1 (kMachineScreen): opens "Bij de machine" for [late], with
@@ -4680,7 +5101,7 @@ class _TodayScreenState extends State<TodayScreen>
         ? Semantics(
             key: ValueKey('machine_$id'),
             container: true,
-            label: '${S.applianceName(id)}: ${S.bijDeMachine}',
+            label: S.veld(S.applianceName(id), S.bijDeMachine),
             button: true,
             onTap: () => _openMachine(day, view.late, started, skipped),
             excludeSemantics: true,
@@ -4735,14 +5156,14 @@ class _TodayScreenState extends State<TodayScreen>
                     // set, running until, or done).
                     final line = row.loggedText!;
                     if (!byMate) return line;
-                    return '$line · ${mate.isEmpty ? S.eenHuisgenoot : mate}. '
+                    return '$line · ${mate.isEmpty ? S.eenHuisgenoot : mate}${S.zinPunt}${S.zinTussen}'
                         '${S.terugOpDieTelefoon}';
                   }(),
                   // A screen reader says a comma, not "dot" for the "·".
                   semanticsLabel: () {
-                    final line = row.loggedText!.replaceAll(' · ', ', ');
+                    final line = row.loggedText!.replaceAll(' · ', S.listSeparator);
                     return byMate
-                        ? '$line, ${mate.isEmpty ? S.eenHuisgenoot : mate}. '
+                        ? '$line${S.listSeparator}${mate.isEmpty ? S.eenHuisgenoot : mate}${S.zinPunt}${S.zinTussen}'
                             '${S.terugOpDieTelefoon}'
                         : line == row.loggedText
                             ? null
@@ -4792,13 +5213,16 @@ class _TodayScreenState extends State<TodayScreen>
             // update 4 (a50 #6): a night moment reads 07:00
             // ([wakeSettableFrom]), the text and the reminder alike.
             ActionText(
-                timerFromText(
-                    wakeSettableFrom(
-                        view.settableFromUtc!, view.run.startUtc),
-                    nowUtc,
-                    nextMorning: () => S.timerMorgenochtend,
-                    from: (t, {required otherDay}) =>
-                        S.timerVanaf(t, morgen: otherDay)),
+                handStartInMorning(
+                        view.settableFromUtc!, view.run.startUtc, nowUtc)
+                    ? S.aiMorgenAan(clockAt(view.shownStartUtc))
+                    : timerFromText(
+                        wakeSettableFrom(
+                            view.settableFromUtc!, view.run.startUtc),
+                        nowUtc,
+                        nextMorning: () => S.timerMorgenochtend,
+                        from: (t, {required otherDay}) =>
+                            S.timerVanaf(t, morgen: otherDay)),
                 actStyle: theme.textTheme.bodyLarge?.copyWith(
                     fontWeight: FontWeight.w600,
                     color: theme.colorScheme.onSurface)),
@@ -4807,6 +5231,8 @@ class _TodayScreenState extends State<TodayScreen>
             if (_tab == 0 || (_tab == 1 && row.skip == null && !byMate))
               TimerReminderButton(
                   run: view.run,
+                  noTimer: handStartInMorning(
+                      view.settableFromUtc!, view.run.startUtc, nowUtc),
                   settableFromUtc: wakeSettableFrom(
                       view.settableFromUtc!, view.run.startUtc)),
           ],
@@ -4829,6 +5255,13 @@ class _TodayScreenState extends State<TodayScreen>
                 style: theme.textTheme.bodyMedium?.copyWith(
                     color: row.loud ? theme.colorScheme.onSurface : muted)),
           ),
+        // A second load on a sunny day: until when it still runs on sun.
+        if (_anotherWashLine(day, row, started, skipped) case final line?)
+          Padding(
+            key: const ValueKey('nog_een_was'),
+            padding: const EdgeInsets.only(top: 4),
+            child: Text(line, style: theme.textTheme.bodyMedium),
+          ),
         // Planned after the sunny window: how much the sun covers.
         if (row.afterSunPct case final pct?)
           Padding(
@@ -4843,6 +5276,13 @@ class _TodayScreenState extends State<TodayScreen>
             key: ValueKey('voor_zon_$id'),
             padding: const EdgeInsets.only(top: 2),
             child: Text(S.lVoorDeZon,
+                style: theme.textTheme.bodyMedium?.copyWith(color: muted)),
+          ),
+        if (row.sunAndPrice)
+          Padding(
+            key: ValueKey('zon_prijs_$id'),
+            padding: const EdgeInsets.only(top: 2),
+            child: Text(S.bwZonEnPrijs,
                 style: theme.textTheme.bodyMedium?.copyWith(color: muted)),
           ),
         // The act is the only text button; "Vandaag niet" and "Al
@@ -5064,11 +5504,27 @@ class _TodayScreenState extends State<TodayScreen>
       // The dryer does not fit today, tomorrow it does: say when.
       if (noRoom.contains(Appliance.dryer.id))
         if (dryerTomorrowAt(tomorrow) case final at?) S.drogerMorgen(at),
-      if (overBattery.isNotEmpty)
+      // No sunny moment left, but some hours still give more sun than the
+      // evening. Not beside cheap hours, which have a line of their own, nor
+      // with a home battery: that takes this sun, and a year played back
+      // got no more own sun out of it.
+      if (!s.priceVariesInDay && s.offGrid == null && !s.battery.hasHome)
+        for (final r in plan.greyRuns)
+          if (unsaid.contains(r.appliance.id) &&
+              !(r.appliance.id == Appliance.dryer.id &&
+                  dryerTomorrowAt(tomorrow) != null) &&
+              (_tab != 0 || r.startUtc.isAfter(utcNow())))
+            [
+              '${S.lGrijsBeste(S.applianceName(r.appliance.id), clockAt(r.startUtc))}${S.zinPunt}',
+              S.dektMetZon(plan.greyPct(r.appliance.id) ?? 10),
+            ].join(S.zinTussen),      if (overBattery.isNotEmpty)
         S.ogPastNiet(S.joinNames(overBattery.map(S.applianceName)),
             isToday: _tab == 0),
       if (tooHeavy.isNotEmpty)
         S.ogTeZwaar(S.joinNames(tooHeavy.map(S.applianceName))),
+      if (overBattery.contains(Appliance.washer.id) ||
+          tooHeavy.contains(Appliance.washer.id))
+        S.ogKoudeWas,
     ];
   }
 
@@ -5095,13 +5551,145 @@ class _TodayScreenState extends State<TodayScreen>
   /// left out of [day]'s plan because nobody is home
   /// ([SkipReason.notHome]); not the dryer on a line-dry day (the tip
   /// speaks for it).
-  List<String> _notHomeIds(DayPlan plan, {bool lineDry = false}) => [
-        if (notHomeLineEnabled)
-          for (final e in plan.skipped.entries)
-            if (e.value == SkipReason.notHome &&
-                !(lineDry && e.key == Appliance.dryer.id))
-              e.key,
-      ];
+  List<String> _notHomeIds(DayData day, {bool lineDry = false}) {
+    final waiting = waitingForHome(s, day.plan, day.day);
+    return [
+      if (notHomeLineEnabled)
+        for (final e in day.plan.skipped.entries)
+          if ((e.value == SkipReason.notHome || waiting.contains(e.key)) &&
+              !(lineDry && e.key == Appliance.dryer.id))
+            e.key,
+    ];
+  }
+
+  /// "Vaatwasser: zet aan vlak voor je weggaat. …" ([leaveStarts]): on
+  /// tomorrow, and today until about two hours after people usually leave.
+  List<String> _leaveLines(DayData day, {Set<String> except = const {}}) {
+    if (c.typicalShown || !day.hasForecast) return const [];
+    return [
+      for (final l in leaveStarts(s, day.plan, day.day, except: except))
+        if (_tab != 0 ||
+            utcNow().isBefore(l.startUtc.add(const Duration(hours: 2))))
+          leaveLine(l),
+      // Until an hour after people usually come home.
+      if (homeStart(s, day.plan, day.day, except: except) case final h?
+          when _tab != 0 ||
+              utcNow().isBefore(h.startUtc.add(const Duration(hours: 1))))
+        S.zodraThuis(S.applianceName(h.applianceId)),
+    ];
+  }
+
+  /// [_leaveLines], or where such a line would come the one question it
+  /// needs first ([leaveQuestion]). Only on a day without another question.
+  List<Widget> _leavePart(DayData day, {Set<String> except = const {}}) {
+    final ask = c.typicalShown || !day.hasForecast || _otherQuestionToday
+        ? null
+        : leaveQuestion(s, day.plan, day.day, except: except);
+    return [
+      for (final t in _leaveLines(day, except: except))
+        Padding(
+          key: const ValueKey('voor_vertrek'),
+          padding: const EdgeInsets.only(bottom: 12),
+          child: Text(t, style: Theme.of(context).textTheme.bodyLarge),
+        ),
+      if (ask != null &&
+          (_tab != 0 ||
+              utcNow().isBefore(ask.startUtc.add(const Duration(hours: 2)))))
+        AwayQuestion(
+            applianceId: ask.applianceId,
+            onAnswer: (yes) => _answerAway(ask.applianceId, yes)),
+    ];
+  }
+
+  /// Another question has or had its place on Today today ([nextAsk]):
+  /// then this one waits for another day.
+  bool get _otherQuestionToday {
+    final today = isoDay(placeNow());
+    return _askSeenDay == today ||
+        timersAnsweredDay == today ||
+        askedDays.containsValue(today);
+  }
+
+  String? _askSeenDay;
+
+  Future<void> _answerAway(String id, bool yes) async {
+    final before = s.awayAnswer(id);
+    s.setAwayAnswer(id, yes);
+    if (!await saveOrSay(context, s,
+        where: 'today.away', retry: () => _answerAway(id, yes))) {
+      s.setAwayAnswer(id, before);
+      if (mounted) _recompute(keepTab: true);
+      return;
+    }
+    if (!mounted) return;
+    _recompute(keepTab: true);
+    unawaited(runMorningPipeline()
+        .catchError((Object e) => logError('fg.pipeline', e)));
+  }
+
+  /// "Vandaag is er wel iemand thuis" under what waits for someone at home:
+  /// one tap plans [day] as a day at home, once; the usual rhythm stays.
+  /// Not on an away day, nor where being home changes nothing: every
+  /// appliance runs on its own timer. [close]: the sheet it stands in goes
+  /// first.
+  Widget? _homeDayButton(DayData day, {bool close = false}) =>
+      s.awayOn(day.day) ||
+              s.homeOn(day.day) ||
+              !s.toAppliances().any(
+                  (a) => a.needsSomeoneHome || a.timerKind == TimerKind.none)
+          ? null
+          : Align(
+              alignment: AlignmentDirectional.centerStart,
+              child: Builder(
+                builder: (context) => TextButton.icon(
+                  key: const ValueKey('toch_thuis'),
+                  style: startEdgeLink(),
+                  icon: AppIcon(Icons.home_outlined,
+                      size: scaledIconSize(context, 18)),
+                  label: Text(S.tochThuis(isToday: _tab == 0)),
+                  onPressed: () {
+                    if (close) Navigator.of(context).pop();
+                    unawaited(_setHomeDay(day.day, true));
+                  },
+                ),
+              ),
+            );
+
+  /// The same words as a line with "Ongedaan maken", while [day] is planned
+  /// as a day at home by [_homeDayButton].
+  Widget? _homeDayLine(DayData day) => !s.rhythm.homeDayOn(day.day)
+      ? null
+      : Wrap(
+          key: const ValueKey('toch_thuis_aan'),
+          crossAxisAlignment: WrapCrossAlignment.center,
+          spacing: 12,
+          children: [
+            Text('${S.tochThuis(isToday: _tab == 0)}${S.zinPunt}',
+                style: Theme.of(context).textTheme.bodyMedium),
+            TextButton(
+              key: const ValueKey('toch_thuis_terug'),
+              style: startEdgeLink(),
+              onPressed: () => unawaited(_setHomeDay(day.day, false)),
+              child: Text(S.ongedaanMaken),
+            ),
+          ],
+        );
+
+  Future<void> _setHomeDay(DateTime day, bool home) async {
+    final before = s.rhythm;
+    setState(() => s.rhythm =
+        before.withHomeDay(day, home, localToday: placeNow()));
+    if (!await _saveOr('today.homeDay', () => s.rhythm = before)) return;
+    if (!mounted) return;
+    announce(
+        context,
+        home
+            ? '${S.tochThuis(isToday: _tab == 0)}. ${S.ongedaanMaken}.'
+            : S.ongedaanGemaakt);
+    _recompute(keepTab: true);
+    unawaited(runMorningPipeline()
+        .catchError((Object e) => logError('fg.pipeline', e)));
+  }
 
   /// "Zaterdag is er wel iemand thuis en er is zon voorspeld.": the first day after
   /// [day] with someone home and sun in the forecast ([nextHomeSunDay]),
@@ -5109,7 +5697,7 @@ class _TodayScreenState extends State<TodayScreen>
   /// [notHomeLineEnabled] off).
   String? _notHomeSunDay(DayData day, WeekOutlook week,
       {bool lineDry = false}) {
-    if (_notHomeIds(day.plan, lineDry: lineDry).isEmpty ||
+    if (_notHomeIds(day, lineDry: lineDry).isEmpty ||
         c.typicalShown ||
         !day.hasForecast) {
       return null;
@@ -5129,7 +5717,7 @@ class _TodayScreenState extends State<TodayScreen>
   /// rules there; the plan is not shown).
   List<String> _notHomeLines(DayData day, TodayData loaded,
       {bool lineDry = false}) {
-    final ids = _notHomeIds(day.plan, lineDry: lineDry);
+    final ids = _notHomeIds(day, lineDry: lineDry);
     if (ids.isEmpty || day.plan.runs.isEmpty || s.awayOn(day.day)) {
       return const [];
     }
@@ -5185,6 +5773,38 @@ class _TodayScreenState extends State<TodayScreen>
     final theme = Theme.of(context);
     final run = day.plan.batteryRunOf(id)!;
     final logged = _tab == 0 && started.containsKey(id);
+    // Today, with the timer known: what to do for it now, as the sun's
+    // rows say it. The timer's setting (or from when it can be set); by
+    // hand and not yet its moment, or beyond the reach the user gave:
+    // "Herinner me om …", nothing to mark done yet.
+    final nowUtc = utcNow();
+    final a = run.appliance;
+    final v = _tab == 0 && !logged && !timerUnknown(s)
+        ? runView(LateRun(run, over: false), nowUtc)
+        : null;
+    final byHand = a.timerKind == TimerKind.none;
+    final beyond = v != null && v.instr.beyondTimerRange;
+    final remindAt = v == null || v.instr.startNow
+        ? null
+        : byHand
+            ? run.startUtc
+            : beyond && !timerReachAssumed(s, id)
+                ? wakeSettableFrom(v.settableFromUtc!, run.startUtc)
+                : null;
+    final act = v == null || byHand
+        ? null
+        : beyond
+            ? (remindAt == null
+                ? null
+                : timerFromText(remindAt, nowUtc,
+                    nextMorning: () => S.timerMorgenochtend,
+                    from: (t, {required otherDay}) =>
+                        S.timerVanaf(t, morgen: otherDay)))
+            : v.instr.startNow
+                ? S.zetNuAan
+                : v.instr.kind == TimerKind.endTime
+                    ? S.eindtijd(endTimeClock(v.instr))
+                    : S.zetTimerOp(S.uren(v.instr.delay!));
     return Padding(
       key: ValueKey('batterij_rij_$id'),
       padding: const EdgeInsets.only(bottom: 12),
@@ -5192,7 +5812,24 @@ class _TodayScreenState extends State<TodayScreen>
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
           Text(text, style: theme.textTheme.bodyMedium),
-          if (_tab == 0)
+          if (act != null)
+            ActionText(act,
+                key: ValueKey('batterij_actie_$id'),
+                style: theme.textTheme.bodyMedium,
+                actStyle: theme.textTheme.bodyLarge
+                    ?.copyWith(fontWeight: FontWeight.w600)),
+          // What that setting gives: a timer in whole hours starts later
+          // than the "vanaf" above it.
+          if (v != null && !byHand && !beyond && !v.instr.startNow)
+            Text(S.startZelfRond(clockAt(v.shownStartUtc)),
+                style: theme.textTheme.bodyMedium),
+          if (remindAt != null && TimerReminderButton.offers(remindAt, nowUtc))
+            TimerReminderButton(
+                key: ValueKey('herinner_accu_$id'),
+                run: run,
+                settableFromUtc: remindAt,
+                noTimer: byHand)
+          else if (_tab == 0)
             AangezetButton(
               key: ValueKey('${day.day}|$id|accu'),
               day: day.day,
@@ -5452,7 +6089,9 @@ class _TodayScreenState extends State<TodayScreen>
     if (!mounted) return;
     announce(context, S.nietBewaard);
     ScaffoldMessenger.of(context)
-        .showSnackBar(SnackBar(content: Text(S.nietBewaard)));
+        .showSnackBar(SnackBar(
+            duration: barTime(S.nietBewaard),
+            content: Text(S.nietBewaard)));
   }
 
   /// Saves the settings after a change in memory; on a failure [undo]
@@ -5492,10 +6131,10 @@ class _TodayScreenState extends State<TodayScreen>
       announce(
           context,
           switch (kind) {
-            SkipKind.notToday => '${S.applianceName(id)}: ${S.vandaagNiet}',
+            SkipKind.notToday => S.veld(S.applianceName(id), S.vandaagNiet),
             SkipKind.doneOffSun ||
             SkipKind.doneByHousemate =>
-              '${S.applianceName(id)}: ${S.alGedaan}',
+              S.veld(S.applianceName(id), S.alGedaan),
             null => S.ongedaanGemaakt,
           });
     }
@@ -5812,6 +6451,17 @@ class _TodayScreenState extends State<TodayScreen>
           settableFromUtc: shownStart,
           noTimer: true);
     }
+    // Beyond the reach the user gave the timer: nothing to mark yet, as in
+    // the full plan.
+    if (row.action == PlanRowAction.beyondRange && !timerReachAssumed(s, id)) {
+      return TimerReminderButton(
+          key: ValueKey('eenvoudig_herinner_$id'),
+          run: view.run,
+          noTimer: handStartInMorning(
+              view.settableFromUtc!, view.run.startUtc, nowUtc),
+          settableFromUtc:
+              wakeSettableFrom(view.settableFromUtc!, view.run.startUtc));
+    }
     final logStart = row.logStartUtc;
     return AangezetButton(
       key: ValueKey('eenvoudig|${day.day}|$id'),
@@ -5867,6 +6517,23 @@ typedef _DayView = DayView;
 /// a wide screen ([wide], from 840 dp) the day and its plan left and the
 /// [_Aside] cards and all after [_RightFromHere] right. A [Row]: mirrored
 /// on its own in Arabic and Hebrew.
+/// [child] as its own stop for a screen reader: without it the loose texts
+/// of every card on the page (the sun, the coming days' note) were read as
+/// one, before the first button.
+List<Widget> _ownStops(Iterable<Widget> children) {
+  // Each keeps its own place in the tree when one above it comes or goes:
+  // else what was open in it ("Meer details") closed.
+  final seen = <Object, int>{};
+  return [
+    for (final c in children)
+      if (c.key ?? c.runtimeType case final id)
+        Semantics(
+            key: ValueKey((id, seen.update(id, (n) => n + 1, ifAbsent: () => 0))),
+            container: true,
+            child: c)
+  ];
+}
+
 class _DayColumns extends StatelessWidget {
   final bool wide;
   final List<Widget> children;
@@ -5876,13 +6543,8 @@ class _DayColumns extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     if (!wide) {
-      return Column(
-        crossAxisAlignment: CrossAxisAlignment.stretch,
-        children: [
-          for (final c in children)
-            if (c is! _RightFromHere) c
-        ],
-      );
+      return CalmColumn(
+          children: _ownStops(children.where((c) => c is! _RightFromHere)));
     }
     final left = <Widget>[];
     final right = <Widget>[];
@@ -5902,10 +6564,9 @@ class _DayColumns extends StatelessWidget {
         alignment: Alignment.topCenter,
         child: ConstrainedBox(
           constraints: const BoxConstraints(maxWidth: maxContentWidth),
-          child: Column(
+          child: CalmColumn(
               key: const ValueKey('vandaag_een_kolom'),
-              crossAxisAlignment: CrossAxisAlignment.stretch,
-              children: left),
+              children: _ownStops(left)),
         ),
       );
     }
@@ -5924,19 +6585,17 @@ class _DayColumns extends StatelessWidget {
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
         Expanded(
-            child: Column(
+            child: CalmColumn(
                 key: const ValueKey('vandaag_links'),
-                crossAxisAlignment: CrossAxisAlignment.stretch,
                 children: [
                   if (inset) const SizedBox(height: 12),
-                  ...left,
+                  ..._ownStops(left),
                 ])),
         const SizedBox(width: 24),
         Expanded(
-            child: Column(
+            child: CalmColumn(
                 key: const ValueKey('vandaag_rechts'),
-                crossAxisAlignment: CrossAxisAlignment.stretch,
-                children: right)),
+                children: _ownStops(right))),
       ],
     );
   }
@@ -6078,12 +6737,12 @@ String _serviceNames(List<String> names) => S.joinNames(
 /// can make the month's peak together: each planned run, the car's sun
 /// window, the second car's (group Q, round 4: it was left out, so one
 /// run beside the second car gave no note) and the boiler's block as its
-/// card shows it ([Settings.boilerClockOn]).
+/// card shows it ([Settings.boilerClockShown]).
 int peakLoadsOn(Settings s, DayData day) =>
     day.plan.runs.length +
     (day.ev != null ? 1 : 0) +
     (day.ev2 != null ? 1 : 0) +
-    (s.boilerClockOn(day.day, day.plan.heatingKw) != null ? 1 : 0);
+    (s.boilerClockShown != null ? 1 : 0);
 
 /// Group Q (round 4): tonight's cheap stretch when it starts at
 /// [midnight] itself (the Spanish 2.0TD's 00:00–08:00 on a working day):
@@ -6290,25 +6949,6 @@ double? measuredMidnightKwh(LiveReading? r, List<DayData> days,
     out += kw * h;
   }
   return max(0.0, now - out / b.outEff);
-}
-
-/// The day part's fade and 8 dp slide (animation pass, 27 Nov).
-/// Area 26 (performance): AnimatedSwitcher calls this on every build of
-/// Today (each minute's tick). A new CurvedAnimation here added a status
-/// listener to the switcher's controller each time, never removed; a
-/// curve through [Animation.drive] adds none.
-@visibleForTesting
-Widget dayPartTransition(Widget child, Animation<double> a) {
-  final t = a.drive(CurveTween(curve: Curves.easeOutCubic));
-  return FadeTransition(
-    opacity: t.drive(Tween(begin: 0.35, end: 1.0)),
-    child: AnimatedBuilder(
-      animation: t,
-      child: child,
-      builder: (_, c) =>
-          Transform.translate(offset: Offset(0, 8 * (1 - t.value)), child: c),
-    ),
-  );
 }
 
 /// A plan row's head icons: "Bij de machine" and the (?), either or both.

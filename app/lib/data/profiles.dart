@@ -70,6 +70,11 @@ const List<HouseKey> houseKeys = [
   // GROUP-X (angle 233): what a linked meter measured belongs to the
   // house it was measured in (data/measured_log.dart).
   (key: 'measured_sun_v1', legacy: false),
+  // The charts' measurements of the house's own meter and panels, and what
+  // its housemates measured (data/measure_log.dart).
+  (key: 'measure_bins_v1', legacy: false),
+  (key: 'measure_days_v1', legacy: false),
+  (key: 'measure_mates_v1', legacy: false),
   (key: 'net_log_v1', legacy: false),
   (key: 'earned_back_v1', legacy: false),
   // Update 1, C22 (u1money): the hourly-export worth per year.
@@ -297,7 +302,8 @@ class Houses {
       CustomAppliance.cleanName(name, max: maxName);
 
   /// Saves the house in use as [currentName] and adds a new house
-  /// [newName] that starts as a copy of its settings, without its logs.
+  /// [newName] that starts as a copy of its settings, without its logs and
+  /// without what belongs to this address alone ([onlyThisHouse]).
   /// The new house is then in use: the caller starts the app over.
   static Future<Houses> addHouse(
       {required String currentName, required String newName}) async {
@@ -314,7 +320,9 @@ class Houses {
     // next), no logs, no fetched files.
     final settings = await _read(houseKeys.first);
     await _writeCopy(added.id, {
-      houseKeys.first.key: ?settings,
+      houseKeys.first.key: ?(settings is String
+          ? _withoutOwn(settings)
+          : settings),
     });
     await Houses([...list, added], now.activeId, nextId: now.nextId)._save();
     return switchTo(added.id);
@@ -611,6 +619,45 @@ class Houses {
       };
     }
     return out;
+  }
+
+  /// What of a house's settings belongs to that one address and does not
+  /// go into a new house's copy: the linked devices and accounts, who
+  /// installed the panels, what was measured or learned there, and the end
+  /// of its contract.
+  static const onlyThisHouse = {
+    'devices',
+    'homeConnect',
+    'tibberHome',
+    'yourSystem',
+    'exportedKwh',
+    'yearlyKwh',
+    'yearlyKwhKwp',
+    'yearlyKwhAt',
+    'shade',
+    'snowDays',
+    'frozenWorth',
+    'contractEnd',
+    'contractSince',
+    'powerLimitKw',
+    'homeBatteryLevel',
+    'machineNotes',
+    'runsPerWeek',
+    'calibration',
+    'calibrationAnsweredDay',
+    'yieldFactor',
+    'yieldFactorFor',
+    'yieldFactorDays',
+  };
+
+  static String _withoutOwn(String settings) {
+    try {
+      final j = jsonDecode(settings) as Map<String, dynamic>;
+      j.removeWhere((k, _) => onlyThisHouse.contains(k));
+      return jsonEncode(j);
+    } catch (_) {
+      return settings;
+    }
   }
 
   static Map<String, dynamic> _appWide(Map<String, Object> snapshot) {

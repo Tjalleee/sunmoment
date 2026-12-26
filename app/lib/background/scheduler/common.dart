@@ -60,13 +60,16 @@ bool hourlyOffered(Settings s) =>
 /// SLOT-LOGICA-3: with the runs marked the day before for [day]'s
 /// daytime ([ShiftLog.startedFor]); the runs of last night are not in
 /// here, they go to the plan apart ([shiftLastNight]).
+///
+/// Without a plan on the sun, the sun log's runs of [day] count too: a
+/// housemate whose phone does plan on the sun may have started it.
 Future<Map<String, DateTime?>> shiftStarted(Settings s, DateTime day,
     {Map<String, DateTime?> sun = const {}}) async {
   final log = await ShiftLog.load();
   return {
     for (final id in await skipsOn(day)) id: null,
     ...log.startedFor(day, s.toAppliances().map((a) => a.id)),
-    ...sun,
+    ...noSunPlan(s) ? await sunStarted(s, day) : sun,
   };
 }
 
@@ -134,8 +137,8 @@ String outlookWindow(DayOutlook d) => windowText(d.fromUtc!, d.toUtc!);
 /// message's own time [notifyUtc] on: never hours that are over then.
 /// Only with panels on the grid, a car set with its phases (a charger
 /// that picks its own hours gets no line, as on Today), the car at home
-/// that day ([Settings.carHomeOn]) and someone home by the week schedule
-/// (else Today asks "Staat de auto wel thuis?"). No boiler line: its
+/// that day ([Settings.carHomeOn]) and someone home by the week schedule,
+/// from the homecoming hour on if there is one (else Today asks "Staat de auto wel thuis?"). No boiler line: its
 /// time switch is set once for weeks.
 String? morningCarLine(Settings s, DayInputs d, DateTime notifyUtc) {
   if (!morningCarLineEnabled) return null;
@@ -168,7 +171,9 @@ String? carChargeLine(Settings s, DayInputs d, DateTime notifyUtc) {
   if (s.timingQuiet || s.planOnPriceOnly) return none;
   if (!d.hasForecast || d.steps.isEmpty) return none;
   if (d.acKw.length != d.steps.length) return none;
-  if (!s.carHomeOn(d.day) || !s.homeOn(d.day)) return none;
+  if (!s.carHomeOn(d.day)) return none;
+  // Everyone out: only from a known homecoming hour on.
+  if (!s.homeOn(d.day) && s.homecomingOn(d.day) == null) return none;
   final ev = evAdvice(
       steps: d.steps,
       residual: residualAfterRuns(
@@ -179,10 +184,13 @@ String? carChargeLine(Settings s, DayInputs d, DateTime notifyUtc) {
       verdict: d.plan.verdict,
       phases: s.evPhases,
       maxAmps: s.evMaxAmps,
-      nowUtc: notifyUtc,
+      nowUtc: carHomeFromUtc(s, d.day, notifyUtc),
       minAmps: s.evMinAmpsUsed,
       cc: s.placeCc,
-      busy: carBusyFor(s, d.plan, d.day, steps: d.steps, acKw: d.acKw),
+      sunShare: s.evSunShareOn(d.day),
+      needKwh: s.evWindowKwhOn(d.day),
+      busy: carWaitFor(s, d.plan, d.day),
+      room: carRoomFor(s, d.plan, d.day, steps: d.steps, acKw: d.acKw),
       // Ronde 6, groep AC (V13): the window Today advised before.
       keep: sticksToAdvice(s) ? keptPlanAnchors[isoDay(d.day)]?.car : null);
   return (shown: true, ev: ev);
@@ -262,10 +270,15 @@ String withSteadyOpener(String body, WeekOutlook week, int index) {
   // Fixer 26: on its own line under the first one, so the act and its
   // clock time stay what a folded message shows (kMorningMax).
   final opener = S.vasteZonOpener(clockAt(from), clockAt(to));
+  return underFirstLine(body, opener);
+}
+
+/// [body] with [line] on its own line under the first one.
+String underFirstLine(String body, String line) {
   final nl = body.indexOf('\n');
   return nl < 0
-      ? '$body\n$opener'
-      : '${body.substring(0, nl)}\n$opener${body.substring(nl)}';
+      ? '$body\n$line'
+      : '${body.substring(0, nl)}\n$line${body.substring(nl)}';
 }
 
 /// P038-0: whether the message about [day] starts the stored quiet

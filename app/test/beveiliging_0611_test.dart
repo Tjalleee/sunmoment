@@ -116,7 +116,7 @@ void main() {
       }
     });
 
-    test('only the launcher is exported; no exact alarms or foreground '
+    test('only the launcher and the settings link are exported; no exact alarms or foreground '
         'service', () {
       // Exported: the launcher activity, and (V3) the Quick Settings tile
       // service. Android binds a TileService only when it is exported, so
@@ -134,7 +134,29 @@ void main() {
           reason: 'every exported="true" sits on a component');
       final activities =
           exported.where((tag) => tag.startsWith('<activity')).toList();
-      expect(activities.length, 1, reason: 'only the launcher activity');
+      // The launcher, and the settings link that Android's own notification
+      // and App info pages open. Android starts that one from outside, so it
+      // is let through on these conditions: it carries no data on, reads
+      // nothing of the caller but the action, and can only ask for the two
+      // settings pages.
+      expect(
+          activities
+              .map((tag) =>
+                  RegExp(r'android:name="([^"]+)"').firstMatch(tag)!.group(1))
+              .toSet(),
+          {'.MainActivity', '.SettingsLinkActivity'});
+      final link = File('android/app/src/main/kotlin/app/sunmoment/'
+              'SettingsLinkActivity.kt')
+          .readAsStringSync()
+          .replaceAll(RegExp(r'/\*[\s\S]*?\*/|//[^\n]*'), '');
+      expect(
+          RegExp(r'\bintent\b[^\n]*').allMatches(link).map((m) => m.group(0)),
+          ['intent?.action)'],
+          reason: 'only the action is read');
+      expect(link, contains('"instellingen" else "meldingen"'));
+      expect(link, contains('Intent(this, MainActivity::class.java)'));
+      expect(RegExp(r'\b(setResult|getIntent|getExtras|putExtras|setData)\b')
+          .hasMatch(link), isFalse);
       final others =
           exported.where((tag) => !tag.startsWith('<activity')).toList();
       for (final tag in others) {

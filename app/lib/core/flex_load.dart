@@ -67,9 +67,26 @@ class FlexAdvice {
 
   /// Roughly how much of the roof's power it gets, kWh (an estimate).
   final double kwh;
+
+  /// What the load takes in the window, kWh, the grid's part included;
+  /// null when it was not worked out.
+  final double? drawnKwh;
   const FlexAdvice(
-      {required this.fromUtc, required this.toUtc, this.amps, this.maxAmps, required this.kwh});
+      {required this.fromUtc,
+      required this.toUtc,
+      this.amps,
+      this.maxAmps,
+      required this.kwh,
+      this.drawnKwh});
+
+  /// Whether a part worth a word ([kPartGridShare]) comes from the grid.
+  bool get partGrid =>
+      drawnKwh != null && drawnKwh! - kwh > kPartGridShare * drawnKwh!;
 }
+
+/// From this share of the charge on, the card says that a part comes from
+/// the grid. OWN CHOICE, not from a source.
+const kPartGridShare = 0.1;
 
 /// Power left per step after the house's base load and the planned runs
 /// (heavy during their heating phase, light afterwards).
@@ -165,7 +182,97 @@ const kEvShorterMinKwh = 0.5;
 /// hour or more on end above the minimum) is strict enough. [verdict] is
 /// kept for the callers; the card adds "deels van het net" when the day
 /// is not sunny ([evPartGrid]).
+///
+/// [room]: with an own power limit, how much the car may draw beside the
+/// house's heavy loads ([carRoom]). The car waits for a load only when the
+/// two really come above the limit together at the current of the advice;
+/// otherwise a lower current beside the load is weighed against waiting,
+/// and the one with the most own sun wins.
+///
+/// [sunShare]: the least part of every extra kWh that must be own sun. 1:
+/// the sun must carry the car's lowest current. Lower: a car that has to
+/// charge anyway may take the rest from the grid ([_evPartSun]); a 3-phase car asks 4.1 kW at least, more than an
+/// average roof has left over.
+///
+/// [needKwh]: what the car takes from the socket in a usual charge; the
+/// window is then no longer than that asks.
 FlexAdvice? evAdvice({
+  required List<WeatherStep> steps,
+  required List<double> residual,
+  required DayVerdict verdict,
+  required int phases,
+  required int maxAmps,
+  DateTime? nowUtc,
+  List<BusySpan> busy = const [],
+  List<CarRoom> room = const [],
+  int minAmps = kEvMinAmps,
+  String? cc,
+  ({DateTime fromUtc, DateTime toUtc})? keep,
+  double sunShare = 1,
+  double? needKwh,
+}) {
+  // The part of the usual charge that is in the car by now, when it charges
+  // in the window advised before.
+  if (needKwh != null && keep != null && nowUtc != null) {
+    final all = keep.toUtc.difference(keep.fromUtc).inMinutes;
+    final done = nowUtc.difference(keep.fromUtc).inMinutes;
+    if (done > 0 && done < all) needKwh = needKwh * (all - done) / all;
+  }
+  FlexAdvice? make(List<BusySpan> busy, int? capAmps) => _evWindow(
+      sunShare: sunShare,
+      needKwh: needKwh,
+      steps: steps,
+      residual: residual,
+      verdict: verdict,
+      phases: phases,
+      maxAmps: maxAmps,
+      nowUtc: nowUtc,
+      busy: busy,
+      minAmps: minAmps,
+      cc: cc,
+      keep: keep,
+      capAmps: capAmps);
+  final free = make(busy, null);
+  if (free == null || room.isEmpty || !ownPowerLimitEnabled) return free;
+  double draw(int amps) => evChargeKw(phases, amps, cc: cc, maxAmps: maxAmps);
+  // The spans in which the car at [amps] does not fit beside the house.
+  List<BusySpan> tight(int amps) => [
+        for (final r in room)
+          if (draw(amps) > r.kw + 1e-9) (fromUtc: r.fromUtc, toUtc: r.toUtc),
+      ];
+  if (!tight(free.amps!).any((b) =>
+      b.fromUtc.isBefore(free.toUtc) && b.toUtc.isAfter(free.fromUtc))) {
+    return free;
+  }
+  FlexAdvice? best;
+  var bestKwh = 0.0;
+  var lastTight = -1;
+  // Fewer spans are tight at a lower current; only a change counts.
+  for (var a = maxAmps; a >= max(minAmps, kEvMinAmps); a--) {
+    final spans = tight(a);
+    if (spans.length == lastTight) continue;
+    lastTight = spans.length;
+    final f = make([...busy, ...spans], a);
+    if (f == null) continue;
+    // The window advised before stays, as within [_evAdvice].
+    final kept = keep != null &&
+        f.fromUtc == keep.fromUtc &&
+        f.toUtc == keep.toUtc;
+    final kwh = f.kwh * (kept ? 1 + kStickyWindowSlack : 1);
+    if (best == null || kwh > bestKwh + 1e-9) {
+      best = f;
+      bestKwh = kwh;
+    }
+  }
+  return best;
+}
+
+/// The window for one set of busy hours: [_evAdvice] when the sun must
+/// carry the whole current and nobody said how much the car takes, else
+/// [_evPartSun].
+FlexAdvice? _evWindow({
+  required double sunShare,
+  required double? needKwh,
   required List<WeatherStep> steps,
   required List<double> residual,
   required DayVerdict verdict,
@@ -176,6 +283,200 @@ FlexAdvice? evAdvice({
   int minAmps = kEvMinAmps,
   String? cc,
   ({DateTime fromUtc, DateTime toUtc})? keep,
+  int? capAmps,
+}) =>
+    sunShare >= 1 && needKwh == null
+        ? _evAdvice(
+            steps: steps,
+            residual: residual,
+            verdict: verdict,
+            phases: phases,
+            maxAmps: maxAmps,
+            nowUtc: nowUtc,
+            busy: busy,
+            minAmps: minAmps,
+            cc: cc,
+            keep: keep,
+            capAmps: capAmps)
+        : _evPartSun(
+            sunShare: min(sunShare, kEvNearlyAllSun),
+            needKwh: needKwh,
+            steps: steps,
+            residual: residual,
+            phases: phases,
+            maxAmps: maxAmps,
+            nowUtc: nowUtc,
+            busy: busy,
+            minAmps: minAmps,
+            cc: cc,
+            keep: keep,
+            capAmps: capAmps);
+
+/// [_evPartSun]'s share where the car should run on the sun: a short cloud
+/// may cost this little.
+const kEvNearlyAllSun = 0.95;
+
+/// Less own sun than this in a whole charge is no advice, kWh (own choice).
+const kEvMinSunKwh = 1.0;
+
+/// The part of the choice that looks at a day with less sun than forecast:
+/// of windows that are about as good, the one that also holds then.
+const _kEvDimWeight = 0.25;
+const _kEvDim = 0.6;
+
+/// The window and the current with which the car takes the most own sun when
+/// it has to charge anyway: every extra kWh holds at least [sunShare] of
+/// own sun, so of the whole charge too. Whole half hours, one current, at
+/// least an hour, and no longer than [needKwh] asks.
+FlexAdvice? _evPartSun({
+  required double sunShare,
+  required double? needKwh,
+  required List<WeatherStep> steps,
+  required List<double> residual,
+  required int phases,
+  required int maxAmps,
+  DateTime? nowUtc,
+  List<BusySpan> busy = const [],
+  int minAmps = kEvMinAmps,
+  String? cc,
+  ({DateTime fromUtc, DateTime toUtc})? keep,
+  int? capAmps,
+}) {
+  if (minAmps < kEvMinAmps) minAmps = kEvMinAmps;
+  if (phases <= 0 ||
+      steps.isEmpty ||
+      maxAmps < minAmps ||
+      residual.length != steps.length ||
+      (needKwh != null && needKwh <= 0)) {
+    return null;
+  }
+  const half = Duration(minutes: 30);
+  final first =
+      _notBefore(roundToHalfHour(steps.first.startUtc, up: true), nowUtc);
+  final end = steps.last.startUtc.add(steps.last.duration);
+  // The sun left per half hour, kW; below zero where the car waits.
+  final left = <double>[];
+  var k = 0;
+  for (var t = first; !t.add(half).isAfter(end); t = t.add(half)) {
+    final to = t.add(half);
+    if (busy.any((b) => b.fromUtc.isBefore(to) && b.toUtc.isAfter(t))) {
+      left.add(-1);
+      continue;
+    }
+    while (k > 0 && steps[k].startUtc.isAfter(t)) {
+      k--;
+    }
+    var kwh = 0.0;
+    for (var i = k; i < steps.length; i++) {
+      final a = steps[i].startUtc, b = a.add(steps[i].duration);
+      if (!a.isBefore(to)) break;
+      if (!b.isAfter(t)) {
+        k = i;
+        continue;
+      }
+      final lo = a.isAfter(t) ? a : t, hi = b.isBefore(to) ? b : to;
+      kwh += max(0.0, residual[i]) * hi.difference(lo).inSeconds / 3600;
+    }
+    left.add(kwh * 2);
+  }
+  final grid = sunShare / (1 - sunShare);
+  // The own sun and the whole charge of the half hours [i] up to [j].
+  (double, double) charge(int i, int j, double kw, [double dim = 1]) {
+    var sun = 0.0, all = 0.0;
+    for (var h = i; h < j; h++) {
+      final part =
+          needKwh == null ? 1.0 : min(1.0, max(0.0, needKwh - all) / (kw / 2));
+      sun += min(kw, left[h] * dim) / 2 * part;
+      all += kw / 2 * part;
+    }
+    return (sun, all);
+  }
+
+  double worth((double, double) c) => c.$1 - grid * (c.$2 - c.$1);
+  double value(int i, int j, double kw) =>
+      worth(charge(i, j, kw)) +
+      _kEvDimWeight * max(0.0, worth(charge(i, j, kw, _kEvDim)));
+  double kwOf(int a) => evChargeKw(phases, a, cc: cc, maxAmps: maxAmps);
+  final top = min(capAmps ?? maxAmps, maxAmps);
+
+  var best = 0.0;
+  (int, int, int)? pick;
+  for (var a = minAmps; a <= top; a++) {
+    final kw = kwOf(a);
+    final need =
+        needKwh == null ? left.length : (needKwh / (kw / 2) - 1e-9).ceil();
+    for (var i = 0; i + 2 <= left.length; i++) {
+      if (left[i] <= 0) continue;
+      // The same sums as [charge], one half hour more at a time.
+      var sun = 0.0, all = 0.0, dim = 0.0;
+      for (var j = i; j < left.length && left[j] >= 0; j++) {
+        final part = needKwh == null
+            ? 1.0
+            : min(1.0, max(0.0, needKwh - all) / (kw / 2));
+        sun += min(kw, left[j]) / 2 * part;
+        dim += min(kw, left[j] * _kEvDim) / 2 * part;
+        all += kw / 2 * part;
+        if (j - i >= 1) {
+          final v = worth((sun, all)) +
+              _kEvDimWeight * max(0.0, worth((dim, all)));
+          if (sun >= kEvMinSunKwh && v > best + 1e-6) {
+            best = v;
+            pick = (i, j + 1, a);
+          }
+        }
+        if (j - i + 1 >= max(2, need)) break;
+      }
+    }
+  }
+  if (pick == null) return null;
+  // The window advised before stays while it is nearly as good.
+  if (keep != null && stickyPlanEnabled) {
+    final from = _notBefore(keep.fromUtc, nowUtc);
+    final i = from.difference(first).inMinutes ~/ 30;
+    final j = keep.toUtc.difference(first).inMinutes ~/ 30;
+    if (i >= 0 &&
+        j - i >= 2 &&
+        j <= left.length &&
+        first.add(half * i).isAtSameMomentAs(from) &&
+        first.add(half * j).isAtSameMomentAs(keep.toUtc) &&
+        !left.sublist(i, j).any((v) => v < 0)) {
+      var most = 0.0;
+      int? amps;
+      for (var a = minAmps; a <= top; a++) {
+        final v = value(i, j, kwOf(a));
+        if (v > most + 1e-6) {
+          most = v;
+          amps = a;
+        }
+      }
+      if (amps != null && most >= (1 - kStickyWindowSlack) * best) {
+        pick = (i, j, amps);
+      }
+    }
+  }
+  final (i, j, amps) = pick;
+  final (sun, all) = charge(i, j, kwOf(amps));
+  return FlexAdvice(
+      fromUtc: first.add(half * i),
+      toUtc: first.add(half * j),
+      amps: amps,
+      maxAmps: maxAmps,
+      kwh: sun,
+      drawnKwh: all);
+}
+
+FlexAdvice? _evAdvice({
+  required List<WeatherStep> steps,
+  required List<double> residual,
+  required DayVerdict verdict,
+  required int phases,
+  required int maxAmps,
+  DateTime? nowUtc,
+  List<BusySpan> busy = const [],
+  int minAmps = kEvMinAmps,
+  String? cc,
+  ({DateTime fromUtc, DateTime toUtc})? keep,
+  int? capAmps,
 }) {
   // A stored or imported value below the 6 A minimum would make
   // clamp(minAmps, maxAmps) throw; no advice then, as in [evSlowCharge].
@@ -226,7 +527,7 @@ FlexAdvice? evAdvice({
   int ampsFor(List<double> sorted) {
     final p25 = sorted[(sorted.length - 1) ~/ 4];
     var amps = minAmps;
-    for (var a = minAmps + 1; a <= maxAmps; a++) {
+    for (var a = minAmps + 1; a <= (capAmps ?? maxAmps); a++) {
       if (a * kwPerAmp(a) <= p25 + 1e-9) amps = a;
     }
     return amps;
@@ -337,6 +638,71 @@ FlexAdvice? evAdvice({
 /// run's heating, or an electric boiler's time-switch block.
 typedef BusySpan = ({DateTime fromUtc, DateTime toUtc});
 
+/// A stretch in which a heavy load of the house heats, with the most the
+/// car may draw beside it ([kw], 0 or less: nothing) under the own power
+/// limit.
+typedef CarRoom = ({DateTime fromUtc, DateTime toUtc, double kw});
+
+/// What the own power limit leaves the car beside [plan]'s heavy runs, the
+/// boiler's block and [other] (the first car's window, for the second
+/// car), added up where they overlap: [limitKw] less the house's
+/// [baseKw] and those loads, plus the least own sun ([ownSunKwAt]). A
+/// run counts from its start until its heating is done, with its timer's
+/// step. [acKw] per step of [steps].
+List<CarRoom> carRoom(DayPlan plan,
+    {required double limitKw,
+    required double baseKw,
+    BusySpan? boiler,
+    double boilerKw = 0,
+    BusySpan? other,
+    double otherKw = 0,
+    List<WeatherStep> steps = const [],
+    List<double> acKw = const []}) {
+  if (!ownPowerLimitEnabled) return const [];
+  final loads = <(DateTime, DateTime, double)>[
+    for (final r in plan.runs) ...[
+      (
+        r.startUtc,
+        r.startUtc.add(r.appliance.peakDuration + timerSlackOf(r.appliance)),
+        r.appliance.peakKw
+      ),
+      (
+        r.startUtc.add(r.appliance.peakDuration + timerSlackOf(r.appliance)),
+        r.endUtc.add(timerSlackOf(r.appliance)),
+        min(0.15, r.appliance.peakKw)
+      ),
+    ],
+    if (boiler != null && boilerKw > 0)
+      (boiler.fromUtc, boiler.toUtc, boilerKw),
+    if (other != null && otherKw > 0) (other.fromUtc, other.toUtc, otherKw),
+  ];
+  final marks = <int>{
+    for (final (a, b, _) in loads) ...[
+      a.millisecondsSinceEpoch,
+      b.millisecondsSinceEpoch
+    ],
+    for (final s in steps) s.startUtc.millisecondsSinceEpoch,
+  }.toList()
+    ..sort();
+  final sunAt = ownSunKwAt(plan, steps, acKw);
+  DateTime utc(int ms) => DateTime.fromMillisecondsSinceEpoch(ms, isUtc: true);
+  final out = <CarRoom>[];
+  for (var i = 0; i + 1 < marks.length; i++) {
+    final from = utc(marks[i]), to = utc(marks[i + 1]);
+    final now = [
+      for (final (a, b, kw) in loads)
+        if (a.isBefore(to) && b.isAfter(from)) kw
+    ];
+    if (!now.any((kw) => kw >= kSmallLoadKw)) continue;
+    out.add((
+      fromUtc: from,
+      toUtc: to,
+      kw: limitKw - baseKw - now.fold(0.0, (a, b) => a + b) + sunAt(from),
+    ));
+  }
+  return out;
+}
+
 bool _touches(List<BusySpan> busy, WeatherStep s) {
   final end = s.startUtc.add(s.duration);
   return busy.any((b) => b.fromUtc.isBefore(end) && b.toUtc.isAfter(s.startUtc));
@@ -354,7 +720,7 @@ bool _touches(List<BusySpan> busy, WeatherStep s) {
 /// cost the car own sun.
 ///
 /// Ronde 8 (AF22): with [overKw] (the own power limit) and [sunKw] (the
-/// panels' own power in the plan's sun window, [ownSunKwAt]), the limit
+/// panels' own power on a day with a sunny window, [ownSunKwAt]), the limit
 /// holds for what the house takes from the grid: a load counts only when
 /// it comes above [overKw] plus the least own sun while it heats.
 List<BusySpan> carBusy(DayPlan plan,
@@ -390,20 +756,20 @@ List<BusySpan> carBusy(DayPlan plan,
 }
 
 /// Ronde 8 (AF22): the panels' own power (kW, [acKw] per step of
-/// [steps]) at a moment inside [plan]'s sun window; 0 outside it, without
-/// a window, or without the roof's figures. What the own power limit
-/// counts against: the house's draw minus its own sun.
+/// [steps]) at a moment of the day; 0 without a sunny window in [plan] or
+/// without the roof's figures. What the own power limit counts against:
+/// the house's draw minus its own sun. Before and after the window too:
+/// on broken cloud the window can be half an hour long while the roof
+/// gives kilowatts beside it.
 double Function(DateTime t) ownSunKwAt(
     DayPlan plan, List<WeatherStep> steps, List<double> acKw) {
-  final from = plan.windowStartUtc, to = plan.windowEndUtc;
-  if (from == null ||
-      to == null ||
+  if (plan.windowStartUtc == null ||
+      plan.windowEndUtc == null ||
       steps.isEmpty ||
       acKw.length != steps.length) {
     return (_) => 0.0;
   }
   return (t) {
-    if (t.isBefore(from) || !t.isBefore(to)) return 0.0;
     for (var i = 0; i < steps.length; i++) {
       final a = steps[i].startUtc;
       if (!t.isBefore(a) && t.isBefore(a.add(steps[i].duration))) {
@@ -489,9 +855,12 @@ FlexAdvice? secondEvAdvice({
   required int maxAmps,
   DateTime? nowUtc,
   List<BusySpan> busy = const [],
+  List<CarRoom> room = const [],
   String? cc,
+  double sunShare = 1,
 }) =>
     evAdvice(
+        sunShare: sunShare,
         steps: steps,
         residual: residualAfterCar(steps, residual, first, firstPhases, cc: cc),
         verdict: verdict,
@@ -499,6 +868,7 @@ FlexAdvice? secondEvAdvice({
         maxAmps: maxAmps,
         nowUtc: nowUtc,
         busy: busy,
+        room: room,
         cc: cc);
 
 /// A setting for the boiler's time switch: from [fromHour]:00 to
@@ -637,7 +1007,8 @@ int boilerClockHours(BoilerKind kind, {BoilerProfile? profile}) =>
 /// does not ask for a new setting.
 ///
 /// Null when even a clear day covers less than half of a heat-up: then the
-/// night is the better choice in these weeks.
+/// night is the better choice in these weeks. With [anySun] (one price all
+/// day: the night is no cheaper) only below [kBoilerAnySunShare].
 ///
 /// Audit of 9 December 2026, error 8 (10 December 2026): also null where
 /// the cheap hours win on average. [priceAt] is the contract's price of a
@@ -664,6 +1035,7 @@ BoilerClock? boilerClock({
   double heatingKw = 0,
   BoilerProfile? profile,
   double? Function(DateTime wall)? priceAt,
+  bool anySun = false,
 }) {
   if (kind == BoilerKind.none) return null;
   final n = boilerClockHours(kind, profile: profile);
@@ -689,7 +1061,7 @@ BoilerClock? boilerClock({
   }
   final p = profile ?? boilerProfile(kind);
   final need = p.kw * p.duration.inMinutes / 60;
-  if (best < need / 2) return null;
+  if (best < need * (anySun ? kBoilerAnySunShare : 0.5)) return null;
   if (priceAt != null &&
       _cheapHoursWin(
           priceAt: priceAt,
@@ -711,6 +1083,10 @@ BoilerClock? boilerClock({
   }
   return BoilerClock(bestI, bestI + n);
 }
+
+/// The least part of a heat-up a clear day must cover for a daytime block
+/// when the night costs the same (own choice).
+const kBoilerAnySunShare = 0.1;
 
 /// [boilerClock]'s price check (audit error 8): whether heating in the
 /// cheapest band of [today] costs less on an ordinary day than the block

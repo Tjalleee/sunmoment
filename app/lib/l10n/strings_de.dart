@@ -2,6 +2,7 @@ import '../core/day_plan.dart';
 import '../core/place_clock.dart' show clockTexts;
 import '../core/nudge_budget.dart';
 import '../core/explanation.dart';
+import '../core/shift_share.dart' show kSchuifKwh;
 import '../data/countries.dart';
 import '../feedback/feedback_kind.dart';
 import '../feedback/morning_why.dart' show DayNote;
@@ -71,7 +72,7 @@ final class StringsDe extends Strings {
       "Hier bekommst du für eingespeisten Strom weniger, als Strom aus dem Netz kostet. Selbst verbrauchen lohnt sich also.";
   @override
   String get terugkoopEigen =>
-      "Hier steht die Vergütung für eingespeisten Strom in deinem eigenen Vertrag mit deinem Anbieter. Trag sie bei deinen Preisen ein, dann zeigt die App, was Eigenverbrauch bringt.";
+      "Hier steht die Vergütung für eingespeisten Strom in deinem eigenen Vertrag mit deinem Anbieter. Trag sie bei deinen Preisen ein ($instellingen → $stroomEnPrijs), dann zeigt die App, was Eigenverbrauch bringt.";
   @override
   String get regelPiekNetbedrijf =>
       "Ein Teil deines Netzentgelts hängt davon ab, wie viel Strom du gleichzeitig nutzt. Wie das gemessen wird, entscheidet dein Netzbetreiber. Viele große Geräte zugleich machen es meist teurer.";
@@ -306,9 +307,10 @@ final class StringsDe extends Strings {
       'Mit Boiler oder E-Auto können es 40⁠–⁠370 € pro Jahr '
       'sein.';
   @override
-  String besparingAlgemeenKort(String gap) =>
+  String besparingAlgemeenKort(String gap,
+          {String kwh = kSchuifKwh}) =>
       'Waschmaschine, Geschirrspüler und Trockner können zusammen etwa '
-      '50⁠–⁠220 kWh pro Jahr in die sonnigen Stunden verschieben. '
+      '$kwh kWh pro Jahr in die sonnigen Stunden verschieben. '
       'Selbst genutzt ist eine kWh etwa $gap mehr wert als eingespeist.';
   @override
   String get besparingAlgemeenExtra =>
@@ -318,6 +320,22 @@ final class StringsDe extends Strings {
       'Watt pro Modul (steht im Angebot, z. B. 430)';
   @override
   String get codeGekopieerd => 'Code kopiert.';
+  // Group BR: the full version, said where a locked part is.
+  @override
+  String get widgetVolledig =>
+      "Das Widget gehört zur Vollversion.";
+  @override
+  String get beurtenVolledig =>
+      "Das Mitzählen gehört zur Vollversion.";
+  @override
+  String get autoBoilerVolledig =>
+      "Auto und Warmwasser gehören zur Vollversion.";
+  @override
+  String proefEinde(String dag, String tijd) =>
+      "Ende des Testzeitraums: $dag, $tijd";
+  @override
+  String proefDaarnaStil(String einde) =>
+      "$einde. Danach kommen keine Benachrichtigungen mehr.";
   @override
   String get meldingenVolledig => 'Benachrichtigungen gehören zur Vollversion.';
   @override
@@ -970,7 +988,7 @@ final class StringsDe extends Strings {
       "Jeder verdient es, die eigene Sonne oder günstige Stunden klug zu nutzen, auch wenn das Geld gerade knapp ist. Jede kWh eigenen Solarstrom, die du selbst nutzt, musst du nicht aus dem Netz holen. Darum kannst du SunMoment auch kostenlos nutzen. Du bekommst alles auf diesem Handy, ohne Wenn und Aber.";
   @override
   String get gratisVragenUitleg2 =>
-      "Hast du später wieder mehr Spielraum? Dann kannst du die App immer noch kaufen oder ein Trinkgeld geben. So hilfst du auch anderen, die es sich nicht leisten können.";
+      "Hast du später wieder mehr Spielraum? Dann kannst du die App immer noch kaufen oder ein Trinkgeld geben ($instellingen → $volledigTitel). So hilfst du auch anderen, die es sich nicht leisten können.";
   @override
   String get gratisVragenJa =>
       "Kostenlos nutzen";
@@ -1006,6 +1024,9 @@ final class StringsDe extends Strings {
       "Wetter: KNMI und Deutscher Wetterdienst (DWD)";
   @override
   String get knmiBron => "Quelle: KNMI, CC BY 4.0, bearbeitet";
+  @override
+  String bronBewerkt(String bron) =>
+      "Quelle: $bron, bearbeitet";
   @override
   String weerKortVan(String namen) => 'Wetter: $namen';
   @override
@@ -1086,6 +1107,18 @@ final class StringsDe extends Strings {
   @override
   String get thuisAlleenAan =>
       "Dann planen wir das Gerät nur, wenn jemand zu Hause ist. An einem Tag, an dem du weg bist, wartet es, bis du heimkommst.";
+  @override
+  String voorVertrek(String name, int pct, int later) =>
+      "$name: kurz vor dem Weggehen einschalten. Sonne: ${approxPercent(pct)} (nach dem Heimkommen ${approxPercent(later)}). Nur, wenn das für dieses Gerät sicher ist.";
+  @override
+  String zodraThuis(String name) =>
+      "$name: einschalten, sobald du heimkommst. Jede Stunde später gibt es weniger Sonne.";
+  @override
+  String get avondMaaktNietUit =>
+      "Wenn du heimkommst, ist die Sonne fast weg. Dann ist es egal, wann du etwas einschaltest.";
+  @override
+  String get eerderWegHint =>
+      "Gehst du früher aus dem Haus? Dann lass den Hinweis früher kommen.";
   @override
   String nietThuisOpDag(String names, {required bool isToday}) => isToday
       ? "$names: Heute ist tagsüber niemand zu Hause."
@@ -1192,7 +1225,7 @@ final class StringsDe extends Strings {
       'Deine Ersparnis rechnet die App mit deinem Preis für die günstigen Stunden oben aus, nicht mit diesem Preis.';
   @override
   String get tariefBandLeeg =>
-      'Trag oben deinen Preis für die günstigen und die teuren Stunden ein. Dann rechnet die App deine Ersparnis aus.';
+      'Trag oben deinen Preis für die günstigen und die teuren Stunden ein.';
   @override
   String get tariefUurUitleg =>
       'Was du im Schnitt pro kWh zahlst, mit Steuern und MwSt. Also nicht nur, was auf den Börsenpreis dazukommt.';
@@ -1269,7 +1302,25 @@ final class StringsDe extends Strings {
       "Günstige Netzstunden (§ 14a, Modul 3)";
   @override
   String get netUrenUitleg =>
-      "Hast du bei deinem Netzbetreiber ein zeitvariables Netzentgelt für Wärmepumpe, Wallbox oder Heimspeicher? Trag die günstigen Stunden aus dem Preisblatt deines Netzbetreibers ein. Sie sind je Netzbetreiber verschieden; die App kennt sie nicht selbst.";
+      "Hast du bei deinem Netzbetreiber ein zeitvariables Netzentgelt für Wärmepumpe, Wallbox oder Heimspeicher? Wähl deinen Netzbetreiber. Steht er nicht in der Liste, trag die günstigen Stunden aus seinem Preisblatt ein.";
+  @override
+  String get netUrenOpRekening =>
+      'Auf deiner Stromrechnung steht er bei „Netzbetreiber“. Das kann eine andere Firma sein als dein Stromanbieter.';
+  @override
+  String get netUrenZoek =>
+      'Nach Name oder Ort suchen';
+  @override
+  String get netUrenOmgeving =>
+      'In deiner Umgebung';
+  @override
+  String get netUrenAlle =>
+      'Alle Netzbetreiber';
+  @override
+  String netUrenVanafDag(String datum) =>
+      "Ab $datum hängt dein Netzentgelt von der Uhrzeit ab. Dann plant die App in den günstigeren Stunden.";
+  @override
+  String get netUrenZelf =>
+      'Die Stunden dieser Firma stehen nicht in der App. Trag sie aus dem Preisblatt selbst ein.';
   @override
   String get netUrenToevoegen =>
       "Stunden hinzufügen";
@@ -1307,7 +1358,7 @@ final class StringsDe extends Strings {
   String get uurEenheid => 'Std.';
   @override
   String get ogMeldingSchatting =>
-      "Das ist eine Schätzung: Die App weiß nicht, wie voll deine Batterie ist. Schau nach, wie voll sie ist, und trag es in der App ein.";
+      "Das ist eine Schätzung: Die App weiß nicht, wie voll deine Batterie ist. Schau nach, wie voll sie ist, und trag es in der App ein ($vandaag → $ogStandKnop).";
   @override
   String ogOverApparaten(String kwh, {required bool isToday}) => isToday
       ? 'Heute übrig: ${approxKwh(kwh)} für große Geräte.'
@@ -1335,7 +1386,7 @@ final class StringsDe extends Strings {
   // u3today agent (update 3: the phone's clock is wrong).
   @override
   String get telefoonKlokFout =>
-      "Die Uhr deines Handys geht falsch. Stell die Uhrzeit auf automatisch, dann stimmen die Zeiten in der App.";
+      "Die Uhr deines Handys geht falsch. Stell die Uhrzeit in den Einstellungen deines Handys auf automatisch, dann stimmen die Zeiten in der App.";
   // u3msg agent (update 3: missed evening messages, the off-grid warning
   // switch while messages are off, D83 clock-change hint).
   @override
@@ -1343,7 +1394,7 @@ final class StringsDe extends Strings {
       'Dein Abendhinweis kam in den letzten Tagen ${_plural(n, one: 'einmal', other: '$n-mal')} nicht. Oft stoppt das Handy die App, um Akku zu sparen.';
   @override
   String get ogWaarschuwAlsMeldingenAan =>
-      'Funktioniert, wenn Benachrichtigungen an sind.';
+      'Funktioniert, wenn Benachrichtigungen an sind ($grpMeldingenThuis).';
   @override
   String tijdNaKlokwissel(String tijd, String oud) =>
       '$tijd (Geräteuhr noch nicht umgestellt? Dann $oud)';
@@ -1512,7 +1563,7 @@ final class StringsDe extends Strings {
       'Lieber bis ${weekdagLang(weekday)} warten${onzeker ? ' (noch unsicher)' : ''}';
   @override
   String weekTitelApparaten(int weekday) =>
-      'Bester Tag der Woche: ${weekdagLang(weekday)}';
+      'Bester Tag für deine Geräte: ${weekdagLang(weekday)}';
   // GROUP-L end
   // GROUP-J agent (cycle 3, systems and extremes 91–100, 17 November 2026,
   // internal notes).
@@ -1788,6 +1839,18 @@ final class StringsDe extends Strings {
   String get koppelStapEcoTracker =>
       "Gib hier die IP-Adresse deines EcoTracker ein; du findest sie in deinem Router. Keine Verbindung? Prüfe in der everHome-App, ob Lokaler HTTP-Server eingeschaltet ist.";
   @override
+  String get aqKoppelStapAdres =>
+      "Gib hier die IP-Adresse dieses Geräts ein; du findest sie in deinem Router. Die App liest nur.";
+  @override
+  String get aqKoppelStapGoEController =>
+      "Schalte in der go-e-App die lokale HTTP-API v2 deines Controllers ein. Gib hier die IP-Adresse des Controllers ein. Die App liest nur Netz und Module.";
+  @override
+  String get aqKoppelStapSmartEvse =>
+      "Gib die IP-Adresse deiner SmartEVSE ein. Die App liest den Zähler, der im Menü EV METER heißt; steht er auf Disabled, gibt es keine Leistung zu lesen.";
+  @override
+  String aqKoppelMenu(String pad) =>
+      "Im Menü des Herstellers: $pad. In einer anderen Sprache kann es anders heißen.";
+  @override
   String get koppelStapEvcc =>
       "Gib hier die IP-Adresse des Geräts ein, auf dem evcc läuft; du findest sie in deinem Router. Die App liest aus evcc deinen Heimspeicher, deine Module und was deine Wallbox gerade lädt, Port 7070. Sie steuert nichts. Hat evcc einen Netzzähler, liest die App auch, was er misst.";
   @override
@@ -1933,7 +1996,7 @@ final class StringsDe extends Strings {
       "Was würde ein Heimspeicher bringen?";
   @override
   String batterijCheckUitkomst(String size, String low, String high, int n) =>
-      "Mit einem Speicher von $size\u00A0kWh: etwa $low–$high\u00A0kWh pro Tag aus dem Speicher für deinen Haushalt, an den nächsten $n Tagen.";
+      "Mit einem Speicher von $size\u00A0kWh: etwa ${oneOrRange(low, high)}\u00A0kWh pro Tag aus dem Speicher für deinen Haushalt, an den nächsten $n Tagen.";
   @override
   String get batterijCheckGeen =>
       "In den nächsten Tagen bleibt zu wenig Sonne übrig, um einen Speicher zu laden.";
@@ -2602,7 +2665,7 @@ final class StringsDe extends Strings {
       'Das Gerät antwortet, aber andere Apps lesen es gerade aus. Versuche es in einer Minute noch einmal.';
   @override
   String get amKoppelMeterPin =>
-      'Dein WattWächter bekommt noch keine Leistung von deinem Zähler. Sitzt er auf der optischen Schnittstelle des Zählers? Kommt dann immer noch nichts, entsperre zuerst die PIN deines Zählers.';
+      'Dein WattWächter bekommt noch keinen Leistungswert von deinem Zähler. Sitzt er auf der optischen Schnittstelle des Zählers? Kommt dann immer noch nichts, entsperre zuerst die PIN deines Zählers.';
   @override
   String get amKoppelEsphomeNamen =>
       'Dein ESPHome-Leser hat keine Sensoren mit den Namen „Power Consumed“ und „Power Produced“. Die App liest nur diese Namen, wie der SlimmeLezer sie hat.';
@@ -2611,7 +2674,7 @@ final class StringsDe extends Strings {
       'Klappt es mit dem Namen nicht? Dann gib die IP-Adresse ein; du findest sie in deinem Router.';
   @override
   String get amKoppelShellyGeenEm =>
-      'Dieser Shelly hat keinen Energiezähler, den die App liest. Die App liest einen Shelly Pro 3EM, Pro EM oder EM Gen3.';
+      'Dieser Shelly hat keinen Energiezähler, den die App liest. Die App liest einen Shelly EM, 3EM, Pro 3EM, Pro EM oder EM Gen3.';
   @override
   String get amKoppelGeenMeterData =>
       'Das Gerät antwortet, bekommt aber gerade keine Daten von deinem Zähler. Sitzt es richtig an der Schnittstelle des Zählers? Versuche es in einer Minute noch einmal.';
@@ -2678,7 +2741,7 @@ final class StringsDe extends Strings {
       "Start um $tijd (laut deinem Gerät)";
   @override
   String hcNaAdvies(String duur) =>
-      "Das ist $duur nach der Empfehlung.";
+      "Das ist $duur später als empfohlen.";
   @override
   String hcVoorAdvies(String duur) =>
       "Das ist $duur vor der Empfehlung.";
@@ -2988,6 +3051,12 @@ final class StringsDe extends Strings {
       "$dagen Tage gratis, danach einmal bezahlen, wenn du willst.";
   @override
   String get kiesEerstPlaats => "Wähle zuerst deinen Ort.";
+  @override
+  String get kiesPlaatsUitLijst => "Tippe in der Liste auf deinen Ort.";
+  @override
+  String get zonVoorbijVandaag => "Die Sonne ist für heute vorbei.";
+  @override
+  String get zonnigsteUrenVoorbij => "Die sonnigsten Stunden von heute sind vorbei.";
   @override
   String nogGratis(int days) => _plural(days, one: 'Noch $days Tag gratis', other: 'Noch $days Tage gratis');
   @override
@@ -3399,6 +3468,15 @@ final class StringsDe extends Strings {
   String autoRest(String kwh, {String? from, String? to}) =>
       from == null || to == null ? "Der Rest (${approxKwh(kwh)}) kommt aus dem Netz." : "Der Rest (${approxKwh(kwh)}): von $from bis $to.";
   @override
+  String get autoOp1FaseMeer =>
+      "Mit 1 Phase kommt mehr vom Dach.";
+  @override
+  String autoWeinigZon(String from, String to, {required bool today}) =>
+      "Auto: ${today ? 'Heute' : 'Morgen'} bleibt wenig Sonne übrig. Musst du trotzdem laden? Am sonnigsten ist es von $from bis $to.";
+  @override
+  String get ampMinUitleg =>
+      "Lässt sich der Ladestrom nicht senken? Dann wähle denselben wie oben.";
+  @override
   String get autoDeelsNet =>
       "Ein Teil kommt aus dem Netz.";
   @override
@@ -3618,6 +3696,14 @@ final class StringsDe extends Strings {
             'Du zahlst auch für deinen höchsten Verbrauch in einem Moment, nicht nur für die Gesamtmenge.'),
         ('Dynamischer Tarif',
             'Der Preis deines Stroms ändert sich jede Stunde oder Viertelstunde, mit dem Preis an der Strombörse.'),
+        ('Einspeisevergütung',
+            'Was dein Anbieter oder Netzbetreiber dir pro kWh zahlt, die du einspeist.'),
+        ('Durchgang',
+            'Ein Mal, dass ein Gerät läuft, zum Beispiel eine Wäsche.'),
+        ('Eigene Sonne',
+            'Strom von deinen eigenen Solarmodulen, den du sofort selbst verbrauchst.'),
+        ('Börsenpreis',
+            'Der Preis für Strom an der Strombörse, ohne Steuern und ohne die Kosten deines Anbieters.'),
       ];
   // R3-A (review 6 round 3, §5.1, §5.5-5.8, §5.10): notifications.
   @override
@@ -3741,7 +3827,7 @@ final class StringsDe extends Strings {
       "Dein Preis während des Durchgangs, mit allem dabei: im Schnitt $prijs pro kWh. Zu einem gewöhnlichen Zeitpunkt ($van–$tot) an diesem Tag: im Schnitt $gewoon.";
   @override
   String get tipEigenDroger =>
-      "Gerechnet mit deinem Trockner (siehe $grpApparaten).";
+      "Gerechnet mit deinem Trockner (siehe $instellingen → $grpApparaten).";
   @override
   String get uurGeenZon =>
       "Mit Solaranlage plant die App nach deiner eigenen Sonne: In sonnigen Stunden ist dein eigener Strom am günstigsten. An grauen Tagen schaust du in die App deines Anbieters.";
@@ -3904,8 +3990,8 @@ final class StringsDe extends Strings {
   String get batterijVooraf =>
       "Dein Handy schränkt den Akkuverbrauch dieser App ein. Eine Benachrichtigung kann dann zu spät oder gar nicht kommen. Stelle den Akkuverbrauch der App auf „Nicht eingeschränkt“.";
   @override
-  String get proefLaterStarten =>
-      "Du kannst den Testzeitraum auch später starten, wenn die Sonne zurück ist. Bis dahin bleibt der sonnigste Moment von heute kostenlos.";
+  String proefLaterStarten({required bool zon}) =>
+      "Du kannst den Testzeitraum auch später starten, wenn die Sonne zurück ist.${zon ? ' Bis dahin bleibt der sonnigste Moment von heute kostenlos.' : ''}";
   @override
   String proefNietsGemeten(int dagen) =>
       "In deinem Testzeitraum von $dagen Tagen wurde noch kein Durchgang und kein Tipp gezählt: Es gab wenig Sonne.";
@@ -3924,6 +4010,21 @@ final class StringsDe extends Strings {
   @override
   String get hintNacht =>
       "Lieber nicht nachts?";
+  @override
+  String get nieuwTijden =>
+      "Die App wählt deine Startzeiten jetzt genauer. Sie können deshalb anders sein, als du es gewohnt bist.";
+  @override
+  String get nieuwOverdagWeg =>
+      "Tagsüber niemand zu Hause? Die App sagt dir jetzt, was du am besten tust, bevor du gehst, und was, wenn du heimkommst.";
+  @override
+  String get nieuwAutoZon =>
+      "Dein Auto bekommt jetzt öfter eine Ladezeit mit deinem eigenen Solarstrom.";
+  @override
+  String get nieuwLangApparaat =>
+      "Eine Poolpumpe oder ein anderes Gerät, das stundenlang läuft, bekommt jetzt die sonnigsten Stunden.";
+  @override
+  String get nieuwTimerStap =>
+      "Geht dein Timer in Schritten von 2 oder 3 Stunden? Das kannst du jetzt bei deinen Geräten eintragen. Dann passt der Rat zu deinem Timer.";
   @override
   String get nieuwKoppelenZon =>
       "Neu: Verbinde deinen Zähler, Wechselrichter oder Heimspeicher, meist in deinem eigenen WLAN. Dann zeigt die App, was deine Module gerade wirklich liefern und was übrig ist.";
@@ -4074,8 +4175,8 @@ final class StringsDe extends Strings {
   @override
   String get proefBegonnenTitel => 'Dein Testzeitraum hat begonnen';
   @override
-  String proefBegonnenTekst(int dagen, int proberen) =>
-      'Die App kann dir jetzt wirklich helfen. Darum läuft ab heute dein kostenloser Testzeitraum von $dagen Tagen. Wolltest du die App nur ausprobieren? Setz deine Einstellungen innerhalb von ${_plural(proberen, one: '$proberen Tag', other: '$proberen Tagen')} zurück, dann zählt dieser Testzeitraum nicht. Das geht einmal.';
+  String proefBegonnenTekst(int dagen, int proberen, String pad) =>
+      'Die App kann dir jetzt wirklich helfen. Darum läuft ab heute dein kostenloser Testzeitraum von $dagen Tagen. Wolltest du die App nur ausprobieren? Setz deine Einstellungen ($pad) innerhalb von ${_plural(proberen, one: '$proberen Tag', other: '$proberen Tagen')} zurück, dann zählt dieser Testzeitraum nicht. Das geht einmal.';
   @override
   String avondNachtStil(String van, String tot) =>
       '„Nicht planen, während du schläfst“ ist an ($van–$tot). Darum kommt dieser Hinweis nicht: Die App plant dann nachts nichts.';
@@ -4166,7 +4267,7 @@ final class StringsDe extends Strings {
       "Ferienhaus";
   @override
   String get huisNieuwStart =>
-      "Das neue Haus startet mit denselben Einstellungen, ohne Protokoll. Wähle danach in den Einstellungen Ort und Module dieses Hauses.";
+      "Das neue Haus startet mit denselben Einstellungen, ohne Protokoll. Wähle danach in den Einstellungen ($grpPlaatsPanelen) Ort und Module dieses Hauses.";
   @override
   String huisWisselMislukt(String name) =>
       "Wechseln hat nicht geklappt. Du bleibst in $name. Bitte versuch es später noch einmal.";
@@ -4318,7 +4419,7 @@ final class StringsDe extends Strings {
       "Was bringen $watt W auf meinem Balkon?";
   @override
   String get balkonUitleg =>
-      "Nur ein Test: Deine Einstellungen ändern sich nicht. Die App rechnet mit normalen Solarmodulen von je 430\u00A0Wp. Wähle unten, wie stark dein Gerät ist.";
+      "Nur ein Test: Deine Einstellungen ändern sich nicht. Die App rechnet mit normalen Solarmodulen von je 430\u00A0Wp. Wähle unten, wie stark dein Set ist.";
   @override
   String get balkonRechtop =>
       "Senkrecht (am Balkongeländer)";
@@ -4865,7 +4966,7 @@ final class StringsDe extends Strings {
   @override
   String winterTekst(int maand, {bool balkon = false}) => balkon
       ? 'Dein Balkonkraftwerk bekommt bis etwa ${maandNaam(maand)} wenig Sonne. An einem sonnigen Tag siehst du hier trotzdem den besten Zeitpunkt.'
-      : 'Dein Dach bekommt bis etwa ${maandNaam(maand)} wenig Sonne. An einem sonnigen Tag siehst du hier trotzdem den besten Zeitpunkt.';
+      : 'Deine Module bekommen bis etwa ${maandNaam(maand)} wenig Sonne. An einem sonnigen Tag siehst du hier trotzdem den besten Zeitpunkt.';
   @override
   String netTip(String van, String tot) =>
       "Gut fürs Stromnetz: Verbrauche zwischen $van und $tot so wenig Strom wie möglich. Licht, Fernseher und Laptop sind kein Problem.";
@@ -4928,7 +5029,7 @@ final class StringsDe extends Strings {
       'Gesendet: nichts über dich';
   @override
   String get onlineStuurtHuis =>
-      'Gesendet: die Nummer deines Haushalts und dieses Handys und eine Prüfzahl. Der Rest ist verschlüsselt.';
+      'Gesendet: ein zufälliger Code für deinen Haushalt und für dieses Handy (nicht deine Telefonnummer) und eine Prüfzahl. Der Rest ist verschlüsselt.';
   @override
   String get onlineGelukt =>
       'Erfolgreich';
@@ -4993,7 +5094,7 @@ final class StringsDe extends Strings {
       'Zu einem gewöhnlichen Zeitpunkt (Start zwischen $van und $tot) sind es im Schnitt ${approxKwh(kwh)} (${approxPercent(pct)}).';
   @override
   String get regelBesteStart =>
-      'Die App prüft jede halbe Stunde und wählt den Start, bei dem die Sonne die Durchgänge am besten deckt.';
+      'Die App vergleicht Startzeiten im Abstand von einer halben Stunde und wählt den Start, bei dem die Sonne die Durchgänge am besten deckt.';
   @override
   String get regelNaWas =>
       'Der Trockner startet erst, wenn die Waschmaschine fertig ist.';
@@ -5123,6 +5224,9 @@ final class StringsDe extends Strings {
   @override
   String get urenOntbreken =>
       'Wähle noch, welche Stunden günstiger sind. Bis dahin rechnet die App mit einem Preis.';
+  @override
+  String urenVerlopen(String naam) =>
+      'Die App weiß nicht sicher, ob deine Stunden ($naam) noch stimmen. Aktualisiere die App oder trage deine günstigen Stunden selbst ein. Bis dahin rechnet die App mit einem Preis.';
   @override
   String get urenKiezen =>
       'Wähle deine günstigen Stunden';
@@ -5440,6 +5544,9 @@ final class StringsDe extends Strings {
   String get bandDal =>
       'Günstige Stunden';
   @override
+  String waaromDeelsGoedkoop(String tijd) =>
+      "Ein Teil des Programms läuft in den günstigen Stunden ($tijd).";
+  @override
   String get bandMidden =>
       'Normale Stunden';
   @override
@@ -5559,7 +5666,7 @@ final class StringsDe extends Strings {
         DayNote.noGoodMoment => 'Kein Hinweis: kein guter Moment mit Sonne.',
         DayNote.rhythm => 'Kein Hinweis: keiner deiner sonnigsten Tage.',
         // u2msg (D70): the steady sun, not the rhythm.
-        DayNote.steady => 'Kein Hinweis: dieselbe Sonne wie an den Tagen davor, die schon einen hatten.',
+        DayNote.steady => 'Kein Hinweis: dieselbe Sonne wie an den Tagen davor, und da hast du schon einen bekommen.',
         DayNote.notRun => 'Kein Hinweis: Die App konnte nicht planen.',
       };
   @override
@@ -5702,6 +5809,9 @@ final class StringsDe extends Strings {
   @override
   String ogTeZwaar(String names) =>
       'Zu stark für deinen Wechselrichter: $names.';
+  @override
+  String get ogKoudeWas =>
+      "Ein kaltes Waschprogramm heizt das Wasser nicht auf und braucht viel weniger Strom.";
   @override
   String get ogMeldingTitel =>
       'Morgen wird es knapp';
@@ -6120,7 +6230,7 @@ final class StringsDe extends Strings {
       "Was macht der Ertragswächter?";
   @override
   String get waakhondUitleg =>
-      "Die App rechnet jeden Tag aus, wie viel Strom deine Module erzeugen sollten.\n\nTrägst du ab und zu ein, was deine Wechselrichter-App anzeigt? Dann vergleicht der Wächter diese beiden Zahlen. Nur Tage mit genug Sonne zählen.\n\nHast du mindestens 5 solcher Tage eingetragen? Dann stellt der Wächter den Durchschnitt deiner eingetragenen Tage der letzten 4 Monate neben das, was erwartet wurde. Das Ergebnis siehst du hier auf dem Bildschirm Heute. Ist es deutlich zu niedrig, kann etwas nicht stimmen: ein Wechselrichter, der ausfällt, ein defektes Modul, Schmutz oder neuer Schatten.\n\nWas du einträgst, nutzt die App auch, um die Vorhersage anzupassen. Die letzten Tage zählen am meisten.\n\nTrägst du nichts ein, macht der Wächter nichts.";
+      "Die App rechnet jeden Tag aus, wie viel Strom deine Module erzeugen sollten.\n\nTrägst du ab und zu ein, was deine Wechselrichter-App anzeigt? Dann vergleicht der Wächter diese beiden Zahlen. Nur Tage mit genug Sonne zählen.\n\nHast du mindestens 5 solcher Tage eingetragen? Dann stellt der Wächter den Durchschnitt der letzten Tage, die du eingetragen hast (höchstens 20), neben das, was erwartet wurde. Das Ergebnis siehst du hier auf dem Bildschirm Heute. Ist es deutlich zu niedrig, kann etwas nicht stimmen: ein Wechselrichter, der ausfällt, ein defektes Modul, Schmutz oder neuer Schatten.\n\nWas du einträgst, nutzt die App auch, um die Vorhersage anzupassen. Die letzten Tage zählen am meisten.\n\nTrägst du nichts ein, macht der Wächter nichts.";
   @override
   String get begrepen =>
       "Verstanden";
@@ -6201,6 +6311,8 @@ final class StringsDe extends Strings {
 
   @override
   String get feedbackTitel => 'Feedback und Hilfe';
+  @override
+  String get feedbackRij => 'Schreib uns eine Nachricht';
   @override
   String feedbackNaar(String email) => 'Unsere E-Mail-Adresse: $email';
   @override
@@ -7179,10 +7291,10 @@ final class StringsDe extends Strings {
       "Erst halbe Stunden und später ganze? Dann wähle „$uur“.";
   @override
   String timerMerkStapEerstHalf(String grens, String uur) =>
-      "Über $grens geht diese Maschine in ganzen Stunden. Wähle bei den Schritten „$uur“.";
+      "Über $grens lässt sich der Timer dieser Maschine nur in ganzen Stunden einstellen. Wähle bei den Schritten „$uur“.";
   @override
   String timerMerkStapVan(String uren) =>
-      "Ein Schritt ist bei dieser Maschine $uren lang.";
+      "Beim Timer dieser Maschine ist ein Schritt $uren lang.";
   @override
   String get timerMerkMaxVerschilt =>
       "Wie weit es geht, ist je nach Modell verschieden.";
@@ -7261,6 +7373,24 @@ final class StringsDe extends Strings {
   @override
   String get timerMerkTeKort =>
       "Ist die Zeit kürzer als das Programm? Dann beginnt sie sofort.";
+  @override
+  String timerStapZelfAan(String naam, String stap, String tijd) =>
+      "$naam: passt mit Timer-Schritten von $stap nicht in die Sonnenzeit. Selbst einschalten geht, um $tijd.";
+  @override
+  String get timerMerkVensterStart =>
+      "Du wählst auf der Uhr nur eine Startzeit. Übernimm sie aus der App.";
+  @override
+  String get timerMerkVensterUren =>
+      "Du wählst auf der Uhr eine Startzeit und dann eine Anzahl Stunden. Zähle die Stunden von der Startzeit bis zur Endzeit in der App.";
+  @override
+  String get timerMerkStopKnop =>
+      "Abbrechen? Drücke noch einmal auf die Timertaste.";
+  @override
+  String get timerMerkSlotOpen =>
+      "Ist die Wallbox gesperrt? Dann beginnt das Laden nicht. Entsperre sie zuerst.";
+  @override
+  String get timerMerkLaadklep =>
+      "Schließe das Kabel an und verriegle das Auto. Drücke dann innerhalb einer Minute den Knopf in der Ladeklappe. Erst dann wartet das Auto.";
   @override
   String get timerMerkVenster =>
       "Du wählst auf der Uhr eine Startzeit und eine Endzeit. Übernimm sie aus der App.";
@@ -7384,10 +7514,16 @@ final class StringsDe extends Strings {
       'Auf deinem iPhone oder iPad sind deine Daten in der Sicherung des Geräts selbst (iCloud oder dein Computer), wenn du sie eingeschaltet hast.';
   // alsogood1 (V4, kAlsoGood): a second good start under the day's advice.
   @override
-  String ookGoed(String tijd) => "Auch gut: um $tijd starten";
+  String tochThuis({required bool isToday}) => isToday
+      ? "Heute ist doch jemand zu Hause"
+      : "Morgen ist doch jemand zu Hause";
   @override
-  String ookGoedVoor(String apparaat, String tijd) =>
-      "$apparaat: auch gut, um $tijd zu starten";
+  String nogEenWas(String van, String tot) =>
+      "Hast du noch eine Wäsche? Starte sie zwischen $van und $tot, dann läuft auch sie größtenteils mit Sonne.";
+  @override
+  String nogTeKomen(String kwh) => "Heute noch zu erwarten: ${approxKwh(kwh)}.";
+  @override
+  String ookGoed(String tijd) => "Auch gut: um $tijd starten";
 
   // V5 "Betere vertaling?" (succesvolle-apps-lessen-2026-11.md)
   @override
@@ -7601,6 +7737,66 @@ final class StringsDe extends Strings {
   @override
   String get regelFeitKortingOver =>
       "Für Solarmodule, die nach 2025 eingebaut wurden, gibt es keine Steuergutschrift des Bundes mehr. Hast du von einer früheren Gutschrift noch etwas übrig? Du kannst es in die nächste Steuererklärung mitnehmen.";
+  @override
+  String get regelFeitOudeDatumTitel =>
+      "Alte Regelung endet an einem festen Tag";
+  @override
+  String get regelFeitOudeDatum =>
+      "Hast du noch die alte Regelung, bei der eingespeister Strom von deinem Verbrauch abgezogen wird? Sie endet für alle an dem Datum, das hier steht. Danach ist es klüger, den Solarstrom selbst zu nutzen.";
+  @override
+  String get regelFeitMeldNaTitel =>
+      "Neue Solaranlage? Melde sie an";
+  @override
+  String regelFeitMeldNa(String naam) =>
+      "Melde eine neue Solaranlage an: $naam. Machst du das innerhalb von vier Wochen nach dem Start, bist du rechtzeitig dran.";
+  @override
+  String get regelFeitMeldVoorTitel =>
+      "Erst anmelden, dann einschalten";
+  @override
+  String regelFeitMeldVoor(String naam) =>
+      "Melde eine Solaranlage an, bevor sie Strom erzeugt: $naam. Oft macht das der Installationsbetrieb. Frag danach.";
+  @override
+  String get regelFeitNulBtwTitel =>
+      "Keine Mehrwertsteuer auf Solarmodule zu Hause";
+  @override
+  String get regelFeitNulBtw =>
+      "Lässt du Solarmodule auf deinem Haus einbauen? Dann zahlst du keine Mehrwertsteuer auf die Module und den Einbau.";
+  @override
+  String get regelFeitKleinBelastingvrijTitel =>
+      "Kleine Anlage? Keine Einkommensteuer";
+  @override
+  String get regelFeitKleinBelastingvrij =>
+      "Verkaufst du Strom von der Solaranlage auf deinem eigenen Haus? Bei einer kleinen Anlage zahlst du darauf keine Einkommensteuer. Bis zu welcher Größe das gilt, steht bei der Quelle.";
+  @override
+  String get regelFeitTwintigJaarTitel =>
+      "Vergütung läuft 20 Jahre";
+  @override
+  String get regelFeitTwintigJaar =>
+      "Die gesetzliche Vergütung für eingespeisten Strom läuft 20 Jahre. Schau nach, wann sie bei dir endet. Dann kannst du rechtzeitig etwas Neues wählen.";
+  @override
+  String get regelFeitUurMarktTitel =>
+      "Vergütung folgt dem Preis des Moments";
+  @override
+  String get regelFeitUurMarkt =>
+      "Hast du nichts anderes mit deinem Netzbetreiber vereinbart? Dann folgt deine Vergütung für eingespeisten Strom dem Marktpreis in diesem Moment. In sonnigen Stunden kann er niedrig sein. Für kleine Anlagen bleibt eine Mindestvergütung.";
+  @override
+  String get regelFeitOpAfstandTitel =>
+      "Solaranlage im Notfall aus der Ferne gedrosselt";
+  @override
+  String get regelFeitOpAfstand =>
+      "Neue Solaranlagen müssen sich aus der Ferne drosseln oder abschalten lassen. Das passiert nur bei einem Notfall im Stromnetz, als letztes Mittel. Manchmal gilt das erst ab einer bestimmten Größe.";
+  @override
+  String get regelFeitStopcontactTitel =>
+      "Solarstrom bei Stromausfall";
+  @override
+  String get regelFeitStopcontact =>
+      "Ist der Strom weg? Viele Solaranlagen haben einen Notbetrieb mit eigener Steckdose. Schau schon jetzt nach, wo diese Steckdose ist und wie du den Notbetrieb einschaltest.";
+  @override
+  String get regelFeitSteunTitel =>
+      "Förderung für Solarmodule zu Hause";
+  @override
+  String regelFeitSteun(String naam) =>
+      "Es gibt eine Förderung für Solarmodule auf deinem Haus: $naam. Prüfe bei der Quelle, ob du sie bekommen kannst. Mach das, bevor du etwas bestellst.";
 
   // V7 simple1: "Eenvoudige weergave" (ui/today/simple_view.dart).
   @override
@@ -7899,7 +8095,7 @@ final class StringsDe extends Strings {
       'Neuer Preis ab einem Datum';
   @override
   String get prijsVanafUitleg =>
-      'Zum Beispiel ein neuer Vertrag ab 1. Januar. Bis zu diesem Tag rechnet die App mit deinem jetzigen Preis, danach mit dem neuen. Was du in früheren Jahren gespart hast, zählt weiter mit dem alten Preis. Was du aber in dem Jahr vor diesem Tag gespart hast, zählt dann mit dem neuen Preis.';
+      'Zum Beispiel ein neuer Vertrag ab 1. Januar. Der Tag darf auch schon vorbei sein. Bis zu diesem Tag rechnet die App mit deinem jetzigen Preis, danach mit dem neuen. Was du in früheren Jahren gespart hast, zählt weiter mit dem alten Preis. Was du aber in dem Jahr vor diesem Tag gespart hast, zählt dann mit dem neuen Preis.';
   @override
   String get prijsVanafDag =>
       'Ab';
@@ -7968,7 +8164,7 @@ final class StringsDe extends Strings {
       'Wähle eine Start- und eine Endzeit. Sonst zählt dieser Block nicht.';
   @override
   String get prijsAndereOok =>
-      'Gib auch den anderen Preis ein, dann rechnen wir deine Ersparnis aus.';
+      'Gib auch den anderen Preis ein.';
   @override
   String contractLiepKop(String datum) =>
       "Dein Vertrag lief bis $datum. Stimmen deine günstigen Stunden und dein Preis noch?";
@@ -7984,6 +8180,12 @@ final class StringsDe extends Strings {
   // fixer 22: the later line for a timer that counts to the end, the
   // evening clock time with the timer not known, feed-in costs in the
   // new-price sheet.
+  @override
+  String get meldingLaterApp =>
+      'Später einstellen? Die passende Stufe siehst du dann in der App.';
+  @override
+  String get gisterenAlGezet => 'Timer schon gestern Abend gestellt? Dann lass ihn so.';
+
   @override
   String meldingLaterKlaar(String tijd) =>
       'Später einstellen? Wähl die Stufe, mit der das Gerät gegen $tijd fertig ist.';
@@ -8030,8 +8232,13 @@ final class StringsDe extends Strings {
 
   // Fixer 10 (r29): what "Nee, zelfde panelen" clears after a move.
   @override
-  String get zelfdePanelenUitleg =>
-      "Dieselben Module? Dann löscht die App den Schatten und was sie über deine Module gelernt hat. Deine Module und deine Batterie bleiben.";
+  String zelfdePanelenUitleg({required bool batterij}) =>
+      "Dieselben Module? Dann löscht die App den Schatten und was sie über deine Module gelernt hat. Deine Module${batterij ? ' und deine Batterie' : ''} bleiben.";
+  @override
+  String verhuisOokGewist(String namen) => 'Auch gelöscht: $namen.';
+  @override
+  String verhuisDakOokGewist(String ja, String namen) =>
+      'Bei „$ja“ auch gelöscht: $namen.';
 
   // Fixer 11 (reviews r31, r32, r36): a detail number outside its
   // range; what "Nee, zelfde panelen" clears; what a change of
@@ -8106,7 +8313,7 @@ final class StringsDe extends Strings {
       "Du bist umgezogen. Vielleicht hast du jetzt einen anderen Netzbetreiber.";
   // Fixer 39: help under the car questions in Settings.
   @override
-  String get autoFaseUitleg =>
+  String autoFaseUitleg({bool noordAmerika = false}) =>
       "Es geht darum, wie dein Auto lädt, nicht um den Anschluss deines Hauses. Weißt du es nicht? Wähle 1 Phase.";
   @override
   String get ampUitleg =>
@@ -8174,6 +8381,9 @@ final class StringsDe extends Strings {
 
   // fixer 50 (r131): no new trial is promised once one has started.
   @override
+  String get gratisVoorJouUurGeen =>
+      "Du hast keine Solarmodule, und die App kann deine Stundenpreise nicht zeigen. Solange das so ist, bleibt alles in der App kostenlos.";
+  @override
   String get gratisVoorJouProefAl =>
       "Du hast keine Solarmodule und zahlst den ganzen Tag denselben Preis. Dann gibt es nichts freizuschalten: Alles in der App bleibt kostenlos. Kommen Module, günstige Stunden oder Stundenpreise dazu, beginnt kein neuer kostenloser Testzeitraum. Dein früherer Testzeitraum gilt weiter.";
 
@@ -8197,7 +8407,7 @@ final class StringsDe extends Strings {
       "Höchstleistung deines Anschlusses";
   @override
   String get eigenGrensUitleg =>
-      "Leer = keine Grenze. Zum Beispiel deine Hauptsicherung oder die Leistung in deinem Vertrag. Die App warnt, wenn dein Plan zusammen darüber kommt. Sie verschiebt selbst nichts. In kW: 3 × 25\u00A0A sind etwa 17 kW, 1 × 40\u00A0A etwa 9 kW.";
+      "Leer = keine Grenze. Zum Beispiel deine Hauptsicherung oder die Leistung in deinem Vertrag. Die App warnt, wenn dein Plan insgesamt darüber liegt. Nur das Auto bekommt dann eine andere Zeit oder einen kleineren Ladestrom, der Rest bleibt. In kW: 3 × 25\u00A0A sind etwa 17 kW, 1 × 40\u00A0A etwa 9 kW.";
   @override
   String get eigenGrensIt =>
       "In Italien haben die meisten Häuser 3\u00A0kW; der Zähler lässt mindestens 10\u00A0% mehr zu, also etwa 3,3\u00A0kW.";
@@ -8215,8 +8425,8 @@ final class StringsDe extends Strings {
   @override
   String get eigenGrensDeBoiler => "der Warmwasserspeicher";
   @override
-  String get eigenGrensAuto =>
-      "Lädt dann das Auto? Wähle einen kleineren Ladestrom oder lade später.";
+  String eigenGrensAuto(String pad) =>
+      "Lädt dann das Auto? Wähle einen kleineren Ladestrom ($pad) oder lade später.";
   @override
   String get klaarVoor =>
       "Fertig vor";
@@ -8395,7 +8605,7 @@ final class StringsDe extends Strings {
       "Generator: ${isToday ? 'heute' : 'morgen'} nicht nötig. Die Sonne macht den Speicher sowieso voll.";
   @override
   String ogWeerVoor(String plaats) =>
-      "Das Wetter gilt für $plaats. Bist du woanders? Wähle den Ort in den Einstellungen.";
+      "Das Wetter gilt für $plaats. Bist du woanders? Wähle den Ort ($instellingen → $grpPlaatsPanelen → $grpPlaats).";
   @override
   String panelenMeerDan(int max, String pad) =>
       "Mehr als $max? Wähle $max. Unter $pad trägst du den Rest als zweite Dachfläche ein.";
@@ -8422,7 +8632,7 @@ final class StringsDe extends Strings {
       "Das ist ein üblicher Durchgang: Die App geht von diesem Verbrauch aus.";
   @override
   String aannameProgramma(String naam, String duur) =>
-      "$naam: Ein Programm dauert für die App $duur.";
+      "$naam: Ein Programm dauert für die App ${datumEind(duur)}";
   @override
   String get timerAndersKop =>
       "Passt es nicht genau?";
@@ -8660,6 +8870,18 @@ final class StringsDe extends Strings {
   String get uitnodigingBlijvenProberen =>
       "Keine Verbindung. Wir versuchen es weiter.";
   @override
+  String get huisUitlegPrijs =>
+      "Verbinde die Handys in deinem Haushalt. Dann siehst du, was jemand schon gestartet hat. Alles ist verschlüsselt; wir können es nicht lesen.";
+  @override
+  String get huisAlleenZonPrijs =>
+      "Die anderen im Haushalt sehen, was du heute oder gestern gestartet hast und wann, auch „$alGedaan“. Was du sparst, zählt nur auf deinem eigenen Handy. „$vandaagNiet“ bleibt bei dir.";
+  @override
+  String get uitnodigingNieuweApp =>
+      "SunMoment ist noch nicht auf deinem Handy? Installiere die App, tippe auf dem ersten Bildschirm auf „$alElders“ und füge den Code ein.";
+  @override
+  String get uitnodigingEerstApp =>
+      "Hat das andere Handy SunMoment noch nicht? Installiere die App dort zuerst. Der Code funktioniert nur 10 Minuten.";
+  @override
   String iKwpSamen(String totaal, String wp) =>
       "Zusammen etwa $totaal\u00A0kWp ($wp pro Modul)";
   @override
@@ -8688,6 +8910,9 @@ final class StringsDe extends Strings {
   @override
   String get lVoorDeZon =>
       "Vor der Sonne, damit der Trockner die Sonne bekommt.";
+  @override
+  String get bwZonEnPrijs =>
+      "Nach Sonne und Strompreis zusammen gewählt.";
   @override
   String get sJaarBedragFout =>
       "Gib einen Betrag pro Jahr ein, mit Komma oder Punkt.";
@@ -8859,6 +9084,56 @@ final class StringsDe extends Strings {
   String get nachtKanNiet =>
       'Das kann nicht stimmen. Prüfe die Werte und die Stunden noch einmal.';
   @override
+  String aiStapGevolg(String echt, String best) =>
+      "Deshalb startet das Gerät gegen $echt und nicht zum besten Zeitpunkt, gegen $best.";
+  @override
+  String aiStapPrecies(String tijd) =>
+      "Stellst du den Timer um $tijd, startet es doch zum besten Zeitpunkt.";
+  @override
+  String aiMorgenAan(String tijd) =>
+      'Morgen um $tijd Uhr einschalten.';
+  @override
+  String aiStilSamen(String namen, String van, String tot,
+          {required bool isToday}) =>
+      '${isToday ? 'Heute kein Moment für: $namen.' : 'Morgen kein Moment für: $namen.'} Zwischen $van und $tot soll nichts geplant werden.';
+  @override
+  String aiAccuRijDag(String name, String tijd, {required bool isToday}) =>
+      isToday ? "$name: heute aus deinem Speicher, ab $tijd" : "$name: morgen aus deinem Speicher, ab $tijd";
+  @override
   String liveOverGenoeg(String kw, String namen) =>
       "Gerade $kw\u00A0kW Überschuss, genug für: $namen.";
+  @override
+  String prijsVerwachtingOud(String tijd) =>
+      "Die Stundenpreise hier sind eine Vorhersage von $tijd. Eine neuere gibt es gerade nicht, daher können die Preise anders ausfallen.";
+  @override
+  String backupLogBestand(String bestand) =>
+      "Fehlen dir ältere Einträge? Dann wähle „$bestand“. Die Datei ist von der Zeit, bevor das Protokoll beschädigt wurde.";
+  @override
+  String get logBeschadigd =>
+      "Dein Protokoll war teilweise beschädigt und nicht mehr lesbar. Deshalb können hier ältere Einträge fehlen. Ab jetzt zählt die App wie gewohnt weiter.";
+  @override
+  String get opbrengstTitelDag =>
+      "Ertrag deiner Module eintragen";
+  @override
+  String get opbrengstVraagDag =>
+      "Wie viele kWh zeigt deine Wechselrichter-App für diesen Tag?";
+  @override
+  String opbrengstKlopt(String verwacht, String knop) =>
+      "Die App erwartete an diesem Tag $verwacht. Das ist ein großer Unterschied. Stimmen die Zahl und der Tag? Dann tippe noch einmal auf „$knop“.";
+  @override
+  String antwoordFactor(int pct, String vraag, {required bool lager}) => lager
+      ? "Die App erwartet jetzt ${percent(pct)} weniger. Das kommt von deinen Antworten auf „$vraag“."
+      : "Die App erwartet jetzt ${percent(pct)} mehr. Das kommt von deinen Antworten auf „$vraag“.";
+  @override
+  String get tipLijnLijst =>
+      "Häng die Wäsche an einem warmen, sonnigen Tag nach draußen, statt den Trockner zu nehmen.";
+  @override
+  String grafiekVerwachtGemeten(String kwh) =>
+      "In den gemessenen Stunden erwartete die App $kwh Sonne.";
+  @override
+  String csvBereik(int dagen) =>
+      "Die Datei enthält deine Durchgänge der letzten $dagen Tage.";
+  @override
+  String bespaardBekend(String bedrag) =>
+      "Gespart in den Durchgängen mit bekanntem Preis: $bedrag.";
 }

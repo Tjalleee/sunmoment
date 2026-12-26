@@ -56,6 +56,15 @@ String accessibilityUrl({required bool dutch}) => privacySiteUrl.isEmpty
         ? 'https://sunmoment.nl/toegankelijkheid/'
         : 'https://sunmoment.earth/en/accessibility/';
 
+/// The website's front page in the language [siteCode] ("nl", "de", …),
+/// with the buttons of both stores: in the message with an invite, which
+/// may go from an iPhone to an Android phone or the other way round.
+String siteHomeUrl(String siteCode) => switch (siteCode) {
+      'nl' => 'https://sunmoment.nl/',
+      'de' || 'da' || 'fr' => 'https://sunmoment.earth/$siteCode/',
+      _ => 'https://sunmoment.earth/',
+    };
+
 /// A page on the privacy site by its file name (delete.html), as the
 /// help page links it (faq_data.dart faqLinks). Empty without a site.
 String sitePage(String page) => _sitePage(page);
@@ -1181,6 +1190,17 @@ const kDeviceLinkBrands = <String>{
   'solarAssistant',
   'sunStrong',
   'boschK40',
+  // 25 December 2026 (sources in each reader):
+  // the maker or the open project documents a local interface that anyone in
+  // the home network may read, no account; read only.
+  'iometer',
+  'stromleser',
+  'smartstuff',
+  'dsmrLogger',
+  'cozifyHan',
+  'goEController',
+  'openEvse',
+  'smartEvse',
   // KOPPEL-CLOUD (21 December 2026, internal notes,
   // onderzoek-2026-12-21/J-cloud-sleutels.md §2–4, "Bouwen nu"): the first
   // INTERNET routes. The user makes a key in their own account at the

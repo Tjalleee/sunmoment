@@ -8,7 +8,8 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:sunmoment/devices/device_reader.dart';
 import 'package:sunmoment/devices/readers/powerfox_local.dart';
 
-final _at = DateTime.utc(2026, 12, 20, 12);
+// Five seconds after the example's own time (1757053304).
+final _at = DateTime.utc(2025, 9, 5, 6, 21, 49);
 
 // Verbatim from the maker's PDF.
 const _example =
@@ -24,7 +25,21 @@ void main() {
       expect(r.gridW, 228);
       expect(r.pvW, isNull);
       expect(r.source, 'powerfox');
-      expect(r.at, _at);
+      expect(r.at, _at.subtract(const Duration(seconds: 5)));
+    });
+
+    test('a value older than 15 minutes is not "now"', () {
+      final j = jsonDecode(_example) as Map;
+      expect(
+        () => PowerfoxLocalReader.parse(
+            j, _at.add(const Duration(minutes: 15))),
+        throwsA(isA<DeviceException>().having(
+            (e) => e.detail, 'detail', 'stale')),
+      );
+      // A clock that was never set, or runs ahead, says nothing.
+      for (final t in [0, 12, 1957053304]) {
+        expect(PowerfoxLocalReader.parse({...j, 'timestamp': t}, _at).at, _at);
+      }
     });
 
     test('negative = fed in (no turning around)', () {

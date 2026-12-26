@@ -75,6 +75,10 @@ class Appliance {
   /// hour, or whole hours (many machines). Every delay the app gives is
   /// rounded up to it.
   final Duration timerStep;
+
+  /// A relative timer in steps of more than an hour.
+  bool get longTimerSteps =>
+      relativeTimer && timerStep > const Duration(hours: 1);
   static const halfHourSteps = Duration(minutes: 30);
 
   /// The kWh per run the user entered (washer and dishwasher; r4-b2,
@@ -151,6 +155,15 @@ class Appliance {
     };
   }
 
+  /// The furthest the timer can really be set: [maxTimerAhead], for a timer
+  /// in steps down to a whole step (nine hours in steps of two: eight).
+  Duration? get furthestSetting {
+    final max = maxTimerAhead;
+    if (max == null || !relativeTimer) return max;
+    final most = _floorTo(max, timerStep);
+    return most > Duration.zero ? most : max;
+  }
+
   /// This appliance with [usableTimerKind] as its kind (u2plan, D14).
   Appliance withUsableTimer() {
     final k = usableTimerKind;
@@ -216,6 +229,16 @@ enum SkipReason {
   inverter,
 }
 
+/// The room around a planned start, for a timer that cannot hit it exactly
+/// ([timerInstruction]): every start from [fromUtc] to [untilUtc] is as
+/// good as the planned one. [notBeforeUtc]: never a start before it (the
+/// dryer: its laundry is still in the washing machine).
+typedef RunRoom = ({
+  DateTime fromUtc,
+  DateTime untilUtc,
+  DateTime? notBeforeUtc
+});
+
 /// One scheduled appliance inside the day plan.
 class PlannedRun {
   final Appliance appliance;
@@ -231,10 +254,108 @@ class PlannedRun {
   /// (S.accuRij); "Timer gezet" / "Aangezet" logs it as own sun with
   /// the round trip ([BatteryDay.runSavedKwh], loggedSavedKwh).
   final bool fromBattery;
+
+  /// The room around [startUtc] for a timer in steps; null: not known.
+  final RunRoom? room;
+
+  /// For a timer in steps of more than an hour: what each start around the
+  /// planned one saves, so the step before or after it is chosen by the sun
+  /// ([_setting]); null: not known.
+  final StepWorth? stepWorth;
+
+  /// Nobody is home on the day of this run: its timer is set before people
+  /// leave, about this moment, and cannot be set later. Null: any time.
+  final DateTime? setByUtc;
+
+  /// With [setByUtc]: the quiet hours of the day. The furthest setting of
+  /// a timer that does not reach the planned start keeps out of them too.
+  final QuietHours? quiet;
   const PlannedRun(
       {required this.appliance,
       required this.startUtc,
-      this.fromBattery = false});
+      this.fromBattery = false,
+      this.room,
+      this.stepWorth,
+      this.setByUtc,
+      this.quiet});
+}
+
+/// The kWh a run saves per start (on the price: how much cheaper it is, on
+/// the same scale), a quarter of an hour apart from [fromUtc]; negative: no
+/// start for it (quiet hours, another machine still heating).
+class StepWorth {
+  final DateTime fromUtc;
+  final List<double> kwh;
+
+  /// For a run on the price: with the cheaper side beyond the timer's
+  /// reach, it is set later, not started before the cheap hours.
+  final bool onPrice;
+  const StepWorth(this.fromUtc, this.kwh, {this.onPrice = false});
+
+  double at(DateTime t) {
+    final i = (t.difference(fromUtc).inSeconds / 900).round();
+    return i < 0 || i >= kwh.length ? -1 : kwh[i];
+  }
+}
+
+/// Timers set at [setAtUtc] on a day nobody is home after it: the last
+/// start of [a] its timer reaches, or null without a known reach.
+DateTime? _lastSettable(Appliance a, DateTime setAtUtc) {
+  final reach = a.maxTimerAhead;
+  if (reach == null || a.timerKind == TimerKind.none) return null;
+  final far =
+      setAtUtc.add(a.relativeTimer ? _floorTo(reach, a.timerStep) : reach);
+  return a.timerKind == TimerKind.startIn
+      ? far
+      : far.subtract(a.programDuration);
+}
+
+/// Whether the timer of [a] goes in steps of more than an hour: a start
+/// between two of them can be an hour or more off.
+bool _longSteps(Appliance a) => a.longTimerSteps;
+
+/// Whether a timer in long steps ([_longSteps]) set at [setAtUtc] starts
+/// [a] at [at], to a quarter of an hour. True for every other timer.
+bool _onTimerStep(Appliance a, DateTime at, DateTime setAtUtc) {
+  if (!_longSteps(a)) return true;
+  final ahead = (a.timerKind == TimerKind.readyIn
+          ? at.add(a.programDuration)
+          : at)
+      .difference(setAtUtc)
+      .inMinutes;
+  final step = a.timerStep.inMinutes;
+  final off = ahead % step;
+  return ahead > 15 && min(off, step - off) <= 15;
+}
+
+/// The [RunRoom] of a run of [a] at [startUtc]: a quarter of an hour at a
+/// time, at most one timer step either way, as long as [asGood] says so.
+/// Earlier only as far as [earlierOk] and [notBeforeUtc] let it. Null when
+/// it adds nothing.
+RunRoom? roomAround(Appliance a, DateTime startUtc,
+    {required bool Function(DateTime t) asGood,
+    required bool Function(DateTime t) earlierOk,
+    DateTime? notBeforeUtc}) {
+  var from = startUtc, until = startUtc;
+  if (a.relativeTimer) {
+    const q = Duration(minutes: 15);
+    final first = startUtc.subtract(a.timerStep);
+    final last = startUtc.add(a.timerStep);
+    for (var t = startUtc.subtract(q);
+        !t.isBefore(first) &&
+            (notBeforeUtc == null || !t.isBefore(notBeforeUtc)) &&
+            earlierOk(t) &&
+            asGood(t);
+        t = t.subtract(q)) {
+      from = t;
+    }
+    for (var t = startUtc.add(q); !t.isAfter(last) && asGood(t); t = t.add(q)) {
+      until = t;
+    }
+  } else if (notBeforeUtc == null) {
+    return null;
+  }
+  return (fromUtc: from, untilUtc: until, notBeforeUtc: notBeforeUtc);
 }
 
 /// Ronde 6, groep AC (V13): what the app advised before for one day: the
@@ -287,6 +408,19 @@ class PlanAnchor {
   }
 }
 
+/// The most the runs may draw together from [fromUtc] to [toUtc] ([kwAt],
+/// kW). With an own power limit: that limit less the house, plus the least
+/// own sun of the stretch; it holds always ([hard]). With only a capacity
+/// tariff: what one machine alone takes, plus that sun; a run that would
+/// then find no moment left starts all the same. Machines heat together
+/// within it only when there is no half hour left for one alone
+/// ([_oneByOne]).
+class PowerRoom {
+  final double Function(DateTime fromUtc, DateTime toUtc) kwAt;
+  final bool hard;
+  const PowerRoom(this.kwAt, {this.hard = true});
+}
+
 class DayPlan {
   final DayVerdict verdict;
 
@@ -315,6 +449,16 @@ class DayPlan {
   /// runs) with one honest line instead.
   final bool tooLittleSun;
 
+  /// The day's word where the sky and the panels disagree; else null.
+  /// With [tooLittleSun] the [verdict] is "weinig zon" for the plan's
+  /// sake, but one panel under a cloudless July sky has no lack of sun.
+  /// A fence of panels is "wisselend" on every cloudless day of the year
+  /// ([kCloudlessSunShare]).
+  final DayVerdict? skyVerdict;
+
+  /// The day's word and picture: [skyVerdict], else [verdict].
+  DayVerdict get sky => skyVerdict ?? verdict;
+
   /// With [tooLittleSun]: what the sunny window would have gained over an
   /// ordinary moment, kWh (below [kTooLittleSunKwh]); shown behind
   /// "Waarom?".
@@ -333,8 +477,8 @@ class DayPlan {
   /// the weather's (judged without it); the window and the runs are what
   /// is left after it. The screen says the effect in one line. One
   /// exception without a heat pump: with [tooLittleSun] the verdict is
-  /// [DayVerdict.weinigZon] whatever the weather, because the label then
-  /// says what the sun does for the appliances, and that is too little.
+  /// [DayVerdict.weinigZon] whatever the weather; the day's word and
+  /// picture are then [sky].
   final double heatingKw;
 
   const DayPlan({
@@ -348,6 +492,7 @@ class DayPlan {
     this.gain,
     this.tooLittleSun = false,
     this.tooLittleKwh,
+    this.skyVerdict,
     this.afterSun = const {},
     this.heatingKw = 0,
     this.houseDeltaKw = 0,
@@ -357,7 +502,24 @@ class DayPlan {
     this.beforeSun = const {},
     this.greyRuns = const [],
     this.greyShares = const {},
+    this.onPrice = false,
+    this.powerRoom,
+    this.cheapest = const {},
   });
+
+  /// The runs in [runs] whose start the price chose together with the own
+  /// sun (core/money_starts.dart). Their row says why
+  /// ([Strings.bwZonEnPrijs]).
+  final Set<String> cheapest;
+
+  /// What the user's own power limit or a capacity tariff leaves the runs
+  /// of this day; null without. [staggeredRuns] then starts late runs one by one.
+  final PowerRoom? powerRoom;
+
+  /// The plan on the price as a day (core/price_plan.dart). It is made anew
+  /// at each look and already spaces its runs, by the hours that cost least:
+  /// [staggeredRuns] moves none of its coming runs.
+  final bool onPrice;
 
   /// Group L (round 3, L6): the runs in [runs] planned before the sunny
   /// window on purpose: the washing machine on a short day, so the dryer
@@ -428,6 +590,7 @@ class DayPlan {
         gain: gain,
         tooLittleSun: tooLittleSun,
         tooLittleKwh: tooLittleKwh,
+        skyVerdict: skyVerdict,
         afterSun: afterSun,
         heatingKw: heatingKw,
         houseDeltaKw: houseDeltaKw,
@@ -437,7 +600,91 @@ class DayPlan {
         beforeSun: beforeSun,
         greyRuns: greyRuns,
         greyShares: greyShares,
+        onPrice: onPrice,
+        powerRoom: powerRoom,
+        cheapest: cheapest,
       );
+
+  /// This plan with [room] as its [powerRoom]; every other field as it is.
+  DayPlan withPowerRoom(PowerRoom? room) => DayPlan(
+        verdict: verdict,
+        windowStartUtc: windowStartUtc,
+        windowEndUtc: windowEndUtc,
+        maxSurplusKw: maxSurplusKw,
+        runs: runs,
+        anchoredRun: anchoredRun,
+        skipped: skipped,
+        gain: gain,
+        tooLittleSun: tooLittleSun,
+        tooLittleKwh: tooLittleKwh,
+        afterSun: afterSun,
+        heatingKw: heatingKw,
+        houseDeltaKw: houseDeltaKw,
+        battery: battery,
+        quiet: quiet,
+        readyByLossKwh: readyByLossKwh,
+        beforeSun: beforeSun,
+        greyRuns: greyRuns,
+        greyShares: greyShares,
+        onPrice: onPrice,
+        powerRoom: room,
+        cheapest: cheapest,
+      );
+
+  /// This plan with [runs] as the price and the own sun together chose
+  /// them (core/money_starts.dart): a start that moved is in [cheapest];
+  /// what [chosen] holds and has no run is left out ([SkipReason.noRoom],
+  /// so the plan on the price takes it).
+  /// [afterSun]: the share of the runs past the window. [priced]: the price
+  /// changes in the day; else only the own sun chose.
+  DayPlan withCheapest(List<PlannedRun> runs, List<Appliance> chosen,
+      {required bool priced,
+      required Map<String, double> afterSun,
+      ({List<PlannedRun> runs, Map<String, double> shares})? grey}) {
+    final ids = {for (final r in runs) r.appliance.id};
+    final moved = {
+      for (final r in runs)
+        if (!this.runs.any((o) =>
+            o.appliance.id == r.appliance.id &&
+            o.startUtc.isAtSameMomentAs(r.startUtc)))
+          r.appliance.id
+    };
+    final sorted = [...runs]..sort((a, b) => a.startUtc.compareTo(b.startUtc));
+    return DayPlan(
+      verdict: verdict,
+      windowStartUtc: windowStartUtc,
+      windowEndUtc: windowEndUtc,
+      maxSurplusKw: maxSurplusKw,
+      runs: sorted,
+      skipped: {
+        for (final e in skipped.entries)
+          if (!ids.contains(e.key)) e.key: e.value,
+        for (final a in chosen)
+          if (!ids.contains(a.id) && !skipped.containsKey(a.id))
+            a.id: SkipReason.noRoom,
+      },
+      gain: gain,
+      skyVerdict: skyVerdict,
+      afterSun: afterSun,
+      heatingKw: heatingKw,
+      houseDeltaKw: houseDeltaKw,
+      battery: battery,
+      quiet: quiet,
+      beforeSun: {
+        for (final r in runs)
+          if (r.appliance.id == Appliance.washer.id &&
+              r.startUtc.isBefore(windowStartUtc!) &&
+              ids.contains(Appliance.dryer.id) &&
+              !(priced && moved.contains(r.appliance.id)))
+            r.appliance.id
+      },
+      greyRuns: grey?.runs ?? const [],
+      greyShares: grey?.shares ?? const {},
+      onPrice: onPrice,
+      powerRoom: powerRoom,
+      cheapest: priced ? moved : const {},
+    );
+  }
 
   /// u1plan (C18): this plan for a day of the away period: no runs, no
   /// skipped appliances (nobody starts anything), the window and the
@@ -455,11 +702,14 @@ class DayPlan {
         gain: gain,
         tooLittleSun: tooLittleSun,
         tooLittleKwh: tooLittleKwh,
+        skyVerdict: skyVerdict,
         heatingKw: heatingKw,
         houseDeltaKw: houseDeltaKw,
         battery: battery,
         quiet: quiet,
         readyByLossKwh: readyByLossKwh,
+        onPrice: onPrice,
+        powerRoom: powerRoom,
       );
 
   /// R3-B (review 6, §6.5): this plan with its runs at other starts
@@ -477,6 +727,7 @@ class DayPlan {
         gain: gain,
         tooLittleSun: tooLittleSun,
         tooLittleKwh: tooLittleKwh,
+        skyVerdict: skyVerdict,
         afterSun: afterSun,
         heatingKw: heatingKw,
         houseDeltaKw: houseDeltaKw,
@@ -493,6 +744,9 @@ class DayPlan {
         },
         greyRuns: greyRuns,
         greyShares: greyShares,
+        onPrice: onPrice,
+        powerRoom: powerRoom,
+        cheapest: cheapest,
       );
 
   /// Update 2 (u2msg, D2): this plan without the appliances in [ids]
@@ -525,6 +779,7 @@ class DayPlan {
       gain: gain,
       tooLittleSun: tooLittleSun,
       tooLittleKwh: tooLittleKwh,
+      skyVerdict: skyVerdict,
       afterSun: {
         for (final e in afterSun.entries)
           if (!ids.contains(e.key)) e.key: e.value
@@ -546,6 +801,8 @@ class DayPlan {
         for (final e in greyShares.entries)
           if (!ids.contains(e.key)) e.key: e.value
       },
+      onPrice: onPrice,
+      powerRoom: powerRoom,
     );
   }
 
@@ -588,6 +845,15 @@ class DayPlan {
   double get gainKwh => runs.fold(
       0.0, (a, r) => a + savedKwhOf(r.appliance.id, r.startUtc));
 
+  /// [runs], each from the start in [starts] when it has one there.
+  List<PlannedRun> runsAt(Map<String, DateTime> starts) => [
+        for (final r in runs)
+          PlannedRun(
+              appliance: r.appliance,
+              startUtc: starts[r.appliance.id] ?? r.startUtc,
+              fromBattery: r.fromBattery),
+      ];
+
   /// [gainKwh] with each run from the start in [starts] (the start its
   /// row shows, [RunView.shownStartUtc]), else its planned start. Logic
   /// round 3: a late run counts as "Aangezet" will count it, so the
@@ -595,13 +861,7 @@ class DayPlan {
   /// The other runs take their part of the sun from their shown start
   /// too, so runs that really overlap share the sun.
   double gainKwhAt(Map<String, DateTime> starts) {
-    final shown = [
-      for (final r in runs)
-        PlannedRun(
-            appliance: r.appliance,
-            startUtc: starts[r.appliance.id] ?? r.startUtc,
-            fromBattery: r.fromBattery),
-    ];
+    final shown = runsAt(starts);
     return shown.fold(
         0.0, (a, r) => a + savedKwhOf(r.appliance.id, r.startUtc, runs: shown));
   }
@@ -676,6 +936,25 @@ double dayKwh(List<WeatherStep> steps, List<double> acKw) {
   var kwh = 0.0;
   for (var i = 0; i < steps.length; i++) {
     kwh += acKw[i] * steps[i].duration.inMinutes / 60.0;
+  }
+  return kwh;
+}
+
+/// Below this much left the app no longer says how much of the day's yield
+/// is still to come. OWN CHOICE, not from a source.
+const kStillToComeMinKwh = 0.2;
+
+/// The part of [dayKwh] that is still ahead at [nowUtc]: the step that runs
+/// now counts for the time it has left.
+double kwhStillToCome(
+    List<WeatherStep> steps, List<double> acKw, DateTime nowUtc) {
+  var kwh = 0.0;
+  for (var i = 0; i < steps.length; i++) {
+    final end = steps[i].startUtc.add(steps[i].duration);
+    if (!end.isAfter(nowUtc)) continue;
+    final from =
+        steps[i].startUtc.isAfter(nowUtc) ? steps[i].startUtc : nowUtc;
+    kwh += acKw[i] * end.difference(from).inSeconds / 3600.0;
   }
   return kwh;
 }
@@ -784,6 +1063,10 @@ const kSunnyShareOfRated = 0.3;
 /// them out, and one day with sun for more than half of the time.
 const kSunnySunShare = 0.33;
 
+/// From this [sunShareOfDay] on hardly a cloud passes: "wisselend" is then
+/// the panels' direction, not the sky ([DayPlan.skyVerdict]). OWN CHOICE.
+const kCloudlessSunShare = 0.8;
+
 /// How a day is judged, in kW. Without a known [capacityKw]: the plan's
 /// fixed thresholds on surplus above the base load. With it: on production,
 /// where the same fixed thresholds (1.5 / 0.7 kW above the base load) apply
@@ -887,6 +1170,15 @@ DateTime roundToHalfHour(DateTime t, {required bool up}) {
 /// after it when the forecast sun still covers at least
 /// [kAfterSunMinShare] of it, together with the runs before it
 /// ([_afterTheWindow], [DayPlan.afterSun]).
+///
+/// [timersSetUtc]: on a day nobody is home, about when the timers are set
+/// before people leave. A run then only gets a start its timer can give
+/// from that moment: within its reach, and on its steps when those are
+/// longer than an hour. A timer that does not reach the sun is no timer.
+/// [clouds] (a roof on the grid without a battery): what the app says the
+/// sun covers of a run ([DayPlan.gain]) counts passing clouds
+/// ([SunPower.clouds]). The starts are chosen without it: measured over the
+/// same days as [kSkySpread], choosing with it gave no more own sun.
 DayPlan buildDayPlan({
   required List<WeatherStep> steps,
   required List<double> acKw,
@@ -907,6 +1199,8 @@ DayPlan buildDayPlan({
   bool earlyWashBlocked = false,
   List<WashPriceHour>? earlyWashPrices,
   PlanAnchor? keep,
+  DateTime? timersSetUtc,
+  bool clouds = false,
 }) {
   DayPlan make(List<Appliance> list, {PlanAnchor? keep}) => _buildDayPlan(
       steps: steps,
@@ -927,7 +1221,9 @@ DayPlan buildDayPlan({
       earlyWashNotBefore: earlyWashNotBefore,
       earlyWashBlocked: earlyWashBlocked,
       earlyWashPrices: earlyWashPrices,
-      keep: stickyPlanEnabled ? keep : null);
+      keep: stickyPlanEnabled ? keep : null,
+      timersSetUtc: someoneHome ? null : timersSetUtc,
+      clouds: clouds);
   // A-15 (kReadyBy): the plan with the own end times, and what they cost
   // against the same plan without them.
   if (!readyByEnabled || !appliances.any((a) => a.readyBy != null)) {
@@ -961,6 +1257,8 @@ DayPlan _buildDayPlan({
   bool earlyWashBlocked = false,
   List<WashPriceHour>? earlyWashPrices,
   PlanAnchor? keep,
+  DateTime? timersSetUtc,
+  bool clouds = false,
 }) {
   assert(steps.length == acKw.length);
   // A broken value must not crash the plan; treat it as no sun.
@@ -981,6 +1279,22 @@ DayPlan _buildDayPlan({
       runs: [],
     );
   }
+  final setAt = timersSetUtc;
+  // The appliances as given; the plan below counts a timer in long steps as
+  // one in half hours, because it only looks at the starts the timer gives.
+  final given = {for (final a in appliances) a.id: a};
+  if (setAt != null) {
+    appliances = [
+      for (final a in appliances)
+        _longSteps(a) ? a.copyWith(timerStep: Appliance.halfHourSteps) : a
+    ];
+  }
+  // A start the timer of [a] cannot give when it is set at [setAt].
+  bool notOnTimer(Appliance a, DateTime at) =>
+      setAt != null &&
+      !a.needsSomeoneHome &&
+      ((_lastSettable(given[a.id] ?? a, setAt)?.isBefore(at) ?? false) ||
+          !_onTimerStep(given[a.id] ?? a, at, setAt));
   final stepLen = steps.first.duration;
   final surplus =
       surplusSeries(acKw, someoneHome: someoneHome, heatingKw: heatingKw);
@@ -1077,7 +1391,9 @@ DayPlan _buildDayPlan({
             heatingKw: heatingKw,
             shareCaps: shareCaps,
             quiet: quiet,
-            keep: keep?.starts ?? const {})
+            keep: keep?.starts ?? const {},
+            notOnTimer: setAt == null ? null : notOnTimer,
+            clouds: clouds)
         : null;
     return DayPlan(
       verdict: verdict,
@@ -1087,7 +1403,16 @@ DayPlan _buildDayPlan({
       runs: const [],
       heatingKw: heating,
       houseDeltaKw: houseDeltaKw,
-      greyRuns: grey?.runs ?? const [],
+      greyRuns: [
+        for (final r in grey?.runs ?? const <PlannedRun>[])
+          setAt == null
+              ? r
+              : PlannedRun(
+                  appliance: given[r.appliance.id] ?? r.appliance,
+                  startUtc: r.startUtc,
+                  setByUtc: setAt,
+                  quiet: quiet)
+      ],
       greyShares: grey?.shares ?? const {},
     );
   }
@@ -1182,7 +1507,16 @@ DayPlan _buildDayPlan({
 
   // Group G: a run (its whole program, plus a relative timer's step)
   // that touches the quiet hours is not planned on the sun.
-  bool inQuiet(Appliance a, DateTime at) => runTouchesQuiet(quiet, a, at);
+  // Nor one that asks for a person while people sleep ([_nobodyAwake]):
+  // in June the sun is there at 05:30, a hand start is not.
+  bool inQuiet(Appliance a, DateTime at) =>
+      runTouchesQuiet(quiet, a, at) || _nobodyAwake(a, at);
+  // From the homecoming on, a timer is set (or the machine switched on) as
+  // on any day.
+  bool noStart(Appliance a, DateTime at) =>
+      inQuiet(a, at) ||
+      (notOnTimer(a, at) &&
+          (anchorEndUtc == null || at.isBefore(anchorEndUtc)));
 
   // Nobody home in the daytime: a washing machine or dishwasher without a
   // timer has nobody to switch it on, so it waits for someone at home, as
@@ -1190,16 +1524,38 @@ DayPlan _buildDayPlan({
   // update 4 (#14): an own appliance too: "may run while nobody is home"
   // is about safety, not about who switches it on; without a timer
   // nobody can (as in the price plan).
+  // A timer that does not reach the sun from the moment it can be set
+  // ([setAt]) is no help either.
+  bool outOfReach(Appliance a) =>
+      setAt != null &&
+      (_lastSettable(given[a.id] ?? a, setAt)?.isBefore(windowStart) ??
+          false);
   bool needsHome(Appliance a) =>
       a.needsSomeoneHome ||
-      (!someoneHome && a.timerKind == TimerKind.none);
+      (!someoneHome && a.timerKind == TimerKind.none) ||
+      outOfReach(a);
 
   // Schedule: biggest peak first, staggered by 1 hour, dryer only if home
   // (with a zonwekker: from the moment the user is home).
-  final toRun = readyByFirst(planPriority([
+  bool canRun(Appliance a) =>
+      !needsHome(a) || someoneHome || anchorEndUtc != null;
+  // A washing machine nobody can start gives nothing to dry: the dryer
+  // then waits with it.
+  final noLaundry =
+      appliances.any((a) => a.id == Appliance.washer.id && !canRun(a));
+  final all = readyByFirst(planPriority([
     for (final a in appliances)
-      if (!needsHome(a) || someoneHome || anchorEndUtc != null) a,
+      if (canRun(a) && !(noLaundry && a.id == Appliance.dryer.id)) a,
   ]));
+  // The long loads come last, on what the others leave ([_placeLong]).
+  final long = [
+    for (final a in all)
+      if (isLongLoad(a)) a
+  ];
+  final toRun = [
+    for (final a in all)
+      if (!isLongLoad(a)) a
+  ];
 
   // The share of a heating phase from [start] that the forecast surplus
   // covers (per 5 minutes). The step of each moment in O(1) (r4-m2,
@@ -1241,7 +1597,7 @@ DayPlan _buildDayPlan({
       return SkipReason.noRoom;
     }
     if (!_heatsInSun(a, at, windowEnd)) return SkipReason.heatsAfterSun;
-    if (inQuiet(a, at)) return SkipReason.noRoom;
+    if (noStart(a, at)) return SkipReason.noRoom;
     if (_pastReadyBy(a, at)) return SkipReason.noRoom;
     // R3-C (review 6, §1.43, E-34): a run that heats again late (the
     // dishwasher: over 60% of its kWh in the second half) and ends
@@ -1261,6 +1617,43 @@ DayPlan _buildDayPlan({
     }
     return null;
   }
+
+  // [at], or the first half hour after it that the timer of [a] can give
+  // when it goes in long steps ([_onTimerStep]).
+  DateTime nextOnTimer(Appliance a, DateTime at) {
+    final g = given[a.id] ?? a;
+    if (setAt == null || !_longSteps(g) || _onTimerStep(g, at, setAt)) {
+      return at;
+    }
+    var t = at;
+    while (!_onTimerStep(g, t, setAt) && t.isBefore(windowEnd)) {
+      t = t.add(const Duration(minutes: 30));
+    }
+    return t;
+  }
+
+  // A-12 (kExportLimitPlan): with a feed-in limit, the sun above it is
+  // lost unless the house uses it: the start that uses more of it wins
+  // too ([rescuedAboveLimitKwh]).
+  final limit = exportLimitPlanEnabled &&
+          exportLimitKw != null &&
+          exportLimitKw > 0
+      ? exportLimitKw
+      : null;
+  // Runs that overlap share the same sun here too, as in [savedKwhOf]:
+  // each run gets only what the earlier runs leave.
+  double covered(List<PlannedRun> list) =>
+      list.fold(
+          0.0,
+          (sum, r) =>
+              sum +
+              sunShareAfter(r.appliance, r.startUtc, sunPower,
+                      earlierRuns(list, r.appliance.id, r.startUtc),
+                      refit: true) *
+                  planRunKwh(r.appliance)) +
+      (limit == null
+          ? 0.0
+          : rescuedAboveLimitKwh(steps, surplus, list, limit));
 
   if (anchorEndUtc == null) {
     // The runs one after the other, the first from [first].
@@ -1289,6 +1682,8 @@ DayPlan _buildDayPlan({
         if (by != null && a.id == Appliance.dryer.id && by.isAfter(at)) {
           at = by;
         }
+        at = _fromAwake(a, at);
+        at = nextOnTimer(a, at);
         final why = whyNot(a, at, placed);
         if (why != null) {
           skips[a.id] = why;
@@ -1301,29 +1696,6 @@ DayPlan _buildDayPlan({
       }
       return (placed, skips);
     }
-
-    // A-12 (kExportLimitPlan): with a feed-in limit, the sun above it is
-    // lost unless the house uses it: the start that uses more of it wins
-    // too ([rescuedAboveLimitKwh]).
-    final limit = exportLimitPlanEnabled &&
-            exportLimitKw != null &&
-            exportLimitKw > 0
-        ? exportLimitKw
-        : null;
-    // Runs that overlap share the same sun here too, as in [savedKwhOf]:
-    // each run gets only what the earlier runs leave.
-    double covered(List<PlannedRun> list) =>
-        list.fold(
-            0.0,
-            (sum, r) =>
-                sum +
-                sunShareAfter(r.appliance, r.startUtc, sunPower,
-                        earlierRuns(list, r.appliance.id, r.startUtc),
-                        refit: true) *
-                    planRunKwh(r.appliance)) +
-        (limit == null
-            ? 0.0
-            : rescuedAboveLimitKwh(steps, surplus, list, limit));
 
     // Group L: what a run of [a] gets from the sun at an ordinary moment
     // (07:00-22:00, the mean per quarter hour), in the same measured
@@ -1488,7 +1860,7 @@ DayPlan _buildDayPlan({
 
       bool earlyOk(Appliance a, DateTime at) =>
           !at.isBefore(earliest) &&
-          !inQuiet(a, at) &&
+          !noStart(a, at) &&
           !_pastReadyBy(a, at) &&
           priceOk(a, at);
       const half = Duration(minutes: 30);
@@ -1588,7 +1960,7 @@ DayPlan _buildDayPlan({
               sun: sunPower,
               gain: gain,
               windowStart: windowStart,
-              inQuiet: inQuiet);
+              inQuiet: noStart);
           return r;
         }
 
@@ -1661,7 +2033,7 @@ DayPlan _buildDayPlan({
           sun: sunPower,
           gain: gain,
           windowStart: windowStart,
-          inQuiet: inQuiet);
+          inQuiet: noStart);
     }
     // Ronde 6, groep AC (V13): the starts advised before stay when they
     // plan the same appliances, every run still passes the plan's checks
@@ -1677,7 +2049,7 @@ DayPlan _buildDayPlan({
           windowStart: windowStart,
           whyNot: whyNot,
           washedBy: washedBy,
-          inQuiet: inQuiet,
+          inQuiet: noStart,
           sun: sunPower,
           gain: gain);
       if (kept != null) {
@@ -1702,11 +2074,16 @@ DayPlan _buildDayPlan({
     // the washing machine goes last and the whole sequence shifts to end
     // right before the anchor (clamped to the window). Appliances that need
     // someone at home (the dryer, fire safety) never run before the anchor.
+    // Nor does the dryer when there is a wash that day: its laundry comes
+    // out of the washing machine, which is done at the homecoming.
+    final washes = toRun.any((a) => a.id == Appliance.washer.id);
+    bool waits(Appliance a) =>
+        needsHome(a) || (washes && a.id == Appliance.dryer.id);
     final away = [
       for (final a in toRun)
-        if (!needsHome(a) && a.id != Appliance.washer.id) a,
+        if (!waits(a) && a.id != Appliance.washer.id) a,
       for (final a in toRun)
-        if (!needsHome(a) && a.id == Appliance.washer.id) a,
+        if (!waits(a) && a.id == Appliance.washer.id) a,
     ];
     // The time from the first start to the last one, with the real gaps
     // between runs ([_nextStart]); an own appliance with a steady load
@@ -1718,8 +2095,8 @@ DayPlan _buildDayPlan({
             return sum + _nextStart(PlannedRun(appliance: a, startUtc: t))
                 .difference(t);
           });
-    final effectiveEnd =
-        anchorEndUtc.isBefore(windowEnd) ? anchorEndUtc : windowEnd;
+    final homeBy = anchorEndUtc;
+    final effectiveEnd = homeBy.isBefore(windowEnd) ? homeBy : windowEnd;
     // When the runs do not all fit, the laundry wins: the runs before it
     // go first (real gaps since the review of 25 October 2026). Coming home
     // before the sun is gone: everything must be done by then. Otherwise
@@ -1758,7 +2135,35 @@ DayPlan _buildDayPlan({
         if (startAt.isBefore(windowStart)) startAt = windowStart;
       }
     }
+    // Never later than the timers reach when they are set before leaving.
+    if (setAt != null) {
+      for (final (i, a) in away.indexed) {
+        final last = _lastSettable(given[a.id] ?? a, setAt);
+        if (last == null) continue;
+        final first = roundToHalfHour(
+            last.subtract(lead(away.sublist(0, i + 1))),
+            up: false);
+        if (first.isBefore(startAt)) startAt = first;
+      }
+      if (startAt.isBefore(windowStart)) startAt = windowStart;
+    }
     for (final (i, a) in away.indexed) {
+      // A timer in long steps: the step before this start, or after it.
+      final from = runs.isEmpty ? windowStart : startAt;
+      var step = startAt;
+      while (step.isAfter(from) && notOnTimer(a, step)) {
+        step = step.subtract(const Duration(minutes: 30));
+      }
+      if (notOnTimer(a, step)) {
+        step = nextOnTimer(a, startAt);
+        // Done only after someone is home: started by then instead.
+        if (homeBy.isBefore(windowEnd) &&
+            step.add(a.programDuration).isAfter(homeBy)) {
+          dropped.add(a);
+          continue;
+        }
+      }
+      startAt = step;
       final why = whyNot(a, startAt, runs);
       if (why == SkipReason.noRoom &&
           !_startsInSun(a, startAt, windowEnd, heatShare: heatShare)) {
@@ -1777,6 +2182,60 @@ DayPlan _buildDayPlan({
       anchoredRun = run;
       startAt = _nextStart(run);
     }
+    // Ending just before the homecoming keeps the laundry fresh, but puts
+    // the runs in the last and weakest hours of the sun. Each run moves to a
+    // stronger hour when that clearly pays ([kSpreadMinKwh]); the laundry
+    // then waits at most [kLaundryBeforeHome], or an hour longer than it
+    // did where the sun is gone long before anyone is home.
+    if (runs.isNotEmpty && !debugStartAtWindow) {
+      final washerEnd = runs
+          .where((r) => r.appliance.id == Appliance.washer.id)
+          .firstOrNull
+          ?.endUtc;
+      final lastEnd = runs
+          .map((r) => r.endUtc)
+          .fold(homeBy, (a, b) => b.isAfter(a) ? b : a);
+      var soonest = homeBy.subtract(kLaundryBeforeHome);
+      if (washerEnd != null) {
+        final hour = washerEnd.subtract(const Duration(hours: 1));
+        if (hour.isBefore(soonest)) soonest = hour;
+      }
+      SkipReason? whyNotAway(
+          Appliance a, DateTime at, List<PlannedRun> placed) {
+        final end = at.add(a.programDuration);
+        return end.isAfter(lastEnd) ||
+                (a.id == Appliance.washer.id && end.isBefore(soonest))
+            ? SkipReason.noRoom
+            : whyNot(a, at, placed);
+      }
+
+      runs = _spread(runs,
+          windowStart: windowStart,
+          windowEnd: windowEnd,
+          whyNot: whyNotAway,
+          covered: covered);
+      // The starts advised before stay, as without a homecoming.
+      if (keep != null && keep.starts.isNotEmpty) {
+        final kept = _keptRuns(
+            keep: keep,
+            toRun: [for (final r in runs) r.appliance],
+            fresh: runs,
+            freshBefore: const {},
+            windowStart: windowStart,
+            whyNot: whyNotAway,
+            inQuiet: noStart,
+            sun: sunPower,
+            gain: gain);
+        final now = covered(runs);
+        if (kept != null &&
+            kept.shares.isEmpty &&
+            covered(kept.runs) >= now - stickyMarginKwh(now)) {
+          runs = kept.runs;
+        }
+      }
+      anchoredRun = runs.last;
+      startAt = _nextStart(runs.last);
+    }
     var homeAt = roundToHalfHour(anchorEndUtc, up: true);
     // Never before or together with the runs above (keep the 1 h stagger:
     // the washing machine comes before the dryer).
@@ -1784,7 +2243,7 @@ DayPlan _buildDayPlan({
     // From the homecoming: what needs someone at home, and (u1plan, C11)
     // what did not fit before it, in the plan's order, with the same
     // checks as the plan without a zonwekker.
-    for (final a in toRun.where((a) => needsHome(a) || dropped.contains(a))) {
+    for (final a in toRun.where((a) => waits(a) || dropped.contains(a))) {
       if (_waitsForWasher(a, toRun, runs)) {
         skipped[a.id] = SkipReason.noRoom;
         continue;
@@ -1812,10 +2271,28 @@ DayPlan _buildDayPlan({
           sun: sunPower,
           gain: gain,
           windowStart: windowStart,
-          inQuiet: inQuiet,
+          inQuiet: noStart,
           homeFrom: roundToHalfHour(anchorEndUtc, up: true),
-          needsHome: needsHome);
+          needsHome: waits);
     }
+    runs.sort((a, b) => a.startUtc.compareTo(b.startUtc));
+  }
+
+  if (long.isNotEmpty) {
+    _placeLong(long,
+        runs: runs,
+        skipped: skipped,
+        shares: afterShares,
+        sun: sunPower,
+        gain: gain,
+        windowStart: windowStart,
+        windowEnd: windowEnd,
+        inQuiet: inQuiet,
+        keep: keep?.starts ?? const {},
+        homeFrom: anchorEndUtc == null
+            ? null
+            : roundToHalfHour(anchorEndUtc, up: true),
+        needsHome: needsHome);
     runs.sort((a, b) => a.startUtc.compareTo(b.startUtc));
   }
 
@@ -1832,42 +2309,166 @@ DayPlan _buildDayPlan({
                   before: earlierRuns(runs, r.appliance.id, r.startUtc)));
   if (windowGain != null && windowGain < kTooLittleSunKwh) {
     return DayPlan(
+      // The plan's word: nothing to wait for. The day itself is shown with
+      // [DayPlan.sky]: "little sun" under a blue sky, day after day, is not
+      // true for a small set.
       verdict: heating > 0 ? verdict : DayVerdict.weinigZon,
       windowStartUtc: null,
       windowEndUtc: null,
       maxSurplusKw: maxSurplus,
       runs: const [],
       tooLittleSun: true,
+      skyVerdict: verdict,
       tooLittleKwh: windowGain,
       heatingKw: heating,
       houseDeltaKw: houseDeltaKw,
     );
   }
 
+  runs = _withRoom([
+    for (final r in runs)
+      PlannedRun(
+          appliance: given[r.appliance.id] ?? r.appliance,
+          startUtc: r.startUtc,
+          fromBattery: r.fromBattery,
+          // Before the homecoming (or with none): set before leaving.
+          setByUtc: r.appliance.needsSomeoneHome ||
+                  r.appliance.timerKind == TimerKind.none ||
+                  (anchorEndUtc != null && !r.startUtc.isBefore(anchorEndUtc))
+              ? null
+              : setAt,
+          quiet: quiet)
+  ], gain: gain, inQuiet: inQuiet);
+  // Chosen on the plain forecast; what the app says of it counts clouds.
+  final shown = gain.withClouds(clouds);
   final planned = {for (final r in runs) r.appliance.id};
   skipped.removeWhere((id, _) => planned.contains(id));
   final orderedSkips = <String, SkipReason>{
     for (final a in appliances)
       if (!planned.contains(a.id))
         a.id: skipped[a.id] ??
-            (toRun.contains(a) ? SkipReason.noRoom : SkipReason.notHome),
+            (all.contains(a) ? SkipReason.noRoom : SkipReason.notHome),
   };
+  // What the sunny window has no place for still has a better and a worse
+  // hour: the best one beside the runs above, for who runs it today anyway.
+  final rest = [
+    for (final a in appliances)
+      if (orderedSkips[a.id] == SkipReason.noRoom ||
+          orderedSkips[a.id] == SkipReason.heatsAfterSun)
+        a
+  ];
+  final grey = afterSun && rest.isNotEmpty
+      ? greyRunsOf(
+          steps: steps,
+          acKw: acKw,
+          appliances: rest,
+          placed: runs,
+          someoneHome: someoneHome,
+          heatingKw: heatingKw,
+          shareCaps: shareCaps,
+          quiet: quiet,
+          clouds: clouds)
+      : null;
 
   return DayPlan(
     verdict: verdict,
+    // Panels that never face the sun squarely (a fence or a steep
+    // east-west roof, a roof away from the sun) stay below the yardstick
+    // of "zonnig" on every day of the year. With hardly a cloud the day
+    // is sunny all the same; the window and the runs are as they were.
+    skyVerdict: verdict == DayVerdict.wisselend &&
+            sunShare != null &&
+            sunShare >= kCloudlessSunShare &&
+            capacityKw != null &&
+            labelCapacityKw != null &&
+            labelCapacityKw >= kSunnyShareOfRated * capacityKw
+        ? DayVerdict.zonnig
+        : null,
     windowStartUtc: windowStart,
     windowEndUtc: windowEnd,
     maxSurplusKw: maxSurplus,
     runs: runs,
     anchoredRun: anchoredRun,
     skipped: orderedSkips,
-    gain: gain,
-    afterSun: afterShares,
+    gain: shown,
+    afterSun: _shownShares(afterShares, runs, shown, clouds),
     heatingKw: heating,
       houseDeltaKw: houseDeltaKw,
     quiet: quiet,
     beforeSun: beforeSun,
+    greyRuns: grey?.runs ?? const [],
+    greyShares: grey?.shares ?? const {},
   );
+}
+
+/// [shares] of [runs] as the app says them ([shown], [SunPower.clouds]).
+Map<String, double> _shownShares(Map<String, double> shares,
+        List<PlannedRun> runs, SunGain shown, bool clouds) =>
+    !clouds
+        ? shares
+        : {
+            for (final r in runs)
+              if (shares.containsKey(r.appliance.id))
+                r.appliance.id: countedSunShare(shown, r.appliance, r.startUtc,
+                    earlierRuns(runs, r.appliance.id, r.startUtc)),
+          };
+
+/// [runs] (in time order) with the room around each start
+/// ([PlannedRun.room]): starts that get as much of the own sun, to the
+/// least the app can show ([kTooLittleSunKwh]), after the runs before it.
+List<PlannedRun> _withRoom(List<PlannedRun> runs,
+    {required SunGain gain,
+    required bool Function(Appliance a, DateTime at) inQuiet}) {
+  return [
+    for (final (i, r) in runs.indexed)
+      PlannedRun(
+          appliance: r.appliance,
+          startUtc: r.startUtc,
+          fromBattery: r.fromBattery,
+          setByUtc: r.setByUtc,
+          quiet: r.quiet,
+          stepWorth: !_longSteps(r.appliance)
+              ? null
+              : () {
+                  Appliance fine(Appliance a) =>
+                      a.copyWith(timerStep: Appliance.halfHourSteps);
+                  final before = [
+                    for (final b in runs.take(i))
+                      PlannedRun(
+                          appliance: fine(b.appliance), startUtc: b.startUtc)
+                  ];
+                  final a = fine(r.appliance);
+                  final from = r.startUtc.subtract(r.appliance.timerStep);
+                  return StepWorth(from, [
+                    for (var t = from;
+                        !t.isAfter(r.startUtc.add(r.appliance.timerStep));
+                        t = t.add(const Duration(minutes: 15)))
+                      inQuiet(a, t) ||
+                              _pastReadyBy(a, t) ||
+                              before.any((b) => t.isBefore(_nextStart(b)))
+                          ? -1
+                          : gain.savedKwh(a.id, t, before: before)
+                  ]);
+                }(),
+          room: () {
+            final before = runs.sublist(0, i);
+            double saved(DateTime t) =>
+                gain.savedKwh(r.appliance.id, t, before: before);
+            final least = saved(r.startUtc) - kTooLittleSunKwh;
+            final washer = before
+                .where((b) => b.appliance.id == Appliance.washer.id)
+                .firstOrNull;
+            return roomAround(r.appliance, r.startUtc,
+                asGood: (t) => saved(t) >= least,
+                earlierOk: (t) =>
+                    !inQuiet(r.appliance, t) &&
+                    before.every((b) => !t.isBefore(_nextStart(b))),
+                notBeforeUtc:
+                    r.appliance.id == Appliance.dryer.id && washer != null
+                        ? washerDoneAt(washer)
+                        : null);
+          }()),
+  ];
 }
 
 /// Ronde 6, groep AC (V13): the runs of [keep] (the starts advised
@@ -2111,7 +2712,9 @@ bool debugNoGreyRuns = false;
 /// timer. A run is only named when it saves at least [kTooLittleSunKwh]
 /// over an ordinary moment and the sun covers at least [kGreyMinShare] of
 /// it in its measured shape ([kGreyKeepShare] when named before); [greyShares] keeps the counted share
-/// ([countedSunShare]) every channel shows. Null when none is.
+/// ([countedSunShare]) every channel shows. Null when none is. [placed]:
+/// the day's planned runs, for what its window has no place for: they take
+/// their sun and their hour first, and are not in the result.
 ({List<PlannedRun> runs, Map<String, double> shares})? greyRunsOf({
   required List<WeatherStep> steps,
   required List<double> acKw,
@@ -2121,6 +2724,9 @@ bool debugNoGreyRuns = false;
   Map<String, double> shareCaps = const {},
   QuietHours? quiet,
   Map<String, DateTime> keep = const {},
+  List<PlannedRun> placed = const [],
+  bool Function(Appliance a, DateTime at)? notOnTimer,
+  bool clouds = false,
 }) {
   if (debugNoGreyRuns || steps.isEmpty || appliances.isEmpty) return null;
   final sun = SunPower(
@@ -2141,7 +2747,7 @@ bool debugNoGreyRuns = false;
   // then. `kwh`: what they get from the sun more than an ordinary moment.
   ({List<PlannedRun> runs, Map<String, double> shares, double kwh}) moments(
       [DateTime? laundryBy]) {
-    final runs = <PlannedRun>[];
+    final runs = [...placed];
     final shares = <String, double>{};
     var total = 0.0;
     for (final a in toRun) {
@@ -2153,7 +2759,12 @@ bool debugNoGreyRuns = false;
       // start for it.
       double? shareAt(DateTime t) {
         if (t.isBefore(from) || !t.isBefore(until)) return null;
-        if (runTouchesQuiet(quiet, a, t) || _pastReadyBy(a, t)) return null;
+        if (runTouchesQuiet(quiet, a, t) ||
+            (notOnTimer?.call(a, t) ?? false) ||
+            _nobodyAwake(a, t) ||
+            _pastReadyBy(a, t)) {
+          return null;
+        }
         if (_afterWasher(a, t, runs) != t) return null;
         if (laundryBy != null &&
             a.id == Appliance.washer.id &&
@@ -2212,7 +2823,11 @@ bool debugNoGreyRuns = false;
       shares[a.id] = counted;
       total += saved;
     }
-    return (runs: runs, shares: shares, kwh: total);
+    return (
+      runs: runs.sublist(placed.length),
+      shares: shares,
+      kwh: total
+    );
   }
 
   var best = moments();
@@ -2243,7 +2858,10 @@ bool debugNoGreyRuns = false;
   final runs = best.runs;
   if (runs.isEmpty) return null;
   runs.sort((x, y) => x.startUtc.compareTo(y.startUtc));
-  return (runs: runs, shares: best.shares);
+  return (
+    runs: runs,
+    shares: _shownShares(best.shares, runs, gain.withClouds(clouds), clouds)
+  );
 }
 
 /// How long wet laundry may wait between the end of the washing machine
@@ -2251,6 +2869,14 @@ bool debugNoGreyRuns = false;
 /// the developer's advice: wet laundry in a closed drum starts to smell
 /// within hours.
 const kMaxWetLaundryWait = Duration(hours: 3);
+
+/// How long before the homecoming the laundry may be done when a stronger
+/// hour of sun clearly pays. An own choice, within [kMaxWetLaundryWait].
+const kLaundryBeforeHome = Duration(hours: 2);
+
+/// How long before the timers are usually set ([PlannedRun.setByUtc]) the
+/// app already gives the furthest setting a timer has.
+const kSetEarly = Duration(hours: 2);
 
 /// How much more own sun the day's runs must get before one of them leaves
 /// its place right after the run before it ([_spread]): the least the app
@@ -2575,6 +3201,7 @@ DayPlan _withReadyBy(DayPlan plan, DayPlan free, List<Appliance> appliances) {
     gain: plan.gain,
     tooLittleSun: plan.tooLittleSun,
     tooLittleKwh: plan.tooLittleKwh,
+    skyVerdict: plan.skyVerdict,
     afterSun: plan.afterSun,
     heatingKw: plan.heatingKw,
     houseDeltaKw: plan.houseDeltaKw,
@@ -2667,6 +3294,31 @@ bool runTouchesQuiet(QuietHours? quiet, Appliance a, DateTime at) =>
     quiet != null &&
     quiet.touches(at, at.add(a.programDuration).add(_timerSlack(a)));
 
+/// Whether a run of [a] from [at] asks for a person while people sleep: a
+/// machine without a timer is switched on, and one that needs someone at
+/// home starts, from [kAwakeFromHour] to [kAwakeUntilHour]; the last is
+/// also done by then. The same hours as the plan on the price.
+bool nobodyAwakeFor(Appliance a, DateTime at) => _nobodyAwake(a, at);
+
+bool _nobodyAwake(Appliance a, DateTime at) {
+  if (a.timerKind != TimerKind.none && !a.needsSomeoneHome) return false;
+  final s = placeFields(at);
+  final m = s.hour * 60 + s.minute;
+  if (m < kAwakeFromHour * 60 || m > kAwakeUntilHour * 60) return true;
+  if (!a.needsSomeoneHome) return false;
+  final e = placeFields(at.add(a.programDuration));
+  return !sameDate(e, s) || e.hour * 60 + e.minute > kAwakeUntilHour * 60;
+}
+
+/// [at], or the start of the awake hours when a run of [a] from [at] would
+/// ask for a person before it ([_nobodyAwake]).
+DateTime _fromAwake(Appliance a, DateTime at) {
+  if (a.timerKind != TimerKind.none && !a.needsSomeoneHome) return at;
+  final w = placeFields(at);
+  final awake = placeDateUtc(w.year, w.month, w.day, kAwakeFromHour);
+  return at.isBefore(awake) ? awake : at;
+}
+
 /// How much later than planned a run may end and still count: the half
 /// hour every rounding gives, or a whole timer step when that is longer.
 Duration _endMargin(Appliance a) {
@@ -2737,6 +3389,102 @@ bool _heatsInSun(Appliance a, DateTime at, DateTime windowEnd) {
 /// heater).
 const kSmallLoadKw = 0.5;
 
+/// How long the next run waits for a run of [a]: its heating phase, or not
+/// at all for a small load ([kSmallLoadKw]). One rule for the plan
+/// ([_nextStart]) and the late advice ([staggeredRuns]).
+Duration _heavyFor(Appliance a) => a.peakKw < kSmallLoadKw || isLongLoad(a)
+    ? Duration.zero
+    : a.peakDuration;
+
+/// An own appliance that draws the same modest power for hours: a pool
+/// pump, an air conditioner, a dehumidifier. It is no peak the others must
+/// wait for, and it is often longer than the sunny window: it runs around
+/// the sunniest hours, beside the other machines ([_placeLong]).
+bool isLongLoad(Appliance a) =>
+    _isOwn(a) == 1 &&
+    a.peakDuration >= kLongLoadFrom &&
+    a.peakKw <= kLongLoadMaxKw;
+
+/// See [isLongLoad]; own choices.
+const kLongLoadFrom = Duration(hours: 3);
+const kLongLoadMaxKw = 1.5;
+
+/// Plans the long loads ([isLongLoad]) of [loads] on the sun the other
+/// [runs] leave, each at the half hour where the sun covers most of it: it
+/// may begin before the sunny window and end after it. At least
+/// [kAfterSunMinShare] on the sun, also when its timer starts it a step
+/// later. [keep]: the starts advised before stay while they get nearly as
+/// much. A run that does not lie in the window gets its share in [shares].
+void _placeLong(
+  List<Appliance> loads, {
+  required List<PlannedRun> runs,
+  required Map<String, SkipReason> skipped,
+  required Map<String, double> shares,
+  required SunPower sun,
+  required SunGain gain,
+  required DateTime windowStart,
+  required DateTime windowEnd,
+  required bool Function(Appliance a, DateTime at) inQuiet,
+  Map<String, DateTime> keep = const {},
+  DateTime? homeFrom,
+  bool Function(Appliance a)? needsHome,
+}) {
+  final first = roundToHalfHour(sun.steps.first.startUtc, up: true);
+  final last = sun.steps.last.startUtc.add(sun.steps.last.duration);
+  for (final a in loads) {
+    final kwh = planRunKwh(a);
+    final slack = _timerSlack(a);
+    double? shareAt(DateTime t) {
+      if (t.isBefore(first) ||
+          t.add(a.programDuration).isAfter(last) ||
+          inQuiet(a, t) ||
+          _pastReadyBy(a, t) ||
+          (homeFrom != null &&
+              (needsHome?.call(a) ?? false) &&
+              t.isBefore(homeFrom))) {
+        return null;
+      }
+      final now = sunShareAfter(a, t, sun, runs);
+      return slack > Duration.zero
+          ? min(now, sunShareAfter(a, t.add(slack), sun, runs))
+          : now;
+    }
+
+    DateTime? at;
+    var most = 0.0;
+    for (var t = first;
+        kwh > 0 && t.isBefore(windowEnd);
+        t = t.add(const Duration(minutes: 30))) {
+      final share = shareAt(t);
+      if (share != null && share > most + kBetterStartKwh / kwh) {
+        most = share;
+        at = t;
+      }
+    }
+    if (keep[a.id] case final k? when at != null && k != at) {
+      final share = shareAt(k);
+      if (share != null &&
+          share * kwh >= most * kwh - stickyMarginKwh(most * kwh)) {
+        at = k;
+        most = share;
+      }
+    }
+    final counted = at == null ? 0.0 : countedSunShare(gain, a, at, runs);
+    if (at == null ||
+        min(most, counted) < kAfterSunMinShare ||
+        gain.savedKwh(a.id, at, before: runs) < kTooLittleSunKwh) {
+      skipped[a.id] = SkipReason.noRoom;
+      continue;
+    }
+    final run = PlannedRun(appliance: a, startUtc: at);
+    if (at.isBefore(windowStart) || run.endUtc.isAfter(windowEnd)) {
+      shares[a.id] = counted;
+    }
+    skipped.remove(a.id);
+    runs.add(run);
+  }
+}
+
 /// When the next run may start in the plan: after this run's heating phase,
 /// counting the timer's step, and at least an hour later. The same
 /// rule as [staggeredRuns], so the plan and the late advice agree.
@@ -2744,10 +3492,10 @@ DateTime _nextStart(PlannedRun run) {
   // update 4 (#14): a small steady load (an e-bike charger, a
   // dehumidifier) does not raise the peak: the next run waits the hour,
   // not its whole program.
-  final gap = run.appliance.peakKw < kSmallLoadKw
-      ? Duration.zero
-      : _ceilToHalfHour(
-          run.appliance.peakDuration + _timerSlack(run.appliance));
+  final heavy = _heavyFor(run.appliance);
+  final gap = heavy == Duration.zero
+      ? heavy
+      : _ceilToHalfHour(heavy + _timerSlack(run.appliance));
   return run.startUtc.add(gap < const Duration(hours: 1)
       ? const Duration(hours: 1)
       : gap);
@@ -2761,6 +3509,43 @@ Duration timerSlackOf(Appliance a) => _timerSlack(a);
 /// [_nextStart] for the plan on the price (R6-C, review 6, §1.10): there
 /// too the next run starts after the heating of the one before it.
 DateTime nextStartAfter(PlannedRun run) => _nextStart(run);
+
+/// When the user can switch [a] on by hand on this [plan]'s day, when only
+/// the long steps of its timer (over an hour) keep it out: a half hour
+/// from [fromUtc] in the sunny window with the whole program done before the
+/// window ends, clear of the heating of every planned run. Null when it is
+/// planned, when its timer goes in steps of an hour or less, for the dryer
+/// (it waits for the washing) and with an own end time.
+DateTime? handStartOf(DayPlan plan, Appliance a, {required DateTime fromUtc}) {
+  final from = plan.windowStartUtc, to = plan.windowEndUtc;
+  if (from == null ||
+      to == null ||
+      !plan.noRoomInSun.contains(a.id) ||
+      !a.relativeTimer ||
+      a.timerStep <= const Duration(hours: 1) ||
+      a.needsSomeoneHome ||
+      a.readyBy != null) {
+    return null;
+  }
+  final byHand = a.copyWith(timerKind: TimerKind.none);
+  Duration gap(Appliance x) =>
+      _nextStart(PlannedRun(
+              appliance: x.copyWith(timerKind: TimerKind.none),
+              startUtc: from))
+          .difference(from);
+  for (var at = roundToHalfHour(from.isAfter(fromUtc) ? from : fromUtc,
+          up: true);
+      !at.add(a.programDuration).isAfter(to);
+      at = at.add(const Duration(minutes: 30))) {
+    if (runTouchesQuiet(plan.quiet, byHand, at)) continue;
+    if (plan.runs.every((r) =>
+        !at.isBefore(r.startUtc.add(gap(r.appliance))) ||
+        !r.startUtc.isBefore(at.add(gap(byHand))))) {
+      return at;
+    }
+  }
+  return null;
+}
 
 /// When the dryer may start after the washing machine's [run]: when it is
 /// done, plus its timer's step, rounded up to the half hour.
@@ -2900,6 +3685,12 @@ bool isRunOver(PlannedRun run, DateTime nowUtc,
     {DateTime? windowEndUtc, QuietHours? quiet}) {
   if (run.startUtc.isAfter(nowUtc)) return false;
   if (windowEndUtc == null) return true;
+  // A long load started late still gets sun: until less than half of it
+  // would run in the sunny window.
+  if (isLongLoad(run.appliance) &&
+      !nowUtc.add(run.appliance.programDuration ~/ 2).isAfter(windowEndUtc)) {
+    return runTouchesQuiet(quiet, run.appliance, nowUtc);
+  }
   final latest =
       (run.endUtc.isAfter(windowEndUtc) ? run.endUtc : windowEndUtc).add(
         _endMargin(run.appliance),
@@ -2928,7 +3719,219 @@ class LateRun {
   const LateRun(this.run, {required this.over});
 }
 
+/// The own sun that late runs must gain by starting one by one, kWh, before
+/// one of them waits (an own choice: about half a dishwasher run).
+const kOneByOneMinKwh = 0.5;
+
+/// When a run of [a] planned at [startUtc] can begin at the earliest, with
+/// its timer set at [nowUtc] ([timerInstruction]): that start, or a little
+/// before it.
+DateTime _startsFrom(Appliance a, DateTime startUtc, DateTime nowUtc) {
+  if (!startUtc.isAfter(nowUtc)) return startUtc;
+  final run = PlannedRun(appliance: a, startUtc: startUtc);
+  final set = readyAtUtc(run, timerInstruction(run, nowUtc), nowUtc)
+      .subtract(a.programDuration);
+  return set.isBefore(startUtc) ? set : startUtc;
+}
+
+/// Late runs one by one within the own power limit ([DayPlan.powerRoom]).
+///
+/// Without a limit every run whose start has passed says "start now", also
+/// two at once, unless two are half an hour late or more and one by one
+/// they get [kOneByOneMinKwh] more own sun. With a limit or a capacity
+/// tariff a run gets the next half hour in which nothing else heats, still
+/// in time and in the sun (the screen says "one after another"); without
+/// such a half hour the next one that fits the limit together. When the
+/// first late run leaves another none, that one goes first if the first can
+/// wait. A late run without any room left is [gone] for today; a coming
+/// run then keeps its planned start.
+({DayPlan plan, Set<String> gone}) _oneByOne(
+    DayPlan plan, DateTime nowUtc, Map<String, DateTime?> started) {
+  final limit = plan.powerRoom, windowEnd = plan.windowEndUtc;
+  final sun = plan.gain?.sun;
+  final same = (plan: plan, gone: const <String>{});
+  if (windowEnd == null || plan.onPrice || (limit == null && sun == null)) {
+    return same;
+  }
+  // Nothing heats beside another; else what the limit leaves together.
+  final rooms = [(DateTime _, DateTime _) => 0.0, ?limit?.kwAt];
+  bool late(PlannedRun r) => !r.startUtc.isAfter(nowUtc);
+  final open = [
+    for (final r in plan.runs)
+      if (!started.containsKey(r.appliance.id) &&
+          _heavyFor(r.appliance) > Duration.zero &&
+          !isRunOver(r, nowUtc, windowEndUtc: windowEnd, quiet: plan.quiet))
+        r
+  ];
+  if (!open.any(late)) return same;
+  if (limit == null &&
+      open
+              .where((r) => !r.startUtc
+                  .isAfter(nowUtc.subtract(const Duration(minutes: 30))))
+              .length <
+          2) {
+    return same;
+  }
+  final heating = <(DateTime, DateTime, double)>[
+    for (final r in plan.runs)
+      if (started[r.appliance.id] case final DateTime s)
+        if (_heavyFor(r.appliance) > Duration.zero)
+          (
+            s,
+            s.add(_heavyFor(r.appliance) +
+                (s == r.startUtc ? _timerSlack(r.appliance) : Duration.zero)),
+            r.appliance.peakKw
+          ),
+  ];
+
+  // [beside]: the runs that heat beside another.
+  ({Map<String, DateTime> at, Set<String> gone, Set<String> beside}) place(
+      List<PlannedRun> order) {
+    final busy = [...heating];
+    final at = <String, DateTime>{};
+    final gone = <String>{}, together = <String>{};
+    (DateTime, DateTime, double) span(Appliance a, DateTime s) => (
+          // The timer may start it a little early, or say "start now".
+          _startsFrom(a, s, nowUtc),
+          // Starting now needs no timer.
+          s.add(_heavyFor(a) + (s == nowUtc ? Duration.zero : _timerSlack(a))),
+          a.peakKw
+        );
+    bool fits(Appliance a, DateTime s,
+        double Function(DateTime from, DateTime to) room) {
+      final (from, to, kw) = span(a, s);
+      final beside = [
+        for (final b in busy)
+          if (b.$1.isBefore(to) && b.$2.isAfter(from)) b
+      ];
+      // One moment of overlap per start: there the most runs heat.
+      for (final m in [from, for (final b in beside) b.$1]) {
+        if (m.isBefore(from)) continue;
+        final others = [
+          for (final b in beside)
+            if (!b.$1.isAfter(m) && b.$2.isAfter(m)) b
+        ];
+        if (others.isEmpty) continue;
+        final until = [to, for (final b in others) b.$2]
+            .reduce((x, y) => x.isBefore(y) ? x : y);
+        if (kw + others.fold(0.0, (x, b) => x + b.$3) > room(m, until)) {
+          return false;
+        }
+      }
+      return true;
+    }
+
+    for (final r in order) {
+      final a = r.appliance;
+      var first = late(r) ? nowUtc : r.startUtc;
+      final wash = at[Appliance.washer.id];
+      if (a.id == Appliance.dryer.id && wash != null) {
+        final washer = open
+            .firstWhere((x) => x.appliance.id == Appliance.washer.id)
+            .appliance;
+        final done = wash.add(washer.programDuration +
+            (wash == nowUtc ? Duration.zero : _timerSlack(washer)));
+        if (done.isAfter(first)) first = roundToHalfHour(done, up: true);
+      }
+      final after = plan.afterSun.containsKey(a.id);
+      final end = (after || (r.endUtc.isAfter(windowEnd) && !a.heatsLong)
+              ? r.endUtc
+              : windowEnd)
+          .add(_endMargin(a));
+      DateTime? start;
+      for (final (i, room) in rooms.indexed) {
+        for (var s = first;
+            start == null &&
+                !s
+                    .add(a.programDuration +
+                        (s == nowUtc ? Duration.zero : _timerSlack(a)))
+                    .isAfter(end);
+            s = roundToHalfHour(s.add(const Duration(minutes: 1)), up: true)) {
+          final planned = s == first;
+          if (!planned &&
+              (runTouchesQuiet(plan.quiet, a, s) ||
+                  _pastReadyBy(a, s) ||
+                  (!after && !_startsInSun(a, s, windowEnd)))) {
+            continue;
+          }
+          if (fits(a, s, room)) start = s;
+        }
+        if (start != null) {
+          if (i > 0) together.add(a.id);
+          break;
+        }
+      }
+      if (start == null) {
+        if (late(r) && !fits(a, first, rooms.last)) {
+          gone.add(a.id);
+          continue;
+        }
+        start = first;
+      }
+      at[a.id] = start;
+      busy.add(span(a, start));
+    }
+    return (at: at, gone: gone, beside: together);
+  }
+
+  var best = place(open);
+  for (final r in open) {
+    if (best.gone.isEmpty && best.beside.isEmpty) break;
+    if (!late(r) ||
+        !best.gone.contains(r.appliance.id) &&
+            !best.beside.contains(r.appliance.id)) {
+      continue;
+    }
+    final other = place([
+      r,
+      for (final x in open)
+        if (x != r) x
+    ]);
+    final fewer = other.gone.length - best.gone.length;
+    if (fewer < 0 || fewer == 0 && other.beside.length < best.beside.length) {
+      best = other;
+    }
+  }
+  final (:at, :gone, beside: _) = best;
+  if (gone.isEmpty &&
+      open.every((r) => late(r)
+          ? !at[r.appliance.id]!.isAfter(nowUtc)
+          : at[r.appliance.id] == r.startUtc)) {
+    return same;
+  }
+  if (gone.isNotEmpty && !(limit?.hard ?? false)) return same;
+  if (limit == null) {
+    double own(DateTime Function(PlannedRun r) startOf) {
+      final runs = [
+        for (final r in open)
+          PlannedRun(appliance: r.appliance, startUtc: startOf(r))
+      ]..sort((a, b) => a.startUtc.compareTo(b.startUtc));
+      return [
+        for (final (i, r) in runs.indexed)
+          planRunKwh(r.appliance) *
+              sunShareAfter(r.appliance, r.startUtc, sun!, runs.take(i))
+      ].fold(0.0, (a, b) => a + b);
+    }
+
+    final apart = own((r) => at[r.appliance.id]!);
+    final together = own((r) => late(r) ? nowUtc : r.startUtc);
+    if (apart - together < kOneByOneMinKwh) return same;
+  }
+  final runs = [
+    for (final r in plan.runs)
+      switch (at[r.appliance.id]) {
+        final DateTime s
+            when s.isAfter(nowUtc) && !s.isAtSameMomentAs(r.startUtc) =>
+          PlannedRun(appliance: r.appliance, startUtc: s),
+        _ => r,
+      }
+  ]..sort((a, b) => a.startUtc.compareTo(b.startUtc));
+  return (plan: plan.withRuns(runs), gone: gone);
+}
+
 /// The plan's runs as they can still be followed at [nowUtc].
+///
+/// With an own power limit late runs start one by one ([_oneByOne]).
 ///
 /// A run whose planned start has passed becomes "start now". A run the user
 /// marked as started ("Aangezet") keeps the start it had then ([started]: its
@@ -2957,8 +3960,9 @@ class LateRun {
 /// ([_afterWasher]); also within the limit above. When even its last start
 /// comes before the washer is done, the dryer is over for today: it never
 /// shows a start (or "start now") while the laundry is still washing.
-List<LateRun> staggeredRuns(DayPlan plan, DateTime nowUtc,
+List<LateRun> staggeredRuns(DayPlan dayPlan, DateTime nowUtc,
     {Map<String, DateTime?> started = const {}}) {
+  final (:plan, :gone) = _oneByOne(dayPlan, nowUtc, started);
   final windowEnd = plan.windowEndUtc;
   DateTime? notBefore;
   // When the washing machine is really done, plus its timer's margin and
@@ -2967,13 +3971,19 @@ List<LateRun> staggeredRuns(DayPlan plan, DateTime nowUtc,
   // When it is done at the earliest, without that margin: the dryer can
   // never start before this.
   DateTime? washerReadyAt;
+  // Marked started: when it is done, on five minutes, as its start is shown.
+  DateTime? washerMarkedDone;
   // Only when the washer runs otherwise than planned: the planner itself
   // already put the dryer after it.
   // [slack]: how much later than [ready] it can really be done.
   void washerReady(PlannedRun r, PlannedRun planned, DateTime ready,
       Duration slack) {
     if (r.appliance.id != Appliance.washer.id) return;
-    if (r.startUtc == planned.startUtc && r.startUtc.isAfter(nowUtc)) return;
+    if (r.startUtc == planned.startUtc &&
+        (r.startUtc.isAfter(nowUtc) ||
+            plan.onPrice && !r.startUtc.isBefore(nowUtc))) {
+      return;
+    }
     washerDone = roundToHalfHour(ready.add(slack), up: true);
     washerReadyAt = ready;
   }
@@ -2995,10 +4005,13 @@ List<LateRun> staggeredRuns(DayPlan plan, DateTime nowUtc,
         final slack =
             s == run.startUtc ? _timerSlack(run.appliance) : Duration.zero;
         washerReady(kept, run, kept.endUtc, slack);
+        if (run.appliance.id == Appliance.washer.id && slack == Duration.zero) {
+          washerMarkedDone = _up5(kept.endUtc);
+        }
         // The next runs wait for its heating, as for any other run: a late
         // run marked started must not make the next one heat with it.
-        final next = roundToHalfHour(
-            s.add(slack).add(run.appliance.peakDuration), up: true);
+        final next =
+            roundToHalfHour(s.add(slack).add(_heavyFor(run.appliance)), up: true);
         if (notBefore == null || next.isAfter(notBefore)) notBefore = next;
       }
       out.add(LateRun(kept,
@@ -3006,8 +4019,8 @@ List<LateRun> staggeredRuns(DayPlan plan, DateTime nowUtc,
               windowEndUtc: windowEnd, quiet: plan.quiet)));
       continue;
     }
-    final over = isRunOver(run, nowUtc,
-        windowEndUtc: windowEnd, quiet: plan.quiet);
+    final over = gone.contains(run.appliance.id) ||
+        isRunOver(run, nowUtc, windowEndUtc: windowEnd, quiet: plan.quiet);
     if (over || windowEnd == null) {
       // a25fix1 (plan-1): a washing machine that was not marked started
       // and is over now. Until this moment its "start now" made the
@@ -3029,8 +4042,19 @@ List<LateRun> staggeredRuns(DayPlan plan, DateTime nowUtc,
     // shown time, depending on when it is set.
     final timerSlack = _timerSlack(run.appliance);
     var r = run;
-    var wait = notBefore;
-    final done = washerDone;
+    var wait = isLongLoad(run.appliance) ? null : notBefore;
+    // A wash marked as set is done minutes after the dryer's start when the
+    // shown start was rounded ("done at 13:00" starts at 11:08, shown as
+    // 11:10): the dryer waits those minutes, not half an hour, and does not
+    // drop out for them.
+    final marked = washerMarkedDone;
+    final byMinutes = marked != null &&
+        run.startUtc.isAfter(nowUtc) &&
+        marked.isAfter(run.startUtc) &&
+        marked.difference(run.startUtc) <= const Duration(minutes: 5) &&
+        !_pastReadyBy(run.appliance, marked) &&
+        !runTouchesQuiet(plan.quiet, run.appliance, marked);
+    final done = byMinutes ? marked : washerDone;
     if (run.appliance.id == Appliance.dryer.id &&
         done != null &&
         (wait == null || done.isAfter(wait))) {
@@ -3063,8 +4087,10 @@ List<LateRun> staggeredRuns(DayPlan plan, DateTime nowUtc,
       // a25fix1 (plan-2): never pushed into the quiet hours (with its
       // timer's step, as the planner counts it): back to the last half
       // hour that stays out of them, at most to its planned start.
+      // Nor past its own end time ([Appliance.readyBy]).
       while (start.isAfter(run.startUtc) &&
-          runTouchesQuiet(plan.quiet, run.appliance, start)) {
+          (runTouchesQuiet(plan.quiet, run.appliance, start) ||
+              _pastReadyBy(run.appliance, start))) {
         final back = roundToHalfHour(
             start.subtract(const Duration(minutes: 1)),
             up: false);
@@ -3073,7 +4099,12 @@ List<LateRun> staggeredRuns(DayPlan plan, DateTime nowUtc,
       // Near the end of the window there may be no later start left: then
       // the run stays as it is ("start now") rather than being given up.
       if (start.isAfter(run.startUtc) && start.isAfter(nowUtc)) {
-        r = PlannedRun(appliance: run.appliance, startUtc: start);
+        r = PlannedRun(
+            appliance: run.appliance,
+            startUtc: start,
+            room: run.appliance.id == Appliance.dryer.id && done != null
+                ? (fromUtc: start, untilUtc: start, notBeforeUtc: done)
+                : null);
       }
     }
     // The laundry is not washed before the dryer's last start that is
@@ -3083,8 +4114,14 @@ List<LateRun> staggeredRuns(DayPlan plan, DateTime nowUtc,
     if (run.appliance.id == Appliance.dryer.id &&
         ready != null &&
         (r.startUtc.isAfter(nowUtc) ? r.startUtc : nowUtc).isBefore(ready)) {
-      out.add(LateRun(run, over: true));
-      continue;
+      if (!byMinutes || r.startUtc != run.startUtc) {
+        out.add(LateRun(run, over: true));
+        continue;
+      }
+      r = PlannedRun(
+          appliance: run.appliance,
+          startUtc: marked,
+          room: (fromUtc: marked, untilUtc: marked, notBeforeUtc: marked));
     }
     // When the run really starts. A late run: as its instruction says now.
     // A later run: count the timer's whole step, so the next run's time
@@ -3104,8 +4141,13 @@ List<LateRun> staggeredRuns(DayPlan plan, DateTime nowUtc,
             : readyAtUtc(r, timerInstruction(r, nowUtc), nowUtc)
                 .subtract(r.appliance.programDuration);
     final next =
-        roundToHalfHour(realStart.add(r.appliance.peakDuration), up: true);
-    if (notBefore == null || next.isAfter(notBefore)) notBefore = next;
+        roundToHalfHour(realStart.add(_heavyFor(r.appliance)), up: true);
+    // On the price only a late run holds the next one back ([onPrice]):
+    // not one planned for this very minute.
+    if (!(plan.onPrice && !r.startUtc.isBefore(nowUtc)) &&
+        (notBefore == null || next.isAfter(notBefore))) {
+      notBefore = next;
+    }
     washerReady(
         r,
         run,
@@ -3117,6 +4159,10 @@ List<LateRun> staggeredRuns(DayPlan plan, DateTime nowUtc,
   }
   return out;
 }
+
+/// [t] on five minutes ([round5]'s steps), up.
+DateTime _up5(DateTime t) =>
+    round5(t.add(const Duration(minutes: 2, seconds: 29)));
 
 /// When a run following [timerInstruction] at [nowUtc] will be done. A
 /// relative timer is rounded up to its step, so the run can end (and
@@ -3132,6 +4178,80 @@ DateTime readyAtUtc(PlannedRun run, TimerInstruction i, DateTime nowUtc) {
   };
 }
 
+/// The setting of a relative timer for a run whose start (its end for
+/// "ready in") lies [ahead] from now: on the timer's step,
+/// never below [least]. Down when that starts it at most
+/// [kStartNowEarly] early; also when rounding up would leave the room
+/// around the start ([PlannedRun.room]: the sun or the cheap hours) and
+/// rounding down stays in it. Else up. Zero: switch it on now.
+Duration _setting(PlannedRun run, Duration ahead, Duration least,
+    DateTime nowUtc) {
+  final step = run.appliance.timerStep;
+  final room = run.room;
+  final down = _floorTo(ahead, step), up = _ceilTo(ahead, step);
+  // Steps of two or three hours: the step on the side with the most sun,
+  // the nearest one when that hardly differs.
+  final worth = run.stepWorth;
+  if ((worth != null || run.setByUtc != null) &&
+      _longSteps(run.appliance) &&
+      down != up &&
+      down > Duration.zero &&
+      down >= least) {
+    final downAt = run.startUtc.subtract(ahead - down);
+    final upAt = run.startUtc.add(up - ahead);
+    final max = run.appliance.maxTimerAhead;
+    if (room?.notBeforeUtc?.isAfter(downAt) ?? false) return up;
+    if (max != null && up > max) {
+      return worth != null && worth.onPrice ? up : down;
+    }
+    // No start at all on the early side ([StepWorth]).
+    if (worth != null && worth.at(downAt) <= -1) return up;
+    final more = worth == null ? 0.0 : worth.at(downAt) - worth.at(upAt);
+    return more.abs() > kTooLittleSunKwh
+        ? (more > 0 ? down : up)
+        : (ahead - down <= up - ahead ? down : up);
+  }
+  final early = ahead - down, late = up - ahead;
+  final canDown = down > Duration.zero && down >= least;
+  final downStart = canDown ? run.startUtc.subtract(early) : nowUtc;
+  final hard = room?.notBeforeUtc;
+  if (hard == null || !downStart.isBefore(hard)) {
+    if (canDown && early <= kStartNowEarly) return down;
+    if (room != null &&
+        late > kStartNowEarly &&
+        run.startUtc.add(late).isAfter(room.untilUtc.add(kStartNowEarly)) &&
+        !downStart.isBefore(room.fromUtc)) {
+      return canDown ? down : Duration.zero;
+    }
+  }
+  return up;
+}
+
+/// The furthest setting of a timer that must be set before people leave
+/// ([PlannedRun.setByUtc]) when [delay] lies just beyond its reach and that
+/// moment is near ([kSetEarly]): "set it later" is no help to someone who
+/// is about to go. Null when the timer reaches, or there is time left.
+Duration? _furthest(
+    PlannedRun run, Duration delay, Duration least, DateTime nowUtc) {
+  final max = run.appliance.maxTimerAhead, by = run.setByUtc;
+  if (max == null ||
+      by == null ||
+      delay <= max ||
+      by.difference(nowUtc) > kSetEarly) {
+    return null;
+  }
+  final most =
+      run.appliance.relativeTimer ? _floorTo(max, run.appliance.timerStep) : max;
+  if (most <= Duration.zero || most < least) return null;
+  // [least]: the program for a timer on the finish, zero for one on the
+  // start. Not into the quiet hours: then it is set later after all.
+  final start = nowUtc.add(most - least);
+  return run.quiet?.touches(start, start.add(run.appliance.programDuration)) ??
+          false
+      ? null
+      : most;
+}
+
 /// What to set on [run]'s appliance at [nowUtc] so it runs as planned, by
 /// the kind of timer it has ([Appliance.timerKind]):
 /// - "start in": the time until the planned start, on the timer's step
@@ -3143,6 +4263,8 @@ DateTime readyAtUtc(PlannedRun run, TimerInstruction i, DateTime nowUtc) {
 ///   [kStartNowEarly] before the start: "start now";
 /// - an end time: the planned end, or the earliest end the program can
 ///   still make, on a half hour;
+/// - the dryer in the last quarter of an hour before the washing machine is
+///   done: its start as a clock time, not "now";
 /// - no timer: the planned start as a clock time.
 /// A setting further ahead than the timer reaches ([Appliance.maxTimerAhead])
 /// is marked [TimerInstruction.beyondTimerRange], with the moment from
@@ -3156,8 +4278,13 @@ DateTime readyAtUtc(PlannedRun run, TimerInstruction i, DateTime nowUtc) {
 TimerInstruction timerInstruction(PlannedRun run, DateTime nowUtc,
     {bool endTimeStartNow = false}) {
   final a = run.appliance;
+  final hard = run.room?.notBeforeUtc;
+  final wait = hard != null && nowUtc.isBefore(hard);
   // u2plan (D14): the usable kind, the same as the planners use.
   switch (a.usableTimerKind) {
+    case TimerKind.startIn || TimerKind.readyIn
+        when wait && run.startUtc.difference(nowUtc) <= kStartNowEarly:
+      return TimerInstruction(kind: TimerKind.none, atUtc: run.startUtc);
     case TimerKind.startIn:
       final toStart = run.startUtc.difference(nowUtc);
       // a25fix1 (plan-4), core batch (P054-0): at most a quarter of an
@@ -3167,18 +4294,20 @@ TimerInstruction timerInstruction(PlannedRun run, DateTime nowUtc,
         return const TimerInstruction(
             kind: TimerKind.startIn, delay: Duration.zero, startNow: true);
       }
-      // The step below when it starts the run at most a quarter of an
-      // hour early; otherwise rounded up, as before.
-      final down = _floorTo(toStart, a.timerStep);
-      final delay = down > Duration.zero && toStart - down <= kStartNowEarly
-          ? down
-          : _ceilTo(toStart, a.timerStep);
+      final delay = _setting(run, toStart, Duration.zero, nowUtc);
+      if (delay == Duration.zero) {
+        return const TimerInstruction(
+            kind: TimerKind.startIn, delay: Duration.zero, startNow: true);
+      }
+      if (_furthest(run, delay, Duration.zero, nowUtc) case final most?) {
+        return TimerInstruction(kind: TimerKind.startIn, delay: most);
+      }
       final beyond = a.maxTimerAhead != null && delay > a.maxTimerAhead!;
       return TimerInstruction(
         kind: TimerKind.startIn,
         delay: delay.isNegative ? Duration.zero : delay,
         beyondTimerRange: beyond,
-        settableFromUtc: _settableFrom(run.startUtc, a.maxTimerAhead, beyond),
+        settableFromUtc: _settableFrom(run.startUtc, a.furthestSetting, beyond),
       );
     case TimerKind.readyIn:
       // u1plan (C51), u2plan (D14): a reach not longer than the program
@@ -3199,24 +4328,23 @@ TimerInstruction timerInstruction(PlannedRun run, DateTime nowUtc,
         return const TimerInstruction(
             kind: TimerKind.readyIn, delay: Duration.zero, startNow: true);
       }
-      // The step below when it is not shorter than the program and starts
-      // the run at most a quarter of an hour early; otherwise rounded up.
-      final down = _floorTo(toEnd, a.timerStep);
-      final delay = down >= a.programDuration && toEnd - down <= kStartNowEarly
-          ? down
-          : _ceilTo(
-              toEnd < a.programDuration ? a.programDuration : toEnd,
-              a.timerStep,
-            );
+      final delay = _setting(run, toEnd, a.programDuration, nowUtc);
+      if (delay == Duration.zero) {
+        return const TimerInstruction(
+            kind: TimerKind.readyIn, delay: Duration.zero, startNow: true);
+      }
+      if (_furthest(run, delay, a.programDuration, nowUtc) case final most?) {
+        return TimerInstruction(kind: TimerKind.readyIn, delay: most);
+      }
       final beyond = a.maxTimerAhead != null && delay > a.maxTimerAhead!;
       return TimerInstruction(
         kind: TimerKind.readyIn,
         delay: delay.isNegative ? Duration.zero : delay,
         beyondTimerRange: beyond,
-        settableFromUtc: _settableFrom(run.endUtc, a.maxTimerAhead, beyond),
+        settableFromUtc: _settableFrom(run.endUtc, a.furthestSetting, beyond),
       );
     case TimerKind.endTime:
-      if (endTimeStartNow && run.startUtc.difference(nowUtc) <= kStartNowEarly) {
+      if (endTimeStartNow && !wait && run.startUtc.difference(nowUtc) <= kStartNowEarly) {
         return const TimerInstruction(kind: TimerKind.endTime, startNow: true);
       }
       // Same rule as ready-in: never an end time the program cannot make.
@@ -3229,12 +4357,26 @@ TimerInstruction timerInstruction(PlannedRun run, DateTime nowUtc,
       // later, so rounding never starts a run before its planned start
       // (the planner's checks give an end-time timer no slack).
       final down = roundToHalfHour(run.endUtc, up: false);
-      final near = run.endUtc.difference(down) < const Duration(minutes: 15)
+      final near = run.endUtc.difference(down) < const Duration(minutes: 15) &&
+              (hard == null ||
+                  !down.subtract(a.programDuration).isBefore(hard))
           ? down
           : roundToHalfHour(run.endUtc, up: true);
       final at = near.isBefore(earliest)
           ? roundToHalfHour(earliest, up: true)
           : near;
+      if (_furthest(run, at.difference(nowUtc), a.programDuration, nowUtc)
+          case final most?) {
+        final end = roundToHalfHour(nowUtc.add(most), up: false);
+        if (!end.isBefore(earliest) &&
+            !(run.quiet?.touches(end.subtract(a.programDuration), end) ??
+                false)) {
+          return TimerInstruction(
+              kind: TimerKind.endTime,
+              atUtc: end,
+              clockShift: _endClockShift(end, nowUtc));
+        }
+      }
       // An end-time timer has a reach too (e.g. at most 24 h ahead).
       final beyond = a.maxTimerAhead != null &&
           at.difference(nowUtc) > a.maxTimerAhead!;

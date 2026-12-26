@@ -121,12 +121,19 @@ DaySentence runSentence(RunView v, {bool unknownTimer = false}) {
       after: daarna);
 }
 
+/// The sentence for an appliance to switch on by hand at [startUtc]
+/// (core/day_inputs.dart, handStartsFor): its timer cannot reach the sun.
+DaySentence handSentence(String applianceId, DateTime startUtc) => DaySentence(
+    applianceId: applianceId,
+    act: smallAfterColon(_noStop(S.startOm(clockAt(startUtc)))),
+    after: '');
+
 /// The one reason at the end of the message (kernflow §1): "Zon
 /// 10:30–14:30." on a sunny day, "Wisselend zonnig: 10:30–14:30." on a
 /// mixed one.
 String sunReason(DayPlan plan) {
   final w = windowText(plan.windowStartUtc!, plan.windowEndUtc!);
-  return plan.verdict == DayVerdict.zonnig
+  return plan.sky == DayVerdict.zonnig
       ? S.redenZon(w)
       : S.redenWisselend(w);
 }

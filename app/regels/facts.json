@@ -73,7 +73,7 @@
         "name": "Electricity Authority, Time-varying price plan requirements – Retailer Guidance",
         "url": "https://www.ea.govt.nz/documents/8427/Time-varying_price_plan_requirements_-_Retailer_Guidance.pdf",
         "doc": "internal notes",
-        "checked": "2026-12-04"
+        "checked": "2026-12-25"
       },
       "review_by": "2027-06-01",
       "note": "\"On 1 October 2026: Category B obligations commence\"; \"Retailers below 5% market share qualify as Category A\"; \"Retailers are only required to offer time-varying pricing to consumers with smart meters\". The retailer chooses the hours, so the sentence names no hours and no retailer."
@@ -142,7 +142,7 @@
         "official": true,
         "name": "CPUC, Net Billing Tariff",
         "url": "https://www.cpuc.ca.gov/NEM",
-        "checked": "2026-12-05"
+        "checked": "2026-12-25"
       },
       "review_by": "2027-06-01",
       "note": "\"Export compensation adder : Residential PG&E and SCE customers who apply to interconnect NBT facilities to the grid before the end of 2027 receive slightly higher-than-normal bill credits for exported energy for nine years. (SDG&E customers are excluded because their solar systems generate more bill savings due to SDG&E's higher electric rates).\" (read on cpuc.ca.gov, 5 December 2026). valid_until: the last day to apply; the nine years then run for those who applied. No amount."
@@ -607,6 +607,841 @@
       },
       "review_by": "2027-06-01",
       "note": "\"Vähittäismyyjän, joka toimittaa sähköä yli 200 000 loppukäyttäjälle, on tarjottava dynaamisen hinnan sähköntoimitussopimuksia\""
+    },
+    {
+      "id": "be-complaint-help",
+      "where": "BE",
+      "fact": "complaint_help",
+      "name": "Ombudsdienst voor Energie / Service de Médiation de l’Energie",
+      "source": {
+        "official": true,
+        "name": "European Commission, Consumer Redress in the EU",
+        "url": "https://consumer-redress.ec.europa.eu/list-alternative-dispute-resolution-adr-bodies/belgium-ombudsdienst-voor-energie-le-service-de-mediation-de-lenergie_en",
+        "checked": "2026-12-25"
+      },
+      "review_by": "2027-06-01",
+      "note": "\"Fees to be paid by the consumer: No\"; the sectors of the body include electricity."
+    },
+    {
+      "id": "bg-complaint-help",
+      "where": "BG",
+      "fact": "complaint_help",
+      "name": "Секторна помирителна комисия (КЗП)",
+      "source": {
+        "official": true,
+        "name": "European Commission, Consumer Redress in the EU",
+        "url": "https://consumer-redress.ec.europa.eu/list-alternative-dispute-resolution-adr-bodies/bulgaria-sektorna-pomiritelna-komisiya-za-razglezhdane-na-sporove-v-oblastta-na-elektricheskata_en",
+        "checked": "2026-12-25"
+      },
+      "review_by": "2027-06-01",
+      "note": "\"Fees to be paid by the consumer: No\"; the sectors of the body include electricity."
+    },
+    {
+      "id": "ee-complaint-help",
+      "where": "EE",
+      "fact": "complaint_help",
+      "name": "Tarbijavaidluste komisjon",
+      "source": {
+        "official": true,
+        "name": "European Commission, Consumer Redress in the EU",
+        "url": "https://consumer-redress.ec.europa.eu/list-alternative-dispute-resolution-adr-bodies/estonia-tarbijavaidluste-komisjon_en",
+        "checked": "2026-12-25"
+      },
+      "review_by": "2027-06-01",
+      "note": "\"Fees to be paid by the consumer: No\"; the sectors of the body include electricity."
+    },
+    {
+      "id": "fr-complaint-help",
+      "where": "FR",
+      "fact": "complaint_help",
+      "name": "Médiateur national de l’énergie",
+      "source": {
+        "official": true,
+        "name": "European Commission, Consumer Redress in the EU",
+        "url": "https://consumer-redress.ec.europa.eu/list-alternative-dispute-resolution-adr-bodies/france-mediateur-national-de-lenergie-mne_en",
+        "checked": "2026-12-25"
+      },
+      "review_by": "2027-06-01",
+      "note": "\"Fees to be paid by the consumer: No\"; the sectors of the body include electricity."
+    },
+    {
+      "id": "de-complaint-help",
+      "where": "DE",
+      "fact": "complaint_help",
+      "name": "Schlichtungsstelle Energie",
+      "source": {
+        "official": true,
+        "name": "European Commission, Consumer Redress in the EU",
+        "url": "https://consumer-redress.ec.europa.eu/list-alternative-dispute-resolution-adr-bodies/germany-schlichtungsstelle-energie-e-v_en",
+        "checked": "2026-12-25"
+      },
+      "review_by": "2027-06-01",
+      "note": "\"Fees to be paid by the consumer: No\"; the sectors of the body include electricity."
+    },
+    {
+      "id": "gr-complaint-help",
+      "where": "GR",
+      "fact": "complaint_help",
+      "name": "ΡΑΑΕΥ",
+      "source": {
+        "official": true,
+        "name": "European Commission, Consumer Redress in the EU",
+        "url": "https://consumer-redress.ec.europa.eu/list-alternative-dispute-resolution-adr-bodies/greece-rythmistiki-arhi-apoblitonenergeias-kai-ydaton-raaey_en",
+        "checked": "2026-12-25"
+      },
+      "review_by": "2027-06-01",
+      "note": "\"Fees to be paid by the consumer: No\"; the sectors of the body include electricity."
+    },
+    {
+      "id": "ie-complaint-help",
+      "where": "IE",
+      "fact": "complaint_help",
+      "name": "CRU",
+      "source": {
+        "official": true,
+        "name": "European Commission, Consumer Redress in the EU",
+        "url": "https://consumer-redress.ec.europa.eu/list-alternative-dispute-resolution-adr-bodies/ireland-commission-regulation-utilities_en",
+        "checked": "2026-12-25"
+      },
+      "review_by": "2027-06-01",
+      "note": "\"Fees to be paid by the consumer: No\"; the sectors of the body include electricity."
+    },
+    {
+      "id": "lv-complaint-help",
+      "where": "LV",
+      "fact": "complaint_help",
+      "name": "SPRK",
+      "source": {
+        "official": true,
+        "name": "European Commission, Consumer Redress in the EU",
+        "url": "https://consumer-redress.ec.europa.eu/list-alternative-dispute-resolution-adr-bodies/latvia-sabiedrisko-pakalpojumu-regulesanas-komisija_en",
+        "checked": "2026-12-25"
+      },
+      "review_by": "2027-06-01",
+      "note": "\"Fees to be paid by the consumer: No\"; the sectors of the body include electricity."
+    },
+    {
+      "id": "lt-complaint-help",
+      "where": "LT",
+      "fact": "complaint_help",
+      "name": "VERT",
+      "source": {
+        "official": true,
+        "name": "European Commission, Consumer Redress in the EU",
+        "url": "https://consumer-redress.ec.europa.eu/list-alternative-dispute-resolution-adr-bodies/lithuania-valstybine-energetikos-reguliavimo-taryba_en",
+        "checked": "2026-12-25"
+      },
+      "review_by": "2027-06-01",
+      "note": "\"Fees to be paid by the consumer: No\"; the sectors of the body include electricity."
+    },
+    {
+      "id": "lu-complaint-help",
+      "where": "LU",
+      "fact": "complaint_help",
+      "name": "ILR",
+      "source": {
+        "official": true,
+        "name": "European Commission, Consumer Redress in the EU",
+        "url": "https://consumer-redress.ec.europa.eu/list-alternative-dispute-resolution-adr-bodies/luxembourg-institut-luxembourgeois-de-regulation-ilr_en",
+        "checked": "2026-12-25"
+      },
+      "review_by": "2027-06-01",
+      "note": "\"Fees to be paid by the consumer: No\"; the sectors of the body include electricity."
+    },
+    {
+      "id": "no-complaint-help",
+      "where": "NO",
+      "fact": "complaint_help",
+      "name": "Elklagenemnda",
+      "source": {
+        "official": true,
+        "name": "European Commission, Consumer Redress in the EU",
+        "url": "https://consumer-redress.ec.europa.eu/list-alternative-dispute-resolution-adr-bodies/norway-elklagenemnda_en",
+        "checked": "2026-12-25"
+      },
+      "review_by": "2027-06-01",
+      "note": "\"Fees to be paid by the consumer: No\"; the sectors of the body include electricity."
+    },
+    {
+      "id": "pl-complaint-help",
+      "where": "PL",
+      "fact": "complaint_help",
+      "name": "Koordynator do spraw negocjacji (URE)",
+      "source": {
+        "official": true,
+        "name": "European Commission, Consumer Redress in the EU",
+        "url": "https://consumer-redress.ec.europa.eu/list-alternative-dispute-resolution-adr-bodies/poland-koordynator-do-spraw-negocjacji-przy-prezesie-urzedu-regulacji-energetyki_en",
+        "checked": "2026-12-25"
+      },
+      "review_by": "2027-06-01",
+      "note": "\"Fees to be paid by the consumer: No\"; the sectors of the body include electricity."
+    },
+    {
+      "id": "pt-complaint-help",
+      "where": "PT",
+      "fact": "complaint_help",
+      "name": "CNIACC",
+      "source": {
+        "official": true,
+        "name": "European Commission, Consumer Redress in the EU",
+        "url": "https://consumer-redress.ec.europa.eu/list-alternative-dispute-resolution-adr-bodies/portugal-cniacc-centro-nacional-de-informacao-e-arbitragem-de-conflitos-de-consumo_en",
+        "checked": "2026-12-25"
+      },
+      "review_by": "2027-06-01",
+      "note": "\"Fees to be paid by the consumer: No\"; the sectors of the body include electricity."
+    },
+    {
+      "id": "ro-complaint-help",
+      "where": "RO",
+      "fact": "complaint_help",
+      "name": "ANPC (SAL)",
+      "source": {
+        "official": true,
+        "name": "European Commission, Consumer Redress in the EU",
+        "url": "https://consumer-redress.ec.europa.eu/list-alternative-dispute-resolution-adr-bodies/romania-autoritatea-nationala-pentru-protectia-consumatorilor-directia-de-solutionare-alternativa_en",
+        "checked": "2026-12-25"
+      },
+      "review_by": "2027-06-01",
+      "note": "\"Fees to be paid by the consumer: No\"; the sectors of the body include electricity."
+    },
+    {
+      "id": "sk-complaint-help",
+      "where": "SK",
+      "fact": "complaint_help",
+      "name": "ÚRSO",
+      "source": {
+        "official": true,
+        "name": "European Commission, Consumer Redress in the EU",
+        "url": "https://consumer-redress.ec.europa.eu/list-alternative-dispute-resolution-adr-bodies/slovakia-urad-pre-regulaciu-sietovych-odvetvi_en",
+        "checked": "2026-12-25"
+      },
+      "review_by": "2027-06-01",
+      "note": "\"Fees to be paid by the consumer: No\"; the sectors of the body include electricity."
+    },
+    {
+      "id": "es-complaint-help",
+      "where": "ES",
+      "fact": "complaint_help",
+      "name": "Junta Arbitral Nacional de Consumo",
+      "source": {
+        "official": true,
+        "name": "European Commission, Consumer Redress in the EU",
+        "url": "https://consumer-redress.ec.europa.eu/list-alternative-dispute-resolution-adr-bodies/spain-junta-arbitral-nacional-de-consumo_en",
+        "checked": "2026-12-25"
+      },
+      "review_by": "2027-06-01",
+      "note": "\"Fees to be paid by the consumer: No\"; the sectors of the body include electricity."
+    },
+    {
+      "id": "at-complaint-help",
+      "where": "AT",
+      "fact": "complaint_help",
+      "name": "Schlichtungsstelle der E-Control",
+      "source": {
+        "official": true,
+        "name": "European Commission, Consumer Redress in the EU",
+        "url": "https://consumer-redress.ec.europa.eu/list-alternative-dispute-resolution-adr-bodies/austria-energie-control-austria_en",
+        "checked": "2026-12-25"
+      },
+      "review_by": "2027-06-01",
+      "note": "\"Fees to be paid by the consumer: No\"; E-Control is the energy regulator."
+    },
+    {
+      "id": "gb-complaint-help",
+      "where": "GB",
+      "fact": "complaint_help",
+      "name": "Energy Ombudsman",
+      "source": {
+        "official": true,
+        "name": "Energy Ombudsman",
+        "url": "https://www.energyombudsman.org/",
+        "checked": "2026-12-25"
+      },
+      "review_by": "2027-06-01",
+      "note": "\"Our free and impartial service\". Northern Ireland has its own body (gb-nir-complaint-help)."
+    },
+    {
+      "id": "gb-nir-complaint-help",
+      "where": "GB-NIR",
+      "fact": "complaint_help",
+      "name": "The Consumer Council",
+      "source": {
+        "official": true,
+        "name": "Utility Regulator, Consumer Guide",
+        "url": "https://www.uregni.gov.uk/files/uregni/media-files/Consumer%20Guide.pdf",
+        "checked": "2026-12-25"
+      },
+      "review_by": "2027-06-01",
+      "note": "\"The Consumer Council has the power to investigate your complaint independently and free of charge.\""
+    },
+    {
+      "id": "at-feed-in-tax-free",
+      "where": "AT",
+      "fact": "feed_in_tax_free",
+      "source": {
+        "official": true,
+        "name": "BMF, Überschusseinspeisung",
+        "url": "https://www.bmf.gv.at/themen/klimapolitik/steuerliche-aspekte-bei-photovoltaikanlagen-von-privatpersonen/ueberschusseinspeisung.html",
+        "checked": "2026-12-25"
+      },
+      "review_by": "2027-06-01",
+      "note": "\"Einspeisung von bis zu 12 500 kWh … von der Einkommensteuer befreit\""
+    },
+    {
+      "id": "ca-on-credits-expire",
+      "where": "CA-ON",
+      "fact": "credits_expire",
+      "months": 12,
+      "source": {
+        "official": true,
+        "name": "Ontario Energy Board, Net metering",
+        "url": "https://www.oeb.ca/consumer-information-and-protection/net-metering",
+        "checked": "2026-12-25"
+      },
+      "review_by": "2027-06-01",
+      "note": "\"credits can only be carried over to future bills for up to 12 months, after which credits are reduced to $0\""
+    },
+    {
+      "id": "my-offset-same-month",
+      "where": "MY",
+      "fact": "offset_same_month",
+      "source": {
+        "official": true,
+        "name": "SEDA Malaysia, Guidelines for Solar ACCELERATED, 3.6.1",
+        "url": "https://www.seda.gov.my/reportal/wp-content/uploads/2025/12/GUIDELINES-FOR-SOLAR-ACCELERATED.pdf",
+        "checked": "2026-12-25"
+      },
+      "review_by": "2027-06-01",
+      "note": "\"Any exported energy that remains unutilized … in the same Billing Period shall not be carried forward … deemed forfeit\""
+    },
+    {
+      "id": "de-share-surplus",
+      "where": "DE",
+      "fact": "share_surplus",
+      "source": {
+        "official": true,
+        "name": "EnWG § 42c",
+        "url": "https://www.gesetze-im-internet.de/enwg_2005/__42c.html",
+        "checked": "2026-12-25"
+      },
+      "review_by": "2027-06-01",
+      "note": "Shared use of electricity from renewables over the public grid, inside one distribution area (since 1 June 2026); it needs a contract and the grid operator."
+    },
+    {
+      "id": "at-share-surplus",
+      "where": "AT",
+      "fact": "share_surplus",
+      "source": {
+        "official": true,
+        "name": "E-Control, Energiegemeinschaften",
+        "url": "https://www.e-control.at/energiegemeinschaften",
+        "checked": "2026-12-25"
+      },
+      "review_by": "2027-06-01",
+      "note": "Energy communities use the public grid; they register before sharing."
+    },
+    {
+      "id": "be-vlg-share-surplus",
+      "where": "BE-VLG",
+      "fact": "share_surplus",
+      "source": {
+        "official": true,
+        "name": "Vlaamse overheid, Zonnepanelen",
+        "url": "https://www.vlaanderen.be/zonnepanelen",
+        "checked": "2026-12-25"
+      },
+      "review_by": "2027-06-01",
+      "note": "\"Verkoop of geef stroom aan iemand anders\""
+    },
+    {
+      "id": "be-bru-share-surplus",
+      "where": "BE-BRU",
+      "fact": "share_surplus",
+      "source": {
+        "official": true,
+        "name": "Sibelga, Peer-to-peer energiedelen",
+        "url": "https://www.sibelga.be/nl/aansluitingen-meters/duurzame-energie/energiedelen/peer-to-peer-energiedelen",
+        "checked": "2026-12-25"
+      },
+      "review_by": "2027-06-01",
+      "note": "\"Dit kan een buurman zijn, een familielid, enz. Er zijn geen beperkingen zolang je binnen het Brusselse gewest blijft\""
+    },
+    {
+      "id": "it-share-surplus",
+      "where": "IT",
+      "fact": "share_surplus",
+      "source": {
+        "official": true,
+        "name": "MASE, Decalogo CER",
+        "url": "https://www.mase.gov.it/sites/default/files/Decalogo-CER.pdf",
+        "checked": "2026-12-25"
+      },
+      "review_by": "2027-06-01",
+      "note": "Renewable energy communities (CER) share over the existing grid; the community registers with GSE."
+    },
+    {
+      "id": "ch-share-surplus",
+      "where": "CH",
+      "fact": "share_surplus",
+      "source": {
+        "official": true,
+        "name": "Kanton Zürich, Lokale Elektrizitätsgemeinschaften",
+        "url": "https://www.zh.ch/de/news-uebersicht/mitteilungen/2026/umwelt-tiere/klima/lokale-elektrizitaetsgemeinschaften.html",
+        "checked": "2026-12-25"
+      },
+      "review_by": "2027-06-01",
+      "note": "Local electricity communities (LEG) since 1 January 2026, inside one municipality and grid area; they are registered with the grid operator."
+    },
+    {
+      "id": "fr-share-surplus",
+      "where": "FR",
+      "fact": "share_surplus",
+      "source": {
+        "official": true,
+        "name": "Enedis, Guide autoconsommation collective",
+        "url": "https://enedis.fr/media/3487/download",
+        "checked": "2026-12-25"
+      },
+      "review_by": "2027-06-01",
+      "note": "Collective self-consumption over the public grid, as a rule within 2 km; an agreement with Enedis comes first."
+    },
+    {
+      "id": "lv-old-scheme-date",
+      "where": "LV",
+      "fact": "old_scheme_date",
+      "valid_until": "2029-02-28",
+      "source": {
+        "official": true,
+        "name": "Elektroenerģijas tirgus likums, pārejas noteikumi 110",
+        "url": "https://likumi.lv/ta/id/108834-elektroenergijas-tirgus-likums",
+        "checked": "2026-12-25"
+      },
+      "review_by": "2027-06-01",
+      "note": "\"neto uzskaites sistēma tiek piemērota līdz 2029. gada 28. februārim\""
+    },
+    {
+      "id": "de-register-after",
+      "where": "DE",
+      "fact": "register_after",
+      "name": "Marktstammdatenregister",
+      "source": {
+        "official": true,
+        "name": "MaStRV § 5",
+        "url": "https://www.gesetze-im-internet.de/mastrv/__5.html",
+        "checked": "2026-12-25"
+      },
+      "review_by": "2027-06-01",
+      "note": "\"innerhalb eines Monats nach der Inbetriebnahme\": four weeks is always inside the month."
+    },
+    {
+      "id": "gb-register-after",
+      "where": "GB",
+      "fact": "register_after",
+      "name": "DNO",
+      "source": {
+        "official": true,
+        "name": "SSEN, Installations up to 3.68 kW per phase",
+        "url": "https://www.ssen.co.uk/our-services/new-supplies/generation-connections/micro-generation-connections/installations-up-to-3.68kw-per-phase-at-a-single-premises",
+        "checked": "2026-12-25"
+      },
+      "review_by": "2027-06-01",
+      "note": "\"within 28 days of commissioning\", to the local network operator (DNO). Northern Ireland: gb-nir-register-after."
+    },
+    {
+      "id": "gb-nir-register-after",
+      "where": "GB-NIR",
+      "fact": "register_after",
+      "name": "NIE Networks",
+      "source": {
+        "official": true,
+        "name": "NIE Networks, Micro-scale generation",
+        "url": "https://www.nienetworks.co.uk/connections/generation-connections/micro-scale",
+        "checked": "2026-12-25"
+      },
+      "review_by": "2027-06-01",
+      "note": "\"Your installer has 30 days from the date of commissioning to submit the commissioning documentation\""
+    },
+    {
+      "id": "be-bru-register-after",
+      "where": "BE-BRU",
+      "fact": "register_after",
+      "name": "Sibelga",
+      "source": {
+        "official": true,
+        "name": "Sibelga, Groene energie produceren in 10 stappen",
+        "url": "https://www.sibelga.be/nl/aansluitingen-meters/duurzame-energie/zonnepanelen/zelf-energie-produceren-in-10-stappen",
+        "checked": "2026-12-25"
+      },
+      "review_by": "2027-06-01",
+      "note": "\"De melding dient te gebeuren binnen de 30 dagen na ingebruikname\""
+    },
+    {
+      "id": "nl-register-before",
+      "where": "NL",
+      "fact": "register_before",
+      "name": "energieleveren.nl",
+      "source": {
+        "official": true,
+        "name": "Stedin, Aanmelden zonnepanelen",
+        "url": "https://www.stedin.net/aanmelden-zonnepanelen",
+        "checked": "2026-12-25"
+      },
+      "review_by": "2027-06-01",
+      "note": "\"U moet uw zonnepanelen … aanmelden. Dit is wettelijk verplicht.\"; \"Direct na het plaatsen van de zonnepanelen … is het registreren verplicht\". For every grid operator through energieleveren.nl (Netbeheer Nederland, factsheet 258)."
+    },
+    {
+      "id": "ie-register-before",
+      "where": "IE",
+      "fact": "register_before",
+      "name": "ESB Networks (NC6)",
+      "source": {
+        "official": true,
+        "name": "ESB Networks, Micro-generation",
+        "url": "https://www.esbnetworks.ie/services/get-connected/renewable-connection/micro-generation",
+        "checked": "2026-12-25"
+      },
+      "review_by": "2027-06-01",
+      "note": "The NC6 notification form goes to ESB Networks before the connection."
+    },
+    {
+      "id": "fr-register-before",
+      "where": "FR",
+      "fact": "register_before",
+      "name": "Enedis",
+      "source": {
+        "official": true,
+        "name": "Service-Public, F31497",
+        "url": "https://www.service-public.fr/particuliers/vosdroits/F31497",
+        "checked": "2026-12-25"
+      },
+      "review_by": "2027-06-01",
+      "note": "\"La mise en service de l'installation intervient après la signature de la CACSI\"; also without feeding in."
+    },
+    {
+      "id": "ca-qc-register-before",
+      "where": "CA-QC",
+      "fact": "register_before",
+      "name": "Hydro-Québec",
+      "source": {
+        "official": true,
+        "name": "Hydro-Québec, Autoproduction",
+        "url": "https://www.hydroquebec.com/autoproduction/",
+        "checked": "2026-12-25"
+      },
+      "review_by": "2027-06-01",
+      "note": "\"Il est obligatoire d'obtenir l'autorisation finale d'Hydro-Québec avant de raccorder vos équipements\""
+    },
+    {
+      "id": "ca-bc-register-before",
+      "where": "CA-BC",
+      "fact": "register_before",
+      "name": "BC Hydro",
+      "source": {
+        "official": true,
+        "name": "BC Hydro, Solar panels",
+        "url": "https://bchydro.com/powersmart/residential/tips-technologies/solar-panels.html",
+        "checked": "2026-12-25"
+      },
+      "review_by": "2027-06-01",
+      "note": "\"Any grid-tied solar systems must be approved by BC Hydro before installation\""
+    },
+    {
+      "id": "nl-no-vat-home",
+      "where": "NL",
+      "fact": "no_vat_home",
+      "source": {
+        "official": true,
+        "name": "Belastingdienst, Zonnepanelen nultarief",
+        "url": "https://www.belastingdienst.nl/wps/wcm/connect/nl/btw/content/zonnepanelen-nultarief",
+        "checked": "2026-12-25"
+      },
+      "review_by": "2027-06-01",
+      "note": "Zero rate for the supply and the installation of panels on or near a home; no end date."
+    },
+    {
+      "id": "ie-no-vat-home",
+      "where": "IE",
+      "fact": "no_vat_home",
+      "source": {
+        "official": true,
+        "name": "Revenue, Solar panels (Tax and Duty Manual)",
+        "url": "https://www.revenue.ie/en/tax-professionals/tdm/value-added-tax/part03-taxable-transactions-goods-ica-services/Services/solar-panels.pdf",
+        "checked": "2026-12-25"
+      },
+      "review_by": "2027-06-01",
+      "note": "Zero rate for the supply and installation of panels on private dwellings since 1 May 2023; no end date."
+    },
+    {
+      "id": "de-small-solar-tax-free",
+      "where": "DE",
+      "fact": "small_solar_tax_free",
+      "source": {
+        "official": true,
+        "name": "EStG § 3 Nr. 72",
+        "url": "https://www.gesetze-im-internet.de/estg/__3.html",
+        "checked": "2026-12-25"
+      },
+      "review_by": "2027-06-01",
+      "note": "Income from a system up to 30 kW peak per home is free of income tax."
+    },
+    {
+      "id": "fr-small-solar-tax-free",
+      "where": "FR",
+      "fact": "small_solar_tax_free",
+      "source": {
+        "official": true,
+        "name": "BOFiP, installations de 3 kWc au plus",
+        "url": "https://bofip.impots.gouv.fr/bofip/8123-PGP.html",
+        "checked": "2026-12-25"
+      },
+      "review_by": "2027-06-01",
+      "note": "\"leur puissance ne doit pas excéder 3 kilowatts crête (kWc)\""
+    },
+    {
+      "id": "gb-small-solar-tax-free",
+      "where": "GB",
+      "fact": "small_solar_tax_free",
+      "source": {
+        "official": true,
+        "name": "ITTOIA 2005, section 782A",
+        "url": "https://www.legislation.gov.uk/ukpga/2005/5/section/782A",
+        "checked": "2026-12-25"
+      },
+      "review_by": "2027-06-01",
+      "note": "\"No liability to income tax arises in respect of income arising to an individual from the sale of electricity generated by a microgeneration system\""
+    },
+    {
+      "id": "ee-small-solar-tax-free",
+      "where": "EE",
+      "fact": "small_solar_tax_free",
+      "source": {
+        "official": true,
+        "name": "EMTA, Muud tulu liigid",
+        "url": "https://www.emta.ee/eraklient/maksud-ja-tasumine/maksustatavad-tulud/muud-tulu-liigid",
+        "checked": "2026-12-25"
+      },
+      "review_by": "2027-06-01",
+      "note": "\"Tulumaksust on vabastatud tulu … kuni 15 kW\""
+    },
+    {
+      "id": "de-feed-in-twenty-years",
+      "where": "DE",
+      "fact": "feed_in_twenty_years",
+      "source": {
+        "official": true,
+        "name": "EEG § 25",
+        "url": "https://www.gesetze-im-internet.de/eeg_2014/__25.html",
+        "checked": "2026-12-25"
+      },
+      "review_by": "2027-06-01",
+      "note": "The payment runs for 20 years; for a fixed payment until 31 December of the twentieth year."
+    },
+    {
+      "id": "fr-feed-in-twenty-years",
+      "where": "FR",
+      "fact": "feed_in_twenty_years",
+      "source": {
+        "official": true,
+        "name": "Service-Public, F31497",
+        "url": "https://www.service-public.fr/particuliers/vosdroits/F31497",
+        "checked": "2026-12-25"
+      },
+      "review_by": "2027-06-01",
+      "note": "\"Ce contrat vous permet de vendre pendant 20 ans le surplus d'électricité\""
+    },
+    {
+      "id": "ch-feed-in-market-hour",
+      "where": "CH",
+      "fact": "feed_in_market_hour",
+      "valid_from": "2027-01-01",
+      "source": {
+        "official": true,
+        "name": "BFE, Erläuterungen Energieverordnung",
+        "url": "https://pubdb.bfe.admin.ch/de/publication/download/12628",
+        "checked": "2026-12-25"
+      },
+      "review_by": "2027-06-01",
+      "note": "Hourly market price from 1 January 2027 without another agreement; minimum pay for small systems stays. A system without a smart meter may keep the reference price until 31 December 2027."
+    },
+    {
+      "id": "au-nsw-remote-turn-down",
+      "where": "AU-NSW",
+      "fact": "remote_turn_down",
+      "source": {
+        "official": true,
+        "name": "NSW Government, Emergency Backstop Mechanism",
+        "url": "https://www.energy.nsw.gov.au/emergency-backstop-mechanism",
+        "checked": "2026-12-25"
+      },
+      "review_by": "2027-06-01",
+      "note": "\"As the requirements are introduced from November 2026 … all new and upgraded rooftop solar systems\"; \"a last resort\"; phased in by area."
+    },
+    {
+      "id": "au-qld-remote-turn-down",
+      "where": "AU-QLD",
+      "fact": "remote_turn_down",
+      "source": {
+        "official": true,
+        "name": "Queensland Treasury, Emergency backstop mechanism",
+        "url": "https://www.treasury.qld.gov.au/policies-and-programs/energy/emergency-backstop-mechanism/",
+        "checked": "2026-12-25"
+      },
+      "review_by": "2027-06-01",
+      "note": "New systems of 10 kVA and above: \"It can only be activated as a last resort\""
+    },
+    {
+      "id": "au-wa-remote-turn-down",
+      "where": "AU-WA",
+      "fact": "remote_turn_down",
+      "source": {
+        "official": true,
+        "name": "WA Government, Emergency Solar Management",
+        "url": "https://www.wa.gov.au/organisation/energy-policy-wa/emergency-solar-management",
+        "checked": "2026-12-25"
+      },
+      "review_by": "2027-06-01",
+      "note": "\"New and upgraded systems up to 30 kVA must still be able to remotely disconnect\"; \"a last resort measure\""
+    },
+    {
+      "id": "jp-power-cut-socket",
+      "where": "JP",
+      "fact": "power_cut_socket",
+      "source": {
+        "official": true,
+        "name": "資源エネルギー庁",
+        "url": "https://www.enecho.meti.go.jp/category/saving_and_new/saiene/kaitori/dl/announce/20180906.pdf",
+        "checked": "2026-12-25"
+      },
+      "review_by": "2027-06-01",
+      "note": "自立運転機能: in a power cut, switch to this mode and use its own socket."
+    },
+    {
+      "id": "au-vic-panel-support",
+      "where": "AU-VIC",
+      "fact": "panel_support",
+      "name": "Solar Homes",
+      "valid_until": "2027-06-30",
+      "source": {
+        "official": true,
+        "name": "Solar Victoria, Solar panel rebate",
+        "url": "https://www.solar.vic.gov.au/solar-panel-rebate",
+        "checked": "2026-12-25"
+      },
+      "review_by": "2027-06-01",
+      "note": "\"support for households to install solar PV will transition into the Victorian Energy Upgrades (VEU) program from 1 July 2027\"; \"If you install your system before your eligibility is approved, you will not receive a rebate.\""
+    },
+    {
+      "id": "no-panel-support",
+      "where": "NO",
+      "fact": "panel_support",
+      "name": "Enova",
+      "source": {
+        "official": true,
+        "name": "Enova, Solcelleanlegg",
+        "url": "https://www.enova.no/privat/alle-energitiltak/solenergi/solcelleanlegg/",
+        "checked": "2026-12-25"
+      },
+      "review_by": "2027-06-01",
+      "note": "\"Søk før du setter i gang\""
+    },
+    {
+      "id": "sk-panel-support",
+      "where": "SK",
+      "fact": "panel_support",
+      "name": "Zelená domácnostiam",
+      "source": {
+        "official": true,
+        "name": "SIEA, Zelená domácnostiam",
+        "url": "https://www.zelenadomacnostiam.sk/",
+        "checked": "2026-12-25"
+      },
+      "review_by": "2027-06-01",
+      "note": "\"Príspevky do výšky 50 % oprávnených nákladov si môžete rezervovať\"; panels are on the list."
+    },
+    {
+      "id": "lu-panel-support",
+      "where": "LU",
+      "fact": "panel_support",
+      "name": "Klimabonus",
+      "source": {
+        "official": true,
+        "name": "Guichet.lu, Klimabonus 2026",
+        "url": "https://guichet.public.lu/en/citoyens/logement/aides/klimabonus-2026/aide-installations-techniques.html",
+        "checked": "2026-12-25"
+      },
+      "review_by": "2027-06-01",
+      "note": "Aid for technical installations on renewables, photovoltaic panels among them."
+    },
+    {
+      "id": "ca-qc-panel-support",
+      "where": "CA-QC",
+      "fact": "panel_support",
+      "name": "Hydro-Québec",
+      "source": {
+        "official": true,
+        "name": "Hydro-Québec, Autoproduction",
+        "url": "https://www.hydroquebec.com/autoproduction/",
+        "checked": "2026-12-25"
+      },
+      "review_by": "2027-06-01",
+      "note": "\"Depuis le 31 mars 2026, Hydro-Québec offre une subvention à l'achat de panneaux solaires\""
+    },
+    {
+      "id": "ca-bc-panel-support",
+      "where": "CA-BC",
+      "fact": "panel_support",
+      "name": "BC Hydro",
+      "source": {
+        "official": true,
+        "name": "BC Hydro, Rebates for solar panels",
+        "url": "https://www.bchydro.com/solarrebate",
+        "checked": "2026-12-25"
+      },
+      "review_by": "2027-06-01",
+      "note": "\"while funding lasts\"; \"Submit a self-generation application before you install.\""
+    },
+    {
+      "id": "se-panel-support",
+      "where": "SE",
+      "fact": "panel_support",
+      "name": "grön teknik (Skatteverket)",
+      "source": {
+        "official": true,
+        "name": "Skatteverket, Grön teknik",
+        "url": "https://www.skatteverket.se/gronteknik",
+        "checked": "2026-12-25"
+      },
+      "review_by": "2027-06-01",
+      "note": "\"Skattereduktion ges med 15 procent av kostnaden för arbete och material\"; taken off on the invoice."
+    },
+    {
+      "id": "lv-panel-support",
+      "where": "LV",
+      "fact": "panel_support",
+      "name": "EKII",
+      "valid_until": "2029-12-31",
+      "source": {
+        "official": true,
+        "name": "Latvijas Vēstnesis, 2026/175.12",
+        "url": "https://www.vestnesis.lv/op/2026/175.12",
+        "checked": "2026-12-25"
+      },
+      "review_by": "2027-06-01",
+      "note": "Support for equipment that makes electricity for the household, until 31 December 2029 or until the money is gone."
+    },
+    {
+      "id": "pt-register-before",
+      "where": "PT",
+      "fact": "register_before",
+      "name": "DGEG",
+      "source": {
+        "official": true,
+        "name": "ADENE, Manual digital do autoconsumo",
+        "url": "https://www.adene.pt/wp-content/uploads/2022/11/Manual-Digital-Autoconsumo-e-Comunidade-de-Energia-Renovavel-Guia-Legislativo.pdf",
+        "checked": "2026-12-25"
+      },
+      "review_by": "2027-06-01",
+      "note": "Above 700 W: prior communication to DGEG. Up to 700 W without feeding in: exempt."
     }
   ]
 }

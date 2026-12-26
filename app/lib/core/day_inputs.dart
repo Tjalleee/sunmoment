@@ -1,27 +1,34 @@
 import 'dart:async';
+import 'dart:math' show max, min;
 
 import 'package:clock/clock.dart';
 import 'package:flutter/foundation.dart' show visibleForTesting;
 
-import '../config.dart' show oneHousePlanEnabled, ownPowerLimitEnabled;
+import '../config.dart'
+    show oneHousePlanEnabled, ownPowerLimitEnabled, stickyPlanEnabled;
 
 import '../data/brightsky.dart' show coversDaylight;
-import '../data/day_prices.dart' show hasHourlyPriceSource;
+import '../data/day_prices.dart'
+    show hasHourlyPriceSource, hourlySourceCode, priceZoneFor;
+import '../data/savings.dart' show asksExportCost;
 import '../data/settings.dart';
 import 'appliance_spec.dart';
 import 'battery.dart';
 import 'day_plan.dart';
+import 'when_away.dart';
 import 'ev_charge.dart' show evChargeKw;
 import 'flex_load.dart';
+import 'money_starts.dart';
 import 'off_grid.dart';
 import 'off_main.dart';
 import 'place_clock.dart';
+import 'price_advice.dart' show CheapRun, PriceHour, priceDayFlat;
 import 'pv_model.dart';
 import 'pv_system.dart';
 import 'plan_context.dart';
-import 'quiet_hours.dart' show QuietHours;
+import 'quiet_hours.dart' show QuietHours, kAwakeFromHour;
 import 'sun_hours.dart' show sunShareOfDay;
-import 'tariff.dart' show SpecialWindow;
+import 'tariff.dart' show ContractKind, SpecialWindow, tariffQuarters;
 import 'week_ahead.dart';
 
 /// Group AG (round 6): the plans made in one run, kept for that run
@@ -58,7 +65,8 @@ T _memo<T extends Object>(String kind, Settings s,
     byDay,
     day,
     clock.now().millisecondsSinceEpoch ~/ 60000,
-    kept
+    kept,
+    knownHourPrices
   );
   return memo.putIfAbsent(key, make) as T;
 }
@@ -112,6 +120,29 @@ double offGridRunKwh(Appliance a, PlanContext ctx) =>
         ? ctx.runKwh(a.id, const {}, a.programDuration.inMinutes)
         : a.peakKw * a.programDuration.inMinutes / 60;
 
+/// The appliances that only the long steps of their timer keep out of
+/// [plan] on [day], with the moment to switch them on by hand
+/// ([handStartOf]). One rule for Today, the messages and the widget: only
+/// when someone is home, and not where the price or the battery gives its
+/// own advice. [except]: started or left alone today.
+Map<String, DateTime> handStartsFor(Settings s, DayPlan plan, DateTime day,
+    {required DateTime fromUtc, Set<String> except = const {}}) {
+  if (!s.homeOn(day) ||
+      s.offGrid != null ||
+      s.timingQuiet ||
+      s.contract?.kind == ContractKind.timeOfUse ||
+      s.contract?.kind == ContractKind.dynamic ||
+      // Also the hours of a grid company beside one price.
+      s.tariffSchedule != null) {
+    return const {};
+  }
+  return {
+    for (final a in s.toAppliances())
+      if (!except.contains(a.id) && plan.batteryRunOf(a.id) == null)
+        a.id: ?handStartOf(plan, a, fromUtc: fromUtc),
+  };
+}
+
 /// Whether the plan may say "too little sun" ([DayPlan.tooLittleSun]): on
 /// the grid with panels and without a battery (a battery can give the
 /// rest of the heating; off-grid plans on the battery).
@@ -156,11 +187,43 @@ double? loggedBatteryKwh(DayPlan? plan, String applianceId) =>
 /// 'yyyy-mm-dd' on the town's clock → the anchor.
 Map<String, PlanAnchor> keptPlanAnchors = const {};
 
+/// The hourly prices known on this phone, per day of the town's clock
+/// ('yyyy-mm-dd'), ranked as every screen reads them, and where they came
+/// from ([hourlySourceCode]).
+class KnownHourPrices {
+  final String source;
+  final Map<String, List<PriceHour>> days;
+  const KnownHourPrices(this.source, this.days);
+}
+
+/// The hourly prices the plans of a sunny day count with
+/// ([moneyRatesFor]): Today, the messages, the widget and their buttons
+/// set the same ones before they plan (data/hour_prices.dart). Null or
+/// without a day: that day is planned on the sun alone.
+KnownHourPrices? knownHourPrices;
+
 /// Whether [s] plans with [keptPlanAnchors]: on the grid without a
 /// battery the app reckons with (with one, the battery moves the runs
 /// after the plan, [planDays]; off-grid the battery decides).
 bool sticksToAdvice(Settings s) =>
     s.offGrid == null && s.estimateBattery == null;
+
+/// Whether the sun's share of a run counts passing clouds
+/// ([SunPower.clouds]): a roof on the grid without a battery. A battery
+/// bridges a cloud. On a balcony set the plain count was right already
+/// (0.25 shown, 0.25 measured, as [kSkySpread]): its small power is
+/// mostly below the house's own use, where bright spells make up for the
+/// clouds.
+bool countsClouds(Settings s) =>
+    !debugNoClouds &&
+    s.offGrid == null &&
+    !s.plugInSolar &&
+    !s.battery.hasHome &&
+    s.estimateBattery == null;
+
+/// Tests only: count each hour of the forecast as even sun.
+@visibleForTesting
+bool debugNoClouds = false;
 
 PlanAnchor? _keptFor(Settings s, DateTime day,
         Map<String, PlanAnchor>? keep) =>
@@ -251,6 +314,148 @@ Duration? earlyWashNotBefore(Settings s) =>
         ? null
         : Duration(hours: s.notifyHour, minutes: s.notifyMinute + 15);
 
+/// [plan] with the room its runs have together ([DayPlan.powerRoom]): the
+/// own power limit less the house, plus the least own sun of the stretch,
+/// as the car's room ([carRoomFor]); with only a capacity tariff what the
+/// heaviest run alone takes from the grid. [plan] itself without either.
+DayPlan _withPowerRoom(Settings s, DayPlan plan, DateTime day,
+    List<WeatherStep> steps, List<double> acKw) {
+  if (plan.runs.length < 2 || s.offGrid != null) return plan;
+  final limit = ownPowerLimitEnabled ? s.powerLimitKw : null;
+  if (limit == null && !s.hasPeakCharge) return plan;
+  final room = limit == null
+      ? plan.runs.fold(0.0, (m, r) => max(m, r.appliance.peakKw))
+      : limit -
+          baseLoadKw(someoneHome: s.homeOn(day), heatingKw: plan.heatingKw);
+  final sun = ownSunKwAt(plan, steps, acKw);
+  return plan.withPowerRoom(PowerRoom(
+      (from, to) => room + leastSunKw(sun, from, to),
+      hard: limit != null));
+}
+
+/// The first moment of [day] a start chosen on the price may take: people
+/// are up and the morning message has named it ([earlyWashNotBefore]).
+DateTime _firstStartOf(Settings s, DateTime day) {
+  final awake = placeDateUtc(day.year, day.month, day.day, kAwakeFromHour);
+  final told = earlyWashNotBefore(s);
+  if (told == null) return awake;
+  final at =
+      placeDateUtc(day.year, day.month, day.day, 0, told.inMinutes);
+  return at.isAfter(awake) ? at : awake;
+}
+
+/// What a kWh costs and brings at each moment of [day], for the choice of
+/// the starts on a sunny day ([withCheapestStarts]). Null where the money
+/// does not depend on the moment or is not known: no panels, off-grid, net
+/// metering, a feed-in worth more than the price, a home battery, or fixed
+/// hours without their prices or without a feed-in price. Hourly prices:
+/// [_hourlyRates].
+MoneyRates? moneyRatesFor(Settings s, DateTime day) {
+  if (!s.hasPanels ||
+      s.offGrid != null ||
+      s.timingQuiet ||
+      s.planOnPriceOnly ||
+      s.battery != BatteryKind.none) {
+    return null;
+  }
+  final limit = planExportLimitKw(s);
+  final t = s.tariffSchedule;
+  if (_hourlyRates(s, day, limit) case final hourly?) return hourly;
+  if (t == null) {
+    // One price, or hourly prices the plan does not know: any own sun is worth the same, so the most own sun wins.
+    return MoneyRates(
+        priceAt: (_) => 1,
+        feedInAt: (_) => 0,
+        exportLimitKw: limit,
+        nightPlan: false,
+        varies: false);
+  }
+  if (t.grid != null) return null;
+  final own = s.ownTariffOn(day);
+  final export = own == null ||
+          own.netMetering ||
+          own.currency != s.currency ||
+          own.export == null
+      ? null
+      : own.export! -
+          (asksExportCost(s.country) ? own.exportCost ?? 0 : 0);
+  if (export == null) return null;
+  for (final h in tariffQuarters(t, day)) {
+    if (t.priceAt(placeFields(h.startUtc)) == null) return null;
+  }
+  return MoneyRates(
+      priceAt: (u) => t.priceAt(placeFields(u)) ?? 0,
+      feedInAt: (_) => export,
+      exportLimitKw: limit);
+}
+
+/// [moneyRatesFor] on hourly prices: the exchange price of the hour, moved
+/// to what a kWh costs this home. The exchange says what the hours differ,
+/// not what comes on top, so the price is set by what a kWh from the grid
+/// costs more than one fed in ([Settings.ownUseGapOn]) at the day's middle
+/// price. Paid per hour for what goes back: the feed-in moves along. Of a
+/// country's range the high end counts: the own sun then weighs as much as
+/// it can. Over a year homes lower in the range still paid less than with
+/// the plan on the sun alone.
+///
+/// Null, so on the sun alone: no prices for (all of) this day's waking
+/// hours, a day whose hours cost about the same ([priceDayFlat]), our own
+/// estimate, or no gap known.
+MoneyRates? _hourlyRates(Settings s, DateTime day, double? exportLimitKw) {
+  final known = knownHourPrices;
+  if (!s.dynamicContract ||
+      known == null ||
+      known.source != hourlySourceCode(s)) {
+    return null;
+  }
+  final hours = known.days[isoDay(day)] ?? const <PriceHour>[];
+  if (hours.isEmpty || hours.any((h) => h.est != null)) return null;
+  final gap = s.ownUseGapOn(day);
+  if (gap == null) return null;
+  // In the home's own money only (the app knows no exchange rates).
+  if (priceZoneFor(s)?.currency != s.currency) return null;
+  final night = known.days[
+          isoDay(DateTime(day.year, day.month, day.day + 1))] ??
+      const <PriceHour>[];
+  final all = [
+    ...hours,
+    if (night.isNotEmpty && night.first.startUtc == hours.last.endUtc) ...night
+  ];
+  // Every hour from waking to midnight, without a gap.
+  final awake = placeDateUtc(day.year, day.month, day.day, kAwakeFromHour);
+  final midnight = placeDateUtc(day.year, day.month, day.day + 1);
+  if (hours.first.startUtc.isAfter(awake) ||
+      hours.last.endUtc.isBefore(midnight)) {
+    return null;
+  }
+  for (var i = 1; i < all.length; i++) {
+    if (all[i].startUtc != all[i - 1].endUtc) return null;
+  }
+  if (priceDayFlat(hours,
+      nextHours: night, day: day, nextDaytime: s.planIntoNextDay(day))) {
+    return null;
+  }
+  PriceHour at(DateTime u) {
+    if (u.isBefore(all.first.startUtc)) return all.first;
+    for (final h in all) {
+      if (u.isBefore(h.endUtc)) return h;
+    }
+    return all.last;
+  }
+
+  final sorted = [for (final h in hours) h.cost]..sort();
+  final middle = sorted[sorted.length ~/ 2];
+  double over(DateTime u) => (at(u).cost - middle) / 1000;
+  final hourlyFeed = s.exportHourlyHere;
+  final now = utcNow();
+  return MoneyRates(
+      priceAt: (u) => gap.high + over(u),
+      feedInAt: (u) => hourlyFeed ? over(u) : 0,
+      exportLimitKw: exportLimitKw,
+      untilUtc: all.last.endUtc,
+      nowUtc: sameDate(day, placeFields(now)) ? now : null);
+}
+
 DayInputs _planDay(
   Settings s,
   Map<DateTime, List<WeatherStep>> byDay,
@@ -272,13 +477,14 @@ DayInputs _planDay(
   final ac = s.snowOn(day)
       ? List<double>.filled(steps.length, 0)
       : acPowerSeries(pv, steps, s.lat, s.lon);
-  final plan = buildDayPlan(
+  final planned = buildDayPlan(
       steps: steps,
       acKw: ac,
       appliances: appliances,
       // r4-m1 (review 4, #34): the day's entry of the week schedule.
       someoneHome: s.homeOn(day),
       anchorEndUtc: s.anchorEndUtcFor(day),
+      timersSetUtc: s.offGrid == null ? s.timersSetUtcFor(day) : null,
       capacityKw: pv.ratedAcKw,
       // Core batch (P008-0): the label against what this geometry can
       // give today on a clear sky.
@@ -287,6 +493,7 @@ DayInputs _planDay(
           clearSkyPeakKw(pv.withCalibration(1.0), steps, s.lat, s.lon),
       sunShare: sunShareOfDay(steps, s.lat, s.lon),
       honest: honestSunPlan(s),
+      clouds: countsClouds(s),
       shareCaps: context.sunShares,
       afterSun: s.offGrid == null,
       // R3-C (review 6, §8.6): the heat pump by this day's expected
@@ -313,6 +520,19 @@ DayInputs _planDay(
       // Ronde 6, groep AC (V13): what the app advised before for this day.
       keep: keep,
     );
+  final rates = moneyRatesFor(s, day);
+  final cheap = rates == null
+      ? planned
+      : withCheapestStarts(planned,
+          steps: steps,
+          acKw: ac,
+          appliances: appliances,
+          someoneHome: s.homeOn(day),
+          rates: rates,
+          earliestUtc: _firstStartOf(s, day),
+          shareCaps: context.sunShares,
+          keep: stickyPlanEnabled ? keep : null);
+  final plan = _withPowerRoom(s, cheap, day, steps, ac);
   return DayInputs(
     day: day,
     steps: steps,
@@ -390,7 +610,16 @@ List<DayInputs> _planDays(Settings s, Map<DateTime, List<WeatherStep>> byDay,
     inputs.add(BudgetInput(d.day, d.steps, d.acKw, away: s.awayOn(d.day)));
   }
   final r = planOffGrid(og, inputs, [for (final d in days) d.plan],
-      nowUtc: utcNow(), kwhOf: (a) => offGridRunKwh(a, ctx));
+      nowUtc: utcNow(),
+      kwhOf: (a) => offGridRunKwh(a, ctx),
+      replan: (i, without) => _planDay(s, byDay, days[i].day,
+              system: system,
+              appliances: [
+                for (final a in appliances)
+                  if (!without.contains(a.id)) a
+              ],
+              context: ctx)
+          .plan);
   return [
     for (final (i, d) in days.indexed) d._with(r.plans[i], r.outlook),
   ];
@@ -420,13 +649,120 @@ List<BusySpan> carBusyFor(Settings s, DayPlan plan, DateTime day,
   final base =
       baseLoadKw(someoneHome: s.homeOn(day), heatingKw: plan.heatingKw);
   // Group Q (round 4): the block the boiler card shows on [day].
-  final block = s.boilerClockOn(day, plan.heatingKw);
+  final block = s.boilerClockShown;
   return carBusy(plan,
       boiler: block,
       boilerKw: block == null ? 0 : s.boilerProfileNow.kw,
       day: day,
       overKw: oneHousePlanEnabled ? null : limit! - carKw - base,
       sunKw: oneHousePlanEnabled ? null : ownSunKwAt(plan, steps, acKw));
+}
+
+/// A-14 (kOwnPowerLimit): what the own power limit leaves the car on [day]
+/// beside [plan]'s runs and the boiler's block ([carRoom]); for the second
+/// car also beside the first in its window ([first]). Empty with the
+/// one-house plan ([carBusyFor] rules then).
+///
+/// Where the highest peak costs money and the car may take a part from the
+/// grid ([Settings.evPartGridOn]): beside a heavy load the house takes no
+/// more from the grid than it does on a night with the car alone
+/// ([_peakKwWithCar]): on top of another load it would set a higher peak.
+List<CarRoom> carRoomFor(Settings s, DayPlan plan, DateTime day,
+    {List<WeatherStep> steps = const [],
+    List<double> acKw = const [],
+    FlexAdvice? first}) {
+  final base =
+      baseLoadKw(someoneHome: s.homeOn(day), heatingKw: plan.heatingKw);
+  final own = s.powerLimitKw;
+  final peak = s.hasPeakCharge && s.evPartGridOn(day)
+      ? _peakKwWithCar(s, base)
+      : null;
+  final limit = own == null || peak == null ? own ?? peak : min(own, peak);
+  if (oneHousePlanEnabled || !ownPowerLimitEnabled || limit == null) {
+    return const [];
+  }
+  final block = s.boilerClockShown;
+  return carRoom(plan,
+      limitKw: limit,
+      baseKw: base,
+      boiler: block == null || block.hours <= 0
+          ? null
+          : (
+              fromUtc:
+                  placeDateUtc(day.year, day.month, day.day, block.fromHour),
+              toUtc: placeDateUtc(day.year, day.month, day.day, block.toHour)
+            ),
+      boilerKw: block == null ? 0 : s.boilerProfileNow.kw,
+      other:
+          first == null ? null : (fromUtc: first.fromUtc, toUtc: first.toUtc),
+      otherKw: first?.amps == null
+          ? 0
+          : evChargeKw(s.evLoadPhases, first!.amps!,
+              cc: s.placeCc, maxAmps: first.maxAmps),
+      steps: steps,
+      acKw: acKw);
+}
+
+/// What a home with a car takes from the grid at least where the highest
+/// peak counts ([carRoomFor]): the house ([baseKw]) with the car alone at
+/// its lowest current, or at the power that puts the usual charge in it in
+/// a night of [_kNightHours] hours; never below [kPeakHomeKw].
+double _peakKwWithCar(Settings s, double baseKw) {
+  if (s.evLoadPhases <= 0) return kPeakHomeKw;
+  final least =
+      evChargeKw(s.evLoadPhases, s.evMinAmpsUsed, cc: s.placeCc, maxAmps: s.evLoadAmps);
+  return max(kPeakHomeKw,
+      baseKw + max(least, (s.evNeedKwh ?? 0) / _kNightHours));
+}
+
+const _kNightHours = 8;
+
+/// The peak a home has anyway where it counts, kW: in Flanders everyone pays for a peak of 2.5 kW
+/// at least ("Die bijdrage komt overeen met een piek van 2,5 kW",
+/// https://www.vlaamsenutsregulator.be/elektriciteit-en-aardgas/nettarieven/capaciteitstarief,
+/// opened 26 Dec 2026). Elsewhere an own choice: about one heating machine.
+const kPeakHomeKw = 2.5;
+
+/// From when the car can charge at home on [day]: from [nowUtc] on, and on
+/// a day everyone is out not before the homecoming hour of the week
+/// schedule ([Settings.homecomingOn]).
+DateTime? carHomeFromUtc(Settings s, DateTime day, DateTime? nowUtc) {
+  final back = s.anchorEndUtcFor(day);
+  if (back == null) return nowUtc;
+  return nowUtc == null || back.isAfter(nowUtc) ? back : nowUtc;
+}
+
+/// The waiting of the one-house plan ([kOneHousePlan]); with only an own
+/// power limit [carRoomFor] says what fits.
+List<BusySpan> carWaitFor(Settings s, DayPlan plan, DateTime day) =>
+    oneHousePlanEnabled ? carBusyFor(s, plan, day) : const [];
+
+/// The runs on the price ([runs]) the car should not charge beside on [day]:
+/// all of them, unless the own power limit ([Settings.powerLimitKw]) says
+/// that the car at its highest current, the house and the heaviest of them
+/// fit together. With a capacity tariff every peak counts, so then always
+/// all of them.
+List<CheapRun> runsBesideCar(
+    Settings s, List<CheapRun> runs, DateTime day) {
+  final limit = s.powerLimitKw;
+  if (!ownPowerLimitEnabled ||
+      limit == null ||
+      s.hasPeakCharge ||
+      runs.isEmpty ||
+      s.evLoadPhases <= 0) {
+    return runs;
+  }
+  final ids = {for (final r in runs) ...r.applianceIds};
+  final heaviest = s
+      .toAppliances()
+      .where((a) => ids.contains(a.id))
+      .fold(0.0, (m, a) => max(m, a.peakKw));
+  final all = evChargeKw(s.evLoadPhases, s.evLoadAmps, cc: s.placeCc) +
+      heaviest +
+      baseLoadKw(
+          someoneHome: s.homeOn(day),
+          heatingKw: s.planContext().heatingLoadKw);
+  return all <= limit ? const [] : runs;
 }
 
 /// R3-B (review 6, §1.38): the long loads of one day that take the same
@@ -445,12 +781,16 @@ List<BatteryLoad> flexLoadsOn({
   int evMinAmps = kEvMinAmps,
   int ev2Phases = 0,
   int ev2MaxAmps = 16,
+  double evSunShare = 1,
+  double ev2SunShare = 1,
+  double? evNeedKwh,
   String? cc,
   BoilerClock? clock,
   BoilerProfile? boiler,
   DateTime? nowUtc,
   bool boilerAtNight = false,
   List<BusySpan> carBusy = const [],
+  List<CarRoom> Function(FlexAdvice? first)? roomOf,
 }) {
   final out = <BatteryLoad>[];
   if (steps.isEmpty || acKw.length != steps.length) return out;
@@ -470,9 +810,12 @@ List<BatteryLoad> flexLoadsOn({
         maxAmps: evMaxAmps,
         nowUtc: nowUtc,
         busy: carBusy,
+        room: roomOf?.call(null) ?? const [],
         // Review (Dec 2026): the car's own lowest current and the town's
         // country, as Today's card, so the window and kW agree.
         minAmps: evMinAmps,
+        sunShare: evSunShare,
+        needKwh: evNeedKwh,
         cc: cc);
     if (ev != null) {
       out.add(BatteryLoad(
@@ -492,8 +835,10 @@ List<BatteryLoad> flexLoadsOn({
             firstPhases: evPhases,
             phases: ev2Phases,
             maxAmps: ev2MaxAmps,
+            sunShare: ev2SunShare,
             nowUtc: nowUtc,
             busy: carBusy,
+            room: roomOf?.call(ev) ?? const [],
             cc: cc);
     if (ev2 != null) {
       out.add(BatteryLoad(
@@ -567,16 +912,9 @@ List<DayInputs> _withHomeBattery(Settings s, Battery b,
   final profile = s.boilerProfileNow;
   // The block the boiler card shows (it keeps an earlier setting while
   // that still gives 95%), and none where the card shows no sun block.
-  // Group Q (round 4): per day, as the card shows it on that day's tab
-  // ([Settings.boilerClockOn]); the month's block on other days.
-  final monthClock = s.boilerClockNow(today, ctx.heatingLoadKw);
-  final todayInputs = days.where((d) => sameDate(d.day, today)).firstOrNull;
-  final todayClock = todayInputs == null
-      ? monthClock
-      : s.boilerClockOn(today, todayInputs.plan.heatingKw);
+  final clock = s.boilerClockShown;
   final inPlan = s.boilerInPlan;
   List<BatteryLoad> loadsOf(BatteryDayInput d) {
-    final clock = sameDate(d.day, today) ? todayClock : monthClock;
     return flexLoadsOn(
         steps: d.steps,
         acKw: d.acKw,
@@ -593,13 +931,19 @@ List<DayInputs> _withHomeBattery(Settings s, Battery b,
         ev2Phases:
             s.car2HomeOn(d.day) && !s.awayOn(d.day) ? s.ev2LoadPhases : 0,
         ev2MaxAmps: s.ev2MaxAmps,
+        evSunShare: s.evSunShareOn(d.day),
+        ev2SunShare: s.evSunShareOn(d.day, second: true),
+        evNeedKwh: s.evWindowKwhOn(d.day),
         cc: s.placeCc,
         clock: clock,
         // a25fix3 (battery-4): heated at night when there is no block.
         boiler: inPlan == BoilerKind.none ? null : profile,
         boilerAtNight: clock == null && inPlan != BoilerKind.none,
-        nowUtc: sameDate(d.day, today) ? nowUtc : null,
-        carBusy: carBusyFor(s, d.plan, d.day, steps: d.steps, acKw: d.acKw),
+        nowUtc: carHomeFromUtc(
+            s, d.day, sameDate(d.day, today) ? nowUtc : null),
+        carBusy: carWaitFor(s, d.plan, d.day),
+        roomOf: (first) => carRoomFor(s, d.plan, d.day,
+            steps: d.steps, acKw: d.acKw, first: first),
       );
   }
   // Ronde 8 (AF19): a fresh live charge of the linked home battery is
@@ -621,7 +965,8 @@ List<DayInputs> _withHomeBattery(Settings s, Battery b,
       // runs from the battery too.
       quiet: s.quietRange,
       // a25fix3 (battery-3): today's runs from the battery from now on.
-      nowUtc: nowUtc);
+      nowUtc: nowUtc,
+      homeFromOf: (d) => s.anchorEndUtcFor(d.day));
   return [
     for (final (i, d) in days.indexed)
       i < est.length && est[i] != null
@@ -655,6 +1000,8 @@ Future<List<DayInputs>> planDaysInBackground(Settings s,
   // The kept advice goes along: the other core has its own copy of
   // [keptPlanAnchors] (empty).
   final keep = keptPlanAnchors;
+  // The hourly prices go along too.
+  final prices = knownHourPrices;
   // Ronde 8 (AF19): the live battery reading goes along too.
   final live = liveHomeBatteryReading();
   try {
@@ -663,6 +1010,7 @@ Future<List<DayInputs>> planDaysInBackground(Settings s,
       // On this core (a test) the hook is put back afterwards.
       final before = liveHomeBatteryReading;
       liveHomeBatteryReading = () => live;
+      knownHourPrices = prices;
       try {
         return withClock(
             Clock.fixed(now),
@@ -722,7 +1070,8 @@ WeekOutlook _weekOutlookOf(
                         batterySaved: _washerGain(s, d.plan),
                         fullAtUtc: d.plan.battery?.fullAtUtc)
                     : null,
-              )),
+              ),
+              d.plan),
       ],
       floorKwh: usefulBlockKwh(s.toPvSystem().ratedAcKw),
     );
@@ -740,13 +1089,20 @@ double Function(DateTime)? _washerGain(Settings s, DayPlan plan) {
 
 /// [d] as a day nobody uses when it lies in the away period: without its
 /// moment, so it is never [DayOutlook.usable].
-DayOutlook _awayAware(Settings s, DayOutlook d) => !s.awayOn(d.day)
-    ? d
+///
+/// A day nobody is home to start what has no timer is marked as such
+/// ([DayOutlook.noStarter]).
+DayOutlook _awayAware(Settings s, DayOutlook d, DayPlan plan) => !s
+        .awayOn(d.day)
+    ? (nobodyToStart(s, plan, d.day, untilUtc: d.toUtc)
+        ? d.withoutStarter()
+        : d)
     : DayOutlook(
         day: d.day,
         index: d.index,
         hasForecast: d.hasForecast,
         verdict: d.verdict,
+        skyVerdict: d.skyVerdict,
         blockKwh: d.blockKwh,
         washKwh: d.washKwh,
         maxTempC: d.maxTempC,

@@ -197,7 +197,7 @@ class SimpleShowAll extends StatelessWidget {
         button: true,
         expanded: false,
         onTap: onPressed,
-        label: [S.planAlleTijden, ?preview].join(', '),
+        label: S.joinNames([S.planAlleTijden, ?preview]),
         excludeSemantics: true,
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.start,

@@ -30,7 +30,7 @@ import java.util.concurrent.TimeUnit
  * callback yet: then the worker ends without doing anything.
  *
  * After a restart (BOOT_COMPLETED) or an app update (MY_PACKAGE_REPLACED)
- * the alarms are gone: only the widget's next switch and the shortcuts are
+ * the alarms are gone: the widget, its next switch and the shortcuts are
  * set again first. The notification plugin's own boot receiver shows a
  * message whose time passed while the phone was off at once, and its
  * timeout counts from that moment, so a message with a window that is
@@ -42,12 +42,12 @@ import java.util.concurrent.TimeUnit
 class ClockChangeReceiver : BroadcastReceiver() {
     override fun onReceive(context: Context, intent: Intent) {
         if (intent.action in RESTORE_ACTIONS) {
+            // The whole widget, not only its next switch: Android 15 also
+            // cancels every PendingIntent of a stopped app and sends
+            // BOOT_COMPLETED once it is opened again; until it was drawn
+            // again, a tap on the widget did nothing.
             try {
-                SunMomentWidgetProvider.scheduleNextSwitch(context)
-            } catch (_: Exception) {
-            }
-            try {
-                ShortcutSync.update(context)
+                SunMomentWidgetProvider.refreshAll(context)
             } catch (_: Exception) {
             }
             enqueueRun(context, RESTORE_DELAY_SECONDS)

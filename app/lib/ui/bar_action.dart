@@ -2,6 +2,9 @@ import 'dart:math';
 
 import 'package:flutter/material.dart';
 
+import 'announce.dart' show keepBar;
+import 'app_icon.dart';
+
 /// GROUP-AP (round 7): the button on a bar ("Ongedaan maken"), as
 /// [SnackBarAction], but its words wrap. Flutter's own lays the button out
 /// in a row of unbounded width: at 200 % text on a 320 dp phone a label
@@ -17,6 +20,9 @@ class BarAction extends SnackBarAction {
 
 class _BarActionState extends State<SnackBarAction> {
   bool _pressed = false;
+
+  /// As the bar was made: whether it stays until closed.
+  late final bool _kept = keepBar(context);
 
   void _press() {
     if (_pressed) return;
@@ -42,17 +48,38 @@ class _BarActionState extends State<SnackBarAction> {
     // The bar's width less its margins: 16 on each side of the floating
     // bar, 16 before its text and 8 on each side of the button.
     final room = max(48.0, MediaQuery.sizeOf(context).width - 64);
+    final button = TextButton(
+      style: TextButton.styleFrom(
+        foregroundColor: color,
+        overlayColor: color,
+        disabledForegroundColor: off,
+      ),
+      onPressed: _pressed ? null : _press,
+      child: Text(widget.label, textAlign: TextAlign.center),
+    );
     return ConstrainedBox(
       constraints: BoxConstraints(maxWidth: room),
-      child: TextButton(
-        style: TextButton.styleFrom(
-          foregroundColor: color,
-          overlayColor: color,
-          disabledForegroundColor: off,
-        ),
-        onPressed: _pressed ? null : _press,
-        child: Text(widget.label, textAlign: TextAlign.center),
-      ),
+      // A bar that stays until it is closed ([keepBar]) can be closed
+      // without a swipe and without undoing anything.
+      child: !_kept
+          ? button
+          : Wrap(
+              alignment: WrapAlignment.end,
+              crossAxisAlignment: WrapCrossAlignment.center,
+              children: [
+                button,
+                IconButton(
+                  key: const ValueKey('balk_dicht'),
+                  icon: const AppIcon(Icons.close),
+                  color: bar.closeIconColor ?? scheme.onInverseSurface,
+                  tooltip:
+                      MaterialLocalizations.of(context).closeButtonTooltip,
+                  onPressed: () => ScaffoldMessenger.of(context)
+                      .hideCurrentSnackBar(
+                          reason: SnackBarClosedReason.dismiss),
+                ),
+              ],
+            ),
     );
   }
 }

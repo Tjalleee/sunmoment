@@ -172,6 +172,20 @@ class NudgeLog {
         raw.removeWhere((e) => e.split('|').first == key);
       }));
 
+  /// The message planned at [wall] never showed (the phone was off until
+  /// it was over): its day is free again.
+  static Future<void> missed(DateTime wall) async {
+    for (final e in await _at.load()) {
+      final p = e.split('|');
+      final day = DateTime.tryParse(p.first);
+      if (p.length != 2 || day == null) continue;
+      final at = DateTime.tryParse(p.last);
+      if (at == null || !at.isAtSameMomentAs(wall)) continue;
+      await clearPlanned(day);
+      await mark(day, nudged: false);
+    }
+  }
+
   /// Counts a message about [day] for the weekly budget ([nudged] true),
   /// or takes it out again (false: it was cancelled before it came).
   /// Days further than two weeks from [day] are dropped at the same time.
@@ -362,6 +376,38 @@ typedef AheadEntry = ({String day, String kind, DateTime atUtc, String? steady})
 
 const aheadMorning = 'm', aheadEvening = 'e', aheadStart = 's';
 
+/// "Nu goedkoop" set ahead: as the regular one it counts for no rhythm and
+/// not as an untapped message.
+const aheadCheapNow = 'c';
+
+/// Set while the phone does not let SunMoment show messages, so the first
+/// start after that plans at once (scheduler.dart, replanFromApp): iOS
+/// refuses to hold any message while they are not allowed.
+const messagesBlockedKey = 'messages_blocked_v1';
+
+/// Keeps or clears [messagesBlockedKey]. Never throws.
+Future<void> noteMessagesBlocked(bool blocked) async {
+  try {
+    final prefs = SharedPreferencesAsync();
+    if (blocked) {
+      await prefs.setBool(messagesBlockedKey, true);
+    } else {
+      await prefs.remove(messagesBlockedKey);
+    }
+  } catch (_) {
+    // Not kept: planned again at the next regular run.
+  }
+}
+
+/// Whether the messages were blocked when they were last planned.
+Future<bool> messagesWereBlocked() async {
+  try {
+    return await SharedPreferencesAsync().getBool(messagesBlockedKey) ?? false;
+  } catch (_) {
+    return false;
+  }
+}
+
 /// a25fix4 (background-1, background-3): the record of every message set
 /// ahead ([aheadKey]). Before, only the start messages set ahead were on
 /// record (ahead.dart, startAheadKey): a morning or evening message set
@@ -460,10 +506,11 @@ class AheadLog {
       if (kept.length != all.length) await _save(kept);
       return;
     }
+    await _dropMissed();
     final stored = await NudgeLog.steadyStreak();
     String? streak;
     for (final e in await load()) {
-      if (e.atUtc.isAfter(nowUtc)) continue;
+      if (e.atUtc.isAfter(nowUtc) || e.kind == aheadCheapNow) continue;
       final day = DateTime.tryParse(e.day);
       if (day == null) continue;
       await NudgeLog.mark(day, nudged: true);
@@ -477,6 +524,37 @@ class AheadLog {
       }
     }
     if (streak != null) await NudgeLog.setSteadyStreak(streak);
+  }
+
+  /// Android: the moments (ms, joined with ",") of messages that were over
+  /// before the phone was on again (BootMessagesReceiver.kt). They never
+  /// showed, so they are no untapped messages and use no rhythm: a week
+  /// with the phone off made the messages go quiet by themselves.
+  static const missedKey = 'missed_messages_v1';
+
+  static Future<void> _dropMissed() async {
+    try {
+      final prefs = await SharedPreferences.getInstance();
+      await prefs.reload();
+      final raw = prefs.getString(missedKey);
+      if (raw == null) return;
+      final missed = {
+        for (final v in raw.split(',')) ?int.tryParse(v),
+      };
+      final all = await load();
+      await _save([
+        for (final e in all)
+          if (!missed.contains(e.atUtc.millisecondsSinceEpoch)) e
+      ]);
+      for (final ms in missed) {
+        final wall =
+            placeTime(DateTime.fromMillisecondsSinceEpoch(ms, isUtc: true));
+        await NudgeLog.missed(wall);
+      }
+      await prefs.remove(missedKey);
+    } catch (_) {
+      // Counted as if they came, as before.
+    }
   }
 
   /// Whether a message set ahead of [kind] went out today by [nowLocal]
@@ -495,6 +573,12 @@ class AheadLog {
     }
     return false;
   }
+
+  /// The message set ahead for [day] ('yyyy-mm-dd') was taken away.
+  static Future<void> drop(String day) async => _save([
+        for (final e in await load())
+          if (e.day != day) e
+      ]);
 
   /// Whether a morning message set ahead ever went out by [nowUtc].
   static Future<bool> morningEverCame(DateTime nowUtc) async {

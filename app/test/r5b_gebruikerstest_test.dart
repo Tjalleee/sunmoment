@@ -407,8 +407,6 @@ void main() {
     await t.tap(find.byKey(const ValueKey('faq_zoek_wis')));
     await t.pump();
     expect(find.text(first), findsOneWidget);
-    expect(faqMatches('Wat doet de app?', 'app  WAT'), isTrue);
-    expect(faqMatches('Wat doet de app?', 'app hond'), isFalse);
   });
 
   testWidgets('French reads its own list, without the English note (A-43 T5)',

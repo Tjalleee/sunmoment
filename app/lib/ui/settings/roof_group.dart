@@ -8,6 +8,7 @@ import 'dart:async';
 import 'package:flutter/foundation.dart' show listEquals;
 import 'package:flutter/material.dart';
 
+import 'car_boiler_group.dart' show boilerAsked;
 import '../../config.dart'
     show
         batteryGridAdviceEnabled,
@@ -26,7 +27,9 @@ import '../../data/countries.dart' show Country;
 import '../../data/day_prices.dart';
 import '../../data/settings.dart';
 import '../../l10n/strings.dart';
+import '../calm_column.dart';
 import '../setup_fields.dart';
+import '../faq_screen.dart' show PanelsUnknownLink;
 import '../onboarding.dart' show kMaxStartKwp, kMinStartKwp, panelsForKwp;
 import '../plug_in_rules_link.dart';
 import '../detail_number_field.dart';
@@ -295,6 +298,7 @@ class RoofGroup extends SettingsGroup {
                     save();
                   },
                 ),
+                PanelsUnknownLink(country: s.country),
                 settingsGap,
                 RoofTypeChips(
                   tiltDeg: s.tiltDeg,
@@ -793,6 +797,7 @@ class RoofGroup extends SettingsGroup {
           if (!await confirmPlanChange(context)) return;
           if (!mounted) return;
           final guessed = s.guessedPanels;
+          final asks = {...s.openAsks};
           setState(() {
             applyPanelAnswer(s, a);
             if (!hadPanels) _panelsStillAGuess(s);
@@ -810,6 +815,7 @@ class RoofGroup extends SettingsGroup {
             s.guessedPanels = guessed;
             s.offGrid = offGrid;
             s.dynamicContract = dynamicContract;
+            s.openAsks = asks;
           });
         },
       );
@@ -887,6 +893,7 @@ void _panelsStillAGuess(Settings s) {
 /// as the contract says (the contract itself is kept meanwhile).
 void applyPanelAnswer(Settings s, PanelAnswer a) {
   final wasOffGrid = s.offGrid != null;
+  final askedBoiler = boilerAsked(s);
   s.hasPanels = a != PanelAnswer.no;
   s.offGrid = a == PanelAnswer.offGrid ? (s.offGrid ?? const OffGrid()) : null;
   if (s.offGrid != null) {
@@ -894,6 +901,12 @@ void applyPanelAnswer(Settings s, PanelAnswer a) {
   } else if (wasOffGrid) {
     s.dynamicContract =
         s.contract?.kind == ContractKind.dynamic && offersDynamicPrices(s);
+  }
+  // The first panels: the car and the boiler can now run on the sun. A
+  // question about them closed before was not about that (and the boiler
+  // was not in it), so Today asks it again.
+  if (!wasOffGrid && s.offGrid == null && !askedBoiler && boilerAsked(s)) {
+    s.migrateBigUsersAsk();
   }
 }
 
@@ -934,8 +947,8 @@ class _HomeBatteryFields extends StatelessWidget {
         padding: const EdgeInsets.only(top: 8),
         child: Text(t, style: theme.textTheme.labelMedium));
     final level = s.homeBatteryLevelAt(utcNow());
-    return Column(
-      crossAxisAlignment: CrossAxisAlignment.start,
+    return CalmColumn(
+      stretch: false,
       children: [
         QuestionWithInfo(
           key: const ValueKey('thuisbatterij_vraag'),
@@ -1231,8 +1244,8 @@ class _PlugBatteryFields extends StatelessWidget {
     // Steps of 0.5 kWh and 0.1 kW, kept on the grid against float drift
     // ([per] steps per unit: 2 or 10).
     double round(double v, int per) => (v * per).round() / per;
-    return Column(
-      crossAxisAlignment: CrossAxisAlignment.start,
+    return CalmColumn(
+      stretch: false,
       children: [
         QuestionWithInfo(
           key: const ValueKey('stekkerbatterij_vraag'),

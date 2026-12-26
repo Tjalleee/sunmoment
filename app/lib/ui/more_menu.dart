@@ -16,19 +16,21 @@ import '../l10n/strings.dart';
 import 'content_width.dart';
 import 'setup_fields.dart' show TariffFields, tariffFromFields;
 import 'whole_words.dart';
-import 'why_text.dart' show perKwhText;
-import 'today/tariff_day.dart' show TipCard, hasEco4060, sourceForReader;
+import 'why_text.dart' show perKwhText, typedPerKwh;
+import 'today/tariff_day.dart' show TipCard, hasEco4060, loadTipState, sourceForReader;
 import 'app_icon.dart';
 import 'menu_node.dart';
 import 'modal_motion.dart';
 import 'save_or_say.dart';
 
-/// The tips that fit the appliances of [s] (core/tips.dart).
-List<Tip> tipsFor(Settings s) => [
+/// The tips that fit the appliances of [s] (core/tips.dart), without the
+/// ones in [never] ("Niet voor mij").
+List<Tip> tipsFor(Settings s, {Set<TipId> never = const {}}) => [
       for (final t in allTips(
           dryerKwh: s.planContext().runKwh(Appliance.dryer.id),
-          eco4060: hasEco4060(s)))
-        if (s.applianceIds.contains(t.appliance)) t,
+          eco4060: hasEco4060(s),
+          heatPumpDryer: s.hasHeatPumpDryer))
+        if (s.applianceIds.contains(t.appliance) && !never.contains(t.id)) t,
     ];
 
 /// "Meer" in Today's bar: a word, not an icon (review 6, §3.16). Opens a
@@ -141,7 +143,7 @@ class MoreButton extends StatelessWidget {
 /// "Tips" under "Meer": today's tip as the card it was on Today ("Doe
 /// ik" counts it), then every tip for the appliances chosen, with its
 /// source.
-class TipsScreen extends StatelessWidget {
+class TipsScreen extends StatefulWidget {
   final Settings settings;
 
   /// A sunny day: the line instead of the dryer may be today's tip.
@@ -149,9 +151,28 @@ class TipsScreen extends StatelessWidget {
   const TipsScreen({super.key, required this.settings, this.sunny = false});
 
   @override
+  State<TipsScreen> createState() => _TipsScreenState();
+}
+
+class _TipsScreenState extends State<TipsScreen> {
+  Set<TipId> _never = const {};
+
+  @override
+  void initState() {
+    super.initState();
+    _read();
+  }
+
+  Future<void> _read() async {
+    final st = await loadTipState();
+    if (mounted) setState(() => _never = st.never);
+  }
+
+  @override
   Widget build(BuildContext context) {
     final theme = Theme.of(context);
     final muted = theme.colorScheme.onSurfaceVariant;
+    final settings = widget.settings;
     return Scaffold(
       appBar: ContentAppBar(AppBar(title: appBarTitle(S.tipsTitel))),
       body: ContentWidth(
@@ -159,8 +180,11 @@ class TipsScreen extends StatelessWidget {
           padding: EdgeInsets.fromLTRB(
               16, 12, 16, 16 + MediaQuery.viewPaddingOf(context).bottom),
           children: [
-            TipCard(settings: settings, sunny: sunny),
-            for (final t in tipsFor(settings))
+            TipCard(
+                settings: settings,
+                sunny: widget.sunny,
+                onNeverChanged: _read),
+            for (final t in tipsFor(settings, never: _never))
               Padding(
                 key: ValueKey('tip_${t.id.name}'),
                 // Spacing standard (21 Nov 2026): 12 between the tips, and
@@ -169,7 +193,13 @@ class TipsScreen extends StatelessWidget {
                 child: Column(
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
-                    WholeWords(child: Text(S.tipTekst(t.id), style: theme.textTheme.bodyLarge)),
+                    WholeWords(child: Text(
+                        // The list is for every day: not "Vandaag is het
+                        // zonnig" on a grey one.
+                        t.id == TipId.lineDry
+                            ? S.tipLijnLijst
+                            : S.tipTekst(t.id),
+                        style: theme.textTheme.bodyLarge)),
                     if (t.source.isNotEmpty)
                       Text(S.bron(sourceForReader(t.source, settings.country)),
                           style: theme.textTheme.bodySmall
@@ -316,9 +346,9 @@ class _OwnPowerScreenState extends State<OwnPowerScreen> {
     if (g == null || g.currency != _cur) return null;
     if (g.whileNetting != null && g.fromYear == null) return null;
     return S.somEigenTariefKosten(
-        perKwhText(_cur, s.otherwiseBandPrice ?? own.price!),
-        perKwhText(_cur, own.export!),
-        perKwhText(_cur, cost),
+        typedPerKwh(_cur, s.otherwiseBandPrice ?? own.price!),
+        typedPerKwh(_cur, own.export!),
+        typedPerKwh(_cur, cost),
         perKwhText(_cur, g.low));
   }
 

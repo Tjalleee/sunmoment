@@ -96,8 +96,17 @@ List<RuleEntry> rulesFor(List<String> places, TariffPlace place,
     void Function()? onStale}) {
   final day = ruleDay(now);
   final out = <RuleEntry>[];
+  // A fact of the state or region replaces the country's fact of the same
+  // kind (Northern Ireland has its own complaints body and grid company).
+  bool replaced(FactRule f) => factRules.any((o) =>
+      o.kind == f.kind &&
+      places.contains(o.where) &&
+      places.indexOf(o.where) < places.indexOf(f.where) &&
+      o.meta.inForce(day) &&
+      !o.meta.stale(day));
   void add<T extends PlaceRule>(RuleKind kind, List<T> rules) {
     for (final r in rules) {
+      if (r is FactRule && places.contains(r.where) && replaced(r)) continue;
       // Cluster kappa (29 November 2026): a rule of some towns only.
       if (!places.contains(r.where) ||
           !r.holdsIn(_town(place), adm: place.adm)) {
@@ -195,7 +204,7 @@ List<RuleEntry> rulesFor(List<String> places, TariffPlace place,
     if (t.id != tariffId ||
         (t.where.isNotEmpty &&
             t.whereFor(place.iso, place.adm, place.region, place.placeName,
-                    area: place.area) ==
+                    area: place.area, gridAreas: place.gridAreas) ==
                 null) ||
         !t.meta.shown(day)) {
       continue;
@@ -250,6 +259,16 @@ String _kindText(RuleEntry e) => switch (e.kind) {
           FactKind.feedInNeedsContract => S.regelFeitContractTitel,
           FactKind.sellUpToHalf => S.regelFeitHelftTitel,
           FactKind.taxCreditLeft => S.regelFeitKortingOverTitel,
+          FactKind.oldSchemeDate => S.regelFeitOudeDatumTitel,
+          FactKind.registerAfter => S.regelFeitMeldNaTitel,
+          FactKind.registerBefore => S.regelFeitMeldVoorTitel,
+          FactKind.noVatHome => S.regelFeitNulBtwTitel,
+          FactKind.smallSolarTaxFree => S.regelFeitKleinBelastingvrijTitel,
+          FactKind.feedInTwentyYears => S.regelFeitTwintigJaarTitel,
+          FactKind.feedInMarketHour => S.regelFeitUurMarktTitel,
+          FactKind.remoteTurnDown => S.regelFeitOpAfstandTitel,
+          FactKind.powerCutSocket => S.regelFeitStopcontactTitel,
+          FactKind.panelSupport => S.regelFeitSteunTitel,
         },
       RuleKind.legacy => S.regelOudeRegeling,
       // Fixer 62 (finding 156): Luxembourg's reference power is no charge
@@ -287,7 +306,7 @@ List<String> ruleLines(RuleEntry e) {
         switch (r.kind) {
           SchemeKind.nationalNetting => S.regelSalderenUitleg,
           SchemeKind.everyoneNets =>
-            '${S.regelIedereenSaldeert} ${S.tariefSaldeert}',
+            '${S.regelIedereenSaldeert}${S.zinTussen}${S.tariefSaldeert}',
           SchemeKind.exportPaysMore => S.terugleverenLoontMeer,
           SchemeKind.monthlyBlocks => S.maandBlokken,
           SchemeKind.exportEarnsNothing => S.terugleverenLevertNiets,
@@ -327,6 +346,16 @@ List<String> ruleLines(RuleEntry e) {
           FactKind.feedInNeedsContract => S.regelFeitContract,
           FactKind.sellUpToHalf => S.regelFeitHelft,
           FactKind.taxCreditLeft => S.regelFeitKortingOver,
+          FactKind.oldSchemeDate => S.regelFeitOudeDatum,
+          FactKind.registerAfter => S.regelFeitMeldNa(r.name!),
+          FactKind.registerBefore => S.regelFeitMeldVoor(r.name!),
+          FactKind.noVatHome => S.regelFeitNulBtw,
+          FactKind.smallSolarTaxFree => S.regelFeitKleinBelastingvrij,
+          FactKind.feedInTwentyYears => S.regelFeitTwintigJaar,
+          FactKind.feedInMarketHour => S.regelFeitUurMarkt,
+          FactKind.remoteTurnDown => S.regelFeitOpAfstand,
+          FactKind.powerCutSocket => S.regelFeitStopcontact,
+          FactKind.panelSupport => S.regelFeitSteun(r.name!),
         },
       ],
     LegacyRule() => [S.regelOudeRegelingWaarde(S.regelingNaam(r.name))],
@@ -367,7 +396,11 @@ List<String> ruleLines(RuleEntry e) {
                         : S.regelStekkerTot(r.watts),
           ],
       },
-    TariffRule() => [presetSummary(TouPreset.fromRule(r))],
+    TariffRule() => [
+        if (presetSummary(TouPreset.fromRule(r)) case final t
+            when t.isNotEmpty)
+          t
+      ],
     HolidayRule() => [if (e.noDaysThisYear) S.rFeestdagenJaarOntbreekt],
     _ => const <String>[],
   };
@@ -377,7 +410,14 @@ List<String> ruleLines(RuleEntry e) {
 /// report behind it (no official page found; internal notes D5) says
 /// so in the user's language, not with the rule book's English note.
 String ruleSourceText(RuleMeta m) =>
-    m.sourceUrl == null ? S.regelAlleenOnderzoek : m.sourceName;
+    m.sourceUrl == null
+        ? S.regelAlleenOnderzoek
+        : m.sourceName.replaceAll(_calculationNote, '').replaceAll(' ()', '');
+
+/// The rulebook's own English note in the name of a source. The rule's
+/// text says in the user's language that the range was worked out here.
+final _calculationNote = RegExp(
+    r'(?:[;,] |(?<=\())(?:(?:main input|import price only)[;,] )?the range is a calculation');
 
 /// Research of 24 November 2026 (§3): a rule's status as the screen says
 /// it: "decided, not in force yet" for one that starts later, or a

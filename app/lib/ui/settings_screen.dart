@@ -24,6 +24,7 @@ import 'theme.dart';
 import 'today/ask_cards.dart' show notifyAnswered;
 import 'today/messages_off_line.dart'
     show phoneBlocksMessages, checkPhoneBlocksMessages;
+import 'calm_column.dart' show HoldTapped;
 import 'content_width.dart';
 import 'settings/appliances_group.dart';
 import 'settings/car_boiler_group.dart';
@@ -124,7 +125,10 @@ enum SettingsSpot {
   offGrid('hoofd1', ['groep_offgrid', 'hoofd1']),
   appliances('hoofd3', ['hoofd3']),
   carBoiler('hoofd3', ['groep4', 'hoofd3']),
-  home('hoofd4', ['groep_thuis', 'hoofd4']);
+  home('hoofd4', ['groep_thuis', 'hoofd4']),
+
+  /// From Android's own notification page (SettingsLinkActivity.kt).
+  messages('hoofd4', ['groep5', 'hoofd4']);
 
   const SettingsSpot(this.group, this.targets);
   final String group;
@@ -314,7 +318,7 @@ class _SettingsScreenState extends State<SettingsScreen>
   void initState() {
     super.initState();
     _planned = _fingerprint();
-    loadAccess();
+    final known = loadAccess();
     // Review 9 #4 (R9B): whether the phone blocks the messages, now and
     // when the user comes back from the phone's settings.
     phoneBlocksMessages.addListener(_onPhoneBlocks);
@@ -338,7 +342,19 @@ class _SettingsScreenState extends State<SettingsScreen>
         widget.openData ||
         widget.openDevices ||
         widget.openHousehold) {
-      WidgetsBinding.instance.addPostFrameCallback((_) {
+      WidgetsBinding.instance.addPostFrameCallback((_) async {
+        // The purchase card comes once it is known who has what: only then
+        // is there something to bring into view.
+        if (widget.openFull) {
+          await known;
+          if (!mounted) return;
+          // And open: a page that still grows cannot scroll that far.
+          await WidgetsBinding.instance.endOfFrame;
+          if (!mounted) return;
+          final open = SunMotion.of(context, kExpandDuration);
+          if (open > Duration.zero) await Future<void>.delayed(open);
+          if (!mounted) return;
+        }
         final c = (widget.openFull
                 ? _fullKey
                 : widget.openData
@@ -480,14 +496,37 @@ class _SettingsScreenState extends State<SettingsScreen>
   }
 
   @override
-  Future<void> eveningOnForAway() async {
+  Future<void> eveningOnForAway({String? what, VoidCallback? undo}) async {
     final on = await enableNotifications(
         () => s.eveningNotification = true,
         () => s.eveningNotification = false);
     if (!on || !mounted) return;
-    showSettingsMessage(ScaffoldMessenger.of(context), SnackBar(
-        content: Text(S.avondmeldingAan(
-            settingsClock(s.eveningHour, s.eveningMinute)))));
+    // One bar for both: this message took the place of "Gewijzigd: … ·
+    // Ongedaan maken" of the answer that switched it on.
+    final messenger = ScaffoldMessenger.of(context);
+    messenger
+      ..clearSnackBars()
+      ..removeCurrentSnackBar();
+    showSettingsUndo(
+        messenger,
+        SnackBar(
+            key: const ValueKey('avondmelding_aan'),
+            duration: const Duration(seconds: 10),
+            persist: keepBar(context),
+            content: Text([
+              if (what != null) S.gewijzigd(what),
+              S.avondmeldingAan(settingsClock(s.eveningHour, s.eveningMinute)),
+            ].join('\n')),
+            action: BarAction(
+                label: S.ongedaanMaken,
+                onPressed: () {
+                  if (!mounted) return;
+                  setState(() {
+                    s.eveningNotification = false;
+                    undo?.call();
+                  });
+                  save();
+                })));
   }
 
   // Review 6, §12.4 (R3-E): the one group that is open.
@@ -504,6 +543,21 @@ class _SettingsScreenState extends State<SettingsScreen>
                           final spot? => ValueKey(spot.group),
                           null => null,
                         });
+
+  @override
+  void openFullGroup() {
+    _openGroup.value = const ValueKey('hoofd6');
+    // Once the group above has closed: the heading at the top.
+    Future<void>.delayed(kExpandDuration, () {
+      final c = _fullKey.currentContext;
+      if (c == null || !c.mounted) return;
+      final still = MediaQuery.maybeDisableAnimationsOf(c) ?? false;
+      Scrollable.ensureVisible(c,
+          duration: still
+              ? Duration.zero
+              : const Duration(milliseconds: 300));
+    });
+  }
 
   bool _opensAt(String group) => widget.openAt?.group == group;
 
@@ -552,7 +606,11 @@ class _SettingsScreenState extends State<SettingsScreen>
             16, 12, 16, 16 + MediaQuery.viewPaddingOf(context).bottom),
         // Owner, 24 Nov 2026: the tapped heading stays put while groups
         // open and close (internal notes).
+        child: SettingsArriving(
         child: SettingsScrollAnchor(
+        // What was tapped stays put when a line above it changes (the
+        // group's summary, one line or two).
+        child: HoldTapped(
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.stretch,
           children: [
@@ -575,6 +633,8 @@ class _SettingsScreenState extends State<SettingsScreen>
             // order of questions.
             ..._mainGroups(),
           ],
+        ),
+        ),
         ),
         ),
       ),
@@ -629,7 +689,8 @@ class _SettingsScreenState extends State<SettingsScreen>
             key: const ValueKey(CarBoilerGroup),
             s: s,
             edit: _edit,
-            host: this),
+            host: this,
+            locked: !(access?.unlocked(utcNow()) ?? true)),
     ];
     final notify = [
       NotificationsGroup(this).build(),
@@ -685,7 +746,10 @@ class _SettingsScreenState extends State<SettingsScreen>
           summary: languageSummary(s),
           parts: [
             LanguageGroup(
-                key: const ValueKey(LanguageGroup), s: s, edit: _edit),
+                key: const ValueKey(LanguageGroup), s: s, edit: _edit,
+                openFull: (access?.unlocked(utcNow()) ?? true)
+                    ? null
+                    : openFullGroup),
             // Housemates: only when a sync server is set (config.dart).
             if (syncUrl.isNotEmpty)
               KeyedSubtree(

@@ -163,7 +163,16 @@ List<String> check(DayPlan p, DateTime now,
       // later (a run never moves earlier than planned).
       var fit = lastFit(orig, end);
       if (orig.startUtc.isAfter(fit)) fit = orig.startUtc;
-      final cannot = (fit.isAfter(now) ? fit : now).isBefore(ready);
+      // Marked started, and done at most five minutes after the dryer's
+      // planned start: it waits those minutes (the shown start of the wash
+      // is rounded to five minutes).
+      final short = ready.difference(orig.startUtc);
+      final byMinutes = started[Appliance.washer.id] != null &&
+          orig.startUtc.isAfter(now) &&
+          short > Duration.zero &&
+          short <= const Duration(minutes: 5);
+      final cannot =
+          !byMinutes && (fit.isAfter(now) ? fit : now).isBefore(ready);
       if (l.over != (cannot || isRunOver(orig, now, windowEndUtc: end))) {
         errors.add('$t $id over=${l.over} but the washer is ready at $ready');
       }

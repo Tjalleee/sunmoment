@@ -549,7 +549,7 @@ void main() {
         t.vergelijkMetPanelen,
         t.eigenGrensDeAuto,
         t.eigenGrensDeBoiler,
-        t.eigenGrensAuto,
+        t.eigenGrensAuto('x'),
       ]) {
         expect(s.trim(), isNotEmpty, reason: '$l');
       }

@@ -73,16 +73,16 @@
 [knop] Geen timer
 [knop] Weet ik niet
 [knop] Hoe zie ik dat aan mijn machine?
-[schakelaar; uit] Alleen als er iemand thuis is / Hij mag met de timer draaien als je weg bent.
+[schakelaar; uit] Wasmachine: Alleen als er iemand thuis is / Hij mag met de timer draaien als je weg bent.
 [tekst] Voor de veiligheid: laat apparaten liever niet draaien als je slaapt of niet thuis bent. Gebruik de timer alleen als dat voor jouw apparaat veilig is. Zorg voor een werkende rookmelder.
-[knop] Klaar vóór / Geen vaste tijd · Moet hij op tijd klaar zijn? Dan kiest de app het beste moment dat ervoor eindigt.
-[uitklapper] Meer details / 2 uur · 0,65 kWh (hint: Samengevouwen)
+[knop] Wasmachine: Klaar vóór / Geen vaste tijd · Moet hij op tijd klaar zijn? Dan kiest de app het beste moment dat ervoor eindigt.
+[uitklapper] Wasmachine: Meer details / 2 uur · 0,65 kWh (hint: Samengevouwen)
 [kop] Vaatwasser
 [schakelaar; aan] Vaatwasser heeft dezelfde timer als de wasmachine
-[schakelaar; uit] Alleen als er iemand thuis is / Hij mag met de timer draaien als je weg bent.
+[schakelaar; uit] Vaatwasser: Alleen als er iemand thuis is / Hij mag met de timer draaien als je weg bent.
 [tekst] Voor de veiligheid: laat apparaten liever niet draaien als je slaapt of niet thuis bent. Gebruik de timer alleen als dat voor jouw apparaat veilig is. Zorg voor een werkende rookmelder.
-[knop] Klaar vóór / Geen vaste tijd · Moet hij op tijd klaar zijn? Dan kiest de app het beste moment dat ervoor eindigt.
-[uitklapper] Meer details / 2 uur 30 min · 0,90 kWh (hint: Samengevouwen)
+[knop] Vaatwasser: Klaar vóór / Geen vaste tijd · Moet hij op tijd klaar zijn? Dan kiest de app het beste moment dat ervoor eindigt.
+[uitklapper] Vaatwasser: Meer details / 2 uur 30 min · 0,90 kWh (hint: Samengevouwen)
 [kop] Wasdroger
 [schakelaar; uit] Wasdroger heeft dezelfde timer als de wasmachine
 [kop] Welke timer heeft je wasdroger?
@@ -91,10 +91,10 @@
 [knop] Eindtijd (zoals: klaar om 14:00)
 [knop] Geen timer
 [knop] Weet ik niet
-[schakelaar; aan] Alleen als er iemand thuis is / Dan plannen we hem alleen als er iemand thuis is. Op een dag dat je weg bent, wacht hij tot je thuiskomt.
+[schakelaar; aan] Wasdroger: Alleen als er iemand thuis is / Dan plannen we hem alleen als er iemand thuis is. Op een dag dat je weg bent, wacht hij tot je thuiskomt.
 [tekst] Voor de veiligheid: laat apparaten liever niet draaien als je slaapt of niet thuis bent. Gebruik de timer alleen als dat voor jouw apparaat veilig is. Zorg voor een werkende rookmelder.
-[knop] Klaar vóór / Geen vaste tijd · Moet hij op tijd klaar zijn? Dan kiest de app het beste moment dat ervoor eindigt.
-[uitklapper] Meer details / 2 uur 30 min · 3,00 kWh (hint: Samengevouwen)
+[knop] Wasdroger: Klaar vóór / Geen vaste tijd · Moet hij op tijd klaar zijn? Dan kiest de app het beste moment dat ervoor eindigt.
+[uitklapper] Wasdroger: Meer details / 2 uur 30 min · 3,00 kWh (hint: Samengevouwen)
 [knop] Eigen apparaat toevoegen
 [kop] Wat laad je graag op met zonnestroom?
 [tekst] Op Vandaag zie je dan wanneer je panelen daar genoeg voor geven. Wat elke lader gebruikt, is een schatting.
@@ -126,7 +126,7 @@
 [knop] Nee
 [knop; gekozen] Weet ik niet
 [invoerveld] Maximaal vermogen van je aansluiting
-[tekst] Leeg = geen grens. Bijvoorbeeld je hoofdzekering of het vermogen in je contract. De app waarschuwt als je plan samen boven die grens komt. Hij verschuift zelf niets. In kW: 3 × 25 A is ongeveer 17 kW, 1 × 40 A ongeveer 9 kW.
+[tekst] Leeg = geen grens. Bijvoorbeeld je hoofdzekering of het vermogen in je contract. De app waarschuwt als alles in je plan samen boven die grens komt. Alleen de auto krijgt dan een ander moment of een lagere laadstroom; de rest blijft staan. In kW: 3 × 25 A is ongeveer 17 kW, 1 × 40 A ongeveer 9 kW.
 [knop] Meldingen en thuis / ochtend 07:30 · Overdag iemand thuis (hint: Uitgevouwen)
 [kop] Meldingen
 [tekst] ochtend 07:30
@@ -174,6 +174,7 @@
 [knop] Bestand maken en delen
 [knop] Bestand openen
 [knop] Logboek als spreadsheet (CSV)
+[tekst] In het bestand staan je beurten van de laatste 70 dagen.
 [schakelaar; uit] Automatische back-up / De app zet vanzelf een kopie van je gegevens in een map die je zelf kiest, bijvoorbeeld Documenten of je SD-kaart. Dat gebeurt als je de app opent: één keer per week, en na een wijziging hooguit één keer per dag. De nieuwste 2 kopieën blijven staan. Voordat je een bestand opent, zet de app er ook een kopie neer. Die blijft staan tot je hem zelf wist. Je hebt geen account nodig en de app stuurt niets naar ons. Staat de map alleen op deze telefoon? Dan ben je de kopie kwijt als je telefoon kwijt of kapot is. Kies daarom liever je SD-kaart, of zet de bestanden af en toe op een andere plek.
 [schakelaar; uit, uitgeschakeld] Koppelsleutels ook meenemen (versleuteld) / Dan hoef je je apparaten op een nieuwe telefoon niet opnieuw te koppelen. De sleutels gaan versleuteld in je bestand, met een wachtwoordzin die alleen jij kent.
 [knop] Een tweede huis toevoegen / Bijvoorbeeld een vakantiehuis. Elk huis heeft zijn eigen plaats, panelen, apparaten en logboek.
@@ -200,6 +201,6 @@
 [knop] Weetjes
 [knop] Waar rekent de app mee?
 [knop] Woordenlijst
-[knop] Vragen en hulp
+[knop] Vragen en hulp / Stuur ons een bericht
 [knop] Beveiligingsprobleem? Mail ons.
 [knop] Privacy en bronnen

@@ -140,6 +140,9 @@ class DayHero extends StatelessWidget {
   /// charts; null: none.
   final VoidCallback? onCharts;
 
+  /// The help page behind "Je panelen geven nu minder dan verwacht."
+  final VoidCallback? onLowYieldHelp;
+
   /// R6-B (review 6, §9.2): only a balcony set ([Settings.plugInSolar]):
   /// "van je balkonset", not "van je dak".
   final bool balkon;
@@ -175,6 +178,7 @@ class DayHero extends StatelessWidget {
       this.sunBack,
       this.onShare,
       this.onCharts,
+      this.onLowYieldHelp,
       this.adviseMinKw,
       this.adviseFits,
       this.pricesToday});
@@ -199,7 +203,7 @@ class DayHero extends StatelessWidget {
       LiveService.instance.measureWindow =
           from == null || to == null ? null : (from, to);
     }
-    final verdictWord = verdictLabel(plan.verdict);
+    final verdictWord = verdictLabel(plan.sky);
     final label = noForecast && plan.verdict == DayVerdict.weinigZon
         ? S.geenWeerbericht
         // R12 #10: sun estimated from cloud cover (a station without a
@@ -240,10 +244,10 @@ class DayHero extends StatelessWidget {
             ? _capital(a.act)
             : a.after;
     final spoken = head != null && sub != null && sub.isNotEmpty
-        ? '$head $sub'
+        ? '$head${S.zinTussen}$sub'
         : null;
     final theme = Theme.of(context);
-    final tones = SkyTones.of(moodOf(plan.verdict), theme.brightness);
+    final tones = SkyTones.of(moodOf(plan.sky), theme.brightness);
     final muted = theme.colorScheme.onSurfaceVariant;
     // Review 6, §1.25 (R6-D2): the sky is as high as the title row, and
     // only that row makes room for it.
@@ -283,7 +287,7 @@ class DayHero extends StatelessWidget {
       tones: tones,
       // Fixer 100: no white wash on a light mixed day; it sat behind
       // the white front cloud of the picture and hid it (about 1.1:1).
-      sunLit: switch (moodOf(plan.verdict)) {
+      sunLit: switch (moodOf(plan.sky)) {
         SkyMood.sunny => true,
         SkyMood.mixed => Theme.of(context).brightness == Brightness.dark,
         SkyMood.grey => false,
@@ -302,7 +306,7 @@ class DayHero extends StatelessWidget {
                 PositionedDirectional(
                   top: -6,
                   end: 0,
-                  child: SkyArt(mood: moodOf(plan.verdict), size: art),
+                  child: SkyArt(mood: moodOf(plan.sky), size: art),
                 ),
                 Container(
                   width: double.infinity,
@@ -383,6 +387,7 @@ class DayHero extends StatelessWidget {
                                 expectedKwAt(data.steps, data.acKw, t),
                             steps: data.steps,
                             onCharts: onCharts,
+                            onLowHelp: onLowYieldHelp,
                             adviseMinKw: adviseMinKw,
                             adviseFits: adviseFits,
                             prices: pricesToday),
@@ -653,9 +658,11 @@ class NextLine extends StatelessWidget {
           circle,
           const SizedBox(width: 12),
           Expanded(
-            child: Text(text,
-                style: theme.textTheme.bodyLarge
-                    ?.copyWith(fontWeight: FontWeight.w600)),
+            child: WholeWords(
+              child: Text(text,
+                  style: theme.textTheme.bodyLarge
+                      ?.copyWith(fontWeight: FontWeight.w600)),
+            ),
           ),
         ],
       ),
@@ -811,7 +818,7 @@ class _ProductionChart extends StatelessWidget {
     // Hours outside the window: still clearly bars, in a paler sun.
     // R3-D (review 6, §3.27): on a grey day they were all but invisible
     // (1.2:1): 60% of the sun's colour, and on a grey day the cloud's.
-    final grey = data.plan.verdict == DayVerdict.weinigZon;
+    final grey = data.plan.sky == DayVerdict.weinigZon;
     // R11B (review 11, #9, WCAG 1.4.11): grey bars in the full cloud
     // colour (3:1 or more), sun bars with a thin edge in the sun text.
     final dim = grey

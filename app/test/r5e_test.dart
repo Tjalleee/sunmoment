@@ -238,7 +238,7 @@ void main() {
       for (final t in [
         S.allInNettarief,
         S.meldingOplossen,
-        S.proefLaterStarten,
+        S.proefLaterStarten(zon: true),
         S.proefNietsGemeten(21),
         S.thuisWisselt,
         S.hintNacht,

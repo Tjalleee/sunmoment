@@ -60,6 +60,9 @@ void main() {
         'smartGateways',
         // ECOTRACKER (25 December 2026): the maker's written yes.
         'ecoTracker',
+        // 25 December 2026: eight documented local interfaces.
+        'iometer', 'stromleser', 'smartstuff', 'dsmrLogger', 'cozifyHan',
+        'goEController', 'openEvse', 'smartEvse',
         // EVCC (18 December 2026): open state API, MIT.
         'evcc',
         // 19 December 2026: IoTaWatt and ECHONET Lite (IAMMETER waits).
@@ -118,8 +121,11 @@ void main() {
       }
       // P1-TELEGRAM: Homey and Sparky can be found in the wifi.
       expect(deviceLinkSearchesWifi, isTrue);
-      deviceLinkBrands = {'fronius_solar_api', 'shelly', 'victron', 'openDtu'};
+      deviceLinkBrands = {'fronius_solar_api', 'smaMeter', 'victron', 'openDtu'};
       expect(deviceLinkSearchesWifi, isFalse);
+      // 25 December 2026: a Shelly and others announce themselves too.
+      deviceLinkBrands = {'shelly'};
+      expect(deviceLinkSearchesWifi, isTrue);
       deviceLinkBrands = allKeys;
       expect(DeviceBrand.offered, DeviceBrand.values);
       expect(deviceLinkSearchesWifi, isTrue);
@@ -216,7 +222,7 @@ void main() {
         (t) async {
       // Without a brand that can be found (P1-TELEGRAM: Homey and Sparky
       // can), the screen does not look in the wifi.
-      deviceLinkBrands = {'fronius_solar_api', 'shelly', 'victron', 'openDtu'};
+      deviceLinkBrands = {'fronius_solar_api', 'smaMeter', 'victron', 'openDtu'};
       // Six brands: a tall screen, so the battery group is built too.
       t.view.physicalSize = const Size(800, 4000);
       t.view.devicePixelRatio = 1;

@@ -3,7 +3,7 @@
 [tekst] maandag 14 juni
 [knop; gekozen] Vandaag
 [knop] Morgen
-[tekst] Ongeveer 1,6 kWh in de goedkope uren / Liever niet 's nachts?
+[tekst] Ongeveer 1,6 kWh in de goedkope uren
 [tekst] Vannacht goedkoop: van 23:00 tot 07:00
 [knop] Deel met huisgenoot
 [kop] Vaatwasser: zet de timer vanaf 14:00.
@@ -19,6 +19,7 @@
 [knop; dicht] Andere tijd, Wasmachine: vandaag niet of al gedaan
 [knop] Wat is kWh?
 [knop] Meer details
+[tekst] Liever niet 's nachts?
 [knop] Mag 's nachts
 [knop] Niet plannen als je slaapt
 [tekst] Nog 21 dagen gratis

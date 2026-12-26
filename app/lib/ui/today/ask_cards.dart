@@ -30,10 +30,12 @@ import '../../feedback/error_log.dart' show logError;
 import '../../feedback/system.dart';
 import '../../l10n/strings.dart';
 import '../contract_fields.dart' show weekendDaysText;
+import '../leave_time.dart';
 import '../setup_fields.dart';
 import '../test_message.dart';
 import '../icon_scale.dart';
 import '../whole_words.dart';
+import 'card_budget.dart' show BoxState;
 import 'timer_question_card.dart';
 import '../app_icon.dart';
 import '../announce.dart';
@@ -48,6 +50,10 @@ export '../settings/car_boiler_group.dart' show carAssumption;
 /// Which question Today asks now.
 enum TodayAsk { appliances, timers, home, notify, battery, country, bigUsers }
 
+/// The day of use ([dayOfUse], 0 = the first) from which "Iemand thuis"
+/// can be asked in the first week: the third day.
+const kHomeAskDay = 2;
+
 /// The next open question for [s], or null. [timeMatters]: the moment of
 /// a run changes something (panels, or cheap hours or hourly prices);
 /// with one price all day only the appliances are asked (the tips depend
@@ -58,10 +64,13 @@ enum TodayAsk { appliances, timers, home, notify, battery, country, bigUsers }
 /// ("beste wasdag") is the reason to say yes, before the sun is back.
 ///
 /// [firstWeek] (review 4, nr. 25): at most two ask cards in the first
-/// week, the appliances and the notifications. "Iemand thuis" waits
-/// until after it (the default holds; Settings has it). The timer
-/// question is not one of them: it is part of the plan (its timer
-/// settings depend on it) and has no cross.
+/// week, the appliances and the notifications. The timer question is not
+/// one of them: it is part of the plan (its timer settings depend on it)
+/// and has no cross. "Iemand thuis" waited until day 8 for this; it now
+/// comes from the third day ([kHomeAskDay]): with the default "someone is
+/// home" the plan of a home nobody is in by day is wrong all week. In the
+/// first week it goes behind every other question that is due (battery,
+/// notifications, country), so it pushes none of them back.
 ///
 /// Review 6, §1.8 (R6-D1): where the time matters the timer question
 /// comes first, and while the appliances are still open it asks them on
@@ -71,12 +80,17 @@ enum TodayAsk { appliances, timers, home, notify, battery, country, bigUsers }
 /// [anyDone] (review 6, §2.2): a run was marked as done today. After
 /// "Nee, geen meldingen" the notifications are asked once more then
 /// ([Settings.askNotifyRetry]), while they are still off.
+///
+/// [sunnyMessages] false: no day ahead has a sunny moment for the
+/// appliances ([setTooSmallAhead]), so no question about a message on
+/// sunny days that would not come.
 TodayAsk? nextAsk(Settings s,
     {required bool timeMatters,
     bool greyDay = false,
     bool firstWeek = false,
     bool anyDone = false,
     bool countryReady = true,
+    bool sunnyMessages = true,
     int useDay = 0,
     String? today}) {
   final asks = s.openAsks;
@@ -100,7 +114,8 @@ TodayAsk? nextAsk(Settings s,
   final timersToday = timersAnsweredDay != null &&
       timersAnsweredDay == (today ?? isoDay(placeNow()));
   final retry = notifyRetryDue(s, anyDone: anyDone);
-  final notifyNow = (asks.contains(Settings.askNotify) || retry) &&
+  final notifyNow = sunnyMessages &&
+      (asks.contains(Settings.askNotify) || retry) &&
       (!_noSunPlanFor(s) || priceMorningPossible(s));
   // Ronde 8 (AD18): the one exception: on the first day of use the
   // notification question follows the timer answer the same day, so the
@@ -123,24 +138,59 @@ TodayAsk? nextAsk(Settings s,
   if (timersToday) return notifyAfterTimers ? TodayAsk.notify : null;
   // One price all day: a country question may still find cheap hours.
   if (!timeMatters) return country;
-  // R3-B (review 6, §25.5): "Heb je een thuisbatterij?" in the first
-  // week, after the appliances card, only with panels. a25fix5
-  // (today-2): also after the first week while it is still open (a
-  // first week of grey days never asked it); before the car and boiler.
-  if (batteryAskDue(s)) return TodayAsk.battery;
-  // c5pkg2 (concurrentie p2-A): the car and the boilers, after the timer
-  // question, from day 8 of use (never in the first week beside the
-  // timer and battery cards, review 4 nr. 25).
-  if (!firstWeek && bigUsersAskDue(s, today: today)) {
-    return TodayAsk.bigUsers;
+  // The questions still open, in their order. One that had its day and
+  // was left alone goes behind the others: the battery question, never
+  // answered, kept the messages from ever being asked again.
+  final now = today ?? isoDay(placeNow());
+  final homeDue = asks.contains(Settings.askHome) &&
+      (!firstWeek || useDay >= kHomeAskDay);
+  final open = [
+    // R3-B (review 6, §25.5): "Heb je een thuisbatterij?" in the first
+    // week, after the appliances card, only with panels. a25fix5
+    // (today-2): also after the first week while it is still open (a
+    // first week of grey days never asked it); before the car and boiler.
+    if (batteryAskDue(s)) TodayAsk.battery,
+    // c5pkg2 (concurrentie p2-A): the car and the boilers, after the timer
+    // question, from day 8 of use (never in the first week beside the
+    // timer and battery cards, review 4 nr. 25).
+    if (!firstWeek && bigUsersAskDue(s, today: today)) TodayAsk.bigUsers,
+    if (homeDue && !firstWeek) TodayAsk.home,
+    // When the first useful message would come: with panels on a day with
+    // a plan; without panels where the scheduler sends one
+    // ([priceMorningPossible]).
+    if (notifyNow) TodayAsk.notify,
+    if (homeDue && firstWeek) TodayAsk.home,
+  ];
+  if (open.isEmpty) return country;
+  // Today's own question stays all day; then the ones never shown.
+  for (final a in open) {
+    if (askedDays[a.name] == now) return a;
   }
-  if (asks.contains(Settings.askHome) && !firstWeek) return TodayAsk.home;
-  // When the first useful message would come: with panels on a day with
-  // a plan; without panels where the scheduler sends one
-  // ([priceMorningPossible]).
-  if (notifyNow) return TodayAsk.notify;
-  return country;
+  final countrySeen = [
+    for (final e in askedDays.entries)
+      if (e.key.startsWith('country:')) e.value
+  ];
+  for (final a in open) {
+    if (askedDays[a.name] != null) continue;
+    // In the first week the country question keeps its day.
+    if (a == TodayAsk.home &&
+        firstWeek &&
+        country != null &&
+        (countrySeen.isEmpty || countrySeen.contains(now))) {
+      return country;
+    }
+    return a;
+  }
+  if (country != null && countrySeen.isEmpty) {
+    return country;
+  }
+  return open.reduce(
+      (a, b) => askedDays[b.name]!.compareTo(askedDays[a.name]!) < 0 ? b : a);
 }
+
+/// The last day ('yyyy-mm-dd') each question had the place below the plan
+/// ([BoxState.seen]), read with [loadFirstUseDay].
+Map<String, String> askedDays = const {};
 
 /// KF (kernflow B8, §5): the day of use, counted from the start of the
 /// trial (0 = the first day); before the trial 0, after a purchase
@@ -214,6 +264,10 @@ Future<void> loadFirstUseDay({String? boxStateKey}) async {
     firstUseDay = day;
     // c5pkg2: the day the timer question was answered.
     timersAnsweredDay = await prefs.getString(timersAnsweredDayKey);
+    askedDays = {
+      for (final e in (await BoxState.load()).seen.entries)
+        if (e.key.startsWith('ask:')) e.key.substring(4): e.value,
+    };
   } catch (_) {
     // Not kept: as before ("far on").
   }
@@ -978,6 +1032,16 @@ class _HomeAskCardState extends State<_HomeAskCard> {
               style: theme.textTheme.bodySmall
                   ?.copyWith(color: theme.colorScheme.onSurfaceVariant)),
         ],
+        if (leaveTimeMatters(s)) ...[
+          const SizedBox(height: 12),
+          LeaveTimeHint(
+              settings: s,
+              onChanged: () async {
+                setState(() {});
+                await keepOrSay(context, s, 'ask.save');
+                widget.onChanged();
+              }),
+        ],
       ],
     );
   }
@@ -1341,7 +1405,11 @@ class _NotifyAskCardState extends State<_NotifyAskCard> {
 /// (without panels the price plan says it, today/tariff_day.dart).
 class HoursMissingLine extends StatelessWidget {
   final VoidCallback onOpen;
-  const HoursMissingLine({super.key, required this.onOpen});
+
+  /// [cheapHoursMissingText].
+  final String text;
+  const HoursMissingLine(
+      {super.key, required this.text, required this.onOpen});
 
   @override
   Widget build(BuildContext context) {
@@ -1353,7 +1421,7 @@ class HoursMissingLine extends StatelessWidget {
         key: const ValueKey('uren_ontbreken_panelen'),
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          Text(S.urenOntbreken, style: theme.textTheme.bodyLarge),
+          Text(text, style: theme.textTheme.bodyLarge),
           TextButton.icon(
               key: const ValueKey('uren_kiezen'),
               icon: const AppIcon(Icons.schedule),

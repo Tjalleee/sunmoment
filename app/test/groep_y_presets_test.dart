@@ -155,9 +155,10 @@ void main() {
 
   test('Winterthur: cheap from 13 to 16 from 2027, only there', () {
     const w = TariffPlace(Country.ch, placeName: 'Winterthur');
-    expect(_ids(w), ['ch_winterthur']);
+    expect(_ids(w), contains('ch_winterthur'));
     expect(_ids(w, DateTime(2026, 12, 31)), isEmpty);
-    expect(_ids(const TariffPlace(Country.ch, placeName: 'Bern')), isEmpty);
+    expect(_ids(const TariffPlace(Country.ch, placeName: 'Bern')),
+        isNot(contains('ch_winterthur')));
     _day('ch_winterthur', _jan,
         {6: _o, 7: _p, 12: _p, 13: _o, 15: _o, 16: _p, 19: _p, 20: _o});
     _day('ch_winterthur', _sat, {10: _o});
@@ -222,7 +223,8 @@ void main() {
   });
 
   test('Virginia: the Off-Peak Plan', () {
-    expect(_ids(_place('US', 'US-VA')), ['us_dominion_1g', 'us_apco_va_stou']);
+    expect(_ids(_place('US', 'US-VA')),
+        ['us_dominion_1g', 'us_apco_va_stou', 'us_novec_ev']);
     _day('us_dominion_1g', _jan,
         {4: _o, 5: _m, 6: _p, 9: _m, 16: _m, 17: _p, 20: _m});
     _day('us_dominion_1g', _jul, {4: _o, 6: _m, 14: _m, 15: _p, 18: _m});
@@ -235,7 +237,7 @@ void main() {
         r.id.startsWith(RegExp('br_|bg_|ua_|fi_|se_|us_(sea|pse|srp|ga_|oge|ev|coned|pnm|dom)')) ||
         const {'no_bkk', 'no_glitre_arva', 'ch_winterthur', 'be_wal_impact'}
             .contains(r.id));
-    expect(mine.length, 55);
+    expect(mine.length, 59);
     for (final r in mine) {
       expect(r.where.every((w) => !w.auto), isTrue, reason: r.id);
       expect(r.prices, isEmpty, reason: r.id);

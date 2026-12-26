@@ -8,7 +8,7 @@ import 'dart:async';
 
 import 'package:flutter/material.dart';
 
-import '../config.dart' show syncUrl;
+import '../config.dart' show siteHomeUrl, syncUrl;
 import '../core/place_clock.dart';
 import '../feedback/error_log.dart';
 import '../feedback/system.dart';
@@ -305,7 +305,8 @@ class _InviteCardState extends State<InviteCard> {
   Future<void> _share(InviteHost h) async {
     final shared = await SystemChannel.share(
         subject: S.huisBerichtOnderwerp,
-        text: S.uitnodigingBericht('\u2066${h.code.text}\u2069'));
+        text: S.uitnodigingBericht('\u2066${h.code.text}\u2069',
+            appSite: siteHomeUrl(appLanguage.value.name)));
     // Group V: no share sheet: the code on the clipboard, and said so; the
     // tap did nothing.
     if (!shared && mounted) await _copy(h);
@@ -352,6 +353,10 @@ class _InviteCardState extends State<InviteCard> {
               crossAxisAlignment: CrossAxisAlignment.stretch,
               children: [
                 Text(S.uitnodigingUitleg),
+                const SizedBox(height: 8),
+                Text(S.uitnodigingEerstApp,
+                    key: const ValueKey('uitnodiging_eerst_app'),
+                    style: theme.textTheme.bodySmall),
                 const SizedBox(height: 12),
                 Container(
                   padding: const EdgeInsetsDirectional.fromSTEB(16, 8, 4, 8),

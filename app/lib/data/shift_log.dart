@@ -14,8 +14,9 @@ import '../feedback/error_log.dart';
 /// did not fit in the sun) and tips ticked "Doe ik"
 /// (internal notes §5). Each entry keeps its kWh and,
 /// only with a known price, the money it saved against a normal moment.
-/// Kept 70 days; the totals since the start are kept apart. Stays on the
-/// phone.
+/// Kept 70 days; the totals since the start are kept apart. The household
+/// sync shares only which run started when, of today and yesterday
+/// ([ShiftLog.mates]); the kWh and the money stay on the phone.
 class ShiftEntry {
   /// 'yyyy-mm-dd' on the town's clock.
   final String day;
@@ -145,8 +146,16 @@ class ShiftTotal {
 
   /// Null when an entry has no money, or another currency.
   final double? money;
+
+  /// The money of the entries that do have an amount in this currency,
+  /// when others have none ([money] is null then); else null.
+  final double? knownMoney;
   const ShiftTotal(
-      {this.runs = 0, this.tips = 0, this.kwh = 0, this.money});
+      {this.runs = 0,
+      this.tips = 0,
+      this.kwh = 0,
+      this.money,
+      this.knownMoney});
 
   bool get isEmpty => runs == 0 && tips == 0;
 
@@ -171,7 +180,11 @@ class ShiftTotal {
       }
     }
     return ShiftTotal(
-        runs: runs, tips: tips, kwh: kwh, money: allMoney ? money : null);
+        runs: runs,
+        tips: tips,
+        kwh: kwh,
+        money: allMoney ? money : null,
+        knownMoney: !allMoney && money > 0 ? money : null);
   }
 }
 
@@ -200,6 +213,13 @@ class ShiftLog {
 
   /// Tips that left the log: [lifeCount] counts them too.
   int oldTips = 0;
+
+  /// What the housemates' phones (lib/sync) started in the cheap hours
+  /// today and yesterday: per phone the entry ('yyyy-mm-dd|id') and its
+  /// start (null: not known). Replaced at every sync, so a run taken back
+  /// there goes here too. For the plan only ([runsFor], [startedFor],
+  /// [lastNightFor]): never in a week, a total or the money.
+  final Map<String, Map<String, DateTime?>> mates = {};
 
   bool get lifeMoneyComplete => lifeNoMoney == 0 && !oldNoMoney;
 
@@ -307,8 +327,27 @@ class ShiftLog {
     );
     log.months.addAll(MonthSums.fromJson(m['pm']));
     log.oldTips = _total(m['pt'], maxLife)?.toInt() ?? 0;
+    if (m[matesField] case final Map mt) {
+      for (final d in mt.entries) {
+        if (d.value is! Map) continue;
+        final runs = <String, DateTime?>{};
+        for (final e in (d.value as Map).entries) {
+          final v = e.value;
+          runs['${e.key}'] = v is int &&
+                  v != 0 &&
+                  v.abs() <= ShiftEntry._maxEpochMs
+              ? DateTime.fromMillisecondsSinceEpoch(v, isUtc: true)
+              : null;
+        }
+        if (runs.isNotEmpty) log.mates['${d.key}'] = runs;
+      }
+    }
     return log;
   }
+
+  /// The housemates' part of the stored log: it comes back with the next
+  /// sync, so a move to another phone leaves it out.
+  static const matesField = 'mt';
 
   /// Takes over what [fresh] holds (after a change on the stored log).
   void _take(ShiftLog fresh) {
@@ -326,6 +365,9 @@ class ShiftLog {
       ..clear()
       ..addAll(fresh.months);
     oldTips = fresh.oldTips;
+    mates
+      ..clear()
+      ..addAll(fresh.mates);
   }
 
   /// Stores this log as it is (replaces what was stored), without the
@@ -380,10 +422,117 @@ class ShiftLog {
         if (!oldNoMoney) 'lu': lifeNoMoney,
         if (months.isNotEmpty) 'pm': MonthSums.toJson(months),
         if (oldTips > 0) 'pt': oldTips,
+        if (mates.isNotEmpty)
+          matesField: {
+            for (final d in mates.entries)
+              d.key: {
+                for (final e in d.value.entries)
+                  e.key: e.value?.millisecondsSinceEpoch ?? 0,
+              },
+          },
       };
 
   bool has(String day, String id) =>
       entries.any((e) => e.day == day && e.id == id);
+
+  /// The phone that started [id] on [day], when it was a housemate's and
+  /// not (also) this one; null otherwise.
+  String? mateOf(String day, String id) {
+    if (has(day, id)) return null;
+    String? found;
+    for (final d in mates.entries) {
+      if (!d.value.containsKey('$day|$id')) continue;
+      if (d.value['$day|$id'] != null) return d.key;
+      found ??= d.key;
+    }
+    return found;
+  }
+
+  /// Whether [id] was started on [day], here or by a housemate.
+  bool isStarted(String day, String id) =>
+      has(day, id) || mateOf(day, id) != null;
+
+  /// The own runs, then the housemates' that this phone did not mark too,
+  /// each day and appliance once (no kWh: they count on the phone that
+  /// marked them).
+  List<ShiftEntry> get _allRuns {
+    final own = [for (final e in entries) if (e.isRun) e];
+    if (mates.isEmpty) return own;
+    final seen = <String>{};
+    return [
+      ...own,
+      for (final d in mates.values)
+        for (final k in d.keys)
+          if (k.length > 11 && seen.add(k))
+            if (mateOf(k.substring(0, 10), k.substring(11)) case final slot?)
+              ShiftEntry(k.substring(0, 10), k.substring(11), 0,
+                  startUtc: mates[slot]![k]),
+    ];
+  }
+
+  /// The own runs of [today] and the day before, with their start (null:
+  /// not known), for the housemates (lib/sync).
+  Map<String, DateTime?> shareable(DateTime today) {
+    final days = {
+      isoDay(today),
+      isoDay(DateTime(today.year, today.month, today.day - 1)),
+    };
+    return {
+      for (final e in entries)
+        if (e.isRun && days.contains(e.day)) '${e.day}|${e.id}': e.startAt,
+    };
+  }
+
+  /// Replaces what the housemates' phones started ([byDevice], as
+  /// [mates]); only [today]'s and the day before's. Returns the
+  /// appliances whose run of [today] came in or went, as this phone
+  /// shows them (a run it marked itself is neither), and whether anything
+  /// changed.
+  static Future<({Set<String> added, Set<String> gone, bool changed})>
+      setMates(Map<String, Map<String, DateTime?>> byDevice, DateTime today) async {
+    final day = isoDay(today);
+    final before =
+        isoDay(DateTime(today.year, today.month, today.day - 1));
+    final fresh = <String, Map<String, DateTime?>>{};
+    for (final d in byDevice.entries) {
+      final runs = {
+        for (final e in d.value.entries)
+          if (e.key.startsWith('$day|') || e.key.startsWith('$before|'))
+            e.key: e.value
+      };
+      if (runs.isNotEmpty) fresh[d.key] = runs;
+    }
+    String text(Map<String, Map<String, DateTime?>> m) => ([
+          for (final d in m.entries)
+            for (final e in d.value.entries)
+              '${d.key} ${e.key} ${e.value?.millisecondsSinceEpoch}'
+        ]..sort())
+            .join('\n');
+    // Most syncs bring nothing: then nothing is written.
+    if (text((await load()).mates) == text(fresh)) {
+      return (added: const <String>{}, gone: const <String>{}, changed: false);
+    }
+    final r = await _store.update((s) {
+      Set<String> marked() => {
+            for (final d in s.mates.values)
+              for (final k in d.keys)
+                if (k.startsWith('$day|') && !s.has(day, k.substring(11)))
+                  k.substring(11)
+          };
+      final was = marked();
+      s.mates
+        ..clear()
+        ..addAll(fresh);
+      final now = marked();
+      return (
+        added: now.difference(was),
+        gone: was.difference(now),
+        changed: true
+      );
+    });
+    changes.value++;
+    return r;
+  }
 
   /// The runs of [day] ('yyyy-mm-dd') marked "Aangezet" / "Timer gezet",
   /// with the start the plan gave then ([ShiftEntry.startAt]; null when
@@ -392,8 +541,8 @@ class ShiftLog {
   Map<String, DateTime?> startedOn(String day, [Iterable<String>? ids]) {
     final want = ids?.toSet();
     return {
-      for (final e in entries)
-        if (e.day == day && e.isRun && (want == null || want.contains(e.id)))
+      for (final e in _allRuns)
+        if (e.day == day && (want == null || want.contains(e.id)))
           e.id: e.startAt,
     };
   }
@@ -414,9 +563,10 @@ class ShiftLog {
   /// only [day]'s.
   List<ShiftEntry> runsFor(DateTime day, DateTime atUtc) {
     final key = isoDay(day);
+    final all = _allRuns;
     final own = [
-      for (final e in entries)
-        if (e.day == key && e.isRun) e
+      for (final e in all)
+        if (e.day == key) e
     ];
     final before = isoDay(DateTime(day.year, day.month, day.day - 1));
     final evening =
@@ -426,8 +576,8 @@ class ShiftLog {
     final nextDay = placeDateUtc(day.year, day.month, day.day + 1);
     return [
       ...own,
-      for (final e in entries)
-        if (e.day == before && e.isRun && !own.any((o) => o.id == e.id))
+      for (final e in all)
+        if (e.day == before && !own.any((o) => o.id == e.id))
           if (e.startAt case final at?)
             if (!at.isBefore(evening) &&
                 at.isBefore(nextDay) &&
@@ -483,13 +633,13 @@ class ShiftLog {
     final want = ids?.toSet();
     final key = isoDay(day);
     final before = isoDay(DateTime(day.year, day.month, day.day - 1));
+    final all = _allRuns;
     return {
-      for (final e in entries)
+      for (final e in all)
         if (e.day == before &&
-            e.isRun &&
             (want == null || want.contains(e.id)) &&
             _lastNight(e, day) &&
-            !entries.any((o) => o.day == key && o.isRun && o.id == e.id))
+            !all.any((o) => o.day == key && o.id == e.id))
           e.id: e.startAt!,
     };
   }
@@ -581,5 +731,8 @@ class ShiftLog {
       kwh: lifeKwh,
       money: lifeMoneyComplete && currency != null && lifeMoney.length <= 1
           ? (lifeMoney[currency] ?? (lifeMoney.isEmpty ? 0 : null))
-          : null);
+          : null,
+      knownMoney: lifeMoneyComplete && lifeMoney.length <= 1
+          ? null
+          : lifeMoney[currency]);
 }

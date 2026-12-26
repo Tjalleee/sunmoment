@@ -484,6 +484,41 @@ enum FactKind {
 
   /// What is left of the federal tax credit carries over (US).
   taxCreditLeft,
+
+  /// The old scheme ends for everyone on [RuleMeta.validUntil] (Latvia).
+  oldSchemeDate,
+
+  /// New panels: report them to [FactRule.name] soon after the start
+  /// (Germany, Flanders).
+  registerAfter,
+
+  /// Report panels to [FactRule.name] before they start (Ireland, France,
+  /// Quebec).
+  registerBefore,
+
+  /// No VAT on panels on a home, with no end date (Netherlands, Ireland).
+  noVatHome,
+
+  /// No income tax on power sold from a small home system (Germany, France,
+  /// United Kingdom, Estonia).
+  smallSolarTaxFree,
+
+  /// The legal feed-in payment lasts 20 years (Germany, France).
+  feedInTwentyYears,
+
+  /// Without another agreement, power fed in is paid at the market price of
+  /// that moment (Switzerland).
+  feedInMarketHour,
+
+  /// New panels can be turned down remotely in an emergency on the grid
+  /// (Australian states).
+  remoteTurnDown,
+
+  /// Panels with an emergency mode and a socket of its own (Japan).
+  powerCutSocket,
+
+  /// Support for panels on a home, [FactRule.name].
+  panelSupport,
 }
 
 class FactRule extends PlaceRule {
@@ -493,7 +528,9 @@ class FactRule extends PlaceRule {
   final String where;
   final FactKind kind;
 
-  /// [FactKind.complaintHelp] only: the name of the body.
+  /// The name of the body, register or scheme the sentence fills in
+  /// ([FactKind.complaintHelp], [FactKind.registerAfter],
+  /// [FactKind.registerBefore], [FactKind.panelSupport]).
   final String? name;
 
   /// [FactKind.creditsExpire] only.
@@ -550,6 +587,9 @@ class TariffWhere {
   final List<String> notAreas;
   final List<String> notAdm;
 
+  /// Only where this company runs the grid (core/grid_areas.dart).
+  final String? gridArea;
+
   /// Whether the tariff may be chosen at once where it is the only one:
   /// false where it holds for a part of the households only.
   final bool auto;
@@ -561,6 +601,7 @@ class TariffWhere {
       this.areas = const [],
       this.notAreas = const [],
       this.notAdm = const [],
+      this.gridArea,
       this.auto = true});
 }
 
@@ -649,6 +690,10 @@ class TariffRule {
 
   /// False for a tariff the user does not pick (Denmark's grid tariff).
   final bool listed;
+
+  /// A grid fee per time of day that the user picks next to a fixed price
+  /// (Germany, § 14a EnWG Modul 3): not a contract ([listed] is false).
+  final bool gridFee;
   final List<TariffPeriod> periods;
   final String? priceCurrency;
   final String? priceLabel;
@@ -676,6 +721,7 @@ class TariffRule {
     this.weekendCheap = false,
     this.proposal = false,
     this.listed = true,
+    this.gridFee = false,
     this.priceCurrency,
     this.priceLabel,
     this.prices = const [],
@@ -687,6 +733,8 @@ class TariffRule {
   /// of [holidays].
   Band bandAt(DateTime w, bool holiday) {
     final day = ruleDay(w);
+    // A grid fee is next to a fixed price: outside its dates one price.
+    if (gridFee && !meta.inForce(day)) return Band.mid;
     final minute = w.hour * 60 + w.minute;
     for (final p in periods) {
       if (p.from != null && day.compareTo(p.from!) < 0) continue;
@@ -774,7 +822,7 @@ class TariffRule {
   /// Location facts (5 December 2026): [area], the place's GeoNames
   /// admin-1 name: a tariff of named towns or areas holds in either.
   TariffWhere? whereFor(String iso, String? adm, Region? region, String town,
-      {String? area}) {
+      {String? area, List<String>? gridAreas}) {
     for (final w in where) {
       if (w.cc != iso) continue;
       if (w.adm != null && w.adm != adm) continue;
@@ -787,6 +835,12 @@ class TariffRule {
       if (w.notTowns.contains(town)) continue;
       if (area != null && w.notAreas.contains(area)) continue;
       if (adm != null && w.notAdm.contains(adm)) continue;
+      // Not left out where the grid companies are not known.
+      if (w.gridArea != null &&
+          gridAreas != null &&
+          !gridAreas.contains(w.gridArea)) {
+        continue;
+      }
       return w;
     }
     return null;

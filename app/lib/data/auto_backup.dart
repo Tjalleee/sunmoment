@@ -23,6 +23,9 @@ import 'backup_secrets.dart'
         backupSecretsSection;
 import 'profiles.dart' show Houses;
 import 'settings.dart' show Settings;
+import 'shift_log.dart' show ShiftLog;
+import 'sun_log.dart' show SunLog;
+import 'yield_log.dart' show YieldLog;
 
 /// "Automatische back-up" (owner, 23 November 2026; internal notes):
 /// off unless the user turns it on in Settings → "Je gegevens". Android
@@ -130,6 +133,15 @@ class AutoBackupState {
   /// push the last good copy out. At most one such file.
   final String? keepFile;
 
+  /// The last backup made before a log (runs, generation)
+  /// was found damaged and started empty: it still has what the log lost,
+  /// so the rotation never deletes it either. One file next to [keepFile].
+  final String? keepLogFile;
+
+  /// The damaged copies ([damagedLogKeys]) known already, so one damage
+  /// keeps one file and not a newer one at every backup after it.
+  final Set<String> damagedSeen;
+
   /// Back-up koppelsleutels: whether the last backup holds the device
   /// keys (encrypted); null when not known (written before this was kept).
   final bool? lastWithKeys;
@@ -145,8 +157,13 @@ class AutoBackupState {
     this.triedUtc,
     this.problem,
     this.keepFile,
+    this.keepLogFile,
+    this.damagedSeen = const {},
     this.lastWithKeys,
   });
+
+  /// The files the rotation never deletes.
+  Set<String> get kept => {?keepFile, ?keepLogFile};
 
   /// Whether the last backup was read back and found right.
   bool get lastChecked =>
@@ -164,6 +181,8 @@ class AutoBackupState {
     AutoBackupProblem? problem,
     bool clearProblem = false,
     String? keepFile,
+    String? keepLogFile,
+    Set<String>? damagedSeen,
     bool? lastWithKeys,
     bool clearWithKeys = false,
   }) =>
@@ -178,6 +197,8 @@ class AutoBackupState {
         triedUtc: clearProblem ? null : (triedUtc ?? this.triedUtc),
         problem: clearProblem ? null : (problem ?? this.problem),
         keepFile: keepFile ?? this.keepFile,
+        keepLogFile: keepLogFile ?? this.keepLogFile,
+        damagedSeen: damagedSeen ?? this.damagedSeen,
         lastWithKeys:
             clearWithKeys ? null : (lastWithKeys ?? this.lastWithKeys),
       );
@@ -193,6 +214,8 @@ class AutoBackupState {
         'triedUtc': ?triedUtc?.toUtc().toIso8601String(),
         'problem': ?problem?.name,
         'keepFile': ?keepFile,
+        'keepLogFile': ?keepLogFile,
+        if (damagedSeen.isNotEmpty) 'damagedSeen': damagedSeen.toList(),
         'withKeys': ?lastWithKeys,
       };
 
@@ -208,6 +231,8 @@ class AutoBackupState {
     final folder = str('folder');
     final file = str('lastFile');
     final keep = str('keepFile');
+    final keepLog = str('keepLogFile');
+    final seen = j['damagedSeen'];
     return AutoBackupState(
       on: j['on'] == true && folder != null,
       folder: folder,
@@ -223,6 +248,14 @@ class AutoBackupState {
           .firstOrNull,
       keepFile:
           keep != null && autoBackupFilePattern.hasMatch(keep) ? keep : null,
+      keepLogFile: keepLog != null && autoBackupFilePattern.hasMatch(keepLog)
+          ? keepLog
+          : null,
+      damagedSeen: {
+        if (seen is List)
+          for (final k in seen)
+            if (k is String) k
+      },
       lastWithKeys: j['withKeys'] is bool ? j['withKeys'] as bool : null,
     );
   }
@@ -308,18 +341,21 @@ bool autoBackupDue(AutoBackupState s,
 /// newest [autoBackupKeep], and [replaced] (the previous backup with the
 /// same content, so a week without changes does not push out the last
 /// different one). Never [written], never [keep] (P044-0: the last copy
-/// from before the settings broke, not counted), never another file.
+/// from before the settings or a log broke, not counted), never another
+/// file.
 List<String> autoBackupToDelete(List<String> names,
-    {required String written, String? replaced, String? keep}) {
+    {required String written,
+    String? replaced,
+    Set<String> keep = const {}}) {
   final ours = {
     for (final n in names)
-      if (autoBackupFilePattern.hasMatch(n) && n != keep) n,
+      if (autoBackupFilePattern.hasMatch(n) && !keep.contains(n)) n,
     written,
   };
   final delete = <String>{};
   if (replaced != null &&
       replaced != written &&
-      replaced != keep &&
+      !keep.contains(replaced) &&
       autoBackupFilePattern.hasMatch(replaced) &&
       ours.contains(replaced)) {
     delete.add(replaced);
@@ -619,7 +655,9 @@ class AutoBackup {
         on: true,
         folder: picked.uri,
         folderName: picked.name,
-        keepFile: keep));
+        keepFile: keep,
+        keepLogFile: same ? before.keepLogFile : null,
+        damagedSeen: same ? before.damagedSeen : const {}));
     await run(force: true);
     return load();
   }
@@ -631,9 +669,12 @@ class AutoBackup {
   static Future<void> turnOff() async {
     final before = await load();
     if (before.folder != null) await folder.release(before.folder!);
-    final keep = before.keepFile;
-    if (keep != null && before.folder != null) {
-      await _save(AutoBackupState(folder: before.folder, keepFile: keep));
+    if (before.kept.isNotEmpty && before.folder != null) {
+      await _save(AutoBackupState(
+          folder: before.folder,
+          keepFile: before.keepFile,
+          keepLogFile: before.keepLogFile,
+          damagedSeen: before.damagedSeen));
     } else {
       await SharedPreferencesAsync().remove(autoBackupKey);
     }
@@ -686,10 +727,39 @@ class AutoBackup {
               folderName: s.folderName,
               triedUtc: s.triedUtc,
               problem: s.problem,
-              keepFile: s.keepFile);
+              keepFile: s.keepFile,
+              keepLogFile: s.keepLogFile,
+              damagedSeen: s.damagedSeen);
+
+  /// The logs in a backup, by the copy kept when one was found damaged
+  /// (data/json_store.dart).
+  static const damagedLogKeys = {
+    SunLog.corruptBackupKey,
+    ShiftLog.corruptBackupKey,
+    YieldLog.corruptBackupKey,
+  };
+
+  /// A log found damaged since the last backup: that backup is the last
+  /// one with what the log held, so it is kept for good. Before, two
+  /// weekly backups with the emptied log deleted it.
+  static Future<AutoBackupState> _keepBeforeDamage(AutoBackupState s) async {
+    // Read once: a damaged log is only found (and kept aside) by reading.
+    await SunLog.load();
+    await ShiftLog.load();
+    await YieldLog.load();
+    final have = await SharedPreferencesAsync().getKeys(
+        allowList: damagedLogKeys);
+    final fresh = have.difference(s.damagedSeen);
+    if (fresh.isEmpty) return s;
+    final next = s.copyWith(
+        keepLogFile: s.keepLogFile ?? s.lastFile,
+        damagedSeen: {...s.damagedSeen, ...fresh});
+    await _save(next);
+    return next;
+  }
 
   static Future<AutoBackupRun> _run(bool force, DateTime? deadline) async {
-    final s = await load();
+    var s = await load();
     final dir = s.folder;
     if (!s.on || dir == null) return AutoBackupRun.notDue;
     // P044-0: settings that cannot be read are not a backup; and the last
@@ -723,6 +793,8 @@ class AutoBackup {
     if (house == null) return AutoBackupRun.notDue;
     final text = await buildFile();
     if (await Houses.steadyActiveId() != house) return AutoBackupRun.notDue;
+    // After the file was made: that read every log.
+    s = await _keepBeforeDamage(s);
     final hash = autoBackupHash(text);
     if (!force && !autoBackupDue(s, nowUtc: now, hash: hash)) {
       return AutoBackupRun.notDue;
@@ -744,7 +816,7 @@ class AutoBackup {
     final name = autoBackupFileName(now);
     // The kept copy is never written over, also not by "Nu een back-up
     // maken" (P044-0); the next day's backup gets its own name.
-    if (name == s.keepFile) return AutoBackupRun.notDue;
+    if (s.kept.contains(name)) return AutoBackupRun.notDue;
     final result = await folder.write(dir, name, text);
     // The switch may have gone off (or "Alles wissen") meanwhile: then
     // nothing is stored again.
@@ -766,7 +838,7 @@ class AutoBackup {
       // fixer 97: the file that failed goes, so a later rotation never
       // counts it as one of the newest and pushes a good one out. Not the
       // kept copy (P044-0), which is never written over by a due backup.
-      if (name != current.keepFile) await folder.delete(dir, name);
+      if (!current.kept.contains(name)) await folder.delete(dir, name);
       await _save(_forgetSameName(current, name).copyWith(
           triedUtc: now, problem: AutoBackupProblem.unreadable));
       return AutoBackupRun.failed;
@@ -792,7 +864,7 @@ class AutoBackup {
         names.contains(name) ? names : [...names, name],
         written: name,
         replaced: names.contains(replaced) ? replaced : null,
-        keep: current.keepFile)) {
+        keep: current.kept)) {
       if (late()) break;
       await folder.delete(dir, n);
     }

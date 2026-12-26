@@ -1,4 +1,5 @@
 import 'dart:convert';
+import 'dart:typed_data' show BytesBuilder;
 
 import 'package:flutter/foundation.dart';
 import 'package:flutter/services.dart';
@@ -28,16 +29,45 @@ Future<void> loadWorldPlaces() {
     try {
       final data = await debugWorldAssetLoader(worldPlacesAsset);
       // P066-1: decoded and parsed off the UI thread, as the villages are.
-      _placesWorld = await compute(
-          (Uint8List b) => parseWorldPlaces(utf8.decode(b)),
-          data.buffer.asUint8List(data.offsetInBytes, data.lengthInBytes),
+      // Their search names too: folding 7000+ towns in the picker held up
+      // the first letter typed.
+      final (places, keys) = await compute((Uint8List b) {
+        final places = parseWorldPlaces(utf8.decode(b));
+        return (places, worldTownKeys(places));
+      }, data.buffer.asUint8List(data.offsetInBytes, data.lengthInBytes),
           debugLabel: 'places.world');
+      _placesWorldKeys = keys;
+      _placesWorld = places;
     } catch (e) {
       await logError('places.world', e, typeOnly: true);
     } finally {
       _loadingWorld = null;
     }
   }();
+}
+
+/// The folded search names of [placesWorld], in the same order; empty
+/// when the towns were set by a test ([debugSetPlacesWorld]).
+List<List<String>> get placesWorldKeys => _placesWorldKeys;
+List<List<String>> _placesWorldKeys = const [];
+
+/// The names a world town is found by, folded ([foldForSearch]): its own,
+/// in plain letters, in other languages and its earlier ones ("Bombay",
+/// [worldTownAliases]).
+List<List<String>> worldTownKeys(List<Place> places) {
+  final aliases = <(String, String), List<String>>{};
+  for (final (cc, other, name) in worldTownAliases) {
+    (aliases[(cc, name)] ??= []).add(foldForSearch(other));
+  }
+  return [
+    for (final p in places)
+      [
+        foldForSearch(p.name),
+        if (p.ascii != null) foldForSearch(p.ascii!),
+        for (final n in p.otherNames ?? const <String>[]) foldForSearch(n),
+        ...?aliases[(p.cc ?? '', p.name)],
+      ],
+  ];
 }
 
 /// update 4 (a50 #27): whether [loadWorldPlaces] is reading now.
@@ -63,7 +93,10 @@ List<Place> parseWorldPlaces(String tsv) => List.unmodifiable([
 
 /// Sets [placesWorld] without the asset bundle (tests); empty: not read.
 @visibleForTesting
-void debugSetPlacesWorld(List<Place> places) => _placesWorld = places;
+void debugSetPlacesWorld(List<Place> places) {
+  _placesWorld = places;
+  _placesWorldKeys = const [];
+}
 
 // PLACES (precision work, 27 Nov 2026): the villages of every other
 // country, from GeoNames cities500 (CC BY 4.0), made by
@@ -98,7 +131,8 @@ Future<void> loadWorldVillages(String cc) {
     try {
       final d = await debugWorldVillageAssetLoader(worldVillagesAsset);
       final v = await compute(
-          (Uint8List b) => parseWorldVillages(utf8.decode(b), cc),
+          (Uint8List b) =>
+              parseWorldVillages(utf8.decode(countryLines(b, cc)), cc),
           d.buffer.asUint8List(d.offsetInBytes, d.lengthInBytes),
           debugLabel: 'places.worldVillages');
       _worldVillages = {..._worldVillages, cc: v.villages};
@@ -135,6 +169,57 @@ bool countryFieldIs(String line, String cc) {
   final end = line.indexOf('\t', start);
   if (end < 0) return true;
   return end - start == cc.length && line.startsWith(cc, start);
+}
+
+/// Only the lines of country [cc] in [tsv], picked out before the text is
+/// decoded: the village files hold every country (11 MB each), and turning
+/// all of it into a string took most of the time and memory of opening the
+/// town search. A line with fewer fields stays in, so the parser still
+/// reports it as bad ([countryFieldIs]).
+Uint8List countryLines(Uint8List tsv, String cc) {
+  final want = ascii.encode(cc);
+  final out = BytesBuilder(copy: false);
+  final n = tsv.length;
+  var line = 0;
+  // Where a stretch of lines to keep began (-1: none), so a file sorted
+  // by country is copied in one piece.
+  var keep = -1;
+  while (line < n) {
+    var i = line;
+    var tabs = 0;
+    var field = -1;
+    var c = 0;
+    while (i < n && (c = tsv[i]) != 0x0a) {
+      i++;
+      if (c == 0x09 && ++tabs == 3) {
+        field = i;
+        break;
+      }
+    }
+    final end = field + want.length;
+    var match = field < 0;
+    if (!match && end < n && tsv[end] == 0x09) {
+      match = true;
+      for (var k = 0; k < want.length; k++) {
+        if (tsv[field + k] != want[k]) {
+          match = false;
+          break;
+        }
+      }
+    }
+    while (i < n && tsv[i] != 0x0a) {
+      i++;
+    }
+    if (match) {
+      if (keep < 0) keep = line;
+    } else if (keep >= 0) {
+      out.add(Uint8List.sublistView(tsv, keep, line));
+      keep = -1;
+    }
+    line = i + 1;
+  }
+  if (keep >= 0) out.add(Uint8List.sublistView(tsv, keep, n));
+  return out.takeBytes();
 }
 
 /// The villages of country [cc] in [tsv] (the format of
@@ -254,7 +339,7 @@ Future<void> loadVillages([String? cc]) {
       await Future.wait([
         if (needVillages)
           _readAsset(villagesAsset, (String t) => parseVillagesFolded(t, cc),
-                  'places.villages')
+                  'places.villages', cc: cc)
               .then((v) {
             if (v == null) return;
             _villages = {..._villages, ...v.villages};
@@ -316,16 +401,21 @@ void releaseVillages() {
 bool get villagesLoading => _loadingVillages.isNotEmpty;
 
 /// The asset [path] parsed with [parse] off the UI thread, or null (logged
-/// as [where]) when it cannot be read or parsed.
+/// as [where]) when it cannot be read or parsed. With [cc] only the lines
+/// of that country ([countryLines]).
 Future<T?> _readAsset<T>(
-    String path, T Function(String) parse, String where) async {
+    String path, T Function(String) parse, String where,
+    {String? cc}) async {
   try {
     final d = await debugVillageAssetLoader(path);
     // P066-1: the bytes go to the other isolate and are decoded there; an
     // 11 MB decode on the UI thread froze the picker's page transition.
     final bytes = d.buffer.asUint8List(d.offsetInBytes, d.lengthInBytes);
     return await compute(
-        (Uint8List b) => parse(utf8.decode(b)), bytes, debugLabel: where);
+        (Uint8List b) =>
+            parse(utf8.decode(cc == null ? b : countryLines(b, cc))),
+        bytes,
+        debugLabel: where);
   } catch (e) {
     await logError(where, e, typeOnly: true);
     return null;

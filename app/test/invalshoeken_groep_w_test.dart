@@ -163,7 +163,8 @@ void main() {
             reason: 'no weather forecast behind a plan on the price');
         final lines = copied!.split('\n');
         // Fixer 35 (r94): a night tariff is "Vannacht", as Today.
-        expect(lines.first, S.prijsVannachtTitel('23:00–07:00'));
+        // The first line is the date.
+        expect(lines[1], S.prijsVannachtTitel('23:00–07:00'));
         // The runs Today shows, in the widget's words (a timer that
         // asks for the finish time: "klaar 01:30").
         expect(copied,

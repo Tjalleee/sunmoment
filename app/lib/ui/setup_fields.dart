@@ -13,13 +13,16 @@ import '../config.dart'
         readyByEnabled;
 import '../core/appliance_spec.dart';
 import '../core/day_plan.dart';
-import '../core/place_clock.dart' show hhmm, rtlText, stepTip, unitText;
+import '../core/place_clock.dart'
+    show hhmm, placeNow, rtlText, stepTip, unitText;
 import '../core/sun_gain.dart' show kDishwasherRunKwh, kWasherRunKwh;
+import '../core/when_away.dart' show leaveAdvicePossible;
 import '../data/savings.dart';
 import '../data/settings.dart';
 import '../data/world_currencies.dart';
 import '../data/yield_log.dart' show YieldLog;
 import '../l10n/strings.dart';
+import 'calm_column.dart';
 import 'announce.dart';
 import 'appliance_icons.dart';
 import 'contract_fields.dart' show BigChoice;
@@ -253,8 +256,8 @@ class TimerFields extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final details = part != TimerPart.kind;
-    return Column(
-      crossAxisAlignment: CrossAxisAlignment.start,
+    return CalmColumn(
+      stretch: false,
       children: [
         if (part != TimerPart.details) ...[
         QuestionText(question),
@@ -442,8 +445,8 @@ class DishwasherTimerFields extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final same = hasWasher && kind == null;
-    return Column(
-      crossAxisAlignment: CrossAxisAlignment.start,
+    return CalmColumn(
+      stretch: false,
       children: [
         if (hasWasher && part != TimerPart.details)
           SunSwitchTile(
@@ -605,6 +608,11 @@ class ApplianceTimerFields extends StatelessWidget {
   /// [attendedRunsEnabled]. Called with the appliance and the new value.
   final void Function(String id, bool on)? onAttended;
 
+  /// "Mag hij aan als er niemand thuis is?" in place of [onAttended]'s
+  /// switch for the dishwasher without a timer, when given (Settings
+  /// only). Called with the appliance and the answer.
+  final void Function(String id, bool yes)? onAway;
+
   /// A-15 (cluster gamma, [readyByEnabled]): "Klaar vóór …" under each
   /// appliance's timer, when given (Settings only). Called with the
   /// appliance and the minutes after midnight, or null to clear it.
@@ -617,6 +625,7 @@ class ApplianceTimerFields extends StatelessWidget {
       this.leadingGap = true,
       this.foldDetails = false,
       this.onAttended,
+      this.onAway,
       this.onReadyBy});
 
   @override
@@ -664,11 +673,12 @@ class ApplianceTimerFields extends StatelessWidget {
                     onPressed: () => unawaited(openTimerHelp(context)),
                   ),
                 ),
-              sized(_attendedSwitch(context, a)),
+              sized(_attendedSwitch(context, a) ?? _awayQuestion(context, a)),
               ?_readyByTile(context, a),
               const SizedBox(height: 4),
               MoreDetailsTile(
                 key: ValueKey('details_${a.id}'),
+                spoken: _ofAppliance(a, S.meerDetails),
                 subtitle: _detailsSummary(a),
                 children: _fields(a, washer, TimerPart.details),
               ),
@@ -677,6 +687,11 @@ class ApplianceTimerFields extends StatelessWidget {
       ],
     );
   }
+
+  /// Three appliances have the same rows: a screen reader that lands on
+  /// one hears whose it is, and the time picker says it to everyone.
+  static String _ofAppliance(ApplianceId a, String words) =>
+      S.veld(S.applianceName(a.id), words);
 
   /// c5pkg6 (p3-A): the switch "Alleen als er iemand thuis is", with what
   /// it does in its subtitle and the safety advice ([S.brandveilig])
@@ -708,11 +723,44 @@ class ApplianceTimerFields extends StatelessWidget {
         SwitchListTile.adaptive(
           key: ValueKey('alleen_thuis_${a.id}'),
           contentPadding: EdgeInsets.zero,
-          title: Text(S.thuisAlleenTitel),
+          title: Text(S.thuisAlleenTitel,
+              semanticsLabel: _ofAppliance(a, S.thuisAlleenTitel)),
           subtitle: WholeWords(child: Text(on ? S.thuisAlleenAan : S.thuisAlleenUit)),
           value: on,
           onChanged: (v) => set(a.id, v),
         ),
+        Text(S.brandveilig,
+            style: Theme.of(context).textTheme.bodySmall?.copyWith(
+                color: Theme.of(context).colorScheme.onSurfaceVariant)),
+      ],
+    );
+  }
+
+  /// The question Today asks once ([AwayQuestion]), here to change the
+  /// answer: only without a timer, where [leaveStarts] can use it.
+  Widget? _awayQuestion(BuildContext context, ApplianceId a) {
+    final set = onAway;
+    if (set == null || !Settings.awayChoices.contains(a.id)) return null;
+    final timer = s
+        .toAppliances()
+        .any((x) => x.id == a.id && x.timerKind != TimerKind.none);
+    if (timer ||
+        (s.awayAnswer(a.id) == null && !leaveAdvicePossible(s, placeNow()))) {
+      return null;
+    }
+    return Column(
+      key: ValueKey('weg_vraag_${a.id}'),
+      crossAxisAlignment: CrossAxisAlignment.start,
+      children: [
+        const SizedBox(height: 16),
+        QuestionText(S.eigenWegVraag),
+        const SizedBox(height: 8),
+        Choices<bool>(
+          choices: [(S.ja, true), (S.nee, false)],
+          selected: s.awayAnswer(a.id),
+          onSelected: (yes) => set(a.id, yes),
+        ),
+        const SizedBox(height: 4),
         Text(S.brandveilig,
             style: Theme.of(context).textTheme.bodySmall?.copyWith(
                 color: Theme.of(context).colorScheme.onSurfaceVariant)),
@@ -730,7 +778,8 @@ class ApplianceTimerFields extends StatelessWidget {
     return ListTile(
       key: ValueKey('klaar_voor_${a.id}'),
       contentPadding: EdgeInsets.zero,
-      title: Text(S.klaarVoor),
+      title: Text(S.klaarVoor,
+          semanticsLabel: _ofAppliance(a, S.klaarVoor)),
       subtitle: Text(m == null
           ? '${S.klaarVoorGeen} · ${S.klaarVoorUitleg}'
           : hhmm(DateTime(2000, 1, 1, m ~/ 60, m % 60))),
@@ -740,8 +789,9 @@ class ApplianceTimerFields extends StatelessWidget {
               key: ValueKey('klaar_voor_weg_${a.id}'),
               // Weghalen in context, as the date clear in epsilon_fields
               // does; not the empty state's label.
-              tooltip: '${S.weghalen}: ${S.klaarVoor}',
-              icon: const AppIcon(Icons.close),
+              tooltip: S.veld(S.weghalen, S.klaarVoor),
+              icon: AppIcon(Icons.close,
+                  semanticLabel: S.applianceName(a.id)),
               onPressed: () => set(a.id, null),
             ),
       onTap: () async {
@@ -754,7 +804,7 @@ class ApplianceTimerFields extends StatelessWidget {
           // GROUP-AP: now the dial, also with large text: the SDK's fields to
           // type in have a fixed height and cut off "OK" from 130 % text
           // (35-509 px over); the fields stay one tap away.
-          helpText: S.klaarVoor,
+          helpText: _ofAppliance(a, S.klaarVoor),
         );
         if (t == null) return;
         set(a.id, t.hour * 60 + t.minute);
@@ -951,8 +1001,13 @@ class ApplianceTimerFields extends StatelessWidget {
 /// lines above and below while open.
 class MoreDetailsTile extends StatelessWidget {
   final String? subtitle;
+
+  /// The title for a screen reader, where several such tiles stand on one
+  /// screen; null: as shown.
+  final String? spoken;
   final List<Widget> children;
-  const MoreDetailsTile({super.key, this.subtitle, required this.children});
+  const MoreDetailsTile(
+      {super.key, this.subtitle, this.spoken, required this.children});
 
   @override
   Widget build(BuildContext context) => Theme(
@@ -964,6 +1019,7 @@ class MoreDetailsTile extends StatelessWidget {
           childrenPadding: EdgeInsets.zero,
           expandedCrossAxisAlignment: CrossAxisAlignment.stretch,
           title: Text(S.meerDetails,
+              semanticsLabel: spoken,
               style: Theme.of(context).textTheme.titleSmall),
           subtitle: subtitle == null ? null : Text(subtitle!),
           children: children,
@@ -1043,8 +1099,7 @@ class DryerKwhFields extends StatelessWidget {
     final heatPump = value != null &&
         (value! - Settings.heatPumpDryerKwh).abs() < 1e-9;
     final theme = Theme.of(context);
-    return Column(
-      crossAxisAlignment: CrossAxisAlignment.stretch,
+    return CalmColumn(
       children: [
         const SizedBox(height: 16),
         QuestionText(S.drogerSoortVraag),
@@ -1112,7 +1167,7 @@ class LabelAbove extends StatelessWidget {
     // field's own node is not allowed).
     return Semantics(
       container: true,
-      label: unit == null ? label : '$label, $unit',
+      label: unit == null ? label : '$label${S.listSeparator}$unit',
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.stretch,
         children: [
@@ -1369,8 +1424,8 @@ class RoofTypeChips extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return Column(
-      crossAxisAlignment: CrossAxisAlignment.start,
+    return CalmColumn(
+      stretch: false,
       children: [
         QuestionText(question ?? (plugIn ? S.stekkerStand : S.soortDak)),
         const SizedBox(height: 8),
@@ -1450,8 +1505,8 @@ class SecondSideFields extends StatelessWidget {
     final first = Strings.compassIndex(azimuthDeg);
     final second = Strings.compassIndex(side2AzimuthDeg);
     final opposite = (azimuthDeg + 180) % 360;
-    return Column(
-      crossAxisAlignment: CrossAxisAlignment.start,
+    return CalmColumn(
+      stretch: false,
       children: [
         QuestionText(S.tweedeKant),
         const SizedBox(height: 8),
@@ -1723,8 +1778,8 @@ class RoofPartsEditor extends StatelessWidget {
       for (var i = 0; i < parts.length; i++)
         _title(i, parts[i].plugIn ? no : ++no, roofCount),
     ];
-    return Column(
-      crossAxisAlignment: CrossAxisAlignment.start,
+    return CalmColumn(
+      stretch: false,
       children: [
         for (var i = 0; i < parts.length; i++)
           Card(
@@ -1749,7 +1804,7 @@ class RoofPartsEditor extends StatelessWidget {
                           IconButton(
                             icon: const AppIcon(Icons.delete_outline),
                             // Names the surface for screen readers.
-                            tooltip: '${S.dakvlakWeghalen}: ${titles[i]}',
+                            tooltip: S.veld(S.dakvlakWeghalen, titles[i]),
                             onPressed: () =>
                                 _change([...parts]..removeAt(i)),
                           ),
@@ -1921,8 +1976,8 @@ class _HeatPumpFieldsState extends State<HeatPumpFields> {
           selected: selected,
           onSelected: (_) => on(),
         );
-    return Column(
-      crossAxisAlignment: CrossAxisAlignment.start,
+    return CalmColumn(
+      stretch: false,
       children: [
         QuestionWithInfo(
             question: S.warmtepompVraag,
@@ -2776,7 +2831,10 @@ class _ValueStepperState extends State<ValueStepper> {
       children: [
         _button(false),
         Expanded(
-          child: Column(
+          // Free of the round buttons, also when the hint fills its line.
+          child: Padding(
+            padding: const EdgeInsets.symmetric(horizontal: 8),
+            child: Column(
             children: [
               // "10 panelen" between the two round buttons: smaller with
               // large letters instead of "10 pa" and "nelen".
@@ -2796,6 +2854,7 @@ class _ValueStepperState extends State<ValueStepper> {
                     textAlign: TextAlign.center,
                     style: theme.textTheme.bodySmall),
             ],
+            ),
           ),
         ),
         _button(true),
@@ -2830,8 +2889,7 @@ class SomeoneHomeField extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final theme = Theme.of(context);
-    return Column(
-      crossAxisAlignment: CrossAxisAlignment.stretch,
+    return CalmColumn(
       children: [
         if (withSun)
           QuestionWithInfo(

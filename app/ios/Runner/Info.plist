@@ -61,10 +61,12 @@
 	<key>CFBundleURLTypes</key>
 	<!-- Only so that a link can open the app: the in-app events in the App
 	     Store need an "Event Deep Link" (sunmoment://open,
-	     tool/appstore_promotie.py). The app does nothing with the link
-	     itself; FlutterDeepLinkingEnabled below stays off. From a cold
-	     start it opens on its own first screen, where the timer is; an app
-	     already in the background comes forward on the screen it was on. -->
+	     tool/appstore_promotie.py). The app's own widget adds the
+	     day it shows (sunmoment://morgen, AppDelegate.swift dayAction);
+	     with any other link the app only opens: from a cold start on its
+	     own first screen, where the timer is; an app already in the
+	     background comes forward on the screen it was on.
+	     FlutterDeepLinkingEnabled below stays off. -->
 	<array>
 		<dict>
 			<key>CFBundleURLName</key>
@@ -172,6 +174,15 @@
 		<string>_shelly._tcp</string>
 		<string>_energydongle._tcp</string>
 		<string>_chargee_p1._tcp</string>
+		<string>_ecoflow._tcp</string>
+		<string>_esphomelib._tcp</string>
+		<string>_everhome._tcp</string>
+		<string>_home-assistant._tcp</string>
+		<string>_iometer._tcp</string>
+		<string>_nrgkick._tcp</string>
+		<string>_openevse._tcp</string>
+		<string>_stromleser._tcp</string>
+		<string>_wattwaechter._tcp</string>
 	</array>
 </dict>
 </plist>

@@ -40,7 +40,15 @@ class TheRepository(unittest.TestCase):
     def test_the_app_browses_these_types(self):
         self.assertEqual(k.browsed_types(k.APP) - k.REFUSED_TYPES,
                          {"_shelly._tcp", "_energydongle._tcp",
-                          "_chargee_p1._tcp"})
+                          "_chargee_p1._tcp", "_ecoflow._tcp",
+                          "_esphomelib._tcp", "_everhome._tcp",
+                          "_home-assistant._tcp", "_iometer._tcp",
+                          "_nrgkick._tcp", "_openevse._tcp",
+                          "_stromleser._tcp", "_wattwaechter._tcp",
+                          "_http._tcp"})
+        # Not on the iPhone: its search connects to every web server.
+        self.assertNotIn("_http._tcp",
+                         k.ios_koppelen.load(k.APP)["bonjour_services"])
 
     def test_the_brand_off_list_ships_empty(self):
         with open(os.path.join(k.APP, k.BRAND_OFF), encoding="utf-8") as f:

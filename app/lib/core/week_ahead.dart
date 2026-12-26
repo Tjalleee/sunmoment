@@ -103,6 +103,14 @@ class DayOutlook {
   final bool hasForecast;
   final DayVerdict verdict;
 
+  /// [DayPlan.skyVerdict]: the day's own word where the sky and the
+  /// panels disagree; else null.
+  final DayVerdict? skyVerdict;
+
+  /// The word and picture the day is shown with ([DayPlan.sky]); what is
+  /// compared or advised stays on [verdict].
+  DayVerdict get sky => skyVerdict ?? verdict;
+
   /// Energy of the best two hours. Only for comparing days, never shown.
   final double blockKwh;
 
@@ -125,12 +133,14 @@ class DayOutlook {
     required this.index,
     required this.hasForecast,
     required this.verdict,
+    this.skyVerdict,
     required this.blockKwh,
     this.fromUtc,
     this.toUtc,
     this.washKwh,
     this.maxTempC,
     this.away = false,
+    this.noStarter = false,
     this.windowed = true,
     this.estimated = false,
     this.madeDaysAgo = 0,
@@ -148,15 +158,36 @@ class DayOutlook {
         index: index,
         hasForecast: hasForecast,
         verdict: verdict,
+        skyVerdict: skyVerdict,
         blockKwh: blockKwh,
         fromUtc: fromUtc,
         toUtc: toUtc,
         washKwh: washKwh,
         maxTempC: maxTempC,
         away: away,
+        noStarter: noStarter,
         windowed: windowed,
         estimated: estimated,
         madeDaysAgo: days,
+      );
+
+  /// This day as one nobody can use ([noStarter]).
+  DayOutlook withoutStarter() => DayOutlook(
+        day: day,
+        index: index,
+        hasForecast: hasForecast,
+        verdict: verdict,
+        skyVerdict: skyVerdict,
+        blockKwh: blockKwh,
+        fromUtc: fromUtc,
+        toUtc: toUtc,
+        washKwh: washKwh,
+        maxTempC: maxTempC,
+        away: away,
+        noStarter: true,
+        windowed: windowed,
+        estimated: estimated,
+        madeDaysAgo: madeDaysAgo,
       );
 
   /// Fixer 6 (R14): most of this day's sunlight was estimated from the
@@ -182,6 +213,11 @@ class DayOutlook {
   /// _awayAware): nobody runs anything, so it never competes for a
   /// message nor counts as a better day ahead.
   final bool away;
+
+  /// Nobody is home while the sun shines and what would wait for this day
+  /// has no timer: its sun shows, but it is no day to wait for, nor one
+  /// whose hours to name (core/when_away.dart nobodyToStart).
+  final bool noStarter;
 
   /// From the day after tomorrow on, a forecast is a rough guess;
   /// counted from the day the forecast was made ([madeDaysAgo], V3).
@@ -217,6 +253,7 @@ DayOutlook dayOutlook({
     index: index,
     hasForecast: hasForecast,
     verdict: plan.verdict,
+    skyVerdict: plan.skyVerdict,
     blockKwh: block?.kwh ?? 0,
     fromUtc: windowed ? plan.windowStartUtc : block?.startUtc,
     toUtc: windowed ? plan.windowEndUtc : block?.endUtc,
@@ -436,7 +473,7 @@ class WeekOutlook {
   DayOutlook? bestAfter(int ref) {
     if (ref >= days.length) return null;
     return bestWashDay(
-      days.where((d) => withinWait(d, ref)),
+      days.where((d) => !d.noStarter && withinWait(d, ref)),
       floorKwh: floorKwh,
       ref: days[ref],
     );
@@ -463,6 +500,7 @@ class WeekOutlook {
           d.index > ref &&
           d.hasForecast &&
           !d.away &&
+          !d.noStarter &&
           d.useVerdict.index < r.useVerdict.index);
       // Only "no better day comes" when we can actually see days ahead,
       // and none of them has a better label.
@@ -472,9 +510,10 @@ class WeekOutlook {
       final betterAway = days.any((d) =>
           d.index > ref &&
           d.hasForecast &&
-          d.away &&
+          (d.away || d.noStarter) &&
           d.useVerdict.index < r.useVerdict.index);
       if (r.usable &&
+          !r.noStarter &&
           !betterAhead &&
           !betterAway &&
           r.blockKwh >= floorKwh &&
@@ -497,7 +536,7 @@ class WeekOutlook {
     if (tab != 0 || offGrid || days.isEmpty) return null;
     if (lowSunAdvice(tab, nowUtc).kind == LowSun.bestChance) return null;
     final r = days[0];
-    if (!r.usable || r.blockKwh <= 0 || !r.toUtc!.isAfter(nowUtc)) {
+    if (!r.usable || r.noStarter || r.blockKwh <= 0 || !r.toUtc!.isAfter(nowUtc)) {
       return null;
     }
     return (r.fromUtc!, r.toUtc!);
@@ -515,7 +554,7 @@ class WeekOutlook {
   /// was voor maandag" as well).
   DayOutlook? weekBest() {
     if (days.length < 2) return null;
-    final coming = days.where((d) => d.index > 0);
+    final coming = days.where((d) => d.index > 0 && !d.noStarter);
     // Logic cycle 2, round 1: the same days as [bestAfter](1) (at most
     // [kWaitMaxDays] after Monday), standing out from the whole week.
     // Before, all five days competed, so Sunday could name Friday while
@@ -569,7 +608,11 @@ class WeekOutlook {
   int? grabDay(int ref, {DateTime? nowUtc}) {
     if (ref < 0 || ref > 1 || ref >= days.length) return null;
     final r = days[ref];
-    if (!r.usable || r.useVerdict == DayVerdict.weinigZon) return null;
+    if (!r.usable ||
+        r.noStarter ||
+        r.useVerdict == DayVerdict.weinigZon) {
+      return null;
+    }
     if (ref == 0 && nowUtc != null && !r.toUtc!.isAfter(nowUtc)) return null;
     if (bestAfter(ref) != null) return null;
     bool grey(DayOutlook d) {

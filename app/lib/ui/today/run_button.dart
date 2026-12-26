@@ -12,7 +12,7 @@ import '../../devices/smart_plug.dart';
 import '../../feedback/error_log.dart' show logError;
 import '../../config.dart' show newLookEnabled;
 import '../../l10n/strings.dart';
-import '../announce.dart' show announce;
+import '../announce.dart' show announce, barTime;
 import '../app_icon.dart';
 import '../icon_scale.dart' show scaledIconSize;
 import '../theme.dart' show startEdgeLink;
@@ -92,6 +92,14 @@ class _AangezetButtonState extends State<AangezetButton> {
   /// cheer, no second "logged" for the screen.
   bool _busy = false;
 
+  final _focus = FocusNode();
+
+  @override
+  void dispose() {
+    _focus.dispose();
+    super.dispose();
+  }
+
   Future<void> _log() async {
     if (_busy) return;
     _busy = true;
@@ -140,7 +148,9 @@ class _AangezetButtonState extends State<AangezetButton> {
     // only a milestone is cheered.
     if (done.milestone) {
       ScaffoldMessenger.of(context)
-          .showSnackBar(SnackBar(content: partyText(S.mijlpaal(done.total))));
+          .showSnackBar(SnackBar(
+            duration: barTime(S.mijlpaal(done.total)),
+            content: partyText(S.mijlpaal(done.total))));
     }
     // R11B (review 11, #6): the rating is asked when the app comes back
     // (feedback/review_ask.dart), not at the tap.
@@ -169,6 +179,8 @@ class _AangezetButtonState extends State<AangezetButton> {
       return;
     }
     onUnlogged();
+    // The words of the button and its row change in silence: said.
+    if (mounted) announce(context, S.ongedaanGemaakt);
   }
 
   /// Afgewezen-C ([kSmartPlugSwitch]): the user's tap switches the plug
@@ -201,7 +213,9 @@ class _AangezetButtonState extends State<AangezetButton> {
         };
         announce(context, said);
         ScaffoldMessenger.of(context)
-            .showSnackBar(SnackBar(content: Text(said)));
+            .showSnackBar(SnackBar(
+            duration: barTime(said),
+            content: Text(said)));
         return;
       }
       // Stekker-simulatie: the plug is on, so the run is noted even when
@@ -213,7 +227,9 @@ class _AangezetButtonState extends State<AangezetButton> {
         final said = S.stekkerTimer((off / 60).ceil());
         announce(context, said);
         ScaffoldMessenger.of(context)
-            .showSnackBar(SnackBar(content: Text(said)));
+            .showSnackBar(SnackBar(
+            duration: barTime(said),
+            content: Text(said)));
       }
     } finally {
       _busy = false;
@@ -226,7 +242,9 @@ class _AangezetButtonState extends State<AangezetButton> {
     if (!mounted) return;
     announce(context, S.nietBewaard);
     ScaffoldMessenger.of(context)
-        .showSnackBar(SnackBar(content: Text(S.nietBewaard)));
+        .showSnackBar(SnackBar(
+            duration: barTime(S.nietBewaard),
+            content: Text(S.nietBewaard)));
   }
 
   @override
@@ -234,18 +252,36 @@ class _AangezetButtonState extends State<AangezetButton> {
     // A screen reader hears which appliance: two cards both say "Aangezet".
     final name = S.applianceName(widget.applianceId);
     final still = MediaQuery.maybeDisableAnimationsOf(context) ?? false;
-    final button = widget.logged
-        ? Semantics(
-            key: const ValueKey('undo'),
-            // Owner items 17 Nov: a button is its own node (WhyButton).
-            container: true,
-            label: '$name: ${S.ongedaanMaken}',
-            button: true,
-            // Cycle 2, round 6: excludeSemantics drops the button's own
-            // tap action; without onTap a screen reader cannot press it.
-            onTap: _unlog,
-            excludeSemantics: true,
-            child: TextButton.icon(
+    // Animation round (implementer 4): the width settles on the same
+    // clock as the fade, so what is beside or under it does not jump.
+    final time = still ? Duration.zero : const Duration(milliseconds: 200);
+    // One stop for a screen reader and one place for the keyboard, before
+    // and after the press: only its words change. With a new button for
+    // "Ongedaan maken" the reader started again at the top of the screen
+    // and the keyboard's focus went to another button.
+    final button = Semantics(
+      container: true,
+      label: widget.logged
+          ? S.veld(name, S.ongedaanMaken)
+          : widget.timer
+              ? S.markeerTimerGezet(name)
+              : S.markeerAangezet(name),
+      button: true,
+      // Cycle 2, round 6: excludeSemantics drops the button's own tap
+      // action; without onTap a screen reader cannot press it.
+      onTap: widget.logged ? _unlog : _log,
+      excludeSemantics: true,
+      child: AnimatedSwitcher(
+        duration: time,
+        switchInCurve: Curves.easeOutCubic,
+        switchOutCurve: Curves.easeInCubic,
+        // The new button fades in; the old one is gone at once.
+        layoutBuilder: (current, previous) =>
+            current ?? const SizedBox.shrink(),
+        child: widget.logged
+            ? TextButton.icon(
+                key: const ValueKey('undo'),
+                focusNode: _focus,
                 // Animation round (implementer 4): as high as "Gedaan",
                 // so the card does not jump when the two swap. Alignment
                 // round (30 Nov 2026): at the row's text edge.
@@ -253,31 +289,28 @@ class _AangezetButtonState extends State<AangezetButton> {
                     TextButton.styleFrom(minimumSize: const Size(64, 48))),
                 onPressed: _unlog,
                 icon: AppIcon(Icons.undo, size: scaledIconSize(context, 18)),
-                label: Text(S.ongedaanMaken)))
-        : Semantics(
-            key: const ValueKey('log'),
-            container: true,
-            label: widget.timer
-                ? S.markeerTimerGezet(name)
-                : S.markeerAangezet(name),
-            button: true,
-            onTap: _log,
-            excludeSemantics: true,
+                label: Text(S.ongedaanMaken))
             // Review 6, §4.1 (R6-D1): no check mark before the tap (it
             // read as "already done"); the check mark comes with the
             // done line after it. Filled and 48 high for the run that is
             // due, outlined for the ones after it.
-            child: widget.primary
+            : KeyedSubtree(
+                key: const ValueKey('log'),
+                child: widget.primary
                 ? FilledButton(
+                    focusNode: _focus,
                     style: FilledButton.styleFrom(
                         minimumSize: const Size(64, 48)),
                     onPressed: _log,
                     child: Text(widget.timer ? S.timerGezet : S.gedaan))
                 : OutlinedButton(
+                    focusNode: _focus,
                     style: OutlinedButton.styleFrom(
                         minimumSize: const Size(64, 48)),
                     onPressed: _log,
-                    child: Text(widget.timer ? S.timerGezet : S.gedaan)));
+                    child: Text(widget.timer ? S.timerGezet : S.gedaan))),
+      ),
+    );
     // Afgewezen-C: "Aan via stekker" beside it, for a run whose act is
     // switching on (not a timer) and that has a plug on this phone.
     final plug = widget.logged || widget.timer || !widget.plugAllowed
@@ -298,27 +331,16 @@ class _AangezetButtonState extends State<AangezetButton> {
                 icon: AppIcon(Icons.power_outlined,
                     size: scaledIconSize(context, 18)),
                 label: Text(S.stekkerKnop,
-                    semanticsLabel: '$name: ${S.stekkerKnop}'),
+                    semanticsLabel: S.veld(name, S.stekkerKnop)),
               ),
               button,
             ],
           );
-    // Animation round (implementer 4): the width settles on the same
-    // clock as the fade, so what is beside or under it does not jump.
-    final time = still ? Duration.zero : const Duration(milliseconds: 200);
     return AnimatedSize(
       duration: time,
       curve: Curves.easeOutCubic,
       alignment: AlignmentDirectional.centerStart,
-      child: AnimatedSwitcher(
-        duration: time,
-        switchInCurve: Curves.easeOutCubic,
-        switchOutCurve: Curves.easeInCubic,
-        // The new button fades in; the old one is gone at once.
-        layoutBuilder: (current, previous) =>
-            current ?? const SizedBox.shrink(),
-        child: shown,
-      ),
+      child: shown,
     );
   }
 }

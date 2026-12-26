@@ -62,7 +62,7 @@ void main() {
       // Sunday 1 November 2026, 10:00; the best day is Tuesday the 3rd.
       await withClock(Clock.fixed(placeDateUtc(2026, 11, 1, 10)), () async {
         await Notifications.scheduleWeekly(
-            title: 'Beste wasdag deze week: dinsdag',
+            title: 'Beste wasdag: dinsdag',
             body: 'b',
             atLocal: DateTime(2026, 11, 1, 19),
             expiresUtc: placeDateUtc(2026, 11, 4));

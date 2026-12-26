@@ -2,6 +2,7 @@ import '../core/day_plan.dart';
 import '../core/place_clock.dart' show clockTexts;
 import '../core/nudge_budget.dart';
 import '../core/explanation.dart';
+import '../core/shift_share.dart' show kSchuifKwh;
 import '../data/countries.dart';
 import '../feedback/feedback_kind.dart';
 import '../feedback/morning_why.dart' show DayNote;
@@ -114,7 +115,7 @@ class StringsHu extends Strings {
       "Itt a betáplált áramért kevesebbet kapsz, mint amennyibe a hálózati áram kerül. A saját felhasználás tehát megéri.";
   @override
   String get terugkoopEigen =>
-      "Itt a hálózatba táplált áram átvételi ára a saját szerződésedben szerepel a szolgáltatóddal. Add meg az áraidnál, és az app megmutatja, mennyit ér a saját áram használata.";
+      "Itt a hálózatba táplált áram átvételi ára a saját szerződésedben szerepel a szolgáltatóddal. Add meg az áraidnál ($instellingen → $stroomEnPrijs), és az app megmutatja, mennyit ér a saját áram használata.";
   @override
   String get regelPiekNetbedrijf =>
       "A hálózati díjad egy része attól függ, mennyi áramot használsz egyszerre. Hogy ezt hogyan mérik, azt a hálózati elosztó dönti el. Sok nagy készülék egyszerre általában drágábbá teszi.";
@@ -212,7 +213,7 @@ class StringsHu extends Strings {
       'Vasárnap este: a hét legjobb mosónapja, az év sötétebb felében';
   @override
   String weekTitel(int weekday) =>
-      'A hét legjobb mosónapja: ${weekdagLang(weekday)}';
+      'A legjobb mosónap: ${weekdagLang(weekday)}';
   @override
   String weekTekst(String venster) =>
       'A legtöbb napsütés $venster körül. Még bizonytalan: reggel nézd meg az appot.';
@@ -346,9 +347,10 @@ class StringsHu extends Strings {
   String get besparingModelExtra =>
       'Villanybojlerrel vagy elektromos autóval évi 40⁠–⁠370 € is lehet.';
   @override
-  String besparingAlgemeenKort(String gap) =>
+  String besparingAlgemeenKort(String gap,
+          {String kwh = kSchuifKwh}) =>
       'A mosógép, a mosogatógép és a szárítógép együtt évente kb. '
-      '50⁠–⁠220 kWh-t tud a napos órákba áttenni. A saját magad által '
+      '$kwh kWh-t tud a napos órákba áttenni. A saját magad által '
       'felhasznált kWh kb. $gap összeggel többet ér, mint a hálózatba '
       'betáplált.';
   @override
@@ -358,6 +360,22 @@ class StringsHu extends Strings {
   String get wattPerPaneelKort => 'Watt panelenként (az árajánlaton, pl. 430)';
   @override
   String get codeGekopieerd => 'Kód másolva.';
+  // Group BR: the full version, said where a locked part is.
+  @override
+  String get widgetVolledig =>
+      "A widget a teljes verzió része.";
+  @override
+  String get beurtenVolledig =>
+      "Az indítások számlálása a teljes verzió része.";
+  @override
+  String get autoBoilerVolledig =>
+      "Az autó és a bojler a teljes verzió része.";
+  @override
+  String proefEinde(String dag, String tijd) =>
+      "A próbaidőszak vége: $dag, $tijd";
+  @override
+  String proefDaarnaStil(String einde) =>
+      "$einde. Utána nem jön több értesítés.";
   @override
   String get meldingenVolledig => 'Az értesítések a teljes verzió részei.';
   @override
@@ -977,7 +995,7 @@ class StringsHu extends Strings {
       "Mindenki megérdemli, hogy okosan használja a saját napenergiáját vagy az olcsó órákat, akkor is, ha épp szűkös a pénz. Minden saját napelemes kWh-t, amit magad használsz el, nem kell a hálózatból venned. Ezért a SunMomentet ingyen is használhatod. Mindent megkapsz ezen a telefonon, kérdések nélkül.";
   @override
   String get gratisVragenUitleg2 =>
-      "Később jobban mennek a dolgok? Akkor bármikor megveheted vagy adhatsz borravalót. Így azoknak is segítesz, akik nem tudják megfizetni.";
+      "Később jobban mennek a dolgok? Akkor bármikor megveheted vagy adhatsz borravalót ($instellingen → $volledigTitel). Így azoknak is segítesz, akik nem tudják megfizetni.";
   @override
   String get gratisVragenJa =>
       "Ingyenes használat";
@@ -1013,6 +1031,9 @@ class StringsHu extends Strings {
       "Időjárás: KNMI és Német Meteorológiai Szolgálat (DWD)";
   @override
   String get knmiBron => "Forrás: KNMI, CC BY 4.0, módosítva";
+  @override
+  String bronBewerkt(String bron) =>
+      "Forrás: $bron, módosítva";
   @override
   String weerKortVan(String namen) => 'Időjárás: $namen';
   @override
@@ -1093,6 +1114,18 @@ class StringsHu extends Strings {
   @override
   String get thuisAlleenAan =>
       "Ekkor csak akkor tervezzük be, ha valaki otthon van. Azon a napon, amikor nem vagy otthon, megvárja, amíg hazaérsz.";
+  @override
+  String voorVertrek(String name, int pct, int later) =>
+      "$name: kapcsold be közvetlenül indulás előtt. Nap: ${approxPercent(pct)} (hazaérkezés után ${approxPercent(later)}). Csak akkor, ha ez ennél a gépnél biztonságos.";
+  @override
+  String zodraThuis(String name) =>
+      "$name: kapcsold be, amint hazaérsz. Minden órával később kevesebb a nap.";
+  @override
+  String get avondMaaktNietUit =>
+      "Mire hazaérsz, a nap már majdnem eltűnt. Akkor már mindegy, mikor kapcsolsz be valamit.";
+  @override
+  String get eerderWegHint =>
+      "Korábban indulsz? Akkor kérd korábbra az értesítést.";
   @override
   String nietThuisOpDag(String names, {required bool isToday}) => isToday
       ? "$names: ma napközben senki sincs otthon."
@@ -1199,7 +1232,7 @@ class StringsHu extends Strings {
       'Az app a fenti olcsó órákra megadott árral számolja a megtakarításodat, nem ezzel az árral.';
   @override
   String get tariefBandLeeg =>
-      'Add meg fent az olcsó és a drága órák árát. Akkor az app kiszámolja a megtakarításodat.';
+      'Add meg fent az olcsó és a drága órák árát.';
   @override
   String get tariefUurUitleg =>
       'Amennyit átlagosan fizetsz egy kWh-ért, adóval és áfával együtt. Tehát nem csak azt, ami a tőzsdei ár fölé jön.';
@@ -1276,7 +1309,25 @@ class StringsHu extends Strings {
       "Olcsó hálózati órák (§ 14a, 3. modul)";
   @override
   String get netUrenUitleg =>
-      "Van a hálózati elosztódnál időben változó hálózati díjad a hőszivattyúra, töltőre vagy házi akkumulátorra? Add meg az olcsó órákat a hálózati elosztó díjtáblázatából. Ezek elosztónként eltérnek; az app magától nem ismeri őket.";
+      "Van a hálózati elosztódnál időben változó hálózati díjad a hőszivattyúra, töltőre vagy házi akkumulátorra? Válaszd ki a hálózati elosztódat. Ha nincs a listában, add meg az olcsó órákat a díjtáblázatából.";
+  @override
+  String get netUrenOpRekening =>
+      'A villanyszámládon a „Netzbetreiber” szónál találod. Ez más cég is lehet, mint az áramszolgáltatód.';
+  @override
+  String get netUrenZoek =>
+      'Keresés név vagy hely szerint';
+  @override
+  String get netUrenOmgeving =>
+      'A környékeden';
+  @override
+  String get netUrenAlle =>
+      'Az összes hálózati elosztó';
+  @override
+  String netUrenVanafDag(String datum) =>
+      "$datum: ettől a naptól a hálózati díjad a napszaktól függ. Az app akkor az olcsóbb órákra tervez.";
+  @override
+  String get netUrenZelf =>
+      'Ennek a cégnek az órái nincsenek az appban. Add meg őket a díjtáblázatból.';
   @override
   String get netUrenToevoegen =>
       "Órák hozzáadása";
@@ -1314,7 +1365,7 @@ class StringsHu extends Strings {
   String get uurEenheid => 'óra';
   @override
   String get ogMeldingSchatting =>
-      "Ez csak becslés: az app nem tudja, mennyire van tele az akkud. Nézd meg, mennyire van tele, és írd be az appba.";
+      "Ez csak becslés: az app nem tudja, mennyire van tele az akkud. Nézd meg, mennyire van tele, és írd be az appba ($vandaag → $ogStandKnop).";
   @override
   String ogOverApparaten(String kwh, {required bool isToday}) => isToday
       ? 'Ma marad: ${approxKwh(kwh)} a nagy gépekre.'
@@ -1342,7 +1393,7 @@ class StringsHu extends Strings {
   // u3today agent (update 3: the phone's clock is wrong).
   @override
   String get telefoonKlokFout =>
-      "A telefonod órája rosszul jár. Állítsd az időt automatikusra, és az app időpontjai helyesek lesznek.";
+      "A telefonod órája rosszul jár. A telefon beállításaiban állítsd az időt automatikusra, és az app időpontjai helyesek lesznek.";
   // u3msg agent (update 3: missed evening messages, the off-grid warning
   // switch while messages are off, D83 clock-change hint).
   @override
@@ -1350,7 +1401,7 @@ class StringsHu extends Strings {
       'Az esti értesítés az elmúlt napokban $n alkalommal nem jött meg. A telefon gyakran leállítja az appot, hogy kímélje az akkumulátort.';
   @override
   String get ogWaarschuwAlsMeldingenAan =>
-      'Akkor működik, ha az értesítések be vannak kapcsolva.';
+      'Akkor működik, ha az értesítések be vannak kapcsolva ($grpMeldingenThuis).';
   @override
   String tijdNaKlokwissel(String tijd, String oud) =>
       '$tijd (még nem állt át a gép órája? Akkor $oud)';
@@ -1519,7 +1570,7 @@ class StringsHu extends Strings {
       'Hagyd a gépeket ${_napra[weekday - 1]}${onzeker ? ' (még bizonytalan)' : ''}';
   @override
   String weekTitelApparaten(int weekday) =>
-      'A hét legjobb napja: ${weekdagLang(weekday)}';
+      'A legjobb nap a készülékeidnek: ${weekdagLang(weekday)}';
   // GROUP-L end
   // GROUP-J agent (cycle 3, systems and extremes 91–100, 17 November 2026,
   // internal notes).
@@ -1795,6 +1846,18 @@ class StringsHu extends Strings {
   String get koppelStapEcoTracker =>
       "Írd be ide az EcoTrackered IP-címét; a routeredben találod. Nincs kapcsolat? Nézd meg az everHome appban, hogy be van-e kapcsolva a Lokaler HTTP-Server.";
   @override
+  String get aqKoppelStapAdres =>
+      "Írd ide az eszköz IP-címét; a routeredben találod. Az app csak olvas.";
+  @override
+  String get aqKoppelStapGoEController =>
+      "A go-e appban kapcsold be a Controller helyi HTTP API v2 felületét. Írd ide a Controller IP-címét. Az app csak a hálózatot és a napelemeket olvassa.";
+  @override
+  String get aqKoppelStapSmartEvse =>
+      "Írd be a SmartEVSE IP-címét. Az app azt a mérőt olvassa, amelynek a menüben EV METER a neve; ha az Disabled, nincs leolvasható teljesítmény.";
+  @override
+  String aqKoppelMenu(String pad) =>
+      "A gyártó menüjében: $pad. Más nyelven más lehet a neve.";
+  @override
   String get koppelStapEvcc =>
       "Írd ide annak az eszköznek az IP-címét, amelyen az evcc fut; a routeredben találod. Az app az evcc-ből olvassa a házi akkumulátorodat, a paneleidet és azt, amit a töltőd most tölt, 7070-es port. Semmit sem vezérel. Ha az evcc-nek van hálózati mérője, az app azt is olvassa, amit az mér.";
   @override
@@ -1940,7 +2003,7 @@ class StringsHu extends Strings {
       "Mit adna egy házi akkumulátor?";
   @override
   String batterijCheckUitkomst(String size, String low, String high, int n) =>
-      "Egy $size\u00A0kWh-s akkuval: naponta kb. $low–$high\u00A0kWh az akkuból az otthonodnak a következő $n napon.";
+      "Egy $size\u00A0kWh-s akkuval: naponta kb. ${oneOrRange(low, high)}\u00A0kWh az akkuból az otthonodnak a következő $n napon.";
   @override
   String get batterijCheckGeen =>
       "A következő napokban túl kevés nap marad meg egy akku töltéséhez.";
@@ -2618,7 +2681,7 @@ class StringsHu extends Strings {
       'Nem működik a névvel? Akkor írd be az IP-címet; a routeredben találod.';
   @override
   String get amKoppelShellyGeenEm =>
-      'Ennek a Shellynek nincs olyan energiamérője, amelyet az app kiolvas. Az app egy Shelly Pro 3EM-et, Pro EM-et vagy EM Gen3-at olvas.';
+      'Ennek a Shellynek nincs olyan energiamérője, amelyet az app kiolvas. Az app ezeket olvassa ki: Shelly EM, 3EM, Pro 3EM, Pro EM és EM Gen3.';
   @override
   String get amKoppelGeenMeterData =>
       'Az eszköz válaszol, de most nem kap adatot a mérőórádtól. Jól csatlakozik a mérőóra portjára? Próbáld újra egy perc múlva.';
@@ -2995,6 +3058,12 @@ class StringsHu extends Strings {
       "$dagen nap ingyen, utána egyszeri fizetés, ha szeretnéd.";
   @override
   String get kiesEerstPlaats => "Előbb válaszd ki a településed.";
+  @override
+  String get kiesPlaatsUitLijst => "Koppints a településedre a listában.";
+  @override
+  String get zonVoorbijVandaag => "A mai napsütésnek vége.";
+  @override
+  String get zonnigsteUrenVoorbij => "A mai legnaposabb órák már elmúltak.";
   @override
   String nogGratis(int days) => "Még $days nap ingyen";
   @override
@@ -3400,6 +3469,15 @@ class StringsHu extends Strings {
   String autoRest(String kwh, {String? from, String? to}) =>
       from == null || to == null ? "A többi (${approxKwh(kwh)}) a hálózatból jön." : "A többi (${approxKwh(kwh)}): $from és $to között.";
   @override
+  String get autoOp1FaseMeer =>
+      "1 fázison több jön a tetődről.";
+  @override
+  String autoWeinigZon(String from, String to, {required bool today}) =>
+      "Autó: ${today ? 'ma' : 'holnap'} kevés napsütés marad. Mégis töltened kell? $from és $to között van a legtöbb napsütés.";
+  @override
+  String get ampMinUitleg =>
+      "Nem tudod csökkenteni a töltőáramot? Akkor válaszd ugyanazt, mint fent.";
+  @override
   String get autoDeelsNet =>
       "Egy része a hálózatból jön.";
   @override
@@ -3612,13 +3690,21 @@ class StringsHu extends Strings {
         ('Visszatáplálási költség',
             'Amit a szolgáltatód a betáplált áramért felszámít.'),
         ('Wp és kWp',
-            'Wattpeak (csúcsteljesítmény): ennyit ad legfeljebb egy napelem teljes napsütésben. 1 kWp = 1000 Wp.'),
+            'Wattpeak (csúcsteljesítmény): ennyit ad egy napelem egy szabványos vizsgálatban erős napsütésben (1000\u00A0W/m², 25\u00A0°C). A szabadban általában kicsit kevesebb, hideg, tiszta napon néha több. 1 kWp = 1000 Wp.'),
         ('Inverter',
             'A készülék, amely a panelek áramát a házban használhatóvá teszi.'),
         ('Teljesítménydíj',
             'A legnagyobb pillanatnyi teljesítményfelvételedért is fizetsz, nem csak az elfogyasztott kWh-kért.'),
         ('Dinamikus szerződés',
             'Az áram ára óránként vagy negyedóránként változik, a piaci árral együtt.'),
+        ('Betáplálási díj',
+            'Amit minden hálózatba betáplált kWh után kapsz.'),
+        ('Indítás',
+            'Egy alkalom, amikor egy gép működik, például egy mosás.'),
+        ('Saját nap',
+            'A saját paneleid árama, amelyet azonnal elhasználsz otthon.'),
+        ('Tőzsdei ár',
+            'Az áram ára a tőzsdén, adók és a szolgáltatód költségei nélkül.'),
       ];
   // R3-A (review 6 round 3, §5.1, §5.5-5.8, §5.10): notifications.
   @override
@@ -3742,7 +3828,7 @@ class StringsHu extends Strings {
       "A te árad a program alatt, mindennel együtt: átlagosan $prijs/kWh. Egy szokásos időpontban ($van–$tot) aznap: átlagosan $gewoon.";
   @override
   String get tipEigenDroger =>
-      "A te szárítógépeddel számolva (lásd: $grpApparaten).";
+      "A te szárítógépeddel számolva (lásd: $instellingen → $grpApparaten).";
   @override
   String get uurGeenZon =>
       "Napelemmel az app a saját napenergiádra tervez: a napos órákban a saját áramod a legolcsóbb. Szürke napokon nézd meg a szolgáltatód appjában.";
@@ -3905,8 +3991,8 @@ class StringsHu extends Strings {
   String get batterijVooraf =>
       "A telefonod korlátozza az app akkuhasználatát. Egy értesítés így késve vagy egyáltalán nem érkezhet meg. Állítsd az app akkuhasználatát „Korlátlan” értékre.";
   @override
-  String get proefLaterStarten =>
-      "A próbaidőszakot később is elindíthatod, amikor visszatér a nap. Addig a mai nap legnaposabb pillanata ingyenes marad.";
+  String proefLaterStarten({required bool zon}) =>
+      "A próbaidőszakot később is elindíthatod, amikor visszatér a nap.${zon ? ' Addig a mai nap legnaposabb pillanata ingyenes marad.' : ''}";
   @override
   String proefNietsGemeten(int dagen) =>
       "A${_az(dagen).substring(1)} $dagen napos próbaidőszakodban még nem számoltunk egy indítást vagy tippet sem: kevés volt a napsütés.";
@@ -3925,6 +4011,21 @@ class StringsHu extends Strings {
   @override
   String get hintNacht =>
       "Inkább ne éjjel?";
+  @override
+  String get nieuwTijden =>
+      "Az app mostantól pontosabban választja ki az indítási időket. Ezért eltérhetnek attól, amit megszoktál.";
+  @override
+  String get nieuwOverdagWeg =>
+      "Napközben nincs otthon senki? Az app most megmondja, mit érdemes tenni indulás előtt, és mit, amikor hazaérsz.";
+  @override
+  String get nieuwAutoZon =>
+      "Az autód mostantól gyakrabban kap töltési időt a saját napenergiádból.";
+  @override
+  String get nieuwLangApparaat =>
+      "A medencepumpa vagy más, órákig működő készülék mostantól a legnaposabb órákat kapja.";
+  @override
+  String get nieuwTimerStap =>
+      "Az időzítőd 2 vagy 3 órás lépésekben állítható? Ezt most már megadhatod a készülékeidnél. Így a tanács illik az időzítődhöz.";
   @override
   String get nieuwKoppelenZon =>
       "Újdonság: csatlakoztasd a mérődet, az invertert vagy a házi akkumulátort, többnyire a saját wifiden. Akkor az app megmutatja, mennyit adnak most valójában a paneleid, és mennyi marad.";
@@ -4075,8 +4176,8 @@ class StringsHu extends Strings {
   @override
   String get proefBegonnenTitel => 'Elkezdődött a próbaidőszakod';
   @override
-  String proefBegonnenTekst(int dagen, int proberen) =>
-      'Az app most már tényleg tud segíteni. Ezért mától fut az ingyenes, $dagen napos próbaidőszakod. Csak ki akartad próbálni? Állítsd vissza a beállításaidat $proberen napon belül, és ez a próbaidőszak nem számít bele. Erre csak egyszer van lehetőség.';
+  String proefBegonnenTekst(int dagen, int proberen, String pad) =>
+      'Az app most már tényleg tud segíteni. Ezért mától fut az ingyenes, $dagen napos próbaidőszakod. Csak ki akartad próbálni? Állítsd vissza a beállításaidat ($pad) $proberen napon belül, és ez a próbaidőszak nem számít bele. Erre csak egyszer van lehetőség.';
   @override
   String avondNachtStil(String van, String tot) =>
       'Az „$stilleUrenTitel” be van kapcsolva ($van\u2060–\u2060$tot). Ezért ez az értesítés nem jön: az app ilyenkor éjjelre nem tervez semmit.';
@@ -4167,7 +4268,7 @@ class StringsHu extends Strings {
       "Nyaraló";
   @override
   String get huisNieuwStart =>
-      "Az új ház ugyanazokkal a beállításokkal indul, napló nélkül. Utána a beállításokban válaszd ki a ház helyét és paneleit.";
+      "Az új ház ugyanazokkal a beállításokkal indul, napló nélkül. Utána a beállításokban ($grpPlaatsPanelen) válaszd ki a ház helyét és paneleit.";
   @override
   String huisWisselMislukt(String name) =>
       "A váltás nem sikerült. Továbbra is ez a ház van használatban: $name. Próbáld újra később.";
@@ -4864,8 +4965,8 @@ class StringsHu extends Strings {
       'Tél: kevés napsütés';
   @override
   String winterTekst(int maand, {bool balkon = false}) => balkon
-      ? 'Az erkélyes napelemkészleted nagyjából ${const ['januárig', 'februárig', 'márciusig', 'áprilisig', 'májusig', 'júniusig', 'júliusig', 'augusztusig', 'szeptemberig', 'októberig', 'novemberig', 'decemberig'][maand - 1]} kevés napot kap. Napos napon azonban itt is látod a legjobb időpontot.'
-      : 'A tetőd nagyjából ${const ['januárig', 'februárig', 'márciusig', 'áprilisig', 'májusig', 'júniusig', 'júliusig', 'augusztusig', 'szeptemberig', 'októberig', 'novemberig', 'decemberig'][maand - 1]} kevés napot kap. Napos napon azonban itt is látod a legjobb időpontot.';
+      ? 'Az erkélyes napelemkészleted nagyjából ${const ['januárig', 'februárig', 'márciusig', 'áprilisig', 'májusig', 'júniusig', 'júliusig', 'augusztusig', 'szeptemberig', 'októberig', 'novemberig', 'decemberig'][maand - 1]} kevés napot kap. Napos napon itt továbbra is látod a legjobb időpontot.'
+      : 'A paneleid nagyjából ${const ['januárig', 'februárig', 'márciusig', 'áprilisig', 'májusig', 'júniusig', 'júliusig', 'augusztusig', 'szeptemberig', 'októberig', 'novemberig', 'decemberig'][maand - 1]} kevés napot kapnak. Napos napon itt továbbra is látod a legjobb időpontot.';
   @override
   String netTip(String van, String tot) =>
       "Jó a hálózatnak: $van és $tot között használj minél kevesebb áramot. A világítás, a tévé és a laptop nem gond.";
@@ -5123,6 +5224,9 @@ class StringsHu extends Strings {
   @override
   String get urenOntbreken =>
       'Válaszd ki, mely órák olcsóbbak. Addig az app egy árral számol.';
+  @override
+  String urenVerlopen(String naam) =>
+      'Az app nem biztos abban, hogy az óráid ($naam) még helyesek. Frissítsd az appot, vagy add meg te az olcsó óráidat. Addig az app egy árral számol.';
   @override
   String get urenKiezen =>
       'Válaszd ki az olcsó órákat';
@@ -5440,6 +5544,9 @@ class StringsHu extends Strings {
   String get bandDal =>
       'Olcsó órák';
   @override
+  String waaromDeelsGoedkoop(String tijd) =>
+      "A program egy része az olcsó órákban fut ($tijd).";
+  @override
   String get bandMidden =>
       'Átlagos órák';
   @override
@@ -5703,6 +5810,9 @@ class StringsHu extends Strings {
   String ogTeZwaar(String names) =>
       'Túl erős az invertered számára: $names.';
   @override
+  String get ogKoudeWas =>
+      "A hideg mosás nem melegíti a vizet, és sokkal kevesebb áram kell hozzá.";
+  @override
   String get ogMeldingTitel =>
       'Holnap szűkös lesz az áram';
   @override
@@ -5791,7 +5901,7 @@ class StringsHu extends Strings {
       "Megbízhatóság: alacsony. Csak durva irányként használd a becslést.";
   @override
   String schattingBijgewerkt(String datum) =>
-      "Ezek a számok frissítve: $datum.";
+      "Ezek a számok frissítve: ${datumEind(datum)}";
   @override
   String get schattingBronnenUitleg =>
       "A becslés a saját munkánk, nyílt adatokból készült. Ezeket az adatokat feldolgoztuk. Az adatok készítői a becslést nem készítették és nem hagyták jóvá.";
@@ -6124,7 +6234,7 @@ class StringsHu extends Strings {
   String get waakhondUitlegTitel => 'Mit csinál a figyelő?';
   @override
   String get waakhondUitleg =>
-      'Az app minden nap kiszámolja, mennyi áramot kellene termelniük a paneleidnek.\n\nIdőnként add meg, mit mutat az inverter appja. A figyelő ezután összeveti a két számot. Csak az elég napos napok számítanak.\n\nHa már legalább 5 ilyen napot megadtál, a figyelő az utolsó 4 hónap megadott napjainak átlagát összeveti a várttal. Az eredményt itt látod, a Ma képernyőn. Ha egyértelműen túl alacsony, valami gond lehet: egy inverter, amely folyton kiesik, egy hibás panel, szennyeződés vagy új árnyék.\n\nAz app azt is felhasználja, amit megadsz, hogy pontosítsa az előrejelzést. A legutóbbi napok számítanak a legjobban.\n\nHa semmit sem adsz meg, a figyelő nem csinál semmit.';
+      'Az app minden nap kiszámolja, mennyi áramot kellene termelniük a paneleidnek.\n\nIdőnként add meg, mit mutat az inverter appja. A figyelő ezután összeveti a két számot. Csak az elég napos napok számítanak.\n\nHa már legalább 5 ilyen napot megadtál, a figyelő az utoljára megadott napok (legfeljebb 20) átlagát összeveti a várttal. Az eredményt itt látod, a Ma képernyőn. Ha egyértelműen túl alacsony, valami gond lehet: egy inverter, amely folyton kiesik, egy hibás panel, szennyeződés vagy új árnyék.\n\nAz app azt is felhasználja, amit megadsz, hogy pontosítsa az előrejelzést. A legutóbbi napok számítanak a legjobban.\n\nHa semmit sem adsz meg, a figyelő nem csinál semmit.';
   @override
   String get begrepen => 'Értem';
   @override
@@ -6203,6 +6313,8 @@ class StringsHu extends Strings {
 
   @override
   String get feedbackTitel => 'Visszajelzés és súgó';
+  @override
+  String get feedbackRij => 'Írj nekünk üzenetet';
   @override
   String feedbackNaar(String email) => 'E-mail-címünk: $email';
   @override
@@ -7183,10 +7295,10 @@ class StringsHu extends Strings {
       "Először félórás, később egész órás lépésekben? Akkor ezt válaszd: „$uur”.";
   @override
   String timerMerkStapEerstHalf(String grens, String uur) =>
-      "$grens felett ez a gép egész órás lépésekben állítható. Lépésnek ezt válaszd: „$uur”.";
+      "$grens felett ennek a gépnek az időzítője egész órás lépésekben állítható. Lépésnek ezt válaszd: „$uur”.";
   @override
   String timerMerkStapVan(String uren) =>
-      "Ennek a gépnek a lépésköze: $uren.";
+      "A gép időzítőjének lépésköze: $uren.";
   @override
   String get timerMerkMaxVerschilt =>
       "Hogy meddig állítható előre, az a típustól függ.";
@@ -7207,7 +7319,7 @@ class StringsHu extends Strings {
       "Nem reagálnak a gombok? Lehet, hogy be van kapcsolva a gyerekzár. Gyakran úgy oldható fel, hogy pár másodpercig nyomva tartod a lakatos gombot.";
   @override
   String get timerLetOpWasmiddel =>
-      "Sokáig kell várnia a mosásnak? Akkor inkább mosóport használj, ne folyékony mosószert.";
+      "Sokáig kell várnia a szennyesnek? Akkor inkább mosóport használj, ne folyékony mosószert.";
   @override
   String get accuVeilig =>
       "Kerékpár, roller vagy robogó akkuját csak akkor töltsd, ha otthon és ébren vagy. Ha tele van, húzd ki a töltőt.";
@@ -7265,6 +7377,24 @@ class StringsHu extends Strings {
   @override
   String get timerMerkTeKort =>
       "Rövidebb az idő, mint a program? Akkor azonnal elindul.";
+  @override
+  String timerStapZelfAan(String naam, String stap, String tijd) =>
+      "$naam: ha az időzítő lépésköze $stap, nem fér bele a napos órákba. Kézzel bekapcsolhatod ekkor: $tijd.";
+  @override
+  String get timerMerkVensterStart =>
+      "Az órán csak egy kezdési időt választasz. Vedd át az appból.";
+  @override
+  String get timerMerkVensterUren =>
+      "Az órán egy kezdési időt választasz, majd az órák számát. Számold meg az órákat a kezdéstől a befejezésig az appban.";
+  @override
+  String get timerMerkStopKnop =>
+      "Törölnéd? Nyomd meg még egyszer az időzítő gombját.";
+  @override
+  String get timerMerkSlotOpen =>
+      "Le van zárva a töltő? Akkor nem indul el a töltés. Előbb oldd fel.";
+  @override
+  String get timerMerkLaadklep =>
+      "Csatlakoztasd a kábelt, és zárd be az autót. Utána egy percen belül nyomd meg a töltőfedél gombját. Az autó csak ezután vár.";
   @override
   String get timerMerkVenster =>
       "Az órán egy kezdési és egy befejezési időt választasz. Vedd át őket az appból.";
@@ -7388,10 +7518,16 @@ class StringsHu extends Strings {
       'iPhone-on vagy iPaden az adataid benne vannak a készülék saját biztonsági mentésében (iCloud vagy a számítógéped), ha be van kapcsolva.';
   // alsogood1 (V4, kAlsoGood): a second good start under the day's advice.
   @override
-  String ookGoed(String tijd) => "Az is jó: indítás $tijd-kor";
+  String tochThuis({required bool isToday}) => isToday
+      ? "Ma mégis otthon lesz valaki"
+      : "Holnap mégis otthon lesz valaki";
   @override
-  String ookGoedVoor(String apparaat, String tijd) =>
-      "$apparaat – az is jó: indítás $tijd-kor";
+  String nogEenWas(String van, String tot) =>
+      "Van még egy adag mosnivalód? Indítsd $van és $tot között, akkor az is nagyrészt napenergiával megy.";
+  @override
+  String nogTeKomen(String kwh) => "Ma még várható: ${approxKwh(kwh)}.";
+  @override
+  String ookGoed(String tijd) => "Az is jó: indítás $tijd-kor";
 
   // V5 "Betere vertaling?" (succesvolle-apps-lessen-2026-11.md)
   @override
@@ -7544,7 +7680,7 @@ class StringsHu extends Strings {
       "Többet kapsz a csúcsidőben betáplált áramért";
   @override
   String get regelFeitPiekVergoeding =>
-      "A hálózati cégeknek fizetniük kell a csúcsidőben betáplált áramért. Kérdezd meg a szolgáltatódat, melyek ezek az órák, és mennyit kapsz.";
+      "A hálózati elosztóknak fizetniük kell a csúcsidőben betáplált áramért. Kérdezd meg a szolgáltatódat, melyek ezek az órák, és mennyit kapsz.";
   @override
   String get regelFeitUurprijsTitel =>
       "Óránkénti ár választása";
@@ -7574,7 +7710,7 @@ class StringsHu extends Strings {
       "Jóváírás egy másik otthonra";
   @override
   String get regelFeitAnderHuis =>
-      "Maradt jóváírásod a betáplált áramból? Egy másik, a nevedre szóló otthonnál is felhasználhatod, ugyanannál a hálózati cégnél vagy szolgáltatónál. Kérdezz rá.";
+      "Maradt jóváírásod a betáplált áramból? Egy másik, a nevedre szóló otthonnál is felhasználhatod, ugyanannál a hálózati elosztónál vagy szolgáltatónál. Kérdezz rá.";
   @override
   String get regelFeitPerMaandTitel =>
       "Havonta számolják el";
@@ -7605,6 +7741,66 @@ class StringsHu extends Strings {
   @override
   String get regelFeitKortingOver =>
       "A 2025 után felszerelt napelemre már nincs szövetségi adójóváírás. Maradt még valami a korábbi jóváírásból? Átviheted a következő bevallásodba.";
+  @override
+  String get regelFeitOudeDatumTitel =>
+      "A régi rendszer egy adott napon véget ér";
+  @override
+  String get regelFeitOudeDatum =>
+      "Még a régi rendszerben vagy, ahol a betáplált áramot levonják a fogyasztásodból? Ez mindenkinél az itt látható napon ér véget. Utána jobban megéri magadnak felhasználni a napenergiát.";
+  @override
+  String get regelFeitMeldNaTitel =>
+      "Új napelem? Jelentsd be";
+  @override
+  String regelFeitMeldNa(String naam) =>
+      "Jelentsd be az új napelemet: $naam. Ha az indulás utáni négy héten belül megteszed, időben vagy.";
+  @override
+  String get regelFeitMeldVoorTitel =>
+      "Előbb bejelentés, aztán bekapcsolás";
+  @override
+  String regelFeitMeldVoor(String naam) =>
+      "Jelentsd be a napelemet, mielőtt áramot termelne: $naam. Ezt gyakran a szerelő cég intézi. Kérdezz rá.";
+  @override
+  String get regelFeitNulBtwTitel =>
+      "Nincs áfa az otthoni napelemen";
+  @override
+  String get regelFeitNulBtw =>
+      "Napelemet szereltetsz a házadra? A napelem és a szerelés után nem fizetsz áfát.";
+  @override
+  String get regelFeitKleinBelastingvrijTitel =>
+      "Kis rendszer? Nincs jövedelemadó";
+  @override
+  String get regelFeitKleinBelastingvrij =>
+      "Eladod a saját házadon lévő napelem áramát? Kis rendszernél ez után nem fizetsz jövedelemadót. A forrásban látod, mekkora méretig érvényes.";
+  @override
+  String get regelFeitTwintigJaarTitel =>
+      "A térítés 20 évig jár";
+  @override
+  String get regelFeitTwintigJaar =>
+      "A betáplált áramért járó törvényi térítés 20 évig tart. Nézd meg, nálad mikor ér véget. Így időben választhatsz valami újat.";
+  @override
+  String get regelFeitUurMarktTitel =>
+      "A térítés az adott pillanat árát követi";
+  @override
+  String get regelFeitUurMarkt =>
+      "Nincs más megállapodásod a hálózati elosztóval? Akkor a betáplált áramért járó térítés az adott pillanat piaci árát követi. Napos órákban ez alacsony lehet. A kis rendszereknél marad egy minimális térítés.";
+  @override
+  String get regelFeitOpAfstandTitel =>
+      "Napelem távoli visszafogása vészhelyzetben";
+  @override
+  String get regelFeitOpAfstand =>
+      "Az új napelemeket távolról vissza kell tudni fogni vagy ki kell tudni kapcsolni. Ez csak a hálózat vészhelyzetében történik meg, végső eszközként. Néha csak bizonyos mérettől érvényes.";
+  @override
+  String get regelFeitStopcontactTitel =>
+      "Napenergia áramszünet idején";
+  @override
+  String get regelFeitStopcontact =>
+      "Áramszünet van? Sok napelemes rendszernek van vészüzemmódja saját konnektorral. Már most nézd meg, hol van ez a konnektor, és hogyan kapcsolható be a vészüzemmód.";
+  @override
+  String get regelFeitSteunTitel =>
+      "Támogatás otthoni napelemre";
+  @override
+  String regelFeitSteun(String naam) =>
+      "Van támogatás a házadra szerelt napelemre: $naam. Nézd meg a forrásban, hogy megkaphatod-e. Tedd meg, mielőtt bármit megrendelsz.";
 
   // V7 simple1: "Eenvoudige weergave" (ui/today/simple_view.dart).
   @override
@@ -7903,7 +8099,7 @@ class StringsHu extends Strings {
       'Új ár egy naptól';
   @override
   String get prijsVanafUitleg =>
-      'Például új szerződés január 1-jétől. Addig a napig az app a mostani áraddal számol, utána az újjal. Amit a korábbi években megtakarítottál, az továbbra is a régi áron számít. Amit abban az évben, még a váltás napja előtt takarítottál meg, az is az új áron számít.';
+      'Például új szerződés január 1-jétől. A nap lehet a múltban is. Addig a napig az app a mostani áraddal számol, utána az újjal. Amit a korábbi években megtakarítottál, az továbbra is a régi áron számít. Amit abban az évben, még a váltás napja előtt takarítottál meg, az is az új áron számít.';
   @override
   String get prijsVanafDag =>
       'Ettől a naptól';
@@ -7972,10 +8168,10 @@ class StringsHu extends Strings {
       'Válassz kezdő és záró időpontot is. Különben ez a sáv nem számít.';
   @override
   String get prijsAndereOok =>
-      'Add meg a másik árat is, és kiszámoljuk a megtakarításodat.';
+      'Add meg a másik árat is.';
   @override
   String contractLiepKop(String datum) =>
-      "A szerződésed eddig tartott: $datum. Még jók a kedvezményes óráid és az árad?";
+      "A szerződésed eddig tartott: ${datumEind(datum)} Még jók a kedvezményes óráid és az árad?";
   // end fixer 18
   // fixer 20 (r50): the outcome while the average is the app's own
   // estimate from today's (and tomorrow's) hourly prices, not the bill.
@@ -7988,6 +8184,12 @@ class StringsHu extends Strings {
   // fixer 22: the later line for a timer that counts to the end, the
   // evening clock time with the timer not known, feed-in costs in the
   // new-price sheet.
+  @override
+  String get meldingLaterApp =>
+      'Később állítod be? Az appban akkor a megfelelő beállítást látod.';
+  @override
+  String get gisterenAlGezet => 'Már tegnap este beállítottad az időzítőt? Hagyd úgy.';
+
   @override
   String meldingLaterKlaar(String tijd) =>
       'Később állítod be? Válaszd azt a beállítást, amellyel $tijd körül kész lesz.';
@@ -8030,8 +8232,13 @@ class StringsHu extends Strings {
       "$dag egy gépi menet ${approxKwh(kwhDag)} saját napenergiát kaphat, ${isToday ? 'ma' : 'holnap'} ${approxKwh(kwhNu)}-t. ${isToday ? 'Ma' : 'Holnap'} nincs jó napos időpont a készülékeidnek, azon a napon valószínűleg lesz.";
   // Fixer 10 (r29): what "Nee, zelfde panelen" clears after a move.
   @override
-  String get zelfdePanelenUitleg =>
-      "Ugyanazok a panelek? Ekkor az app törli az árnyékot és azt, amit a paneleidről tanult. A paneleid és az akkumulátorod megmarad.";
+  String zelfdePanelenUitleg({required bool batterij}) =>
+      "Ugyanazok a panelek? Ekkor az app törli az árnyékot és azt, amit a paneleidről tanult. A paneleid${batterij ? ' és az akkumulátorod' : ''} megmarad.";
+  @override
+  String verhuisOokGewist(String namen) => 'Ez is törlődik: $namen.';
+  @override
+  String verhuisDakOokGewist(String ja, String namen) =>
+      '„$ja” esetén ez is törlődik: $namen.';
   // Fixer 11 (reviews r31, r32, r36): a detail number outside its
   // range; what "Nee, zelfde panelen" clears; what a change of
   // country clears besides the roof.
@@ -8094,7 +8301,7 @@ class StringsHu extends Strings {
   // Fixer 63: a rule whose start differs per grid area (capacity-at).
   @override
   String regelUiterlijkVanaf(String datum) =>
-      "Legkésőbb ettől érvényes: $datum. Egyes hálózati területeken korábban.";
+      "Legkésőbb ettől érvényes: ${datumEind(datum)} Egyes hálózati területeken korábban.";
 
   // fixer 66 (review 169): why the grid company list opens by itself
   // after a move in Denmark.
@@ -8103,7 +8310,7 @@ class StringsHu extends Strings {
       "Elköltöztél. Lehet, hogy most más a hálózati elosztód.";
   // Fixer 39: help under the car questions in Settings.
   @override
-  String get autoFaseUitleg =>
+  String autoFaseUitleg({bool noordAmerika = false}) =>
       "Arról van szó, hogyan töltődik az autód, nem a ház bekötéséről. Nem tudod? Válaszd az 1 fázist.";
   @override
   String get ampUitleg =>
@@ -8169,6 +8376,9 @@ class StringsHu extends Strings {
 
   // fixer 50 (r131): no new trial is promised once one has started.
   @override
+  String get gratisVoorJouUurGeen =>
+      "Nincsenek napelemeid, és az app nem tudja mutatni az órás áraidat. Amíg ez így van, az appban minden ingyenes marad.";
+  @override
   String get gratisVoorJouProefAl =>
       "Nincsenek napelemeid, és egész nap ugyanazt az árat fizeted. Így nincs mit feloldanod: az appban minden ingyenes marad. Ha napelem, olcsó órák vagy órás árak kerülnek be, nem indul új ingyenes próbaidőszak. A korábbi próbaidőszakod marad érvényben.";
 
@@ -8192,7 +8402,7 @@ class StringsHu extends Strings {
       "A csatlakozásod legnagyobb teljesítménye";
   @override
   String get eigenGrensUitleg =>
-      "Üres = nincs korlát. Például a főbiztosítékod vagy a szerződésedben lévő teljesítmény. Az app figyelmeztet, ha a terved összesen a korlát fölé ér. Magától semmit sem tesz át. kW-ban: 3 × 25\u00A0A kb. 17 kW, 1 × 40\u00A0A kb. 9 kW.";
+      "Üres = nincs korlát. Például a főbiztosítékod vagy a szerződésedben lévő teljesítmény. Az app figyelmeztet, ha a terved összesen a korlát fölé ér. Ilyenkor csak az autó kap más időpontot vagy kisebb töltőáramot, a többi marad. kW-ban: 3 × 25\u00A0A kb. 17 kW, 1 × 40\u00A0A kb. 9 kW.";
   @override
   String get eigenGrensIt =>
       "Olaszországban a legtöbb otthon 3\u00A0kW-os; a mérő legalább 10%-kal többet enged, kb. 3,3\u00A0kW-ot.";
@@ -8210,8 +8420,8 @@ class StringsHu extends Strings {
   @override
   String get eigenGrensDeBoiler => "a bojler";
   @override
-  String get eigenGrensAuto =>
-      "Akkor tölt az autó? Válassz kisebb töltőáramot, vagy tölts később.";
+  String eigenGrensAuto(String pad) =>
+      "Akkor tölt az autó? Válassz kisebb töltőáramot ($pad), vagy tölts később.";
   @override
   String get klaarVoor =>
       "Legkésőbb ekkor kész";
@@ -8285,7 +8495,7 @@ class StringsHu extends Strings {
       "Nincs kitöltve";
   @override
   String contractEindeKop(String datum) =>
-      "A szerződésed eddig tart: $datum. Jó alkalom, hogy nyugodtan átnézd:";
+      "A szerződésed eddig tart: ${datumEind(datum)} Jó alkalom, hogy nyugodtan átnézd:";
   @override
   String get contractKijkUren =>
       "vannak-e benne olcsóbb órák, és melyek";
@@ -8390,7 +8600,7 @@ class StringsHu extends Strings {
       "Aggregátor: ${isToday ? 'ma' : 'holnap'} nem kell. A nap így is feltölti az akkut.";
   @override
   String ogWeerVoor(String plaats) =>
-      "Az időjárás erre a helyre szól: $plaats. Máshol vagy? Válaszd ki a helyet a beállításokban.";
+      "Az időjárás erre a helyre szól: $plaats. Máshol vagy? Válaszd ki a helyet ($instellingen → $grpPlaatsPanelen → $grpPlaats).";
   @override
   String panelenMeerDan(int max, String pad) =>
       "Több mint $max? Válassz $max darabot. A többit második tetőfelületként adod meg itt: $pad.";
@@ -8655,6 +8865,18 @@ class StringsHu extends Strings {
   String get uitnodigingBlijvenProberen =>
       "Nincs kapcsolat. Tovább próbálkozunk.";
   @override
+  String get huisUitlegPrijs =>
+      "Kapcsold össze az otthonod telefonjait. Így látod, mit indított el már valaki más. Minden titkosítva van; mi nem tudjuk elolvasni.";
+  @override
+  String get huisAlleenZonPrijs =>
+      "A háztartás többi tagja látja, mit indítottál el ma vagy tegnap és mikor, a „$alGedaan” jelzést is. A megtakarításod csak a saját telefonodon számít. A „$vandaagNiet” csak a tiéd.";
+  @override
+  String get uitnodigingNieuweApp =>
+      "Még nincs SunMoment a telefonodon? Telepítsd az appot, koppints az első képernyőn erre: „$alElders”, és illeszd be a kódot.";
+  @override
+  String get uitnodigingEerstApp =>
+      "A másik telefonon még nincs SunMoment? Előbb telepítsd ott az appot. A kód csak 10 percig működik.";
+  @override
   String iKwpSamen(String totaal, String wp) =>
       "Összesen kb. $totaal\u00A0kWp (panelenként $wp)";
   @override
@@ -8683,6 +8905,9 @@ class StringsHu extends Strings {
   @override
   String get lVoorDeZon =>
       "A napos órák előtt, hogy a napsütés a szárítógépnek maradjon.";
+  @override
+  String get bwZonEnPrijs =>
+      "A napsütés és az áramár alapján választva.";
   @override
   String get sJaarBedragFout =>
       "Adj meg egy évi összeget, vesszővel vagy ponttal.";
@@ -8813,7 +9038,7 @@ class StringsHu extends Strings {
       'Ezek ennek a telefonnak az indításai.';
   @override
   String perMaandEerder(String sinds) =>
-      'A régebbi indítások hónapját az app már nem tudja. A(z) „$sinds” részben benne vannak.';
+      'A régebbi indítások hónapját az app már nem tudja. Itt azért beleszámítanak: „$sinds”.';
   @override
   String eersteBeurt(String maand) =>
       'Első indítás: $maand';
@@ -8854,6 +9079,56 @@ class StringsHu extends Strings {
   String get nachtKanNiet =>
       'Ez nem lehet jó. Nézd meg újra az állásokat és az órákat.';
   @override
+  String aiStapGevolg(String echt, String best) =>
+      "Ezért $echt körül indul, és nem a legjobb időpontban, $best körül.";
+  @override
+  String aiStapPrecies(String tijd) =>
+      "Ha az időzítőt ekkor állítod be: $tijd, a legjobb időpontban indul.";
+  @override
+  String aiMorgenAan(String tijd) =>
+      'Kapcsold be holnap $tijd-kor.';
+  @override
+  String aiStilSamen(String namen, String van, String tot,
+          {required bool isToday}) =>
+      '${isToday ? 'Ma nincs megfelelő időpont ezekhez: $namen.' : 'Holnap nincs megfelelő időpont ezekhez: $namen.'} $van és $tot között nem szeretnél semmit betervezni.';
+  @override
+  String aiAccuRijDag(String name, String tijd, {required bool isToday}) =>
+      isToday ? "$name: ma az akkuból, $tijd után" : "$name: holnap az akkuból, $tijd után";
+  @override
   String liveOverGenoeg(String kw, String namen) =>
       "Most $kw\u00A0kW a felesleg, elég ehhez: $namen.";
+  @override
+  String prijsVerwachtingOud(String tijd) =>
+      "Az itt látható órás árak előrejelzések (utolsó frissítés: $tijd). Most nincs újabb, ezért az árak eltérhetnek.";
+  @override
+  String backupLogBestand(String bestand) =>
+      "Hiányoznak régebbi bejegyzések? Akkor válaszd ezt: „$bestand”. Ez még a napló sérülése előtt készült.";
+  @override
+  String get logBeschadigd =>
+      "A naplód egy része megsérült, és nem lehetett elolvasni. Ezért itt hiányozhatnak régebbi bejegyzések. Az app mostantól a szokásos módon számol tovább.";
+  @override
+  String get opbrengstTitelDag =>
+      "Add meg a paneleid termelését";
+  @override
+  String get opbrengstVraagDag =>
+      "Hány kWh-t mutat az inverter appja erre a napra?";
+  @override
+  String opbrengstKlopt(String verwacht, String knop) =>
+      "Az app aznapra ezt várta: $verwacht. Ez nagy eltérés. Jó a szám és a nap? Akkor koppints még egyszer erre: „$knop”.";
+  @override
+  String antwoordFactor(int pct, String vraag, {required bool lager}) => lager
+      ? "Az app most ${percent(pct)}-kal kevesebbet vár. Ez a válaszaidból jön erre: „$vraag”."
+      : "Az app most ${percent(pct)}-kal többet vár. Ez a válaszaidból jön erre: „$vraag”.";
+  @override
+  String get tipLijnLijst =>
+      "Meleg, napos napon a szabadban teregess a szárítógép helyett.";
+  @override
+  String grafiekVerwachtGemeten(String kwh) =>
+      "A mért órákban az app ennyi napot várt: $kwh.";
+  @override
+  String csvBereik(int dagen) =>
+      "A fájlban az elmúlt $dagen nap indításai vannak.";
+  @override
+  String bespaardBekend(String bedrag) =>
+      "Megtakarítás azoknál az indításoknál, amelyeknek ismert az ára: $bedrag.";
 }

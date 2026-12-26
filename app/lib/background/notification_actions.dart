@@ -12,12 +12,13 @@ import 'nudge_log.dart';
 import '../core/price_advice.dart';
 import '../core/price_plan.dart';
 import '../core/run_view.dart';
-import '../core/run_clock.dart' show runTimerUnknownIn;
+import '../core/run_clock.dart' show namedStartUtc, runTimerUnknownIn;
 import '../core/tariff.dart';
 import '../data/clock_style_store.dart';
 import '../data/access.dart';
 import '../data/day_skips.dart';
 import '../data/brightsky.dart';
+import '../data/hour_prices.dart';
 import '../data/forecast_cache.dart';
 import '../data/plan_anchor_store.dart';
 import '../data/settings.dart';
@@ -29,7 +30,9 @@ import '../feedback/error_log.dart';
 import '../l10n/strings.dart';
 import '../sync/sync.dart';
 import 'notifications.dart';
-import 'scheduler.dart' show rankedPrices;
+import 'scheduler.dart' show awaitsReplan, rankedPrices, replanAfterTap;
+import 'scheduler/common.dart' show noSunPlan;
+import 'scheduler/widget_texts.dart' show rowAnchorFor;
 import 'widget_sync.dart';
 
 // Taps on the morning and evening messages: the "Wasmachine aangezet"
@@ -357,9 +360,13 @@ enum ActionOutcome {
 ///
 /// Without panels the plan is on the price: the run goes to the log of
 /// runs in the cheap hours ([ShiftLog]), as on Today's card.
+///
+/// [named] (group BL): the button said "Timer gezet" in the morning
+/// message or on the widget: the start behind the finish named there
+/// ([namedStartUtc]), when that is still to come.
 Future<ActionOutcome> logRunFromMessage(
     Settings? settings, String day, String applianceId,
-    {RunSource source = RunSource.message}) async {
+    {RunSource source = RunSource.message, bool named = false}) async {
   if (settings == null) return ActionOutcome.unknown;
   final now = placeNow();
   final today = DateTime(now.year, now.month, now.day);
@@ -373,7 +380,7 @@ Future<ActionOutcome> logRunFromMessage(
   // it as on Today (no start, pushes nothing).
   final skips = await _skipsOf(today);
   if (onPricePlan(settings)) {
-    return _logShift(settings, today, applianceId, skips, source);
+    return _logShift(settings, today, applianceId, skips, source, named);
   }
   final log = await SunLog.load();
   if (log.isLogged(today, applianceId)) return ActionOutcome.alreadyLogged;
@@ -384,7 +391,8 @@ Future<ActionOutcome> logRunFromMessage(
       if (log.isLogged(today, a.id)) a.id: log.shownStart(today, a.id),
   };
   final (start, plan) =
-      await _shownStart(settings, today, applianceId, started);
+      await _shownStart(settings, today, applianceId, started,
+          named: named, widget: source == RunSource.widget);
   // The log and the widget, as every "Aangezet" (data/run_log.dart).
   await logRun(today, applianceId, source,
       shownStartUtc: start,
@@ -430,16 +438,20 @@ Future<bool> unlogRunFromWidget(
 
 /// A household without panels (on the grid): its plan is on the price
 /// (core/price_plan.dart), its runs go to the [ShiftLog].
-bool onPricePlan(Settings s) => !s.hasPanels && s.offGrid == null;
+bool onPricePlan(Settings s) => noSunPlan(s);
 
 /// "Aangezet" on the price plan, as the row on Today does it: the kWh and,
 /// with fixed hours and known prices, what it saves at the start the plan
 /// gives now ([runSaving]); no money for hourly prices.
 Future<ActionOutcome> _logShift(Settings s, DateTime today,
-    String applianceId, Set<String> skips, RunSource source) async {
+    String applianceId, Set<String> skips, RunSource source, bool named) async {
   final key = isoDay(today);
   final log = await ShiftLog.load();
-  if (log.has(key, applianceId)) return ActionOutcome.alreadyLogged;
+  // A housemate's phone may plan on the sun: its run is in that log.
+  if (log.isStarted(key, applianceId) ||
+      (await SunLog.load()).isLogged(today, applianceId)) {
+    return ActionOutcome.alreadyLogged;
+  }
   if (skips.contains(applianceId)) return ActionOutcome.skipped;
   final kwh = s.planContext().runKwh(applianceId);
   double? money;
@@ -448,6 +460,13 @@ Future<ActionOutcome> _logShift(Settings s, DateTime today,
   // them; offline the copy of today), with the runs already marked.
   final prices = await rankedPrices(s, today,
       timeout: const Duration(seconds: 5));
+  final marked = {
+    for (final id in skips) id: null,
+    // SLOT-LOGICA-2: with the runs marked yesterday for today's
+    // daytime (not the run marked here itself).
+    ...log.startedFor(today, s.toAppliances().map((a) => a.id))
+      ..remove(applianceId),
+  };
   final plan = pricePlan(s, today,
       nowUtc: utcNow(),
       isToday: true,
@@ -456,13 +475,7 @@ Future<ActionOutcome> _logShift(Settings s, DateTime today,
       // SLOT-LOGICA-3: last night's runs as the card's plan has them (no
       // new start before 07:00), also of the appliance marked here.
       lastNight: log.lastNightFor(today, s.toAppliances().map((a) => a.id)),
-      started: {
-        for (final id in skips) id: null,
-        // SLOT-LOGICA-2: with the runs marked yesterday for today's
-        // daytime (not the run marked here itself).
-        ...log.startedFor(today, s.toAppliances().map((a) => a.id))
-          ..remove(applianceId),
-      });
+      started: marked);
   final kind = s
       .toAppliances()
       .where((a) => a.id == applianceId)
@@ -474,7 +487,12 @@ Future<ActionOutcome> _logShift(Settings s, DateTime today,
       // was switched on now: the tap's time and its money.
       final at = kind == null
           ? r.startUtc
-          : shiftTapStartUtc(kind, r.startUtc, utcNow());
+          : (named && !r.nextDay
+                  ? _namedStart(s, today, pricePlanAsDay(plan!, s),
+                      applianceId, marked,
+                      widget: source == RunSource.widget)
+                  : null) ??
+              shiftTapStartUtc(kind, r.startUtc, utcNow());
       startUtc = at;
       // Money only with the fixed hours' own prices, as on the card.
       if (s.tariffSchedule != null && prices.first.isEmpty) {
@@ -533,7 +551,8 @@ DateTime loggedStartUtc(RunView v, DateTime nowUtc,
 /// the last forecast, with the runs already started. Null without a
 /// forecast for this place, or when the plan has no such run any more.
 Future<(DateTime?, DayPlan?)> _shownStart(Settings s, DateTime today,
-    String applianceId, Map<String, DateTime?> started) async {
+    String applianceId, Map<String, DateTime?> started,
+    {bool named = false, bool widget = false}) async {
   final cache = await ForecastCache.load();
   // P058-3 (honderd perspectieven): nor from a cache too old to use (as
   // Today and the morning pipeline): its plan would count as saved.
@@ -545,8 +564,14 @@ Future<(DateTime?, DayPlan?)> _shownStart(Settings s, DateTime today,
   }
   // Ronde 6, groep AC: the advice as Today keeps it.
   await PlanAnchorStore.load();
+  await loadKnownHourPrices(s);
   final plan = planDay(s, groupByLocalDay(cache.steps), today).plan;
   final now = utcNow();
+  if (named) {
+    final at =
+        _namedStart(s, today, plan, applianceId, started, widget: widget);
+    if (at != null) return (at, plan);
+  }
   for (final v in runViews(plan, now, started: started)) {
     if (v.applianceId != applianceId) continue;
     // A timer not known (R8 #15): a timer may be set; the planned start.
@@ -557,6 +582,28 @@ Future<(DateTime?, DayPlan?)> _shownStart(Settings s, DateTime today,
         plan);
   }
   return (null, plan);
+}
+
+/// [namedStartUtc] for the morning message and the [widget] of [today]:
+/// their times are read at the same moment ([rowAnchorFor]).
+DateTime? _namedStart(Settings s, DateTime today, DayPlan plan,
+    String applianceId, Map<String, DateTime?> started,
+    {required bool widget}) {
+  var anchor = rowAnchorFor(s, today, plan);
+  if (anchor == null) return null;
+  if (onPricePlan(s)) {
+    anchor = priceMorningAt(plan, anchor,
+        unknownIds: s.timerUnknownIds,
+        unknownAll: timerUnknown(s),
+        quiet: s.quietRange);
+  }
+  return namedStartUtc(plan, applianceId,
+      nowUtc: utcNow(),
+      anchorUtc: anchor,
+      started: started,
+      unknownIds: s.timerUnknownIds,
+      unknownAll: timerUnknown(s),
+      plannedAhead: widget);
 }
 
 /// A tap on "Wasmachine aangezet" in the morning message. Runs in a
@@ -582,6 +629,8 @@ Future<void> notificationActionTapped(NotificationResponse response) async {
     final lang = settings?.language;
     await loadClockStyle(
         locale: lang == null ? null : Locale(lang.languageCode, lang.countryCode));
+    final awaits = settings != null &&
+        await awaitsReplan(price: onPricePlan(settings));
     if (skip) {
       await handleSkipAction(payload);
     } else if (undo != null && payload.kind != MessagePayload.widget) {
@@ -591,6 +640,8 @@ Future<void> notificationActionTapped(NotificationResponse response) async {
     } else {
       await handleRunAction(payload, id!);
     }
+    // A run taken back is in today's messages again.
+    if (awaits || (settings != null && undo != null)) await replanAfterTap();
   } catch (e) {
     await logError('notif.action', e);
     // A tap on the widget that failed half-way: no check mark for a run
@@ -632,7 +683,10 @@ Future<ActionOutcome> handleRunAction(MessagePayload payload, String id,
   final ActionOutcome outcome;
   try {
     outcome = await logRunFromMessage(settings, payload.day, id,
-        source: fromWidget ? RunSource.widget : RunSource.message);
+        source: fromWidget ? RunSource.widget : RunSource.message,
+        named: fromWidget ||
+            (payload.kind == MessagePayload.morning &&
+                (payload.timers?.contains(id) ?? false)));
   } catch (_) {
     // Not stored: the message says so (the widget gets its button back).
     if (!fromWidget) await Notifications.showNotSavedNotice(payload);
@@ -662,6 +716,12 @@ Future<ActionOutcome> handleRunAction(MessagePayload payload, String id,
       // None planned, or no notification plugin here: nothing to cancel.
     }
   }
+  // Nor "Nu goedkoop" about it alone (without panels [logRun] took it away).
+  try {
+    await Notifications.cancelCheapNowFor(S.applianceName(id));
+  } catch (_) {
+    // None planned, or no notification plugin here: nothing to cancel.
+  }
   final day = DateTime.parse(payload.day);
   // A run just logged is off the widget already ([logRun]); one logged
   // before (in the app, by a housemate) leaves it here.
@@ -684,9 +744,7 @@ Future<ActionOutcome> handleRunAction(MessagePayload payload, String id,
   // Only once the run is marked done: else the widget would show the
   // button again for a moment.
   if (fromWidget) await clearWidgetPending();
-  // The runs in the cheap hours stay on this phone (data/shift_log.dart).
-  final share = outcome == ActionOutcome.logged &&
-      !(settings != null && onPricePlan(settings));
+  final share = outcome == ActionOutcome.logged;
   Future<void> sync() async {
     if (!share) return;
     try {
@@ -710,7 +768,7 @@ Future<ActionOutcome> handleRunAction(MessagePayload payload, String id,
       if (r != id &&
           !skips.contains(r) &&
           !(sun?.isLogged(day, r) ?? false) &&
-          !(cheap?.has(payload.day, r) ?? false))
+          !(cheap?.isStarted(payload.day, r) ?? false))
         r
   ];
   // "Ongedaan maken" only for a run this tap really noted (§5.3).
@@ -755,6 +813,7 @@ Future<bool> handleMessageUndo(MessagePayload payload, String id,
     return false;
   }
   var undone = false;
+  var failed = false;
   final List<String> back;
   if (id == MessagePayload.undoSkip) {
     // "Vandaag niet" taken back: the runs it left alone are open again.
@@ -771,6 +830,7 @@ Future<bool> handleMessageUndo(MessagePayload payload, String id,
         }
       }
     } catch (e) {
+      failed = true;
       await logError('notif.undo', e);
     }
     // a25fix4 (widget-2): its start message back, as it was planned.
@@ -791,6 +851,7 @@ Future<bool> handleMessageUndo(MessagePayload payload, String id,
         await markWidgetRunDone(today, id, done: false);
       }
     } catch (e) {
+      failed = true;
       await logError('notif.undo', e);
     }
     back = [
@@ -798,9 +859,15 @@ Future<bool> handleMessageUndo(MessagePayload payload, String id,
       ...payload.runs.where((r) => r != id),
     ];
   }
+  // Nothing was taken back (a full phone): the run still counts, so the
+  // message does not come back as if it did not.
+  if (failed && !undone) {
+    await Notifications.showNotSavedNotice(payload);
+    return false;
+  }
   // The message first, then the housemates (see [handleRunAction]).
   await Notifications.restoreMessage(payload.withRuns(back).withUndo(null));
-  if (undone && id != MessagePayload.undoSkip && !onPricePlan(settings)) {
+  if (undone && id != MessagePayload.undoSkip) {
     try {
       await syncHousehold(force: true).timeout(syncTimeout);
     } catch (e) {
@@ -837,7 +904,7 @@ Future<List<String>> handleSkipAction(MessagePayload payload) async {
       if (!chosen.contains(r) ||
           had.containsKey(r) ||
           (sun?.isLogged(today, r) ?? false) ||
-          (cheap?.has(payload.day, r) ?? false)) {
+          (cheap?.isStarted(payload.day, r) ?? false)) {
         continue;
       }
       await DaySkips.set(today, r, SkipKind.notToday);
@@ -888,6 +955,7 @@ Future<bool> handleWidgetUndo(MessagePayload payload, String id,
     await Notifications.useTimeZone(settings.tzName);
   }
   var undone = false;
+  var failed = false;
   try {
     undone = await unlogRunFromWidget(settings, payload.day, id);
     final day = DateTime.parse(payload.day);
@@ -896,11 +964,13 @@ Future<bool> handleWidgetUndo(MessagePayload payload, String id,
       await markWidgetRunDone(day, id, done: false);
     }
   } catch (e) {
+    failed = true;
     await logError('notif.undo', e);
   }
-  await clearWidgetUndo();
+  // Not taken back (a full phone): the button stays, to try again.
+  if (undone || !failed) await clearWidgetUndo();
   await clearWidgetPending();
-  if (undone && !(settings != null && onPricePlan(settings))) {
+  if (undone) {
     try {
       await syncHousehold(force: true).timeout(syncTimeout);
     } catch (e) {
@@ -911,9 +981,11 @@ Future<bool> handleWidgetUndo(MessagePayload payload, String id,
 }
 
 /// Whether run [id] still counts as done on [day] after this phone's own
-/// run was taken back: a housemate logged it too (sun plan only).
+/// run was taken back: a housemate logged it too.
 Future<bool> _stillLogged(Settings? settings, DateTime day, String id) async {
-  if (settings != null && onPricePlan(settings)) return false;
+  if (settings != null && onPricePlan(settings)) {
+    return (await ShiftLog.load()).isStarted(isoDay(day), id);
+  }
   return (await SunLog.load()).isLogged(day, id);
 }
 

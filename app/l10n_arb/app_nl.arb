@@ -206,7 +206,7 @@
     },
     "x-dart-only": true,
     "x-dart-reason": "call to weekdagLang",
-    "x-dart": "String weekTitel(int weekday) =>\n      'Beste wasdag deze week: ${weekdagLang(weekday)}';"
+    "x-dart": "String weekTitel(int weekday) =>\n      'Beste wasdag: ${weekdagLang(weekday)}';"
   },
   "weekTekst": "Rond {venster} de meeste zon. Nog onzeker: kijk die ochtend in de app.",
   "@weekTekst": {
@@ -448,11 +448,14 @@
     "description": "[besparingModel] without its amounts, under [besparingKop]."
   },
   "besparingModelExtra": "Met een boiler of elektrische auto kan het € 40⁠–⁠370 per jaar zijn.",
-  "besparingAlgemeenKort": "Wasmachine, vaatwasser en droger kunnen samen zo'n 50⁠–⁠220 kWh per jaar naar de zonnige uren schuiven. Zelf gebruiken is per kWh zo'n {gap} meer waard dan terugleveren.",
+  "besparingAlgemeenKort": "Wasmachine, vaatwasser en droger kunnen samen zo'n {kwh} kWh per jaar naar de zonnige uren schuiven. Zelf gebruiken is per kWh zo'n {gap} meer waard dan terugleveren.",
   "@besparingAlgemeenKort": {
     "description": "[besparingAlgemeen] without the amount a year, under [besparingKop].",
     "placeholders": {
       "gap": {
+        "type": "String"
+      },
+      "kwh": {
         "type": "String"
       }
     }
@@ -466,6 +469,36 @@
   "meldingenVolledig": "Meldingen horen bij de volledige versie.",
   "@meldingenVolledig": {
     "description": "In the notification group and check while the app is locked."
+  },
+  "widgetVolledig": "De widget hoort bij de volledige versie.",
+  "@widgetVolledig": {
+    "description": "Settings, after the trial without buying: under the row that puts the widget on the home screen, and at the top of the car and boiler part."
+  },
+  "autoBoilerVolledig": "Auto en boiler horen bij de volledige versie.",
+  "beurtenVolledig": "Je beurten bijhouden hoort bij de volledige versie.",
+  "@beurtenVolledig": {
+    "description": "\"Je besparing\" after the trial, in place of [zonweekLeegUitleg]: the buttons that note a run are not there then."
+  },
+  "proefEinde": "Einde van je proef: {dag}, {tijd}",
+  "@proefEinde": {
+    "description": "During the trial: the day ([datumLang]) and clock time it ends.",
+    "placeholders": {
+      "dag": {
+        "type": "String"
+      },
+      "tijd": {
+        "type": "String"
+      }
+    }
+  },
+  "proefDaarnaStil": "{einde}. Daarna stoppen de meldingen.",
+  "@proefDaarnaStil": {
+    "description": "Under a message in the last 24 hours of the trial. [einde] is [proefEindigtOm] or [proefEindigtMorgenOm], without a full stop.",
+    "placeholders": {
+      "einde": {
+        "type": "String"
+      }
+    }
   },
   "panelenNaar": "",
   "@panelenNaar": {
@@ -1326,9 +1359,12 @@
   "@gratisVragenUitleg": {
     "description": "The sheet's first paragraph: why it can be free (everyone deserves smart use of own sun or cheap hours; it helps the grid); no questions."
   },
-  "gratisVragenUitleg2": "Gaat het later beter? Dan kun je de app altijd nog kopen of een fooi geven. Zo help je ook anderen die het niet kunnen betalen.",
+  "gratisVragenUitleg2": "",
   "@gratisVragenUitleg2": {
-    "description": "The sheet's second paragraph: buy or tip later, which helps others."
+    "description": "The sheet's second paragraph: buy or tip later, which helps others.",
+    "x-dart-only": true,
+    "x-dart-reason": "$instellingen is not a simple parameter",
+    "x-dart": "String get gratisVragenUitleg2 =>\n      \"Gaat het later beter? Dan kun je de app altijd nog kopen of een fooi geven ($instellingen → $volledigTitel). Zo help je ook anderen die het niet kunnen betalen.\";"
   },
   "gratisVragenJa": "Gratis gebruiken",
   "@gratisVragenJa": {
@@ -1364,6 +1400,15 @@
   "knmiBron": "Bron: KNMI, CC BY 4.0, bewerkt",
   "@knmiBron": {
     "description": "KNMI's credit (CC BY 4.0), only where KNMI data is used."
+  },
+  "bronBewerkt": "Bron: {bron}, bewerkt",
+  "@bronBewerkt": {
+    "description": "\"Bron: X, bewerkt\": a source under a licence that asks for its name and to say that the data was changed.",
+    "placeholders": {
+      "bron": {
+        "type": "String"
+      }
+    }
   },
   "weerKortVan": "Weer: {namen}",
   "@weerKortVan": {
@@ -1481,6 +1526,41 @@
     "x-dart-only": true,
     "x-dart-reason": "parameter isToday (bool)",
     "x-dart": "String nietThuisOpDag(String names, {required bool isToday}) => isToday\n      ? \"$names: vandaag is er overdag niemand thuis.\"\n      : \"$names: morgen is er overdag niemand thuis.\";"
+  },
+  "voorVertrek": "",
+  "@voorVertrek": {
+    "description": "An appliance without a timer (or with one that does not reach the sun) on a day nobody is home: switched on as people leave, the sun covers [pct] of its run; after coming home [later].",
+    "placeholders": {
+      "name": {
+        "type": "String"
+      },
+      "pct": {
+        "type": "int"
+      },
+      "later": {
+        "type": "int"
+      }
+    },
+    "x-dart-only": true,
+    "x-dart-reason": "call to approxPercent",
+    "x-dart": "String voorVertrek(String name, int pct, int later) =>\n      \"$name: zet aan vlak voor je weggaat. Zon: ${approxPercent(pct)} (na thuiskomst ${approxPercent(later)}). Doe dit alleen als het veilig is voor dit apparaat.\";"
+  },
+  "zodraThuis": "{name}: zet aan zodra je thuiskomt. Elk uur later is er minder zon.",
+  "@zodraThuis": {
+    "description": "What waits for someone at home, while the sun still covers a good part of a run right after the homecoming and less every hour.",
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "avondMaaktNietUit": "Als je thuiskomt, is de zon bijna weg. Dan maakt het niet uit hoe laat je iets aanzet.",
+  "@avondMaaktNietUit": {
+    "description": "With nothing planned because everything waits for someone: the hour of the evening makes no difference."
+  },
+  "eerderWegHint": "Ga je eerder de deur uit? Laat de melding dan vroeger komen.",
+  "@eerderWegHint": {
+    "description": "With the morning message on a day nobody is home: leaving earlier than it comes."
   },
   "thuisMetZon": "",
   "@thuisMetZon": {
@@ -1649,7 +1729,7 @@
   "opnieuwInstellen": "Opnieuw instellen",
   "plaatsCorsica": "Corsica doet nog niet mee. Daar gelden andere regels voor stroom die je teruglevert dan op het vasteland van Frankrijk.",
   "tariefBandUitleg": "Je besparing rekent de app uit met je prijs voor de goedkope uren hierboven, niet met deze prijs.",
-  "tariefBandLeeg": "Vul hierboven je prijs voor de goedkope en de dure uren in. Dan rekent de app je besparing uit.",
+  "tariefBandLeeg": "Vul hierboven je prijs voor de goedkope en de dure uren in.",
   "tariefUurUitleg": "Wat je gemiddeld per kWh betaalt, met belasting en btw erbij. Dus niet alleen wat er bij de beursprijs bovenop komt.",
   "gesaldeerdTelt": "",
   "@gesaldeerdTelt": {
@@ -1765,9 +1845,38 @@
   "@netUrenTitel": {
     "description": "Persona audit F3: Germany, the grid operator's cheap hours (§ 14a EnWG Modul 3) next to a fixed price ([Settings.gridCheapBlocks])."
   },
-  "netUrenUitleg": "Heb je bij je netbeheerder een nettarief dat per tijdstip verschilt, voor je warmtepomp, laadpaal of thuisbatterij? Vul de goedkope uren in uit het prijsblad van je netbeheerder. Ze verschillen per netbeheerder; de app kent ze niet zelf.",
+  "netUrenUitleg": "Heb je bij je netbeheerder een nettarief dat per tijdstip verschilt, voor je warmtepomp, laadpaal of thuisbatterij? Kies je netbeheerder. Staat die niet in de lijst? Vul dan de goedkope uren in uit het prijsblad.",
   "@netUrenUitleg": {
-    "description": "Under [netUrenTitel]: no default hours (they differ per grid area)."
+    "description": "Under [netUrenTitel]: choose the grid company, or type its hours."
+  },
+  "netUrenOpRekening": "Op je stroomrekening staat hij bij „Netzbetreiber”. Dat kan een ander bedrijf zijn dan je leverancier.",
+  "@netUrenOpRekening": {
+    "description": "Under \"Je netbeheerder\" in Germany: the word the bill uses for it."
+  },
+  "netUrenZoek": "Zoek op naam of plaats",
+  "@netUrenZoek": {
+    "description": "Label of the search field over the German grid companies."
+  },
+  "netUrenOmgeving": "In jouw omgeving",
+  "@netUrenOmgeving": {
+    "description": "Heading: the grid companies that work around the home."
+  },
+  "netUrenAlle": "Alle netbeheerders",
+  "@netUrenAlle": {
+    "description": "Heading: the other grid companies of the country."
+  },
+  "netUrenVanafDag": "Vanaf {datum} hangt je nettarief af van het tijdstip. De app plant dan in de goedkopere uren.",
+  "@netUrenVanafDag": {
+    "description": "A picked grid fee that is the same all day now (another quarter, or not begun): the day (\"1 apr.\") from which it differs by the hour.",
+    "placeholders": {
+      "datum": {
+        "type": "String"
+      }
+    }
+  },
+  "netUrenZelf": "De uren van dit bedrijf staan niet in de app. Vul ze zelf in uit het prijsblad.",
+  "@netUrenZelf": {
+    "description": "Under a grid company whose hours the app does not have."
   },
   "netUrenToevoegen": "Uren toevoegen",
   "@netUrenToevoegen": {
@@ -1816,9 +1925,12 @@
   "@uurEenheid": {
     "description": "The unit after an hours field, as in [duurKort] (\"uur\", \"h\")."
   },
-  "ogMeldingSchatting": "Dit is een schatting: de app weet niet hoe vol je batterij is. Kijk hoe vol hij is en zet dat in de app.",
+  "ogMeldingSchatting": "",
   "@ogMeldingSchatting": {
-    "description": "The off-grid evening warning while the battery level is a guess."
+    "description": "The off-grid evening warning while the battery level is a guess.",
+    "x-dart-only": true,
+    "x-dart-reason": "$vandaag is not a simple parameter",
+    "x-dart": "String get ogMeldingSchatting =>\n      \"Dit is een schatting: de app weet niet hoe vol je batterij is. Kijk hoe vol hij is en zet dat in de app ($vandaag → $ogStandKnop).\";"
   },
   "ogOverApparaten": "",
   "@ogOverApparaten": {
@@ -1841,7 +1953,7 @@
   "@contractUurWel": {
     "description": "After \"Elk uur een andere prijs\" where the app has the prices: what the app now does."
   },
-  "telefoonKlokFout": "De klok van je telefoon staat niet goed. Zet de tijd op automatisch, dan kloppen de tijden in de app.",
+  "telefoonKlokFout": "De klok van je telefoon staat niet goed. Zet de tijd op automatisch bij de instellingen van je telefoon, dan kloppen de tijden in de app.",
   "@telefoonKlokFout": {
     "description": "A calm bar on Today: the phone's clock is clearly off (more than `kPhoneClockNote` from a weather server's clock, `phoneClockSkew`), so the times the app shows do not match the real time."
   },
@@ -1854,9 +1966,12 @@
       }
     }
   },
-  "ogWaarschuwAlsMeldingenAan": "Werkt als je meldingen aanstaan.",
+  "ogWaarschuwAlsMeldingenAan": "",
   "@ogWaarschuwAlsMeldingenAan": {
-    "description": "Under the off-grid warning switch in Settings while all messages are off: the warning is an evening message, so it waits for them."
+    "description": "Under the off-grid warning switch in Settings while all messages are off: the warning is an evening message, so it waits for them.",
+    "x-dart-only": true,
+    "x-dart-reason": "$grpMeldingenThuis is not a simple parameter",
+    "x-dart": "String get ogWaarschuwAlsMeldingenAan =>\n      'Werkt als je meldingen aanstaan ($grpMeldingenThuis).';"
   },
   "tijdNaKlokwissel": "{tijd} (klok van de machine nog niet verzet? Dan {oud})",
   "@tijdNaKlokwissel": {
@@ -2136,7 +2251,7 @@
     },
     "x-dart-only": true,
     "x-dart-reason": "call to weekdagLang",
-    "x-dart": "String weekTitelApparaten(int weekday) =>\n      'Beste dag deze week: ${weekdagLang(weekday)}';"
+    "x-dart": "String weekTitelApparaten(int weekday) =>\n      'Beste dag voor je apparaten: ${weekdagLang(weekday)}';"
   },
   "bewarenMislukt": "Opslaan lukte niet. Is je telefoon vol? Maak wat ruimte vrij en probeer het opnieuw.",
   "@bewarenMislukt": {
@@ -2428,6 +2543,18 @@
   "koppelStapSparky": "De lokale API staat aan vanaf firmware 95 (Flint: 105). Nakijken kan in de Chargee-app: Profile → My House → Local API. De app leest alleen een meter zonder versleuteling, zoals in Nederland en België.",
   "koppelStapSmartGateways": "Verbind de gateway met je wifi zoals de handleiding van Smart Gateways zegt. Typ hier het IP-adres van de gateway; je vindt het in je router. De app leest poort 82.",
   "koppelStapEcoTracker": "Typ hier het IP-adres van je EcoTracker; je vindt het in je router. Geen verbinding? Kijk in de everHome-app of Lokaler HTTP-Server aanstaat.",
+  "aqKoppelStapAdres": "Typ hier het IP-adres van dit apparaat; je vindt het in je router. De app leest alleen.",
+  "aqKoppelStapGoEController": "Zet in de go-e-app de lokale HTTP-API v2 van je Controller aan. Typ hier het IP-adres van de Controller. De app leest alleen net en panelen.",
+  "aqKoppelStapSmartEvse": "Typ het IP-adres van je SmartEVSE. De app leest de meter die in het menu EV METER heet; staat die op Disabled, dan is er geen vermogen te lezen.",
+  "aqKoppelMenu": "In het menu van de maker: {pad}. In een andere taal kan het iets anders heten.",
+  "@aqKoppelMenu": {
+    "description": "Where to turn it on, in the maker's own menu words (not translated).",
+    "placeholders": {
+      "pad": {
+        "type": "String"
+      }
+    }
+  },
   "koppelStapEvcc": "Typ hier het IP-adres van het apparaat waarop evcc draait; je vindt het in je router. De app leest uit evcc je thuisbatterij, je panelen en wat je laadpaal nu laadt, poort 7070. Hij stuurt niets aan. Heeft evcc een netmeter, dan leest de app ook wat die meet.",
   "koppelStapIammeter": "Verbind je IAMMETER met je wifi. Typ hier het IP-adres; je vindt het in je router. De app leest alleen het vermogen, zonder de cloud van IAMMETER.",
   "koppelStapIotawatt": "Noem in IoTaWatt de reeks voor je aansluiting Grid en die voor je panelen Solar. Zet bij Grid „Allow negative values” aan, zodat de app ziet wanneer je teruglevert. Staat er een wachtwoord op je IoTaWatt? Dan kan de app hem nu niet uitlezen. Laat het wachtwoord aan.",
@@ -2515,15 +2642,33 @@
   },
   "uitnodigingBericht": "",
   "@uitnodigingBericht": {
-    "placeholders": {
-      "code": {
-        "type": "String"
-      }
-    },
+    "description": "The message that carries an invite code.  For who has the app the path in Settings; for who does not have it yet ([uitnodigingNieuweApp]) where to get it ([appSite]) and what to tap on the first screen. The code stays on a line of its own, last.",
     "x-dart-only": true,
-    "x-dart-reason": "$uitnodigingGeldig is not a simple parameter",
-    "x-dart": "String uitnodigingBericht(String code) =>\n      '$uitnodigingGeldig ${huisBericht(code)}';",
+    "x-dart-reason": "parameter appSite (String?)",
+    "x-dart": "String uitnodigingBericht(String code, {String? appSite}) => [\n        '$uitnodigingGeldig ${huisBericht('')}'.trimRight(),\n        appSite == null\n            ? uitnodigingNieuweApp\n            : '$uitnodigingNieuweApp\\n$appSite',\n        code,\n      ].join('\\n\\n');",
     "x-inherited": true
+  },
+  "uitnodigingNieuweApp": "",
+  "@uitnodigingNieuweApp": {
+    "description": "In the message with an invite, for a phone without the app: install it, tap [alElders] on the first screen, paste the code.",
+    "x-dart-only": true,
+    "x-dart-reason": "$alElders is not a simple parameter",
+    "x-dart": "String get uitnodigingNieuweApp =>\n      \"Staat SunMoment nog niet op je telefoon? Installeer de app, tik op het eerste scherm op „$alElders” en plak de code.\";"
+  },
+  "uitnodigingEerstApp": "Heeft de andere telefoon SunMoment nog niet? Zet de app er eerst op. De code werkt maar 10 minuten.",
+  "@uitnodigingEerstApp": {
+    "description": "By the invite on the linked phone: the app on the other phone first, the code lives 10 minutes."
+  },
+  "huisUitlegPrijs": "Koppel de telefoons in je huis. Dan zie je wat een huisgenoot al heeft aangezet. Alles gaat versleuteld; wij kunnen het niet lezen.",
+  "@huisUitlegPrijs": {
+    "description": "[huisUitleg] for a home whose plan is on the price: no week card of runs on solar power there."
+  },
+  "huisAlleenZonPrijs": "",
+  "@huisAlleenZonPrijs": {
+    "description": "[huisAlleenZon] for such a home: what the housemates see of a run in the cheap hours, and what stays on this phone.",
+    "x-dart-only": true,
+    "x-dart-reason": "$alGedaan is not a simple parameter",
+    "x-dart": "String get huisAlleenZonPrijs =>\n      \"Je huisgenoten zien wat je vandaag of gisteren aanzette en hoe laat, ook „$alGedaan”. Wat je bespaart, telt alleen op je eigen telefoon. „$vandaagNiet” blijft van jou.\";"
   },
   "koppelShellyKanalen": "Alle kanalen optellen",
   "@koppelShellyKanalen": {
@@ -2669,7 +2814,7 @@
   "@batterijCheckVraag": {
     "description": "Afgewezen-A (18 Dec 2026): \"Wat zou een thuisbatterij doen?\" on \"Je besparing\", for panels without a battery (core/battery_check.dart): kWh only, no money, no advice to buy."
   },
-  "batterijCheckUitkomst": "Met een batterij van {size} kWh: ongeveer {low}–{high} kWh per dag uit de batterij voor je huis, op de komende {n} dagen.",
+  "batterijCheckUitkomst": "",
   "@batterijCheckUitkomst": {
     "placeholders": {
       "size": {
@@ -2684,7 +2829,10 @@
       "n": {
         "type": "int"
       }
-    }
+    },
+    "x-dart-only": true,
+    "x-dart-reason": "call to oneOrRange",
+    "x-dart": "String batterijCheckUitkomst(String size, String low, String high, int n) =>\n      \"Met een batterij van $size\\u00A0kWh: ongeveer ${oneOrRange(low, high)}\\u00A0kWh per dag uit de batterij voor je huis, op de komende $n dagen.\";"
   },
   "batterijCheckGeen": "Op de komende dagen blijft er te weinig zon over om een batterij te laden.",
   "batterijCheckUitleg": "Een schatting met de weersverwachting en het verbruik waar de app mee rekent (90% bruikbaar, 89% rendement). Geen koopadvies, en niets over terugverdientijd.",
@@ -3310,7 +3458,7 @@
   "@amKoppelBezet": {
     "description": "Group AM: the device is busy with other readers (Homey dongle: two clients at most; WattWächter and Peblar: a request limit)."
   },
-  "amKoppelMeterPin": "Je WattWächter krijgt nog geen vermogen van je meter. Zit hij op de optische poort van de meter? Geeft hij dan nog niets, ontgrendel eerst de pincode van je meter.",
+  "amKoppelMeterPin": "Je WattWächter krijgt nog geen vermogensstand van je meter. Zit hij op de optische poort van de meter? Geeft hij dan nog niets, ontgrendel eerst de pincode van je meter.",
   "@amKoppelMeterPin": {
     "description": "Group AM: WattWächter gives no 16.7.0 or no data point yet (the maker: the meter's PIN may need unlocking)."
   },
@@ -3322,7 +3470,7 @@
   "@amKoppelLocalNaam": {
     "description": "Group AM (round 7): after \"not reachable\" when a .local name was typed, in place of the sentence about the IP address."
   },
-  "amKoppelShellyGeenEm": "Deze Shelly heeft geen energiemeter die de app leest. De app leest een Shelly Pro 3EM, Pro EM of EM Gen3.",
+  "amKoppelShellyGeenEm": "Deze Shelly heeft geen energiemeter die de app leest. De app leest een Shelly EM, 3EM, Pro 3EM, Pro EM of EM Gen3.",
   "@amKoppelShellyGeenEm": {
     "description": "Group AM: the Shelly answered 404 for both EM and EM1: no energy meter this app reads (models from shelly_em.dart)."
   },
@@ -3382,7 +3530,7 @@
       }
     }
   },
-  "hcNaAdvies": "Dat is {duur} na het advies.",
+  "hcNaAdvies": "Dat is {duur} later dan we aanraden.",
   "@hcNaAdvies": {
     "description": "[duur] (duurKort) between the machine's time and the advice.",
     "placeholders": {
@@ -3970,6 +4118,18 @@
     }
   },
   "kiesEerstPlaats": "Kies eerst je plaats.",
+  "kiesPlaatsUitLijst": "Tik op jouw plaats in de lijst.",
+  "@kiesPlaatsUitLijst": {
+    "description": "In place of [kiesEerstPlaats] when several towns match what was typed."
+  },
+  "zonVoorbijVandaag": "De zon is voorbij voor vandaag.",
+  "@zonVoorbijVandaag": {
+    "description": "The day's card once the sun hours of today are over and nothing else is left to do."
+  },
+  "zonnigsteUrenVoorbij": "De zonnigste uren van vandaag zijn voorbij.",
+  "@zonnigsteUrenVoorbij": {
+    "description": "As [zonVoorbijVandaag] while the sun is still up: the window is over, the daylight is not (a summer evening, the midnight sun)."
+  },
   "nogGratis": "{days, plural, one{Nog {days} dag gratis} other{Nog {days} dagen gratis}}",
   "@nogGratis": {
     "description": "Today's foot: \"Nog 21 dagen gratis\".",
@@ -4186,9 +4346,12 @@
     "description": "Research of 29 November 2026: power fed back earns nothing here (schemes.json, export_earns_nothing), and it is paid below the price without a known amount (net_billing)."
   },
   "terugleverenMinder": "Hier krijg je voor stroom die je teruglevert minder dan stroom van het net kost. Zelf gebruiken loont dus.",
-  "terugkoopEigen": "Hier staat de vergoeding voor teruglevering in je eigen contract met je leverancier. Vul die in bij je prijzen, dan ziet de app wat zelf gebruiken oplevert.",
+  "terugkoopEigen": "",
   "@terugkoopEigen": {
-    "description": "Persona audit F10: where the buyback rate is in each household's own contract (schemes.json buyback_own, Texas): no amount, the own rate."
+    "description": "Persona audit F10: where the buyback rate is in each household's own contract (schemes.json buyback_own, Texas): no amount, the own rate.",
+    "x-dart-only": true,
+    "x-dart-reason": "$instellingen is not a simple parameter",
+    "x-dart": "String get terugkoopEigen =>\n      \"Hier staat de vergoeding voor teruglevering in je eigen contract met je leverancier. Vul die in bij je prijzen ($instellingen → $stroomEnPrijs), dan ziet de app wat zelf gebruiken oplevert.\";"
   },
   "regelPiekNetbedrijf": "Een deel van je netkosten hangt af van hoeveel stroom je tegelijk gebruikt. Hoe dat wordt gemeten, kiest je netbeheerder. Veel grote apparaten tegelijk maken het meestal duurder.",
   "@regelPiekNetbedrijf": {
@@ -4490,6 +4653,21 @@
     "x-dart-only": true,
     "x-dart-reason": "parameter from (String?), to (String?)",
     "x-dart": "String autoRest(String kwh, {String? from, String? to}) =>\n      from == null || to == null ? \"De rest (${approxKwh(kwh)}) komt van het net.\" : \"De rest (${approxKwh(kwh)}): van $from tot $to.\";"
+  },
+  "autoOp1FaseMeer": "Op 1 fase komt er meer van je dak.",
+  "@autoOp1FaseMeer": {
+    "description": "The car on 3 phases takes a part from the grid: 1 phase gives it more own sun. [autoOp1Fase] with its hours follows."
+  },
+  "autoWeinigZon": "",
+  "@autoWeinigZon": {
+    "description": "Too little sun left to plan the car on, at one price all day: the hours with the most sun for a car that must charge anyway.",
+    "x-dart-only": true,
+    "x-dart-reason": "parameter today (bool)",
+    "x-dart": "String autoWeinigZon(String from, String to, {required bool today}) =>\n      \"Auto: ${today ? 'vandaag' : 'morgen'} is er weinig zon over. Moet de auto toch laden? Dan is het van $from tot $to het zonnigst.\";"
+  },
+  "ampMinUitleg": "Kun je de laadstroom niet lager zetten? Kies dan dezelfde als hierboven.",
+  "@ampMinUitleg": {
+    "description": "Under [ampMinVraag]: a charger or plug lead with one fixed current."
   },
   "autoDeelsNet": "Een deel komt van het net.",
   "autoZelf": "Ja, mijn lader regelt het zelf",
@@ -4976,8 +5154,8 @@
   "tipEigenDroger": "",
   "@tipEigenDroger": {
     "x-dart-only": true,
-    "x-dart-reason": "$grpApparaten is not a simple parameter",
-    "x-dart": "String get tipEigenDroger =>\n      \"Gerekend met jouw droger (zie $grpApparaten).\";"
+    "x-dart-reason": "$instellingen is not a simple parameter",
+    "x-dart": "String get tipEigenDroger =>\n      \"Gerekend met jouw droger (zie $instellingen → $grpApparaten).\";"
   },
   "uurGeenZon": "Met panelen plant de app op je eigen zon: op zonnige uren is je eigen stroom het goedkoopst. Op grijze dagen kijk je in de app van je leverancier.",
   "uurGeenLeverancier": "Kijk voor de goedkope uren in de app van je leverancier.",
@@ -5159,7 +5337,13 @@
   },
   "meldingOplossen": "Oplossen",
   "batterijVooraf": "Je telefoon beperkt het batterijgebruik van deze app. Een melding kan dan te laat komen of wegblijven. Zet het batterijgebruik van de app op „Onbeperkt”.",
-  "proefLaterStarten": "Je kunt de proef ook later starten, als de zon terug is. Tot dan blijft het zonnigste moment van vandaag gratis.",
+  "proefLaterStarten": "",
+  "@proefLaterStarten": {
+    "description": "[zon]: the sunniest moment stays free until then.",
+    "x-dart-only": true,
+    "x-dart-reason": "parameter zon (bool)",
+    "x-dart": "String proefLaterStarten({required bool zon}) =>\n      \"Je kunt de proef ook later starten, als de zon terug is.${zon ? ' Tot dan blijft het zonnigste moment van vandaag gratis.' : ''}\";"
+  },
   "proefNietsGemeten": "In je proef van {dagen} dagen is nog geen beurt of tip geteld: er was weinig zon.",
   "@proefNietsGemeten": {
     "description": "After a trial in which nothing was measured (the purchase card). Since 28 November 2026 for Android too: both trials are [dagen] calendar days, grey ones included.",
@@ -5187,6 +5371,26 @@
     "x-dart": "String get thuisWisseltMeer =>\n      \"Een eigen tijd per dag kies je bij $instellingen → $grpMeldingenThuis → $grpThuisWeg.\";"
   },
   "hintNacht": "Liever niet 's nachts?",
+  "nieuwTijden": "De app kiest je starttijden nu nauwkeuriger. Ze kunnen daardoor anders zijn dan je gewend bent.",
+  "@nieuwTijden": {
+    "description": "Panels: the start times are chosen more precisely, so they can differ."
+  },
+  "nieuwOverdagWeg": "Overdag niemand thuis? De app zegt nu wat je het best doet voor je weggaat en wat als je thuiskomt.",
+  "@nieuwOverdagWeg": {
+    "description": "Panels, nobody home (every day) in the daytime."
+  },
+  "nieuwAutoZon": "Je auto krijgt nu vaker een laadtijd op je eigen zon.",
+  "@nieuwAutoZon": {
+    "description": "Panels and a car."
+  },
+  "nieuwLangApparaat": "Een zwembadpomp of een ander apparaat dat uren draait, krijgt nu de zonnigste uren.",
+  "@nieuwLangApparaat": {
+    "description": "Panels and a machine that runs for hours (a pool pump)."
+  },
+  "nieuwTimerStap": "Gaat je timer in stappen van 2 of 3 uur? Dat kun je nu invullen bij je apparaten. Dan past het advies bij je timer.",
+  "@nieuwTimerStap": {
+    "description": "A machine with a delay timer: steps of 2 or 3 hours can be chosen."
+  },
   "nieuwKoppelenZon": "Nieuw: koppel je meter, omvormer of thuisbatterij, meestal in je eigen wifi. Dan laat de app zien wat je panelen nu echt leveren en wat er over is.",
   "@nieuwKoppelenZon": {
     "description": "Panels: link a meter, inverter or home battery (kDeviceLinkForAll)."
@@ -5466,14 +5670,18 @@
     "x-dart": "String eersteWeekBedrag(String kop) =>\n      '$kop kan het opleveren. Wat het bij jou oplevert, zie je na een paar weken bij $overzichtTitel.';"
   },
   "proefBegonnenTitel": "Je proef is begonnen",
-  "proefBegonnenTekst": "De app kan je nu echt helpen. Daarom loopt vanaf vandaag je gratis proef van {dagen} dagen. Wilde je de app alleen even proberen? Zet je instellingen binnen {proberen, plural, one{{proberen} dag} other{{proberen} dagen}} terug, dan telt deze proef niet. Dat kan één keer.",
+  "proefBegonnenTekst": "De app kan je nu echt helpen. Daarom loopt vanaf vandaag je gratis proef van {dagen} dagen. Wilde je de app alleen even proberen? Zet je instellingen ({pad}) binnen {proberen, plural, one{{proberen} dag} other{{proberen} dagen}} terug, dan telt deze proef niet. Dat kan één keer.",
   "@proefBegonnenTekst": {
+    "description": "[pad]: where the setting is that started the trial.",
     "placeholders": {
       "dagen": {
         "type": "int"
       },
       "proberen": {
         "type": "int"
+      },
+      "pad": {
+        "type": "String"
       }
     }
   },
@@ -5576,7 +5784,12 @@
   "huisNaamNieuw": "Naam van het nieuwe huis",
   "huisNaamThuis": "Thuis",
   "huisNaamVakantie": "Vakantiehuis",
-  "huisNieuwStart": "Het nieuwe huis begint met dezelfde instellingen, zonder logboek. Kies daarna bij de instellingen de plaats en de panelen van dat huis.",
+  "huisNieuwStart": "",
+  "@huisNieuwStart": {
+    "x-dart-only": true,
+    "x-dart-reason": "$grpPlaatsPanelen is not a simple parameter",
+    "x-dart": "String get huisNieuwStart =>\n      \"Het nieuwe huis begint met dezelfde instellingen, zonder logboek. Kies daarna bij de instellingen ($grpPlaatsPanelen) de plaats en de panelen van dat huis.\";"
+  },
   "huisWisselMislukt": "Wisselen lukte niet. Je blijft in {name}. Probeer het later opnieuw.",
   "@huisWisselMislukt": {
     "description": "Review 17.1.1: switching or adding a house did not work; [name] is the house still in use.",
@@ -6523,7 +6736,7 @@
     "description": "The winter card: little sun until about [maand] (1..12), from the app's own model (core/season.dart).",
     "x-dart-only": true,
     "x-dart-reason": "parameter balkon (bool)",
-    "x-dart": "String winterTekst(int maand, {bool balkon = false}) => balkon\n      ? 'Je balkonset krijgt tot ongeveer ${maandNaam(maand)} weinig zon. Op een zonnige dag zie je hier nog steeds het beste moment.'\n      : 'Je dak geeft tot ongeveer ${maandNaam(maand)} weinig zon. Op een zonnige dag zie je hier nog steeds het beste moment.';"
+    "x-dart": "String winterTekst(int maand, {bool balkon = false}) => balkon\n      ? 'Je balkonset krijgt tot ongeveer ${maandNaam(maand)} weinig zon. Op een zonnige dag zie je hier nog steeds het beste moment.'\n      : 'Je panelen krijgen tot ongeveer ${maandNaam(maand)} weinig zon. Op een zonnige dag zie je hier nog steeds het beste moment.';"
   },
   "netTip": "Fijn voor het net: gebruik tussen {van} en {tot} zo weinig stroom als het kan. Licht, tv en laptop zijn geen probleem.",
   "@netTip": {
@@ -6587,7 +6800,7 @@
   "onlineStuurtZone": "Gestuurd: je prijszone en de datum",
   "onlineStuurtNetbedrijf": "Gestuurd: je netbeheerder",
   "onlineStuurtNiets": "Gestuurd: niets over jou",
-  "onlineStuurtHuis": "Gestuurd: het nummer van je huishouden en van deze telefoon, en een controlegetal. De rest is versleuteld.",
+  "onlineStuurtHuis": "Gestuurd: een willekeurige code van je huishouden en van deze telefoon (niet je telefoonnummer), en een controlegetal. De rest is versleuteld.",
   "onlineGelukt": "Gelukt",
   "@onlineGelukt": {
     "description": "How a request went."
@@ -6714,7 +6927,7 @@
     "x-dart-reason": "call to approxKwh",
     "x-dart": "String waaromGewoon(String kwh, int pct, String van, String tot) =>\n      'Op een gewoon moment (een start tussen $van en $tot) is dat gemiddeld ${approxKwh(kwh)} (${approxPercent(pct)}).';"
   },
-  "regelBesteStart": "De app zoekt per half uur de start waarop de zon de beurten het meest dekt.",
+  "regelBesteStart": "De app vergelijkt starttijden per half uur en kiest de start waarop de zon de beurten het meest dekt.",
   "@regelBesteStart": {
     "description": "The rule for the first start: the half hour the sun covers best."
   },
@@ -7123,6 +7336,15 @@
   "urenOntbreken": "Kies nog welke uren goedkoper zijn. Tot dan rekent de app met één prijs.",
   "@urenOntbreken": {
     "description": "\"Goedkoper op vaste uren\" without the hours yet (flow review, internal notes): the plan counts with one price."
+  },
+  "urenVerlopen": "De app weet niet zeker of je uren ({naam}) nog kloppen. Werk de app bij, of vul je goedkope uren zelf in. Tot dan rekent de app met één prijs.",
+  "@urenVerlopen": {
+    "description": "The chosen tariff [naam] no longer holds or was not reviewed in time (an old version of the app): why its cheap hours do not count.",
+    "placeholders": {
+      "naam": {
+        "type": "String"
+      }
+    }
   },
   "urenKiezen": "Kies je goedkope uren",
   "@urenKiezen": {
@@ -7710,6 +7932,15 @@
   "bandLaag": "Gratis of heel goedkoop",
   "bandDal": "Goedkope uren",
   "bandMidden": "Gewone uren",
+  "waaromDeelsGoedkoop": "Een deel van het programma draait in de goedkope uren ({tijd}).",
+  "@waaromDeelsGoedkoop": {
+    "description": "\"Waarom dit moment?\": a run that begins outside the cheap hours and runs into them ([tijd]: \"02:00–05:00\").",
+    "placeholders": {
+      "tijd": {
+        "type": "String"
+      }
+    }
+  },
   "bandPiek": "Dure uren",
   "bandNaam": "",
   "@bandNaam": {
@@ -7816,7 +8047,7 @@
     "description": "One day's line: why the morning message did (not) come. [tijd] is its time for [DayNote.planned], [DayNote.sent], [DayNote.heldBack].",
     "x-dart-only": true,
     "x-dart-reason": "parameter n (DayNote)",
-    "x-dart": "String meldingDag(DayNote n, String tijd) => switch (n) {\n        DayNote.planned => 'Melding gepland om $tijd.',\n        DayNote.sent => 'Melding verstuurd om $tijd.',\n        DayNote.heldBack => 'De melding van $tijd is nog niet gekomen: Android houdt hem tegen.',\n        DayNote.off => 'Geen melding: de ochtendmelding staat uit.',\n        DayNote.quiet => 'Geen melding: even geen meldingen.',\n        DayNote.noForecast => 'Geen melding: er was nog geen weerbericht.',\n        DayNote.trialOver => 'Geen melding: de proef is voorbij.',\n        DayNote.trialNotStarted => 'Geen melding: de proef is nog niet gestart.',\n        DayNote.otherZone => 'Geen melding: je telefoon stond in een andere tijdzone.',\n        DayNote.noGoodMoment => 'Geen melding: geen goed moment met zon.',\n        DayNote.rhythm => 'Geen melding: geen van je zonnigste dagen.',\n        // u2msg (D70): the steady sun, not the rhythm.\n        DayNote.steady => 'Geen melding: evenveel zon als de dagen ervoor, en die hadden al een melding.',\n        DayNote.notRun => 'Geen melding: de app kreeg geen kans om te plannen.',\n      };"
+    "x-dart": "String meldingDag(DayNote n, String tijd) => switch (n) {\n        DayNote.planned => 'Melding gepland om $tijd.',\n        DayNote.sent => 'Melding verstuurd om $tijd.',\n        DayNote.heldBack => 'De melding van $tijd is nog niet gekomen: Android houdt hem tegen.',\n        DayNote.off => 'Geen melding: de ochtendmelding staat uit.',\n        DayNote.quiet => 'Geen melding: even geen meldingen.',\n        DayNote.noForecast => 'Geen melding: er was nog geen weerbericht.',\n        DayNote.trialOver => 'Geen melding: de proef is voorbij.',\n        DayNote.trialNotStarted => 'Geen melding: de proef is nog niet gestart.',\n        DayNote.otherZone => 'Geen melding: je telefoon stond in een andere tijdzone.',\n        DayNote.noGoodMoment => 'Geen melding: geen goed moment met zon.',\n        DayNote.rhythm => 'Geen melding: geen van je zonnigste dagen.',\n        // u2msg (D70): the steady sun, not the rhythm.\n        DayNote.steady => 'Geen melding: evenveel zon als de dagen ervoor, en toen kreeg je al een melding.',\n        DayNote.notRun => 'Geen melding: de app kreeg geen kans om te plannen.',\n      };"
   },
   "meldingPerDag": "Per dag",
   "@meldingPerDag": {
@@ -8026,6 +8257,10 @@
         "type": "String"
       }
     }
+  },
+  "ogKoudeWas": "Een koud wasprogramma verwarmt het water niet en vraagt veel minder stroom.",
+  "@ogKoudeWas": {
+    "description": "Under [ogTeZwaar] and [ogPastNiet] for a washing machine: what does work on a small inverter or battery."
   },
   "ogMeldingTitel": "Morgen wordt het krap",
   "ogMeldingTekst": "",
@@ -8435,7 +8670,7 @@
   },
   "datumEind": "",
   "@datumEind": {
-    "description": "a25fix7 (l10n-1): [datum] at the end of a sentence, with the sentence's full stop, unless the date already ends in one (\"22 jan.\"): never \"sinds 22 jan..\". One rule for every text that ends in a date.",
+    "description": "a25fix7 (l10n-1): [datum] at the end of a sentence, with the sentence's full stop, unless the date already ends in one (\"22 jan.\"): never \"sinds 22 jan..\". One rule for every text that ends in a date, or in a time such as \"2 Std.\" ([duurKort]).",
     "placeholders": {
       "datum": {
         "type": "String"
@@ -8819,7 +9054,7 @@
   "opbrengstVraag": "Hoeveel kWh staat er in je omvormerapp voor gisteren?",
   "opbrengstVeld": "Geleverd gisteren",
   "waakhondUitlegTitel": "Wat doet de waakhond?",
-  "waakhondUitleg": "De app rekent elke dag uit hoeveel stroom je panelen zouden moeten maken.\n\nVul je af en toe in wat je omvormerapp zegt? Dan vergelijkt de waakhond die twee getallen. Alleen dagen met genoeg zon tellen mee.\n\nHeb je minstens 5 van zulke dagen ingevuld? Dan zet de waakhond het gemiddelde van je ingevulde dagen van de laatste 4 maanden naast wat er verwacht werd. De uitkomst zie je hier op het scherm Vandaag. Is het duidelijk te laag, dan kan er iets mis zijn: een omvormer die uitvalt, een kapot paneel, vuil of nieuwe schaduw.\n\nWat je invult, gebruikt de app ook om de voorspelling bij te stellen. Recente dagen tellen het zwaarst.\n\nVul je niets in, dan doet de waakhond niets.",
+  "waakhondUitleg": "De app rekent elke dag uit hoeveel stroom je panelen zouden moeten maken.\n\nVul je af en toe in wat je omvormerapp zegt? Dan vergelijkt de waakhond die twee getallen. Alleen dagen met genoeg zon tellen mee.\n\nHeb je minstens 5 van zulke dagen ingevuld? Dan zet de waakhond het gemiddelde van de laatste dagen die je invulde (hooguit 20) naast wat er verwacht werd. De uitkomst zie je hier op het scherm Vandaag. Is het duidelijk te laag, dan kan er iets mis zijn: een omvormer die uitvalt, een kapot paneel, vuil of nieuwe schaduw.\n\nWat je invult, gebruikt de app ook om de voorspelling bij te stellen. Recente dagen tellen het zwaarst.\n\nVul je niets in, dan doet de waakhond niets.",
   "begrepen": "Begrepen",
   "opslaan": "Opslaan",
   "annuleren": "Annuleren",
@@ -8949,6 +9184,10 @@
   "widgetPinKnop": "Widget toevoegen",
   "nietNu": "Niet nu",
   "feedbackTitel": "Vragen en hulp",
+  "feedbackRij": "Stuur ons een bericht",
+  "@feedbackRij": {
+    "description": "Under the row [feedbackTitel] of the help list: what it opens."
+  },
   "feedbackUitleg": "Klopt er iets niet, of heb je een idee? Je bericht gaat via je eigen mail- of berichtenapp. Schrijven mag in je eigen taal.",
   "feedbackNaar": "Ons e-mailadres: {email}",
   "@feedbackNaar": {
@@ -9102,7 +9341,7 @@
       }
     }
   },
-  "timerMerkStapEerstHalf": "Boven {grens} gaat deze machine per heel uur. Kies bij de stappen „{uur}”.",
+  "timerMerkStapEerstHalf": "Boven {grens} gaat de timer van deze machine per heel uur. Kies bij de stappen „{uur}”.",
   "@timerMerkStapEerstHalf": {
     "description": "A timer that goes in half hours up to [grens], then in whole hours.",
     "placeholders": {
@@ -9114,7 +9353,7 @@
       }
     }
   },
-  "timerMerkStapVan": "Deze machine gaat in stappen van {uren}.",
+  "timerMerkStapVan": "De timer van deze machine gaat in stappen van {uren}.",
   "@timerMerkStapVan": {
     "description": "A timer with steps longer than an hour.",
     "placeholders": {
@@ -9174,6 +9413,29 @@
   "@timerMerkVenster": {
     "description": "A timer with a start and an end time on the clock (car, water heater, pool pump)."
   },
+  "timerStapZelfAan": "{naam}: past niet in de zon met timerstappen van {stap}. Zelf aanzetten kan wel, om {tijd}.",
+  "@timerStapZelfAan": {
+    "description": "Under the plan: only the long steps of the timer ([stap]) keep [naam] out of the sun; by hand it fits at [tijd].",
+    "placeholders": {
+      "naam": {
+        "type": "String"
+      },
+      "stap": {
+        "type": "String"
+      },
+      "tijd": {
+        "type": "String"
+      }
+    }
+  },
+  "timerMerkVensterStart": "Je kiest op de klok alleen een begintijd. Neem die uit de app over.",
+  "@timerMerkVensterStart": {
+    "description": "Instead of [timerMerkVenster]: only a start time, or a start time and a number of hours."
+  },
+  "timerMerkVensterUren": "Je kiest op de klok een begintijd en daarna een aantal uren. Tel de uren van de begintijd tot de eindtijd in de app.",
+  "timerMerkStopKnop": "Annuleren? Druk nog eens op de timerknop.",
+  "timerMerkSlotOpen": "Staat de laadpaal op slot? Dan begint het laden niet. Haal hem eerst van het slot.",
+  "timerMerkLaadklep": "Sluit de kabel aan en doe de auto op slot. Druk dan binnen een minuut op de knop in de laadklep. Pas dan wacht de auto.",
   "timerLetOpSchakelklok": "Sluit een wasmachine, droger of vaatwasser niet aan op een tijdschakelaar of slimme stekker. Veel makers verbieden dat. Gebruik de timer op de machine zelf.",
   "@timerLetOpSchakelklok": {
     "description": "In the general card of the timer help, for the three big machines."
@@ -9187,7 +9449,7 @@
       }
     }
   },
-  "timerMerkStap10": "Deze machine gaat in stappen van tien minuten.",
+  "timerMerkStap10": "De timer van deze machine gaat in stappen van tien minuten.",
   "timerMerkEenSchema": "Heeft je laadpaal ook een schema? Zet er dan maar één aan, anders kan het laden uitblijven.",
   "@timerMerkEenSchema": {
     "description": "Car and charger both with a schedule."
@@ -9321,22 +9583,41 @@
   "@backupIphone": {
     "description": "iOS: the device's own backup holds the app's data."
   },
-  "ookGoed": "Ook goed: starten om {tijd}",
-  "@ookGoed": {
-    "description": "\"Ook goed: starten om 13:30\": a second good START time for the appliance the day's main advice names (core/also_good.dart gives a start, not a ready time or a timer setting); the words say \"start\" so it is not read as the \"Klaar rond\" time above it. No full stop.",
+  "tochThuis": "",
+  "@tochThuis": {
+    "description": "One day off the usual rhythm: someone is home that day although \"Thuis en weg\" says nobody is. The words of the button and, once tapped, of the line that says so. No full stop.",
+    "x-dart-only": true,
+    "x-dart-reason": "parameter isToday (bool)",
+    "x-dart": "String tochThuis({required bool isToday}) => isToday\n      ? \"Vandaag is er wel iemand thuis\"\n      : \"Morgen is er wel iemand thuis\";"
+  },
+  "nogEenWas": "Heb je nog een was? Start die tussen {van} en {tot}, dan draait hij ook grotendeels op zon.",
+  "@nogEenWas": {
+    "description": "Under a washing machine marked as started: until when another load still runs mostly on the sun ([van], [tot]: the first and the last start; core/also_good.dart, anotherRunOnSun).",
     "placeholders": {
-      "tijd": {
+      "van": {
+        "type": "String"
+      },
+      "tot": {
         "type": "String"
       }
     }
   },
-  "ookGoedVoor": "{apparaat}: ook goed om {tijd} te starten",
-  "@ookGoedVoor": {
-    "description": "\"Wasmachine: ook goed om 13:30 te starten\": the same, when the advice above does not name the appliance; no full stop.",
+  "nogTeKomen": "",
+  "@nogTeKomen": {
+    "description": "After \"Vandaag verwacht: … van je dak.\", during the day: the part of it that is still ahead. A sentence of its own, with a full stop.",
     "placeholders": {
-      "apparaat": {
+      "kwh": {
         "type": "String"
-      },
+      }
+    },
+    "x-dart-only": true,
+    "x-dart-reason": "call to approxKwh",
+    "x-dart": "String nogTeKomen(String kwh) => \"Nog te komen: ${approxKwh(kwh)}.\";"
+  },
+  "ookGoed": "Ook goed: starten om {tijd}",
+  "@ookGoed": {
+    "description": "\"Ook goed: starten om 13:30\": a second good START time for the appliance the day's main advice names (core/also_good.dart gives a start, not a ready time or a timer setting); the words say \"start\" so it is not read as the \"Klaar rond\" time above it. No full stop.",
+    "placeholders": {
       "tijd": {
         "type": "String"
       }
@@ -9562,6 +9843,77 @@
     "description": "Unused US federal solar credit carries forward."
   },
   "regelFeitKortingOver": "Voor zonnepanelen die na 2025 zijn geplaatst, is er geen landelijke belastingkorting meer. Heb je van een eerdere korting nog een deel over? Dat mag je meenemen naar je volgende aangifte.",
+  "regelFeitOudeDatumTitel": "Oude regeling stopt op een vaste dag",
+  "@regelFeitOudeDatumTitel": {
+    "description": "facts.json old_scheme_date: title and sentence."
+  },
+  "regelFeitOudeDatum": "Heb je nog de oude regeling, waarbij teruggeleverde stroom wordt afgetrokken van je verbruik? Die stopt voor iedereen op de datum die hierbij staat. Daarna is het slimmer om je zonnestroom zelf te gebruiken.",
+  "regelFeitMeldNaTitel": "Nieuwe zonnepanelen? Meld ze aan",
+  "@regelFeitMeldNaTitel": {
+    "description": "facts.json register_after: title and sentence."
+  },
+  "regelFeitMeldNa": "Meld nieuwe zonnepanelen aan: {naam}. Doe je dat binnen vier weken na de start, dan ben je op tijd.",
+  "@regelFeitMeldNa": {
+    "placeholders": {
+      "naam": {
+        "type": "String"
+      }
+    }
+  },
+  "regelFeitMeldVoorTitel": "Eerst aanmelden, dan aanzetten",
+  "@regelFeitMeldVoorTitel": {
+    "description": "facts.json register_before: title and sentence."
+  },
+  "regelFeitMeldVoor": "Meld zonnepanelen aan voordat ze stroom gaan maken: {naam}. Vaak doet je installateur dat. Vraag ernaar.",
+  "@regelFeitMeldVoor": {
+    "placeholders": {
+      "naam": {
+        "type": "String"
+      }
+    }
+  },
+  "regelFeitNulBtwTitel": "Geen btw op zonnepanelen thuis",
+  "@regelFeitNulBtwTitel": {
+    "description": "facts.json no_vat_home: title and sentence."
+  },
+  "regelFeitNulBtw": "Laat je zonnepanelen op je huis plaatsen? Dan betaal je geen btw over de panelen en de plaatsing.",
+  "regelFeitKleinBelastingvrijTitel": "Kleine installatie? Geen inkomstenbelasting",
+  "@regelFeitKleinBelastingvrijTitel": {
+    "description": "facts.json small_solar_tax_free: title and sentence."
+  },
+  "regelFeitKleinBelastingvrij": "Verkoop je stroom van zonnepanelen op je eigen huis? Bij een kleine installatie betaal je daar geen inkomstenbelasting over. Bij de bron lees je tot welke grootte dat geldt.",
+  "regelFeitTwintigJaarTitel": "Vergoeding loopt 20 jaar",
+  "@regelFeitTwintigJaarTitel": {
+    "description": "facts.json feed_in_twenty_years: title and sentence."
+  },
+  "regelFeitTwintigJaar": "De wettelijke vergoeding voor teruggeleverde stroom loopt 20 jaar. Zoek op wanneer die bij jou stopt. Dan kun je op tijd iets nieuws kiezen.",
+  "regelFeitUurMarktTitel": "Vergoeding volgt de prijs van het moment",
+  "@regelFeitUurMarktTitel": {
+    "description": "facts.json feed_in_market_hour: title and sentence."
+  },
+  "regelFeitUurMarkt": "Heb je geen andere afspraak met je netbeheerder? Dan volgt je vergoeding voor teruggeleverde stroom de marktprijs van dat moment. Op zonnige uren kan die laag zijn. Voor kleine installaties blijft er een minimumvergoeding.",
+  "regelFeitOpAfstandTitel": "Zonnepanelen op afstand lager bij nood",
+  "@regelFeitOpAfstandTitel": {
+    "description": "facts.json remote_turn_down: title and sentence."
+  },
+  "regelFeitOpAfstand": "Nieuwe zonnepanelen moeten op afstand lager of uit gezet kunnen worden. Dat gebeurt alleen bij nood op het stroomnet, als laatste middel. Soms geldt dit pas vanaf een bepaalde grootte.",
+  "regelFeitStopcontactTitel": "Zonnestroom als de stroom uitvalt",
+  "@regelFeitStopcontactTitel": {
+    "description": "facts.json power_cut_socket: title and sentence."
+  },
+  "regelFeitStopcontact": "Valt de stroom uit? Veel zonnepanelen hebben een noodstand met een eigen stopcontact. Zoek nu al op waar dat stopcontact zit en hoe je de noodstand aanzet.",
+  "regelFeitSteunTitel": "Steun voor zonnepanelen thuis",
+  "@regelFeitSteunTitel": {
+    "description": "facts.json panel_support: title and sentence."
+  },
+  "regelFeitSteun": "Er is steun voor zonnepanelen op je huis: {naam}. Kijk bij de bron of je die kunt krijgen. Doe dat voordat je iets bestelt.",
+  "@regelFeitSteun": {
+    "placeholders": {
+      "naam": {
+        "type": "String"
+      }
+    }
+  },
   "eenvoudigeWeergave": "Eenvoudige weergave",
   "@eenvoudigeWeergave": {
     "description": "The switch in Settings → \"Taal en weergave\" ([kSimpleView])."
@@ -10064,7 +10416,7 @@
   "@prijsVanafKnop": {
     "description": "E8: the button under \"Je stroomprijs\" and the sheet's title."
   },
-  "prijsVanafUitleg": "Bijvoorbeeld een nieuw contract per 1 januari. Tot die dag rekent de app met je prijs van nu, daarna met de nieuwe. Wat je in eerdere jaren bespaarde, blijft met de oude prijs geteld. Maar wat je in dat jaar vóór die dag bespaarde, telt vanaf dan met de nieuwe prijs.",
+  "prijsVanafUitleg": "Bijvoorbeeld een nieuw contract per 1 januari. De dag mag ook al voorbij zijn. Tot die dag rekent de app met je prijs van nu, daarna met de nieuwe. Wat je in eerdere jaren bespaarde, blijft met de oude prijs geteld. Maar wat je in dat jaar vóór die dag bespaarde, telt vanaf dan met de nieuwe prijs.",
   "@prijsVanafUitleg": {
     "description": "E8: what a new price from a date does."
   },
@@ -10194,7 +10546,7 @@
   "@blokHalf": {
     "description": "9.19: an own cheap block with only a start or only an end time; it is not saved."
   },
-  "prijsAndereOok": "Vul ook de andere prijs in, dan rekenen we je besparing uit.",
+  "prijsAndereOok": "Vul ook de andere prijs in.",
   "@prijsAndereOok": {
     "description": "9.17: under the price fields when only some periods have an own price; no amount then."
   },
@@ -10231,6 +10583,10 @@
     "x-dart-reason": "call to approx",
     "x-dart": "String vergelijkVastGoedkoperSchatting(String verschil) =>\n      \"Met de uurprijzen die de app nu kent, zou deze vaste prijs ${approx(verschil)} per kWh lager zijn. Een of twee dagen zeggen weinig over een heel jaar.\";"
   },
+  "gisterenAlGezet": "Timer gisteravond al gezet? Laat hem dan zo staan.",
+  "@gisterenAlGezet": {
+    "description": "Group BL: under the first line of the morning message, when the evening message already gave a setting for the same timer."
+  },
   "meldingLaterKlaar": "Zet je hem later? Kies de stand waarmee hij rond {tijd} klaar is.",
   "@meldingLaterKlaar": {
     "placeholders": {
@@ -10238,6 +10594,10 @@
         "type": "String"
       }
     }
+  },
+  "meldingLaterApp": "Zet je hem later? In de app zie je dan de juiste stand.",
+  "@meldingLaterApp": {
+    "description": "In place of [meldingLaterKlaar] for a timer in steps of two hours or more: no setting ends at that time then."
   },
   "avondLaatRond": "{name}: laat hem morgen rond {tijd} starten.",
   "@avondLaatRond": {
@@ -10283,7 +10643,33 @@
     "x-dart-reason": "parameter isToday (bool)",
     "x-dart": "String waaromWachtZonniger(String dag, String kwhDag, String kwhNu,\n          {required bool isToday}) =>\n      '$dag kan een beurt van een apparaat ${approxKwh(kwhDag)} eigen zon krijgen, ${isToday ? 'vandaag' : 'morgen'} ${approxKwh(kwhNu)}. ${isToday ? 'Vandaag' : 'Morgen'} heeft geen goed zonnig moment voor je apparaten, die dag naar verwachting wel.';"
   },
-  "zelfdePanelenUitleg": "Zelfde panelen? Dan wist de app de schaduw en wat hij over je panelen leerde. Je panelen en je batterij blijven.",
+  "zelfdePanelenUitleg": "",
+  "@zelfdePanelenUitleg": {
+    "x-dart-only": true,
+    "x-dart-reason": "parameter batterij (bool)",
+    "x-dart": "String zelfdePanelenUitleg({required bool batterij}) =>\n      \"Zelfde panelen? Dan wist de app de schaduw en wat hij over je panelen leerde. Je panelen${batterij ? ' en je batterij' : ''} blijven.\";"
+  },
+  "verhuisOokGewist": "Ook gewist: {namen}.",
+  "@verhuisOokGewist": {
+    "description": "The limits that belong to the old address and go with a move.",
+    "placeholders": {
+      "namen": {
+        "type": "String"
+      }
+    }
+  },
+  "verhuisDakOokGewist": "Bij „{ja}” ook gewist: {namen}.",
+  "@verhuisDakOokGewist": {
+    "description": "A move: what the answer [ja] (\"Yes, different roof\") clears besides.",
+    "placeholders": {
+      "ja": {
+        "type": "String"
+      },
+      "namen": {
+        "type": "String"
+      }
+    }
+  },
   "detailBereik": "Kies een getal van {van} tot {tot} {eenheid}.",
   "@detailBereik": {
     "description": "Under a detail number field (ui/detail_number_field.dart) while the number lies outside [van]..[tot], in [eenheid] (\"W\", \"kW\").",
@@ -10379,9 +10765,12 @@
     }
   },
   "netbedrijfVerhuisd": "Je bent verhuisd. Je netbeheerder kan nu een andere zijn.",
-  "autoFaseUitleg": "Het gaat om hoe je auto laadt, niet om je meterkast. Weet je het niet? Kies 1 fase.",
+  "autoFaseUitleg": "",
   "@autoFaseUitleg": {
-    "description": "Under the car question: it is about the charging, not the home's connection; when unsure, 1 phase."
+    "description": "Under the car question: it is about the charging, not the home's connection; when unsure, 1 phase.",
+    "x-dart-only": true,
+    "x-dart-reason": "parameter noordAmerika (bool)",
+    "x-dart": "String autoFaseUitleg({bool noordAmerika = false}) =>\n      \"Het gaat om hoe je auto laadt, niet om je meterkast. Weet je het niet? Kies 1 fase.\";"
   },
   "ampUitleg": "Dit staat in de app of op het typeplaatje van je laadpaal. Laadt je auto zelf met minder stroom? Kies dan wat de auto aankan.",
   "@ampUitleg": {
@@ -10512,6 +10901,10 @@
     }
   },
   "gratisVoorJouProefAl": "Je hebt geen zonnepanelen en je betaalt de hele dag dezelfde prijs. Dan valt er niets te ontgrendelen: alles in de app blijft gratis. Komen er panelen, goedkope uren of uurprijzen bij? Dan begint er geen nieuwe gratis proef. Je eerdere proef blijft gelden.",
+  "gratisVoorJouUurGeen": "Je hebt geen zonnepanelen en de app kan jouw uurprijzen niet tonen. Zolang dat zo is, blijft alles in de app gratis.",
+  "@gratisVoorJouUurGeen": {
+    "description": "[gratisVoorJou] for a home without panels on hourly prices the app cannot show: it does not pay one price all day."
+  },
   "verhuisFoutTeGroot": "Dit bestand is te groot. Een bestand van SunMoment is veel kleiner. Kies het bestand dat je oude telefoon maakte.",
   "@verhuisFoutTeGroot": {
     "description": "\"Bestand openen\": the picked file is larger than a SunMoment file can be (phoneMoveMaxBytes)."
@@ -10528,9 +10921,9 @@
   "@eigenGrens": {
     "description": "A-14 (kOwnPowerLimit): the label of the own power limit field (kW)."
   },
-  "eigenGrensUitleg": "Leeg = geen grens. Bijvoorbeeld je hoofdzekering of het vermogen in je contract. De app waarschuwt als je plan samen boven die grens komt. Hij verschuift zelf niets. In kW: 3 × 25 A is ongeveer 17 kW, 1 × 40 A ongeveer 9 kW.",
+  "eigenGrensUitleg": "Leeg = geen grens. Bijvoorbeeld je hoofdzekering of het vermogen in je contract. De app waarschuwt als alles in je plan samen boven die grens komt. Alleen de auto krijgt dan een ander moment of een lagere laadstroom; de rest blijft staan. In kW: 3 × 25 A is ongeveer 17 kW, 1 × 40 A ongeveer 9 kW.",
   "@eigenGrensUitleg": {
-    "description": "A-14: under [eigenGrens]: empty is none; a fuse or contract power; the app warns and moves nothing."
+    "description": "A-14: under [eigenGrens]: empty is none; a fuse or contract power; the app warns, and only the car's time and current follow it (carRoomFor)."
   },
   "eigenGrensNotitie": "Na elkaar, niet tegelijk: dat helpt om onder je grens van {kw} te blijven.",
   "@eigenGrensNotitie": {
@@ -10570,9 +10963,14 @@
     "description": "The car and the boiler as names in [eigenGrensTegelijk]."
   },
   "eigenGrensDeBoiler": "de boiler",
-  "eigenGrensAuto": "Laadt de auto dan? Kies een lagere laadstroom of laad later.",
+  "eigenGrensAuto": "Laadt de auto dan? Kies een lagere laadstroom ({pad}) of laad later.",
   "@eigenGrensAuto": {
-    "description": "After [eigenGrensBoven] when the car charges then: a lower current."
+    "description": "After [eigenGrensBoven] when the car charges then: a lower current.",
+    "placeholders": {
+      "pad": {
+        "type": "String"
+      }
+    }
   },
   "klaarVoor": "Klaar vóór",
   "@klaarVoor": {
@@ -10909,14 +11307,17 @@
     "x-dart-reason": "parameter isToday (bool)",
     "x-dart": "String ogGeneratorNietNodig({required bool isToday}) =>\n      \"Generator: ${isToday ? 'vandaag' : 'morgen'} niet nodig. De zon maakt de batterij toch vol.\";"
   },
-  "ogWeerVoor": "Het weer is voor {plaats}. Ben je ergens anders? Kies de plek bij Instellingen.",
+  "ogWeerVoor": "",
   "@ogWeerVoor": {
     "description": "Off-grid card, \"Meer details\" and the sum: the weather is for the place [plaats]; the app has no GPS, so a boat or camper sets it.",
     "placeholders": {
       "plaats": {
         "type": "String"
       }
-    }
+    },
+    "x-dart-only": true,
+    "x-dart-reason": "$instellingen is not a simple parameter",
+    "x-dart": "String ogWeerVoor(String plaats) =>\n      \"Het weer is voor $plaats. Ben je ergens anders? Kies de plek ($instellingen → $grpPlaatsPanelen → $grpPlaats).\";"
   },
   "panelenMeerDan": "Meer dan {max}? Kies {max}. Bij {pad} zet je de rest op een tweede dakvlak.",
   "@panelenMeerDan": {
@@ -11263,6 +11664,10 @@
   "@lVoorDeZon": {
     "description": "Group L (round 3, L6): under the washing machine planned before the sunny window ([DayPlan.beforeSun]): why so early."
   },
+  "bwZonEnPrijs": "Gekozen op de zon en de stroomprijs samen.",
+  "@bwZonEnPrijs": {
+    "description": "Group BW: under a machine whose start the price chose together with the own sun ([DayPlan.cheapest])."
+  },
   "sJaarBedragFout": "Vul een bedrag per jaar in, met een komma of een punt.",
   "@sJaarBedragFout": {
     "description": "Group S (round 4): an amount a year that is no number (savings card)."
@@ -11457,6 +11862,50 @@
   "@vCsvLeeg": {
     "description": "Group V: The spreadsheet export was asked with an empty log."
   },
+  "aiStapGevolg": "Daarom start hij rond {echt} en niet op het beste moment, rond {best}.",
+  "@aiStapGevolg": {
+    "description": "Why sheet, after [timerMerkStapVan]: the timer's steps make the machine start around [echt], not at the planned time [best].",
+    "placeholders": {
+      "echt": {
+        "type": "String"
+      },
+      "best": {
+        "type": "String"
+      }
+    }
+  },
+  "aiStapPrecies": "Zet je de timer om {tijd}, dan start hij wel op het beste moment.",
+  "@aiStapPrecies": {
+    "description": "Then: setting the timer at the clock time [tijd] gives the planned start.",
+    "placeholders": {
+      "tijd": {
+        "type": "String"
+      }
+    }
+  },
+  "aiMorgenAan": "Zet hem morgen om {tijd} aan.",
+  "@aiMorgenAan": {
+    "description": "Row of a run tomorrow that the timer cannot reach today and that starts as people get up: switch it on at [tijd], tomorrow.",
+    "placeholders": {
+      "tijd": {
+        "type": "String"
+      }
+    }
+  },
+  "aiStilSamen": "",
+  "@aiStilSamen": {
+    "description": "Price plan: two or more appliances ([namen]) without a moment for the same reason, the user's own quiet hours from [van] to [tot].",
+    "x-dart-only": true,
+    "x-dart-reason": "parameter isToday (bool)",
+    "x-dart": "String aiStilSamen(String namen, String van, String tot,\n          {required bool isToday}) =>\n      '${isToday ? 'Vandaag geen moment voor: $namen.' : 'Morgen geen moment voor: $namen.'} Je hebt ingesteld dat de app niets plant tussen $van en $tot.';"
+  },
+  "aiAccuRijDag": "",
+  "@aiAccuRijDag": {
+    "description": "[accuRij] and [accuRijMorgen] for a start before 17:00: \"today\", not \"this evening\".",
+    "x-dart-only": true,
+    "x-dart-reason": "parameter isToday (bool)",
+    "x-dart": "String aiAccuRijDag(String name, String tijd, {required bool isToday}) =>\n      isToday ? \"$name: vandaag uit je batterij, vanaf $tijd\" : \"$name: morgen uit je batterij, vanaf $tijd\";"
+  },
   "liveOverGenoeg": "Nu {kw} kW over, genoeg voor: {namen}.",
   "@liveOverGenoeg": {
     "description": "K9 (advice step 5.10): power to spare and the user's own appliances whose heating draw it covers.",
@@ -11469,7 +11918,7 @@
       }
     }
   },
-  "klokVerzetOp": "Op {datum} gaat de klok een uur vooruit of terug. Kijk dan hier nog eens: de tijd kan anders zijn.",
+  "klokVerzetOp": "Op {datum} wordt de klok een uur verzet. Kijk dan hier nog eens: de tijd kan anders zijn.",
   "@klokVerzetOp": {
     "description": "Boiler card, in the weeks before summer or winter time: the time may move ([datum] as datumKort).",
     "placeholders": {
@@ -11574,6 +12023,83 @@
     "description": "Under \"since you started\": the month of the first run ([maand] from maandMetJaar).",
     "placeholders": {
       "maand": {
+        "type": "String"
+      }
+    }
+  },
+  "prijsVerwachtingOud": "De uurprijzen hier zijn een verwachting van {tijd}. Een nieuwere is er nu niet, dus de prijzen kunnen anders uitvallen.",
+  "@prijsVerwachtingOud": {
+    "description": "Under the hourly price card where the prices are a forecast that is remade during the day, and the last one is more than a day old. [tijd]: when it was made (\"gisteren 07:00\").",
+    "placeholders": {
+      "tijd": {
+        "type": "String"
+      }
+    }
+  },
+  "backupLogBestand": "Mis je oudere gegevens? Kies dan „{bestand}”. Dat is van voordat het logboek beschadigd raakte.",
+  "@backupLogBestand": {
+    "description": "At the automatic backup: the file from before a log was damaged.",
+    "placeholders": {
+      "bestand": {
+        "type": "String"
+      }
+    }
+  },
+  "logBeschadigd": "Je logboek was deels beschadigd en niet meer te lezen. Daarom kunnen hier oudere gegevens ontbreken. De app telt vanaf nu gewoon verder.",
+  "@logBeschadigd": {
+    "description": "In the overview, once: a log was damaged, so older entries may be missing."
+  },
+  "opbrengstTitelDag": "Vul in wat je panelen leverden",
+  "@opbrengstTitelDag": {
+    "description": "The yield dialog for a day the user picked: its title and question."
+  },
+  "opbrengstVraagDag": "Hoeveel kWh staat er in je omvormerapp voor deze dag?",
+  "opbrengstKlopt": "De app verwachtte die dag {verwacht}. Dat is een groot verschil. Kloppen het getal en de dag? Tik dan nog een keer op „{knop}”.",
+  "@opbrengstKlopt": {
+    "description": "An entered yield far from what the app expected ([verwacht]): asked once before it is kept; [knop] is the save button's own label.",
+    "placeholders": {
+      "verwacht": {
+        "type": "String"
+      },
+      "knop": {
+        "type": "String"
+      }
+    }
+  },
+  "antwoordFactor": "",
+  "@antwoordFactor": {
+    "description": "What the answers to [vraag] changed in the forecast, in percent.",
+    "x-dart-only": true,
+    "x-dart-reason": "parameter lager (bool)",
+    "x-dart": "String antwoordFactor(int pct, String vraag, {required bool lager}) => lager\n      ? \"De app verwacht nu ${percent(pct)} minder. Dat komt door je antwoorden op „$vraag”.\"\n      : \"De app verwacht nu ${percent(pct)} meer. Dat komt door je antwoorden op „$vraag”.\";"
+  },
+  "tipLijnLijst": "Hang de was op een warme, zonnige dag buiten in plaats van in de droger.",
+  "@tipLijnLijst": {
+    "description": "The line instead of the dryer in the list of all tips (any season)."
+  },
+  "grafiekVerwachtGemeten": "In de uren die zijn gemeten, verwachtte de app {kwh} zon.",
+  "@grafiekVerwachtGemeten": {
+    "description": "The sun the app expected in the measured hours only.",
+    "placeholders": {
+      "kwh": {
+        "type": "String"
+      }
+    }
+  },
+  "csvBereik": "In het bestand staan je beurten van de laatste {dagen} dagen.",
+  "@csvBereik": {
+    "description": "Under the runs file's button: how far back it goes.",
+    "placeholders": {
+      "dagen": {
+        "type": "int"
+      }
+    }
+  },
+  "bespaardBekend": "Bespaard in de beurten waarvan de prijs bekend is: {bedrag}.",
+  "@bespaardBekend": {
+    "description": "The money of the runs with a known price, where others had none.",
+    "placeholders": {
+      "bedrag": {
         "type": "String"
       }
     }

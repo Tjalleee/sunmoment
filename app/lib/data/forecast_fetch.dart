@@ -8,6 +8,7 @@ import '../core/weather_source.dart';
 import '../core/week_ahead.dart' show kOutlookDays;
 import '../feedback/error_log.dart';
 import 'access.dart';
+import 'brightsky.dart' show coversDaylight, groupByLocalDay;
 import 'countries.dart';
 import 'forecast_cache.dart';
 import 'settings.dart';
@@ -44,6 +45,31 @@ const kStationsFresh = Duration(minutes: 30);
 /// (marked old). Each source may take 20 s, so a hanging network kept the
 /// first screen on a spinner for 40 s.
 const kSlowForecast = Duration(seconds: 6);
+
+/// How long an opening Today waits for the network before it shows the
+/// forecast it still has ([keptMeanwhile]); the new one replaces it when
+/// it comes. On a normal connection the new one is there first.
+const kQuickForecast = Duration(milliseconds: 800);
+
+/// How old a kept forecast may be to be shown meanwhile without a word: a
+/// new model run comes about twice a day, so within these hours it is
+/// mostly the very same forecast.
+const kKeptMeanwhile = Duration(hours: 12);
+
+/// The kept forecast for [lat], [lon] to show while the network is asked,
+/// or null when none is young enough ([kKeptMeanwhile], and its model run
+/// under [packStaleAfter]).
+Future<FetchedForecast?> keptMeanwhile(double lat, double lon) async {
+  final cache = await ForecastCache.load();
+  if (cache == null || !cache.isUsable || cache.steps.isEmpty) return null;
+  if (cache.lat != lat || cache.lon != lon) return null;
+  final now = utcNow();
+  if (!_young(now.difference(cache.fetchedUtc), kKeptMeanwhile)) return null;
+  final run = cache.runUtc;
+  if (run != null && now.difference(run) > packStaleAfter) return null;
+  return FetchedForecast(cache.steps, cache.fetchedUtc, null,
+      runUtc: run, models: cache.models);
+}
 
 /// Which kind of source a place uses: 'st' (stations first, Europe's
 /// detailed countries) or 'w' (the world files first). Kept with the
@@ -195,9 +221,29 @@ Future<FetchedForecast> _fetch(
   // again instead of serving it as fresh.
   // Review-N1763/N1783: only for the place asked for last (shared fetches;
   // a [source] given by a test or preview has no kind and is not shared).
+  final filled =
+      await _filledFromKept(steps, lat, lon, stamp.fetchedUtc, stamp.runUtc);
   final wanted = _wantedPlace;
   final moved =
       kind != null && wanted != null && (wanted.lat != lat || wanted.lon != lon);
+  if (filled != null) {
+    if (!moved) {
+      try {
+        await ForecastCache(
+          fetchedUtc: filled.fetchedUtc,
+          runUtc: filled.runUtc,
+          lat: lat,
+          lon: lon,
+          steps: filled.steps,
+          source: kind,
+          models: filled.models,
+        ).save();
+      } catch (e) {
+        await logError('keep.forecast', e, typeOnly: true);
+      }
+    }
+    return filled;
+  }
   if (steps.isNotEmpty && !moved) {
     try {
       await ForecastCache(
@@ -215,6 +261,53 @@ Future<FetchedForecast> _fetch(
   }
   return FetchedForecast(steps, stamp.fetchedUtc, stamp.staleSinceUtc,
       runUtc: stamp.runUtc, models: models);
+}
+
+/// An answer that ends too soon or has a hole in it: the forecast kept from
+/// before fills the hours that are missing, when that gives today a plan
+/// (or tomorrow, from a kept one that is not old yet). Before, half an
+/// answer replaced a whole forecast of an hour ago and the day said there
+/// was no forecast. The whole then counts as old as the kept one: its
+/// hours never pass for new. Null: nothing missing, or nothing to fill
+/// it with.
+Future<FetchedForecast?> _filledFromKept(List<WeatherStep> steps, double lat,
+    double lon, DateTime fetchedUtc, DateTime? runUtc) async {
+  final now = placeNow();
+  final today = DateTime(now.year, now.month, now.day);
+  final tomorrow = DateTime(now.year, now.month, now.day + 1);
+  bool covers(Map<DateTime, List<WeatherStep>> days, DateTime d) =>
+      coversDaylight(days[d] ?? const [], d, nowLocal: now);
+  final have = groupByLocalDay(steps);
+  final noToday = !covers(have, today);
+  if (!noToday && covers(have, tomorrow)) return null;
+  final ForecastCache? old;
+  try {
+    old = await ForecastCache.load();
+  } catch (_) {
+    return null;
+  }
+  if (old == null ||
+      !old.isUsable ||
+      old.lat != lat ||
+      old.lon != lon ||
+      old.ageFromUtc.isAfter(forecastAgeFrom(fetchedUtc, runUtc))) {
+    return null;
+  }
+  final isOld = utcNow().difference(old.ageFromUtc) > packStaleAfter;
+  if (isOld && !noToday) return null;
+  final all = [
+    ...steps,
+    for (final o in old.steps)
+      if (!steps.any((s) =>
+          o.startUtc.isBefore(s.startUtc.add(s.duration)) &&
+          s.startUtc.isBefore(o.startUtc.add(o.duration))))
+        o,
+  ]..sort((a, b) => a.startUtc.compareTo(b.startUtc));
+  final both = groupByLocalDay(all);
+  if (!covers(both, noToday ? today : tomorrow)) return null;
+  return FetchedForecast(
+      all, old.fetchedUtc, isOld ? old.ageFromUtc : null,
+      runUtc: old.runUtc, models: old.models);
 }
 
 /// Logic round 1 (15 November 2026): a world pack starts at its model run

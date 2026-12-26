@@ -10,7 +10,6 @@ import '../core/place_clock.dart';
 import '../core/day_plan.dart';
 import '../core/price_advice.dart' show CheapRun;
 import '../core/price_plan.dart';
-import '../core/quiet_hours.dart' show kAwakeUntilHour;
 import '../core/tariff.dart' show ContractKind;
 import '../core/run_clock.dart';
 import '../core/run_view.dart';
@@ -296,7 +295,7 @@ WidgetDay? widgetDay(
   // Today's card, not "weinig zon"; and not "Je panelen leveren te
   // weinig" (the panels do fine) but the heat pump as the reason.
   if (plan.heatingTookTheSun) {
-    final sunny = plan.verdict == DayVerdict.zonnig;
+    final sunny = plan.sky == DayVerdict.zonnig;
     final low = lowSunLine;
     return WidgetDay(
       titleBefore: _labelOf((w) => S.avondTitel(sunny: sunny, window: w)),
@@ -313,13 +312,21 @@ WidgetDay? widgetDay(
       untilUtc: lowSunUntilUtc ??
           greyUntilUtc ??
           placeDateUtc(localDay.year, localDay.month, localDay.day, 17),
-      verdict: plan.verdict,
+      verdict: plan.sky,
     );
   }
   if (plan.verdict == DayVerdict.weinigZon || plan.windowStartUtc == null) {
+    // No room for a window on a small set does not make the sky grey: the
+    // title names the weather as Today's card does ([DayPlan.sky]).
+    final grey = plan.sky == DayVerdict.weinigZon;
+    final sunny = plan.sky == DayVerdict.zonnig;
     return WidgetDay(
-      titleBefore: S.widgetWeinigZon(isToday: false),
-      titleOnDay: S.widgetWeinigZon(isToday: true),
+      titleBefore: grey
+          ? S.widgetWeinigZon(isToday: false)
+          : _labelOf((w) => S.avondTitel(sunny: sunny, window: w)),
+      titleOnDay: grey
+          ? S.widgetWeinigZon(isToday: true)
+          : _labelOf((w) => S.ochtendTitel(sunny: sunny, window: w)),
       // u2widget (D35): netting said, or timing saves nothing: no "Wacht
       // tot dinsdag" / "Bewaar de was" either, as on a sunny day.
       line: quiet ? quietText : lowSunLine ?? S.bewaarDeWas,
@@ -327,11 +334,11 @@ WidgetDay? widgetDay(
       untilUtc: lowSunUntilUtc ??
           greyUntilUtc ??
           placeDateUtc(localDay.year, localDay.month, localDay.day, 17),
-      verdict: DayVerdict.weinigZon,
+      verdict: plan.sky,
     );
   }
   final window = windowText(plan.windowStartUtc!, plan.windowEndUtc!);
-  final sunny = plan.verdict == DayVerdict.zonnig;
+  final sunny = plan.sky == DayVerdict.zonnig;
   final runs = [
     // u1surf (C6): netting said, or timing saves nothing (Kernflow B9):
     // Today shows no plan rows, so the widget shows no runs either.
@@ -392,7 +399,7 @@ WidgetDay? widgetDay(
             plan.doneByUtc!.isAfter(dayEnd)
         ? dayEnd
         : plan.doneByUtc!,
-    verdict: plan.verdict,
+    verdict: plan.sky,
     runs: runs,
   );
 }
@@ -515,7 +522,7 @@ WidgetDay? priceWidgetDay(
   // stretch from [kAwakeUntilHour] or after midnight is "Vannacht
   // goedkoop", not "Vandaag goedkoop".
   final atNight = !tomorrowFirst &&
-      (first.overnight || placeFields(span.fromUtc).hour >= kAwakeUntilHour);
+      cheapSpanAtNight(first, span);
   // Legal review 23-12-2026 (C10): on our own price estimate ([estimate])
   // the title says so: " (schatting)".
   String cheapTitle(String w, {required bool today}) => [
@@ -535,19 +542,35 @@ WidgetDay? priceWidgetDay(
     for (final r in price.runs)
       if (r.nextDay) ...r.applianceIds,
   };
+  // Without panels the message waits until the timer reaches
+  // ([priceMorningAt]): its finish is read at that moment.
+  DateTime? anchorIn(DayPlan p, DateTime? at) => at == null
+      ? null
+      : priceMorningAt(p, at,
+          unknownIds: unknownIds,
+          unknownAll: unknownAll,
+          quiet: settings.quietRange);
+  final anchor = anchorIn(plan, anchorUtc);
+  // Group BL: a run of tomorrow is about tomorrow's message. Before, the
+  // evening said "morgen klaar 13:50" and from midnight on the same row
+  // and the message said 14:30.
+  final nextAnchor = anchorUtc == null || next.isEmpty
+      ? null
+      : anchorIn(
+          pricePlanAsDay(
+              nextDayPricePlan(price,
+                  DateTime(localDay.year, localDay.month, localDay.day + 1))!,
+              settings),
+          widgetAnchorUtc(
+              DateTime(localDay.year, localDay.month, localDay.day + 1),
+              settings.notifyHour,
+              settings.notifyMinute));
   final runs = [
     for (final v in runViews(plan, seenUtc, started: started))
       if (_runClock(
               v,
               seenUtc,
-              // Without panels the message waits until the timer reaches
-              // ([priceMorningAt]): its finish is read at that moment.
-              anchorUtc == null
-                  ? null
-                  : priceMorningAt(plan, anchorUtc,
-                      unknownIds: unknownIds,
-                      unknownAll: unknownAll,
-                      quiet: settings.quietRange),
+              next.contains(v.applianceId) ? nextAnchor : anchor,
               unknown: runTimerUnknown(v,
                   unknownIds: unknownIds, unknownAll: unknownAll))
           case final clock)
@@ -592,7 +615,9 @@ PricePlan? nextDayPricePlan(PricePlan? today, DateTime tomorrow) {
   if (today == null || today.flat) return null;
   final runs = [
     for (final r in today.runs)
-      if (r.nextDay) CheapRun(r.applianceIds, r.startUtc, r.endUtc),
+      if (r.nextDay)
+        CheapRun(r.applianceIds, r.startUtc, r.endUtc,
+            room: r.room, stepWorth: r.stepWorth),
   ];
   if (runs.isEmpty) return null;
   final dayStart =
@@ -1054,6 +1079,24 @@ Future<void> clearWidgetDays() async {
   await _redraw();
 }
 
+/// The settings are stored but cannot be read: the widget, the shortcuts
+/// and the buttons stop giving the old plan's times, as the messages do.
+Future<void> dropWidgetPlan() async {
+  final prefs = await SharedPreferences.getInstance();
+  if (!prefs.containsKey('zn_today_until') &&
+      !prefs.containsKey('zn_tomorrow_until')) {
+    return;
+  }
+  await prefs.remove('zn_today_until');
+  await prefs.remove('zn_tomorrow_until');
+  // Also when it said what comes after the trial: the widget then has its
+  // own words ("open the app").
+  await prefs.remove('zn_stale');
+  await prefs.setString(shortcutsKey, '[]');
+  await prefs.setString(widgetActionsKey, '[]');
+  await _redraw();
+}
+
 /// After the trial without a purchase the widget is a paid part: it only
 /// asks to open the app.
 Future<void> lockWidget({bool notStarted = false}) async {
@@ -1435,7 +1478,7 @@ Future<void> offerWidgetUndo(String day, String applianceId,
         'id': applianceId,
         'at': (now ?? utcNow()).millisecondsSinceEpoch,
         'label': S.ongedaanMaken,
-        'spoken': '${S.applianceName(applianceId)}: ${S.ongedaanMaken}',
+        'spoken': S.veld(S.applianceName(applianceId), S.ongedaanMaken),
       }));
 }
 

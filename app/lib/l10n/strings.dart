@@ -5,6 +5,7 @@ import '../core/day_plan.dart';
 import '../core/explanation.dart';
 import '../core/nudge_budget.dart';
 import '../core/place_clock.dart' show useRtlText, useWeekStart;
+import '../core/shift_share.dart' show kSchuifKwh;
 import '../core/tariff.dart' show Band;
 import '../core/tips.dart' show TipId;
 import '../data/countries.dart';
@@ -34,6 +35,8 @@ import 'strings_hu.dart';
 import 'strings_it.dart';
 import 'swiss_it.dart';
 import 'american_en.dart';
+import 'american_words.dart';
+import 'latin_words.dart';
 import 'mexican_es.dart';
 import 'swiss_fr.dart';
 import 'strings_es.dart';
@@ -311,25 +314,29 @@ abstract class Strings {
   String get besparingModelExtra;
 
   /// [besparingAlgemeen] without the amount a year, under [besparingKop].
-  String besparingAlgemeenKort(String gap);
+  String besparingAlgemeenKort(String gap,
+          {String kwh = kSchuifKwh});
   String get besparingAlgemeenExtra;
 
   /// [besparingFeit] in parts for the welcome card: the amount a year, the
   /// explanation and the line about a boiler or car. Null without an
   /// amount; [besparingFeit] is then shown whole. [plugIn]: a balcony set,
-  /// as [besparingFeit].
+  /// as [besparingFeit]. [share]: how much of the usual shift this system
+  /// can carry (core/shift_share.dart); null when that is next to nothing.
   ({String kop, String uitleg, String extra})? besparingDelen(Country c,
       {String? cc,
       Region? region,
       String? adm,
       bool legacyNetting = false,
       bool plugIn = false,
-      String? town}) {
+      String? town,
+      double share = 1}) {
+    if (_shiftKwh(share) == null) return null;
     // Batch 22.17.1: the model's amount is for a roof, never a balcony set.
     if (c.hasSavingsModel && plugIn) return null;
     if (c.hasSavingsModel) {
       return (
-        kop: besparingKop(money(Currency.eur, '10⁠–⁠70')),
+        kop: besparingKop(money(Currency.eur, _range(10, 70, share))),
         uitleg: besparingModelKort,
         extra: besparingModelExtra,
       );
@@ -340,8 +347,8 @@ abstract class Strings {
         region: region, adm: adm, town: town, plugIn: plugIn);
     if (g == null) return null;
     return (
-      kop: besparingKop(_perYearText(g)),
-      uitleg: besparingAlgemeenKort(_gapText(g)),
+      kop: besparingKop(_perYearText(g, share)),
+      uitleg: besparingAlgemeenKort(_gapText(g), kwh: _shiftKwh(share)!),
       extra: besparingAlgemeenExtra,
     );
   }
@@ -349,13 +356,17 @@ abstract class Strings {
   /// Group W (round 5): [besparingDelen] with the household's own tariff
   /// [g] ([chooseSavings]: the one gap the whole app uses), so the first
   /// week no longer names the country's range beside the own amounts.
-  ({String kop, String uitleg, String extra}) besparingDelenEigen(
-          SavingsGap g) =>
-      (
-        kop: eigenTarief(besparingKop(_perYearText(g))),
-        uitleg: besparingAlgemeenKort(_gapText(g)),
-        extra: besparingAlgemeenExtra,
-      );
+  ({String kop, String uitleg, String extra})? besparingDelenEigen(
+      SavingsGap g,
+      {double share = 1}) {
+    final kwh = _shiftKwh(share);
+    if (kwh == null) return null;
+    return (
+      kop: eigenTarief(besparingKop(_perYearText(g, share))),
+      uitleg: besparingAlgemeenKort(_gapText(g), kwh: kwh),
+      extra: besparingAlgemeenExtra,
+    );
+  }
 
   /// The watts per panel in two parts: the label, and the hint under the
   /// value.
@@ -365,6 +376,22 @@ abstract class Strings {
 
   /// In the notification group and check while the app is locked.
   String get meldingenVolledig;
+
+  /// Settings, after the trial without buying: under the row that puts the
+  /// widget on the home screen, and at the top of the car and boiler part.
+  String get widgetVolledig;
+  String get autoBoilerVolledig;
+
+  /// "Je besparing" after the trial, in place of [zonweekLeegUitleg]: the
+  /// buttons that note a run are not there then.
+  String get beurtenVolledig;
+
+  /// During the trial: the day ([datumLang]) and clock time it ends.
+  String proefEinde(String dag, String tijd);
+
+  /// Under a message in the last 24 hours of the trial. [einde] is
+  /// [proefEindigtOm] or [proefEindigtMorgenOm], without a full stop.
+  String proefDaarnaStil(String einde);
 
   /// Snackbar: a new place on the other half of the world turned the panels.
   String panelenNaar(bool north);
@@ -615,8 +642,18 @@ abstract class Strings {
     return moneyIso(g.currency, lo == hi ? lo : '$lo\u2060–\u2060$hi');
   }
 
-  String _perYearText(SavingsGap g) => moneyIso(g.currency,
-      '${roundNicely(50 * g.low, down: true)}\u2060–\u2060${roundNicely(220 * g.high)}');
+  String _perYearText(SavingsGap g, [double share = 1]) =>
+      moneyIso(g.currency, _range(50 * g.low, 220 * g.high, share));
+
+  /// [low] to [high], both times [share] and rounded ([roundNicely]).
+  static String _range(double low, double high, double share) =>
+      '${roundNicely(low * share, down: true)}\u2060–\u2060'
+      '${roundNicely(high * share)}';
+
+  /// The kWh a year the big appliances can move into the sun, for a system
+  /// that carries [share] of it. Null when that is hardly one run a month.
+  static String? _shiftKwh(double share) =>
+      220 * share < 15 ? null : _range(50, 220, share);
 
   /// Rounds an estimate so it does not look more precise than it is: whole
   /// units below 10, then steps of 5, 10 and 50. To the nearest step (a
@@ -906,6 +943,10 @@ abstract class Strings {
   String get weerKortKnmiDwd;
   /// KNMI's credit (CC BY 4.0), only where KNMI data is used.
   String get knmiBron;
+
+  /// "Bron: X, bewerkt": a source under a licence that asks for its name
+  /// and to say that the data was changed.
+  String bronBewerkt(String bron);
   // Finer weather (kFineWeather, 28 November 2026): the other services
   // of the v3 packs (internal notes).
   /// Today's foot when the forecast holds data of other services than
@@ -976,6 +1017,22 @@ abstract class Strings {
   /// Under the plan ("Meer details"): the appliances ([names], joined)
   /// that wait because nobody is home in the daytime on the day shown.
   String nietThuisOpDag(String names, {required bool isToday});
+  /// An appliance without a timer (or with one that does not reach the
+  /// sun) on a day nobody is home: switched on as people leave, the sun
+  /// covers [pct] of its run; after coming home [later].
+  String voorVertrek(String name, int pct, int later);
+
+  /// What waits for someone at home, while the sun still covers a good part
+  /// of a run right after the homecoming and less every hour.
+  String zodraThuis(String name);
+
+  /// With nothing planned because everything waits for someone: the hour of
+  /// the evening makes no difference.
+  String get avondMaaktNietUit;
+
+  /// With the morning message on a day nobody is home: leaving earlier than
+  /// it comes.
+  String get eerderWegHint;
   /// After [nietThuisOpDag]: the next day with someone home and sun in the
   /// forecast ([isTomorrow]: that day is tomorrow).
   String thuisMetZon(int weekday, {required bool isTomorrow});
@@ -1132,8 +1189,27 @@ abstract class Strings {
   /// Modul 3) next to a fixed price ([Settings.gridCheapBlocks]).
   String get netUrenTitel;
 
-  /// Under [netUrenTitel]: no default hours (they differ per grid area).
+  /// Under [netUrenTitel]: choose the grid company, or type its hours.
   String get netUrenUitleg;
+
+  /// Under "Je netbeheerder" in Germany: the word the bill uses for it.
+  String get netUrenOpRekening;
+
+  /// Label of the search field over the German grid companies.
+  String get netUrenZoek;
+
+  /// Heading: the grid companies that work around the home.
+  String get netUrenOmgeving;
+
+  /// Heading: the other grid companies of the country.
+  String get netUrenAlle;
+
+  /// A picked grid fee that is the same all day now (another quarter, or
+  /// not begun): the day ("1 apr.") from which it differs by the hour.
+  String netUrenVanafDag(String datum);
+
+  /// Under a grid company whose hours the app does not have.
+  String get netUrenZelf;
 
   /// Persona audit F3: add a block of grid hours.
   String get netUrenToevoegen;
@@ -1568,6 +1644,12 @@ abstract class Strings {
   // ECOTRACKER (25 December 2026): "Lokaler HTTP-Server" is the name of
   // the switch in the everHome app (German only), in every language.
   String get koppelStapEcoTracker;
+  String get aqKoppelStapAdres;
+  String get aqKoppelStapGoEController;
+  String get aqKoppelStapSmartEvse;
+
+  /// Where to turn it on, in the maker's own menu words (not translated).
+  String aqKoppelMenu(String pad);
   // EVCC (18 December 2026): the step for a home battery read through evcc.
   String get koppelStapEvcc;
   // 19 December 2026: the steps for IAMMETER, IoTaWatt and ECHONET Lite.
@@ -1613,8 +1695,34 @@ abstract class Strings {
   String get hScanGeenCode;
   /// Group H (round 2): "Opnieuw" on the unreadable-settings screen did not help.
   String get hNogSteedsOnleesbaar;
-  String uitnodigingBericht(String code) =>
-      '$uitnodigingGeldig ${huisBericht(code)}';
+  /// The message that carries an invite code.
+  ///
+  /// For who has the app the path in Settings; for who does not have it
+  /// yet ([uitnodigingNieuweApp]) where to get it ([appSite]) and what to
+  /// tap on the first screen. The code stays on a line of its own, last.
+  String uitnodigingBericht(String code, {String? appSite}) => [
+        '$uitnodigingGeldig ${huisBericht('')}'.trimRight(),
+        appSite == null
+            ? uitnodigingNieuweApp
+            : '$uitnodigingNieuweApp\n$appSite',
+        code,
+      ].join('\n\n');
+
+  /// In the message with an invite, for a phone without the app: install
+  /// it, tap [alElders] on the first screen, paste the code.
+  String get uitnodigingNieuweApp;
+
+  /// By the invite on the linked phone: the app on the other phone first,
+  /// the code lives 10 minutes.
+  String get uitnodigingEerstApp;
+
+  /// [huisUitleg] for a home whose plan is on the price: no week card of
+  /// runs on solar power there.
+  String get huisUitlegPrijs;
+
+  /// [huisAlleenZon] for such a home: what the housemates see of a run in
+  /// the cheap hours, and what stays on this phone.
+  String get huisAlleenZonPrijs;
   /// A Shelly meter with more than one channel: add them all up.
   String get koppelShellyKanalen;
   /// When to add the channels up: only the owner knows what each clamp
@@ -2308,6 +2416,17 @@ abstract class Strings {
   /// The start's one trial line (Android).
   String proefEenRegel(int dagen);
   String get kiesEerstPlaats;
+
+  /// In place of [kiesEerstPlaats] when several towns match what was typed.
+  String get kiesPlaatsUitLijst;
+
+  /// The day's card once the sun hours of today are over and nothing else
+  /// is left to do.
+  String get zonVoorbijVandaag;
+
+  /// As [zonVoorbijVandaag] while the sun is still up: the window is over,
+  /// the daylight is not (a summer evening, the midnight sun).
+  String get zonnigsteUrenVoorbij;
   /// Today's foot: "Nog 21 dagen gratis".
   String nogGratis(int days);
   /// Today's foot: "Weer: DWD" (the full credit one tap away).
@@ -2538,6 +2657,15 @@ abstract class Strings {
   String get tariefKostenVast;
   String get tariefKostenVastUitleg;
   String autoRest(String kwh, {String? from, String? to});
+  /// The car on 3 phases takes a part from the grid: 1 phase gives it more
+  /// own sun. [autoOp1Fase] with its hours follows.
+  String get autoOp1FaseMeer;
+
+  /// Too little sun left to plan the car on, at one price all day: the hours
+  /// with the most sun for a car that must charge anyway.
+  String autoWeinigZon(String from, String to, {required bool today});
+  /// Under [ampMinVraag]: a charger or plug lead with one fixed current.
+  String get ampMinUitleg;
   String get autoDeelsNet;
   String get autoZelf;
   String warmtepompProgramma(String from, String to);
@@ -2783,7 +2911,8 @@ abstract class Strings {
   String get meldingOplossen;
   // kBatteryAdviceCard: the battery card before a message is missed.
   String get batterijVooraf;
-  String get proefLaterStarten;
+  /// [zon]: the sunniest moment stays free until then.
+  String proefLaterStarten({required bool zon});
   /// After a trial in which nothing was measured (the purchase card).
   /// Since 28 November 2026 for Android too: both trials are [dagen]
   /// calendar days, grey ones included.
@@ -2796,6 +2925,17 @@ abstract class Strings {
   String get thuisWisseltDagen;
   String get thuisWisseltMeer;
   String get hintNacht;
+  // 1.0.35 "Wat is er nieuw" (data/whats_new.dart, [whatsNewItems]).
+  /// Panels: the start times are chosen more precisely, so they can differ.
+  String get nieuwTijden;
+  /// Panels, nobody home (every day) in the daytime.
+  String get nieuwOverdagWeg;
+  /// Panels and a car.
+  String get nieuwAutoZon;
+  /// Panels and a machine that runs for hours (a pool pump).
+  String get nieuwLangApparaat;
+  /// A machine with a delay timer: steps of 2 or 3 hours can be chosen.
+  String get nieuwTimerStap;
   // 1.0.33 "Wat is er nieuw" (data/whats_new.dart, [whatsNewItems]).
   /// Panels: link a meter, inverter or home battery (kDeviceLinkForAll).
   String get nieuwKoppelenZon;
@@ -2880,7 +3020,8 @@ abstract class Strings {
   // trial starts on its first usable day, quiet hours with the evening
   // message and the car, the heat pump's group and its line on Today.
   String get proefBegonnenTitel;
-  String proefBegonnenTekst(int dagen, int proberen);
+  /// [pad]: where the setting is that started the trial.
+  String proefBegonnenTekst(int dagen, int proberen, String pad);
   String avondNachtStil(String van, String tot);
   String avondNachtBuitenStil(String van, String tot);
   String get stilleUrenAuto;
@@ -3557,6 +3698,10 @@ abstract class Strings {
   /// internal notes): the plan counts with one price.
   String get urenOntbreken;
 
+  /// The chosen tariff [naam] no longer holds or was not reviewed in time
+  /// (an old version of the app): why its cheap hours do not count.
+  String urenVerlopen(String naam);
+
   /// The button on Today to those hours.
   String get urenKiezen;
 
@@ -3811,6 +3956,10 @@ abstract class Strings {
   String get bandLaag;
   String get bandDal;
   String get bandMidden;
+
+  /// "Waarom dit moment?": a run that begins outside the cheap hours and
+  /// runs into them ([tijd]: "02:00–05:00").
+  String waaromDeelsGoedkoop(String tijd);
   String get bandPiek;
   String bandNaam(Band b) => switch (b) {
         Band.low => bandLaag,
@@ -3945,6 +4094,10 @@ abstract class Strings {
   String get ogStandUitleg;
   String ogPastNiet(String names, {required bool isToday});
   String ogTeZwaar(String names);
+
+  /// Under [ogTeZwaar] and [ogPastNiet] for a washing machine: what does
+  /// work on a small inverter or battery.
+  String get ogKoudeWas;
   String get ogMeldingTitel;
   String ogMeldingTekst(int pct, {required bool empty});
   // The tight-day warning when the battery runs empty at a known hour
@@ -4136,7 +4289,8 @@ abstract class Strings {
 
   /// a25fix7 (l10n-1): [datum] at the end of a sentence, with the
   /// sentence's full stop, unless the date already ends in one ("22 jan."):
-  /// never "sinds 22 jan..". One rule for every text that ends in a date.
+  /// never "sinds 22 jan..". One rule for every text that ends in a date,
+  /// or in a time such as "2 Std." ([duurKort]).
   String datumEind(String datum) =>
       datum.endsWith('.') ? datum : '$datum.';
   String get pauze3Dagen;
@@ -4288,6 +4442,9 @@ abstract class Strings {
 
   // Feedback & help
   String get feedbackTitel;
+
+  /// Under the row [feedbackTitel] of the help list: what it opens.
+  String get feedbackRij;
   String get feedbackUitleg;
   String feedbackNaar(String email);
   String feedbackSoort(FeedbackKind k);
@@ -4394,6 +4551,16 @@ abstract class Strings {
   String get timerMerkTeKort;
   /// A timer with a start and an end time on the clock (car, water heater, pool pump).
   String get timerMerkVenster;
+  /// Under the plan: only the long steps of the timer ([stap]) keep [naam]
+  /// out of the sun; by hand it fits at [tijd].
+  String timerStapZelfAan(String naam, String stap, String tijd);
+  /// Instead of [timerMerkVenster]: only a start time, or a start time
+  /// and a number of hours.
+  String get timerMerkVensterStart;
+  String get timerMerkVensterUren;
+  String get timerMerkStopKnop;
+  String get timerMerkSlotOpen;
+  String get timerMerkLaadklep;
   /// In the general card of the timer help, for the three big machines.
   String get timerLetOpSchakelklok;
   /// A known fault; [modellen]: the model numbers.
@@ -4469,15 +4636,26 @@ abstract class Strings {
   String get backupTerugzetten;
   /// iOS: the device's own backup holds the app's data.
   String get backupIphone;
+  /// One day off the usual rhythm: someone is home that day although "Thuis
+  /// en weg" says nobody is. The words of the button and, once tapped, of
+  /// the line that says so. No full stop.
+  String tochThuis({required bool isToday});
+
+  /// Under a washing machine marked as started: until when another load
+  /// still runs mostly on the sun ([van], [tot]: the first and the last
+  /// start; core/also_good.dart, anotherRunOnSun).
+  String nogEenWas(String van, String tot);
+
+  /// After "Vandaag verwacht: … van je dak.", during the day: the part of
+  /// it that is still ahead. A sentence of its own, with a full stop.
+  String nogTeKomen(String kwh);
+
   // alsogood1 (V4, kAlsoGood): a second good start under the day's advice.
   /// "Ook goed: starten om 13:30": a second good START time for the
   /// appliance the day's main advice names (core/also_good.dart gives a
   /// start, not a ready time or a timer setting); the words say "start"
   /// so it is not read as the "Klaar rond" time above it. No full stop.
   String ookGoed(String tijd);
-  /// "Wasmachine: ook goed om 13:30 te starten": the same, when the
-  /// advice above does not name the appliance; no full stop.
-  String ookGoedVoor(String apparaat, String tijd);
 
   // V5 "Betere vertaling?" (succesvolle-apps-lessen-2026-11.md)
   /// The small link under the language field (Settings): opens
@@ -4596,6 +4774,36 @@ abstract class Strings {
   /// Unused US federal solar credit carries forward.
   String get regelFeitKortingOverTitel;
   String get regelFeitKortingOver;
+  /// facts.json old_scheme_date: title and sentence.
+  String get regelFeitOudeDatumTitel;
+  String get regelFeitOudeDatum;
+  /// facts.json register_after: title and sentence.
+  String get regelFeitMeldNaTitel;
+  String regelFeitMeldNa(String naam);
+  /// facts.json register_before: title and sentence.
+  String get regelFeitMeldVoorTitel;
+  String regelFeitMeldVoor(String naam);
+  /// facts.json no_vat_home: title and sentence.
+  String get regelFeitNulBtwTitel;
+  String get regelFeitNulBtw;
+  /// facts.json small_solar_tax_free: title and sentence.
+  String get regelFeitKleinBelastingvrijTitel;
+  String get regelFeitKleinBelastingvrij;
+  /// facts.json feed_in_twenty_years: title and sentence.
+  String get regelFeitTwintigJaarTitel;
+  String get regelFeitTwintigJaar;
+  /// facts.json feed_in_market_hour: title and sentence.
+  String get regelFeitUurMarktTitel;
+  String get regelFeitUurMarkt;
+  /// facts.json remote_turn_down: title and sentence.
+  String get regelFeitOpAfstandTitel;
+  String get regelFeitOpAfstand;
+  /// facts.json power_cut_socket: title and sentence.
+  String get regelFeitStopcontactTitel;
+  String get regelFeitStopcontact;
+  /// facts.json panel_support: title and sentence.
+  String get regelFeitSteunTitel;
+  String regelFeitSteun(String naam);
 
   // V7 simple1: "Eenvoudige weergave" (ui/today/simple_view.dart).
   /// The switch in Settings → "Taal en weergave" ([kSimpleView]).
@@ -4918,8 +5126,14 @@ abstract class Strings {
   String vergelijkUurGoedkoperSchatting(String verschil);
   /// [vergelijkVastGoedkoper] as a "would" (see above).
   String vergelijkVastGoedkoperSchatting(String verschil);
+  /// Group BL: under the first line of the morning message, when the
+  /// evening message already gave a setting for the same timer.
+  String get gisterenAlGezet;
   // fixer 22
   String meldingLaterKlaar(String tijd);
+  /// In place of [meldingLaterKlaar] for a timer in steps of two hours or
+  /// more: no setting ends at that time then.
+  String get meldingLaterApp;
   String avondLaatRond(String name, String tijd);
   String get prijsVanafKosten;
   // Fixer 32 (finding 76): the widget after "Klopt" on netting, as
@@ -4947,7 +5161,12 @@ abstract class Strings {
   String waaromWachtZonniger(String dag, String kwhDag, String kwhNu,
       {required bool isToday});
   // Fixer 10 (r29): what "Nee, zelfde panelen" clears after a move.
-  String get zelfdePanelenUitleg;
+  String zelfdePanelenUitleg({required bool batterij});
+  /// The limits that belong to the old address and go with a move.
+  String verhuisOokGewist(String namen);
+
+  /// A move: what the answer [ja] ("Yes, different roof") clears besides.
+  String verhuisDakOokGewist(String ja, String namen);
   // Fixer 11 (reviews r31, r32, r36).
   /// Under a detail number field (ui/detail_number_field.dart) while the
   /// number lies outside [van]..[tot], in [eenheid] ("W", "kW").
@@ -5005,7 +5224,7 @@ abstract class Strings {
   // Fixer 39: help under the car questions in Settings.
   /// Under the car question: it is about the charging, not the
   /// home's connection; when unsure, 1 phase.
-  String get autoFaseUitleg;
+  String autoFaseUitleg({bool noordAmerika = false});
   /// Under the amps question: where the number is found.
   String get ampUitleg;
   /// Verbeteringen E (E22, owner): a linked charger's steady charge power, [kw] e.g. "7,2", in Settings, Car.
@@ -5055,6 +5274,10 @@ abstract class Strings {
   // settings never gives a new trial (Access, nextAccess).
   String get gratisVoorJouProefAl;
 
+  /// [gratisVoorJou] for a home without panels on hourly prices the app
+  /// cannot show: it does not pay one price all day.
+  String get gratisVoorJouUurGeen;
+
   // Cluster delta (29 Nov 2026): A-11 H4.
   /// "Bestand openen": the picked file is larger than a SunMoment file
   /// can be (phoneMoveMaxBytes).
@@ -5070,7 +5293,8 @@ abstract class Strings {
   String get terugleverGrensUitlegPlan;
   /// A-14 (kOwnPowerLimit): the label of the own power limit field (kW).
   String get eigenGrens;
-  /// A-14: under [eigenGrens]: empty is none; a fuse or contract power; the app warns and moves nothing.
+  /// A-14: under [eigenGrens]: empty is none; a fuse or contract power; the app warns, and
+  /// only the car's time and current follow it (carRoomFor).
   String get eigenGrensUitleg;
   /// A-14: under the plan with an own limit [kw] ("5,8 kW"): one after another.
   String eigenGrensNotitie(String kw);
@@ -5083,7 +5307,7 @@ abstract class Strings {
   String get eigenGrensDeAuto;
   String get eigenGrensDeBoiler;
   /// After [eigenGrensBoven] when the car charges then: a lower current.
-  String get eigenGrensAuto;
+  String eigenGrensAuto(String pad);
   /// A-15 (kReadyBy): "Klaar vóór" row title and time picker help.
   String get klaarVoor;
   /// A-15: under [klaarVoor] while no time is set.
@@ -5403,6 +5627,9 @@ abstract class Strings {
   /// Group L (round 3, L6): under the washing machine planned before the
   /// sunny window ([DayPlan.beforeSun]): why so early.
   String get lVoorDeZon;
+  /// Group BW: under a machine whose start the price chose together with
+  /// the own sun ([DayPlan.cheapest]).
+  String get bwZonEnPrijs;
   /// Group S (round 4): an amount a year that is no number (savings card).
   String get sJaarBedragFout;
   /// Group S (round 4): a field that needs a number above zero (the car's km and use).
@@ -5482,6 +5709,17 @@ abstract class Strings {
   String get vWaakhondGrens;
   /// Group V: The spreadsheet export was asked with an empty log.
   String get vCsvLeeg;
+  /// Why sheet, after [timerMerkStapVan]: the timer's steps make the machine start around [echt], not at the planned time [best].
+  String aiStapGevolg(String echt, String best);
+  /// Then: setting the timer at the clock time [tijd] gives the planned start.
+  String aiStapPrecies(String tijd);
+  /// Row of a run tomorrow that the timer cannot reach today and that starts as people get up: switch it on at [tijd], tomorrow.
+  String aiMorgenAan(String tijd);
+  /// Price plan: two or more appliances ([namen]) without a moment for the same reason, the user's own quiet hours from [van] to [tot].
+  String aiStilSamen(String namen, String van, String tot,
+      {required bool isToday});
+  /// [accuRij] and [accuRijMorgen] for a start before 17:00: "today", not "this evening".
+  String aiAccuRijDag(String name, String tijd, {required bool isToday});
   /// K9 (advice step 5.10): power to spare and the user's own appliances whose heating draw it covers.
   String liveOverGenoeg(String kw, String namen);
   /// Boiler card, in the weeks before summer or winter time: the time may move ([datum] as datumKort).
@@ -5518,6 +5756,40 @@ abstract class Strings {
   String perMaandEerder(String sinds);
   /// Under "since you started": the month of the first run ([maand] from maandMetJaar).
   String eersteBeurt(String maand);
+  /// Under the hourly price card where the prices are a forecast that is
+  /// remade during the day, and the last one is more than a day old.
+  /// [tijd]: when it was made ("gisteren 07:00").
+  String prijsVerwachtingOud(String tijd);
+
+  /// At the automatic backup: the file from before a log was damaged.
+  String backupLogBestand(String bestand);
+
+  /// In the overview, once: a log was damaged, so older entries may be
+  /// missing.
+  String get logBeschadigd;
+
+  /// The yield dialog for a day the user picked: its title and question.
+  String get opbrengstTitelDag;
+  String get opbrengstVraagDag;
+
+  /// An entered yield far from what the app expected ([verwacht]): asked
+  /// once before it is kept; [knop] is the save button's own label.
+  String opbrengstKlopt(String verwacht, String knop);
+
+  /// What the answers to [vraag] changed in the forecast, in percent.
+  String antwoordFactor(int pct, String vraag, {required bool lager});
+
+  /// The line instead of the dryer in the list of all tips (any season).
+  String get tipLijnLijst;
+
+  /// The sun the app expected in the measured hours only.
+  String grafiekVerwachtGemeten(String kwh);
+
+  /// Under the runs file's button: how far back it goes.
+  String csvBereik(int dagen);
+
+  /// The money of the runs with a known price, where others had none.
+  String bespaardBekend(String bedrag);
 }
 
 /// The active language. A plain variable rather than an InheritedWidget,
@@ -5606,6 +5878,24 @@ var _mexicanRegion = false;
 var _latinRegion = false;
 var _americanRegion = false;
 
+/// Whether [regionWords] changes words of [language] here.
+bool hasRegionWords(AppLanguage language) => switch (language) {
+      AppLanguage.es => _latinRegion,
+      AppLanguage.en => _americanRegion,
+      AppLanguage.de => _swissRegion,
+      _ => false,
+    };
+
+/// [text] of a list outside [Strings] (the help page), with the words of the
+/// active settings' country: the page then names the buttons as the app does.
+String regionWords(AppLanguage language, String text) => switch (language) {
+      AppLanguage.es when _latinRegion => latinSpanish(text),
+      AppLanguage.en when _americanRegion => american(text),
+      // P024-0: Swiss German writes "ss" for every "ß".
+      AppLanguage.de when _swissRegion => text.replaceAll('ß', 'ss'),
+      _ => text,
+    };
+
 /// Unicode CLDR, es-XX numbers (see mexican_es.dart).
 const _pointCountries = {
   'MX', 'US', 'PR', 'GT', 'HN', 'SV', 'NI', 'PA', 'CU', 'DO', 'PE', //
@@ -5665,7 +5955,7 @@ TariefSoort? tariefSoort(String id) => switch (id) {
       'it_f1f23' ||
       'uy_trd' || 'il_taoz' =>
         TariefSoort.tweeTijden,
-      'uy_trt' => TariefSoort.tijdvakken,
+      'uy_trt' || 'li_flex' => TariefSoort.tijdvakken,
       final p when p.startsWith('pt_bi') => TariefSoort.tweeTijden,
       final p when p.startsWith('es_20td') => TariefSoort.tijdvakken,
       'it_f123' || 'on_tou' || 'us_pge_etouc' || 'ie_smart' =>
@@ -5716,6 +6006,17 @@ TariefSoort? tariefSoort(String id) => switch (id) {
       'jp_chubu_smart' || 'jp_kyuden_ohisama' ||
       'nz_electrickiwi_movemaster' =>
         TariefSoort.tijdvakken,
+      // 25 December 2026: Switzerland, Japan, India and Australia, more
+      // suppliers and grid companies.
+      'ch_primeo_aktiv' || 'jp_hepco_etime3' || 'jp_hokuriku_night12' ||
+      'jp_kyuden_night' || 'in_od_tod' || 'au_endeavour_tou' ||
+      'au_sapn_tou' || 'au_sapn_electrify' =>
+        TariefSoort.tijdvakken,
+      'jp_yonden_hirutoku' || 'in_cg_tod' => TariefSoort.middag,
+      'au_essential_tou' => TariefSoort.tweeTijden,
+      final p when p.startsWith('jp_tohoku_') => TariefSoort.tweeTijden,
+      'jp_chugoku_denka' || 'jp_yonden_denka_e' || 'jp_kyuden_jikantai' =>
+        TariefSoort.tweeTijden,
       // 25 December 2026: more utilities and regions, by their number of
       // price levels; Austria's is the network charge.
       'us_tep_tou' || 'us_li_tod' || 'us_fpl_rtr' || 'us_bge_rd' ||
@@ -5738,13 +6039,43 @@ TariefSoort? tariefSoort(String id) => switch (id) {
       'us_consumers_night' || 'us_dte_overnight' || 'za_citypower_tou' ||
       'ca_ns_tod' || 'us_hi_shift' || 'us_versant_eco' || 'us_comed_tod' =>
         TariefSoort.tijdvakken,
-      'at_snap' => TariefSoort.netUren,
+      // More utilities of 25 December 2026, the same way.
+      'us_lansing_res1' || 'us_mlgw_tou' || 'us_kub_tou' ||
+      'us_epb_time_shift' || 'us_epb_night_shift' || 'us_mte_niteflex' ||
+      'us_cleco_touch' || 'us_duke_oh_td' || 'us_kypower_rstod' ||
+      'us_fleming_mason_tod' || 'us_lpea_tou' || 'us_mpei_tou' ||
+      'us_holycross_tou' || 'us_pvrea_atou' || 'us_unitedpower_rtd1' ||
+      'us_xcel_mn_tod' || 'us_dakota_tod' || 'us_swlp_tod' ||
+      'us_waunakee_rg2' || 'us_mdu_tod' || 'us_novec_ev' || 'us_rmp_wy_tou' ||
+      'us_pepco_md_tou' || 'us_delmarva_de_tou' || 'us_eversource_nh_otod2' ||
+      'us_roanoke_tod' || 'us_dominion_nc_1t' || 'us_nve_north_tou' ||
+      'us_sps_nm_tou' || 'us_losalamos_tou' || 'us_uns_tou' || 'us_vec_11' ||
+      'us_burlington_rt' || 'us_truckee_tou' || 'us_alameda_ev' ||
+      'us_healdsburg_e7' || 'us_entergy_tx_tod' || 'us_tx_reliant_nights' ||
+      'us_tx_txu_ev_nights' || 'us_tx_constellation' =>
+        TariefSoort.tweeTijden,
+      'us_austin_tou' || 'us_madison_nj_tou' || 'us_riverside_dtou' ||
+      'us_demco_tou' || 'us_evergy_ks_tou' || 'us_evergy_ks_two' ||
+      'us_dakota_tod3' || 'us_austinmn_tou' || 'us_rpu_tou' ||
+      'us_nppd_ratewise' || 'us_chec_tou' || 'us_concord_tod' ||
+      'us_jcremc_tou' || 'us_boone_tou' || 'us_coweta_tou' ||
+      'us_cobb_niteflex' || 'us_vec_12' || 'us_paloalto_e1tou' ||
+      'za_ekurhuleni_h' || 'za_twk_tou' || 'us_unitil_ma' =>
+        TariefSoort.tijdvakken,
+      'at_snap' || 'li_net' => TariefSoort.netUren,
+      // Germany, § 14a EnWG Modul 3: the grid fee per time of day.
+      final p when p.startsWith('de_m3_') => TariefSoort.netUren,
       // R3 (round 4): Tasmania's Tariff 93 is peak and off-peak (cheap at
       // midday and at night, au_tou_tas), not cheap midday hours only.
       // So are Western Australia's Midday Saver and Queensland's 12E.
       'au_tou_tas' || 'au_wa_midday' || 'au_qld_tou' =>
         TariefSoort.tijdvakken,
       final p when p.startsWith('au_') => TariefSoort.middag,
+      final p when p.startsWith('ch_') => TariefSoort.tweeTijden,
       'dk_net' || 'ee_vork2' || 'no_elvia' => TariefSoort.netUren,
       _ => null,
     };
+
+/// "3,1–7,4", or "3,2" when both ends read the same (never "3,2–3,2").
+String oneOrRange(String low, String high, [String dash = '–']) =>
+    low == high ? low : '$low$dash$high';

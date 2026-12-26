@@ -132,10 +132,11 @@ void main() {
         S.autoBoilerWarmtepompTitel);
     expect(resetGroupName('evPhases', settings: home(panels: false)),
         S.autoBoilerTitel(car: true, boiler: false));
+    // Off-grid has no such group in Settings: the card names none.
     expect(
         resetGroupName('boiler',
             settings: home(
                 panels: true, offGrid: const OffGrid(batteryKwh: 10))),
-        S.autoBoilerTitel(car: true, boiler: true));
+        isNull);
   });
 }

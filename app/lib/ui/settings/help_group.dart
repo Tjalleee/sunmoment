@@ -9,6 +9,7 @@ import 'dart:async';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart' show Clipboard, ClipboardData;
 
+import '../announce.dart' show barTime;
 import '../../config.dart';
 import '../../feedback/feedback_screen.dart';
 import '../../feedback/system.dart';
@@ -125,9 +126,13 @@ class HelpGroup extends StatelessWidget {
               builder: (_) => const GlossaryScreen())),
         ),
         ListTile(
+          key: const ValueKey('bericht_rij'),
           contentPadding: EdgeInsets.zero,
           leading: const AppIcon(Icons.chat_bubble_outline),
           title: WholeWordsText(S.feedbackTitel),
+          // Next to "Veelgestelde vragen" the name alone reads as a second
+          // page of answers; it opens a message to us.
+          subtitle: Text(S.feedbackRij),
           trailing: const AppIcon(Icons.chevron_right),
           onTap: () => Navigator.of(context).push(
               MaterialPageRoute(builder: (_) => const FeedbackScreen())),
@@ -213,7 +218,9 @@ class HelpGroup extends StatelessWidget {
         text: supportEmail.isEmpty ? subject : '$supportEmail\n$subject'));
     if (context.mounted) {
       showSettingsMessage(ScaffoldMessenger.of(context),
-          SnackBar(content: Text(S.feedbackGeenApp)));
+          SnackBar(
+            duration: barTime(S.feedbackGeenApp),
+            content: Text(S.feedbackGeenApp)));
     }
   }
 }

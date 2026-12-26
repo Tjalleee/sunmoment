@@ -151,7 +151,22 @@ FACTS = {
     "feed_in_needs_contract": "feedInNeedsContract",
     "sell_up_to_half": "sellUpToHalf",
     "tax_credit_left": "taxCreditLeft",
+    "old_scheme_date": "oldSchemeDate",
+    "register_after": "registerAfter",
+    "register_before": "registerBefore",
+    "no_vat_home": "noVatHome",
+    "small_solar_tax_free": "smallSolarTaxFree",
+    "feed_in_twenty_years": "feedInTwentyYears",
+    "feed_in_market_hour": "feedInMarketHour",
+    "remote_turn_down": "remoteTurnDown",
+    "power_cut_socket": "powerCutSocket",
+    "panel_support": "panelSupport",
 }
+# The facts whose sentence fills in a name (of a body, register or scheme).
+NAMED_FACTS = {"complaint_help", "register_after", "register_before",
+               "panel_support"}
+# A fact that ends on one day for everyone: useless without that day.
+DATED_FACTS = {"old_scheme_date"}
 
 
 def read(path):
@@ -294,7 +309,19 @@ def scopes_meet(a, b):
 # u2price (low, dim 9): the keys a tariff's "where" may have.
 WHERE_KEYS = {"cc", "adm", "region", "towns", "not_towns", "auto",
               # Location facts (5 December 2026).
-              "areas", "not_areas", "not_adm"}
+              "areas", "not_areas", "not_adm",
+              # Only where this company runs the grid.
+              "grid_area"}
+
+
+def grid_companies(cc, root=ROOT):
+    """The companies with a map of their grid (tool/grid_areas_gen.py)."""
+    path = os.path.join(root, "app", "lib", "data", "grid_areas_gen.dart")
+    with open(path, encoding="utf-8") as f:
+        text = f.read()
+    table = text.split(f"const kGridCompanies{cc.capitalize()} =", 1)[1]
+    return set(re.findall(r"^  \('(.*)', '.*'\),$", table.split("\n];", 1)[0],
+                          re.M))
 
 
 def minutes(text):
@@ -668,9 +695,12 @@ class Book:
             # A fact is a sentence about the law: always its page.
             if not (r.get("source") or {}).get("url"):
                 self.err(tag, "een feit vraagt de officiële pagina (source.url)")
-            # Two facts fill in a word of their sentence; no other has one.
-            if (r.get("fact") == "complaint_help") != bool(r.get("name")):
-                self.err(tag, "name hoort bij complaint_help, en alleen daar")
+            # Some facts fill in a word of their sentence; no other has one.
+            if (r.get("fact") in NAMED_FACTS) != bool(r.get("name")):
+                self.err(tag, "name hoort bij " + ", ".join(sorted(NAMED_FACTS))
+                         + ", en alleen daar")
+            if r.get("fact") in DATED_FACTS and not r.get("valid_until"):
+                self.err(tag, f"{r['fact']} vraagt valid_until")
             months = r.get("months")
             if (r.get("fact") == "credits_expire") != (
                     type(months) is int and months > 0):
@@ -745,6 +775,10 @@ class Book:
             if bool(r.get("holidays")) != names_holiday:
                 self.err(tag, "\"holidays\" en een rij met \"holiday\" horen "
                               "bij elkaar")
+            # A grid fee the user picks next to a fixed price (§ 14a EnWG,
+            # Modul 3): never one of the contracts, so not "listed".
+            if r.get("grid_fee") and r.get("listed") is not False:
+                self.err(tag, '"grid_fee" vraagt "listed": false')
             if r.get("remark") is not None and r["remark"] not in REMARKS:
                 self.err(tag, f"onbekende opmerking {r['remark']!r}")
             where = r.get("where")
@@ -772,6 +806,11 @@ class Book:
                             self.err(tag, f"{key}: {t!r} is geen gebied van "
                                           f"de dorpen van {w.get('cc')}")
                 self.check_not_adm(tag, w.get("cc"), w)
+                if "grid_area" in w and (
+                        w.get("cc") not in ("DE", "CH")
+                        or w["grid_area"] not in grid_companies(w["cc"])):
+                    self.err(tag, f"grid_area: {w['grid_area']!r} heeft geen "
+                                  "netgebied (tool/grid_areas_gen.py)")
                 code = w.get("adm") or w.get("cc")
                 self.check_where(tag, code)
                 if w.get("adm") and not w["adm"].startswith((w.get("cc") or "") + "-"):
@@ -863,7 +902,9 @@ class Book:
 
     def check_summary(self, tag, r, p):
         """u1price (C42): the summary text says what the rows say."""
-        text = p.get("cheap_hours") or r.get("cheap_hours") or ""
+        # An empty text of a period: no hour is cheap in it (a German grid
+        # fee that is the same all day in two quarters of the year).
+        text = p["cheap_hours"] if "cheap_hours" in p else r.get("cheap_hours") or ""
         said = {x.strip() for x in text.split(",") if x.strip()}
         rows = p.get("rows") or []
         where = f" (periode vanaf {p['from']})" if p.get("from") else ""
@@ -1033,6 +1074,8 @@ class Book:
                                  ("not_adm", "notAdm")):
                     if w.get(key):
                         parts.append(f"{arg}: [{', '.join(q(t) for t in w[key])}]")
+                if w.get("grid_area"):
+                    parts.append(f"gridArea: {q(w['grid_area'])}")
                 if w.get("auto") is False:
                     parts.append("auto: false")
                 out.append(f"        TariffWhere({', '.join(parts)}),")
@@ -1046,6 +1089,8 @@ class Book:
                     out.append(f"      {name}: true,")
             if r.get("listed") is False:
                 out.append("      listed: false,")
+            if r.get("grid_fee"):
+                out.append("      gridFee: true,")
             if r.get("remark"):
                 out.append(f"      remark: {q(r['remark'])},")
             out.append("      periods: [")
@@ -1064,7 +1109,8 @@ class Book:
                     out.append(f"          TariffRow({', '.join(parts)}),")
                 tail = "".join(f", {name}: {q(p[key])}" for key, name in
                                (("from", "from"), ("until", "until"),
-                                ("cheap_hours", "cheapHours")) if p.get(key))
+                                ("cheap_hours", "cheapHours"))
+                               if p.get(key) or (key == "cheap_hours" and key in p))
                 out.append(f"        ]{tail}),")
             out.append("      ],")
             prices = r.get("prices")

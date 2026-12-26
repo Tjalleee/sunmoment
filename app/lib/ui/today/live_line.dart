@@ -18,7 +18,9 @@ import '../../core/pv_system.dart' show WeatherStep;
 import '../../devices/live_service.dart';
 import '../../l10n/strings.dart';
 import '../app_icon.dart';
+import '../faq_screen.dart' show faqLowYieldQuestion;
 import '../icon_scale.dart';
+import '../theme.dart' show startEdgeLink;
 import '../why_sheet.dart' show WhyLine;
 
 /// K9 (advice step 5.10, "genoeg voor de wasmachine"): one of the user's
@@ -268,6 +270,7 @@ class LiveLine extends StatelessWidget {
       this.advise = true,
       this.steps,
       this.onCharts,
+      this.onLowHelp,
       this.adviseMinKw,
       this.adviseFits,
       this.prices});
@@ -286,6 +289,10 @@ class LiveLine extends StatelessWidget {
   /// Grafieken ([kCharts]): a small link to the charts under the line;
   /// null: none.
   final VoidCallback? onCharts;
+
+  /// "Mijn panelen leveren te weinig" in the help pages, under the line
+  /// that says so; null: none.
+  final VoidCallback? onLowHelp;
 
   /// Review r8: the day's forecast, for when the sun is gone.
   final List<WeatherStep>? steps;
@@ -344,6 +351,15 @@ class LiveLine extends StatelessWidget {
               if (less)
                 Text(S.liveMinderZon,
                     key: const ValueKey('live_minder_zon'), style: style),
+              if (less && onLowHelp != null)
+                TextButton.icon(
+                  key: const ValueKey('live_minder_hulp'),
+                  style: startEdgeLink(),
+                  icon: AppIcon(Icons.help_outline,
+                      size: scaledIconSize(context, 18)),
+                  label: Text(faqLowYieldQuestion()),
+                  onPressed: onLowHelp,
+                ),
               if (onCharts != null)
                 TextButton.icon(
                   key: const ValueKey('live_grafieken'),

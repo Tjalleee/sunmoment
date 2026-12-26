@@ -8,13 +8,14 @@ import 'package:flutter/material.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
 import '../../core/place_clock.dart';
-import '../../core/day_inputs.dart' show carBusyFor;
+import '../../core/day_inputs.dart' show carRoomFor, carWaitFor;
 import '../../core/flex_load.dart';
 import '../../core/day_plan.dart';
 import '../../core/ev_charge.dart';
 import '../../core/price_advice.dart' show CheapRun, PriceHour;
 import '../../core/tariff.dart' show ContractKind;
 import '../../data/settings.dart';
+import '../calm_column.dart';
 import '../safe_start_card.dart' show carSettingsPath;
 import '../../l10n/strings.dart';
 import '../icon_scale.dart';
@@ -167,14 +168,12 @@ class _FlexCardState extends State<FlexCard> {
           someoneHome: settings.homeMostDays,
           today: today,
           keep: mem?.clock,
-          // The heat pump as the day plan counts it (review 5, §8.2):
-          // by today's expected temperature when there is a forecast.
-          heatingKw: settings.extraLoadKwFor(placeNow(),
-              data.day == today && data.hasForecast && !widget.typical
-                  ? data.steps
-                  : const []),
+          // The heat pump by the month: one block on both tabs
+          // ([Settings.boilerClockShown]).
+          heatingKw: settings.extraLoadKwOn(now),
           // R3-B (review 6, §25.7): the boiler's own numbers.
           profile: settings.boilerProfileNow,
+          anySun: settings.boilerAnySun,
           // Audit of 9 December 2026, error 8: day/night band prices.
           priceAt: settings.boilerBandPriceAt);
       var clockChanged = false;
@@ -240,9 +239,6 @@ class _FlexCardState extends State<FlexCard> {
             : notice
                 ? S.boilerKlokNu(from, to, clockChanged: clockChanged)
                 : S.boilerKlok(from, to);
-        if (_clockChangeSoon(today) case final change?) {
-          boilerLine = '$boilerLine\n${S.klokVerzetOp(S.datumKort(change))}';
-        }
         // Today only until the block is over: later the card does not
         // know the car's window any more and could say another thing.
         final blockOver = data.day == today &&
@@ -282,6 +278,10 @@ class _FlexCardState extends State<FlexCard> {
           };
           boilerLine = '$boilerLine\n$status';
         }
+        // Last: it is about later, the lines above about this day.
+        if (_clockChangeSoon(today) case final change?) {
+          boilerLine = '$boilerLine\n${S.klokVerzetOp(S.datumKort(change))}';
+        }
       }
     }
     // r5-b (review 5, §2.19): 3 phases on a sunny day without a window:
@@ -309,7 +309,9 @@ class _FlexCardState extends State<FlexCard> {
                 phases: 3,
                 maxAmps: settings.evMaxAmps,
                 minAmps: settings.evMinAmpsUsed,
-                busy: carBusyFor(settings, data.plan, data.day,
+                sunShare: settings.evSunShareOn(data.day),
+                busy: carWaitFor(settings, data.plan, data.day),
+                room: carRoomFor(settings, data.plan, data.day,
                     steps: data.steps, acKw: data.acKw)) ==
             null) {
       // The second car's window takes that same sun: then not both.
@@ -345,15 +347,31 @@ class _FlexCardState extends State<FlexCard> {
     if (ev != null) {
       final from = clockAt(ev.fromUtc), to = clockAt(ev.toUtc);
       if (carAway) {
+        // Home at a known hour with sun left: the advice from then on, and
+        // the whole day's window for a car that did not leave.
+        final late = data.evHome;
+        final a = late == null ? null : clockAt(late.fromUtc);
+        final b = late == null ? null : clockAt(late.toUtc);
         sunLine = [
+          if (late != null)
+            [
+              S.autoAdvies(a!, b!, late.amps!, S.decimal(late.kwh, digits: 0)),
+              if (late.partGrid || evPartGrid(data.plan.verdict)) S.autoDeelsNet,
+            ].join(S.zinTussen),
           if (realPrice) evPrice,
-          S.autoNietThuis(from, to, ev.amps!),
+          if (a != from || b != to) S.autoNietThuis(from, to, ev.amps!),
         ].join('\n');
       } else {
         // R3-C (§8.2): not a sunny day: part of it comes from the grid.
         final advice = [
           S.autoAdvies(from, to, ev.amps!, S.decimal(ev.kwh, digits: 0)),
-          if (evPartGrid(data.plan.verdict)) S.autoDeelsNet,
+          if (ev.partGrid || evPartGrid(data.plan.verdict)) S.autoDeelsNet,
+          // 1 phase asks a third of the least power 3 phases do.
+          if (onePhaseMore(ev, data.evOnePhase, data.ev2) case final one?) ...[
+            S.autoOp1FaseMeer,
+            S.autoOp1Fase(clockAt(one.fromUtc), clockAt(one.toUtc)),
+            S.autoOp1FaseStroom(one.amps!),
+          ],
         ].join(S.zinTussen);
         // R3-C (§8.1): what the sun does not give of the usual charge.
         // P005-3: what goes into the car in the window, not only its sun
@@ -405,12 +423,23 @@ class _FlexCardState extends State<FlexCard> {
                 : [
                     S.auto2Advies(clockAt(ev2.fromUtc), clockAt(ev2.toUtc),
                         ev2.amps!, S.decimal(ev2.kwh, digits: 0)),
-                    if (evPartGrid(data.plan.verdict)) S.autoDeelsNet,
+                    if (ev2.partGrid || evPartGrid(data.plan.verdict))
+                      S.autoDeelsNet,
                   ].join(S.zinTussen)
             : over
                 ? null
                 : S.auto2Niet(today: data.day == today);
     final carHere = settings.evPhases > 0 && (carDay || evPrice != null);
+    // Too little sun for a plan, but at one price all day some hours still
+    // give the car more of it than others.
+    final some = over ? null : data.evLittle;
+    final little = some == null || !settings.homeOn(data.day)
+        ? null
+        : [
+            S.autoWeinigZon(clockAt(some.fromUtc), clockAt(some.toUtc),
+                today: data.day == today),
+            S.autoOp1FaseStroom(some.amps!),
+          ].join(S.zinTussen);
     final lines = <(IconData, String)>[
       if (carHere &&
           (ev != null || evPrice != null || (grid && carDay)))
@@ -420,6 +449,7 @@ class _FlexCardState extends State<FlexCard> {
               [
                   phases ??
                       evPrice ??
+                      little ??
                       (over
                           ? S.autoVoorbij
                           // u2today (D27): not "today" on tomorrow's card.
@@ -447,8 +477,8 @@ class _FlexCardState extends State<FlexCard> {
       margin: const EdgeInsets.only(bottom: 12),
       child: Padding(
         padding: const EdgeInsets.all(16),
-        child: Column(
-          crossAxisAlignment: CrossAxisAlignment.start,
+        child: CalmColumn(
+          stretch: false,
           children: [
             Text(
                 S.autoBoilerTitel(
@@ -508,6 +538,19 @@ class _FlexCardState extends State<FlexCard> {
     );
   }
 }
+
+/// The 1-phase window [one] when it gives the car clearly more own sun than
+/// [ev] on 3 phases (a tenth and 1 kWh more, own choice); null otherwise, or
+/// when a second car ([second]) counts on the sun beside [ev].
+FlexAdvice? onePhaseMore(
+        FlexAdvice ev, FlexAdvice? one, FlexAdvice? second) =>
+    one != null &&
+            one.amps != null &&
+            second == null &&
+            one.kwh >= ev.kwh * 1.1 &&
+            one.kwh >= ev.kwh + 1
+        ? one
+        : null;
 
 /// R3-C (review 6, §8.1, E-22): the sun gives less than the car usually
 /// charges: the cheapest window in [slots] for the [restKwh] left, until

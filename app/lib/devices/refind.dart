@@ -20,8 +20,12 @@
 //   has-marstek-local-api discovery.py]: the address the answer CAME FROM
 //   counts (some firmware keeps the old `ip` after a DHCP change). Not on
 //   iOS: a broadcast needs the multicast entitlement the app does not have.
+// - 25 December 2026: the brands that announce their own id with their
+//   service (discovery.dart kWifiKinds, sources there): EcoTracker,
+//   EcoFlow, the SlimmeLezer, and on Android SmartEVSE, evcc and WARP. Only brands without a key: a stored key is never sent to an
+//   address that only says it is the device.
 // - Fronius, SunSpec, Victron, Huawei, Sungrow, OpenDTU, APsystems,
-//   Zendure: no documented way to find them by id; the user links again.
+//   Zendure: not looked for; the user links again.
 //   Scanning the network for open ports is not done (not ours to probe).
 //
 // Only home-network addresses, only reading questions, never more than one
@@ -70,7 +74,7 @@ class DeviceRefinder {
     this.broadcast = '255.255.255.255',
     this.marstekWait = kMarstekFindWait,
     bool? ios,
-  })  : _browse = browse ?? browseService,
+  })  : _browse = browse ?? browseWifiKind,
         _get = get ?? ((u) => getLanJson(u)),
         _ios = ios ?? Platform.isIOS;
 
@@ -82,16 +86,41 @@ class DeviceRefinder {
   final String broadcast;
   final Duration marstekWait;
 
+  /// How [p] announces its own id, or null ([kWifiKinds]).
+  static WifiKind? _announces(DeviceProtocol? p) {
+    if (p == null || p.needsSecret || kRefindable.contains(p)) return null;
+    for (final k in kWifiKinds) {
+      if (k.protocol == p && (k.idKey != null || k.idInName)) return k;
+    }
+    return null;
+  }
+
+  /// [d]'s stored id in the form it is compared in, or null.
+  static String? idOf(DeviceConfig d) =>
+      _announces(d.protocol) != null ? foundId(d.serial) : normalId(d.serial);
+
   /// Whether [d] can be found again: a known brand with its id stored.
   static bool canRefind(DeviceConfig d) =>
-      kRefindable.contains(d.protocol) && normalId(d.serial) != null;
+      (kRefindable.contains(d.protocol) || _announces(d.protocol) != null) &&
+      idOf(d) != null;
+
+  /// The services of [k]'s type that are [k]'s brand. Not on the iPhone
+  /// for a type of any web server ([kHttpType]).
+  Future<List<FoundService>> _announced(WifiKind k) async =>
+      k.type == kHttpType && _ios
+          ? const []
+          : [
+              for (final f in await _browse(k.type))
+                if (k.matches(f)) f,
+            ];
 
   /// Whether [d] can learn its id from the device ([identify]).
   static bool canLearn(DeviceConfig d) =>
       d.serial == null &&
       (d.protocol == DeviceProtocol.homewizardV1 ||
           d.protocol == DeviceProtocol.shellyEm ||
-          d.protocol == DeviceProtocol.marstekUdp);
+          d.protocol == DeviceProtocol.marstekUdp ||
+          _announces(d.protocol) != null);
 
   /// The id [d] gives about itself at its address now (normalized), or
   /// null. Never throws.
@@ -113,6 +142,11 @@ class DeviceRefinder {
               d.port ?? 30000, broadcast: false);
           return got.isEmpty ? null : got.first.id;
         default:
+          final k = _announces(d.protocol);
+          if (k == null) return null;
+          for (final f in await _announced(k)) {
+            if (f.host == d.host.trim()) return k.idOf(f);
+          }
           return null;
       }
     } catch (_) {
@@ -123,7 +157,7 @@ class DeviceRefinder {
   /// Looks for [d] by its stored id at another home-network address than
   /// its own. Null: not found (or nothing to look with). Never throws.
   Future<Refound?> find(DeviceConfig d) async {
-    final id = normalId(d.serial);
+    final id = idOf(d);
     if (id == null) return null;
     try {
       switch (d.protocol) {
@@ -165,6 +199,13 @@ class DeviceRefinder {
           }
           return null;
         default:
+          final k = _announces(d.protocol);
+          if (k == null) return null;
+          for (final f in await _announced(k)) {
+            if (k.idOf(f) == id && _other(d, f.host)) {
+              return (host: f.host, port: d.port == null ? null : f.port);
+            }
+          }
           return null;
       }
     } catch (_) {

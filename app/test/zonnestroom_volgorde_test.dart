@@ -34,15 +34,14 @@ Widget _app(Widget child) =>
 void main() {
   tearDown(() => useLanguage(AppLanguage.nl));
 
-  test('heat pump: the boiler clock gets the day plan\'s value', () {
+  test('heat pump: the day plan by its temperature, the boiler clock by the '
+      'month', () {
     final s = _utrecht()..heatPumpKw = 2.0;
     final day = DateTime(2026, 12, 10);
     final mild = _day(day, 12);
-    expect(s.extraLoadKwFor(day, mild),
-        s.heatingLoadKwFor(day, mild) + s.houseDeltaKw);
-    expect(s.extraLoadKwFor(day, mild), lessThan(s.extraLoadKwOn(day)));
+    expect(s.heatingLoadKwFor(day, mild), lessThan(s.heatingLoadKwOn(day)));
     // Without a forecast: the month.
-    expect(s.extraLoadKwFor(day, const []), s.extraLoadKwOn(day));
+    expect(s.heatingLoadKwFor(day, const []), s.heatingLoadKwOn(day));
   });
 
   test('seasonal shade text has the sentence of the plain one', () {

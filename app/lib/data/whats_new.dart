@@ -2,6 +2,7 @@ import 'package:flutter/foundation.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
 import '../config.dart';
+import '../core/day_plan.dart' show isLongLoad;
 import '../core/tariff.dart' show ContractKind;
 import '../l10n/strings.dart';
 import 'day_prices.dart'
@@ -40,11 +41,24 @@ import '../feedback/error_log.dart';
 /// [kLegalChangeNotice] stays. The news of 1.0.33 follows for a phone that
 /// did not see that card ([kWhatsNewPrevious]: half of the Android phones
 /// never got 1.0.33); a phone that saw it gets only what is new now.
-const kWhatsNewVersion = '1.0.34';
+///
+/// 1.0.35: the start times are chosen more precisely (on the sun and the
+/// price together, on the steps of the timer, on what a home without
+/// anyone in the daytime can still do), so they can differ from what the
+/// household is used to. The card says so first, then up to two things
+/// that apply to it ([_plannerItems]).
+const kWhatsNewVersion = '1.0.35';
 
 /// The version before [kWhatsNewVersion] whose news the card repeats for a
 /// phone that has not seen it.
-const kWhatsNewPrevious = '1.0.33';
+const kWhatsNewPrevious = '1.0.34';
+
+/// The version whose card brought linking, the charts and housemates
+/// ([_newsItems]): a phone that saw it, or a later one, knows them.
+const _kLinkingNews = '1.0.33';
+
+/// The most lines on the card, so an old phone does not get a page of news.
+const _kMostLines = 5;
 
 /// The version whose card was seen (or skipped by a new installation).
 const whatsNewSeenKey = 'whats_new_seen_v1';
@@ -110,7 +124,8 @@ enum WhatsNewKind {
 /// and in view: [devices] "Plaats en panelen" at the linked devices;
 /// [household] "App" at the housemates; [appData] "App" at "Je gegevens"
 /// (the backup); [contract] "Stroom en prijs" at how you pay.
-enum WhatsNewGo { none, devices, household, appData, contract }
+/// [appliances]: "Apparaten".
+enum WhatsNewGo { none, devices, household, appData, contract, appliances }
 
 /// One new thing: a line and where its button goes.
 typedef WhatsNewItem = ({String text, WhatsNewGo go});
@@ -128,23 +143,59 @@ WhatsNewKind whatsNewKindOf(Settings s) {
 /// with the line that the terms or the privacy statement changed, for
 /// every kind of household (no button: the line says where they are).
 ///
-/// 1.0.34: then, where the hourly prices stopped and the household chose
-/// them ([hourlyPricesStoppedFor]), that the app no longer shows them,
-/// with the way to "Stroom en prijs". The news of [kWhatsNewPrevious]
-/// follows only on a phone that did not see that card; when nothing else
-/// applies it follows as well, so the card is never empty.
+/// Then, on a phone that did not see the card of [kWhatsNewPrevious]: that
+/// the hourly prices stopped, where the household chose them
+/// ([hourlyPricesStoppedFor]). Then what 1.0.35 changed for this home
+/// ([_plannerItems]). The older news ([_newsItems]) follows, while there is
+/// room, on a phone that did not see it; when nothing else applies it
+/// follows as well, so the card is never empty.
 List<WhatsNewItem> whatsNewItems(Settings s) {
   final now = <WhatsNewItem>[
     if (legalChangeNoticeEnabled)
       (text: S.nieuwJuridisch, go: WhatsNewGo.none),
-    if (hourlyPricesStoppedFor(s))
+    if (_seenBefore != kWhatsNewPrevious && hourlyPricesStoppedFor(s))
       (text: S.contractUurGestopt, go: WhatsNewGo.contract),
+    ..._plannerItems(s),
   ];
+  final knowsLinking =
+      _seenBefore == kWhatsNewPrevious || _seenBefore == _kLinkingNews;
   return [
     ...now,
-    if (now.isEmpty || _seenBefore != kWhatsNewPrevious) ..._newsItems(s),
-  ];
+    if (now.isEmpty || !knowsLinking) ..._newsItems(s),
+  ].take(_kMostLines).toList();
 }
+
+/// 1.0.35: with panels on the grid that the times can differ, then at most
+/// two of: nobody home in the daytime, the car on the own sun, a machine
+/// that runs for hours, the steps of the timer. Without panels, with cheap
+/// hours: the steps of the timer.
+List<WhatsNewItem> _plannerItems(Settings s) {
+  final kind = whatsNewKindOf(s);
+  final appliances = s.toAppliances();
+  final steps = <WhatsNewItem>[
+    if (appliances.any((a) => a.relativeTimer))
+      (text: S.nieuwTimerStap, go: WhatsNewGo.appliances),
+  ];
+  return switch (kind) {
+    WhatsNewKind.panels => [
+        (text: S.nieuwTijden, go: WhatsNewGo.none),
+        ...[
+          if (!s.homeMostDays)
+            (text: S.nieuwOverdagWeg, go: WhatsNewGo.none),
+          if (s.evPhases > 0) (text: S.nieuwAutoZon, go: WhatsNewGo.none),
+          if (appliances.any(isLongLoad))
+            (text: S.nieuwLangApparaat, go: WhatsNewGo.none),
+          ...steps,
+        ].take(2),
+      ],
+    WhatsNewKind.cheapHours => steps,
+    WhatsNewKind.onePrice || WhatsNewKind.offGrid => const [],
+  };
+}
+
+/// Tests: the older news on its own ([_newsItems]).
+@visibleForTesting
+List<WhatsNewItem> whatsNewLinkingItems(Settings s) => _newsItems(s);
 
 /// Whether this household chose hourly prices in a place where the app
 /// showed them until 24 December 2026 and no longer does. Not off-grid:

@@ -7,6 +7,7 @@ import 'dart:async';
 
 import 'package:flutter/material.dart';
 
+import '../../background/scheduler/common.dart' show noSunPlan;
 import '../../l10n/strings.dart';
 import '../household_screen.dart';
 import 'settings_group.dart';
@@ -36,7 +37,7 @@ class HouseholdGroup extends SettingsGroup {
           Text(S.huisVerhuisd, key: const ValueKey('groep_huis_verhuisd')),
           const SizedBox(height: 8),
         ],
-        Text(S.huisUitleg),
+        Text(noSunPlan(s) ? S.huisUitlegPrijs : S.huisUitleg),
         const SizedBox(height: 12),
         // "Ik heb een code" right here: the path in the message
         // that comes with a code.

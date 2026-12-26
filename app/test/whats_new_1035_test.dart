@@ -1,11 +1,10 @@
-// "Wat is er nieuw" for 1.0.34 (data/whats_new.dart): the hourly prices
-// stopped on 24 December 2026 in Germany, Luxembourg, Denmark and the
-// places in Sweden and Norway. A household that chose them there reads it
-// on the card, with the way to "Stroom en prijs". The line that the terms
-// and the privacy statement changed leads. The news of 1.0.33 follows only
-// on a phone that did not see that card.
+// "Wat is er nieuw" for 1.0.35 (data/whats_new.dart): the start times are
+// chosen more precisely and can differ; what else changed for this home; the
+// line that the terms and the privacy statement changed leads. A phone that
+// did not see the card of 1.0.34 also reads that the hourly prices stopped,
+// where it chose them, and one that did not see 1.0.33 its news.
 //
-//   cd app && TZ=Europe/Amsterdam flutter test test/whats_new_1034_test.dart
+//   cd app && TZ=Europe/Amsterdam flutter test test/whats_new_1035_test.dart
 import 'dart:convert';
 
 import 'package:flutter/material.dart';
@@ -83,12 +82,93 @@ void main() {
     useLanguage(AppLanguage.nl);
   });
 
-  test('the card is for 1.0.34, with the notice of changed terms', () {
-    expect(kWhatsNewVersion, '1.0.34');
-    expect(kWhatsNewPrevious, '1.0.33');
-    // The terms and the privacy statement changed on 24 December 2026.
+  test('the card is for 1.0.35, with the notice of changed terms', () {
+    expect(kWhatsNewVersion, '1.0.35');
+    expect(kWhatsNewPrevious, '1.0.34');
     expect(kLegalChangeNotice, isTrue);
     expect(kEnerginetPrices, isFalse);
+  });
+
+  group('what changed for this home', () {
+    setUp(() => debugWhatsNewSeenBefore = kWhatsNewPrevious);
+    List<String> texts(Settings s) =>
+        [for (final i in whatsNewItems(s)) i.text];
+
+    test('panels: that the times can differ, then the steps of the timer', () {
+      expect(whatsNewItems(_panels()), [
+        (text: S.nieuwJuridisch, go: _legal),
+        (text: S.nieuwTijden, go: WhatsNewGo.none),
+        (text: S.nieuwTimerStap, go: WhatsNewGo.appliances),
+      ]);
+    });
+
+    test('nobody home and a car: those two lines', () {
+      final s = _panels()
+        ..someoneHome = false
+        ..evPhases = 1;
+      expect(s.homeMostDays, isFalse);
+      expect(texts(s), [
+        S.nieuwJuridisch,
+        S.nieuwTijden,
+        S.nieuwOverdagWeg,
+        S.nieuwAutoZon,
+      ]);
+      // Somebody home: not that line.
+      expect(texts(_panels()..evPhases = 1), [
+        S.nieuwJuridisch,
+        S.nieuwTijden,
+        S.nieuwAutoZon,
+        S.nieuwTimerStap,
+      ]);
+    });
+
+    test('no panels: nothing about the sun', () {
+      for (final s in [_utrechtHourly(), _berlin()]) {
+        for (final t in [
+          S.nieuwTijden,
+          S.nieuwOverdagWeg,
+          S.nieuwAutoZon,
+          S.nieuwLangApparaat
+        ]) {
+          expect(texts(s), isNot(contains(t)));
+        }
+      }
+    });
+
+    test('at most five lines, on every phone', () {
+      for (final before in [null, '1.0.19', '1.0.33', '1.0.34']) {
+        debugWhatsNewSeenBefore = before;
+        for (final s in [
+          _panels()..evPhases = 1,
+          _berlin(),
+          _berlin(hasPanels: true),
+          _utrechtHourly()
+        ]) {
+          expect(texts(s).length, inInclusiveRange(1, 5));
+          expect(texts(s).toSet().length, texts(s).length);
+        }
+      }
+    });
+
+    test('every language has the lines', () {
+      List<String> all() => [
+            S.nieuwTijden,
+            S.nieuwOverdagWeg,
+            S.nieuwAutoZon,
+            S.nieuwLangApparaat,
+            S.nieuwTimerStap,
+          ];
+      useLanguage(AppLanguage.nl);
+      final nl = all();
+      for (final l in AppLanguage.values) {
+        useLanguage(l);
+        for (final (i, t) in all().indexed) {
+          expect(t.trim(), isNotEmpty, reason: l.name);
+          if (l != AppLanguage.nl) expect(t, isNot(nl[i]), reason: l.name);
+        }
+        expect(S.nieuwTimerStap, contains('3'), reason: l.name);
+      }
+    });
   });
 
   group('the hourly prices that stopped', () {
@@ -131,16 +211,21 @@ void main() {
       final s = (await Settings.load())!;
       expect(s.dynamicContract, isFalse);
       expect(hourlyPricesStoppedFor(s), isTrue);
+      debugWhatsNewSeenBefore = '1.0.33';
       expect(whatsNewItems(s)[1].text, S.contractUurGestopt);
     });
 
     test('the card says so after the terms, with the way to the contract',
         () {
-      debugWhatsNewSeenBefore = kWhatsNewPrevious;
-      expect(whatsNewItems(_berlin()), [
+      debugWhatsNewSeenBefore = '1.0.33';
+      expect(whatsNewItems(_berlin()).take(2), [
         (text: S.nieuwJuridisch, go: _legal),
         (text: S.contractUurGestopt, go: WhatsNewGo.contract),
       ]);
+      // Told by the card of 1.0.34: not again.
+      debugWhatsNewSeenBefore = kWhatsNewPrevious;
+      expect(whatsNewItems(_berlin()).map((i) => i.text),
+          isNot(contains(S.contractUurGestopt)));
       expect(S.contractUurGestopt,
           'De app toont hier voorlopig geen uurprijzen meer: we mogen die prijzen niet meer gebruiken. Kijk daarvoor in de app van je leverancier.');
     });
@@ -164,34 +249,28 @@ void main() {
         debugWhatsNewSeenBefore = before;
         expect(whatsNewItems(_panels()), [
           (text: S.nieuwJuridisch, go: _legal),
+          (text: S.nieuwTijden, go: WhatsNewGo.none),
+          (text: S.nieuwTimerStap, go: WhatsNewGo.appliances),
           (text: S.nieuwKoppelenZon, go: WhatsNewGo.devices),
           (text: S.nieuwGrafieken, go: WhatsNewGo.none),
-          (text: S.nieuwHuisgenoten, go: WhatsNewGo.household),
         ], reason: '$before');
       }
-      // Without hourly prices the charts show no prices: the meter first.
-      debugWhatsNewSeenBefore = null;
-      expect(whatsNewItems(_berlin()), [
-        (text: S.nieuwJuridisch, go: _legal),
-        (text: S.contractUurGestopt, go: WhatsNewGo.contract),
-        (text: S.nieuwKoppelenMeter, go: WhatsNewGo.devices),
-        (text: S.nieuwGrafieken, go: WhatsNewGo.none),
-        (text: S.nieuwHuisgenoten, go: WhatsNewGo.household),
-      ]);
     });
 
     test('is not repeated on a phone that saw it', () {
-      debugWhatsNewSeenBefore = kWhatsNewPrevious;
-      expect(whatsNewItems(_panels()),
-          [(text: S.nieuwJuridisch, go: _legal)]);
+      for (final before in ['1.0.33', '1.0.34']) {
+        debugWhatsNewSeenBefore = before;
+        expect(whatsNewItems(_panels()).map((i) => i.text),
+            isNot(contains(S.nieuwKoppelenZon)));
+      }
     });
 
     test('the card is never empty', () {
       // A later release without the notice: the news rather than nothing.
       legalChangeNoticeEnabled = false;
       debugWhatsNewSeenBefore = kWhatsNewPrevious;
-      expect(whatsNewItems(_panels()), isNotEmpty);
-      expect(whatsNewItems(_panels()).first.text, S.nieuwKoppelenZon);
+      final s = _panels()..offGrid = const OffGrid();
+      expect(whatsNewItems(s).first.text, S.nieuwKoppelenAccu);
     });
   });
 
@@ -201,20 +280,18 @@ void main() {
       await SharedPreferencesAsync()
           .setString(whatsNewSeenKey, kWhatsNewPrevious);
       expect(await whatsNewDue(), isTrue);
-      expect(whatsNewItems(_panels()),
-          [(text: S.nieuwJuridisch, go: _legal)]);
+      expect(whatsNewItems(_panels()).length, 3);
       // "Begrepen": the lines of an open card do not change.
       await markWhatsNewSeen();
       expect(await whatsNewDue(), isFalse);
-      expect(whatsNewItems(_panels()),
-          [(text: S.nieuwJuridisch, go: _legal)]);
+      expect(whatsNewItems(_panels()).length, 3);
     });
 
     test('an older card: the news of 1.0.33 as well', () async {
       debugWhatsNewBuildName = kWhatsNewVersion;
       await SharedPreferencesAsync().setString(whatsNewSeenKey, '1.0.19');
       expect(await whatsNewDue(), isTrue);
-      expect(whatsNewItems(_panels()).length, 4);
+      expect(whatsNewItems(_panels()).length, 5);
     });
 
     test('a new installation sees no card', () async {
@@ -230,7 +307,7 @@ void main() {
     addTearDown(t.view.reset);
     debugWhatsNewBuildName = kWhatsNewVersion;
     await SharedPreferencesAsync()
-        .setString(whatsNewSeenKey, kWhatsNewPrevious);
+        .setString(whatsNewSeenKey, '1.0.33');
     replanAfterSettings = () async {};
     final s = _berlin();
     await t.pumpWidget(_app(Scaffold(

@@ -14,6 +14,7 @@ import '../../config.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
 import '../../core/place_clock.dart';
+import '../../core/price_plan.dart' show cheapMomentOf, cheapSpanAtNight;
 import '../../core/price_advice.dart';
 import '../../background/notifications.dart'
     show Notifications;
@@ -26,7 +27,10 @@ import '../../core/tips.dart';
 import '../../core/regelboek.dart' show CapacityForm;
 import '../../data/countries.dart' show Country, europeCodes;
 import '../../data/day_prices.dart'
-    show energinetPricesStopped, hourlyPricesUnreached;
+    show
+        energinetPricesStopped,
+        hourlyPricesOldSince,
+        hourlyPricesUnreached;
 import '../../data/places.dart' show Region;
 import '../../data/day_skips.dart';
 import '../../data/savings.dart' show currencyDecimals;
@@ -37,19 +41,21 @@ import '../../l10n/strings.dart';
 import '../announce.dart';
 import '../appliance_icons.dart';
 import '../price_strip.dart' show PriceStrip;
-import '../../core/run_clock.dart' show runClock;
+import '../../core/run_clock.dart' show priceDryerWaits, runClock;
 import '../run_calendar.dart' show addRunToCalendar;
 import 'run_button.dart' show runTapFeel;
 import '../savings_screen.dart';
 import '../setup_fields.dart';
 import '../theme.dart';
 import '../icon_scale.dart';
-import '../contract_fields.dart' show cheapHoursMissing;
+import '../contract_fields.dart' show cheapHoursMissing, cheapHoursMissingText;
 import '../kwh_info.dart';
 import '../why_sheet.dart';
 import '../why_text.dart';
+import '../bar_action.dart' show BarAction;
 import '../whole_words.dart';
 import '../../core/why.dart';
+import 'banners.dart' show sinceLabel;
 import 'day_cards.dart';
 import 'hints.dart';
 import 'one_price_ways.dart';
@@ -123,6 +129,12 @@ class _CheapRunRow extends StatelessWidget {
   /// Null only for a [logged] run whose start is not known (logged by an
   /// older version).
   final DateTime? startUtc;
+
+  /// The room around [startUtc] ([CheapRun.room]).
+  final RunRoom? room;
+
+  /// The cheaper side of [startUtc] ([CheapRun.stepWorth]).
+  final StepWorth? stepWorth;
   final bool isToday;
   final bool logged;
 
@@ -140,6 +152,11 @@ class _CheapRunRow extends StatelessWidget {
   /// (null: not left alone), and the way to set or undo it.
   final SkipKind? skip;
   final ValueChanged<SkipKind?>? onSkip;
+
+  /// A [logged] run that a housemate's phone marked: the name of that
+  /// phone ('' without one); null for a run marked here. Then the row says
+  /// who, and only that phone can take it back, as on the sunny card.
+  final String? mate;
 
   /// r4-m3 (review 4, #44): what the run costs with the user's own price
   /// formula for hourly prices ("± € 0,08 met jouw prijs"); null without.
@@ -164,6 +181,8 @@ class _CheapRunRow extends StatelessWidget {
       this.quietAct = false,
       required this.appliance,
       required this.startUtc,
+      this.room,
+      this.stepWorth,
       required this.isToday,
       required this.logged,
       this.day,
@@ -172,7 +191,8 @@ class _CheapRunRow extends StatelessWidget {
       this.why,
       this.cost,
       this.skip,
-      this.onSkip});
+      this.onSkip,
+      this.mate});
 
   /// The row's frame: plain (icon, name, [body]) or, with [timeline], a
   /// row of the plan's card ([PlanRow], review 6, §3.4).
@@ -249,8 +269,14 @@ class _CheapRunRow extends StatelessWidget {
   /// ([timer]) or cannot be done yet ([later]).
   static ({String line, bool timer, bool later, DateTime shownUtc}) lineOf(
       Settings settings, Appliance appliance, DateTime startUtc,
-      {required bool isToday, required DateTime nowUtc}) {
-    final run = PlannedRun(appliance: appliance, startUtc: startUtc);
+      {required bool isToday, required DateTime nowUtc,
+      RunRoom? room,
+      StepWorth? stepWorth}) {
+    final run = PlannedRun(
+        appliance: appliance,
+        startUtc: startUtc,
+        room: room,
+        stepWorth: stepWorth);
     // update 3 (u3today): the rule of the sun's rows, the widget, the
     // message and the first-week hint: the household's [timerUnknown],
     // for an appliance with a timer. Before, only a built-in appliance
@@ -287,7 +313,10 @@ class _CheapRunRow extends StatelessWidget {
       final i = timerInstruction(run, nowUtc);
       timer = !i.startNow && !i.beyondTimerRange;
       later = i.beyondTimerRange;
-      line = i.beyondTimerRange
+      line = i.beyondTimerRange &&
+              handStartInMorning(i.settableFromUtc!, run.startUtc, nowUtc)
+          ? S.aiMorgenAan(start)
+          : i.beyondTimerRange
           // The night is further than the timer reaches: set it later.
           ? timerFromText(i.settableFromUtc!, nowUtc,
               nextMorning: () => S.timerMorgenochtend,
@@ -319,7 +348,7 @@ class _CheapRunRow extends StatelessWidget {
     // Review 6, §1.8 (R6-D1): until the timer question is answered the
     // kind of timer is a guess: the moment only, no timer setting.
     final l = lineOf(settings, appliance, this.startUtc!,
-        isToday: isToday, nowUtc: nowUtc);
+        isToday: isToday, nowUtc: nowUtc, room: room, stepWorth: stepWorth);
     final shownUtc = l.shownUtc;
     // P053-0: without a timer, tapped well before the cheap start: the
     // tap's time (as the sunny card, [tapStartUtc]).
@@ -342,7 +371,11 @@ class _CheapRunRow extends StatelessWidget {
     // tomorrow seen in the evening).
     final settableFrom = isToday && later
         ? timerInstruction(
-                PlannedRun(appliance: appliance, startUtc: this.startUtc!),
+                PlannedRun(
+                    appliance: appliance,
+                    startUtc: this.startUtc!,
+                    room: room,
+                    stepWorth: stepWorth),
                 nowUtc)
             .settableFromUtc
         : null;
@@ -392,6 +425,8 @@ class _CheapRunRow extends StatelessWidget {
         if (!quietAct &&
             line != S.startOm(start) &&
             line != S.startRond(start) &&
+            line != S.aiMorgenAan(start) &&
+            line != S.laatRondStarten(start) &&
             line != S.startMorgenRond(start))
           Text(nextDay ? S.startMorgenRond(start) : S.startRond(start),
               style: theme.textTheme.bodyMedium?.copyWith(
@@ -407,6 +442,7 @@ class _CheapRunRow extends StatelessWidget {
         if (remindFrom case final from?) ...[
           TimerReminderButton(
               run: PlannedRun(appliance: appliance, startUtc: this.startUtc!),
+              noTimer: line == S.aiMorgenAan(start),
               settableFromUtc: from),
           // 14 Dec 2026: "Andere tijd" under the reminder, as on the
           // sunny rows; at the row's end it narrowed the column and
@@ -416,10 +452,11 @@ class _CheapRunRow extends StatelessWidget {
         // Fixer 4 (review r9): no timer, the cheap start later today
         // ("Start om 23:00"): "Herinner me om 23:00", as on the sun's
         // rows. The button shows only from 5 minutes ahead, on today.
+        // Also for a start tomorrow in the daytime ("Start morgen rond
+        // 12:00"): that is the one to forget.
         if (isToday &&
-            !nextDay &&
             appliance.timerKind == TimerKind.none &&
-            line == S.startOm(start))
+            line == (nextDay ? S.startMorgenRond(start) : S.startOm(start)))
           TimerReminderButton(
               key: ValueKey('goedkoop_herinner_${appliance.id}'),
               run: PlannedRun(appliance: appliance, startUtc: startUtc),
@@ -515,7 +552,13 @@ class _CheapRunRow extends StatelessWidget {
         ? null
         : loggedRunLine(startUtc!, appliance, utcNow());
     final timer = mark?.timer ?? false;
-    final text = mark?.text ?? S.gedaan;
+    final line = mark?.text ?? S.gedaan;
+    final by = mate;
+    final who = by == null
+        ? ''
+        : '${by.isEmpty ? S.eenHuisgenoot : by}${S.zinPunt}${S.zinTussen}'
+            '${S.terugOpDieTelefoon}';
+    final text = by == null ? line : '$line · $who';
     return _frame(context, status: RunStatus.logged, body: [
       IconLine(
           size: 18,
@@ -526,12 +569,17 @@ class _CheapRunRow extends StatelessWidget {
                   timer ? S.isTimerGezet(name) : S.isAangezet(name)),
           style: theme.textTheme.bodyMedium,
           child: Text(text,
+              // A screen reader says a comma, not "dot" for the "·".
+              semanticsLabel: by == null
+                  ? null
+                  : '${line.replaceAll(' · ', S.listSeparator)}'
+                      '${S.listSeparator}$who',
               key: ValueKey('goedkoop_gedaan_${appliance.id}'),
               style: theme.textTheme.bodyMedium?.copyWith(color: muted))),
-      if (isToday) ...[
+      if (isToday && onUnlog != null) ...[
         const SizedBox(height: 8),
         Semantics(
-          label: '$name: ${S.ongedaanMaken}',
+          label: S.veld(name, S.ongedaanMaken),
           button: true,
           enabled: onUnlog != null,
           onTap: onUnlog,
@@ -569,6 +617,8 @@ String? alsoGoodOnPriceLine(Settings s, DateTime day, Appliance a,
   final found = alsoGoodOnPrice(hours, a, run.startUtc,
       notBeforeUtc: from,
       quiet: s.quietRange,
+      // As the plan itself ([Settings.sunCostsFeedIn]).
+      sunCost: s.sunCostsFeedIn ? sunUpAt(s.lat, s.lon) : null,
       others: [
         for (final r in runs)
           for (final id in r.applianceIds)
@@ -762,6 +812,10 @@ class TariffDayCard extends StatefulWidget {
   /// gedaan"); also in [started], so they are not planned again.
   final Map<String, SkipKind> skipped;
 
+  /// The runs a housemate's phone marked, with that phone's name ('' when
+  /// it has none).
+  final Map<String, String> byMate;
+
   /// Sets or (null) undoes a run's skip; null: no menu (tests, tomorrow).
   final void Function(String id, SkipKind? kind)? onSkip;
 
@@ -772,6 +826,10 @@ class TariffDayCard extends StatefulWidget {
   /// Review 6, §3.3 (R6-D2): after the night hint changed the settings
   /// (and kept them): plan again.
   final VoidCallback? onSettingsChanged;
+
+  /// A run was marked done or taken back: a message still to come today
+  /// must know, as after a tap on the sunny card.
+  final VoidCallback? onRunsChanged;
 
   /// SLOT-LOGICA-2 (group W, open): without panels, "Deel met huisgenoot"
   /// in the day's head, as with panels; null: none (nothing to hand over,
@@ -799,9 +857,11 @@ class TariffDayCard extends StatefulWidget {
       this.timerQuestion,
       this.sky,
       this.skipped = const {},
+      this.byMate = const {},
       this.onSkip,
       this.firstWeek = true,
       this.onSettingsChanged,
+      this.onRunsChanged,
       this.onShare,
       this.onChooseAppliances});
 
@@ -965,6 +1025,7 @@ class _TariffDayState extends State<TariffDayCard> {
       _notSaved(e);
       return;
     }
+    widget.onRunsChanged?.call();
     if (mounted) setState(() => _log = done.shiftLog);
   }
 
@@ -980,6 +1041,7 @@ class _TariffDayState extends State<TariffDayCard> {
       _notSaved(e);
       return;
     }
+    widget.onRunsChanged?.call();
     if (mounted) setState(() => _log = undone.shiftLog);
   }
 
@@ -990,7 +1052,9 @@ class _TariffDayState extends State<TariffDayCard> {
     if (!mounted) return;
     announce(context, S.nietBewaard, alsoShown: true);
     ScaffoldMessenger.maybeOf(context)
-        ?.showSnackBar(SnackBar(content: Text(S.nietBewaard)));
+        ?.showSnackBar(SnackBar(
+            duration: barTime(S.nietBewaard),
+            content: Text(S.nietBewaard)));
   }
 
   @override
@@ -1022,6 +1086,20 @@ class _TariffDayState extends State<TariffDayCard> {
                 style: theme.textTheme.titleMedium)),
       ));
     }
+    // Prices that are a forecast of more than a day ago: said, so an old
+    // forecast does not read as today's prices.
+    final oldSince =
+        hourly ? hourlyPricesOldSince(s, isoDay(widget.day)) : null;
+    final oldPrices = oldSince == null
+        ? null
+        : S.prijsVerwachtingOud(sinceLabel(placeFields(oldSince)));
+    if (!withPanels && oldPrices != null) {
+      children.add(Padding(
+        padding: const EdgeInsets.only(bottom: 8),
+        child: Text(oldPrices,
+            key: const ValueKey('uurprijzen_oud'), style: note),
+      ));
+    }
     final appliances = s.toAppliances();
     final byId = {for (final a in appliances) a.id: a};
     // Started today: in the sun (from Today) and here in the cheap hours,
@@ -1040,7 +1118,12 @@ class _TariffDayState extends State<TariffDayCard> {
         ? log.lastNightFor(widget.day, byId.keys)
         : const <String, DateTime>{};
     final started = widget.isToday
-        ? {...cheapStarted, ...widget.started}
+        ? {
+            ...widget.started,
+            // A run left alone has no start; one marked here has.
+            for (final e in cheapStarted.entries)
+              e.key: widget.started[e.key] ?? e.value,
+          }
         : const <String, DateTime?>{};
     // 10 December 2026 ([Settings.sunCostsFeedIn]): a net feed-in above
     // the price: the cheapest moments outside the sun, as pricePlan.
@@ -1083,6 +1166,7 @@ class _TariffDayState extends State<TariffDayCard> {
         isToday: widget.isToday,
         someoneHome: s.homeOn(widget.day),
         homecomingHour: s.homecomingOn(widget.day),
+        oneAtATime: s.oneMachineAtATime,
         // fixer 36 (r91): as pricePlan, someone home tomorrow.
         nextDayHome: s.homeOn(DateTime(
             widget.day.year, widget.day.month, widget.day.day + 1)),
@@ -1121,6 +1205,7 @@ class _TariffDayState extends State<TariffDayCard> {
           quiet: quiet,
           // u2price (D53): as pricePlan, tomorrow's daytime when it is
           // cheap all day.
+          oneAtATime: s.oneMachineAtATime,
           nextDayOk: s.planIntoNextDay(widget.day),
           tomorrowHome: s.homeOn(DateTime(
               widget.day.year, widget.day.month, widget.day.day + 1)),
@@ -1167,7 +1252,10 @@ class _TariffDayState extends State<TariffDayCard> {
                   for (final id in r.applianceIds)
                     if (!nightShown.containsKey(id)) id
                 ], r.startUtc, r.endUtc,
-                    overnight: r.overnight, nextDay: r.nextDay),
+                    overnight: r.overnight,
+                    nextDay: r.nextDay,
+                    room: r.room,
+                    stepWorth: r.stepWorth),
           ];
     final expensive = planned.expensive;
     final flatCheap = planned.flatCheap;
@@ -1183,7 +1271,7 @@ class _TariffDayState extends State<TariffDayCard> {
     } else if (!withPanels && !timeMatters && cheapHoursMissing(s.contract, s.tariffPlace)) {
       // "Goedkoper op vaste uren" without the hours: not "one price", but
       // the way to the hours (no dead end).
-      children.add(Text(S.urenOntbreken,
+      children.add(Text(cheapHoursMissingText(s.contract, s.tariffPlace),
           key: const ValueKey('uren_ontbreken'),
           style: theme.textTheme.bodyLarge));
       children.add(Align(
@@ -1277,6 +1365,17 @@ class _TariffDayState extends State<TariffDayCard> {
                   : S.eenPrijs,
           key: ValueKey(unknown ? 'contract_onbekend' : 'een_prijs'),
           style: theme.textTheme.bodyLarge));
+      // A picked grid company whose fee is the same all day now: from
+      // which day it differs, so the choice does not seem to do nothing.
+      if (s.gridFee case final fee? when widget.isToday && flatCheap != true) {
+        if (gridFeeVariesFrom(fee, widget.day) case final from?) {
+          children.add(Padding(
+              padding: const EdgeInsets.only(top: 4),
+              child: Text(S.netUrenVanafDag(S.datumKort(from)),
+                  key: const ValueKey('net_uren_vanaf'),
+                  style: theme.textTheme.bodyMedium)));
+        }
+      }
       // Review 7, fix 16 (kernflow §3, block 2): what to do when that
       // changes, with the way to it.
       if (schedule == null && flatCheap != true && widget.isToday) {
@@ -1287,7 +1386,10 @@ class _TariffDayState extends State<TariffDayCard> {
               style: TextButton.styleFrom(
                   padding: EdgeInsets.zero, minimumSize: const Size(48, 48)),
               onPressed: widget.onOpenPrices,
-              child: Text(S.eenPrijsAnders, textAlign: TextAlign.start)),
+              // Not told yet how the power is paid: the question itself,
+              // not "another contract?".
+              child: Text(unknown ? S.contractVraag : S.eenPrijsAnders,
+                  textAlign: TextAlign.start)),
         ));
       }
       // Kernflow A3: "Fijn voor het net" and "Past je contract bij je?"
@@ -1387,13 +1489,20 @@ class _TariffDayState extends State<TariffDayCard> {
       void skip(String id, SkipKind? k) => widget.onSkip?.call(id, k);
       final canSkip = widget.isToday && widget.onSkip != null;
 
+      // A dryer whose laundry is still being washed (or not washed yet):
+      // its row says the clock time, as on the sunny card.
+      final dryerWaits =
+          priceDryerWaits(runs, byId, started, widget.sunPlan, nowUtc);
       final ctx = s.planContext();
       for (final r in runs) {
         night(r.startUtc, overnight: r.overnight);
         final atNight = nightAt(r.startUtc, overnight: r.overnight);
         for (final id in r.applianceIds) {
-          final a = byId[id];
-          if (a == null) continue;
+          final own = byId[id];
+          if (own == null) continue;
+          final a = dryerWaits && id == Appliance.dryer.id
+              ? own.copyWith(timerKind: TimerKind.none)
+              : own;
           final kwh = ctx.runKwh(id);
           final saved = hourly || schedule == null
               ? null
@@ -1431,6 +1540,8 @@ class _TariffDayState extends State<TariffDayCard> {
               quietAct: quietAct,
               appliance: a,
               startUtc: r.startUtc,
+              room: r.room[id],
+              stepWorth: r.stepWorth[id],
               isToday: widget.isToday,
               day: widget.day,
               logged: false,
@@ -1446,6 +1557,8 @@ class _TariffDayState extends State<TariffDayCard> {
                       settings: s,
                       appliance: a,
                       startUtc: r.startUtc,
+                      room: r.room[id],
+                      stepWorth: r.stepWorth[id],
                       nowUtc: utcNow(),
                       isToday: widget.isToday,
                       schedule: hourly ? null : schedule,
@@ -1464,14 +1577,21 @@ class _TariffDayState extends State<TariffDayCard> {
       for (final e in marked.entries) {
         final a = byId[e.key];
         // Marked in the sun (Today's other card) as well: shown there.
-        if (a == null || widget.started.containsKey(e.key)) continue;
+        // Not when it is only left alone too (a housemate's "Al gedaan").
+        if (a == null ||
+            widget.started.containsKey(e.key) &&
+                !widget.skipped.containsKey(e.key)) {
+          continue;
+        }
         final at = e.value;
         final entry = log!
             .runsFor(widget.day, nowUtc)
             .firstWhere((x) => x.id == e.key);
         // SLOT-LOGICA-2: a run of last night was counted on its own day:
         // not in today's kWh and money again.
-        final own = entry.day == _dayKey;
+        final mate = log.mateOf(entry.day, entry.id) != null;
+        // Nor a housemate's: it counts on that phone.
+        final own = entry.day == _dayKey && !mate;
         if (at != null && own) {
           night(at);
           if (cheapAt(at)) kwhCheap += entry.kwh;
@@ -1498,10 +1618,40 @@ class _TariffDayState extends State<TariffDayCard> {
             startUtc: at,
             isToday: true,
             logged: true,
-            onUnlog: () => _unlogRun(a.id,
-                day: own ? null : DateTime.tryParse(entry.day)),
+            mate: mate ? widget.byMate[a.id] ?? '' : null,
+            onUnlog: mate
+                ? null
+                : () => _unlogRun(a.id,
+                    day: own ? null : DateTime.tryParse(entry.day)),
           )
         ));
+      }
+      // No panels here, but a housemate's phone plans on the sun: its run
+      // has no other card to show it.
+      if (widget.isToday && !withPanels) {
+        for (final e in widget.started.entries) {
+          final a = byId[e.key];
+          if (a == null ||
+              marked.containsKey(e.key) ||
+              widget.skipped.containsKey(e.key)) {
+            continue;
+          }
+          items.add((
+            e.value,
+            null,
+            ({bool isLast = true, bool loud = false, bool quietAct = false}) =>
+                _CheapRunRow(
+              settings: s,
+              timeline: timeline,
+              isLast: isLast,
+              appliance: a,
+              startUtc: e.value,
+              isToday: true,
+              logged: true,
+              mate: widget.byMate[a.id],
+            )
+          ));
+        }
       }
       // The runs that belong on this card but were left alone today
       // (r5-b, review 5, §3.3): quiet, with the way back, after the rest.
@@ -1545,9 +1695,14 @@ class _TariffDayState extends State<TariffDayCard> {
           final a = items[n].$2;
           final at = items[n].$1;
           if (a == null || at == null) continue;
+          final run =
+              runs.where((r) => r.applianceIds.contains(a.id)).firstOrNull;
           final l = _CheapRunRow.lineOf(s, a, at,
-              isToday: true, nowUtc: nowUtc);
-          if (l.later) continue;
+              isToday: true,
+              nowUtc: nowUtc,
+              room: run?.room[a.id],
+              stepWorth: run?.stepWorth[a.id]);
+          if (l.later || dryerWaits && a.id == Appliance.dryer.id) continue;
           heroAt = n;
           // Review 7, fix 9: the head's clock time after it, as with
           // panels ("Klaar rond 13:50." / "Hij start zelf rond 10:50.").
@@ -1583,6 +1738,32 @@ class _TariffDayState extends State<TariffDayCard> {
         final withoutQuiet = quiet == null
             ? const <String>{}
             : {for (final r in planWith(null).runs) ...r.applianceIds};
+        // With a second block (a midday rest) the line names the block
+        // that is in the way: the second one for what fits beside the
+        // first alone.
+        final besideFirst = quiet?.also == null
+            ? const <String>{}
+            : {
+                for (final r in planWith(QuietHours(
+                        quiet!.fromHour, quiet.toHour,
+                        fromMinute: quiet.fromMinute,
+                        toMinute: quiet.toMinute))
+                    .runs)
+                  ...r.applianceIds
+              };
+        // Several appliances with one reason: one line with their names,
+        // not the same sentence under itself.
+        final byReason = <String,
+            ({List<String> names, String Function(List<String>) line})>{};
+        void add(String reason, String name,
+            String Function(List<String> names) line) {
+          final at = byReason[reason];
+          if (at == null) {
+            byReason[reason] = (names: [name], line: line);
+          } else {
+            at.names.add(name);
+          }
+        }
         final homeFrom = s.homeOn(widget.day)
             ? kAwakeFromHour
             : s.homecomingOn(widget.day);
@@ -1601,24 +1782,43 @@ class _TariffDayState extends State<TariffDayCard> {
           // A-15: it would have a moment without its own end time.
           final by = s.readyBy[a.id];
           if (planned.readyBy[a.id] == ReadyByPrice.noRoom && by != null) {
-            missing.add(S.klaarVoorPrijsPastNiet(name, _readyByClock(by)));
+            add('by ${a.id}', name,
+                (_) => S.klaarVoorPrijsPastNiet(name, _readyByClock(by)));
             continue;
           }
           if (!withoutQuiet.contains(a.id) && !byHand) waitForNext = true;
-          missing.add(withoutQuiet.contains(a.id)
-              ? S.prijsNietStil(name, hhmm(DateTime(2000, 1, 1, quiet!.fromHour)),
-                  hhmm(DateTime(2000, 1, 1, quiet.toHour)),
-                  isToday: isToday)
-              : byHand && homeFrom == null
-                  ? S.prijsNietNiemand(name, isToday: isToday)
-                  : byHand
-                      ? S.prijsNietWakker(
-                          name,
-                          hhmm(DateTime(2000, 1, 1, max(homeFrom!, kAwakeFromHour))),
-                          hhmm(DateTime(2000, 1, 1, kAwakeUntilHour)),
-                          isToday: isToday)
-                      : S.prijsNietDuur(name, isToday: isToday));
+          if (withoutQuiet.contains(a.id)) {
+            final q = besideFirst.contains(a.id) ? quiet!.also! : quiet!;
+            final from = hhmm(DateTime(2000, 1, 1, q.fromHour, q.fromMinute));
+            final to = hhmm(DateTime(2000, 1, 1, q.toHour, q.toMinute));
+            add(
+                'quiet $from',
+                name,
+                (names) => names.length == 1
+                    ? S.prijsNietStil(name, from, to, isToday: isToday)
+                    : S.aiStilSamen(S.joinNames(names), from, to,
+                        isToday: isToday));
+          } else if (byHand && homeFrom == null) {
+            add('away ${a.id}', name,
+                (_) => S.prijsNietNiemand(name, isToday: isToday));
+          } else if (byHand) {
+            add(
+                'awake ${a.id}',
+                name,
+                (_) => S.prijsNietWakker(
+                    name,
+                    hhmm(DateTime(2000, 1, 1, max(homeFrom!, kAwakeFromHour))),
+                    hhmm(DateTime(2000, 1, 1, kAwakeUntilHour)),
+                    isToday: isToday));
+          } else {
+            add(
+                'dear',
+                name,
+                (names) =>
+                    S.prijsNietDuur(S.joinNames(names), isToday: isToday));
+          }
         }
+        missing.addAll([for (final r in byReason.values) r.line(r.names)]);
       }
       final nextCheap = planned.nextCheap;
       if (waitForNext && widget.isToday && nextCheap != null) {
@@ -1695,7 +1895,7 @@ class _TariffDayState extends State<TariffDayCard> {
 
       final cheapSpan = withPanels || !widget.isToday || hourly || runs.isEmpty
           ? null
-          : cheapAround(runs.first.startUtc);
+          : cheapAround(cheapMomentOf(runs, cheapAt));
       // R3-D (review 6, §3.4): the day's card of a home without panels,
       // in the form of the sunny one: when it is cheap, and what to do.
       String? heroTitle;
@@ -1706,12 +1906,15 @@ class _TariffDayState extends State<TariffDayCard> {
       var laterHead = false;
       if (timeline && rows.isNotEmpty) {
         final span = cheapSpan ??
-            (runs.isEmpty ? null : cheapAround(runs.first.startUtc));
+            (runs.isEmpty
+                ? null
+                : cheapAround(hourly
+                    ? runs.first.startUtc
+                    : cheapMomentOf(runs, cheapAt)));
         if (span != null) {
           final w = windowText(span.fromUtc, span.toUtc);
           final atNight = widget.isToday &&
-              (runs.first.overnight ||
-                  placeTime(span.fromUtc).hour >= kAwakeUntilHour);
+              cheapSpanAtNight(runs.first, span);
           // SLOT-LOGICA: the cheapest moment is tomorrow in the daytime
           // (hourly prices, seen in the evening; [CheapRun.nextDay]): the
           // head says "Morgen goedkoop", as the widget does
@@ -1752,10 +1955,17 @@ class _TariffDayState extends State<TariffDayCard> {
           for (final id in r.applianceIds) {
             final a = byId[id];
             if (a == null) continue;
-            final i = a.timerKind == TimerKind.none
+            // Waits for the laundry: not a timer to set, nor to do now.
+            if (id == Appliance.dryer.id &&
+                priceDryerWaits(runs, byId, started, widget.sunPlan, nowUtc)) {
+              continue;
+            }
+            // With the timer not known the rows say a clock time, no
+            // timer setting: neither does the head.
+            final i = a.timerKind == TimerKind.none || timerUnknown(s)
                 ? null
                 : timerInstruction(
-                    PlannedRun(appliance: a, startUtc: r.startUtc), nowUtc);
+                    r.runOf(a), nowUtc);
             if (i == null || !i.beyondTimerRange) {
               allLater = false;
             } else {
@@ -1980,6 +2190,17 @@ class _TariffDayState extends State<TariffDayCard> {
           ? null
           : schedule?.preset?.source;
       if (source != null) details.add(S.bron(source));
+      if (withPanels && oldPrices != null) {
+        if (runs.isEmpty) {
+          details.insert(0, oldPrices);
+        } else {
+          children.add(Padding(
+            padding: const EdgeInsets.only(top: 8),
+            child: Text(oldPrices,
+                key: const ValueKey('uurprijzen_oud'), style: small),
+          ));
+        }
+      }
       // With panels the sun plan stays on top; the day's hourly prices
       // are behind "Meer details": the evening and the night (car,
       // boiler) still come from the grid at those prices.
@@ -2056,8 +2277,12 @@ class TipCard extends StatefulWidget {
   /// r5-b (review 5, §3.1): "Doe ik" on the line instead of the dryer:
   /// the dryer is "Vandaag niet" (the screen marks it).
   final VoidCallback? onLineDry;
+
+  /// "Niet voor mij" was tapped, or taken back.
+  final VoidCallback? onNeverChanged;
   const TipCard(
       {super.key,
+      this.onNeverChanged,
       required this.settings,
       required this.sunny,
       this.lineDryOnly = false,
@@ -2075,7 +2300,8 @@ class TipCard extends StatefulWidget {
             state: st,
             dryerKwh: settings.planContext().runKwh(Appliance.dryer.id),
             onlyLineDry: lineDryOnly,
-            eco4060: hasEco4060(settings)) !=
+            eco4060: hasEco4060(settings),
+            heatPumpDryer: settings.hasHeatPumpDryer) !=
         null;
   }
 
@@ -2130,7 +2356,8 @@ class _TipCardState extends State<TipCard> {
         state: st,
         dryerKwh: _dryerKwh,
         onlyLineDry: widget.lineDryOnly,
-        eco4060: hasEco4060(widget.settings));
+        eco4060: hasEco4060(widget.settings),
+        heatPumpDryer: widget.settings.hasHeatPumpDryer);
     if (tip != null && st.shownDay != today) {
       st = TipState(
           never: st.never, done: st.done, shown: tip.id, shownDay: today);
@@ -2191,8 +2418,31 @@ class _TipCardState extends State<TipCard> {
         done: st.done,
         shown: st.shown,
         shownDay: st.shownDay);
+    final messenger = ScaffoldMessenger.maybeOf(context);
     await _write(next);
-    if (mounted) setState(() => _tip = null);
+    if (!mounted) return;
+    setState(() {
+      _tip = null;
+      _state = next;
+    });
+    widget.onNeverChanged?.call();
+    // The tip is gone for good, so a slip of the finger can go back.
+    announce(context, '${S.weggehaald}. ${S.ongedaanMaken}.', alsoShown: true);
+    messenger?.showSnackBar(SnackBar(
+        persist: keepBar(context),
+        duration: const Duration(seconds: 10),
+        content: Text(S.weggehaald),
+        action: BarAction(
+            label: S.ongedaanMaken,
+            onPressed: () async {
+              await _write(st);
+              if (!mounted) return;
+              setState(() {
+                _tip = tip;
+                _state = st;
+              });
+              widget.onNeverChanged?.call();
+            })));
   }
 
   @override

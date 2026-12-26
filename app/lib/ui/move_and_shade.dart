@@ -17,6 +17,7 @@ import '../data/phone_move.dart';
 import '../devices/smart_plug.dart' show SmartPlugs, smartPlugAvailable;
 import '../data/profiles.dart' show Houses;
 import '../data/settings.dart';
+import '../data/sun_log.dart' show SunLog;
 import '../feedback/system.dart';
 import '../l10n/strings.dart';
 import '../sync/household.dart' show Household;
@@ -338,6 +339,12 @@ class PhoneMoveFields extends StatelessWidget {
               ),
             ],
           ),
+          const SizedBox(height: 8),
+          // The log keeps no older runs one by one: said before, not found
+          // out in the file.
+          Text(S.csvBereik(SunLog.keepDays),
+              key: const ValueKey('runs_csv_bereik'),
+              style: Theme.of(context).textTheme.bodySmall),
         ],
       );
 }
@@ -384,9 +391,11 @@ class ShadeFields extends StatelessWidget {
 
   Widget _menu(BuildContext context, String key, String label, int? value,
           int from, int to, ValueChanged<int?> onSelected) =>
-      DropdownMenu<int>(
-        key: ValueKey(key),
+      sizedMenu(
         width: scaledMenuWidth(context, 200),
+        menu: DropdownMenu<int>(
+        key: ValueKey(key),
+        expandedInsets: EdgeInsets.zero,
         menuHeight: scaledMenuHeight(context),
         label: Text(label),
         initialSelection: value ?? _none,
@@ -399,7 +408,7 @@ class ShadeFields extends StatelessWidget {
         ],
         onSelected: (m) =>
             onSelected(m == null || m == _none ? null : m),
-      );
+      ));
 
   @override
   Widget build(BuildContext context) => Column(
@@ -473,9 +482,11 @@ class EvChargeFields extends StatelessWidget {
           // itself hears only the hour, so the question goes on it too.
           Semantics(
             label: S.autoKlaarVraag,
-            child: DropdownMenu<int>(
-              key: const ValueKey('auto_klaar'),
+            child: sizedMenu(
               width: scaledMenuWidth(context, 150),
+              menu: DropdownMenu<int>(
+              key: const ValueKey('auto_klaar'),
+              expandedInsets: EdgeInsets.zero,
               menuHeight: scaledMenuHeight(context),
               initialSelection: readyHour * 60 + (quarters ? readyMinute : 0),
               trailingIcon: menuArrow(context),
@@ -491,12 +502,12 @@ class EvChargeFields extends StatelessWidget {
                 onReadyHour(m ~/ 60);
                 if (quarters) onReadyMinute!(m % 60);
               },
-            ),
+            )),
           ),
           const SizedBox(height: 24),
           QuestionText(S.autoKwhVraag),
           const SizedBox(height: 4),
-          Text('${S.autoKwhUitleg} ${S.autoTweeAutos}',
+          Text('${S.autoKwhUitleg}${S.zinTussen}${S.autoTweeAutos}',
               style: Theme.of(context).textTheme.bodySmall),
           const SizedBox(height: 8),
           Wrap(

@@ -55,15 +55,15 @@ void main() {
     await pump(t, DateTime(2027, 3, 8));
     expect(find.textContaining('zet de tijdschakelaar op'), findsOneWidget);
     // Summer time starts on Sunday 28 March 2027.
-    expect(find.textContaining('Op 28 mrt. gaat de klok'), findsOneWidget);
+    expect(find.textContaining('Op 28 mrt. wordt de klok'), findsOneWidget);
   });
 
   testWidgets('in June, and where the clocks never change: nothing',
       (t) async {
     await pump(t, DateTime(2027, 6, 8));
     expect(find.textContaining('zet de tijdschakelaar op'), findsOneWidget);
-    expect(find.textContaining('gaat de klok'), findsNothing);
+    expect(find.textContaining('wordt de klok'), findsNothing);
     await pump(t, DateTime(2027, 3, 8), zone: 'Africa/Johannesburg');
-    expect(find.textContaining('gaat de klok'), findsNothing);
+    expect(find.textContaining('wordt de klok'), findsNothing);
   });
 }

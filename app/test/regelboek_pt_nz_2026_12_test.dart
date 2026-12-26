@@ -45,6 +45,31 @@ void main() {
       expect(_band('pt_bi_semanal', DateTime(2028, 2, 2, 0, 15)), Band.peak);
     });
 
+    test('2027 change on Saturday: one dear block from 17:00', () {
+      // 2027-07-03 and 2028-01-08 are Saturdays, 2027-07-04 a Sunday.
+      Band? at(int y, int m, int d, int h) =>
+          _band('pt_bi_semanal', DateTime(y, m, d, h));
+      for (final (h, b) in [
+        (8, Band.offPeak),
+        (10, Band.peak),
+        (15, Band.offPeak),
+        (18, Band.peak),
+        (23, Band.peak),
+      ]) {
+        expect(at(2027, 7, 3, h), b, reason: '2027, $h:00');
+      }
+      for (final (h, b) in [
+        (10, Band.offPeak),
+        (16, Band.offPeak),
+        (17, Band.peak),
+        (23, Band.peak),
+      ]) {
+        expect(at(2028, 1, 8, h), b, reason: '2028, $h:00');
+      }
+      expect(at(2027, 6, 26, 23), Band.offPeak);
+      expect(at(2027, 7, 4, 18), Band.offPeak);
+    });
+
     test('mainland only, on the bill as vazio', () {
       List<String> ids(String town) => [
             for (final p in presetsFor(

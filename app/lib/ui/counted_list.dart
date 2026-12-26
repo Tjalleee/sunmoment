@@ -9,9 +9,11 @@ import '../background/widget_sync.dart' show markWidgetRunDone;
 import '../core/place_clock.dart';
 import '../data/shift_log.dart';
 import '../data/sun_log.dart';
+import '../feedback/error_log.dart';
 import '../l10n/strings.dart';
 import '../sync/sync.dart';
-import 'announce.dart' show announce, keepBarOf;
+import 'announce.dart' show announce, keepBarOf, showSaidBar;
+import 'calm_column.dart';
 import 'theme.dart' show kExpandCurve, kExpandDuration;
 import 'bar_action.dart';
 import 'modal_motion.dart' show FoldInView;
@@ -110,10 +112,12 @@ List<CountedItem> countedShiftRuns(ShiftLog log, DateTime today) {
       kwh: e.kwh,
       remove: () async {
         await log.remove(e.day, e.id);
-        if (isToday) {
+        // A housemate started it too: it stays done on the widget.
+        if (isToday && !log.isStarted(e.day, e.id)) {
           unawaited(markWidgetRunDone(day, e.id, done: false)
               .catchError((Object _) {}));
         }
+        unawaited(syncHousehold(force: true).catchError((Object _) => null));
       },
       restore: () async {
         await log.add(e);
@@ -121,6 +125,7 @@ List<CountedItem> countedShiftRuns(ShiftLog log, DateTime today) {
           unawaited(
               markWidgetRunDone(day, e.id).catchError((Object _) {}));
         }
+        unawaited(syncHousehold(force: true).catchError((Object _) => null));
       },
     ));
   }
@@ -151,9 +156,24 @@ class CountedList extends StatelessWidget {
       required this.onChanged,
       this.keyName = 'telde_mee'});
 
+  /// [change] kept, or said that it was not (a full phone): before, the tap
+  /// seemed to do nothing, and an "Ongedaan maken" that failed lost the run
+  /// without a word.
+  static Future<bool> _kept(
+      ScaffoldMessengerState messenger, Future<void> Function() change) async {
+    try {
+      await change();
+      return true;
+    } catch (e) {
+      await logError('overview.counted', e, typeOnly: true);
+      if (messenger.mounted) showSaidBar(messenger, S.bewarenMislukt);
+      return false;
+    }
+  }
+
   Future<void> _remove(BuildContext context, CountedItem item) async {
     final messenger = ScaffoldMessenger.of(context);
-    await item.remove();
+    if (!await _kept(messenger, item.remove)) return;
     onChanged();
     // Group J (v2): VoiceOver does not read the bar by itself; the removal
     // (and that it can be undone) is said, as elsewhere ([announce]).
@@ -172,8 +192,7 @@ class CountedList extends StatelessWidget {
         action: BarAction(
           label: S.ongedaanMaken,
           onPressed: () async {
-            await item.restore();
-            onChanged();
+            if (await _kept(messenger, item.restore)) onChanged();
           },
         ),
       ));
@@ -188,10 +207,10 @@ class CountedList extends StatelessWidget {
     // phone asks for no animations.
     final still = MediaQuery.maybeDisableAnimationsOf(context) ?? false;
     // (No AnimatedSize with less motion: one with a zero duration asserts.)
-    return _sized(still,
-      items.isEmpty
-          ? const SizedBox(width: double.infinity)
-          : Padding(
+    // The fold itself is not inside a second motion: what stands under the
+    // list follows it at once ([CalmColumn]).
+    return CalmColumn(children: [
+      if (items.isNotEmpty) Padding(
       padding: const EdgeInsets.only(bottom: 12),
       child: FoldInView(
               builder: (opened) => ExpansionTile(
@@ -228,8 +247,12 @@ class CountedList extends StatelessWidget {
                 Semantics(
                   // Owner items 17 Nov: a button is its own node.
                   container: true,
-                  label: '${S.applianceName(item.applianceId)}, '
-                      '${S.datumMetDag(item.day)}: ${S.weghalen}',
+                  label: S.veld(
+                      S.joinNames([
+                        S.applianceName(item.applianceId),
+                        S.datumMetDag(item.day),
+                      ]),
+                      S.weghalen),
                   button: true,
                   // Cycle 2, round 6: the tap action, as the button's.
                   onTap: () => _remove(context, item),
@@ -251,7 +274,7 @@ class CountedList extends StatelessWidget {
         ],
       )),
     ),
-    );
+    ]);
   }
 }
 

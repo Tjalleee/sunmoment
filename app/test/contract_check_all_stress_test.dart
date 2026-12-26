@@ -39,7 +39,9 @@ Settings _home({bool panels = true, bool hourly = true}) => Settings(
               kind: ContractKind.single, price: 0.27, currency: 'EUR'),
       dynamicContract: hourly,
       allInFormula: hourly ? _f : null,
-    );
+    )..ownTariff = hourly
+        ? null
+        : const OwnTariff(price: 0.27, export: 0.08, currency: 'EUR');
 
 Widget _app(Widget home, AppLanguage l, double scale) => MaterialApp(
       localizationsDelegates: GlobalMaterialLocalizations.delegates,

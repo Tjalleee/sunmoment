@@ -13,6 +13,7 @@ import '../../config.dart' show yieldMarginEnabled;
 import '../../core/place_clock.dart';
 import '../../background/widget_sync.dart';
 import '../../core/habits.dart';
+import '../../core/month_sums.dart' show MonthHistory;
 import '../../core/season_normal.dart' show MonthSun, monthSunText;
 import '../../core/sun_week.dart';
 import '../../core/week_ahead.dart';
@@ -27,6 +28,7 @@ import '../faq_screen.dart';
 import '../icon_scale.dart';
 import '../savings_screen.dart';
 import '../setup_fields.dart';
+import '../../data/countries.dart' show Country;
 import '../theme.dart';
 import '../../sync/household.dart';
 import '../month_share.dart';
@@ -338,6 +340,23 @@ class TariffInvite extends StatelessWidget {
   }
 }
 
+/// "2027: 184× op eigen zon · ± 160 kWh" on December's card, or null: for
+/// another month, with housemates' runs (the year is kept per phone), when
+/// December is all there was, or when runs of that year were lost.
+String? yearLineFor(SunMonth month, MonthHistory history) {
+  if (month.month != 12 || month.together) return null;
+  final first = history.months.lastOrNull;
+  if (first == null) return null;
+  if (first.year == month.year && (first.month == 12 || !history.complete)) {
+    return null;
+  }
+  if (first.year > month.year) return null;
+  final sum = history.yearSum(month.year);
+  if (sum.runs <= month.runs) return null;
+  return S.veld('${month.year}',
+      '${S.totaalBeurten(sum.runs)} · ${S.approxKwh(kwhText(sum.kwh))}');
+}
+
 /// "Oktober op eigen zon": last month, in the first days of a month
 /// (research of 28 October 2026, §3.1). No comparison; money only where
 /// the app knows the gap ([Settings.savings], as on the week card), closed
@@ -357,8 +376,12 @@ class MonthCard extends StatelessWidget {
   /// against an ordinary month (core/season_normal.dart); null for no
   /// line. It compares the weather, never the household's runs.
   final MonthSun? weather;
+
+  /// The whole year, on December's card ([yearLineFor]); null for no line.
+  final String? year;
   const MonthCard(
       {super.key,
+      this.year,
       required this.month,
       required this.onClose,
       this.savings,
@@ -479,6 +502,12 @@ class MonthCard extends StatelessWidget {
                         ].join(' · '),
                         style:
                             theme.textTheme.bodySmall?.copyWith(color: muted)),
+                  ],
+                  if (year case final y?) ...[
+                    const SizedBox(height: 8),
+                    Text(y,
+                        key: const ValueKey('maand_jaar'),
+                        style: theme.textTheme.bodyMedium),
                   ],
                   if (weather case final w?) ...[
                     const SizedBox(height: 8),
@@ -769,20 +798,30 @@ Future<bool> _enterYesterdayYield(BuildContext context, Settings s) async {
     return false;
   }
   if (!context.mounted) return false;
-  final kwh = await showDialog<double>(
+  final entry = await showDialog<_YieldEntry>(
     context: context,
     animationStyle: stillDialogStyle(context),
     builder: (context) => _YieldDialog(
-        initial: before.actual[isoDay(yesterday)],
-        ratedKw: s.toPvSystem().ratedAcKw),
+        yesterday: yesterday,
+        log: before,
+        ratedKw: s.toPvSystem().ratedAcKw,
+        lowIsNormal: s.yieldThrottled),
   );
-  if (kwh == null) return false;
+  if (entry == null) return false;
+  final kwh = entry.kwh;
+  final enteredDay = entry.day;
   final now = placeNow();
   // Read again and stored under one lock (the morning task may write
   // the expected kWh at the same time).
   final YieldLog log;
   try {
-    log = await YieldLog.change((log) => log.actual[isoDay(yesterday)] = kwh);
+    log = await YieldLog.change((log) {
+      if (kwh == null) {
+        log.actual.remove(isoDay(enteredDay));
+      } else {
+        log.actual[isoDay(enteredDay)] = kwh;
+      }
+    });
   } catch (e) {
     await logError('yield.change', e, typeOnly: true);
     if (context.mounted) _notSaved(context, messenger);
@@ -791,7 +830,8 @@ Future<bool> _enterYesterdayYield(BuildContext context, Settings s) async {
   // The forecast learns from it (data/yield_log.dart).
   final today = DateTime(now.year, now.month, now.day);
   final calibrationBefore = s.computedCalibration();
-  if (updateYieldFactor(s, log, today)) {
+  if (entry.snow) s.markSnow(enteredDay);
+  if (updateYieldFactor(s, log, today) || entry.snow) {
     try {
       await s.save();
     } catch (e) {
@@ -809,11 +849,14 @@ Future<bool> _enterYesterdayYield(BuildContext context, Settings s) async {
   // does ([Settings.activeYieldFactor]); nor a day without an
   // expectation, a dark day or an outlier.
   final enteredAge = DateTime.utc(today.year, today.month, today.day)
-      .difference(DateTime.utc(yesterday.year, yesterday.month, yesterday.day))
+      .difference(
+          DateTime.utc(enteredDay.year, enteredDay.month, enteredDay.day))
       .inDays;
   final counts =
-      s.offGrid == null && usableDays.any((d) => d.age == enteredAge);
-  if (s.activeYieldFactor != null) {
+      !s.yieldThrottled && usableDays.any((d) => d.age == enteredAge);
+  if (kwh == null) {
+    said = S.weggehaald;
+  } else if (s.activeYieldFactor != null) {
     // Only "it adjusts" when the forecast really changed.
     said = s.computedCalibration() != calibrationBefore
         ? S.opbrengstLeert
@@ -826,14 +869,18 @@ Future<bool> _enterYesterdayYield(BuildContext context, Settings s) async {
   }
   // u2a11y: said on iOS too (VoiceOver skips a SnackBar).
   if (context.mounted) announce(context, said, alsoShown: true);
-  messenger?.showSnackBar(SnackBar(content: Text(said)));
+  messenger?.showSnackBar(SnackBar(
+            duration: barTime(said),
+            content: Text(said)));
   return true;
 }
 
 /// An entered yield or an answer that could not be saved: said and shown.
 void _notSaved(BuildContext context, ScaffoldMessengerState? messenger) {
   announce(context, S.nietBewaard, alsoShown: true);
-  messenger?.showSnackBar(SnackBar(content: Text(S.nietBewaard)));
+  messenger?.showSnackBar(SnackBar(
+            duration: barTime(S.nietBewaard),
+            content: Text(S.nietBewaard)));
 }
 
 /// FLAGS agent (backlog V1): yesterday's expectation next to what it
@@ -879,6 +926,26 @@ String? learnedLine(Settings s, int days) {
   }
   return f < 0.97 || f > 1.03 ? null : S.leerFactorGoed(days);
 }
+
+/// What the answers to "Klopte gisteren?" changed in the forecast, as
+/// [learnedLine] says it for the entered days. Null when those count
+/// instead, or when the answers leave the forecast as good as it was.
+String? answerLine(Settings s) {
+  if (s.activeYieldFactor != null) return null;
+  final applied = s.computedCalibration() / s.yearlyFactor();
+  if (applied >= 0.97 && applied <= 1.03) return null;
+  return S.antwoordFactor(((applied - 1).abs() * 100).round(), S.kloptGisteren,
+      lager: applied < 1);
+}
+
+/// From this share down the answers together say "too sunny" often enough
+/// (three times more than the other way) to point at the panels.
+const kAnswersLowShare = 0.87;
+
+/// Whether the answers say again and again that the panels give less.
+bool answersSayLow(Settings s) =>
+    s.activeYieldFactor == null &&
+    s.computedCalibration() / s.yearlyFactor() <= kAnswersLowShare;
 
 /// c5pkg3 (concurrentie p4, step 3): "Op 4 van de 5 dagen gaven je
 /// panelen hooguit 15% meer of minder dan verwacht. …", only from the
@@ -934,10 +1001,21 @@ class YesterdayCard extends StatefulWidget {
   /// watchdog.
   static Future<bool> due({required bool firstWeek, Settings? settings}) async {
     final log = await YieldLog.load();
-    if (recentYieldEntered(log, _YesterdayCardState._key(0))) return true;
+    if (recentYieldEntered(log, _YesterdayCardState._key(0)) &&
+        !(settings != null && _needsMore(log, settings))) {
+      return true;
+    }
     return await _askDue(log, firstWeek: firstWeek, settings: settings) ||
         log.actual.isNotEmpty;
   }
+
+  /// Yields were entered, but too few to teach the forecast anything, and
+  /// none for yesterday: the question stays. One entered day kept it away
+  /// for [watchdogDays] days, in which the app learned nothing at all.
+  static bool _needsMore(YieldLog log, Settings s) =>
+      s.activeYieldFactor == null &&
+      !s.yieldThrottled &&
+      !log.actual.containsKey(_YesterdayCardState._key(-1));
 
   static Future<bool> _askDue(YieldLog log,
       {required bool firstWeek, Settings? settings}) async {
@@ -951,11 +1029,12 @@ class YesterdayCard extends StatefulWidget {
     // R3-D (review 6, §3.15): without the question (answered today, or
     // no plan for yesterday) only the entry line is left: once a month,
     // and not after "Niet voor mij".
-    // Off grid the inverter throttles once the battery is full: an answer
-    // about such a day would teach the forecast wrong (as
+    // Off grid the inverter throttles once the battery is full, and at a
+    // low feed-in limit ([Settings.yieldThrottled]): an answer about such
+    // a day would teach the forecast wrong (as
     // [Settings.activeYieldFactor]), so no question.
     final question = settings != null &&
-        settings.offGrid == null &&
+        !settings.yieldThrottled &&
         settings.calibrationAnsweredDay != _YesterdayCardState._key(0) &&
         log.expected.containsKey(_YesterdayCardState._key(-1));
     if (settings != null && !question) {
@@ -1048,7 +1127,7 @@ class _YesterdayCardState extends State<YesterdayCard> {
   Future<(YieldLog, bool)> _load() async {
     final log = await YieldLog.load();
     // Yields entered lately: the watchdog, which the user asked for.
-    if (recentYieldEntered(log, _key(0))) return (log, true);
+    if (_showsWatchdog(log)) return (log, true);
     try {
       final prefs = SharedPreferencesAsync();
       final last = await prefs.getString(_shownKey);
@@ -1065,6 +1144,12 @@ class _YesterdayCardState extends State<YesterdayCard> {
       return (log, false);
     }
   }
+
+  /// Entered yields lead the card: in Settings always, on Today once they
+  /// teach the forecast ([YesterdayCard._needsMore]).
+  bool _showsWatchdog(YieldLog log) =>
+      recentYieldEntered(log, _key(0)) &&
+      (widget.alwaysEntry || !YesterdayCard._needsMore(log, widget.settings));
 
   static String _key(int dayOffset) {
     final now = placeNow();
@@ -1241,10 +1326,12 @@ class _YesterdayCardState extends State<YesterdayCard> {
             ..._expectedLine(context),
             const SizedBox(height: 12),
             _answers(context),
+            ..._answerEffect(context),
             const SizedBox(height: 4),
             // R3-D (review 6, §3.15): the precise way at most once a
-            // month; else only the three answers.
-            if (_link)
+            // month; else only the three answers. Whoever entered a yield
+            // before has the inverter's app: always.
+            if (_link || (_log?.actual.isNotEmpty ?? false))
               TextButton(
                 style: TextButton.styleFrom(
                     padding: EdgeInsets.zero,
@@ -1259,6 +1346,31 @@ class _YesterdayCardState extends State<YesterdayCard> {
       ),
     );
   }
+
+  /// What the answers changed so far ([answerLine]), and once they keep
+  /// saying "too sunny", the help page about panels that yield too little.
+  List<Widget> _answerEffect(BuildContext context) {
+    final line = answerLine(widget.settings);
+    if (line == null) return const [];
+    return [
+      const SizedBox(height: 8),
+      Text(line,
+          key: const ValueKey('antwoord_factor'),
+          style: Theme.of(context).textTheme.bodySmall),
+      if (answersSayLow(widget.settings)) _lowYieldHelp(context),
+    ];
+  }
+
+  Widget _lowYieldHelp(BuildContext context) => Align(
+        alignment: AlignmentDirectional.centerStart,
+        child: TextButton.icon(
+          key: const ValueKey('waakhond_hulp'),
+          style: startEdgeLink(),
+          icon: const AppIcon(Icons.help_outline),
+          label: Text(faqLowYieldQuestion()),
+          onPressed: () => openLowYieldHelp(context, widget.settings.country),
+        ),
+      );
 
   /// FLAGS agent (backlog V1): the line about yesterday where the card
   /// has [YesterdayCard.compare]; nothing elsewhere.
@@ -1314,7 +1426,7 @@ class _YesterdayCardState extends State<YesterdayCard> {
     // Yields entered long ago only: the question again when due, else
     // the watchdog ([recentYieldEntered]).
     final old = log.actual.isNotEmpty;
-    if (!recentYieldEntered(log, _key(0))) {
+    if (!_showsWatchdog(log)) {
       // r5-b (review 5, §5.4): not in the first week, and not about a day
       // the app expected little from (below [yesterdayMinKwh]: nothing
       // to check there).
@@ -1326,11 +1438,14 @@ class _YesterdayCardState extends State<YesterdayCard> {
       // Answered today: nothing more to ask, only the quiet way in to
       // yesterday's kWh. No plan for yesterday: the same.
       if (ask &&
-          widget.settings.offGrid == null &&
+          !widget.settings.yieldThrottled &&
           widget.settings.calibrationAnsweredDay != _key(0) &&
           log.expected.containsKey(_key(-1))) {
         if (_link) _linkSeen();
-        return _question(context);
+        // 12 below, as every card of Today: the trial's card touched it.
+        return Padding(
+            padding: EdgeInsets.only(bottom: widget.alwaysEntry ? 0 : 12),
+            child: _question(context));
       }
       if (old) return _watchdog(context, log);
       // Not every day (review 4, nr. 18): weekly, or after a run.
@@ -1342,7 +1457,10 @@ class _YesterdayCardState extends State<YesterdayCard> {
       _linkSeen();
       // c5pkg3 (concurrentie p4, step 2a): in Settings the line about
       // yesterday sits right above the way to enter its kWh.
-      final compare = _compareLine(context);
+      final compare = [
+        ..._compareLine(context),
+        if (widget.alwaysEntry) ..._answerEffect(context),
+      ];
       return Card(
         key: const ValueKey('opbrengst_regel'),
         clipBehavior: Clip.antiAlias,
@@ -1479,6 +1597,11 @@ class _YesterdayCardState extends State<YesterdayCard> {
             if (learned != null) ...[
               const SizedBox(height: 4),
               Text(learned, style: Theme.of(context).textTheme.bodySmall),
+            ] else if (answerLine(widget.settings) case final line?) ...[
+              const SizedBox(height: 4),
+              Text(line,
+                  key: const ValueKey('antwoord_factor'),
+                  style: Theme.of(context).textTheme.bodySmall),
             ],
             if (margin != null) ...[
               const SizedBox(height: 4),
@@ -1499,20 +1622,7 @@ class _YesterdayCardState extends State<YesterdayCard> {
             // Panels that lag: what to look at, in the help pages.
             if (status.state == WatchdogState.slightlyLow ||
                 status.state == WatchdogState.check)
-              Align(
-                alignment: AlignmentDirectional.centerStart,
-                child: TextButton.icon(
-                  key: const ValueKey('waakhond_hulp'),
-                  style: startEdgeLink(),
-                  icon: const AppIcon(Icons.help_outline),
-                  label: Text(faqLowYieldQuestion()),
-                  onPressed: () => Navigator.of(context).push<void>(
-                      MaterialPageRoute(
-                          builder: (_) => FaqScreen(
-                              country: widget.settings.country,
-                              query: faqLowYieldQuestion()))),
-                ),
-              ),
+              _lowYieldHelp(context),
             const SizedBox(height: 8),
             Align(
               alignment: AlignmentDirectional.centerEnd,
@@ -1527,6 +1637,12 @@ class _YesterdayCardState extends State<YesterdayCard> {
     );
   }
 }
+
+/// The help page "Mijn panelen leveren te weinig".
+void openLowYieldHelp(BuildContext context, Country country) =>
+    Navigator.of(context).push<void>(MaterialPageRoute(
+        builder: (_) =>
+            FaqScreen(country: country, query: faqLowYieldQuestion())));
 
 /// Invites the user once to put the widget on the home screen, using the
 /// launcher's own dialog. Hidden when already placed, unsupported or
@@ -1700,29 +1816,65 @@ class _PinWidgetCardState extends State<PinWidgetCard> {
   }
 }
 
+/// How many days back a yield can be entered, corrected or taken out.
+const kYieldBackDays = 7;
+
+/// What the yield dialog gives back: the [day], its [kwh] (null: taken
+/// out), and whether the panels lay under [snow] that day.
+typedef _YieldEntry = ({DateTime day, double? kwh, bool snow});
+
 /// "Voer opbrengst in": the day's kWh. Its own state, so the text
 /// field's controller is disposed once the dialog has gone.
 class _YieldDialog extends StatefulWidget {
-  /// The kWh already kept for that day, shown in the field.
-  final double? initial;
+  /// The day it opens with; the days before it are a tap away.
+  final DateTime yesterday;
+
+  /// The kWh kept per day, and what the app expected.
+  final YieldLog log;
 
   /// The roof's kW: a day gives at most ten times that.
   final double ratedKw;
-  const _YieldDialog({this.initial, required this.ratedKw});
+
+  /// A low day says nothing here ([Settings.yieldThrottled]).
+  final bool lowIsNormal;
+  const _YieldDialog(
+      {required this.yesterday,
+      required this.log,
+      required this.ratedKw,
+      required this.lowIsNormal});
 
   @override
   State<_YieldDialog> createState() => _YieldDialogState();
 }
 
 class _YieldDialogState extends State<_YieldDialog> {
-  late final controller = TextEditingController(
-      text: widget.initial == null
-          ? ''
-          : S
-              .decimalShort(widget.initial!,
-                  digits: (widget.initial! * 10) % 1 == 0 ? 1 : 2)
-              .replaceAll('\u066b', ','));
+  /// Days before [_YieldDialog.yesterday].
+  int back = 0;
+
+  DateTime _day(int back) => DateTime(widget.yesterday.year,
+      widget.yesterday.month, widget.yesterday.day - back);
+  DateTime get day => _day(back);
+  double? get kept => widget.log.actual[isoDay(day)];
+
+  /// What the app expected that day, when that is enough to compare with.
+  double? get expected {
+    final x = widget.log.shown[isoDay(day)] ?? widget.log.expected[isoDay(day)];
+    return x != null && x >= minComparableDayKwh(widget.ratedKw) ? x : null;
+  }
+
+  late final controller = TextEditingController(text: _written(kept));
   String? error;
+
+  /// The number is far from what was expected: asked once.
+  String? doubt;
+  bool doubtLow = false;
+  bool typed = false;
+
+  static String _written(double? kwh) => kwh == null
+      ? ''
+      : S
+          .decimalShort(kwh, digits: (kwh * 10) % 1 == 0 ? 1 : 2)
+          .replaceAll('\u066b', ',');
 
   @override
   void dispose() {
@@ -1730,10 +1882,20 @@ class _YieldDialogState extends State<_YieldDialog> {
     super.dispose();
   }
 
+  void _go(int to) {
+    setState(() {
+      back = to;
+      error = doubt = null;
+      // A number already typed goes along to the day it is for.
+      if (!typed) controller.text = _written(kept);
+    });
+    announce(context, S.datumMetDag(day));
+  }
+
   @override
   Widget build(BuildContext context) {
     // Not a number (or not a day's yield): say so and stay open.
-    void save() {
+    void save({bool snow = false}) {
       final v = parseDayKwh(controller.text, max: double.infinity);
       // A number, but more than the panels can give in a day (often Wh
       // typed as kWh): say that, not "Vul een getal in".
@@ -1742,25 +1904,64 @@ class _YieldDialogState extends State<_YieldDialog> {
           (v > YieldLog.maxDayKwh || v > widget.ratedKw * 10);
       if (v == null || tooHigh) {
         final e = tooHigh ? S.opbrengstTeHoog : S.opbrengstFout;
-        setState(() => error = e);
+        setState(() {
+          error = e;
+          doubt = null;
+        });
         // Heard on both platforms: the error sits only under the field.
         announce(context, e);
         return;
       }
-      Navigator.pop(context, v);
+      final x = expected;
+      final low = x != null && v < x;
+      if (doubt == null &&
+          x != null &&
+          unlikelyYield(v, x) &&
+          !(low && widget.lowIsNormal)) {
+        final q = S.opbrengstKlopt(S.approxKwh(kwhText(x)), S.opslaan);
+        setState(() {
+          doubt = q;
+          doubtLow = low;
+        });
+        announce(context, q);
+        return;
+      }
+      Navigator.pop<_YieldEntry>(context, (day: day, kwh: v, snow: snow));
     }
+
+    Widget step(int to, IconData icon) => IconButton(
+          key: ValueKey(to > back ? 'opbrengst_eerder' : 'opbrengst_later'),
+          icon: AppIcon(icon),
+          tooltip: to < 0 || to >= kYieldBackDays
+              ? null
+              : S.datumMetDag(_day(to)),
+          onPressed: to < 0 || to >= kYieldBackDays ? null : () => _go(to),
+        );
 
     return AlertDialog(
       // Scrolls above the keyboard, also with large fonts.
       scrollable: true,
-      title: WholeWords(child: Text(S.voerOpbrengstIn)),
+      title: WholeWords(
+          child: Text(back == 0 ? S.voerOpbrengstIn : S.opbrengstTitelDag)),
       // The question as text, not as the field's label: a label is one
       // line and was cut off.
       content: Column(
         mainAxisSize: MainAxisSize.min,
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          Text(S.opbrengstVraag),
+          // The day, with the days before it: a wrong number of last week
+          // can be put right, and a few days entered at once.
+          Row(children: [
+            step(back + 1, Icons.chevron_left),
+            Expanded(
+                child: Text(S.datumMetDag(day),
+                    key: const ValueKey('opbrengst_dag'),
+                    textAlign: TextAlign.center,
+                    style: Theme.of(context).textTheme.titleSmall)),
+            step(back - 1, Icons.chevron_right),
+          ]),
+          const SizedBox(height: 8),
+          Text(back == 0 ? S.opbrengstVraag : S.opbrengstVraagDag),
           const SizedBox(height: 12),
           TextField(
             textInputAction: TextInputAction.done,
@@ -1773,17 +1974,39 @@ class _YieldDialogState extends State<_YieldDialog> {
                 const TextInputType.numberWithOptions(decimal: true),
             inputFormatters: const [latinDigitsFormatter],
             onChanged: (_) {
-              if (error != null) setState(() => error = null);
+              typed = true;
+              if (error != null || doubt != null) {
+                setState(() => error = doubt = null);
+              }
             },
             onSubmitted: (_) => save(),
             decoration: InputDecoration(
-                labelText: S.opbrengstVeld,
+                labelText: back == 0 ? S.opbrengstVeld : S.datumMetDag(day),
                 suffixText: 'kWh',
                 errorText: error),
           ),
+          if (doubt case final q?) ...[
+            const SizedBox(height: 12),
+            Text(q, key: const ValueKey('opbrengst_klopt')),
+            // Snow explains a day like this: kept, but not learned from.
+            if (doubtLow && !widget.lowIsNormal)
+              TextButton.icon(
+                key: const ValueKey('opbrengst_sneeuw'),
+                style: startEdgeLink(),
+                icon: const AppIcon(Icons.ac_unit),
+                label: Text(S.sneeuwKeuze),
+                onPressed: () => save(snow: true),
+              ),
+          ],
         ],
       ),
       actions: [
+        if (kept != null)
+          TextButton(
+              key: const ValueKey('opbrengst_wissen'),
+              onPressed: () => Navigator.pop<_YieldEntry>(
+                  context, (day: day, kwh: null, snow: false)),
+              child: Text(S.tariefWissen)),
         TextButton(
             onPressed: () => Navigator.pop(context),
             child: Text(S.annuleren)),

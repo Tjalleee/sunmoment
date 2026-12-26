@@ -28,10 +28,10 @@
         "name": "ILR, \"A new network use tariff\" (leaflet, October 2024)",
         "url": "https://gouvernement.lu/dam-assets/documents/actualites/2024/10/17-ilr-structure-tarifaire/ilr-structuretarifaireequitable-a4-en.pdf",
         "doc": "internal notes",
-        "checked": "2026-12-24"
+        "checked": "2026-12-25"
       },
       "review_by": "2027-11-01",
-      "note": "\"It is the network use tariff that will change on 1 January 2025.\" \"Reference power levels will be allocated to all consumers on the basis of their consumption history. It will be perfectly normal for the power level assigned to be exceeded on a regular basis. The additional volume will then simply be billed at a higher rate.\" \"For the time being, this change will have little impact on the vast majority of consumers.\" Shown as a weetje; no advice in the plan. The leaflet was read again on 24 December 2026: unchanged."
+      "note": "\"It is the network use tariff that will change on 1 January 2025.\" \"Reference power levels will be allocated to all consumers on the basis of their consumption history. It will be perfectly normal for the power level assigned to be exceeded on a regular basis. The additional volume will then simply be billed at a higher rate.\" \"For the time being, this change will have little impact on the vast majority of consumers.\" Shown as a weetje; no advice in the plan. The leaflet was read again on 24 December 2026: unchanged. Tariffs of the network operator Creos from 1 January 2027 (https://www.creos-net.lu/fileadmin/dokumente/downloads/fr_tarif_electricite_2027.pdf, read on 25 December 2026): the same form at low voltage, with a surcharge per kWh above the reference power and no price by time of day."
     },
     {
       "id": "capacity-at",
@@ -44,10 +44,10 @@
         "name": "E-Control, Presseunterlage SNE-G-V, 12 October 2026",
         "url": "https://www.e-control.at/documents/d/guest/2026-10-12-presseunterlage_sne-g-v-pdf",
         "doc": "internal notes",
-        "checked": "2026-12-03"
+        "checked": "2026-12-25"
       },
       "review_by": "2027-06-01",
-      "note": "\"Der Leistungspreis orientiert sich dabei am höchsten 15-Minuten-Leistungswert eines Monats.\" For households \"kann die Einführung des Leistungspreises pro Netzbereich entschieden werden, und zwar innerhalb einer Zeitspanne vom 1. Jänner 2027 bis spätestens 1. Juli 2028. Ab spätestens diesem Zeitpunkt gilt dann der Leistungspreis für alle.\" Product decision 6 of 13 November 2026: a weetje now; the advice \"not at the same time\" only from 1 July 2028 for everyone (then set advice true, with a text that does not name Flanders) or when the user says it holds. Which grid area starts when: not found. a25fix7 (rules-3, 22 November 2026): valid_from is 1 July 2028, the day E-Control names for everyone (decision D4: only what a source confirms as in force); the start per grid area from 1 January 2027 stays in the weetje. Cluster kappa (29 November 2026, A-22): advice true, so from 1 July 2028 the plan says \"one after another\" with the general monthly-peak sentence (S.piekNotitie), which names no region; the Flemish sentence is for Flanders only."
+      "note": "\"Der Leistungspreis orientiert sich dabei am höchsten 15-Minuten-Leistungswert eines Monats.\" For households \"kann die Einführung des Leistungspreises pro Netzbereich entschieden werden, und zwar innerhalb einer Zeitspanne vom 1. Jänner 2027 bis spätestens 1. Juli 2028. Ab spätestens diesem Zeitpunkt gilt dann der Leistungspreis für alle.\" Product decision 6 of 13 November 2026: a weetje now; the advice \"not at the same time\" only from 1 July 2028 for everyone (then set advice true, with a text that does not name Flanders) or when the user says it holds. Which grid area starts when: article 5(2) of the Systemnutzungsentgelte-Tarife-Verordnung 2027 (BGBl. II Nr. 381/2026, https://www.ris.bka.gv.at/Dokumente/BgblAuth/BGBLA_2026_II_381/BGBLA_2026_II_381.pdf, read on 25 December 2026) has a price per kW for all of network level 7 in Kärnten and Klagenfurt from 1 July 2027 and in Salzburg from 1 October 2027; the other areas have none before the general day. a25fix7 (rules-3, 22 November 2026): valid_from is 1 July 2028, the day E-Control names for everyone (decision D4: only what a source confirms as in force); the start per grid area from 1 January 2027 stays in the weetje. Cluster kappa (29 November 2026, A-22): advice true, so from 1 July 2028 the plan says \"one after another\" with the general monthly-peak sentence (S.piekNotitie), which names no region; the Flemish sentence is for Flanders only."
     },
     {
       "id": "capacity-li",

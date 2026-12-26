@@ -20,13 +20,18 @@ import 'widget_pin_row.dart';
 import '../choice_mark.dart';
 
 class LanguageGroup extends StatelessWidget {
-  const LanguageGroup({super.key, required this.s, required this.edit});
+  const LanguageGroup(
+      {super.key, required this.s, required this.edit, this.openFull});
 
   /// The settings shown and changed.
   final Settings s;
 
   /// Applies a change on the screen and saves it.
   final SettingsEdit edit;
+
+  /// Group BR: while the full version is closed, the way to it for the
+  /// widget's row; null when it is open.
+  final VoidCallback? openFull;
 
   /// Language and look. The translate icon makes it findable in a language
   /// you cannot read.
@@ -92,7 +97,7 @@ class LanguageGroup extends StatelessWidget {
           ),
         ],
         // P047-2: the home-screen widget, also after its card is gone.
-        const WidgetPinRow(),
+        WidgetPinRow(openFull: openFull),
       ],
     );
 }

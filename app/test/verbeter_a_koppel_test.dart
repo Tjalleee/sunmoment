@@ -539,7 +539,7 @@ void main() {
       expect(find.textContaining(S.koppelNietBereikbaar), findsOneWidget);
       await _tap(t, 'gekoppeld_192.168.1.20');
       await t.pumpAndSettle();
-      expect(find.text(S.koppelStapShelly), findsOneWidget);
+      expect(find.textContaining(S.koppelStapShelly), findsOneWidget);
       expect(t.widget<TextField>(find.byKey(const ValueKey('koppel_ip'))).controller!.text,
           '192.168.1.20');
     });

@@ -47,11 +47,13 @@ import '../feedback/error_log.dart';
 import 'announce.dart';
 import 'app_icon.dart';
 import 'example_day_screen.dart';
+import 'faq_screen.dart' show PanelsUnknownLink;
 import 'balcony_trial.dart' show balconyDirectionsFor;
 import 'section_heading.dart';
+import 'calm_column.dart';
 import 'choice_mark.dart';
 import 'modal_motion.dart';
-import 'paywall.dart' show freeAfterTrialLine;
+import 'paywall.dart' show freeAfterTrialLine, sunStaysFree;
 import 'safe_start_card.dart' show settingsPath;
 import 'bar_action.dart';
 import 'whole_words.dart';
@@ -112,8 +114,8 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
       ];
 
   /// Kernflow B3: the place and the panel count on one screen.
-  Widget _stepPlaceAndRoof() => Column(
-        crossAxisAlignment: CrossAxisAlignment.start,
+  Widget _stepPlaceAndRoof() => CalmColumn(
+        stretch: false,
         children: [
           _stepPlace(),
           // Spacing standard (21 Nov 2026): the roof/balcony chips belong
@@ -125,18 +127,16 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
 
   /// v1first: without panels the town, and under it, once picked, how
   /// the power is paid (the presets depend on the town).
-  Widget _stepPlaceAndContract() => Column(
-        crossAxisAlignment: CrossAxisAlignment.stretch,
+  Widget _stepPlaceAndContract() => CalmColumn(
         children: [
           _stepPlace(),
-          if (_place != null) ...[
-            const SizedBox(height: 24),
-            KeyedSubtree(
+          if (_place != null)
+            Padding(
                 key: _contractKey,
+                padding: const EdgeInsets.only(top: 24),
                 child: KeyedSubtree(
                     key: const ValueKey('start_contract_onder_plaats'),
                     child: _stepContract())),
-          ],
         ],
       );
   int get _stepCount => _pages.length;
@@ -234,9 +234,9 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
     }
   }
 
-  /// The answers so far as settings for a home without panels at [p]:
-  /// what [_freeForGood] and [_cheapHoursFreeLine] look at.
-  Settings _noPanelsProbe(Place p) {
+  /// The answers so far as settings at [p]: what [_freeForGood],
+  /// [_cheapHoursFreeLine] and [_sunFree] look at.
+  Settings _trialProbe(Place p) {
     final probe = Settings(
         country: _country,
         placeName: p.name,
@@ -245,7 +245,11 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
         placeCc: p.cc,
         placeRegion: p.region,
         placeArea: p.area,
-        hasPanels: false,
+        hasPanels: _panelAnswer == PanelAnswer.yes,
+        legacyNetting: _legacyNetting && _panelAnswer == PanelAnswer.yes,
+        offGrid: _panelAnswer == PanelAnswer.offGrid
+            ? _offGrid ?? const OffGrid()
+            : null,
         contract: _contract);
     probe.dynamicContract = _contract?.kind == ContractKind.dynamic &&
         offersDynamicPrices(probe);
@@ -259,8 +263,17 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
   bool get _freeForGood {
     final p = _place;
     if (_panelAnswer != PanelAnswer.no || p == null) return false;
-    final probe = _noPanelsProbe(p);
+    final probe = _trialProbe(p);
     return Access.nothingToLockFor(probe);
+  }
+
+  /// Today's sunniest moment stays free after the trial, as the purchase
+  /// card says it ([sunStaysFree]): not under an old netting scheme, nor
+  /// where the plan follows the price alone.
+  bool get _sunFree {
+    if (_panelAnswer == PanelAnswer.no) return false;
+    final p = _place;
+    return p == null || sunStaysFree(_trialProbe(p));
   }
 
   /// Fixer 8 (review 22): no panels, but fixed cheap hours or hourly
@@ -273,9 +286,8 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
   /// as the purchase card says it ([freeAfterTrialLine]).
   String? get _cheapHoursFreeLine {
     final p = _place;
-    if (_panelAnswer != PanelAnswer.no || p == null) return null;
-    final probe = _noPanelsProbe(p);
-    return freeAfterTrialLine(probe);
+    if (_sunFree || p == null) return null;
+    return freeAfterTrialLine(_trialProbe(p));
   }
 
   /// The trial's one line without panels, with what stays free after it
@@ -418,6 +430,7 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
 
   @override
   void dispose() {
+    _contractWait?.cancel();
     _stepScroll.dispose();
     _moreBelow.dispose();
     _shopEvents?.cancel();
@@ -497,7 +510,9 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
       // P008-7: the start does not ask the set's own watts: the
       // country's limit, until Settings says otherwise.
       plugInWatts: null,
-      legacyNetting: _panelAnswer == PanelAnswer.yes && _legacyNetting,
+      legacyNetting: _panelAnswer == PanelAnswer.yes &&
+          !plugInOnly &&
+          _legacyNetting,
       // The own tariff and the yearly use are not asked in the start:
       // Today or Settings asks for them (their defaults until then).
       offGrid: _panelAnswer == PanelAnswer.offGrid ? _offGrid : null,
@@ -738,7 +753,9 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
         ? null
         : usesAppleTrial
             ? S.proefStartIosLater(Access.trialDays)
-            : taken.hasPanels
+            // The sunniest moment only where it stays free: also off-grid,
+            // not where the plan follows the price alone.
+            : sunStaysFree(taken)
                 ? S.proefEenRegelZon(Access.trialDays)
                 : _noPanelsTrialLine(freeAfterTrialLine(taken));
     final ok = await askConfirm(context,
@@ -837,12 +854,17 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
   }
   bool _placeAsked = false;
 
+  /// With towns of that name in the list ("Zwolle" twice) the one tap
+  /// that is left, not "choose your town" to someone who typed it.
+  String get _askPlaceText =>
+      _placeTyped.listed ? S.kiesPlaatsUitLijst : S.kiesEerstPlaats;
+
   void _askPlace() {
     setState(() => _placeAsked = true);
     _placeFocus.requestFocus();
     // After the frame: the field's label, read on focus, does not cut it.
     WidgetsBinding.instance.addPostFrameCallback((_) {
-      if (mounted) announce(context, S.kiesEerstPlaats, alsoShown: true);
+      if (mounted) announce(context, _askPlaceText, alsoShown: true);
     });
   }
 
@@ -915,7 +937,11 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
             child: Padding(
               padding: const EdgeInsets.fromLTRB(16, 0, 16, 4),
               child: TweenAnimationBuilder<double>(
-                tween: Tween(end: (_step + 1) / _stepCount),
+                // The answer on the first step decides how many steps
+                // follow: the band waits there instead of going back and
+                // forth with "Ja" and "Nee".
+                tween: Tween(
+                    end: _step == 0 ? 1 / 3 : (_step + 1) / _stepCount),
                 duration: MediaQuery.maybeDisableAnimationsOf(context) ?? false
                     ? Duration.zero
                     : const Duration(milliseconds: 300),
@@ -949,65 +975,62 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
                       // side doors of the first step scroll with the
                       // page, so the answers to "Heb je zonnepanelen?"
                       // are not hidden behind them.
-                      child: Column(
-                        crossAxisAlignment: CrossAxisAlignment.stretch,
+                      child: HoldTapped(
+                      child: AnimatedSwitcher(
+                        // The next step fades in, as another day on Today.
+                        duration: SunMotion.of(
+                            context, const Duration(milliseconds: 220)),
+                        layoutBuilder: (current, previous) =>
+                            current ?? const SizedBox.shrink(),
+                        transitionBuilder: dayPartTransition,
+                      child: CalmColumn(
+                        // One tree for a step, whatever comes under it: a
+                        // price from the store that came in while someone
+                        // typed the town built the step anew, and the field
+                        // was empty.
+                        key: ValueKey('stap_$_step'),
                         children: [
+                      pages[_step](),
                       // Fixer 8 (review 22): only with the store's price,
                       // when the trial can start from the button below.
-                      _step == _stepCount - 1 && _trialReady
-                          // iOS: the trial's terms on the last step.
-                          ? Column(
-                              crossAxisAlignment: CrossAxisAlignment.stretch,
-                              children: [
-                                pages[_step](),
-                                const SizedBox(height: 16),
-                                _trialCard(),
-                              ],
-                            )
-                          // Review 6, §2.1 (R6-D1): elsewhere one calm
-                          // line about the trial and what comes after it,
-                          // so the trial does not seem to start in
-                          // secret. Not for a home that stays free. No
-                          // amount here (review 7, fix 5): the price is
-                          // on the trial card in Today's one box.
-                          : _step == _stepCount - 1 &&
-                                  !_trialReady &&
-                                  !_freeForGood &&
-                                  // Update 2 (u2settings, D88): no
-                                  // promise of 21 free days after a
-                                  // wipe, a restore or a purchase.
-                                  freshTrialFor(_access)
-                              ? Column(
-                                  crossAxisAlignment:
-                                      CrossAxisAlignment.stretch,
-                                  children: [
-                                    pages[_step](),
-                                    const SizedBox(height: 16),
-                                    // Review 7, fix 5: one line; the
-                                    // rest is on the trial card in
-                                    // Today's one box.
-                                    Text(
-                                        // R5-B (user test, iPhone): there
-                                        // the trial never starts by
-                                        // itself: say where its button is.
-                                        // P002-2: with panels (or
-                                        // off-grid) also what stays
-                                        // free, as the iOS trial card.
-                                        usesAppleTrial
-                                            ? S.proefStartIosLater(
-                                                Access.trialDays)
-                                            : _panelAnswer == PanelAnswer.no
-                                                ? _noPanelsTrialLine(
-                                                    _cheapHoursFreeLine)
-                                                : S.proefEenRegelZon(
-                                                    Access.trialDays),
-                                        key: const ValueKey('proef_regel'),
-                                        style: Theme.of(context)
-                                            .textTheme
-                                            .bodyMedium),
-                                  ],
-                                )
-                              : pages[_step](),
+                      // iOS: the trial's terms on the last step.
+                      if (_step == _stepCount - 1 && _trialReady)
+                        Padding(
+                            key: const ValueKey('stap_proef'),
+                            padding: const EdgeInsets.only(top: 16),
+                            child: _trialCard())
+                      // Review 6, §2.1 (R6-D1): elsewhere one calm line
+                      // about the trial and what comes after it, so the
+                      // trial does not seem to start in secret. Not for a
+                      // home that stays free. No amount here (review 7,
+                      // fix 5): the price is on the trial card in Today's
+                      // one box.
+                      else if (_step == _stepCount - 1 &&
+                          !_freeForGood &&
+                          // Update 2 (u2settings, D88): no promise of 21
+                          // free days after a wipe, a restore or a
+                          // purchase.
+                          freshTrialFor(_access))
+                        Padding(
+                          key: const ValueKey('stap_proefregel'),
+                          padding: const EdgeInsets.only(top: 16),
+                          // Review 7, fix 5: one line; the rest is on the
+                          // trial card in Today's one box.
+                          child: Text(
+                              // R5-B (user test, iPhone): there the trial
+                              // never starts by itself: say where its
+                              // button is. P002-2: with panels (or
+                              // off-grid) also what stays free, as the iOS
+                              // trial card.
+                              usesAppleTrial
+                                  ? S.proefStartIosLater(Access.trialDays)
+                                  : _sunFree
+                                      ? S.proefEenRegelZon(Access.trialDays)
+                                      : _noPanelsTrialLine(
+                                          _cheapHoursFreeLine),
+                              key: const ValueKey('proef_regel'),
+                              style: Theme.of(context).textTheme.bodyMedium),
+                        ),
               // A new phone (top 10, 5) or a housemate's code (review 6,
               // §13.6): review 7, fix 25: one small link for both.
               if (_step == 0) ...[
@@ -1048,7 +1071,7 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
                 ),
               ],
                         ],
-                      )))),
+                      )))))),
               // 14 Dec 2026: the line shows only while there is more.
               SizedBox(
                 height: 12,
@@ -1159,6 +1182,8 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
       _askPlace();
       return;
     }
+    // Back here later: the one line again.
+    if (_step == 0) _editLangCountry = false;
     // Fixer 9 (review 25): not halfway down the next step.
     if (_stepScroll.hasClients) _stepScroll.jumpTo(0);
     setState(() => _step += delta);
@@ -1173,11 +1198,14 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
 
   Widget _stepWelcome() {
     final theme = Theme.of(context);
-    return Column(
-      crossAxisAlignment: CrossAxisAlignment.stretch,
+    return CalmColumn(
       children: [
-        const HorizonArt(),
-        const SizedBox(height: 16),
+        // A phone on its side or half a screen: the first words and the
+        // question need the room more than the picture does.
+        if (MediaQuery.sizeOf(context).height >= 380) ...[
+          const HorizonArt(),
+          const SizedBox(height: 16),
+        ],
         // A heading to jump to, as every other step's title ([_title]).
         SectionHeading(
             child: WholeWords(child: Text(S.welkomTitel,
@@ -1323,6 +1351,8 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
         CountryPicker(
           code: _country == Country.world ? _worldCc : codeOf(_country),
           onChanged: (code) => setState(() {
+            // The choice stays in view, under the finger that made it.
+            _editLangCountry = true;
             _countryChosen = true;
             _countryFromTown = false;
             _setCountry(code);
@@ -1372,14 +1402,14 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
       // A tariff preset of the old place that does not exist here
       // gives no hours: forgotten, as after a move (Settings).
       _contract = contractKeptAt(
-          _contract, _noPanelsProbe(p).tariffPlace);
+          _contract, _trialProbe(p).tariffPlace);
       _place = p;
     });
   }
 
   Widget _stepPlace() {
-    return Column(
-      crossAxisAlignment: CrossAxisAlignment.start,
+    return CalmColumn(
+      stretch: false,
       children: [
         // Without panels the question is about the home.
         _title(_panelAnswer == PanelAnswer.no ? S.plaatsVraag : S.stap1Titel),
@@ -1396,7 +1426,7 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
           const SizedBox(height: 8),
           Semantics(
             liveRegion: true,
-            child: Text(S.kiesEerstPlaats,
+            child: Text(_askPlaceText,
                 key: const ValueKey('kies_eerst_plaats'),
                 style: Theme.of(context).textTheme.bodyLarge?.copyWith(
                     fontWeight: FontWeight.w600,
@@ -1438,51 +1468,6 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
             _placeChosen(p);
           },
         ),
-        // Its country's old scheme is asked on the first screen, which is
-        // past.
-        if (_countryFromTown &&
-            _panelAnswer == PanelAnswer.yes &&
-            _country == Country.world &&
-            legacyNettingSchemes.containsKey(_worldCc)) ...[
-          const SizedBox(height: 12),
-          SunSwitchTile(
-            contentPadding: EdgeInsets.zero,
-            title: Text(S.oudeRegelingVraag(
-                S.regelingNaam(legacyNettingSchemes[_worldCc]!))),
-            subtitle: Text(S.oudeRegelingUitleg),
-            value: _legacyNetting,
-            onChanged: (v) => setState(() => _legacyNetting = v),
-          ),
-        ],
-        // A state with an old scheme of its own (California's NEM 1.0/2.0):
-        // known only now the town is picked.
-        if (_panelAnswer == PanelAnswer.yes &&
-            _regionSchemeOf(_place) != null) ...[
-          const SizedBox(height: 12),
-          SunSwitchTile(
-            contentPadding: EdgeInsets.zero,
-            title: Text(S.oudeRegelingVraag(
-                S.regelingNaam(_regionSchemeOf(_place)!))),
-            subtitle: Text(S.oudeRegelingUitleg),
-            value: _legacyNetting,
-            onChanged: (v) => setState(() => _legacyNetting = v),
-          ),
-        ],
-        // A region with an old net-metering scheme (Wallonia). Abroad the
-        // question comes with the country, on the first screen.
-        if (_panelAnswer == PanelAnswer.yes &&
-            _country != Country.world &&
-            legacySchemeFor(_country, null, _place?.region) != null) ...[
-          const SizedBox(height: 12),
-          SunSwitchTile(
-            contentPadding: EdgeInsets.zero,
-            title: Text(S.oudeRegelingVraag(S.regelingNaam(
-                legacySchemeFor(_country, null, _place?.region)!))),
-            subtitle: Text(S.oudeRegelingUitleg),
-            value: _legacyNetting,
-            onChanged: (v) => setState(() => _legacyNetting = v),
-          ),
-        ],
       ],
     );
   }
@@ -1491,6 +1476,7 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
   /// under the town once one is picked; on a small phone it was under the
   /// fold. The first pick brings it into view (once).
   final _contractKey = GlobalKey();
+  Timer? _contractWait;
 
   void _showContractOnce({required bool firstPick}) {
     if (!firstPick ||
@@ -1499,13 +1485,21 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
       return;
     }
     final still = MediaQuery.maybeDisableAnimationsOf(context) ?? false;
-    WidgetsBinding.instance.addPostFrameCallback((_) {
-      final c = _contractKey.currentContext;
-      if (c == null || !c.mounted) return;
-      FocusManager.instance.primaryFocus?.unfocus();
-      Scrollable.ensureVisible(c,
-          duration: still ? Duration.zero : const Duration(milliseconds: 300),
-          alignment: 0.1);
+    // The keyboard goes and the question opens first; then the page moves,
+    // once, by what is really there.
+    FocusManager.instance.primaryFocus?.unfocus();
+    _contractWait?.cancel();
+    _contractWait = Timer(still ? Duration.zero : kExpandDuration, () {
+      WidgetsBinding.instance
+        ..addPostFrameCallback((_) {
+          final c = _contractKey.currentContext;
+          if (c == null || !c.mounted) return;
+          Scrollable.ensureVisible(c,
+              duration: still ? Duration.zero : kExpandDuration,
+              curve: kExpandCurve,
+              alignment: 0.1);
+        })
+        ..scheduleFrame();
     });
   }
 
@@ -1540,8 +1534,8 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
   Widget _stepRoof() {
     final theme = Theme.of(context);
     return PlainSliders(
-      child: Column(
-      crossAxisAlignment: CrossAxisAlignment.start,
+      child: CalmColumn(
+      stretch: false,
       children: [
         // Kernflow B3 (§2): [Op het dak] [Balkonset] in view. KE: both
         // (roof + plug-in panels) as the third chip here, so "Meer
@@ -1627,8 +1621,12 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
           Padding(
             padding: const EdgeInsets.only(top: 8),
             child: Text(
-                S.panelenMeerDan(Settings.maxPanels,
-                    settingsPath(S.instellingen, S.grpPlaatsPanelen)),
+                S.panelenMeerDan(
+                    Settings.maxPanels,
+                    settingsPath(
+                        S.instellingen,
+                        settingsPath(S.grpPlaatsPanelen,
+                            settingsPath(S.grpDak, S.meerDetails)))),
                 key: const ValueKey('panelen_meer_dan'),
                 textAlign: TextAlign.center,
                 style: theme.textTheme.bodyMedium?.copyWith(
@@ -1684,6 +1682,10 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
               key: const ValueKey('panelen_geschat'),
               textAlign: TextAlign.center,
               style: theme.textTheme.bodyLarge),
+          // Once: under the direction when that is not known either.
+          if (_panelPlace != PanelPlace.plugInOnly &&
+              (_roofEastWest || _roofIdx != null))
+            PanelsUnknownLink(country: _country),
         ],
         // Verbeteringen I: the roof's side, on this step (no extra one):
         // an east or west roof makes its sun hours earlier or later than
@@ -1738,6 +1740,57 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
                 key: const ValueKey('dak_richting_geschat'),
                 style: theme.textTheme.bodyMedium?.copyWith(
                     color: theme.colorScheme.onSurfaceVariant)),
+            PanelsUnknownLink(country: _country),
+          ],
+        ],
+        // An old scheme is about a roof on the grid: with only a balcony set
+        // there is nothing to answer, so it stands under the roof's own
+        // questions.
+        if (_panelPlace != PanelPlace.plugInOnly) ...[
+          // Its country's old scheme is asked on the first screen, which is
+          // past.
+          if (_countryFromTown &&
+              _panelAnswer == PanelAnswer.yes &&
+              _country == Country.world &&
+              legacyNettingSchemes.containsKey(_worldCc)) ...[
+            const SizedBox(height: 24),
+            SunSwitchTile(
+              contentPadding: EdgeInsets.zero,
+              title: Text(S.oudeRegelingVraag(
+                  S.regelingNaam(legacyNettingSchemes[_worldCc]!))),
+              subtitle: Text(S.oudeRegelingUitleg),
+              value: _legacyNetting,
+              onChanged: (v) => setState(() => _legacyNetting = v),
+            ),
+          ],
+          // A state with an old scheme of its own (California's NEM 1.0/2.0):
+          // known only now the town is picked.
+          if (_panelAnswer == PanelAnswer.yes &&
+              _regionSchemeOf(_place) != null) ...[
+            const SizedBox(height: 24),
+            SunSwitchTile(
+              contentPadding: EdgeInsets.zero,
+              title: Text(S.oudeRegelingVraag(
+                  S.regelingNaam(_regionSchemeOf(_place)!))),
+              subtitle: Text(S.oudeRegelingUitleg),
+              value: _legacyNetting,
+              onChanged: (v) => setState(() => _legacyNetting = v),
+            ),
+          ],
+          // A region with an old net-metering scheme (Wallonia). Abroad the
+          // question comes with the country, on the first screen.
+          if (_panelAnswer == PanelAnswer.yes &&
+              _country != Country.world &&
+              legacySchemeFor(_country, null, _place?.region) != null) ...[
+            const SizedBox(height: 24),
+            SunSwitchTile(
+              contentPadding: EdgeInsets.zero,
+              title: Text(S.oudeRegelingVraag(S.regelingNaam(
+                  legacySchemeFor(_country, null, _place?.region)!))),
+              subtitle: Text(S.oudeRegelingUitleg),
+              value: _legacyNetting,
+              onChanged: (v) => setState(() => _legacyNetting = v),
+            ),
           ],
         ],
         // Batch UI (P010-0): a balcony faces where the building does; the
@@ -1751,11 +1804,32 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
           // in Settings (CompassPicker), the same compass index.
           CompassPicker(
             keyPrefix: 'balkon_richting',
-            selected: _compassIdx,
+            // No side marked until one is picked: "Weet ik niet" is.
+            selected: _compassPicked ?? -1,
             onSelected: (i) => setState(() {
               _compassPicked = i;
             }),
           ),
+          const SizedBox(height: 8),
+          // As for a roof: who does not know the side says so, instead of
+          // leaving a south that looks like their own answer.
+          Center(
+            child: ChoiceChip(
+              key: const ValueKey('balkon_richting_weet_niet'),
+              label: ChipText(S.tariefWeetNiet),
+              avatar: ChoiceMark(selected: _compassPicked == null),
+              selected: _compassPicked == null,
+              onSelected: (_) => setState(() => _compassPicked = null),
+            ),
+          ),
+          if (_compassPicked == null) ...[
+            const SizedBox(height: 8),
+            Text(S.iRichtingGeschat(S.compassLong[_equatorIdx]),
+                key: const ValueKey('balkon_richting_geschat'),
+                textAlign: TextAlign.center,
+                style: theme.textTheme.bodyMedium?.copyWith(
+                    color: theme.colorScheme.onSurfaceVariant)),
+          ],
         ],
       ],
       ),
@@ -1844,7 +1918,9 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
             : null,
         region: p?.region,
         placeName: p?.name ?? '',
-        area: p?.area);
+        area: p?.area,
+        lat: p?.lat,
+        lon: p?.lon);
     final probe = p == null
         ? null
         : Settings(
@@ -1855,8 +1931,7 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
             placeCc: p.cc,
             placeRegion: p.region,
             placeArea: p.area);
-    return Column(
-      crossAxisAlignment: CrossAxisAlignment.stretch,
+    return CalmColumn(
       children: [
         // [_title] brings its 8 below, as on every step.
         _title(S.contractVraag),
@@ -1969,9 +2044,9 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
             // Without panels car and boiler follow no sun: the short
             // line. Fixer 8 (review 22): fixed cheap hours or hourly
             // prices stay free after it (paywall.dart, §25.1).
-            Text(_panelAnswer == PanelAnswer.no
-                ? S.proefStartKort(Access.trialDays)
-                : S.proefStartUitleg(Access.trialDays)),
+            Text(_sunFree
+                ? S.proefStartUitleg(Access.trialDays)
+                : S.proefStartKort(Access.trialDays)),
             if (_cheapHoursStayFree) ...[
               const SizedBox(height: 8),
               Text(_cheapHoursFreeLine!,

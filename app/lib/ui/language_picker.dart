@@ -230,8 +230,12 @@ class _LanguageList extends StatelessWidget {
         for (final l in languages)
           ListTile(
             key: ValueKey(('taal', l)),
-            // Each name in its own language, also for screen readers.
-            title: Text(l.nativeName,
+            // Each name in its own language: the letters ([Text.locale])
+            // and a screen reader's voice ([TextSpan.locale]).
+            title: Text.rich(
+                TextSpan(
+                    text: l.nativeName,
+                    locale: Locale(l.languageCode, l.countryCode)),
                 locale: Locale(l.languageCode, l.countryCode)),
             // Review 6, §15.1: small, in the language that is on now.
             subtitle: reviewedLanguages.contains(l)

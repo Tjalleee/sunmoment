@@ -65,6 +65,8 @@ MessagePayload of(Map<Object?, Object?>? args) =>
     MessagePayload.decode(args?['payload'] as String?)!;
 
 void main() {
+  // Also for the times below that are made before setUp runs.
+  usePlaceZone('Europe/Amsterdam');
   const start = Notifications.startNudgeId;
   final day = DateTime(2027, 6, 15);
   Future<T> at<T>(int h, int m, Future<T> Function() f) => withClock(

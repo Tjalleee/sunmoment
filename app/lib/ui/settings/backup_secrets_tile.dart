@@ -23,7 +23,7 @@ import '../../devices/home_connect_store.dart' show kHomeConnectSecretId;
 import '../../feedback/system.dart' show copySecretText;
 import '../../l10n/strings.dart';
 import '../app_icon.dart';
-import '../announce.dart' show showSaidBar;
+import '../announce.dart' show barTime, showSaidBar;
 import '../setup_fields.dart' show LabelAboveWhenLarge;
 import '../whole_words.dart';
 import 'settings_group.dart' show showSettingsMessage;
@@ -66,7 +66,9 @@ class _BackupSecretsTileState extends State<BackupSecretsTile> {
       } catch (_) {
         // Never the passphrase in a log: the switch stays off.
         showSettingsMessage(
-            messenger, SnackBar(content: Text(S.bewarenMislukt)));
+            messenger, SnackBar(
+            duration: barTime(S.bewarenMislukt),
+            content: Text(S.bewarenMislukt)));
       }
     }
     final now = await BackupSecrets.isOn();
@@ -78,10 +80,8 @@ class _BackupSecretsTileState extends State<BackupSecretsTile> {
       showSettingsMessage(
           messenger,
           SnackBar(
-              content: Text(
-                  now == false
-                      ? S.backupSleutelsUitMelding
-                      : S.bewarenMislukt)));
+            duration: barTime(now == false ? S.backupSleutelsUitMelding : S.bewarenMislukt),
+            content: Text(now == false ? S.backupSleutelsUitMelding : S.bewarenMislukt)));
     }
     if (mounted) {
       setState(() {

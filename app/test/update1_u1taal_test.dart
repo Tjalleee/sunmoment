@@ -24,9 +24,11 @@ void main() {
 
   group('T1 tariff names in the app language', () {
     test('every tariff of the rule book has a kind', () {
-      for (final t in tariffRules) {
-        expect(tariefSoort(t.id), isNotNull, reason: t.id);
-      }
+      // All of them at once, so that one run names every missing one.
+      expect([
+        for (final t in tariffRules)
+          if (tariefSoort(t.id) == null) t.id
+      ], isEmpty);
     });
 
     test('every language describes every tariff, official name kept', () {

@@ -36,7 +36,7 @@ void main() {
   testWidgets('a car: the phases are the charging\'s; where the amps are',
       (t) async {
     await show(t, home()..evPhases = 3);
-    expect(find.text(S.autoFaseUitleg), findsOneWidget);
+    expect(find.text(S.autoFaseUitleg()), findsOneWidget);
     expect(find.text(S.ampUitleg), findsOneWidget);
   });
 
@@ -46,7 +46,7 @@ void main() {
     await t.tap(find.text(S.autoZelf));
     await t.pumpAndSettle();
     expect(find.text(S.autoZelfUitleg), findsOneWidget);
-    expect(find.text(S.autoFaseUitleg), findsNothing);
+    expect(find.text(S.autoFaseUitleg()), findsNothing);
     expect(find.text(S.ampUitleg), findsNothing);
   });
 

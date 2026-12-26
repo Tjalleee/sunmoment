@@ -40,6 +40,9 @@ BRAND_OFF = os.path.join("cdn", "koppelen", "v1", "merken-uit.json")
 # refused in writing (config.dart kDeviceLinkRefused), so iOS never needs
 # to browse them. Remove a type here only with the brand's written yes.
 REFUSED_TYPES = {"_hwenergy._tcp", "_homewizard._tcp"}
+
+# discovery.dart looks for these on Android only (kHttpType).
+ANDROID_ONLY_TYPES = {"_http._tcp"}
 REFUSED_KEYS = {"homewizard_v1", "homewizardV2"}
 
 
@@ -103,6 +106,9 @@ def browsed_types(app):
                 consts[k] = v
     used = set()
     for text in texts.values():
+        # discovery.dart kWifiKinds: WifiKind(DeviceProtocol.x, kType, ...).
+        used.update(re.findall(
+            r"\bWifiKind\(\s*DeviceProtocol\.\w+,\s*(k\w+)", text))
         used.update(re.findall(
             r"\b(?:look|browseService|_browse)\(\s*(k\w+)", text))
         # refind.dart: `for (final t in types) ... _browse(t)` with
@@ -190,7 +196,7 @@ def check_android(app, problems):
 def check_ios(app, public, problems):
     problems.extend(ios_koppelen.check(app, public))
     want = set(ios_koppelen.load(app)["bonjour_services"])
-    browsed = browsed_types(app) - REFUSED_TYPES
+    browsed = browsed_types(app) - REFUSED_TYPES - ANDROID_ONLY_TYPES
     if want != browsed:
         problems.append(
             "ios/koppelen/local_network.json bonjour_services "

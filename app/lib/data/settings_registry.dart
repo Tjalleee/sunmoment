@@ -166,6 +166,7 @@ const List<SettingsKeyInfo> settingsRegistry = [
   SettingsKeyInfo('deNewSystem', _h, ResetGroup.roof, shared: true),
   // Persona audit F3: Germany, the grid operator's cheap hours (§ 14a).
   SettingsKeyInfo('gridCheapBlocks', _h, ResetGroup.price, shared: true),
+  SettingsKeyInfo('gridFeeId', _h, ResetGroup.price, shared: true),
   SettingsKeyInfo('boilerKw', _h, ResetGroup.carBoiler, shared: true),
   SettingsKeyInfo('boilerHours', _h, ResetGroup.carBoiler, shared: true),
   // The battery's state as last told: a reading, not a setting.
@@ -240,6 +241,8 @@ const List<SettingsKeyInfo> settingsRegistry = [
   // washing machine and dishwasher: about the machines, so it travels with
   // them to the housemates (and with the whole file to a new phone).
   SettingsKeyInfo('attendedOnly', _h, ResetGroup.appliances, shared: true),
+  // The yes to "Mag hij aan als er niemand thuis is?" without a timer.
+  SettingsKeyInfo('awayAllowed', _h, ResetGroup.appliances, shared: true),
   // 9 December 2026: "Kleine apparaten", charged on the sun.
   SettingsKeyInfo('smallDevices', _h, ResetGroup.appliances, shared: true),
   SettingsKeyInfo('dryerAway', _h, ResetGroup.appliances, shared: true),
@@ -271,6 +274,7 @@ const List<SettingsKeyInfo> settingsRegistry = [
   SettingsKeyInfo('eveningMinute', _a, ResetGroup.messages),
   SettingsKeyInfo('homecomingHour', _h, ResetGroup.home),
   SettingsKeyInfo('weekHome', _h, ResetGroup.home),
+  SettingsKeyInfo('homeDays', _h, ResetGroup.home),
   // Review 5, §3.5: the pause and the away period follow the person;
   // set under "Thuis en weg" (§7).
   SettingsKeyInfo('away', _a, ResetGroup.home),

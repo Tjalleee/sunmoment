@@ -13,12 +13,12 @@ import 'package:flutter/material.dart';
 import '../config.dart' show explainCardsEnabled, sitePage;
 import '../core/place_clock.dart';
 import '../data/countries.dart';
-import '../data/places.dart' show foldForSearch;
 import '../feedback/feedback_kind.dart';
 import '../feedback/feedback_screen.dart';
 import '../l10n/strings.dart';
 import 'content_width.dart';
 import 'faq_data.dart';
+import 'faq_search.dart';
 import 'app_icon.dart';
 import 'open_link.dart';
 import 'whole_words.dart';
@@ -32,17 +32,20 @@ import 'modal_motion.dart' show FoldInView;
 /// ich in den Niederlanden noch saldiere").
 List<FaqItem> faqFor(AppLanguage language,
     {DateTime? today, Country? country}) {
-  final all = switch (language) {
-    // P024-0: Swiss German writes "ss" for every "ß".
-    AppLanguage.de when swissRegion => [
-        for (final (q, answers) in faqDe)
-          (
-            q.replaceAll('ß', 'ss'),
-            [for (final a in answers) a.replaceAll('ß', 'ss')]
-          )
-      ],
-    _ => faqByLanguage[language] ?? faqEn,
-  };
+  final items = _faqFor(language, today, country);
+  if (!hasRegionWords(language)) return items;
+  return [
+    for (final (q, answers) in items)
+      (
+        regionWords(language, q),
+        [for (final a in answers) regionWords(language, a)]
+      )
+  ];
+}
+
+List<FaqItem> _faqFor(
+    AppLanguage language, DateTime? today, Country? country) {
+  final all = faqByLanguage[language] ?? faqEn;
   final ends = Country.nl.nettingEnds;
   final now = today ?? placeNow();
   final nlHome = country == null || country == Country.nl;
@@ -107,8 +110,40 @@ const faqNettingIndex = 4;
 const faqLowYieldIndex = 19;
 
 /// The question about panels that lag, as the app shows it.
-String faqLowYieldQuestion() =>
-    (faqByLanguage[appLanguage.value] ?? faqEn)[faqLowYieldIndex].$1;
+String faqLowYieldQuestion() => regionWords(appLanguage.value,
+    (faqByLanguage[appLanguage.value] ?? faqEn)[faqLowYieldIndex].$1);
+
+/// Where "I don't know how many panels I have, or which way they face"
+/// stands in each list (the same place in every language).
+const faqPanelsUnknownIndex = 20;
+
+/// A link to that question, under the questions it is about: how to find
+/// out without the papers of who had the panels put up.
+class PanelsUnknownLink extends StatelessWidget {
+  const PanelsUnknownLink({super.key, this.country});
+
+  final Country? country;
+
+  @override
+  Widget build(BuildContext context) {
+    final question = regionWords(
+        appLanguage.value,
+        (faqByLanguage[appLanguage.value] ??
+                faqEn)[faqPanelsUnknownIndex]
+            .$1);
+    return Align(
+      alignment: AlignmentDirectional.centerStart,
+      child: TextButton.icon(
+        key: const ValueKey('panelen_onbekend_hulp'),
+        style: TextButton.styleFrom(padding: EdgeInsets.zero),
+        icon: const AppIcon(Icons.help_outline),
+        label: WholeWords(child: Text(question)),
+        onPressed: () => Navigator.of(context).push(MaterialPageRoute<void>(
+            builder: (_) => FaqScreen(country: country, query: question))),
+      ),
+    );
+  }
+}
 
 /// Whether [language] reads the English list (no own help page).
 bool faqInEnglish(AppLanguage language) =>
@@ -222,33 +257,27 @@ class FaqScreen extends StatefulWidget {
   State<FaqScreen> createState() => _FaqScreenState();
 }
 
-/// Whether [text] holds every word of [query], case and accents of the
-/// letters as typed aside (14 Dec 2026: the list has dozens of questions).
-/// Verbeteringen I: accents too, as the town search ([foldForSearch]):
-/// "electricite" finds "électricité", "warmepumpe" "Wärmepumpe".
-bool faqMatches(String text, String query) =>
-    faqMatchesWords(text, faqQueryWords(query));
+/// The extra search words of [question] as [faqFor] gives it for
+/// [language] (internal notes).
+Map<String, String> _searchWords(AppLanguage language) =>
+    _searchWordsOf.putIfAbsent(language, () {
+      final list = faqByLanguage[language] ?? faqEn;
+      final words = faqSearchWords[language] ?? faqSearchWords[AppLanguage.en]!;
+      return {
+        for (final (i, (q, _)) in list.indexed)
+          regionWords(language, q): words[i]
+      };
+    });
 
-/// Group AG (round 6): the folded words of [query], made once per key
-/// press for the whole list ([faqMatchesWords]); each question folded
-/// the same query again (and built a new pattern for it).
-List<String> faqQueryWords(String query) => foldForSearch(query)
-    .split(_spaces)
-    .where((w) => w.isNotEmpty)
-    .toList(growable: false);
+final _searchWordsOf = <AppLanguage, Map<String, String>>{};
 
-final _spaces = RegExp(r'\s+');
-
-/// Whether [text] holds every one of [words] ([faqQueryWords]).
-bool faqMatchesWords(String text, List<String> words) {
-  // Folded once per question, not on every key press.
-  final hay = _faqFolded.putIfAbsent(text, () => foldForSearch(text));
-  return words.every(hay.contains);
-}
-
-/// The folded text of each question with its answers, as searched (a
-/// few hundred entries at most: the lists of the languages used).
-final _faqFolded = <String, String>{};
+/// The questions of [items] ([faqFor]) ready for [faqSearch].
+List<FaqSearchEntry> faqSearchEntries(
+        AppLanguage language, List<FaqItem> items) =>
+    [
+      for (final (q, answers) in items)
+        FaqSearchEntry(q, _searchWords(language)[q] ?? '', answers)
+    ];
 
 class _FaqScreenState extends State<FaqScreen> {
   late final _query = TextEditingController(text: widget.query);
@@ -260,6 +289,19 @@ class _FaqScreenState extends State<FaqScreen> {
   /// The search that last opened its one hit: opened once, so a reader
   /// who closes it again keeps it closed while the search stays.
   String? _openedFor;
+
+  /// The list made ready for the search once, not on every key press.
+  (AppLanguage, int, List<FaqSearchEntry>)? _entries;
+
+  List<FaqSearchEntry> _entriesFor(AppLanguage language, List<FaqItem> items) {
+    if (_entries case (final l, final n, final list)
+        when l == language && n == items.length) {
+      return list;
+    }
+    final list = faqSearchEntries(language, items);
+    _entries = (language, items.length, list);
+    return list;
+  }
 
   ExpansibleController _fold(int i) =>
       _folds.putIfAbsent(i, ExpansibleController.new);
@@ -295,30 +337,52 @@ class _FaqScreenState extends State<FaqScreen> {
     final language = appLanguage.value;
     final english = faqInEnglish(language);
     final query = _query.text.trim();
-    final words = faqQueryWords(query);
+    final items = faqFor(language, country: widget.country);
     // Each question keeps its place in the whole list as its key, so a
     // search does not renumber the questions.
-    final shown = [
-      for (final (i, (question, answers)) in [
-        for (final (q, a) in faqFor(language, country: widget.country))
-          english
-              ? (
-                  faqLocalNames(q, S),
-                  [for (final t in a) (faqLocalNames(t, S), faqLinks[t])]
-                )
-              : (q, [for (final t in a) (t, faqLinks[t])]),
-      ].indexed)
-        if (query.isEmpty ||
-            faqMatchesWords(
-                [question, for (final (a, _) in answers) a].join('\n'),
-                words))
-          (i, question, answers),
+    final all = [
+      for (final (i, (q, a)) in items.indexed)
+        english
+            ? (
+                i,
+                faqLocalNames(q, S),
+                [for (final t in a) (faqLocalNames(t, S), faqLinks[t])]
+              )
+            : (i, q, [for (final t in a) (t, faqLinks[t])]),
     ];
+    final shown = query.isEmpty
+        ? all
+        : [for (final i in faqSearch(_entriesFor(language, items), query)) all[i]];
     _openSingleHit(query, shown);
+    // "Wat is een omvormer": the word list has it in one sentence.
+    final words = query.isEmpty
+        ? const <(String, String)>[]
+        : [
+            for (final i in faqTermSearch(_entriesFor(language, items),
+                [for (final (word, _) in S.woordenlijst) word], query))
+              S.woordenlijst[i]
+          ];
     final list = Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
-        if (shown.isEmpty)
+        for (final (word, meaning) in words)
+          Padding(
+            key: ValueKey('faq_woord_$word'),
+            padding: const EdgeInsets.only(top: 4, bottom: 12),
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                Semantics(
+                    header: true,
+                    child: WholeWords(
+                        child: Text(word, style: theme.textTheme.titleMedium))),
+                const SizedBox(height: 2),
+                WholeWords(
+                    child: Text(meaning, style: theme.textTheme.bodyLarge)),
+              ],
+            ),
+          ),
+        if (shown.isEmpty && words.isEmpty)
           Padding(
             padding: const EdgeInsets.symmetric(vertical: 12),
             child: Text(S.faqNietGevonden,

@@ -107,12 +107,12 @@ const schemeRules = <SchemeRule>[
   SchemeRule(RuleMeta('everyone-nets-us-ks', sourceName: 'K.S.A. 66-1265 (Kansas Revisor of Statutes)', sourceUrl: 'https://ksrevisor.gov/statutes/chapters/ch66/066_012_0065.html', sourceDoc: 'internal notes', checked: '2026-12-25', reviewBy: '2027-11-01'), 'US-KS', SchemeKind.everyoneNets),
   SchemeRule(RuleMeta('everyone-nets-us-mo', sourceName: 'RSMo 386.890 (Missouri Revisor of Statutes)', sourceUrl: 'https://revisor.mo.gov/main/OneSection.aspx?section=386.890', sourceDoc: 'internal notes', checked: '2026-12-25', reviewBy: '2027-11-01'), 'US-MO', SchemeKind.everyoneNets),
   SchemeRule(RuleMeta('everyone-nets-ca-on', sourceName: 'Ontario, Environmental Registry 019-4554 (O. Reg. 541/05, Net Metering)', sourceUrl: 'https://ero.ontario.ca/node/7776', sourceDoc: 'internal notes', checked: '2026-12-25', reviewBy: '2027-11-01'), 'CA-ON', SchemeKind.everyoneNets),
-  SchemeRule(RuleMeta('everyone-nets-ca-qc', sourceName: 'Hydro-Québec, Autoproduction (English: hydroquebec.com/self-generation)', sourceUrl: 'https://www.hydroquebec.com/residentiel/espace-clients/travaux/autoproduction/', sourceDoc: 'internal notes', checked: '2026-12-04', reviewBy: '2027-11-01'), 'CA-QC', SchemeKind.everyoneNets),
+  SchemeRule(RuleMeta('everyone-nets-ca-qc', sourceName: 'Hydro-Québec, Autoproduction (English: hydroquebec.com/self-generation)', sourceUrl: 'https://www.hydroquebec.com/residentiel/espace-clients/travaux/autoproduction/', sourceDoc: 'internal notes', checked: '2026-12-25', reviewBy: '2027-11-01'), 'CA-QC', SchemeKind.everyoneNets),
   SchemeRule(RuleMeta('everyone-nets-ca-ns', sourceName: 'Nova Scotia Electricity Act, s. 7 (2025, c. 18, Sch.)', sourceUrl: 'https://nslegislature.ca/sites/default/files/legc/statutes/electricity.pdf', sourceDoc: 'internal notes', checked: '2026-12-25', reviewBy: '2027-11-01'), 'CA-NS', SchemeKind.everyoneNets),
   SchemeRule(RuleMeta('everyone-nets-ca-nb', sourceName: 'NB Power, Net Metering', sourceUrl: 'https://www.nbpower.com/en/products-services/net-metering/', sourceDoc: 'internal notes', checked: '2026-12-24', reviewBy: '2027-03-01'), 'CA-NB', SchemeKind.everyoneNets),
   SchemeRule(RuleMeta('everyone-nets-us-nv', sourceName: 'Sierra Pacific Power Company d/b/a NV Energy, Schedule No. NMR-405, Net Metering Rider-405 (PUCN Sheet No. 81D(3)(ac), Advice No. 680-E, effective 1 October 2025)', sourceUrl: 'https://www.nvenergy.com/publish/content/dam/nvenergy/brochures_arch/about-nvenergy/rates-regulatory/electric-schedules-north/NMR-405_North.pdf', sourceDoc: 'internal notes', checked: '2026-12-25', reviewBy: '2027-02-01', validUntil: '2025-09-30'), 'US-NV', SchemeKind.everyoneNets, endsForNewOnly: true),
   SchemeRule(RuleMeta('everyone-nets-us-nv-s', sourceName: 'Public Utilities Commission of Nevada, Net Metering in Nevada', sourceUrl: 'https://www.puc.nv.gov/utility-information/renewable-energy/net-metering-in-nevada/', sourceDoc: 'internal notes', checked: '2026-12-24', reviewBy: '2027-06-01', validFrom: '2025-10-01'), 'US-NV', SchemeKind.everyoneNets, towns: ['Las Vegas (Nevada)', 'Henderson, NV', 'North Las Vegas, NV']),
-  SchemeRule(RuleMeta('everyone-nets-us-nc', sourceName: 'NC Public Staff, Net Metering', sourceUrl: 'https://publicstaff.nc.gov/electric/net-metering', sourceDoc: 'internal notes', checked: '2026-12-03', reviewBy: '2027-02-01', validUntil: '2026-12-31'), 'US-NC', SchemeKind.everyoneNets, endsForNewOnly: true),
+  SchemeRule(RuleMeta('everyone-nets-us-nc', sourceName: 'NC Public Staff, Net Metering', sourceUrl: 'https://publicstaff.nc.gov/electric/net-metering', sourceDoc: 'internal notes', checked: '2026-12-25', reviewBy: '2027-02-01', validUntil: '2026-12-31'), 'US-NC', SchemeKind.everyoneNets, endsForNewOnly: true),
   SchemeRule(RuleMeta('everyone-nets-us-va', sourceName: 'Virginia State Corporation Commission, Final Order PUR-2025-00079 (30 April 2026); Code of Virginia § 56-594', sourceUrl: 'https://www.scc.virginia.gov/docketsearch/DOCS/8bxb01!.PDF', sourceDoc: 'internal notes', checked: '2026-12-25', reviewBy: '2027-11-01'), 'US-VA', SchemeKind.everyoneNets),
   SchemeRule(RuleMeta('everyone-nets-us-wi', sourceName: 'We Energies, 2026 Customer generation rates (CGS NM, approved by the PSCW)', sourceUrl: 'https://www.we-energies.com/olb/26/2026-01-we-customer-generation-rates.pdf', sourceDoc: 'internal notes', checked: '2026-12-25', reviewBy: '2027-05-01'), 'US-WI', SchemeKind.everyoneNets),
   SchemeRule(RuleMeta('export-pays-more-hk', sourceName: 'EMSD (Hong Kong), Feed-in Tariff FAQ, revised 10 July 2026', sourceUrl: 'https://re.emsd.gov.hk/english/fit/faq/files/260710_FAQ_FiT%20(Eng).pdf', sourceDoc: 'internal notes', checked: '2026-11-13', reviewBy: '2027-11-01', validUntil: '2033-12-31'), 'HK', SchemeKind.exportPaysMore, exportBasis: ExportBasis.gross),
@@ -230,8 +230,8 @@ const legacyRules = <LegacyRule>[
 
 const capacityRules = <CapacityRule>[
   CapacityRule(RuleMeta('capacity-be-vlg', sourceName: 'VREG, capaciteitstarief', sourceUrl: 'https://www.vlaamsenutsregulator.be/elektriciteit-en-aardgas/nettarieven/capaciteitstarief/tips-om-je-verbruik-te-spreiden-met-een-digitale-meter', sourceDoc: 'internal notes', checked: '2026-12-24', reviewBy: '2027-11-01'), 'BE-VLG', CapacityForm.measuredPeak, advice: true),
-  CapacityRule(RuleMeta('capacity-lu', sourceName: 'ILR, "A new network use tariff" (leaflet, October 2024)', sourceUrl: 'https://gouvernement.lu/dam-assets/documents/actualites/2024/10/17-ilr-structure-tarifaire/ilr-structuretarifaireequitable-a4-en.pdf', sourceDoc: 'internal notes', checked: '2026-12-24', reviewBy: '2027-11-01', validFrom: '2025-01-01'), 'LU', CapacityForm.referencePower, advice: false),
-  CapacityRule(RuleMeta('capacity-at', sourceName: 'E-Control, Presseunterlage SNE-G-V, 12 October 2026', sourceUrl: 'https://www.e-control.at/documents/d/guest/2026-10-12-presseunterlage_sne-g-v-pdf', sourceDoc: 'internal notes', checked: '2026-12-03', reviewBy: '2027-06-01', validFrom: '2028-07-01'), 'AT', CapacityForm.measuredPeak, advice: true),
+  CapacityRule(RuleMeta('capacity-lu', sourceName: 'ILR, "A new network use tariff" (leaflet, October 2024)', sourceUrl: 'https://gouvernement.lu/dam-assets/documents/actualites/2024/10/17-ilr-structure-tarifaire/ilr-structuretarifaireequitable-a4-en.pdf', sourceDoc: 'internal notes', checked: '2026-12-25', reviewBy: '2027-11-01', validFrom: '2025-01-01'), 'LU', CapacityForm.referencePower, advice: false),
+  CapacityRule(RuleMeta('capacity-at', sourceName: 'E-Control, Presseunterlage SNE-G-V, 12 October 2026', sourceUrl: 'https://www.e-control.at/documents/d/guest/2026-10-12-presseunterlage_sne-g-v-pdf', sourceDoc: 'internal notes', checked: '2026-12-25', reviewBy: '2027-06-01', validFrom: '2028-07-01'), 'AT', CapacityForm.measuredPeak, advice: true),
   CapacityRule(RuleMeta('capacity-li', sourceName: 'LKW, LKW senken Netzkosten um 7,5 Prozent und schaffen einheitliche Tarife', sourceUrl: 'https://www.lkw.li/aktuelles/lkw-senken-netzkosten-um-7,5-prozent-und-schaffen-einheitliche-tarife.html', sourceDoc: 'internal notes', checked: '2026-12-03', reviewBy: '2027-06-01', validFrom: '2027-01-01'), 'LI', CapacityForm.measuredPeak, advice: true),
   CapacityRule(RuleMeta('capacity-es', sourceName: 'BOE, Circular 3/2020 CNMC, art. 9.4 a) 1)', sourceUrl: 'https://www.boe.es/buscar/act.php?id=BOE-A-2020-1066', sourceDoc: 'internal notes', checked: '2026-12-05', reviewBy: '2027-12-01'), 'ES', CapacityForm.powerCut, advice: true),
   CapacityRule(RuleMeta('capacity-no', sourceName: 'Forskrift om kontroll av nettvirksomhet, § 14-2 (Lovdata)', sourceUrl: 'https://lovdata.no/dokument/SF/forskrift/1999-03-11-302', sourceDoc: 'internal notes', checked: '2026-12-24', reviewBy: '2027-03-01', validFrom: '2022-07-01'), 'NO', CapacityForm.demandSteps, advice: true),
@@ -244,7 +244,7 @@ const gridPeakRules = <GridPeakRule>[
 ];
 
 const plugInRules = <PlugInRule>[
-  PlugInRule(RuleMeta('plug-ch', sourceName: 'ESTI, Mitteilung Plug & Play PV (Bulletin 7/2014)', sourceUrl: 'https://www.esti.admin.ch/inhalte/pdf/MUB/Deutsch/Mitteilungen/2014_2013/2014-07_plug-play_d.pdf', sourceDoc: 'internal notes', checked: '2026-12-04', reviewBy: '2027-11-01', hideAfter: '2028-05-01'), 'CH', 600),
+  PlugInRule(RuleMeta('plug-ch', sourceName: 'ESTI, Mitteilung Plug & Play PV (Bulletin 7/2014)', sourceUrl: 'https://www.esti.admin.ch/inhalte/pdf/MUB/Deutsch/Mitteilungen/2014_2013/2014-07_plug-play_d.pdf', sourceDoc: 'internal notes', checked: '2026-12-25', reviewBy: '2027-11-01', hideAfter: '2028-05-01'), 'CH', 600),
   PlugInRule(RuleMeta('plug-li', sourceName: 'LKW, Plug-und-Play-Photovoltaikanlagen', sourceUrl: 'https://www.lkw.li/angebot-und-leistungen/photovoltaik/plug-und-play-photovoltaikanlagen.html', sourceDoc: 'internal notes', checked: '2026-12-25', reviewBy: '2027-11-01', hideAfter: '2028-05-01'), 'LI', 600),
   PlugInRule(RuleMeta('plug-nl', sourceName: 'Research report only (no official page found, 24 December 2026)', sourceDoc: 'internal notes', checked: '2026-12-24', reviewBy: '2027-05-15', hideAfter: '2027-11-15'), 'NL', 800),
   PlugInRule(RuleMeta('plug-be', sourceName: 'Vlaanderen.be, Stekkerzonnepanelen en stekkerbatterijen in Vlaanderen', sourceUrl: 'https://www.vlaanderen.be/bouwen-wonen-en-energie/groene-energie/zonnepanelen/stekkerzonnepanelen-en-stekkerbatterijen-in-vlaanderen', sourceDoc: 'internal notes', checked: '2026-12-25', reviewBy: '2027-05-15', hideAfter: '2027-11-15'), 'BE-VLG', 800, below: true, register: true),
@@ -259,7 +259,7 @@ const plugInRules = <PlugInRule>[
   PlugInRule(RuleMeta('plug-dk', sourceName: 'Bolius, Sikkerhed: Er dit solcelleanlæg installeret korrekt? (Sikkerhedsstyrelsens råd)', sourceUrl: 'https://www.bolius.dk/sikkerhed-er-dit-solcelleanlaeg-installeret-korrekt-1420', sourceDoc: 'internal notes', checked: '2026-12-24', reviewBy: '2027-11-01', hideAfter: '2028-05-01'), 'DK', 800, plug: false),
   PlugInRule(RuleMeta('plug-us-ut', sourceName: 'Utah H.B. 340 (2025), Solar Power Amendments, enrolled', sourceUrl: 'https://le.utah.gov/~2025/bills/hbillenr/HB0340.pdf', sourceDoc: 'internal notes', checked: '2026-12-24', reviewBy: '2027-11-01', hideAfter: '2028-05-01', validFrom: '2025-05-07'), 'US-UT', 1200),
   PlugInRule(RuleMeta('plug-ie', sourceName: 'The Irish Times, Rules for plug-in solar panels being finalised (15 July 2026)', sourceUrl: 'https://www.irishtimes.com/environment/2026/07/15/rules-for-plug-in-solar-panels-being-finalised-but-not-before-end-of-summer/', sourceDoc: 'internal notes', checked: '2026-12-06', reviewBy: '2027-03-01', hideAfter: '2027-09-01'), 'IE', 800, plug: false),
-  PlugInRule(RuleMeta('plug-nz', sourceName: 'Electricity Authority, Plug-in generation', sourceUrl: 'https://www.ea.govt.nz/your-power/plug-in-generation/', sourceDoc: 'internal notes', checked: '2026-12-03', reviewBy: '2027-05-01', hideAfter: '2027-11-01'), 'NZ', 800, plug: false),
+  PlugInRule(RuleMeta('plug-nz', sourceName: 'Electricity Authority, Plug-in generation', sourceUrl: 'https://www.ea.govt.nz/your-power/plug-in-generation/', sourceDoc: 'internal notes', checked: '2026-12-25', reviewBy: '2027-05-01', hideAfter: '2027-11-01'), 'NZ', 800, plug: false),
   PlugInRule(RuleMeta('plug-au-wa', sourceName: 'WA Government, Consultation on legalising plug-in solar and batteries', sourceUrl: 'https://www.wa.gov.au/government/document-collections/plug-power-balcony-solar-consultation-legalising-plug-solar-and-batteries', sourceDoc: 'internal notes', checked: '2026-12-25', reviewBy: '2027-03-01', hideAfter: '2027-09-01'), 'AU-WA', 800, plug: false),
   PlugInRule(RuleMeta('plug-jp', sourceName: 'Renewable Energy Institute, plug-in solar roadmap for Japan (June 2026), section 2.1', sourceUrl: 'https://www.renewable-ei.org/pdfdownload/activities/REI_Japan_PlugInSolar_Roadmap_20260601.pdf', sourceDoc: 'internal notes', checked: '2026-12-25', reviewBy: '2027-06-01', hideAfter: '2027-12-01'), 'JP', 800, plug: false),
   PlugInRule(RuleMeta('plug-no', sourceName: 'DSB, Dette bør du vite om balkongpanel', sourceUrl: 'https://www.dsb.no/sikkerhverdag/strom/dette-bor-du-vite-om-balkongpanel/', sourceDoc: 'internal notes', checked: '2026-12-24', reviewBy: '2027-06-01', hideAfter: '2027-12-01'), 'NO', 800, plug: false),
@@ -274,10 +274,11 @@ const plugInRules = <PlugInRule>[
   PlugInRule(RuleMeta('plug-us-vt', sourceName: 'Vermont Act 149 (2026), S.202, 30 V.S.A. § 256', sourceUrl: 'https://legislature.vermont.gov/Documents/2026/Docs/ACTS/ACT149/ACT149%20As%20Enacted.pdf', sourceDoc: 'internal notes', checked: '2026-12-24', reviewBy: '2027-11-01', hideAfter: '2028-05-01', validFrom: '2026-07-01'), 'US-VT', 1200),
   PlugInRule(RuleMeta('plug-us-me', sourceName: '35-A M.R.S. § 3475 (PL 2025, c. 644, LD 1730)', sourceUrl: 'https://legislature.maine.gov/statutes/35-a/title35-Asec3475.html', sourceDoc: 'internal notes', checked: '2026-12-24', reviewBy: '2027-11-01', hideAfter: '2028-05-01', validFrom: '2026-07-29'), 'US-ME', 420),
   PlugInRule(RuleMeta('plug-us-ct', sourceName: 'Connecticut Public Act 26-127 (HB 5340), section 9', sourceUrl: 'https://prdext3.cga.ct.gov/2026/ACT/PA/PDF/2026PA-00127-R00HB-05340-PA.PDF', sourceDoc: 'internal notes', checked: '2026-12-24', reviewBy: '2027-11-01', hideAfter: '2028-05-01', validFrom: '2026-10-01'), 'US-CT', 1200),
-  PlugInRule(RuleMeta('plug-us-va', sourceName: 'Code of Virginia § 56-596.8 (2026, cc. 998, 1052)', sourceUrl: 'https://law.lis.virginia.gov/vacode/title56/chapter23/section56-596.8/', sourceDoc: 'internal notes', checked: '2026-12-03', reviewBy: '2027-11-01', hideAfter: '2028-05-01', validFrom: '2027-01-01'), 'US-VA', 1200),
+  PlugInRule(RuleMeta('plug-us-va', sourceName: 'Code of Virginia § 56-596.8 (2026, cc. 998, 1052)', sourceUrl: 'https://law.lis.virginia.gov/vacode/title56/chapter23/section56-596.8/', sourceDoc: 'internal notes', checked: '2026-12-25', reviewBy: '2027-11-01', hideAfter: '2028-05-01', validFrom: '2027-01-01'), 'US-VA', 1200),
   PlugInRule(RuleMeta('plug-us-nj', sourceName: 'NJ Governor, "Governor Sherrill signs the Garden State Balcony Solar Act" (S2368/A4836), 1 September 2026', sourceUrl: 'https://www.nj.gov/governor/news/2026/20260901a.shtml', sourceDoc: 'internal notes', checked: '2026-12-25', reviewBy: '2027-11-01', hideAfter: '2028-05-01', validFrom: '2027-03-01'), 'US-NJ', 1200),
   PlugInRule(RuleMeta('plug-us-nh', sourceName: 'RSA 362-A:10 (2026, 262:2, eff. Jan. 1, 2027)', sourceUrl: 'https://gc.nh.gov/rsa/html/XXXIV/362-A/362-A-10.htm', sourceDoc: 'internal notes', checked: '2026-12-06', reviewBy: '2027-11-01', hideAfter: '2028-05-01', validFrom: '2027-01-01'), 'US-NH', 1200),
   PlugInRule(RuleMeta('plug-us-ca', sourceName: 'KQED, "California officially legalizes balcony solar" (SB 868, Chapter 985, Statutes of 2026), with the Assembly Utilities and Energy Committee analysis', sourceUrl: 'https://kqed.org/science/2002120/california-officially-legalizes-balcony-solar-opening-the-market-to-the-new-technology', sourceDoc: 'internal notes', checked: '2026-12-03', reviewBy: '2027-03-01', hideAfter: '2027-09-01', validFrom: '2027-01-01', validUntil: '2029-12-31'), 'US-CA', 1200),
+  PlugInRule(RuleMeta('plug-hu', sourceName: '280/2024. (IX. 30.) Korm. rendelet (TÉKA) 43. § (3)', sourceUrl: 'https://njt.jog.gov.hu/jogszabaly/2024-280-20-22', checked: '2026-12-25', reviewBy: '2027-06-01', hideAfter: '2027-12-01'), 'HU', 800, plug: false),
 ];
 
 const questionRules = <QuestionRule>[
@@ -304,12 +305,12 @@ const factRules = <FactRule>[
   FactRule(RuleMeta('nl-feed-in-minimum', sourceName: 'Energiewet, artikel 2.34 (tekst vanaf 1 januari 2027)', sourceUrl: 'https://wetten.overheid.nl/BWBR0050714/2027-01-01', sourceDoc: 'internal notes', checked: '2026-12-24', reviewBy: '2027-05-21', validFrom: '2027-01-01', validUntil: '2029-12-31'), 'NL', FactKind.feedInMinimum),
   FactRule(RuleMeta('nl-feed-in-costs', sourceName: 'Staatscourant 2026, 28208 (Wijziging van de Energieregeling)', sourceUrl: 'https://zoek.officielebekendmakingen.nl/stcrt-2026-28208.html', sourceDoc: 'internal notes', checked: '2026-12-24', reviewBy: '2027-05-21', validFrom: '2027-01-01'), 'NL', FactKind.feedInCosts),
   FactRule(RuleMeta('nl-battery-tax', sourceName: 'Rijksoverheid, Dubbele belasting thuisbatterijen te voorkomen vanaf 2027 (7 December 2026)', sourceUrl: 'https://www.rijksoverheid.nl/actueel/nieuws/2026/12/07/dubbele-belasting-thuisbatterijen-te-voorkomen-vanaf-2027', sourceDoc: 'internal notes', checked: '2026-12-25', reviewBy: '2027-05-21', validFrom: '2027-01-01'), 'NL', FactKind.batteryTax),
-  FactRule(RuleMeta('nz-time-varying-offer', sourceName: 'Electricity Authority, Time-varying price plan requirements – Retailer Guidance', sourceUrl: 'https://www.ea.govt.nz/documents/8427/Time-varying_price_plan_requirements_-_Retailer_Guidance.pdf', sourceDoc: 'internal notes', checked: '2026-12-04', reviewBy: '2027-06-01', validFrom: '2026-10-01'), 'NZ', FactKind.timeVaryingOffer),
+  FactRule(RuleMeta('nz-time-varying-offer', sourceName: 'Electricity Authority, Time-varying price plan requirements – Retailer Guidance', sourceUrl: 'https://www.ea.govt.nz/documents/8427/Time-varying_price_plan_requirements_-_Retailer_Guidance.pdf', sourceDoc: 'internal notes', checked: '2026-12-25', reviewBy: '2027-06-01', validFrom: '2026-10-01'), 'NZ', FactKind.timeVaryingOffer),
   FactRule(RuleMeta('es-surplus-capped', sourceName: 'Real Decreto 244/2019, art. 14.3 (BOE)', sourceUrl: 'https://www.boe.es/buscar/act.php?id=BOE-A-2019-5089', sourceDoc: 'internal notes', checked: '2026-12-05', reviewBy: '2027-06-01'), 'ES', FactKind.surplusCapped),
   FactRule(RuleMeta('de-negative-price-no-payment', sourceName: 'Bundesregierung, Mehr Direktvermarktung von Solarstrom (Solarspitzengesetz, EEG § 51)', sourceUrl: 'https://www.bundesregierung.de/breg-de/aktuelles/energiewende-2320072', checked: '2026-12-24', reviewBy: '2027-06-01', validFrom: '2025-02-25'), 'DE', FactKind.negativePriceNoPayment),
   FactRule(RuleMeta('de-export-cap-60', sourceName: 'EEG 2023, § 9 Abs. 2 (gesetze-im-internet.de)', sourceUrl: 'https://www.gesetze-im-internet.de/eeg_2014/__9.html', checked: '2026-12-05', reviewBy: '2027-06-01'), 'DE', FactKind.exportCap),
   FactRule(RuleMeta('de-14a-time-variable-grid', sourceName: 'Bundesnetzagentur, Steuerbare Verbrauchseinrichtungen (§ 14a EnWG)', sourceUrl: 'https://www.bundesnetzagentur.de/DE/Vportal/Energie/SteuerbareVBE/start.html', checked: '2026-12-05', reviewBy: '2027-06-01', validFrom: '2025-04-01'), 'DE', FactKind.timeVariableGridFee),
-  FactRule(RuleMeta('us-ca-nbt-export-adder', sourceName: 'CPUC, Net Billing Tariff', sourceUrl: 'https://www.cpuc.ca.gov/NEM', checked: '2026-12-05', reviewBy: '2027-06-01', validUntil: '2027-12-31'), 'US-CA', FactKind.exportCreditLocked),
+  FactRule(RuleMeta('us-ca-nbt-export-adder', sourceName: 'CPUC, Net Billing Tariff', sourceUrl: 'https://www.cpuc.ca.gov/NEM', checked: '2026-12-25', reviewBy: '2027-06-01', validUntil: '2027-12-31'), 'US-CA', FactKind.exportCreditLocked),
   FactRule(RuleMeta('it-complaint-help', sourceName: 'ARERA, Conciliazione', sourceUrl: 'https://www.arera.it/consumatori/conciliazione', checked: '2026-12-25', reviewBy: '2027-06-01'), 'IT', FactKind.complaintHelp, name: 'Servizio Conciliazione'),
   FactRule(RuleMeta('cz-complaint-help', sourceName: 'ERÚ, Spor s dodavatelem', sourceUrl: 'https://eru.gov.cz/spor-s-dodavatelem', checked: '2026-12-25', reviewBy: '2027-06-01'), 'CZ', FactKind.complaintHelp, name: 'ERÚ'),
   FactRule(RuleMeta('se-complaint-help', sourceName: 'Konsumenternas Energimarknadsbyrå', sourceUrl: 'https://energimarknadsbyran.se/', checked: '2026-12-25', reviewBy: '2027-06-01'), 'SE', FactKind.complaintHelp, name: 'Energimarknadsbyrån'),
@@ -344,6 +345,67 @@ const factRules = <FactRule>[
   FactRule(RuleMeta('pl-time-varying-offer', sourceName: 'URE, ceny dynamiczne', sourceUrl: 'https://www.ure.gov.pl/pl/urzad/informacje-ogolne/aktualnosci/13308,Juz-ponad-48-tys-gospodarstw-domowych-korzysta-z-umow-z-cenami-dynamicznymi.html', checked: '2026-12-25', reviewBy: '2027-06-01', validFrom: '2024-08-24'), 'PL', FactKind.timeVaryingOffer),
   FactRule(RuleMeta('se-time-varying-offer', sourceName: 'Energimarknadsinspektionen', sourceUrl: 'https://ei.se/bransch/ellagens-kundnara-bestammelser/kundnara-bestammelser---elhandelsforetag/skyldighet-att-erbjuda-avtal', checked: '2026-12-25', reviewBy: '2027-06-01'), 'SE', FactKind.timeVaryingOffer),
   FactRule(RuleMeta('fi-time-varying-offer', sourceName: 'Finlex, sähkömarkkinalaki 68 a §', sourceUrl: 'https://www.finlex.fi/api/media/statute/691577/mainPdf/main.pdf?timestamp=2023-03-22T22:00:00.000Z', checked: '2026-12-25', reviewBy: '2027-06-01', validFrom: '2023-06-01'), 'FI', FactKind.timeVaryingOffer),
+  FactRule(RuleMeta('be-complaint-help', sourceName: 'European Commission, Consumer Redress in the EU', sourceUrl: 'https://consumer-redress.ec.europa.eu/list-alternative-dispute-resolution-adr-bodies/belgium-ombudsdienst-voor-energie-le-service-de-mediation-de-lenergie_en', checked: '2026-12-25', reviewBy: '2027-06-01'), 'BE', FactKind.complaintHelp, name: 'Ombudsdienst voor Energie / Service de Médiation de l’Energie'),
+  FactRule(RuleMeta('bg-complaint-help', sourceName: 'European Commission, Consumer Redress in the EU', sourceUrl: 'https://consumer-redress.ec.europa.eu/list-alternative-dispute-resolution-adr-bodies/bulgaria-sektorna-pomiritelna-komisiya-za-razglezhdane-na-sporove-v-oblastta-na-elektricheskata_en', checked: '2026-12-25', reviewBy: '2027-06-01'), 'BG', FactKind.complaintHelp, name: 'Секторна помирителна комисия (КЗП)'),
+  FactRule(RuleMeta('ee-complaint-help', sourceName: 'European Commission, Consumer Redress in the EU', sourceUrl: 'https://consumer-redress.ec.europa.eu/list-alternative-dispute-resolution-adr-bodies/estonia-tarbijavaidluste-komisjon_en', checked: '2026-12-25', reviewBy: '2027-06-01'), 'EE', FactKind.complaintHelp, name: 'Tarbijavaidluste komisjon'),
+  FactRule(RuleMeta('fr-complaint-help', sourceName: 'European Commission, Consumer Redress in the EU', sourceUrl: 'https://consumer-redress.ec.europa.eu/list-alternative-dispute-resolution-adr-bodies/france-mediateur-national-de-lenergie-mne_en', checked: '2026-12-25', reviewBy: '2027-06-01'), 'FR', FactKind.complaintHelp, name: 'Médiateur national de l’énergie'),
+  FactRule(RuleMeta('de-complaint-help', sourceName: 'European Commission, Consumer Redress in the EU', sourceUrl: 'https://consumer-redress.ec.europa.eu/list-alternative-dispute-resolution-adr-bodies/germany-schlichtungsstelle-energie-e-v_en', checked: '2026-12-25', reviewBy: '2027-06-01'), 'DE', FactKind.complaintHelp, name: 'Schlichtungsstelle Energie'),
+  FactRule(RuleMeta('gr-complaint-help', sourceName: 'European Commission, Consumer Redress in the EU', sourceUrl: 'https://consumer-redress.ec.europa.eu/list-alternative-dispute-resolution-adr-bodies/greece-rythmistiki-arhi-apoblitonenergeias-kai-ydaton-raaey_en', checked: '2026-12-25', reviewBy: '2027-06-01'), 'GR', FactKind.complaintHelp, name: 'ΡΑΑΕΥ'),
+  FactRule(RuleMeta('ie-complaint-help', sourceName: 'European Commission, Consumer Redress in the EU', sourceUrl: 'https://consumer-redress.ec.europa.eu/list-alternative-dispute-resolution-adr-bodies/ireland-commission-regulation-utilities_en', checked: '2026-12-25', reviewBy: '2027-06-01'), 'IE', FactKind.complaintHelp, name: 'CRU'),
+  FactRule(RuleMeta('lv-complaint-help', sourceName: 'European Commission, Consumer Redress in the EU', sourceUrl: 'https://consumer-redress.ec.europa.eu/list-alternative-dispute-resolution-adr-bodies/latvia-sabiedrisko-pakalpojumu-regulesanas-komisija_en', checked: '2026-12-25', reviewBy: '2027-06-01'), 'LV', FactKind.complaintHelp, name: 'SPRK'),
+  FactRule(RuleMeta('lt-complaint-help', sourceName: 'European Commission, Consumer Redress in the EU', sourceUrl: 'https://consumer-redress.ec.europa.eu/list-alternative-dispute-resolution-adr-bodies/lithuania-valstybine-energetikos-reguliavimo-taryba_en', checked: '2026-12-25', reviewBy: '2027-06-01'), 'LT', FactKind.complaintHelp, name: 'VERT'),
+  FactRule(RuleMeta('lu-complaint-help', sourceName: 'European Commission, Consumer Redress in the EU', sourceUrl: 'https://consumer-redress.ec.europa.eu/list-alternative-dispute-resolution-adr-bodies/luxembourg-institut-luxembourgeois-de-regulation-ilr_en', checked: '2026-12-25', reviewBy: '2027-06-01'), 'LU', FactKind.complaintHelp, name: 'ILR'),
+  FactRule(RuleMeta('no-complaint-help', sourceName: 'European Commission, Consumer Redress in the EU', sourceUrl: 'https://consumer-redress.ec.europa.eu/list-alternative-dispute-resolution-adr-bodies/norway-elklagenemnda_en', checked: '2026-12-25', reviewBy: '2027-06-01'), 'NO', FactKind.complaintHelp, name: 'Elklagenemnda'),
+  FactRule(RuleMeta('pl-complaint-help', sourceName: 'European Commission, Consumer Redress in the EU', sourceUrl: 'https://consumer-redress.ec.europa.eu/list-alternative-dispute-resolution-adr-bodies/poland-koordynator-do-spraw-negocjacji-przy-prezesie-urzedu-regulacji-energetyki_en', checked: '2026-12-25', reviewBy: '2027-06-01'), 'PL', FactKind.complaintHelp, name: 'Koordynator do spraw negocjacji (URE)'),
+  FactRule(RuleMeta('pt-complaint-help', sourceName: 'European Commission, Consumer Redress in the EU', sourceUrl: 'https://consumer-redress.ec.europa.eu/list-alternative-dispute-resolution-adr-bodies/portugal-cniacc-centro-nacional-de-informacao-e-arbitragem-de-conflitos-de-consumo_en', checked: '2026-12-25', reviewBy: '2027-06-01'), 'PT', FactKind.complaintHelp, name: 'CNIACC'),
+  FactRule(RuleMeta('ro-complaint-help', sourceName: 'European Commission, Consumer Redress in the EU', sourceUrl: 'https://consumer-redress.ec.europa.eu/list-alternative-dispute-resolution-adr-bodies/romania-autoritatea-nationala-pentru-protectia-consumatorilor-directia-de-solutionare-alternativa_en', checked: '2026-12-25', reviewBy: '2027-06-01'), 'RO', FactKind.complaintHelp, name: 'ANPC (SAL)'),
+  FactRule(RuleMeta('sk-complaint-help', sourceName: 'European Commission, Consumer Redress in the EU', sourceUrl: 'https://consumer-redress.ec.europa.eu/list-alternative-dispute-resolution-adr-bodies/slovakia-urad-pre-regulaciu-sietovych-odvetvi_en', checked: '2026-12-25', reviewBy: '2027-06-01'), 'SK', FactKind.complaintHelp, name: 'ÚRSO'),
+  FactRule(RuleMeta('es-complaint-help', sourceName: 'European Commission, Consumer Redress in the EU', sourceUrl: 'https://consumer-redress.ec.europa.eu/list-alternative-dispute-resolution-adr-bodies/spain-junta-arbitral-nacional-de-consumo_en', checked: '2026-12-25', reviewBy: '2027-06-01'), 'ES', FactKind.complaintHelp, name: 'Junta Arbitral Nacional de Consumo'),
+  FactRule(RuleMeta('at-complaint-help', sourceName: 'European Commission, Consumer Redress in the EU', sourceUrl: 'https://consumer-redress.ec.europa.eu/list-alternative-dispute-resolution-adr-bodies/austria-energie-control-austria_en', checked: '2026-12-25', reviewBy: '2027-06-01'), 'AT', FactKind.complaintHelp, name: 'Schlichtungsstelle der E-Control'),
+  FactRule(RuleMeta('gb-complaint-help', sourceName: 'Energy Ombudsman', sourceUrl: 'https://www.energyombudsman.org/', checked: '2026-12-25', reviewBy: '2027-06-01'), 'GB', FactKind.complaintHelp, name: 'Energy Ombudsman'),
+  FactRule(RuleMeta('gb-nir-complaint-help', sourceName: 'Utility Regulator, Consumer Guide', sourceUrl: 'https://www.uregni.gov.uk/files/uregni/media-files/Consumer%20Guide.pdf', checked: '2026-12-25', reviewBy: '2027-06-01'), 'GB-NIR', FactKind.complaintHelp, name: 'The Consumer Council'),
+  FactRule(RuleMeta('at-feed-in-tax-free', sourceName: 'BMF, Überschusseinspeisung', sourceUrl: 'https://www.bmf.gv.at/themen/klimapolitik/steuerliche-aspekte-bei-photovoltaikanlagen-von-privatpersonen/ueberschusseinspeisung.html', checked: '2026-12-25', reviewBy: '2027-06-01'), 'AT', FactKind.feedInTaxFree),
+  FactRule(RuleMeta('ca-on-credits-expire', sourceName: 'Ontario Energy Board, Net metering', sourceUrl: 'https://www.oeb.ca/consumer-information-and-protection/net-metering', checked: '2026-12-25', reviewBy: '2027-06-01'), 'CA-ON', FactKind.creditsExpire, months: 12),
+  FactRule(RuleMeta('my-offset-same-month', sourceName: 'SEDA Malaysia, Guidelines for Solar ACCELERATED, 3.6.1', sourceUrl: 'https://www.seda.gov.my/reportal/wp-content/uploads/2025/12/GUIDELINES-FOR-SOLAR-ACCELERATED.pdf', checked: '2026-12-25', reviewBy: '2027-06-01'), 'MY', FactKind.offsetSameMonth),
+  FactRule(RuleMeta('de-share-surplus', sourceName: 'EnWG § 42c', sourceUrl: 'https://www.gesetze-im-internet.de/enwg_2005/__42c.html', checked: '2026-12-25', reviewBy: '2027-06-01'), 'DE', FactKind.shareSurplus),
+  FactRule(RuleMeta('at-share-surplus', sourceName: 'E-Control, Energiegemeinschaften', sourceUrl: 'https://www.e-control.at/energiegemeinschaften', checked: '2026-12-25', reviewBy: '2027-06-01'), 'AT', FactKind.shareSurplus),
+  FactRule(RuleMeta('be-vlg-share-surplus', sourceName: 'Vlaamse overheid, Zonnepanelen', sourceUrl: 'https://www.vlaanderen.be/zonnepanelen', checked: '2026-12-25', reviewBy: '2027-06-01'), 'BE-VLG', FactKind.shareSurplus),
+  FactRule(RuleMeta('be-bru-share-surplus', sourceName: 'Sibelga, Peer-to-peer energiedelen', sourceUrl: 'https://www.sibelga.be/nl/aansluitingen-meters/duurzame-energie/energiedelen/peer-to-peer-energiedelen', checked: '2026-12-25', reviewBy: '2027-06-01'), 'BE-BRU', FactKind.shareSurplus),
+  FactRule(RuleMeta('it-share-surplus', sourceName: 'MASE, Decalogo CER', sourceUrl: 'https://www.mase.gov.it/sites/default/files/Decalogo-CER.pdf', checked: '2026-12-25', reviewBy: '2027-06-01'), 'IT', FactKind.shareSurplus),
+  FactRule(RuleMeta('ch-share-surplus', sourceName: 'Kanton Zürich, Lokale Elektrizitätsgemeinschaften', sourceUrl: 'https://www.zh.ch/de/news-uebersicht/mitteilungen/2026/umwelt-tiere/klima/lokale-elektrizitaetsgemeinschaften.html', checked: '2026-12-25', reviewBy: '2027-06-01'), 'CH', FactKind.shareSurplus),
+  FactRule(RuleMeta('fr-share-surplus', sourceName: 'Enedis, Guide autoconsommation collective', sourceUrl: 'https://enedis.fr/media/3487/download', checked: '2026-12-25', reviewBy: '2027-06-01'), 'FR', FactKind.shareSurplus),
+  FactRule(RuleMeta('lv-old-scheme-date', sourceName: 'Elektroenerģijas tirgus likums, pārejas noteikumi 110', sourceUrl: 'https://likumi.lv/ta/id/108834-elektroenergijas-tirgus-likums', checked: '2026-12-25', reviewBy: '2027-06-01', validUntil: '2029-02-28'), 'LV', FactKind.oldSchemeDate),
+  FactRule(RuleMeta('de-register-after', sourceName: 'MaStRV § 5', sourceUrl: 'https://www.gesetze-im-internet.de/mastrv/__5.html', checked: '2026-12-25', reviewBy: '2027-06-01'), 'DE', FactKind.registerAfter, name: 'Marktstammdatenregister'),
+  FactRule(RuleMeta('gb-register-after', sourceName: 'SSEN, Installations up to 3.68 kW per phase', sourceUrl: 'https://www.ssen.co.uk/our-services/new-supplies/generation-connections/micro-generation-connections/installations-up-to-3.68kw-per-phase-at-a-single-premises', checked: '2026-12-25', reviewBy: '2027-06-01'), 'GB', FactKind.registerAfter, name: 'DNO'),
+  FactRule(RuleMeta('gb-nir-register-after', sourceName: 'NIE Networks, Micro-scale generation', sourceUrl: 'https://www.nienetworks.co.uk/connections/generation-connections/micro-scale', checked: '2026-12-25', reviewBy: '2027-06-01'), 'GB-NIR', FactKind.registerAfter, name: 'NIE Networks'),
+  FactRule(RuleMeta('be-bru-register-after', sourceName: 'Sibelga, Groene energie produceren in 10 stappen', sourceUrl: 'https://www.sibelga.be/nl/aansluitingen-meters/duurzame-energie/zonnepanelen/zelf-energie-produceren-in-10-stappen', checked: '2026-12-25', reviewBy: '2027-06-01'), 'BE-BRU', FactKind.registerAfter, name: 'Sibelga'),
+  FactRule(RuleMeta('nl-register-before', sourceName: 'Stedin, Aanmelden zonnepanelen', sourceUrl: 'https://www.stedin.net/aanmelden-zonnepanelen', checked: '2026-12-25', reviewBy: '2027-06-01'), 'NL', FactKind.registerBefore, name: 'energieleveren.nl'),
+  FactRule(RuleMeta('ie-register-before', sourceName: 'ESB Networks, Micro-generation', sourceUrl: 'https://www.esbnetworks.ie/services/get-connected/renewable-connection/micro-generation', checked: '2026-12-25', reviewBy: '2027-06-01'), 'IE', FactKind.registerBefore, name: 'ESB Networks (NC6)'),
+  FactRule(RuleMeta('fr-register-before', sourceName: 'Service-Public, F31497', sourceUrl: 'https://www.service-public.fr/particuliers/vosdroits/F31497', checked: '2026-12-25', reviewBy: '2027-06-01'), 'FR', FactKind.registerBefore, name: 'Enedis'),
+  FactRule(RuleMeta('ca-qc-register-before', sourceName: 'Hydro-Québec, Autoproduction', sourceUrl: 'https://www.hydroquebec.com/autoproduction/', checked: '2026-12-25', reviewBy: '2027-06-01'), 'CA-QC', FactKind.registerBefore, name: 'Hydro-Québec'),
+  FactRule(RuleMeta('ca-bc-register-before', sourceName: 'BC Hydro, Solar panels', sourceUrl: 'https://bchydro.com/powersmart/residential/tips-technologies/solar-panels.html', checked: '2026-12-25', reviewBy: '2027-06-01'), 'CA-BC', FactKind.registerBefore, name: 'BC Hydro'),
+  FactRule(RuleMeta('nl-no-vat-home', sourceName: 'Belastingdienst, Zonnepanelen nultarief', sourceUrl: 'https://www.belastingdienst.nl/wps/wcm/connect/nl/btw/content/zonnepanelen-nultarief', checked: '2026-12-25', reviewBy: '2027-06-01'), 'NL', FactKind.noVatHome),
+  FactRule(RuleMeta('ie-no-vat-home', sourceName: 'Revenue, Solar panels (Tax and Duty Manual)', sourceUrl: 'https://www.revenue.ie/en/tax-professionals/tdm/value-added-tax/part03-taxable-transactions-goods-ica-services/Services/solar-panels.pdf', checked: '2026-12-25', reviewBy: '2027-06-01'), 'IE', FactKind.noVatHome),
+  FactRule(RuleMeta('de-small-solar-tax-free', sourceName: 'EStG § 3 Nr. 72', sourceUrl: 'https://www.gesetze-im-internet.de/estg/__3.html', checked: '2026-12-25', reviewBy: '2027-06-01'), 'DE', FactKind.smallSolarTaxFree),
+  FactRule(RuleMeta('fr-small-solar-tax-free', sourceName: 'BOFiP, installations de 3 kWc au plus', sourceUrl: 'https://bofip.impots.gouv.fr/bofip/8123-PGP.html', checked: '2026-12-25', reviewBy: '2027-06-01'), 'FR', FactKind.smallSolarTaxFree),
+  FactRule(RuleMeta('gb-small-solar-tax-free', sourceName: 'ITTOIA 2005, section 782A', sourceUrl: 'https://www.legislation.gov.uk/ukpga/2005/5/section/782A', checked: '2026-12-25', reviewBy: '2027-06-01'), 'GB', FactKind.smallSolarTaxFree),
+  FactRule(RuleMeta('ee-small-solar-tax-free', sourceName: 'EMTA, Muud tulu liigid', sourceUrl: 'https://www.emta.ee/eraklient/maksud-ja-tasumine/maksustatavad-tulud/muud-tulu-liigid', checked: '2026-12-25', reviewBy: '2027-06-01'), 'EE', FactKind.smallSolarTaxFree),
+  FactRule(RuleMeta('de-feed-in-twenty-years', sourceName: 'EEG § 25', sourceUrl: 'https://www.gesetze-im-internet.de/eeg_2014/__25.html', checked: '2026-12-25', reviewBy: '2027-06-01'), 'DE', FactKind.feedInTwentyYears),
+  FactRule(RuleMeta('fr-feed-in-twenty-years', sourceName: 'Service-Public, F31497', sourceUrl: 'https://www.service-public.fr/particuliers/vosdroits/F31497', checked: '2026-12-25', reviewBy: '2027-06-01'), 'FR', FactKind.feedInTwentyYears),
+  FactRule(RuleMeta('ch-feed-in-market-hour', sourceName: 'BFE, Erläuterungen Energieverordnung', sourceUrl: 'https://pubdb.bfe.admin.ch/de/publication/download/12628', checked: '2026-12-25', reviewBy: '2027-06-01', validFrom: '2027-01-01'), 'CH', FactKind.feedInMarketHour),
+  FactRule(RuleMeta('au-nsw-remote-turn-down', sourceName: 'NSW Government, Emergency Backstop Mechanism', sourceUrl: 'https://www.energy.nsw.gov.au/emergency-backstop-mechanism', checked: '2026-12-25', reviewBy: '2027-06-01'), 'AU-NSW', FactKind.remoteTurnDown),
+  FactRule(RuleMeta('au-qld-remote-turn-down', sourceName: 'Queensland Treasury, Emergency backstop mechanism', sourceUrl: 'https://www.treasury.qld.gov.au/policies-and-programs/energy/emergency-backstop-mechanism/', checked: '2026-12-25', reviewBy: '2027-06-01'), 'AU-QLD', FactKind.remoteTurnDown),
+  FactRule(RuleMeta('au-wa-remote-turn-down', sourceName: 'WA Government, Emergency Solar Management', sourceUrl: 'https://www.wa.gov.au/organisation/energy-policy-wa/emergency-solar-management', checked: '2026-12-25', reviewBy: '2027-06-01'), 'AU-WA', FactKind.remoteTurnDown),
+  FactRule(RuleMeta('jp-power-cut-socket', sourceName: '資源エネルギー庁', sourceUrl: 'https://www.enecho.meti.go.jp/category/saving_and_new/saiene/kaitori/dl/announce/20180906.pdf', checked: '2026-12-25', reviewBy: '2027-06-01'), 'JP', FactKind.powerCutSocket),
+  FactRule(RuleMeta('au-vic-panel-support', sourceName: 'Solar Victoria, Solar panel rebate', sourceUrl: 'https://www.solar.vic.gov.au/solar-panel-rebate', checked: '2026-12-25', reviewBy: '2027-06-01', validUntil: '2027-06-30'), 'AU-VIC', FactKind.panelSupport, name: 'Solar Homes'),
+  FactRule(RuleMeta('no-panel-support', sourceName: 'Enova, Solcelleanlegg', sourceUrl: 'https://www.enova.no/privat/alle-energitiltak/solenergi/solcelleanlegg/', checked: '2026-12-25', reviewBy: '2027-06-01'), 'NO', FactKind.panelSupport, name: 'Enova'),
+  FactRule(RuleMeta('sk-panel-support', sourceName: 'SIEA, Zelená domácnostiam', sourceUrl: 'https://www.zelenadomacnostiam.sk/', checked: '2026-12-25', reviewBy: '2027-06-01'), 'SK', FactKind.panelSupport, name: 'Zelená domácnostiam'),
+  FactRule(RuleMeta('lu-panel-support', sourceName: 'Guichet.lu, Klimabonus 2026', sourceUrl: 'https://guichet.public.lu/en/citoyens/logement/aides/klimabonus-2026/aide-installations-techniques.html', checked: '2026-12-25', reviewBy: '2027-06-01'), 'LU', FactKind.panelSupport, name: 'Klimabonus'),
+  FactRule(RuleMeta('ca-qc-panel-support', sourceName: 'Hydro-Québec, Autoproduction', sourceUrl: 'https://www.hydroquebec.com/autoproduction/', checked: '2026-12-25', reviewBy: '2027-06-01'), 'CA-QC', FactKind.panelSupport, name: 'Hydro-Québec'),
+  FactRule(RuleMeta('ca-bc-panel-support', sourceName: 'BC Hydro, Rebates for solar panels', sourceUrl: 'https://www.bchydro.com/solarrebate', checked: '2026-12-25', reviewBy: '2027-06-01'), 'CA-BC', FactKind.panelSupport, name: 'BC Hydro'),
+  FactRule(RuleMeta('se-panel-support', sourceName: 'Skatteverket, Grön teknik', sourceUrl: 'https://www.skatteverket.se/gronteknik', checked: '2026-12-25', reviewBy: '2027-06-01'), 'SE', FactKind.panelSupport, name: 'grön teknik (Skatteverket)'),
+  FactRule(RuleMeta('lv-panel-support', sourceName: 'Latvijas Vēstnesis, 2026/175.12', sourceUrl: 'https://www.vestnesis.lv/op/2026/175.12', checked: '2026-12-25', reviewBy: '2027-06-01', validUntil: '2029-12-31'), 'LV', FactKind.panelSupport, name: 'EKII'),
+  FactRule(RuleMeta('pt-register-before', sourceName: 'ADENE, Manual digital do autoconsumo', sourceUrl: 'https://www.adene.pt/wp-content/uploads/2022/11/Manual-Digital-Autoconsumo-e-Comunidade-de-Energia-Renovavel-Guia-Legislativo.pdf', checked: '2026-12-25', reviewBy: '2027-06-01'), 'PT', FactKind.registerBefore, name: 'DGEG'),
 ];
 
 const holidayRules = <HolidayRule>[
@@ -910,6 +972,170 @@ const holidayRules = <HolidayRule>[
     HolidayDay(HolidayKind.fixed, 12, 25, 0),
     HolidayDay(HolidayKind.date, 2027, 7, 5),
   ]),
+  HolidayRule(RuleMeta('us_xcel_mn', sourceName: 'Northern States Power (Xcel Energy) Minnesota, Residential Time of Day Service', sourceUrl: 'https://www.xcelenergy.com/staticfiles/xe-responsive/Company/Rates%20&%20Regulations/Regulatory%20Filings/Me_Section_5.pdf', checked: '2026-12-25', reviewBy: '2027-12-01'), 'us_xcel_mn', [
+    HolidayDay(HolidayKind.fixed, 1, 1, 0),
+    HolidayDay(HolidayKind.easter, -2, 0, 0),
+    HolidayDay(HolidayKind.nthWeekday, 5, 1, -1),
+    HolidayDay(HolidayKind.fixed, 7, 4, 0),
+    HolidayDay(HolidayKind.nthWeekday, 9, 1, 1),
+    HolidayDay(HolidayKind.nthWeekday, 11, 4, 4),
+    HolidayDay(HolidayKind.fixed, 12, 25, 0),
+    HolidayDay(HolidayKind.date, 2027, 7, 5),
+    HolidayDay(HolidayKind.date, 2027, 12, 24),
+    HolidayDay(HolidayKind.date, 2027, 12, 31),
+  ]),
+  HolidayRule(RuleMeta('us_duke_oh', sourceName: 'Duke Energy Ohio, Rate TD (PUCO No. 19)', sourceUrl: 'https://dam.assets.ohio.gov/image/upload/puco.ohio.gov/empliibrary/files/docketing/tariffs/Electric/Duke%20Energy%20Ohio%20-%20Electric/PUCO%2019%20Schedules%20of%20Rates,%20Classifications,%20Rules%20and%20Regulations%20(1).pdf', checked: '2026-12-25', reviewBy: '2027-12-01'), 'us_duke_oh', [
+    HolidayDay(HolidayKind.fixed, 1, 1, 0),
+    HolidayDay(HolidayKind.nthWeekday, 2, 1, 3),
+    HolidayDay(HolidayKind.easter, -2, 0, 0),
+    HolidayDay(HolidayKind.nthWeekday, 5, 1, -1),
+    HolidayDay(HolidayKind.fixed, 7, 4, 0),
+    HolidayDay(HolidayKind.nthWeekday, 9, 1, 1),
+    HolidayDay(HolidayKind.nthWeekday, 10, 1, 2),
+    HolidayDay(HolidayKind.fixed, 11, 11, 0),
+    HolidayDay(HolidayKind.nthWeekday, 11, 4, 4),
+    HolidayDay(HolidayKind.fixed, 12, 25, 0),
+    HolidayDay(HolidayKind.date, 2027, 7, 5),
+  ]),
+  HolidayRule(RuleMeta('us_nh', sourceName: 'Eversource New Hampshire, Rate R-OTOD 2', sourceUrl: 'https://www.eversource.com/docs/default-source/rates-tariffs/electric-delivery-service-tariff-nh.pdf', checked: '2026-12-25', reviewBy: '2027-12-01'), 'us_nh', [
+    HolidayDay(HolidayKind.fixed, 1, 1, 0),
+    HolidayDay(HolidayKind.nthWeekday, 1, 1, 3),
+    HolidayDay(HolidayKind.nthWeekday, 2, 1, 3),
+    HolidayDay(HolidayKind.nthWeekday, 5, 1, -1),
+    HolidayDay(HolidayKind.fixed, 7, 4, 0),
+    HolidayDay(HolidayKind.nthWeekday, 9, 1, 1),
+    HolidayDay(HolidayKind.nthWeekday, 10, 1, 2),
+    HolidayDay(HolidayKind.fixed, 11, 11, 0),
+    HolidayDay(HolidayKind.nthWeekday, 11, 4, 4),
+    HolidayDay(HolidayKind.fixed, 12, 25, 0),
+    HolidayDay(HolidayKind.date, 2027, 7, 5),
+  ]),
+  HolidayRule(RuleMeta('us_ma', sourceName: 'Massachusetts General Laws, chapter 4, section 7, clause Eighteenth', sourceUrl: 'https://malegislature.gov/Laws/GeneralLaws/PartI/TitleI/Chapter4/Section7', checked: '2026-12-25', reviewBy: '2027-12-01'), 'us_ma', [
+    HolidayDay(HolidayKind.fixed, 1, 1, 0),
+    HolidayDay(HolidayKind.nthWeekday, 1, 1, 3),
+    HolidayDay(HolidayKind.nthWeekday, 2, 1, 3),
+    HolidayDay(HolidayKind.nthWeekday, 4, 1, 3),
+    HolidayDay(HolidayKind.nthWeekday, 5, 1, -1),
+    HolidayDay(HolidayKind.fixed, 6, 19, 0),
+    HolidayDay(HolidayKind.fixed, 7, 4, 0),
+    HolidayDay(HolidayKind.nthWeekday, 9, 1, 1),
+    HolidayDay(HolidayKind.nthWeekday, 10, 1, 2),
+    HolidayDay(HolidayKind.fixed, 11, 11, 0),
+    HolidayDay(HolidayKind.nthWeekday, 11, 4, 4),
+    HolidayDay(HolidayKind.fixed, 12, 25, 0),
+    HolidayDay(HolidayKind.date, 2027, 7, 5),
+  ]),
+  HolidayRule(RuleMeta('us_pjm', sourceName: 'PJM, 2027 business calendar (off-peak days)', sourceUrl: 'https://www.pjm.com/-/media/DotCom/markets-ops/settlements/2027-business-calendar.pdf', checked: '2026-12-25', reviewBy: '2027-12-01'), 'us_pjm', [
+    HolidayDay(HolidayKind.fixed, 1, 1, 0),
+    HolidayDay(HolidayKind.nthWeekday, 5, 1, -1),
+    HolidayDay(HolidayKind.fixed, 7, 4, 0),
+    HolidayDay(HolidayKind.nthWeekday, 9, 1, 1),
+    HolidayDay(HolidayKind.nthWeekday, 11, 4, 4),
+    HolidayDay(HolidayKind.fixed, 12, 25, 0),
+  ]),
+  HolidayRule(RuleMeta('us_cleco', sourceName: 'Cleco, TOUCH Program', sourceUrl: 'https://www.cleco.com/docs/default-source/rates-and-fees/rate-schedule/july-2025/12-touch-program-04-01-2025.pdf', checked: '2026-12-25', reviewBy: '2027-12-01'), 'us_cleco', [
+    HolidayDay(HolidayKind.nthWeekday, 5, 1, -1),
+    HolidayDay(HolidayKind.fixed, 7, 4, 0),
+    HolidayDay(HolidayKind.nthWeekday, 9, 1, 1),
+  ]),
+  HolidayRule(RuleMeta('us_coweta', sourceName: 'Coweta-Fayette EMC, electric rates', sourceUrl: 'https://utility.org/electric-rates/', checked: '2026-12-25', reviewBy: '2027-12-01'), 'us_coweta', [
+    HolidayDay(HolidayKind.fixed, 1, 1, 0),
+    HolidayDay(HolidayKind.fixed, 7, 4, 0),
+    HolidayDay(HolidayKind.nthWeekday, 9, 1, 1),
+    HolidayDay(HolidayKind.fixed, 12, 25, 0),
+  ]),
+  HolidayRule(RuleMeta('us_lpea', sourceName: 'La Plata Electric Association, rates', sourceUrl: 'https://lpea.coop/rates', checked: '2026-12-25', reviewBy: '2027-12-01'), 'us_lpea', [
+    HolidayDay(HolidayKind.nthWeekday, 11, 4, 4),
+    HolidayDay(HolidayKind.fixed, 12, 25, 0),
+  ]),
+  HolidayRule(RuleMeta('jp_tohoku', sourceName: '東北電力, よりそう＋スマートタイム; 内閣府, 国民の祝日について (令和9年)', sourceUrl: 'https://www.tohoku-epco.co.jp/dprivate/plan/home/yorisou_smart/', checked: '2026-12-25', reviewBy: '2027-11-01'), 'jp_tohoku', [
+    HolidayDay(HolidayKind.fixed, 1, 1, 0),
+    HolidayDay(HolidayKind.fixed, 1, 2, 0),
+    HolidayDay(HolidayKind.fixed, 1, 3, 0),
+    HolidayDay(HolidayKind.fixed, 1, 4, 0),
+    HolidayDay(HolidayKind.fixed, 4, 30, 0),
+    HolidayDay(HolidayKind.fixed, 5, 1, 0),
+    HolidayDay(HolidayKind.fixed, 5, 2, 0),
+    HolidayDay(HolidayKind.fixed, 12, 29, 0),
+    HolidayDay(HolidayKind.fixed, 12, 30, 0),
+    HolidayDay(HolidayKind.fixed, 12, 31, 0),
+    HolidayDay(HolidayKind.date, 2027, 1, 11),
+    HolidayDay(HolidayKind.date, 2027, 2, 11),
+    HolidayDay(HolidayKind.date, 2027, 2, 23),
+    HolidayDay(HolidayKind.date, 2027, 3, 21),
+    HolidayDay(HolidayKind.date, 2027, 3, 22),
+    HolidayDay(HolidayKind.date, 2027, 4, 29),
+    HolidayDay(HolidayKind.date, 2027, 5, 3),
+    HolidayDay(HolidayKind.date, 2027, 5, 4),
+    HolidayDay(HolidayKind.date, 2027, 5, 5),
+    HolidayDay(HolidayKind.date, 2027, 7, 19),
+    HolidayDay(HolidayKind.date, 2027, 8, 11),
+    HolidayDay(HolidayKind.date, 2027, 9, 20),
+    HolidayDay(HolidayKind.date, 2027, 9, 23),
+    HolidayDay(HolidayKind.date, 2027, 10, 11),
+    HolidayDay(HolidayKind.date, 2027, 11, 3),
+    HolidayDay(HolidayKind.date, 2027, 11, 23),
+  ]),
+  HolidayRule(RuleMeta('jp_chugoku', sourceName: '中国電力, 電化Styleコース; 内閣府, 国民の祝日について (令和9年)', sourceUrl: 'https://www.energia-support.com/pricemenu/denka.html', checked: '2026-12-25', reviewBy: '2027-11-01'), 'jp_chugoku', [
+    HolidayDay(HolidayKind.fixed, 1, 1, 0),
+    HolidayDay(HolidayKind.fixed, 1, 2, 0),
+    HolidayDay(HolidayKind.fixed, 1, 3, 0),
+    HolidayDay(HolidayKind.fixed, 1, 4, 0),
+    HolidayDay(HolidayKind.fixed, 5, 1, 0),
+    HolidayDay(HolidayKind.fixed, 5, 2, 0),
+    HolidayDay(HolidayKind.fixed, 12, 30, 0),
+    HolidayDay(HolidayKind.fixed, 12, 31, 0),
+    HolidayDay(HolidayKind.date, 2027, 1, 11),
+    HolidayDay(HolidayKind.date, 2027, 2, 11),
+    HolidayDay(HolidayKind.date, 2027, 2, 23),
+    HolidayDay(HolidayKind.date, 2027, 3, 21),
+    HolidayDay(HolidayKind.date, 2027, 3, 22),
+    HolidayDay(HolidayKind.date, 2027, 4, 29),
+    HolidayDay(HolidayKind.date, 2027, 5, 3),
+    HolidayDay(HolidayKind.date, 2027, 5, 4),
+    HolidayDay(HolidayKind.date, 2027, 5, 5),
+    HolidayDay(HolidayKind.date, 2027, 7, 19),
+    HolidayDay(HolidayKind.date, 2027, 8, 11),
+    HolidayDay(HolidayKind.date, 2027, 9, 20),
+    HolidayDay(HolidayKind.date, 2027, 9, 23),
+    HolidayDay(HolidayKind.date, 2027, 10, 11),
+    HolidayDay(HolidayKind.date, 2027, 11, 3),
+    HolidayDay(HolidayKind.date, 2027, 11, 23),
+  ]),
+  HolidayRule(RuleMeta('ch_primeo', sourceName: 'Primeo Energie, Preissammlung Strom 2027', sourceUrl: 'https://www.primeo-energie.ch/magnolia/dam/jcr:a29b09ef-6f5f-4480-9454-208a05f539f0/Tarifsammlung_Primeo%20Energie_2027.6330f6853c4cbd87727e4f164b5fe560.pdf', checked: '2026-12-25', reviewBy: '2027-09-15'), 'ch_primeo', [
+    HolidayDay(HolidayKind.fixed, 1, 1, 0),
+    HolidayDay(HolidayKind.fixed, 8, 1, 0),
+    HolidayDay(HolidayKind.fixed, 12, 25, 0),
+    HolidayDay(HolidayKind.easter, -2, 0, 0),
+    HolidayDay(HolidayKind.easter, -1, 0, 0),
+    HolidayDay(HolidayKind.easter, 1, 0, 0),
+    HolidayDay(HolidayKind.easter, 39, 0, 0),
+    HolidayDay(HolidayKind.easter, 50, 0, 0),
+  ]),
+  HolidayRule(RuleMeta('ch_ebl', sourceName: 'EBL, Preisblatt Grundversorgung 2027', sourceUrl: 'https://www.ebl.ch/hubfs/EBL_Preisblatt_Grundversorgung_P27_ohneSmartMeter.pdf', checked: '2026-12-25', reviewBy: '2027-09-15'), 'ch_ebl', [
+    HolidayDay(HolidayKind.fixed, 1, 1, 0),
+    HolidayDay(HolidayKind.fixed, 8, 1, 0),
+    HolidayDay(HolidayKind.fixed, 12, 25, 0),
+    HolidayDay(HolidayKind.fixed, 12, 26, 0),
+    HolidayDay(HolidayKind.easter, -2, 0, 0),
+    HolidayDay(HolidayKind.easter, 1, 0, 0),
+    HolidayDay(HolidayKind.easter, 39, 0, 0),
+    HolidayDay(HolidayKind.easter, 50, 0, 0),
+  ]),
+  HolidayRule(RuleMeta('au_nsw', sourceName: 'NSW Government, NSW public holidays 2026 to 2027', sourceUrl: 'https://www.nsw.gov.au/about-nsw/public-holidays', checked: '2026-12-25', reviewBy: '2027-11-01'), 'au_nsw', [
+    HolidayDay(HolidayKind.fixed, 1, 1, 0),
+    HolidayDay(HolidayKind.easter, -2, 0, 0),
+    HolidayDay(HolidayKind.easter, 1, 0, 0),
+    HolidayDay(HolidayKind.nthWeekday, 6, 1, 2),
+    HolidayDay(HolidayKind.nthWeekday, 10, 1, 1),
+    HolidayDay(HolidayKind.fixed, 4, 25, 0),
+    HolidayDay(HolidayKind.fixed, 12, 25, 0),
+    HolidayDay(HolidayKind.fixed, 12, 26, 0),
+    HolidayDay(HolidayKind.date, 2027, 1, 26),
+    HolidayDay(HolidayKind.date, 2027, 4, 26),
+    HolidayDay(HolidayKind.date, 2027, 12, 27),
+    HolidayDay(HolidayKind.date, 2027, 12, 28),
+  ]),
 ];
 
 const tariffRules = <TariffRule>[
@@ -1012,12 +1238,12 @@ const tariffRules = <TariffRule>[
         ], until: '2027-06-30'),
         TariffPeriod([
           TariffRow(['sun'], Band.offPeak),
-          TariffRow(['sat'], Band.peak, hours: [TariffHours(0, 540, Band.offPeak), TariffHours(840, 1200, Band.offPeak), TariffHours(1320, 1440, Band.offPeak)]),
+          TariffRow(['sat'], Band.peak, hours: [TariffHours(0, 540, Band.offPeak), TariffHours(840, 1020, Band.offPeak)]),
           TariffRow(['weekday'], Band.peak, hours: [TariffHours(30, 420, Band.offPeak)]),
         ], from: '2027-07-01', until: '2027-12-31', cheapHours: '00:30–07:00'),
         TariffPeriod([
           TariffRow(['sun'], Band.offPeak),
-          TariffRow(['sat'], Band.peak, hours: [TariffHours(0, 540, Band.offPeak), TariffHours(840, 1200, Band.offPeak), TariffHours(1320, 1440, Band.offPeak)]),
+          TariffRow(['sat'], Band.peak, hours: [TariffHours(0, 1020, Band.offPeak)]),
           TariffRow(['weekday'], Band.peak, hours: [TariffHours(30, 450, Band.offPeak)]),
         ], from: '2028-01-01', cheapHours: '00:30–07:30'),
       ],
@@ -1249,7 +1475,7 @@ const tariffRules = <TariffRule>[
         ]),
       ],
   ),
-  TariffRule(RuleMeta('dk_net', sourceName: 'Energinet, Energi Data Service DatahubPricelist (CC BY 4.0); N1 press release via Ritzau', sourceUrl: 'https://api.energidataservice.dk/dataset/DatahubPricelist', sourceDoc: 'internal notes', checked: '2026-12-24', reviewBy: '2027-03-01', hideAfter: '2027-09-01'),
+  TariffRule(RuleMeta('dk_net', sourceName: 'Energinet, Energi Data Service DatahubPricelist (CC BY 4.0); N1 press release via Ritzau', sourceUrl: 'https://api.energidataservice.dk/dataset/DatahubPricelist', sourceDoc: 'internal notes', checked: '2026-12-25', reviewBy: '2027-03-01', hideAfter: '2027-09-01'),
       id: 'dk_net', name: 'Nettarif', label: 'DataHub',
       where: [
       ],
@@ -3360,7 +3586,7 @@ const tariffRules = <TariffRule>[
         ]),
       ],
   ),
-  TariffRule(RuleMeta('us_fe_pa_tou', sourceName: 'FirstEnergy, PA Time-of-Use Pricing', sourceUrl: 'https://firstenergycorp.com/help/pa-time-of-use-pricing.html', checked: '2026-12-25', reviewBy: '2027-06-01', hideAfter: '2027-12-01'),
+  TariffRule(RuleMeta('us_fe_pa_tou', sourceName: 'FirstEnergy, PA Time-of-Use Pricing', sourceUrl: 'https://firstenergycorp.com/help/pa-time-of-use-pricing.html', checked: '2026-12-26', reviewBy: '2027-05-15', hideAfter: '2027-11-15'),
       id: 'us_fe_pa_tou', name: 'FirstEnergy Pennsylvania Time-of-Use', label: 'Met-Ed, Penelec, Penn Power, West Penn Power',
       where: [
         TariffWhere('US', adm: 'US-PA', auto: false),
@@ -3371,7 +3597,11 @@ const tariffRules = <TariffRule>[
         TariffPeriod([
           TariffRow(['weekend'], Band.mid, hours: [TariffHours(0, 360, Band.offPeak), TariffHours(1380, 1440, Band.offPeak)]),
           TariffRow(['weekday'], Band.mid, hours: [TariffHours(0, 360, Band.offPeak), TariffHours(840, 1260, Band.peak), TariffHours(1380, 1440, Band.offPeak)]),
-        ]),
+        ], until: '2027-05-31', cheapHours: '23:00–06:00'),
+        TariffPeriod([
+          TariffRow(['weekend'], Band.mid, hours: [TariffHours(0, 360, Band.offPeak), TariffHours(1380, 1440, Band.offPeak)]),
+          TariffRow(['weekday'], Band.mid, hours: [TariffHours(0, 360, Band.offPeak), TariffHours(900, 1140, Band.peak), TariffHours(1380, 1440, Band.offPeak)]),
+        ], from: '2027-06-01', cheapHours: '23:00–06:00'),
       ],
   ),
   TariffRule(RuleMeta('us_ct_rate7', sourceName: 'Eversource, Connecticut Time-of-Day Rate 7', sourceUrl: 'https://www.eversource.com/residential/account-billing/manage-bill/about-your-bill/rates-tariffs/connecticut-time-of-day-rate-7', checked: '2026-12-25', reviewBy: '2027-06-01', hideAfter: '2027-12-01'),
@@ -3396,9 +3626,10 @@ const tariffRules = <TariffRule>[
       ],
       bands: [Band.offPeak, Band.mid, Band.peak],
       cheapHours: '00:00–06:00',
+      holidays: 'us_pjm',
       periods: [
         TariffPeriod([
-          TariffRow(['weekend'], Band.mid, hours: [TariffHours(0, 360, Band.offPeak)]),
+          TariffRow(['holiday', 'weekend'], Band.mid, hours: [TariffHours(0, 360, Band.offPeak)]),
           TariffRow(['weekday'], Band.mid, hours: [TariffHours(0, 360, Band.offPeak), TariffHours(960, 1260, Band.peak)]),
         ]),
       ],
@@ -3407,14 +3638,30 @@ const tariffRules = <TariffRule>[
       id: 'us_unitil_tou', name: 'Unitil Time-of-Use', label: 'Unitil',
       where: [
         TariffWhere('US', adm: 'US-NH', auto: false),
+      ],
+      bands: [Band.offPeak, Band.mid, Band.peak],
+      cheapHours: '20:00–06:00',
+      holidays: 'us_nh',
+      weekendCheap: true,
+      periods: [
+        TariffPeriod([
+          TariffRow(['holiday', 'weekend'], Band.offPeak),
+          TariffRow(['weekday'], Band.offPeak, hours: [TariffHours(360, 900, Band.mid), TariffHours(900, 1200, Band.peak)]),
+        ]),
+      ],
+  ),
+  TariffRule(RuleMeta('us_unitil_ma', sourceName: 'Unitil, Time-of-Use', sourceUrl: 'https://www.unitil.com/time-of-use', checked: '2026-12-25', reviewBy: '2027-06-01', hideAfter: '2027-12-01'),
+      id: 'us_unitil_ma', name: 'Unitil Time-of-Use', label: 'Unitil',
+      where: [
         TariffWhere('US', adm: 'US-MA', auto: false),
       ],
       bands: [Band.offPeak, Band.mid, Band.peak],
       cheapHours: '20:00–06:00',
+      holidays: 'us_ma',
       weekendCheap: true,
       periods: [
         TariffPeriod([
-          TariffRow(['weekend'], Band.offPeak),
+          TariffRow(['holiday', 'weekend'], Band.offPeak),
           TariffRow(['weekday'], Band.offPeak, hours: [TariffHours(360, 900, Band.mid), TariffHours(900, 1200, Band.peak)]),
         ]),
       ],
@@ -4166,6 +4413,32 @@ const tariffRules = <TariffRule>[
         ], from: '2028-04-01', cheapHours: '10:00–16:00'),
       ],
   ),
+  TariffRule(RuleMeta('li_net', sourceName: 'Liechtensteinische Kraftwerke (LKW), Netznutzungspreise 2027', sourceUrl: 'https://www.lkw.li/userdata/PDF/netznutzungspreise-2027-gesamtdokument.pdf', checked: '2026-12-25', reviewBy: '2027-12-01', hideAfter: '2028-06-01', validFrom: '2027-01-01'),
+      id: 'li_net', name: 'Netznutzung', label: 'LKW',
+      where: [
+        TariffWhere('LI', auto: false),
+      ],
+      bands: [Band.offPeak, Band.peak],
+      cheapHours: '22:00–17:00',
+      periods: [
+        TariffPeriod([
+          TariffRow(['all'], Band.offPeak, hours: [TariffHours(1020, 1320, Band.peak)]),
+        ]),
+      ],
+  ),
+  TariffRule(RuleMeta('li_flex', sourceName: 'Liechtensteinische Kraftwerke (LKW), Stromtarife', sourceUrl: 'https://www.lkw.li/angebot-und-leistungen/strom-und-waerme/stromtarife.html', checked: '2026-12-25', reviewBy: '2027-03-01', hideAfter: '2027-09-01'),
+      id: 'li_flex', name: 'LKWflex', label: 'LKW',
+      where: [
+        TariffWhere('LI', auto: false),
+      ],
+      bands: [Band.offPeak, Band.mid, Band.peak],
+      cheapHours: '02:00–05:00, 11:00–16:00',
+      periods: [
+        TariffPeriod([
+          TariffRow(['all'], Band.mid, hours: [TariffHours(120, 300, Band.offPeak), TariffHours(420, 540, Band.peak), TariffHours(660, 960, Band.offPeak), TariffHours(1020, 1380, Band.peak)]),
+        ]),
+      ],
+  ),
   TariffRule(RuleMeta('us_comed_tod', sourceName: 'ComEd, press release of 23 July 2026 (Business Wire)', sourceUrl: 'https://finviz.com/news/372198/following-month-of-high-temps-comed-announces-time-of-day-pricing-rate-to-help-customers-manage-future-energy-costs', checked: '2026-12-25', reviewBy: '2027-07-01', hideAfter: '2028-01-01'),
       id: 'us_comed_tod', name: 'ComEd Time-of-Day Pricing', label: 'ComEd',
       where: [
@@ -4177,6 +4450,4509 @@ const tariffRules = <TariffRule>[
         TariffPeriod([
           TariffRow(['all'], Band.mid, hours: [TariffHours(0, 360, Band.offPeak), TariffHours(780, 1140, Band.peak), TariffHours(1260, 1440, Band.offPeak)]),
         ]),
+      ],
+  ),
+  TariffRule(RuleMeta('us_austin_tou', sourceName: 'Austin Energy, electric tariff', sourceUrl: 'https://austinenergy.com/-/media/project/websites/shared/pdfs/rates/tariff.pdf', checked: '2026-12-25', reviewBy: '2027-06-01', hideAfter: '2027-12-01'),
+      id: 'us_austin_tou', name: 'Austin Energy Time-of-Use', label: 'Austin Energy',
+      where: [
+        TariffWhere('US', adm: 'US-TX', towns: ['Austin'], auto: false),
+      ],
+      bands: [Band.offPeak, Band.mid, Band.peak],
+      cheapHours: '22:00–07:00',
+      weekendCheap: true,
+      periods: [
+        TariffPeriod([
+          TariffRow(['weekend'], Band.offPeak),
+          TariffRow(['weekday'], Band.offPeak, hours: [TariffHours(420, 900, Band.mid), TariffHours(900, 1080, Band.peak), TariffHours(1080, 1320, Band.mid)]),
+        ]),
+      ],
+  ),
+  TariffRule(RuleMeta('us_madison_nj_tou', sourceName: 'Borough of Madison, Residential Utility Rates', sourceUrl: 'https://rosenet.org/1526/Residential-Utility-Rates', checked: '2026-12-25', reviewBy: '2027-06-01', hideAfter: '2027-12-01'),
+      id: 'us_madison_nj_tou', name: 'Madison Borough Time-of-Use', label: 'Borough of Madison, NJ',
+      where: [
+        TariffWhere('US', adm: 'US-NJ', towns: ['Madison, NJ'], auto: false),
+      ],
+      bands: [Band.offPeak, Band.mid, Band.peak],
+      cheapHours: '23:00–07:00',
+      weekendCheap: true,
+      periods: [
+        TariffPeriod([
+          TariffRow(['weekend'], Band.offPeak),
+          TariffRow(['weekday'], Band.offPeak, hours: [TariffHours(420, 900, Band.mid), TariffHours(900, 1140, Band.peak), TariffHours(1140, 1380, Band.mid)]),
+        ]),
+      ],
+  ),
+  TariffRule(RuleMeta('us_lansing_res1', sourceName: 'Lansing Board of Water & Light, residential electric rates', sourceUrl: 'https://www.lbwl.com/sites/default/files/documents/2024%20Residential%20Electric.pdf', checked: '2026-12-25', reviewBy: '2027-06-01', hideAfter: '2027-12-01'),
+      id: 'us_lansing_res1', name: 'Lansing BWL Time-of-Use', label: 'Lansing Board of Water & Light',
+      where: [
+        TariffWhere('US', adm: 'US-MI', auto: false),
+      ],
+      bands: [Band.offPeak, Band.peak],
+      cheapHours: '20:00–13:00',
+      holidays: 'us_nerc',
+      weekendCheap: true,
+      periods: [
+        TariffPeriod([
+          TariffRow(['holiday', 'weekend'], Band.offPeak),
+          TariffRow(['weekday'], Band.offPeak, hours: [TariffHours(780, 1200, Band.peak)]),
+        ]),
+      ],
+  ),
+  TariffRule(RuleMeta('us_mlgw_tou', sourceName: 'Memphis Light, Gas and Water, Schedule RS-TOU', sourceUrl: 'https://www.mlgw.com/images/content/files/pdf_rates/RS%20TOU%20Jan26.pdf', checked: '2026-12-25', reviewBy: '2027-06-01', hideAfter: '2027-12-01'),
+      id: 'us_mlgw_tou', name: 'MLGW Time-of-Use', label: 'Memphis Light, Gas and Water, RS-TOU',
+      where: [
+        TariffWhere('US', adm: 'US-TN', auto: false),
+      ],
+      bands: [Band.offPeak, Band.peak],
+      cheapHours: '10:00–13:00, 19:00–04:00',
+      holidays: 'us_shift',
+      weekendCheap: true,
+      periods: [
+        TariffPeriod([
+          TariffRow(['holiday', 'weekend'], Band.offPeak),
+          TariffRow(['weekday'], Band.offPeak, months: [4, 5, 6, 7, 8, 9, 10], hours: [TariffHours(780, 1140, Band.peak)]),
+          TariffRow(['weekday'], Band.offPeak, months: [11, 12, 1, 2, 3], hours: [TariffHours(240, 600, Band.peak)]),
+        ]),
+      ],
+  ),
+  TariffRule(RuleMeta('us_kub_tou', sourceName: 'Knoxville Utilities Board, Schedule RS-TOU', sourceUrl: 'https://www.kub.org/uploads/RS-TOU_76.pdf', checked: '2026-12-25', reviewBy: '2027-06-01', hideAfter: '2027-12-01'),
+      id: 'us_kub_tou', name: 'KUB Time-of-Use', label: 'Knoxville Utilities Board, RS-TOU',
+      where: [
+        TariffWhere('US', adm: 'US-TN', auto: false),
+      ],
+      bands: [Band.offPeak, Band.peak],
+      cheapHours: '11:00–14:00, 20:00–05:00',
+      holidays: 'us_shift',
+      weekendCheap: true,
+      periods: [
+        TariffPeriod([
+          TariffRow(['holiday', 'weekend'], Band.offPeak),
+          TariffRow(['weekday'], Band.offPeak, months: [4, 5, 6, 7, 8, 9, 10], hours: [TariffHours(840, 1200, Band.peak)]),
+          TariffRow(['weekday'], Band.offPeak, months: [11, 12, 1, 2, 3], hours: [TariffHours(300, 660, Band.peak)]),
+        ]),
+      ],
+  ),
+  TariffRule(RuleMeta('us_epb_time_shift', sourceName: 'EPB, Schedule TRS', sourceUrl: 'https://www.epb.com/documents/757/BRANDED_EPB_TIME_SHIFT.pdf', checked: '2026-12-25', reviewBy: '2027-06-01', hideAfter: '2027-12-01'),
+      id: 'us_epb_time_shift', name: 'EPB Time Shift', label: 'EPB Chattanooga, TRS',
+      where: [
+        TariffWhere('US', adm: 'US-TN', auto: false),
+      ],
+      bands: [Band.offPeak, Band.peak],
+      cheapHours: '10:00–15:00, 19:00–06:00',
+      holidays: 'us_shift',
+      weekendCheap: true,
+      periods: [
+        TariffPeriod([
+          TariffRow(['holiday', 'weekend'], Band.offPeak),
+          TariffRow(['weekday'], Band.offPeak, months: [4, 5, 6, 7, 8, 9, 10], hours: [TariffHours(900, 1140, Band.peak)]),
+          TariffRow(['weekday'], Band.offPeak, months: [11, 12, 1, 2, 3], hours: [TariffHours(360, 600, Band.peak)]),
+        ]),
+      ],
+  ),
+  TariffRule(RuleMeta('us_epb_night_shift', sourceName: 'EPB, Schedule NRS', sourceUrl: 'https://www.epb.com/documents/745/BRANDED_EPB_NIGHT_SHIFT.pdf', checked: '2026-12-25', reviewBy: '2027-06-01', hideAfter: '2027-12-01'),
+      id: 'us_epb_night_shift', name: 'EPB Night Shift', label: 'EPB Chattanooga, NRS',
+      where: [
+        TariffWhere('US', adm: 'US-TN', auto: false),
+      ],
+      bands: [Band.offPeak, Band.peak],
+      cheapHours: '23:00–05:00',
+      periods: [
+        TariffPeriod([
+          TariffRow(['all'], Band.offPeak, hours: [TariffHours(300, 1380, Band.peak)]),
+        ]),
+      ],
+  ),
+  TariffRule(RuleMeta('us_mte_niteflex', sourceName: 'Middle Tennessee Electric, NiteFlex', sourceUrl: 'https://mte.com/myEnergyPlans-FAQ', checked: '2026-12-25', reviewBy: '2027-06-01', hideAfter: '2027-12-01'),
+      id: 'us_mte_niteflex', name: 'Middle Tennessee Electric NiteFlex', label: 'Middle Tennessee Electric',
+      where: [
+        TariffWhere('US', adm: 'US-TN', auto: false),
+      ],
+      bands: [Band.offPeak, Band.peak],
+      cheapHours: '22:00–04:00',
+      periods: [
+        TariffPeriod([
+          TariffRow(['all'], Band.offPeak, hours: [TariffHours(240, 1320, Band.peak)]),
+        ]),
+      ],
+  ),
+  TariffRule(RuleMeta('us_riverside_dtou', sourceName: 'Riverside Public Utilities, Schedule DTOU', sourceUrl: 'https://riversideca.gov/utilities/sites/riversideca.gov.utilities/files/pdf/rates-electric/2024/Electric%20Schedule%20DTOU%20-%20Effective%2001-1-24%20Final.pdf', checked: '2026-12-25', reviewBy: '2027-06-01', hideAfter: '2027-12-01'),
+      id: 'us_riverside_dtou', name: 'Riverside Domestic Time-of-Use', label: 'Riverside Public Utilities, DTOU',
+      where: [
+        TariffWhere('US', adm: 'US-CA', towns: ['Riverside'], auto: false),
+      ],
+      bands: [Band.offPeak, Band.mid, Band.peak],
+      cheapHours: '23:00–06:00',
+      periods: [
+        TariffPeriod([
+          TariffRow(['all'], Band.offPeak, months: [6, 7, 8, 9], hours: [TariffHours(360, 840, Band.mid), TariffHours(840, 1140, Band.peak), TariffHours(1140, 1380, Band.mid)]),
+          TariffRow(['all'], Band.offPeak, months: [10, 11, 12, 1, 2, 3, 4, 5], hours: [TariffHours(360, 960, Band.mid), TariffHours(960, 1260, Band.peak), TariffHours(1260, 1380, Band.mid)]),
+        ]),
+      ],
+  ),
+  TariffRule(RuleMeta('us_cleco_touch', sourceName: 'Cleco, TOUCH Program', sourceUrl: 'https://www.cleco.com/docs/default-source/rates-and-fees/rate-schedule/july-2025/12-touch-program-04-01-2025.pdf', checked: '2026-12-25', reviewBy: '2027-06-01', hideAfter: '2027-12-01'),
+      id: 'us_cleco_touch', name: 'Cleco TOUCH', label: 'Cleco Power',
+      where: [
+        TariffWhere('US', adm: 'US-LA', auto: false),
+      ],
+      bands: [Band.offPeak, Band.peak],
+      cheapHours: '19:00–13:00',
+      holidays: 'us_cleco',
+      weekendCheap: true,
+      periods: [
+        TariffPeriod([
+          TariffRow(['holiday', 'weekend'], Band.offPeak),
+          TariffRow(['weekday'], Band.offPeak, months: [5, 6, 7, 8, 9], hours: [TariffHours(780, 1140, Band.peak)]),
+          TariffRow(['weekday'], Band.offPeak, months: [10, 11, 12, 1, 2, 3, 4]),
+        ]),
+      ],
+  ),
+  TariffRule(RuleMeta('us_demco_tou', sourceName: 'DEMCO, Residential Time-of-Use Rates', sourceUrl: 'https://demco.org/residential-time-use-rates', checked: '2026-12-25', reviewBy: '2027-06-01', hideAfter: '2027-12-01'),
+      id: 'us_demco_tou', name: 'DEMCO Residential Time-of-Use', label: 'DEMCO',
+      where: [
+        TariffWhere('US', adm: 'US-LA', auto: false),
+      ],
+      bands: [Band.offPeak, Band.mid, Band.peak],
+      cheapHours: '23:00–05:00',
+      periods: [
+        TariffPeriod([
+          TariffRow(['all'], Band.offPeak, months: [5, 6, 7, 8, 9, 10], hours: [TariffHours(300, 780, Band.mid), TariffHours(780, 1200, Band.peak), TariffHours(1200, 1380, Band.mid)]),
+          TariffRow(['all'], Band.offPeak, months: [11, 12, 1, 2, 3, 4], hours: [TariffHours(300, 360, Band.mid), TariffHours(360, 600, Band.peak), TariffHours(600, 1080, Band.mid), TariffHours(1080, 1260, Band.peak), TariffHours(1260, 1380, Band.mid)]),
+        ]),
+      ],
+  ),
+  TariffRule(RuleMeta('us_duke_oh_td', sourceName: 'Duke Energy Ohio, PUCO No. 19, Rate TD', sourceUrl: 'https://dam.assets.ohio.gov/image/upload/puco.ohio.gov/empliibrary/files/docketing/tariffs/Electric/Duke%20Energy%20Ohio%20-%20Electric/PUCO%2019%20Schedules%20of%20Rates,%20Classifications,%20Rules%20and%20Regulations%20(1).pdf', checked: '2026-12-25', reviewBy: '2027-06-01', hideAfter: '2027-12-01'),
+      id: 'us_duke_oh_td', name: 'Duke Energy Ohio Time of Day', label: 'Duke Energy Ohio, Rate TD',
+      where: [
+        TariffWhere('US', adm: 'US-OH', auto: false),
+      ],
+      bands: [Band.offPeak, Band.peak],
+      cheapHours: '21:00–09:00',
+      holidays: 'us_duke_oh',
+      weekendCheap: true,
+      periods: [
+        TariffPeriod([
+          TariffRow(['holiday', 'weekend'], Band.offPeak),
+          TariffRow(['weekday'], Band.offPeak, months: [6, 7, 8, 9], hours: [TariffHours(660, 1200, Band.peak)]),
+          TariffRow(['weekday'], Band.offPeak, months: [10, 11, 12, 1, 2, 3, 4, 5], hours: [TariffHours(540, 840, Band.peak), TariffHours(1020, 1260, Band.peak)]),
+        ]),
+      ],
+  ),
+  TariffRule(RuleMeta('us_evergy_ks_tou', sourceName: 'Evergy Kansas, Residential Time of Use', sourceUrl: 'https://www.evergy.com/-/media/documents/billing/kansas-metro/detailed-tariffs/residential-time-of-use.pdf', checked: '2026-12-25', reviewBy: '2027-06-01', hideAfter: '2027-12-01'),
+      id: 'us_evergy_ks_tou', name: 'Evergy Kansas Time of Use', label: 'Evergy Kansas',
+      where: [
+        TariffWhere('US', adm: 'US-KS', auto: false),
+      ],
+      bands: [Band.offPeak, Band.mid, Band.peak],
+      cheapHours: '00:00–06:00',
+      holidays: 'us_evergy',
+      periods: [
+        TariffPeriod([
+          TariffRow(['holiday', 'weekend'], Band.mid, hours: [TariffHours(0, 360, Band.offPeak)]),
+          TariffRow(['weekday'], Band.mid, hours: [TariffHours(0, 360, Band.offPeak), TariffHours(960, 1200, Band.peak)]),
+        ]),
+      ],
+  ),
+  TariffRule(RuleMeta('us_evergy_ks_two', sourceName: 'Evergy Kansas, Residential Time of Use Two-Period', sourceUrl: 'https://www.evergy.com/-/media/documents/billing/kansas-metro/detailed-tariffs/residential-time-of-use-two-period.pdf', checked: '2026-12-25', reviewBy: '2027-06-01', hideAfter: '2027-12-01'),
+      id: 'us_evergy_ks_two', name: 'Evergy Kansas Time of Use Two-Period', label: 'Evergy Kansas',
+      where: [
+        TariffWhere('US', adm: 'US-KS', auto: false),
+      ],
+      bands: [Band.offPeak, Band.mid, Band.peak],
+      cheapHours: '00:00–06:00',
+      holidays: 'us_evergy',
+      periods: [
+        TariffPeriod([
+          TariffRow(['holiday', 'weekend'], Band.offPeak, months: [6, 7, 8, 9]),
+          TariffRow(['weekday'], Band.offPeak, months: [6, 7, 8, 9], hours: [TariffHours(960, 1200, Band.peak)]),
+          TariffRow(['all'], Band.mid, months: [10, 11, 12, 1, 2, 3, 4, 5], hours: [TariffHours(0, 360, Band.offPeak)]),
+        ]),
+      ],
+  ),
+  TariffRule(RuleMeta('us_kypower_rstod', sourceName: 'Kentucky Power, tariff at the Kentucky PSC', sourceUrl: 'https://psc.ky.gov/tariffs/Electric/Kentucky%20Power%20Company/Tariff.pdf', checked: '2026-12-25', reviewBy: '2027-06-01', hideAfter: '2027-12-01'),
+      id: 'us_kypower_rstod', name: 'Kentucky Power Time-of-Day', label: 'Kentucky Power, RSTOD',
+      where: [
+        TariffWhere('US', adm: 'US-KY', auto: false),
+      ],
+      bands: [Band.offPeak, Band.peak],
+      cheapHours: '21:00–07:00',
+      weekendCheap: true,
+      periods: [
+        TariffPeriod([
+          TariffRow(['weekend'], Band.offPeak),
+          TariffRow(['weekday'], Band.offPeak, hours: [TariffHours(420, 1260, Band.peak)]),
+        ]),
+      ],
+  ),
+  TariffRule(RuleMeta('us_fleming_mason_tod', sourceName: 'Fleming-Mason Energy, tariff at the Kentucky PSC', sourceUrl: 'https://psc.ky.gov/tariffs/Electric/Fleming-Mason%20RECC/Tariff.pdf', checked: '2026-12-25', reviewBy: '2027-06-01', hideAfter: '2027-12-01'),
+      id: 'us_fleming_mason_tod', name: 'Fleming-Mason Energy Time of Day', label: 'Fleming-Mason Energy, RSP-TOD',
+      where: [
+        TariffWhere('US', adm: 'US-KY', auto: false),
+      ],
+      bands: [Band.offPeak, Band.peak],
+      cheapHours: '11:00–14:00, 22:00–05:00',
+      weekendCheap: true,
+      periods: [
+        TariffPeriod([
+          TariffRow(['weekend'], Band.offPeak),
+          TariffRow(['weekday'], Band.offPeak, months: [5, 6, 7, 8, 9], hours: [TariffHours(840, 1260, Band.peak)]),
+          TariffRow(['weekday'], Band.offPeak, months: [10, 11, 12, 1, 2, 3, 4], hours: [TariffHours(300, 660, Band.peak), TariffHours(1020, 1320, Band.peak)]),
+        ]),
+      ],
+  ),
+  TariffRule(RuleMeta('us_lpea_tou', sourceName: 'La Plata Electric Association, rates', sourceUrl: 'https://lpea.coop/rates', checked: '2026-12-25', reviewBy: '2027-06-01', hideAfter: '2027-12-01'),
+      id: 'us_lpea_tou', name: 'LPEA Time-of-Use', label: 'La Plata Electric Association',
+      where: [
+        TariffWhere('US', adm: 'US-CO', auto: false),
+      ],
+      bands: [Band.offPeak, Band.peak],
+      cheapHours: '09:00–17:00, 22:00–06:00',
+      holidays: 'us_lpea',
+      periods: [
+        TariffPeriod([
+          TariffRow(['holiday', 'sun'], Band.offPeak),
+          TariffRow(['weekday', 'sat'], Band.offPeak, hours: [TariffHours(360, 540, Band.peak), TariffHours(1020, 1320, Band.peak)]),
+        ]),
+      ],
+  ),
+  TariffRule(RuleMeta('us_mpei_tou', sourceName: 'Mountain Parks Electric, rates', sourceUrl: 'https://www.mpei.com/rates', checked: '2026-12-25', reviewBy: '2027-06-01', hideAfter: '2027-12-01'),
+      id: 'us_mpei_tou', name: 'Mountain Parks Electric Time-of-Use', label: 'Mountain Parks Electric',
+      where: [
+        TariffWhere('US', adm: 'US-CO', auto: false),
+      ],
+      bands: [Band.offPeak, Band.peak],
+      cheapHours: '22:00–17:00',
+      periods: [
+        TariffPeriod([
+          TariffRow(['sun'], Band.offPeak),
+          TariffRow(['weekday', 'sat'], Band.offPeak, hours: [TariffHours(1020, 1320, Band.peak)]),
+        ]),
+      ],
+  ),
+  TariffRule(RuleMeta('us_holycross_tou', sourceName: 'Holy Cross Energy, Time-of-Use', sourceUrl: 'https://www.holycross.com/time-of-use/', checked: '2026-12-25', reviewBy: '2027-06-01', hideAfter: '2027-12-01'),
+      id: 'us_holycross_tou', name: 'Holy Cross Energy Time-of-Use', label: 'Holy Cross Energy',
+      where: [
+        TariffWhere('US', adm: 'US-CO', auto: false),
+      ],
+      bands: [Band.offPeak, Band.peak],
+      cheapHours: '21:00–16:00',
+      periods: [
+        TariffPeriod([
+          TariffRow(['all'], Band.offPeak, hours: [TariffHours(960, 1260, Band.peak)]),
+        ]),
+      ],
+  ),
+  TariffRule(RuleMeta('us_pvrea_atou', sourceName: 'Poudre Valley REA, rates 2026', sourceUrl: 'https://pvrea.coop/wp-content/uploads/2021/04/Rates-2026_r2.pdf', checked: '2026-12-25', reviewBy: '2027-06-01', hideAfter: '2027-12-01'),
+      id: 'us_pvrea_atou', name: 'Poudre Valley REA Time-of-Use', label: 'Poudre Valley REA',
+      where: [
+        TariffWhere('US', adm: 'US-CO', auto: false),
+      ],
+      bands: [Band.offPeak, Band.peak],
+      cheapHours: '21:00–16:00',
+      holidays: 'us_evergy',
+      periods: [
+        TariffPeriod([
+          TariffRow(['holiday', 'sun'], Band.offPeak),
+          TariffRow(['weekday', 'sat'], Band.offPeak, hours: [TariffHours(960, 1260, Band.peak)]),
+        ]),
+      ],
+  ),
+  TariffRule(RuleMeta('us_unitedpower_rtd1', sourceName: 'United Power, residential rates', sourceUrl: 'https://www.unitedpower.com/residential-rates', checked: '2026-12-25', reviewBy: '2027-06-01', hideAfter: '2027-12-01'),
+      id: 'us_unitedpower_rtd1', name: 'United Power Time of Use', label: 'United Power, RTD1',
+      where: [
+        TariffWhere('US', adm: 'US-CO', auto: false),
+      ],
+      bands: [Band.offPeak, Band.peak],
+      cheapHours: '21:00–17:00',
+      holidays: 'us_evergy',
+      periods: [
+        TariffPeriod([
+          TariffRow(['holiday', 'sun'], Band.offPeak),
+          TariffRow(['weekday', 'sat'], Band.offPeak, hours: [TariffHours(1020, 1260, Band.peak)]),
+        ]),
+      ],
+  ),
+  TariffRule(RuleMeta('us_xcel_mn_tod', sourceName: 'Northern States Power (Xcel Energy) Minnesota, Electric Rate Book, section 5', sourceUrl: 'https://www.xcelenergy.com/staticfiles/xe-responsive/Company/Rates%20&%20Regulations/Regulatory%20Filings/Me_Section_5.pdf', checked: '2026-12-25', reviewBy: '2027-06-01', hideAfter: '2027-12-01'),
+      id: 'us_xcel_mn_tod', name: 'Xcel Energy Time of Day', label: 'Xcel Energy, Minnesota and South Dakota',
+      where: [
+        TariffWhere('US', adm: 'US-MN', auto: false),
+        TariffWhere('US', adm: 'US-SD', auto: false),
+      ],
+      bands: [Band.offPeak, Band.peak],
+      cheapHours: '21:00–09:00',
+      holidays: 'us_xcel_mn',
+      weekendCheap: true,
+      periods: [
+        TariffPeriod([
+          TariffRow(['holiday', 'weekend'], Band.offPeak),
+          TariffRow(['weekday'], Band.offPeak, hours: [TariffHours(540, 1260, Band.peak)]),
+        ]),
+      ],
+  ),
+  TariffRule(RuleMeta('us_dakota_tod', sourceName: 'Dakota Electric Association, Residential Tariff Book June 2026', sourceUrl: 'https://www.dakotaelectric.com/wp-content/uploads/2026/06/Residential-Tariff-Book-June-2026.pdf', checked: '2026-12-25', reviewBy: '2027-06-01', hideAfter: '2027-12-01'),
+      id: 'us_dakota_tod', name: 'Dakota Electric Time-of-Day', label: 'Dakota Electric, Schedule 53',
+      where: [
+        TariffWhere('US', adm: 'US-MN', auto: false),
+      ],
+      bands: [Band.offPeak, Band.peak],
+      cheapHours: '23:00–16:00',
+      holidays: 'us_evergy',
+      weekendCheap: true,
+      periods: [
+        TariffPeriod([
+          TariffRow(['holiday', 'weekend'], Band.offPeak),
+          TariffRow(['weekday'], Band.offPeak, hours: [TariffHours(960, 1380, Band.peak)]),
+        ]),
+      ],
+  ),
+  TariffRule(RuleMeta('us_dakota_tod3', sourceName: 'Dakota Electric Association, Residential Tariff Book June 2026', sourceUrl: 'https://www.dakotaelectric.com/wp-content/uploads/2026/06/Residential-Tariff-Book-June-2026.pdf', checked: '2026-12-25', reviewBy: '2027-06-01', hideAfter: '2027-12-01'),
+      id: 'us_dakota_tod3', name: 'Dakota Electric Time-of-Day, three periods', label: 'Dakota Electric, Schedule 56',
+      where: [
+        TariffWhere('US', adm: 'US-MN', auto: false),
+      ],
+      bands: [Band.offPeak, Band.mid, Band.peak],
+      cheapHours: '23:00–07:00',
+      holidays: 'us_evergy',
+      weekendCheap: true,
+      periods: [
+        TariffPeriod([
+          TariffRow(['holiday', 'weekend'], Band.offPeak),
+          TariffRow(['weekday'], Band.offPeak, hours: [TariffHours(420, 540, Band.peak), TariffHours(540, 960, Band.mid), TariffHours(960, 1380, Band.peak)]),
+        ]),
+      ],
+  ),
+  TariffRule(RuleMeta('us_austinmn_tou', sourceName: 'Austin Utilities, Time-of-Use brochure', sourceUrl: 'https://www.austinutilities.com/assetmanager/downloads/documents/pdf/TOU%20Brochure%20for%20Website.pdf', checked: '2026-12-25', reviewBy: '2027-06-01', hideAfter: '2027-12-01'),
+      id: 'us_austinmn_tou', name: 'Austin Utilities Time-of-Use', label: 'Austin Utilities, Minnesota',
+      where: [
+        TariffWhere('US', adm: 'US-MN', towns: ['Austin, MN'], auto: false),
+      ],
+      bands: [Band.offPeak, Band.mid, Band.peak],
+      cheapHours: '22:00–08:00',
+      weekendCheap: true,
+      periods: [
+        TariffPeriod([
+          TariffRow(['weekend'], Band.offPeak),
+          TariffRow(['weekday'], Band.offPeak, hours: [TariffHours(480, 840, Band.mid), TariffHours(840, 1140, Band.peak), TariffHours(1140, 1320, Band.mid)]),
+        ]),
+      ],
+  ),
+  TariffRule(RuleMeta('us_rpu_tou', sourceName: 'Rochester Public Utilities, Residential Time-of-Use Rate', sourceUrl: 'https://www.rpu.org/your-account-services/rates-and-fees/residential-time-of-use-tou-rate/', checked: '2026-12-25', reviewBy: '2027-06-01', hideAfter: '2027-12-01'),
+      id: 'us_rpu_tou', name: 'Rochester Public Utilities Time-of-Use', label: 'Rochester Public Utilities, Minnesota',
+      where: [
+        TariffWhere('US', adm: 'US-MN', auto: false),
+      ],
+      bands: [Band.offPeak, Band.mid, Band.peak],
+      cheapHours: '22:00–08:00',
+      weekendCheap: true,
+      periods: [
+        TariffPeriod([
+          TariffRow(['weekend'], Band.offPeak),
+          TariffRow(['weekday'], Band.offPeak, hours: [TariffHours(480, 960, Band.mid), TariffHours(960, 1200, Band.peak), TariffHours(1200, 1320, Band.mid)]),
+        ]),
+      ],
+  ),
+  TariffRule(RuleMeta('us_swlp_tod', sourceName: 'Superior Water, Light and Power, electric rates', sourceUrl: 'https://www.swlp.com/customerservice/electricratesextensionrules', checked: '2026-12-25', reviewBy: '2027-06-01', hideAfter: '2027-12-01'),
+      id: 'us_swlp_tod', name: 'Superior Water, Light and Power Time-of-Day', label: 'Superior Water, Light and Power',
+      where: [
+        TariffWhere('US', adm: 'US-WI', auto: false),
+      ],
+      bands: [Band.offPeak, Band.peak],
+      cheapHours: '21:00–09:00',
+      holidays: 'us_evergy',
+      weekendCheap: true,
+      periods: [
+        TariffPeriod([
+          TariffRow(['holiday', 'weekend'], Band.offPeak),
+          TariffRow(['weekday'], Band.offPeak, hours: [TariffHours(540, 1260, Band.peak)]),
+        ]),
+      ],
+  ),
+  TariffRule(RuleMeta('us_waunakee_rg2', sourceName: 'Waunakee Utilities, rates', sourceUrl: 'https://www.waunakeeutilities.com/rates', checked: '2026-12-25', reviewBy: '2027-06-01', hideAfter: '2027-12-01'),
+      id: 'us_waunakee_rg2', name: 'Waunakee Utilities Time-of-Day', label: 'Waunakee Utilities, Rg-2',
+      where: [
+        TariffWhere('US', adm: 'US-WI', towns: ['Waunakee, WI'], auto: false),
+      ],
+      bands: [Band.offPeak, Band.peak],
+      cheapHours: '20:00–08:00',
+      periods: [
+        TariffPeriod([
+          TariffRow(['all'], Band.offPeak, hours: [TariffHours(480, 1200, Band.peak)]),
+        ]),
+      ],
+  ),
+  TariffRule(RuleMeta('us_mdu_tod', sourceName: 'Montana-Dakota Utilities, Optional Time-of-Day Residential Electric Service, Rate 16', sourceUrl: 'https://www.montana-dakota.com/wp-content/uploads/PDFs/Rates-Tariffs/Montana/Electric/MTElectric16.pdf', checked: '2026-12-25', reviewBy: '2027-06-01', hideAfter: '2027-12-01'),
+      id: 'us_mdu_tod', name: 'Montana-Dakota Utilities Time-of-Day', label: 'Montana-Dakota Utilities, Rate 16',
+      where: [
+        TariffWhere('US', adm: 'US-MT', auto: false),
+        TariffWhere('US', adm: 'US-ND', auto: false),
+        TariffWhere('US', adm: 'US-SD', auto: false),
+      ],
+      bands: [Band.offPeak, Band.peak],
+      cheapHours: '20:00–12:00',
+      weekendCheap: true,
+      periods: [
+        TariffPeriod([
+          TariffRow(['weekend'], Band.offPeak),
+          TariffRow(['weekday'], Band.offPeak, hours: [TariffHours(720, 1200, Band.peak)]),
+        ]),
+      ],
+  ),
+  TariffRule(RuleMeta('us_nppd_ratewise', sourceName: 'Nebraska Public Power District, RateWise schedule', sourceUrl: 'https://docs.nppd.com/RateWiseSchedule.pdf', checked: '2026-12-25', reviewBy: '2027-06-01', hideAfter: '2027-12-01'),
+      id: 'us_nppd_ratewise', name: 'NPPD RateWise Time-of-Use', label: 'Nebraska Public Power District',
+      where: [
+        TariffWhere('US', adm: 'US-NE', auto: false),
+      ],
+      bands: [Band.offPeak, Band.mid, Band.peak],
+      cheapHours: '22:00–07:00',
+      holidays: 'us_evergy',
+      periods: [
+        TariffPeriod([
+          TariffRow(['holiday', 'weekend'], Band.offPeak, hours: [TariffHours(420, 1320, Band.mid)]),
+          TariffRow(['weekday'], Band.offPeak, months: [6, 7, 8, 9], hours: [TariffHours(420, 840, Band.mid), TariffHours(840, 1140, Band.peak), TariffHours(1140, 1320, Band.mid)]),
+          TariffRow(['weekday'], Band.offPeak, months: [10, 11, 12, 1, 2, 3, 4, 5], hours: [TariffHours(420, 540, Band.peak), TariffHours(540, 960, Band.mid), TariffHours(960, 1140, Band.peak), TariffHours(1140, 1320, Band.mid)]),
+        ]),
+      ],
+  ),
+  TariffRule(RuleMeta('us_novec_ev', sourceName: 'Northern Virginia Electric Cooperative, Schedule R-1-EV', sourceUrl: 'https://www.novec.com/About_NOVEC/upload/NOVEC_Schedule-R-1-EV-tariff-011524.pdf', checked: '2026-12-25', reviewBy: '2027-06-01', hideAfter: '2027-12-01'),
+      id: 'us_novec_ev', name: 'NOVEC Electric Vehicle Rate', label: 'NOVEC, R-1-EV',
+      where: [
+        TariffWhere('US', adm: 'US-VA', auto: false),
+      ],
+      bands: [Band.offPeak, Band.peak],
+      cheapHours: '23:00–06:00',
+      periods: [
+        TariffPeriod([
+          TariffRow(['all'], Band.offPeak, hours: [TariffHours(360, 1380, Band.peak)]),
+        ]),
+      ],
+  ),
+  TariffRule(RuleMeta('us_rmp_wy_tou', sourceName: 'Rocky Mountain Power, Wyoming Schedule 19', sourceUrl: 'https://www.rockymountainpower.net/content/dam/pcorp/documents/en/rockymountainpower/rates-regulation/wyoming/rates/019_Residential_Service_Time-of-Use_Pilot.pdf', checked: '2026-12-25', reviewBy: '2027-06-01', hideAfter: '2027-12-01'),
+      id: 'us_rmp_wy_tou', name: 'Rocky Mountain Power Time-of-Use (Wyoming)', label: 'Rocky Mountain Power, Schedule 19',
+      where: [
+        TariffWhere('US', adm: 'US-WY', auto: false),
+      ],
+      bands: [Band.offPeak, Band.peak],
+      cheapHours: '09:00–17:00, 23:00–07:00',
+      periods: [
+        TariffPeriod([
+          TariffRow(['all'], Band.offPeak, hours: [TariffHours(420, 540, Band.peak), TariffHours(1020, 1380, Band.peak)]),
+        ]),
+      ],
+  ),
+  TariffRule(RuleMeta('us_pepco_md_tou', sourceName: 'Pepco, Maryland electric tariff, Schedule R-TOU-P', sourceUrl: 'https://www.pepco.com/cdn/assets/v3/assets/bltbb7c204688a1a6a8/blte8a580e4cc79e2c4/698a248f7eeabdb1c88466de/2026-02-04_MASTER_MD_DPL_Tariff_Book_1.pdf?branch=prod_alias', checked: '2026-12-25', reviewBy: '2027-06-01', hideAfter: '2027-12-01'),
+      id: 'us_pepco_md_tou', name: 'Pepco Maryland Time-of-Use', label: 'Pepco Maryland, R-TOU-P',
+      where: [
+        TariffWhere('US', adm: 'US-MD', auto: false),
+      ],
+      bands: [Band.offPeak, Band.peak],
+      cheapHours: '09:00–14:00, 21:00–06:00',
+      holidays: 'us_federal',
+      weekendCheap: true,
+      periods: [
+        TariffPeriod([
+          TariffRow(['holiday', 'weekend'], Band.offPeak),
+          TariffRow(['weekday'], Band.offPeak, months: [6, 7, 8, 9], hours: [TariffHours(840, 1140, Band.peak)]),
+          TariffRow(['weekday'], Band.offPeak, months: [10, 11, 12, 1, 2, 3, 4, 5], hours: [TariffHours(360, 540, Band.peak), TariffHours(1020, 1260, Band.peak)]),
+        ]),
+      ],
+  ),
+  TariffRule(RuleMeta('us_delmarva_de_tou', sourceName: 'Delmarva Power, Delaware electric tariff, R-TOU-ND', sourceUrl: 'https://www.delmarva.com/cdn/assets/v3/assets/blt47b6e332b18fb457/blt62f3e22e86bbad0a/68bf19565c76c08916ee2704/2025.09.05_filing_DPL_DE_Electric_Primary_tar.pdf?branch=prod_alias', checked: '2026-12-25', reviewBy: '2027-09-01', hideAfter: '2028-03-01'),
+      id: 'us_delmarva_de_tou', name: 'Delmarva Power Time-of-Use (Delaware)', label: 'Delmarva Power, R-TOU-ND',
+      where: [
+        TariffWhere('US', adm: 'US-DE', auto: false),
+      ],
+      bands: [Band.offPeak, Band.peak],
+      cheapHours: '20:00–09:00',
+      weekendCheap: true,
+      periods: [
+        TariffPeriod([
+          TariffRow(['weekend'], Band.offPeak),
+          TariffRow(['weekday'], Band.offPeak, hours: [TariffHours(540, 1200, Band.peak)]),
+        ], until: '2027-03-13', cheapHours: '20:00–09:00'),
+        TariffPeriod([
+          TariffRow(['weekend'], Band.offPeak),
+          TariffRow(['weekday'], Band.offPeak, hours: [TariffHours(600, 1260, Band.peak)]),
+        ], from: '2027-03-14', until: '2027-11-06', cheapHours: '21:00–10:00'),
+        TariffPeriod([
+          TariffRow(['weekend'], Band.offPeak),
+          TariffRow(['weekday'], Band.offPeak, hours: [TariffHours(540, 1200, Band.peak)]),
+        ], from: '2027-11-07', cheapHours: '20:00–09:00'),
+      ],
+  ),
+  TariffRule(RuleMeta('us_eversource_nh_otod2', sourceName: 'Eversource, New Hampshire delivery tariff, Rate R-OTOD 2', sourceUrl: 'https://www.eversource.com/docs/default-source/rates-tariffs/electric-delivery-service-tariff-nh.pdf', checked: '2026-12-25', reviewBy: '2027-06-01', hideAfter: '2027-12-01'),
+      id: 'us_eversource_nh_otod2', name: 'Eversource New Hampshire Time-of-Day', label: 'Eversource New Hampshire, R-OTOD 2',
+      where: [
+        TariffWhere('US', adm: 'US-NH', auto: false),
+      ],
+      bands: [Band.offPeak, Band.peak],
+      cheapHours: '19:00–13:00',
+      holidays: 'us_nh',
+      weekendCheap: true,
+      periods: [
+        TariffPeriod([
+          TariffRow(['holiday', 'weekend'], Band.offPeak),
+          TariffRow(['weekday'], Band.offPeak, hours: [TariffHours(780, 1140, Band.peak)]),
+        ]),
+      ],
+  ),
+  TariffRule(RuleMeta('us_roanoke_tod', sourceName: 'Roanoke Cooperative, rates', sourceUrl: 'https://www.roanokecooperative.com/about-us/resources/rates/', checked: '2026-12-25', reviewBy: '2027-09-01', hideAfter: '2028-03-01'),
+      id: 'us_roanoke_tod', name: 'Roanoke Cooperative Time of Day', label: 'Roanoke Cooperative',
+      where: [
+        TariffWhere('US', adm: 'US-NC', auto: false),
+      ],
+      bands: [Band.offPeak, Band.peak],
+      cheapHours: '09:00–06:00',
+      periods: [
+        TariffPeriod([
+          TariffRow(['all'], Band.offPeak, hours: [TariffHours(360, 540, Band.peak)]),
+        ], until: '2027-04-15', cheapHours: '09:00–06:00'),
+        TariffPeriod([
+          TariffRow(['all'], Band.offPeak, hours: [TariffHours(840, 1080, Band.peak)]),
+        ], from: '2027-04-16', until: '2027-10-15', cheapHours: '18:00–14:00'),
+        TariffPeriod([
+          TariffRow(['all'], Band.offPeak, hours: [TariffHours(360, 540, Band.peak)]),
+        ], from: '2027-10-16', cheapHours: '09:00–06:00'),
+      ],
+  ),
+  TariffRule(RuleMeta('us_dominion_nc_1t', sourceName: 'Dominion Energy North Carolina, Schedule 1T', sourceUrl: 'https://www.dominionenergy.com/-/media/content/rates-and-tariffs/pdfs/north-carolina/residential/schedule-1t.pdf', checked: '2026-12-25', reviewBy: '2027-06-01', hideAfter: '2027-12-01'),
+      id: 'us_dominion_nc_1t', name: 'Dominion Energy North Carolina Time-of-Use', label: 'Dominion Energy North Carolina, Schedule 1T',
+      where: [
+        TariffWhere('US', adm: 'US-NC', auto: false),
+      ],
+      bands: [Band.offPeak, Band.peak],
+      cheapHours: '12:00–13:00, 21:00–06:30',
+      holidays: 'us_ameren',
+      weekendCheap: true,
+      periods: [
+        TariffPeriod([
+          TariffRow(['holiday', 'weekend'], Band.offPeak),
+          TariffRow(['weekday'], Band.offPeak, months: [6, 7, 8, 9], hours: [TariffHours(780, 1260, Band.peak)]),
+          TariffRow(['weekday'], Band.offPeak, months: [10, 11, 12, 1, 2, 3, 4, 5], hours: [TariffHours(390, 720, Band.peak), TariffHours(1020, 1260, Band.peak)]),
+        ]),
+      ],
+  ),
+  TariffRule(RuleMeta('us_chec_tou', sourceName: 'Cape Hatteras Electric Cooperative, rates', sourceUrl: 'https://chec.coop/rates', checked: '2026-12-25', reviewBy: '2027-06-01', hideAfter: '2027-12-01'),
+      id: 'us_chec_tou', name: 'Cape Hatteras Electric Time-of-Use', label: 'Cape Hatteras Electric Cooperative',
+      where: [
+        TariffWhere('US', adm: 'US-NC', auto: false),
+      ],
+      bands: [Band.offPeak, Band.mid, Band.peak],
+      cheapHours: '22:00–05:00',
+      periods: [
+        TariffPeriod([
+          TariffRow(['all'], Band.offPeak, months: [5, 6, 7, 8, 9, 10], hours: [TariffHours(300, 900, Band.mid), TariffHours(900, 1080, Band.peak), TariffHours(1080, 1320, Band.mid)]),
+          TariffRow(['all'], Band.offPeak, months: [11, 12, 1, 2, 3, 4], hours: [TariffHours(300, 360, Band.mid), TariffHours(360, 540, Band.peak), TariffHours(540, 1320, Band.mid)]),
+        ]),
+      ],
+  ),
+  TariffRule(RuleMeta('us_nve_north_tou', sourceName: 'NV Energy, northern Nevada residential rates', sourceUrl: 'https://www.nvenergy.com/publish/content/dam/nvenergy/bill_inserts/2025/07_jul/spp_nv_resrates_1_30.pdf', checked: '2026-12-25', reviewBy: '2027-06-01', hideAfter: '2027-12-01'),
+      id: 'us_nve_north_tou', name: 'NV Energy Time-of-Use (North)', label: 'NV Energy, northern Nevada',
+      where: [
+        TariffWhere('US', adm: 'US-NV', auto: false),
+      ],
+      bands: [Band.offPeak, Band.peak],
+      cheapHours: '21:00–18:00',
+      periods: [
+        TariffPeriod([
+          TariffRow(['all'], Band.offPeak, months: [6, 7, 8, 9], hours: [TariffHours(1080, 1260, Band.peak)]),
+          TariffRow(['all'], Band.offPeak, months: [10, 11, 12, 1, 2, 3, 4, 5]),
+        ]),
+      ],
+  ),
+  TariffRule(RuleMeta('us_sps_nm_tou', sourceName: 'Southwestern Public Service, New Mexico Rate No. 1, Alternate Time of Use Rider', sourceUrl: 'https://www.xcelenergy.com/staticfiles/xe-responsive/Company/Rates%20&%20Regulations/Rate%201,%20Rev.%2016%20-%20Residential%20Service%20(Oct%2019,%202023).pdf', checked: '2026-12-25', reviewBy: '2027-06-01', hideAfter: '2027-12-01'),
+      id: 'us_sps_nm_tou', name: 'Xcel Energy Time of Use (New Mexico)', label: 'Xcel Energy, Rate 1',
+      where: [
+        TariffWhere('US', adm: 'US-NM', auto: false),
+      ],
+      bands: [Band.offPeak, Band.peak],
+      cheapHours: '18:00–12:00',
+      weekendCheap: true,
+      periods: [
+        TariffPeriod([
+          TariffRow(['weekend'], Band.offPeak),
+          TariffRow(['weekday'], Band.offPeak, months: [6, 7, 8, 9], hours: [TariffHours(720, 1080, Band.peak)]),
+          TariffRow(['weekday'], Band.offPeak, months: [10, 11, 12, 1, 2, 3, 4, 5]),
+        ]),
+      ],
+  ),
+  TariffRule(RuleMeta('us_losalamos_tou', sourceName: 'Los Alamos County, TOU: Peak vs Off-Peak Hours', sourceUrl: 'https://www.losalamosnm.gov/Services/Public-Utilities/Rates-and-Fees/Time-of-Use-and-Residential-Demand/TOU-Peak-Hours-vs-Off-Peak-Hours', checked: '2026-12-25', reviewBy: '2027-06-01', hideAfter: '2027-12-01', validFrom: '2026-07-01'),
+      id: 'us_losalamos_tou', name: 'Los Alamos Time-of-Use', label: 'Los Alamos County Utilities',
+      where: [
+        TariffWhere('US', adm: 'US-NM', towns: ['Los Alamos', 'White Rock, NM'], auto: false),
+      ],
+      bands: [Band.offPeak, Band.peak],
+      cheapHours: '23:00–17:00',
+      periods: [
+        TariffPeriod([
+          TariffRow(['all'], Band.offPeak, hours: [TariffHours(1020, 1380, Band.peak)]),
+        ]),
+      ],
+  ),
+  TariffRule(RuleMeta('us_concord_tod', sourceName: 'Town of Concord, Residential Time-of-Day Rate', sourceUrl: 'https://concordma.gov/DocumentCenter/View/60581/Residential-Time-of-Day-Rate', checked: '2026-12-25', reviewBy: '2027-06-01', hideAfter: '2027-12-01'),
+      id: 'us_concord_tod', name: 'Concord Time-of-Day', label: 'Concord Municipal Light Plant',
+      where: [
+        TariffWhere('US', adm: 'US-MA', towns: ['Concord, MA'], auto: false),
+      ],
+      bands: [Band.offPeak, Band.mid, Band.peak],
+      cheapHours: '01:00–05:00',
+      periods: [
+        TariffPeriod([
+          TariffRow(['weekend'], Band.mid, hours: [TariffHours(60, 300, Band.offPeak)]),
+          TariffRow(['weekday'], Band.mid, hours: [TariffHours(60, 300, Band.offPeak), TariffHours(900, 1140, Band.peak)]),
+        ]),
+      ],
+  ),
+  TariffRule(RuleMeta('us_jcremc_tou', sourceName: 'JCREMC, Single-Phase Time-of-Use schedule', sourceUrl: 'https://jcremc.com/savings/sptou-schedule/', checked: '2026-12-25', reviewBy: '2027-09-01', hideAfter: '2028-03-01'),
+      id: 'us_jcremc_tou', name: 'JCREMC Time-of-Use', label: 'JCREMC, Indiana',
+      where: [
+        TariffWhere('US', adm: 'US-IN', auto: false),
+      ],
+      bands: [Band.offPeak, Band.mid, Band.peak],
+      cheapHours: '23:00–05:00',
+      periods: [
+        TariffPeriod([
+          TariffRow(['weekend'], Band.mid, hours: [TariffHours(0, 300, Band.offPeak), TariffHours(1380, 1440, Band.offPeak)]),
+          TariffRow(['weekday'], Band.mid, months: [12, 1, 2], hours: [TariffHours(0, 300, Band.offPeak), TariffHours(480, 600, Band.peak), TariffHours(1080, 1260, Band.peak), TariffHours(1380, 1440, Band.offPeak)]),
+          TariffRow(['weekday'], Band.mid, months: [3, 4, 5, 6, 7, 8, 9, 10, 11], hours: [TariffHours(0, 300, Band.offPeak), TariffHours(1380, 1440, Band.offPeak)]),
+        ], until: '2027-05-14', cheapHours: '23:00–05:00'),
+        TariffPeriod([
+          TariffRow(['weekend'], Band.mid, hours: [TariffHours(0, 300, Band.offPeak), TariffHours(1380, 1440, Band.offPeak)]),
+          TariffRow(['weekday'], Band.mid, hours: [TariffHours(0, 300, Band.offPeak), TariffHours(900, 1140, Band.peak), TariffHours(1380, 1440, Band.offPeak)]),
+        ], from: '2027-05-15', until: '2027-09-15', cheapHours: '23:00–05:00'),
+        TariffPeriod([
+          TariffRow(['weekend'], Band.mid, hours: [TariffHours(0, 300, Band.offPeak), TariffHours(1380, 1440, Band.offPeak)]),
+          TariffRow(['weekday'], Band.mid, months: [12, 1, 2], hours: [TariffHours(0, 300, Band.offPeak), TariffHours(480, 600, Band.peak), TariffHours(1080, 1260, Band.peak), TariffHours(1380, 1440, Band.offPeak)]),
+          TariffRow(['weekday'], Band.mid, months: [3, 4, 5, 6, 7, 8, 9, 10, 11], hours: [TariffHours(0, 300, Band.offPeak), TariffHours(1380, 1440, Band.offPeak)]),
+        ], from: '2027-09-16', cheapHours: '23:00–05:00'),
+      ],
+  ),
+  TariffRule(RuleMeta('us_boone_tou', sourceName: 'Boone Power, Time-of-Use', sourceUrl: 'https://www.boonepower.com/time-of-use', checked: '2026-12-25', reviewBy: '2027-07-31', hideAfter: '2028-01-31', validFrom: '2026-08-01', validUntil: '2027-07-31'),
+      id: 'us_boone_tou', name: 'Boone Power Time-of-Use', label: 'Boone Power, Indiana',
+      where: [
+        TariffWhere('US', adm: 'US-IN', auto: false),
+      ],
+      bands: [Band.offPeak, Band.mid, Band.peak],
+      cheapHours: '23:00–05:00',
+      periods: [
+        TariffPeriod([
+          TariffRow(['all'], Band.offPeak, hours: [TariffHours(300, 420, Band.mid), TariffHours(420, 540, Band.peak), TariffHours(540, 960, Band.mid), TariffHours(960, 1140, Band.peak), TariffHours(1140, 1380, Band.mid)]),
+        ]),
+      ],
+  ),
+  TariffRule(RuleMeta('us_coweta_tou', sourceName: 'Coweta-Fayette EMC, electric rates', sourceUrl: 'https://utility.org/electric-rates/', checked: '2026-12-25', reviewBy: '2027-06-01', hideAfter: '2027-12-01'),
+      id: 'us_coweta_tou', name: 'Coweta-Fayette EMC Time-of-Use', label: 'Coweta-Fayette EMC',
+      where: [
+        TariffWhere('US', adm: 'US-GA', auto: false),
+      ],
+      bands: [Band.offPeak, Band.mid, Band.peak],
+      cheapHours: '23:00–05:00',
+      holidays: 'us_coweta',
+      periods: [
+        TariffPeriod([
+          TariffRow(['holiday', 'weekend'], Band.offPeak, hours: [TariffHours(300, 1380, Band.mid)]),
+          TariffRow(['weekday'], Band.offPeak, months: [6, 7, 8, 9, 10], hours: [TariffHours(300, 840, Band.mid), TariffHours(840, 1200, Band.peak), TariffHours(1200, 1380, Band.mid)]),
+          TariffRow(['weekday'], Band.offPeak, months: [12, 1, 2], hours: [TariffHours(300, 600, Band.peak), TariffHours(600, 1380, Band.mid)]),
+          TariffRow(['weekday'], Band.offPeak, months: [3, 4, 5], hours: [TariffHours(300, 1380, Band.mid)]),
+          TariffRow(['weekday'], Band.offPeak, months: [11], hours: [TariffHours(300, 1380, Band.mid)]),
+        ]),
+      ],
+  ),
+  TariffRule(RuleMeta('us_cobb_niteflex', sourceName: 'Cobb EMC, NiteFlex', sourceUrl: 'https://www.cobbemc.com/niteflex', checked: '2026-12-25', reviewBy: '2027-06-01', hideAfter: '2027-12-01'),
+      id: 'us_cobb_niteflex', name: 'Cobb EMC NiteFlex', label: 'Cobb EMC',
+      where: [
+        TariffWhere('US', adm: 'US-GA', auto: false),
+      ],
+      bands: [Band.offPeak, Band.mid, Band.peak],
+      cheapHours: '00:00–06:00',
+      periods: [
+        TariffPeriod([
+          TariffRow(['all'], Band.offPeak, hours: [TariffHours(360, 780, Band.mid), TariffHours(780, 1260, Band.peak), TariffHours(1260, 1440, Band.mid)]),
+        ]),
+      ],
+  ),
+  TariffRule(RuleMeta('us_uns_tou', sourceName: 'UniSource Energy Services, Time-of-Use', sourceUrl: 'https://www.uesaz.com/time-of-use/', checked: '2026-12-25', reviewBy: '2027-06-01', hideAfter: '2027-12-01'),
+      id: 'us_uns_tou', name: 'UNS Electric Time-of-Use', label: 'UniSource Energy Services',
+      where: [
+        TariffWhere('US', adm: 'US-AZ', auto: false),
+      ],
+      bands: [Band.offPeak, Band.peak],
+      cheapHours: '09:00–15:00, 21:00–06:00',
+      holidays: 'us_shift',
+      weekendCheap: true,
+      periods: [
+        TariffPeriod([
+          TariffRow(['holiday', 'weekend'], Band.offPeak),
+          TariffRow(['weekday'], Band.offPeak, months: [5, 6, 7, 8, 9, 10], hours: [TariffHours(900, 1140, Band.peak)]),
+          TariffRow(['weekday'], Band.offPeak, months: [11, 12, 1, 2, 3, 4], hours: [TariffHours(360, 540, Band.peak), TariffHours(1080, 1260, Band.peak)]),
+        ]),
+      ],
+  ),
+  TariffRule(RuleMeta('us_vec_11', sourceName: 'Vermont Electric Cooperative, tariff', sourceUrl: 'https://vermontelectric.coop/client_media/files/VEC_tariff_effective_8_1_26.pdf', checked: '2026-12-25', reviewBy: '2027-06-01', hideAfter: '2027-12-01'),
+      id: 'us_vec_11', name: 'Vermont Electric Cooperative Time-of-Use', label: 'Vermont Electric Cooperative, 1.1',
+      where: [
+        TariffWhere('US', adm: 'US-VT', auto: false),
+      ],
+      bands: [Band.offPeak, Band.peak],
+      cheapHours: '22:00–06:00',
+      weekendCheap: true,
+      periods: [
+        TariffPeriod([
+          TariffRow(['weekend'], Band.offPeak),
+          TariffRow(['weekday'], Band.offPeak, hours: [TariffHours(360, 1320, Band.peak)]),
+        ]),
+      ],
+  ),
+  TariffRule(RuleMeta('us_vec_12', sourceName: 'Vermont Electric Cooperative, tariff', sourceUrl: 'https://vermontelectric.coop/client_media/files/VEC_tariff_effective_8_1_26.pdf', checked: '2026-12-25', reviewBy: '2027-06-01', hideAfter: '2027-12-01'),
+      id: 'us_vec_12', name: 'Vermont Electric Cooperative Time-of-Use Pilot', label: 'Vermont Electric Cooperative, 1.2',
+      where: [
+        TariffWhere('US', adm: 'US-VT', auto: false),
+      ],
+      bands: [Band.offPeak, Band.mid, Band.peak],
+      cheapHours: '21:00–07:00',
+      holidays: 'us_evergy',
+      weekendCheap: true,
+      periods: [
+        TariffPeriod([
+          TariffRow(['holiday', 'weekend'], Band.offPeak),
+          TariffRow(['weekday'], Band.offPeak, hours: [TariffHours(420, 1020, Band.mid), TariffHours(1020, 1260, Band.peak)]),
+        ]),
+      ],
+  ),
+  TariffRule(RuleMeta('us_burlington_rt', sourceName: 'Burlington Electric Department, tariff sheet RT', sourceUrl: 'https://www.burlingtonelectric.com/wp-content/uploads/Tariff-Sheet-RT.pdf', checked: '2026-12-25', reviewBy: '2027-06-01', hideAfter: '2027-12-01'),
+      id: 'us_burlington_rt', name: 'Burlington Electric Time-of-Use', label: 'Burlington Electric Department, RT',
+      where: [
+        TariffWhere('US', adm: 'US-VT', auto: false),
+      ],
+      bands: [Band.offPeak, Band.peak],
+      cheapHours: '22:00–06:00',
+      holidays: 'us_evergy',
+      weekendCheap: true,
+      periods: [
+        TariffPeriod([
+          TariffRow(['holiday', 'weekend'], Band.offPeak),
+          TariffRow(['weekday'], Band.offPeak, months: [6, 7, 8, 9], hours: [TariffHours(720, 1080, Band.peak)]),
+          TariffRow(['weekday'], Band.offPeak, months: [12, 1, 2, 3], hours: [TariffHours(360, 1320, Band.peak)]),
+          TariffRow(['weekday'], Band.offPeak, months: [4, 5]),
+          TariffRow(['weekday'], Band.offPeak, months: [10, 11]),
+        ]),
+      ],
+  ),
+  TariffRule(RuleMeta('us_paloalto_e1tou', sourceName: 'City of Palo Alto, Time-of-Use Rates', sourceUrl: 'https://www.paloalto.gov/Departments/Utilities/Customer-Service/Utilities-Rates/Residential-Rates/Time-of-Use-Rates', checked: '2026-12-25', reviewBy: '2027-06-01', hideAfter: '2027-12-01'),
+      id: 'us_paloalto_e1tou', name: 'Palo Alto Time-of-Use', label: 'City of Palo Alto Utilities, E-1 TOU',
+      where: [
+        TariffWhere('US', adm: 'US-CA', towns: ['Palo Alto, CA'], auto: false),
+      ],
+      bands: [Band.offPeak, Band.mid, Band.peak],
+      cheapHours: '09:00–15:00',
+      periods: [
+        TariffPeriod([
+          TariffRow(['all'], Band.offPeak, hours: [TariffHours(0, 540, Band.mid), TariffHours(900, 960, Band.mid), TariffHours(960, 1260, Band.peak), TariffHours(1260, 1440, Band.mid)]),
+        ]),
+      ],
+  ),
+  TariffRule(RuleMeta('us_truckee_tou', sourceName: 'Truckee Donner Public Utility District, Time-of-Use Rate', sourceUrl: 'https://www.tdpud.org/time-of-use-rate-aa55b04f-8191-44c4-8bf7-d27ff60954a5', checked: '2026-12-25', reviewBy: '2027-06-01', hideAfter: '2027-12-01'),
+      id: 'us_truckee_tou', name: 'Truckee Donner PUD Time-of-Use', label: 'Truckee Donner Public Utility District',
+      where: [
+        TariffWhere('US', adm: 'US-CA', towns: ['Truckee, CA'], auto: false),
+      ],
+      bands: [Band.offPeak, Band.peak],
+      cheapHours: '21:00–16:00',
+      periods: [
+        TariffPeriod([
+          TariffRow(['all'], Band.offPeak, hours: [TariffHours(960, 1260, Band.peak)]),
+        ]),
+      ],
+  ),
+  TariffRule(RuleMeta('us_alameda_ev', sourceName: 'Alameda Municipal Power, Electric Vehicle Time-of-Use Rate', sourceUrl: 'https://www.alamedamp.com/DocumentCenter/View/1481/EV-TOU-Rate-Schedule-Effective-2025-7-1', checked: '2026-12-25', reviewBy: '2027-06-01', hideAfter: '2027-12-01'),
+      id: 'us_alameda_ev', name: 'Alameda Municipal Power EV Time-of-Use', label: 'Alameda Municipal Power',
+      where: [
+        TariffWhere('US', adm: 'US-CA', towns: ['Alameda, CA'], auto: false),
+      ],
+      bands: [Band.offPeak, Band.peak],
+      cheapHours: '21:00–17:00',
+      holidays: 'us_pse',
+      weekendCheap: true,
+      periods: [
+        TariffPeriod([
+          TariffRow(['holiday', 'weekend'], Band.offPeak),
+          TariffRow(['weekday'], Band.offPeak, hours: [TariffHours(1020, 1260, Band.peak)]),
+        ]),
+      ],
+  ),
+  TariffRule(RuleMeta('us_healdsburg_e7', sourceName: 'City of Healdsburg, Electric Rate Schedule 2026', sourceUrl: 'https://healdsburg.gov/DocumentCenter/View/20119/HealdsburgElectricRateSchedule_2026', checked: '2026-12-25', reviewBy: '2027-06-01', hideAfter: '2027-12-01'),
+      id: 'us_healdsburg_e7', name: 'Healdsburg Time of Use', label: 'City of Healdsburg, E-7',
+      where: [
+        TariffWhere('US', adm: 'US-CA', towns: ['Healdsburg, CA'], auto: false),
+      ],
+      bands: [Band.offPeak, Band.peak],
+      cheapHours: '19:30–13:30',
+      holidays: 'us_nerc',
+      periods: [
+        TariffPeriod([
+          TariffRow(['holiday', 'sun'], Band.offPeak),
+          TariffRow(['weekday', 'sat'], Band.offPeak, hours: [TariffHours(810, 1170, Band.peak)]),
+        ]),
+      ],
+  ),
+  TariffRule(RuleMeta('us_entergy_tx_tod', sourceName: 'Entergy Texas, Schedule RS-TOD', sourceUrl: 'https://www.entergytexas.com/wp-content/uploads/eti_rs-tod.pdf', checked: '2026-12-25', reviewBy: '2027-06-01', hideAfter: '2027-12-01'),
+      id: 'us_entergy_tx_tod', name: 'Entergy Texas Time of Day', label: 'Entergy Texas, RS-TOD',
+      where: [
+        TariffWhere('US', adm: 'US-TX', auto: false),
+      ],
+      bands: [Band.offPeak, Band.peak],
+      cheapHours: '10:00–13:00, 22:00–06:00',
+      holidays: 'us_shift',
+      weekendCheap: true,
+      periods: [
+        TariffPeriod([
+          TariffRow(['holiday', 'weekend'], Band.offPeak),
+          TariffRow(['weekday'], Band.offPeak, months: [5, 6, 7, 8, 9, 10], hours: [TariffHours(780, 1260, Band.peak)]),
+          TariffRow(['weekday'], Band.offPeak, months: [11, 12, 1, 2, 3, 4], hours: [TariffHours(360, 600, Band.peak), TariffHours(1080, 1320, Band.peak)]),
+        ]),
+      ],
+  ),
+  TariffRule(RuleMeta('us_tx_reliant_nights', sourceName: 'Reliant, Truly Free Nights', sourceUrl: 'https://www.reliant.com/en/public/truly-free-nights-plan-lf.jsp', checked: '2026-12-25', reviewBy: '2027-06-01', hideAfter: '2027-12-01'),
+      id: 'us_tx_reliant_nights', name: 'Reliant Truly Free Nights (9 p.m.–6 a.m.)', label: 'Reliant',
+      where: [
+        TariffWhere('US', adm: 'US-TX', auto: false),
+      ],
+      bands: [Band.offPeak, Band.peak],
+      cheapHours: '21:00–06:00',
+      periods: [
+        TariffPeriod([
+          TariffRow(['all'], Band.offPeak, hours: [TariffHours(360, 1260, Band.peak)]),
+        ]),
+      ],
+  ),
+  TariffRule(RuleMeta('us_tx_txu_ev_nights', sourceName: 'TXU Energy, Free EV Nights', sourceUrl: 'https://www.txu.com/electricity-plans/free-ev-nights', checked: '2026-12-25', reviewBy: '2027-06-01', hideAfter: '2027-12-01'),
+      id: 'us_tx_txu_ev_nights', name: 'TXU Free EV Nights', label: 'TXU Energy',
+      where: [
+        TariffWhere('US', adm: 'US-TX', auto: false),
+      ],
+      bands: [Band.offPeak, Band.peak],
+      cheapHours: '22:00–05:00',
+      periods: [
+        TariffPeriod([
+          TariffRow(['all'], Band.offPeak, hours: [TariffHours(300, 1320, Band.peak)]),
+        ]),
+      ],
+  ),
+  TariffRule(RuleMeta('us_tx_constellation', sourceName: 'Constellation, Free Power Hours', sourceUrl: 'https://www.constellation.com/solutions/for-your-home/solutions-by-state/texas-energy/time-of-use-electricity-plans/free-nights.html', checked: '2026-12-25', reviewBy: '2027-06-01', hideAfter: '2027-12-01'),
+      id: 'us_tx_constellation', name: 'Constellation Free Power Hours', label: 'Constellation',
+      where: [
+        TariffWhere('US', adm: 'US-TX', auto: false),
+      ],
+      bands: [Band.offPeak, Band.peak],
+      cheapHours: '00:00–04:00',
+      periods: [
+        TariffPeriod([
+          TariffRow(['all'], Band.offPeak, hours: [TariffHours(240, 1440, Band.peak)]),
+        ]),
+      ],
+  ),
+  TariffRule(RuleMeta('za_ekurhuleni_h', sourceName: 'City of Ekurhuleni, Schedule 2, Electricity Tariffs 2025/26 (amended)', sourceUrl: 'https://www.ekurhuleni.gov.za/wp-content/uploads/2025/12/Schedule-2-Electricity-Tariffs-2025-26-Amended.pdf', checked: '2026-12-25', reviewBy: '2027-06-15', hideAfter: '2027-12-15'),
+      id: 'za_ekurhuleni_h', name: 'Tariff H (Residential Time of Use)', label: 'City of Ekurhuleni',
+      where: [
+        TariffWhere('ZA', towns: ['Alberton', 'Germiston', 'Edenvale', 'Boksburg', 'Benoni', 'Brakpan', 'Springs', 'Nigel'], auto: false),
+      ],
+      bands: [Band.offPeak, Band.mid, Band.peak],
+      cheapHours: '22:00–06:00',
+      holidays: 'za',
+      periods: [
+        TariffPeriod([
+          TariffRow(['sun'], Band.offPeak, months: [6, 7, 8], hours: [TariffHours(1020, 1140, Band.mid)]),
+          TariffRow(['sun'], Band.offPeak, months: [9, 10, 11, 12, 1, 2, 3, 4, 5], hours: [TariffHours(1080, 1200, Band.mid)]),
+          TariffRow(['holiday', 'sat'], Band.offPeak, months: [6, 7, 8], hours: [TariffHours(420, 720, Band.mid), TariffHours(1020, 1140, Band.mid)]),
+          TariffRow(['holiday', 'sat'], Band.offPeak, months: [9, 10, 11, 12, 1, 2, 3, 4, 5], hours: [TariffHours(420, 720, Band.mid), TariffHours(1080, 1200, Band.mid)]),
+          TariffRow(['weekday'], Band.offPeak, months: [6, 7, 8], hours: [TariffHours(360, 480, Band.peak), TariffHours(480, 1020, Band.mid), TariffHours(1020, 1200, Band.peak), TariffHours(1200, 1320, Band.mid)]),
+          TariffRow(['weekday'], Band.offPeak, months: [9, 10, 11, 12, 1, 2, 3, 4, 5], hours: [TariffHours(360, 420, Band.mid), TariffHours(420, 540, Band.peak), TariffHours(540, 1080, Band.mid), TariffHours(1080, 1260, Band.peak), TariffHours(1260, 1320, Band.mid)]),
+        ]),
+      ],
+  ),
+  TariffRule(RuleMeta('za_twk_tou', sourceName: 'Theewaterskloof Municipality, Electricity Tariff Schedule 2026/27', sourceUrl: 'https://twk.gov.za/wp-content/uploads/2026/03/Electricity%20Tariffs%20Schedule%202026.2027.pdf', checked: '2026-12-25', reviewBy: '2027-06-15', hideAfter: '2027-12-15', validFrom: '2026-07-01'),
+      id: 'za_twk_tou', name: 'Small customer Time of Use', label: 'Theewaterskloof Municipality',
+      where: [
+        TariffWhere('ZA', towns: ['Caledon', 'Grabouw', 'Villiersdorp'], auto: false),
+      ],
+      bands: [Band.offPeak, Band.mid, Band.peak],
+      cheapHours: '22:00–06:00',
+      periods: [
+        TariffPeriod([
+          TariffRow(['sun'], Band.offPeak),
+          TariffRow(['sat'], Band.offPeak, hours: [TariffHours(420, 720, Band.mid), TariffHours(1080, 1200, Band.mid)]),
+          TariffRow(['weekday'], Band.offPeak, months: [6, 7, 8], hours: [TariffHours(360, 540, Band.peak), TariffHours(540, 1020, Band.mid), TariffHours(1020, 1140, Band.peak), TariffHours(1140, 1320, Band.mid)]),
+          TariffRow(['weekday'], Band.offPeak, months: [9, 10, 11, 12, 1, 2, 3, 4, 5], hours: [TariffHours(360, 420, Band.mid), TariffHours(420, 600, Band.peak), TariffHours(600, 1080, Band.mid), TariffHours(1080, 1200, Band.peak), TariffHours(1200, 1320, Band.mid)]),
+        ]),
+      ],
+  ),
+  TariffRule(RuleMeta('ch_primeo_double', sourceName: 'Primeo Energie, Preissammlung Strom 2027', sourceUrl: 'https://www.primeo-energie.ch/magnolia/dam/jcr:a29b09ef-6f5f-4480-9454-208a05f539f0/Tarifsammlung_Primeo%20Energie_2027.6330f6853c4cbd87727e4f164b5fe560.pdf', checked: '2026-12-25', reviewBy: '2027-09-15', hideAfter: '2028-03-15', validFrom: '2027-01-01'),
+      id: 'ch_primeo_double', name: 'Doppeltarif', label: 'Primeo Energie',
+      where: [
+        TariffWhere('CH', gridArea: 'Primeo Netz AG', auto: false),
+      ],
+      bands: [Band.offPeak, Band.peak],
+      cheapHours: '21:00–06:00',
+      holidays: 'ch_primeo',
+      weekendCheap: true,
+      periods: [
+        TariffPeriod([
+          TariffRow(['weekend', 'holiday'], Band.offPeak),
+          TariffRow(['weekday'], Band.offPeak, hours: [TariffHours(360, 1260, Band.peak)]),
+        ]),
+      ],
+  ),
+  TariffRule(RuleMeta('ch_primeo_aktiv', sourceName: 'Primeo Energie, Preissammlung Strom 2027', sourceUrl: 'https://www.primeo-energie.ch/magnolia/dam/jcr:a29b09ef-6f5f-4480-9454-208a05f539f0/Tarifsammlung_Primeo%20Energie_2027.6330f6853c4cbd87727e4f164b5fe560.pdf', checked: '2026-12-25', reviewBy: '2027-09-15', hideAfter: '2028-03-15', validFrom: '2027-01-01'),
+      id: 'ch_primeo_aktiv', name: 'Primeo Aktiv', label: 'Primeo Energie',
+      where: [
+        TariffWhere('CH', gridArea: 'Primeo Netz AG', auto: false),
+      ],
+      bands: [Band.offPeak, Band.mid, Band.peak],
+      cheapHours: '12:00–17:00, 23:00–06:00',
+      periods: [
+        TariffPeriod([
+          TariffRow(['all'], Band.mid, months: [4, 5, 6, 7, 8, 9], hours: [TariffHours(0, 360, Band.offPeak), TariffHours(540, 720, Band.peak), TariffHours(720, 1020, Band.offPeak), TariffHours(1380, 1440, Band.offPeak)]),
+          TariffRow(['all'], Band.mid, months: [10, 11, 12, 1, 2, 3], hours: [TariffHours(0, 360, Band.offPeak), TariffHours(720, 1020, Band.offPeak), TariffHours(1020, 1200, Band.peak), TariffHours(1380, 1440, Band.offPeak)]),
+        ]),
+      ],
+  ),
+  TariffRule(RuleMeta('ch_ebl_double', sourceName: 'EBL, Preisblatt Grundversorgung 2027', sourceUrl: 'https://www.ebl.ch/hubfs/EBL_Preisblatt_Grundversorgung_P27_ohneSmartMeter.pdf', checked: '2026-12-25', reviewBy: '2027-09-15', hideAfter: '2028-03-15', validFrom: '2027-01-01'),
+      id: 'ch_ebl_double', name: 'Doppeltarif', label: 'EBL (Liestal)',
+      where: [
+        TariffWhere('CH', gridArea: 'EBL (Genossenschaft Elektra Baselland)', auto: false),
+      ],
+      bands: [Band.offPeak, Band.peak],
+      cheapHours: '21:00–06:00',
+      holidays: 'ch_ebl',
+      weekendCheap: true,
+      periods: [
+        TariffPeriod([
+          TariffRow(['weekend', 'holiday'], Band.offPeak),
+          TariffRow(['weekday'], Band.offPeak, hours: [TariffHours(360, 1260, Band.peak)]),
+        ]),
+      ],
+  ),
+  TariffRule(RuleMeta('ch_sak_double', sourceName: 'SAK, Strompreise 2027', sourceUrl: 'https://www.sak.ch/private/strom/strompreise2027', checked: '2026-12-25', reviewBy: '2027-09-15', hideAfter: '2028-03-15', validFrom: '2027-01-01'),
+      id: 'ch_sak_double', name: 'Doppeltarif', label: 'SAK (St. Gallen, Appenzell)',
+      where: [
+        TariffWhere('CH', gridArea: 'St. Gallisch-Appenzellische Kraftwerke AG', auto: false),
+      ],
+      bands: [Band.offPeak, Band.peak],
+      cheapHours: '19:00–07:00',
+      weekendCheap: true,
+      periods: [
+        TariffPeriod([
+          TariffRow(['weekday'], Band.offPeak, hours: [TariffHours(420, 1140, Band.peak)]),
+          TariffRow(['weekend'], Band.offPeak),
+        ]),
+      ],
+  ),
+  TariffRule(RuleMeta('ch_groupee_double', sourceName: 'Groupe E, Tarifs de l\'électricité 2027', sourceUrl: 'https://www.groupe-e.ch/fr/decouvrir-groupe-e/medias/communiques-de-presse/tarifs-electricite-2027', checked: '2026-12-25', reviewBy: '2027-09-15', hideAfter: '2028-03-15', validFrom: '2027-01-01'),
+      id: 'ch_groupee_double', name: 'Double tarif', label: 'Groupe E',
+      where: [
+        TariffWhere('CH', gridArea: 'Groupe E SA', auto: false),
+      ],
+      bands: [Band.offPeak, Band.peak],
+      cheapHours: '12:00–17:00, 23:00–07:00',
+      periods: [
+        TariffPeriod([
+          TariffRow(['all'], Band.offPeak, hours: [TariffHours(420, 720, Band.peak), TariffHours(1020, 1380, Band.peak)]),
+        ]),
+      ],
+  ),
+  TariffRule(RuleMeta('ch_romande_double', sourceName: 'Romande Energie, Tarifs 2027', sourceUrl: 'https://corpweb-st-prd-chn-dcdedafvgsbuejdj.a01.azurefd.net/public/document/2026-08/Tarifs-2027-RE_VF.pdf', checked: '2026-12-25', reviewBy: '2027-09-15', hideAfter: '2028-03-15', validFrom: '2027-01-01'),
+      id: 'ch_romande_double', name: 'Double tarif', label: 'Romande Energie',
+      where: [
+        TariffWhere('CH', gridArea: 'Romande Energie SA', auto: false),
+      ],
+      bands: [Band.offPeak, Band.peak],
+      cheapHours: '22:00–17:00',
+      weekendCheap: true,
+      periods: [
+        TariffPeriod([
+          TariffRow(['weekday'], Band.offPeak, hours: [TariffHours(1020, 1320, Band.peak)]),
+          TariffRow(['weekend'], Band.offPeak),
+        ]),
+      ],
+  ),
+  TariffRule(RuleMeta('ch_viteos_double', sourceName: 'Viteos, Tarifs électriques 2027', sourceUrl: 'https://www.viteos.ch/wp-content/uploads/2026/09/Tarfis-electriques-2027.pdf', checked: '2026-12-25', reviewBy: '2027-09-15', hideAfter: '2028-03-15', validFrom: '2027-01-01'),
+      id: 'ch_viteos_double', name: 'Double tarif', label: 'Viteos',
+      where: [
+        TariffWhere('CH', towns: ['Neuchâtel', 'La Chaux-de-Fonds', 'Le Locle'], auto: false),
+      ],
+      bands: [Band.offPeak, Band.peak],
+      cheapHours: '23:00–07:00',
+      periods: [
+        TariffPeriod([
+          TariffRow(['weekday'], Band.offPeak, hours: [TariffHours(420, 1380, Band.peak)]),
+          TariffRow(['sat'], Band.offPeak, hours: [TariffHours(420, 810, Band.peak)]),
+          TariffRow(['sun'], Band.offPeak),
+        ]),
+      ],
+  ),
+  TariffRule(RuleMeta('ch_oiken_double', sourceName: 'OIKEN, Tarifs de l\'électricité 2027', sourceUrl: 'https://oiken.ch/wp-content/uploads/2026/08/TarifsElectricite2027.pdf', checked: '2026-12-25', reviewBy: '2027-09-15', hideAfter: '2028-03-15', validFrom: '2027-01-01'),
+      id: 'ch_oiken_double', name: 'Double tarif', label: 'OIKEN',
+      where: [
+        TariffWhere('CH', towns: ['Sion', 'Sierre', 'Crans-Montana'], auto: false),
+      ],
+      bands: [Band.offPeak, Band.peak],
+      cheapHours: '20:00–08:00',
+      weekendCheap: true,
+      periods: [
+        TariffPeriod([
+          TariffRow(['weekday'], Band.offPeak, hours: [TariffHours(480, 1200, Band.peak)]),
+          TariffRow(['weekend'], Band.offPeak),
+        ]),
+      ],
+  ),
+  TariffRule(RuleMeta('ch_genedis_double', sourceName: 'Genedis, Tarifs de l\'électricité', sourceUrl: 'https://www.genedis.ch/particuliers/energie/electricite/tarifs-de-lelectricite', checked: '2026-12-25', reviewBy: '2027-09-15', hideAfter: '2028-03-15', validFrom: '2027-01-01'),
+      id: 'ch_genedis_double', name: 'Double tarif', label: 'Genedis (Valais)',
+      where: [
+        TariffWhere('CH', gridArea: 'Genedis SA', auto: false),
+      ],
+      bands: [Band.offPeak, Band.peak],
+      cheapHours: '12:00–17:00, 22:00–06:00',
+      periods: [
+        TariffPeriod([
+          TariffRow(['all'], Band.offPeak, hours: [TariffHours(360, 720, Band.peak), TariffHours(1020, 1320, Band.peak)]),
+        ]),
+      ],
+  ),
+  TariffRule(RuleMeta('ch_yverdon_double', sourceName: 'Yverdon Énergies, Électricité', sourceUrl: 'https://www.yverdon-energies.ch/electricite/', checked: '2026-12-25', reviewBy: '2027-09-15', hideAfter: '2028-03-15', validFrom: '2027-01-01'),
+      id: 'ch_yverdon_double', name: 'Double tarif', label: 'Yverdon Énergies',
+      where: [
+        TariffWhere('CH', towns: ['Yverdon-les-Bains'], auto: false),
+      ],
+      bands: [Band.offPeak, Band.peak],
+      cheapHours: '10:00–17:00, 22:00–07:00',
+      weekendCheap: true,
+      periods: [
+        TariffPeriod([
+          TariffRow(['weekday'], Band.offPeak, hours: [TariffHours(420, 600, Band.peak), TariffHours(1020, 1320, Band.peak)]),
+          TariffRow(['weekend'], Band.offPeak),
+        ]),
+      ],
+  ),
+  TariffRule(RuleMeta('ch_sefa_double', sourceName: 'SEFA, Tarifs 2027', sourceUrl: 'https://www.sefa.ch/wp-content/uploads/2026/08/Communique_Presse_SEFA_Tarifs_2027.pdf', checked: '2026-12-25', reviewBy: '2027-09-15', hideAfter: '2028-03-15', validFrom: '2027-01-01'),
+      id: 'ch_sefa_double', name: 'Double tarif', label: 'SEFA',
+      where: [
+        TariffWhere('CH', towns: ['Aubonne'], auto: false),
+      ],
+      bands: [Band.offPeak, Band.peak],
+      cheapHours: '10:00–17:00, 22:00–06:00',
+      weekendCheap: true,
+      periods: [
+        TariffPeriod([
+          TariffRow(['weekday'], Band.offPeak, hours: [TariffHours(360, 600, Band.peak), TariffHours(1020, 1320, Band.peak)]),
+          TariffRow(['weekend'], Band.offPeak),
+        ]),
+      ],
+  ),
+  TariffRule(RuleMeta('ch_thun_double', sourceName: 'Energie Thun, Strom Haushalt 2027', sourceUrl: 'https://energiethun.ch/app/uploads/2026/08/2027_Strom_Haushalt_def.pdf', checked: '2026-12-25', reviewBy: '2027-09-15', hideAfter: '2028-03-15', validFrom: '2027-01-01'),
+      id: 'ch_thun_double', name: 'Doppeltarif', label: 'Energie Thun',
+      where: [
+        TariffWhere('CH', towns: ['Thun'], auto: false),
+      ],
+      bands: [Band.offPeak, Band.peak],
+      cheapHours: '12:30–17:00, 22:00–06:00',
+      periods: [
+        TariffPeriod([
+          TariffRow(['all'], Band.offPeak, hours: [TariffHours(360, 750, Band.peak), TariffHours(1020, 1320, Band.peak)]),
+        ]),
+      ],
+  ),
+  TariffRule(RuleMeta('ch_eniwa_double', sourceName: 'Eniwa, press release on the electricity tariffs of 2027 (on the site of the VSE)', sourceUrl: 'https://www.strom.ch/de/pressemitteilung/eniwa-senkt-die-stromtarife-2027', checked: '2026-12-25', reviewBy: '2027-09-15', hideAfter: '2028-03-15', validFrom: '2027-01-01'),
+      id: 'ch_eniwa_double', name: 'Doppeltarif', label: 'Eniwa',
+      where: [
+        TariffWhere('CH', towns: ['Aarau'], auto: false),
+      ],
+      bands: [Band.offPeak, Band.peak],
+      cheapHours: '12:00–17:00, 22:00–07:00',
+      weekendCheap: true,
+      periods: [
+        TariffPeriod([
+          TariffRow(['weekday'], Band.offPeak, hours: [TariffHours(420, 720, Band.peak), TariffHours(1020, 1320, Band.peak)]),
+          TariffRow(['weekend'], Band.offPeak),
+        ]),
+      ],
+  ),
+  TariffRule(RuleMeta('ch_bischofszell_double', sourceName: 'Technische Gemeindebetriebe Bischofszell, Stromtarife 2027', sourceUrl: 'https://www.bischofszell.ch/aktuellesinformationen/2965192', checked: '2026-12-25', reviewBy: '2027-09-15', hideAfter: '2028-03-15', validFrom: '2027-01-01'),
+      id: 'ch_bischofszell_double', name: 'Doppeltarif', label: 'TGB Bischofszell',
+      where: [
+        TariffWhere('CH', towns: ['Bischofszell'], auto: false),
+      ],
+      bands: [Band.offPeak, Band.peak],
+      cheapHours: '11:00–17:00, 23:00–05:00',
+      weekendCheap: true,
+      periods: [
+        TariffPeriod([
+          TariffRow(['weekday'], Band.offPeak, hours: [TariffHours(300, 660, Band.peak), TariffHours(1020, 1380, Band.peak)]),
+          TariffRow(['weekend'], Band.offPeak),
+        ]),
+      ],
+  ),
+  TariffRule(RuleMeta('ch_glarusnord_double', sourceName: 'Technische Betriebe Glarus Nord, Tarifmodell', sourceUrl: 'https://www.tbgn.ch/energie/strom/tarifmodell', checked: '2026-12-25', reviewBy: '2027-09-15', hideAfter: '2028-03-15', validFrom: '2027-01-01'),
+      id: 'ch_glarusnord_double', name: 'Doppeltarif', label: 'TB Glarus Nord',
+      where: [
+        TariffWhere('CH', towns: ['Näfels', 'Mollis', 'Bilten', 'Niederurnen', 'Oberurnen', 'Filzbach', 'Mühlehorn', 'Obstalden'], auto: false),
+      ],
+      bands: [Band.offPeak, Band.peak],
+      cheapHours: '20:00–07:00',
+      periods: [
+        TariffPeriod([
+          TariffRow(['weekday'], Band.offPeak, months: [4, 5, 6, 7, 8, 9], hours: [TariffHours(420, 720, Band.peak), TariffHours(1020, 1200, Band.peak)]),
+          TariffRow(['weekday'], Band.offPeak, months: [10, 11, 12, 1, 2, 3], hours: [TariffHours(420, 1200, Band.peak)]),
+          TariffRow(['sat'], Band.offPeak, months: [10, 11, 12, 1, 2, 3], hours: [TariffHours(420, 780, Band.peak)]),
+          TariffRow(['weekend'], Band.offPeak),
+        ]),
+      ],
+  ),
+  TariffRule(RuleMeta('ch_horgen_double', sourceName: 'Werke Horgen, Aktuelles', sourceUrl: 'https://www.werke-horgen.ch/ueber-uns/aktuelles.html/52/news/2106', checked: '2026-12-25', reviewBy: '2027-09-15', hideAfter: '2028-03-15', validFrom: '2027-01-01'),
+      id: 'ch_horgen_double', name: 'Doppeltarif', label: 'Werke Horgen',
+      where: [
+        TariffWhere('CH', towns: ['Horgen'], auto: false),
+      ],
+      bands: [Band.offPeak, Band.peak],
+      cheapHours: '13:00–17:00, 23:00–07:00',
+      periods: [
+        TariffPeriod([
+          TariffRow(['weekday'], Band.offPeak, hours: [TariffHours(420, 780, Band.peak), TariffHours(1020, 1380, Band.peak)]),
+          TariffRow(['weekend'], Band.offPeak, hours: [TariffHours(1020, 1380, Band.peak)]),
+        ]),
+      ],
+  ),
+  TariffRule(RuleMeta('ch_koelliken_double', sourceName: 'EWK Energie, Strompreise 2027', sourceUrl: 'https://ewk-energie.ch/wp-content/uploads/2026/08/260821_Strompreise_2027.pdf', checked: '2026-12-25', reviewBy: '2027-09-15', hideAfter: '2028-03-15', validFrom: '2027-01-01'),
+      id: 'ch_koelliken_double', name: 'Doppeltarif', label: 'EWK Energie',
+      where: [
+        TariffWhere('CH', towns: ['Kölliken'], auto: false),
+      ],
+      bands: [Band.offPeak, Band.peak],
+      cheapHours: '11:00–16:00, 19:00–07:00',
+      weekendCheap: true,
+      periods: [
+        TariffPeriod([
+          TariffRow(['weekday'], Band.offPeak, hours: [TariffHours(420, 660, Band.peak), TariffHours(960, 1140, Band.peak)]),
+          TariffRow(['weekend'], Band.offPeak),
+        ]),
+      ],
+  ),
+  TariffRule(RuleMeta('ch_lutry_double', sourceName: 'Lutry, Fiche tarifaire électricité 2027', sourceUrl: 'https://www.lutry.ch/fileadmin/user_upload/Documents_services/SiLy/Fiche-tarifaire-%C3%A9lectricit%C3%A9-2027.pdf', checked: '2026-12-25', reviewBy: '2027-09-15', hideAfter: '2028-03-15', validFrom: '2027-01-01'),
+      id: 'ch_lutry_double', name: 'Double tarif', label: 'SI Lutry',
+      where: [
+        TariffWhere('CH', towns: ['Lutry'], auto: false),
+      ],
+      bands: [Band.offPeak, Band.peak],
+      cheapHours: '22:00–06:00',
+      periods: [
+        TariffPeriod([
+          TariffRow(['all'], Band.offPeak, hours: [TariffHours(360, 1320, Band.peak)]),
+        ]),
+      ],
+  ),
+  TariffRule(RuleMeta('ch_monthey_double', sourceName: 'Monthey Énergies, Fiche tarifaire 2027', sourceUrl: 'https://monthey-energies.ch/wp-content/uploads/2026/08/Fiche-tarifaire-2027.pdf', checked: '2026-12-25', reviewBy: '2027-09-15', hideAfter: '2028-03-15', validFrom: '2027-01-01'),
+      id: 'ch_monthey_double', name: 'Double tarif', label: 'Monthey Énergies',
+      where: [
+        TariffWhere('CH', towns: ['Monthey'], auto: false),
+      ],
+      bands: [Band.offPeak, Band.peak],
+      cheapHours: '22:00–06:00',
+      periods: [
+        TariffPeriod([
+          TariffRow(['all'], Band.offPeak, hours: [TariffHours(360, 1320, Band.peak)]),
+        ]),
+      ],
+  ),
+  TariffRule(RuleMeta('ch_zermatt_double', sourceName: 'EW Zermatt, Tarife 2027', sourceUrl: 'https://www.ewzermatt.ch/assets/img/server/dokumente/Tarife-EWZ_2027_2026-09-01-073749_khlf.pdf', checked: '2026-12-25', reviewBy: '2027-09-15', hideAfter: '2028-03-15', validFrom: '2027-01-01'),
+      id: 'ch_zermatt_double', name: 'Doppeltarif', label: 'EW Zermatt',
+      where: [
+        TariffWhere('CH', towns: ['Zermatt'], auto: false),
+      ],
+      bands: [Band.offPeak, Band.peak],
+      cheapHours: '22:00–06:00',
+      periods: [
+        TariffPeriod([
+          TariffRow(['all'], Band.offPeak, hours: [TariffHours(360, 1320, Band.peak)]),
+        ]),
+      ],
+  ),
+  TariffRule(RuleMeta('ch_kallnach_double', sourceName: 'Kallnach, Tarifblatt 2027', sourceUrl: 'https://kallnach.ch/assets/uploads/Dokumente/Tarifblatt_new_2027.pdf', checked: '2026-12-25', reviewBy: '2027-09-15', hideAfter: '2028-03-15', validFrom: '2027-01-01'),
+      id: 'ch_kallnach_double', name: 'Doppeltarif', label: 'Kallnach',
+      where: [
+        TariffWhere('CH', towns: ['Kallnach'], auto: false),
+      ],
+      bands: [Band.offPeak, Band.peak],
+      cheapHours: '21:00–07:00',
+      periods: [
+        TariffPeriod([
+          TariffRow(['all'], Band.offPeak, hours: [TariffHours(420, 1260, Band.peak)]),
+        ]),
+      ],
+  ),
+  TariffRule(RuleMeta('ch_leukerbad_double', sourceName: 'RELL, Tarifblatt 2027', sourceUrl: 'https://rell.ch/wp-content/uploads/2026/08/Tarifblatt_RELL_2027.pdf', checked: '2026-12-25', reviewBy: '2027-09-15', hideAfter: '2028-03-15', validFrom: '2027-01-01'),
+      id: 'ch_leukerbad_double', name: 'Doppeltarif', label: 'RELL',
+      where: [
+        TariffWhere('CH', towns: ['Leukerbad'], auto: false),
+      ],
+      bands: [Band.offPeak, Band.peak],
+      cheapHours: '22:00–06:00',
+      periods: [
+        TariffPeriod([
+          TariffRow(['all'], Band.offPeak, hours: [TariffHours(360, 1320, Band.peak)]),
+        ]),
+      ],
+  ),
+  TariffRule(RuleMeta('ch_susten_double', sourceName: 'EDSH, Tarifblatt 2027', sourceUrl: 'https://edsh.ch/assets/img/server/dokumente/Tarifblatt_EDSH_2027_2026-08-28-073405_gozv.pdf', checked: '2026-12-25', reviewBy: '2027-09-15', hideAfter: '2028-03-15', validFrom: '2027-01-01'),
+      id: 'ch_susten_double', name: 'Doppeltarif', label: 'EDSH',
+      where: [
+        TariffWhere('CH', towns: ['Susten'], auto: false),
+      ],
+      bands: [Band.offPeak, Band.peak],
+      cheapHours: '22:00–06:00',
+      periods: [
+        TariffPeriod([
+          TariffRow(['all'], Band.offPeak, hours: [TariffHours(360, 1320, Band.peak)]),
+        ]),
+      ],
+  ),
+  TariffRule(RuleMeta('jp_hepco_etime3', sourceName: '北海道電力, eタイム3プラス', sourceUrl: 'https://www.hepco.co.jp/home/price/ratemenu/etime3plus.html', checked: '2026-12-25', reviewBy: '2027-06-01', hideAfter: '2027-12-01'),
+      id: 'jp_hepco_etime3', name: 'eタイム3プラス', label: '北海道電力',
+      where: [
+        TariffWhere('JP', auto: false),
+      ],
+      bands: [Band.offPeak, Band.mid, Band.peak],
+      cheapHours: '22:00–08:00',
+      periods: [
+        TariffPeriod([
+          TariffRow(['all'], Band.offPeak, hours: [TariffHours(480, 780, Band.mid), TariffHours(780, 1080, Band.peak), TariffHours(1080, 1320, Band.mid)]),
+        ]),
+      ],
+  ),
+  TariffRule(RuleMeta('jp_tohoku_smart', sourceName: '東北電力, よりそう＋スマートタイム', sourceUrl: 'https://www.tohoku-epco.co.jp/dprivate/plan/home/yorisou_smart/', checked: '2026-12-25', reviewBy: '2027-06-01', hideAfter: '2027-12-01'),
+      id: 'jp_tohoku_smart', name: 'よりそう＋スマートタイム', label: '東北電力',
+      where: [
+        TariffWhere('JP', auto: false),
+      ],
+      bands: [Band.offPeak, Band.peak],
+      cheapHours: '22:00–08:00',
+      holidays: 'jp_tohoku',
+      weekendCheap: true,
+      periods: [
+        TariffPeriod([
+          TariffRow(['weekend', 'holiday'], Band.offPeak),
+          TariffRow(['weekday'], Band.offPeak, hours: [TariffHours(480, 1320, Band.peak)]),
+        ]),
+      ],
+  ),
+  TariffRule(RuleMeta('jp_tohoku_nh', sourceName: '東北電力, よりそう＋ナイト＆ホリデー', sourceUrl: 'https://www.tohoku-epco.co.jp/dprivate/plan/home/yorisou_nh/', checked: '2026-12-25', reviewBy: '2027-06-01', hideAfter: '2027-12-01'),
+      id: 'jp_tohoku_nh', name: 'よりそう＋ナイト＆ホリデー', label: '東北電力',
+      where: [
+        TariffWhere('JP', auto: false),
+      ],
+      bands: [Band.offPeak, Band.peak],
+      cheapHours: '22:00–08:00',
+      holidays: 'jp_tohoku',
+      weekendCheap: true,
+      periods: [
+        TariffPeriod([
+          TariffRow(['weekend', 'holiday'], Band.offPeak),
+          TariffRow(['weekday'], Band.offPeak, hours: [TariffHours(480, 1320, Band.peak)]),
+        ]),
+      ],
+  ),
+  TariffRule(RuleMeta('jp_tohoku_night8', sourceName: '東北電力, よりそう＋ナイト８', sourceUrl: 'https://www.tohoku-epco.co.jp/dprivate/plan/home/yorisou_night8/', checked: '2026-12-25', reviewBy: '2027-06-01', hideAfter: '2027-12-01'),
+      id: 'jp_tohoku_night8', name: 'よりそう＋ナイト８', label: '東北電力',
+      where: [
+        TariffWhere('JP', auto: false),
+      ],
+      bands: [Band.offPeak, Band.peak],
+      cheapHours: '23:00–07:00',
+      periods: [
+        TariffPeriod([
+          TariffRow(['all'], Band.offPeak, hours: [TariffHours(420, 1380, Band.peak)]),
+        ]),
+      ],
+  ),
+  TariffRule(RuleMeta('jp_tohoku_night10', sourceName: '東北電力, よりそう＋ナイト10', sourceUrl: 'https://www.tohoku-epco.co.jp/dprivate/plan/home/yorisou_night10/', checked: '2026-12-25', reviewBy: '2027-06-01', hideAfter: '2027-12-01'),
+      id: 'jp_tohoku_night10', name: 'よりそう＋ナイト10', label: '東北電力',
+      where: [
+        TariffWhere('JP', auto: false),
+      ],
+      bands: [Band.offPeak, Band.peak],
+      cheapHours: '22:00–08:00',
+      periods: [
+        TariffPeriod([
+          TariffRow(['all'], Band.offPeak, hours: [TariffHours(480, 1320, Band.peak)]),
+        ]),
+      ],
+  ),
+  TariffRule(RuleMeta('jp_tohoku_night12', sourceName: '東北電力, よりそう＋ナイト12', sourceUrl: 'https://www.tohoku-epco.co.jp/dprivate/plan/home/yorisou_night12/', checked: '2026-12-25', reviewBy: '2027-06-01', hideAfter: '2027-12-01'),
+      id: 'jp_tohoku_night12', name: 'よりそう＋ナイト12', label: '東北電力',
+      where: [
+        TariffWhere('JP', auto: false),
+      ],
+      bands: [Band.offPeak, Band.peak],
+      cheapHours: '21:00–09:00',
+      periods: [
+        TariffPeriod([
+          TariffRow(['all'], Band.offPeak, hours: [TariffHours(540, 1260, Band.peak)]),
+        ]),
+      ],
+  ),
+  TariffRule(RuleMeta('jp_hokuriku_night12', sourceName: '北陸電力, くつろぎナイト12', sourceUrl: 'https://www.rikuden.co.jp/ryokinmenu/kutsuroginight.html', checked: '2026-12-25', reviewBy: '2027-06-01', hideAfter: '2027-12-01'),
+      id: 'jp_hokuriku_night12', name: 'くつろぎナイト12', label: '北陸電力',
+      where: [
+        TariffWhere('JP', auto: false),
+      ],
+      bands: [Band.offPeak, Band.mid, Band.peak],
+      cheapHours: '20:00–08:00',
+      holidays: 'jp_chugoku',
+      periods: [
+        TariffPeriod([
+          TariffRow(['weekend', 'holiday'], Band.offPeak, hours: [TariffHours(480, 1200, Band.mid)]),
+          TariffRow(['weekday'], Band.offPeak, hours: [TariffHours(480, 1200, Band.peak)]),
+        ]),
+      ],
+  ),
+  TariffRule(RuleMeta('jp_chugoku_denka', sourceName: '中国電力, 電化Styleコース', sourceUrl: 'https://www.energia-support.com/pricemenu/denka.html', checked: '2026-12-25', reviewBy: '2027-06-01', hideAfter: '2027-12-01'),
+      id: 'jp_chugoku_denka', name: '電化Styleコース', label: '中国電力',
+      where: [
+        TariffWhere('JP', auto: false),
+      ],
+      bands: [Band.offPeak, Band.peak],
+      cheapHours: '21:00–09:00',
+      holidays: 'jp_chugoku',
+      weekendCheap: true,
+      periods: [
+        TariffPeriod([
+          TariffRow(['weekend', 'holiday'], Band.offPeak),
+          TariffRow(['weekday'], Band.offPeak, hours: [TariffHours(540, 1260, Band.peak)]),
+        ]),
+      ],
+  ),
+  TariffRule(RuleMeta('jp_yonden_denka_e', sourceName: '四国電力, でんかeプラン', sourceUrl: 'https://www.yonden.co.jp/customer/price/plan/denka_e.html', checked: '2026-12-25', reviewBy: '2027-06-01', hideAfter: '2027-12-01'),
+      id: 'jp_yonden_denka_e', name: 'でんかeプラン', label: '四国電力',
+      where: [
+        TariffWhere('JP', auto: false),
+      ],
+      bands: [Band.offPeak, Band.peak],
+      cheapHours: '23:00–09:00',
+      holidays: 'jp_chubu',
+      weekendCheap: true,
+      periods: [
+        TariffPeriod([
+          TariffRow(['weekend', 'holiday'], Band.offPeak),
+          TariffRow(['weekday'], Band.offPeak, hours: [TariffHours(540, 1380, Band.peak)]),
+        ]),
+      ],
+  ),
+  TariffRule(RuleMeta('jp_yonden_hirutoku', sourceName: '四国電力, 昼トクeプラン', sourceUrl: 'https://www.yonden.co.jp/customer/price/plan/hirutoku_e.html', checked: '2026-12-25', reviewBy: '2027-06-01', hideAfter: '2027-12-01', validFrom: '2026-12-01', validUntil: '2028-02-29'),
+      id: 'jp_yonden_hirutoku', name: '昼トクeプラン', label: '四国電力',
+      where: [
+        TariffWhere('JP', auto: false),
+      ],
+      bands: [Band.offPeak, Band.mid],
+      cheapHours: '09:00–15:00',
+      periods: [
+        TariffPeriod([
+          TariffRow(['all'], Band.mid),
+        ], from: '2026-12-01', until: '2027-02-28', cheapHours: ''),
+        TariffPeriod([
+          TariffRow(['all'], Band.mid, hours: [TariffHours(540, 900, Band.offPeak)]),
+        ], from: '2027-03-01', until: '2027-06-30', cheapHours: '09:00–15:00'),
+        TariffPeriod([
+          TariffRow(['all'], Band.mid),
+        ], from: '2027-07-01', until: '2027-09-30', cheapHours: ''),
+        TariffPeriod([
+          TariffRow(['all'], Band.mid, hours: [TariffHours(540, 900, Band.offPeak)]),
+        ], from: '2027-10-01', until: '2027-11-30', cheapHours: '09:00–15:00'),
+        TariffPeriod([
+          TariffRow(['all'], Band.mid),
+        ], from: '2027-12-01', until: '2028-02-29', cheapHours: ''),
+      ],
+  ),
+  TariffRule(RuleMeta('jp_kyuden_night', sourceName: '九州電力, 電化でナイト・セレクト', sourceUrl: 'https://customer.kyuden.co.jp/ja/electricity/home-plan/denka-de-night.html', checked: '2026-12-25', reviewBy: '2027-06-01', hideAfter: '2027-12-01'),
+      id: 'jp_kyuden_night', name: '電化でナイト・セレクト', label: '九州電力',
+      where: [
+        TariffWhere('JP', auto: false),
+      ],
+      bands: [Band.offPeak, Band.mid, Band.peak],
+      cheapHours: '22:00–08:00',
+      holidays: 'jp_chubu',
+      periods: [
+        TariffPeriod([
+          TariffRow(['weekend', 'holiday'], Band.offPeak, hours: [TariffHours(480, 1320, Band.mid)]),
+          TariffRow(['weekday'], Band.offPeak, hours: [TariffHours(480, 1320, Band.peak)]),
+        ]),
+      ],
+  ),
+  TariffRule(RuleMeta('jp_kyuden_jikantai', sourceName: '九州電力, 時間帯別電灯', sourceUrl: 'https://customer.kyuden.co.jp/ja/electricity/home-plan/jikantaibetsu.html', checked: '2026-12-25', reviewBy: '2027-06-01', hideAfter: '2027-12-01'),
+      id: 'jp_kyuden_jikantai', name: '時間帯別電灯', label: '九州電力',
+      where: [
+        TariffWhere('JP', auto: false),
+      ],
+      bands: [Band.offPeak, Band.peak],
+      cheapHours: '22:00–08:00',
+      periods: [
+        TariffPeriod([
+          TariffRow(['all'], Band.offPeak, hours: [TariffHours(480, 1320, Band.peak)]),
+        ]),
+      ],
+  ),
+  TariffRule(RuleMeta('in_cg_tod', sourceName: 'CSERC, Tariff Order FY 2026-27, clause 1.1.9', sourceUrl: 'https://cserc.gov.in/upload/upload_terrif_order/24-06-2026_17823016931.pdf', checked: '2026-12-25', reviewBy: '2027-04-15', hideAfter: '2027-10-15', validFrom: '2026-07-01', validUntil: '2027-03-31'),
+      id: 'in_cg_tod', name: 'Domestic ToD (above 10 kW, smart meter)', label: 'CSERC',
+      where: [
+        TariffWhere('IN', adm: 'IN-CG', auto: false),
+      ],
+      bands: [Band.offPeak, Band.mid],
+      cheapHours: '09:00–17:00',
+      periods: [
+        TariffPeriod([
+          TariffRow(['all'], Band.mid, hours: [TariffHours(540, 1020, Band.offPeak)]),
+        ]),
+      ],
+  ),
+  TariffRule(RuleMeta('in_od_tod', sourceName: 'OERC, Retail Supply Tariff Notification FY 2026-27, clause (ix)', sourceUrl: 'https://www.orierc.org/CuteSoft_Client/writereaddata/upload/DISCOMs_Tariff_Notification_FY_2026-27.PDF', checked: '2026-12-25', reviewBy: '2027-04-15', hideAfter: '2027-10-15', validFrom: '2026-07-01', validUntil: '2027-03-31'),
+      id: 'in_od_tod', name: 'ToD (above 10 kW, smart meter)', label: 'OERC',
+      where: [
+        TariffWhere('IN', adm: 'IN-OD', auto: false),
+      ],
+      bands: [Band.offPeak, Band.mid, Band.peak],
+      cheapHours: '08:00–16:00',
+      periods: [
+        TariffPeriod([
+          TariffRow(['all'], Band.mid, hours: [TariffHours(480, 960, Band.offPeak), TariffHours(1080, 1440, Band.peak)]),
+        ]),
+      ],
+  ),
+  TariffRule(RuleMeta('au_endeavour_tou', sourceName: 'Endeavour Energy, Network Price List 2026-27, section 6', sourceUrl: 'https://www.endeavourenergy.com.au/media/Endeavour-Energy/Publications/Documents/NUOS-Price-List.pdf', checked: '2026-12-25', reviewBy: '2027-06-01', hideAfter: '2027-12-01', validFrom: '2026-07-01', validUntil: '2027-06-30'),
+      id: 'au_endeavour_tou', name: 'Endeavour Energy network time of use (N71)', label: 'Endeavour Energy',
+      where: [
+        TariffWhere('AU', adm: 'AU-NSW', auto: false),
+      ],
+      bands: [Band.offPeak, Band.mid, Band.peak],
+      cheapHours: '10:00–14:00',
+      holidays: 'au_nsw',
+      periods: [
+        TariffPeriod([
+          TariffRow(['weekend', 'holiday'], Band.mid, hours: [TariffHours(600, 840, Band.offPeak)]),
+          TariffRow(['weekday'], Band.mid, hours: [TariffHours(600, 840, Band.offPeak), TariffHours(960, 1200, Band.peak)]),
+        ]),
+      ],
+  ),
+  TariffRule(RuleMeta('au_essential_tou', sourceName: 'Essential Energy, Network Price List and Explanatory Notes 2026-27, section 5', sourceUrl: 'https://www.essentialenergy.com.au/-/media/Project/EssentialEnergy/Website/Files/Our-Network/PriceListAndExplanatoryNotes2026-27.pdf', checked: '2026-12-25', reviewBy: '2027-06-01', hideAfter: '2027-12-01', validFrom: '2026-07-01', validUntil: '2027-06-30'),
+      id: 'au_essential_tou', name: 'Essential Energy network Sun Soaker (BLNRSS2)', label: 'Essential Energy',
+      where: [
+        TariffWhere('AU', adm: 'AU-NSW', auto: false),
+      ],
+      bands: [Band.offPeak, Band.peak],
+      cheapHours: '10:00–15:00, 22:00–07:00',
+      periods: [
+        TariffPeriod([
+          TariffRow(['all'], Band.offPeak, hours: [TariffHours(420, 600, Band.peak), TariffHours(900, 1320, Band.peak)]),
+        ]),
+      ],
+  ),
+  TariffRule(RuleMeta('au_sapn_tou', sourceName: 'SA Power Networks, Residential customers tariff information', sourceUrl: 'https://www.sapowernetworks.com.au/your-power/billing/tariffs-we-charge-to-distribute-your-electricity/residential-customers-tariff-information/', checked: '2026-12-25', reviewBy: '2027-06-01', hideAfter: '2027-12-01', validFrom: '2026-07-01', validUntil: '2027-06-30'),
+      id: 'au_sapn_tou', name: 'SA Power Networks time of use', label: 'SA Power Networks',
+      where: [
+        TariffWhere('AU', adm: 'AU-SA', auto: false),
+      ],
+      bands: [Band.offPeak, Band.mid, Band.peak],
+      cheapHours: '10:00–16:00',
+      periods: [
+        TariffPeriod([
+          TariffRow(['all'], Band.mid, hours: [TariffHours(360, 600, Band.peak), TariffHours(600, 960, Band.offPeak), TariffHours(960, 1440, Band.peak)]),
+        ]),
+      ],
+  ),
+  TariffRule(RuleMeta('au_sapn_electrify', sourceName: 'SA Power Networks, Residential customers tariff information', sourceUrl: 'https://www.sapowernetworks.com.au/your-power/billing/tariffs-we-charge-to-distribute-your-electricity/residential-customers-tariff-information/', checked: '2026-12-25', reviewBy: '2027-06-01', hideAfter: '2027-12-01', validFrom: '2026-07-01', validUntil: '2027-06-30'),
+      id: 'au_sapn_electrify', name: 'SA Power Networks Electrify', label: 'SA Power Networks',
+      where: [
+        TariffWhere('AU', adm: 'AU-SA', auto: false),
+      ],
+      bands: [Band.offPeak, Band.mid, Band.peak],
+      cheapHours: '10:00–16:00',
+      periods: [
+        TariffPeriod([
+          TariffRow(['all'], Band.mid, hours: [TariffHours(600, 960, Band.offPeak), TariffHours(1020, 1260, Band.peak)]),
+        ]),
+      ],
+  ),
+  TariffRule(RuleMeta('de_m3_netzebw', sourceName: 'Netze BW, Preisblatt Strom 2027', sourceUrl: 'https://assets.cdn.netze-bw.de/xytfb1vrn7of/7n2uyuVHCiQYxVweEU4nhE/a3578c1e11b061ed49b50cca39f69d19/netzentgelte-strom-2027.pdf', checked: '2026-12-25', reviewBy: '2027-12-01', hideAfter: '2028-06-01', validFrom: '2027-01-01', validUntil: '2027-12-31'),
+      id: 'de_m3_netzebw', name: 'Modul 3', label: 'Netze BW',
+      where: [
+        TariffWhere('DE', auto: false),
+      ],
+      bands: [Band.offPeak, Band.mid, Band.peak],
+      cheapHours: '10:00–14:00',
+      listed: false,
+      gridFee: true,
+      periods: [
+        TariffPeriod([
+          TariffRow(['all'], Band.mid, hours: [TariffHours(600, 840, Band.offPeak), TariffHours(1020, 1320, Band.peak)]),
+        ]),
+      ],
+  ),
+  TariffRule(RuleMeta('de_m3_lew', sourceName: 'LEW Verteilnetz, Preisblatt Strom 2027', sourceUrl: 'https://www.lew-verteilnetz.de/media/r30neyj5/20261203-lvn_netzentgelte-strom-ab-01012027.pdf', checked: '2026-12-25', reviewBy: '2027-12-01', hideAfter: '2028-06-01', validFrom: '2027-01-01', validUntil: '2027-12-31'),
+      id: 'de_m3_lew', name: 'Modul 3', label: 'LEW Verteilnetz',
+      where: [
+        TariffWhere('DE', auto: false),
+      ],
+      bands: [Band.offPeak, Band.mid, Band.peak],
+      cheapHours: '10:00–15:00',
+      listed: false,
+      gridFee: true,
+      periods: [
+        TariffPeriod([
+          TariffRow(['all'], Band.mid, hours: [TariffHours(600, 900, Band.offPeak), TariffHours(1020, 1260, Band.peak)]),
+        ]),
+      ],
+  ),
+  TariffRule(RuleMeta('de_m3_mitnetz', sourceName: 'MITNETZ STROM, Preisblatt Strom 2027', sourceUrl: 'https://www.mitnetz-strom.de/Media/docs/default-source/datei-ablage/2027_mns_pb_endg%C3%BCltig.pdf', checked: '2026-12-25', reviewBy: '2027-12-01', hideAfter: '2028-06-01', validFrom: '2027-01-01', validUntil: '2027-12-31'),
+      id: 'de_m3_mitnetz', name: 'Modul 3', label: 'MITNETZ STROM',
+      where: [
+        TariffWhere('DE', auto: false),
+      ],
+      bands: [Band.offPeak, Band.mid, Band.peak],
+      cheapHours: '19:00–03:00',
+      listed: false,
+      gridFee: true,
+      periods: [
+        TariffPeriod([
+          TariffRow(['all'], Band.mid, hours: [TariffHours(0, 180, Band.offPeak), TariffHours(480, 720, Band.peak), TariffHours(1020, 1140, Band.peak), TariffHours(1140, 1440, Band.offPeak)]),
+        ], from: '2027-01-01', until: '2027-03-31', cheapHours: '19:00–03:00'),
+        TariffPeriod([
+          TariffRow(['all'], Band.mid),
+        ], from: '2027-04-01', until: '2027-09-30', cheapHours: ''),
+        TariffPeriod([
+          TariffRow(['all'], Band.mid, hours: [TariffHours(0, 180, Band.offPeak), TariffHours(480, 720, Band.peak), TariffHours(1020, 1140, Band.peak), TariffHours(1140, 1440, Band.offPeak)]),
+        ], from: '2027-10-01', until: '2027-12-31', cheapHours: '19:00–03:00'),
+      ],
+  ),
+  TariffRule(RuleMeta('de_m3_ewe', sourceName: 'EWE NETZ, Preisblatt Strom 2027', sourceUrl: 'https://www.ewe-netz.de/-/media/hip/ewe-netz/dokumente-medienportal/strom/strom---marktpartner/preise-und-entgelte/2026_12_17_ewe_netz_nne_strom_2027.pdf', checked: '2026-12-25', reviewBy: '2027-01-31', hideAfter: '2027-07-31', validFrom: '2027-01-01', validUntil: '2027-12-31'),
+      id: 'de_m3_ewe', name: 'Modul 3', label: 'EWE NETZ',
+      where: [
+        TariffWhere('DE', towns: ['Oldenburg'], auto: false),
+      ],
+      bands: [Band.offPeak, Band.mid, Band.peak],
+      cheapHours: '23:00–05:00',
+      listed: false,
+      gridFee: true,
+      periods: [
+        TariffPeriod([
+          TariffRow(['all'], Band.mid, hours: [TariffHours(0, 300, Band.offPeak), TariffHours(990, 1230, Band.peak), TariffHours(1380, 1440, Band.offPeak)]),
+        ]),
+      ],
+  ),
+  TariffRule(RuleMeta('de_m3_ten', sourceName: 'TEN Thüringer Energienetze, Preisblatt Strom 2027', sourceUrl: 'https://www.thueringer-energienetze.com/Content/Documents/Energiepartner/TEN_NNE_Strom_2027.pdf', checked: '2026-12-25', reviewBy: '2027-12-01', hideAfter: '2028-06-01', validFrom: '2027-01-01', validUntil: '2027-12-31'),
+      id: 'de_m3_ten', name: 'Modul 3', label: 'TEN Thüringer Energienetze',
+      where: [
+        TariffWhere('DE', auto: false),
+      ],
+      bands: [Band.offPeak, Band.mid, Band.peak],
+      cheapHours: '22:00–06:00',
+      listed: false,
+      gridFee: true,
+      periods: [
+        TariffPeriod([
+          TariffRow(['all'], Band.mid, hours: [TariffHours(0, 360, Band.offPeak), TariffHours(480, 540, Band.peak), TariffHours(630, 720, Band.peak), TariffHours(1050, 1140, Band.peak), TariffHours(1320, 1440, Band.offPeak)]),
+        ], from: '2027-01-01', until: '2027-03-31', cheapHours: '22:00–06:00'),
+        TariffPeriod([
+          TariffRow(['all'], Band.mid),
+        ], from: '2027-04-01', until: '2027-09-30', cheapHours: ''),
+        TariffPeriod([
+          TariffRow(['all'], Band.mid, hours: [TariffHours(0, 360, Band.offPeak), TariffHours(480, 540, Band.peak), TariffHours(630, 720, Band.peak), TariffHours(1050, 1140, Band.peak), TariffHours(1320, 1440, Band.offPeak)]),
+        ], from: '2027-10-01', until: '2027-12-31', cheapHours: '22:00–06:00'),
+      ],
+  ),
+  TariffRule(RuleMeta('de_m3_sachsen', sourceName: 'SachsenNetze, Preisblatt Strom 2027', sourceUrl: 'https://www.sachsen-netze.de/dam/jcr:03edba38-5bcb-47e6-8381-43cd0e7d0271/Preise-Netznutzung-Strom-Niederspannung-Standardlastprofil-steuerbare-Verbrauchseinrichtungen-Modul-3-2027.pdf', checked: '2026-12-25', reviewBy: '2027-12-01', hideAfter: '2028-06-01', validFrom: '2027-01-01', validUntil: '2027-12-31'),
+      id: 'de_m3_sachsen', name: 'Modul 3', label: 'SachsenNetze',
+      where: [
+        TariffWhere('DE', towns: ['Dresden'], auto: false),
+      ],
+      bands: [Band.offPeak, Band.mid, Band.peak],
+      cheapHours: '23:00–05:00',
+      listed: false,
+      gridFee: true,
+      periods: [
+        TariffPeriod([
+          TariffRow(['all'], Band.mid, hours: [TariffHours(0, 300, Band.offPeak), TariffHours(660, 780, Band.peak), TariffHours(1020, 1140, Band.peak), TariffHours(1380, 1440, Band.offPeak)]),
+        ]),
+      ],
+  ),
+  TariffRule(RuleMeta('de_m3_eam', sourceName: 'EAM Netz, Preisblatt Strom 2027', sourceUrl: 'https://www.eam-netz.de/fileadmin/user_upload/Ueber_Uns/Netzinformation/Netzentgelte/strom/261211_Preisblatt_EAM_Netz_Strom_2027.pdf', checked: '2026-12-25', reviewBy: '2027-12-01', hideAfter: '2028-06-01', validFrom: '2027-01-01', validUntil: '2027-12-31'),
+      id: 'de_m3_eam', name: 'Modul 3', label: 'EAM Netz',
+      where: [
+        TariffWhere('DE', auto: false),
+      ],
+      bands: [Band.offPeak, Band.mid, Band.peak],
+      cheapHours: '11:00–15:00, 23:00–06:00',
+      listed: false,
+      gridFee: true,
+      periods: [
+        TariffPeriod([
+          TariffRow(['all'], Band.mid, hours: [TariffHours(0, 360, Band.offPeak), TariffHours(660, 900, Band.offPeak), TariffHours(1020, 1320, Band.peak), TariffHours(1380, 1440, Band.offPeak)]),
+        ]),
+      ],
+  ),
+  TariffRule(RuleMeta('de_m3_ovag', sourceName: 'ovag Netz, Preisblatt Strom 2027', sourceUrl: 'https://fi.ovag.de/files/on/downloads/preisblaetter/netznutzung/PB_ovagNetzGmbH_NNE2027_2026-12-21.pdf', checked: '2026-12-25', reviewBy: '2027-12-01', hideAfter: '2028-06-01', validFrom: '2027-01-01', validUntil: '2027-12-31'),
+      id: 'de_m3_ovag', name: 'Modul 3', label: 'ovag Netz',
+      where: [
+        TariffWhere('DE', auto: false),
+      ],
+      bands: [Band.offPeak, Band.mid, Band.peak],
+      cheapHours: '00:00–07:30',
+      listed: false,
+      gridFee: true,
+      periods: [
+        TariffPeriod([
+          TariffRow(['all'], Band.mid, hours: [TariffHours(0, 450, Band.offPeak), TariffHours(990, 1170, Band.peak)]),
+        ], from: '2027-01-01', until: '2027-03-31', cheapHours: '00:00–07:30'),
+        TariffPeriod([
+          TariffRow(['all'], Band.mid),
+        ], from: '2027-04-01', until: '2027-09-30', cheapHours: ''),
+        TariffPeriod([
+          TariffRow(['all'], Band.mid, hours: [TariffHours(0, 450, Band.offPeak), TariffHours(990, 1170, Band.peak)]),
+        ], from: '2027-10-01', until: '2027-12-31', cheapHours: '00:00–07:30'),
+      ],
+  ),
+  TariffRule(RuleMeta('de_m3_westfalen_weser', sourceName: 'Westfalen Weser Netz, Preisblatt Strom 2027', sourceUrl: 'https://www.ww-netz.com/fileadmin/WWN/Wir/Unternehmen/Netzdaten/Strom/Netzentgelte/2026-12-10_Preisblatt_Strom.pdf', checked: '2026-12-25', reviewBy: '2027-12-01', hideAfter: '2028-06-01', validFrom: '2027-01-01', validUntil: '2027-12-31'),
+      id: 'de_m3_westfalen_weser', name: 'Modul 3', label: 'Westfalen Weser Netz',
+      where: [
+        TariffWhere('DE', auto: false),
+      ],
+      bands: [Band.offPeak, Band.mid, Band.peak],
+      cheapHours: '11:00–16:00',
+      listed: false,
+      gridFee: true,
+      periods: [
+        TariffPeriod([
+          TariffRow(['all'], Band.mid),
+        ], from: '2027-01-01', until: '2027-03-31', cheapHours: ''),
+        TariffPeriod([
+          TariffRow(['all'], Band.mid, hours: [TariffHours(660, 960, Band.offPeak), TariffHours(1020, 1260, Band.peak)]),
+        ], from: '2027-04-01', until: '2027-09-30', cheapHours: '11:00–16:00'),
+        TariffPeriod([
+          TariffRow(['all'], Band.mid),
+        ], from: '2027-10-01', until: '2027-12-31', cheapHours: ''),
+      ],
+  ),
+  TariffRule(RuleMeta('de_m3_berlin', sourceName: 'Stromnetz Berlin, Preisblatt Strom 2027', sourceUrl: 'https://www.stromnetz.berlin/files/globalassets/dokumente/entgelte/zugang/entgelte-01-01-2027/nne-b-2027_20261215.pdf', checked: '2026-12-25', reviewBy: '2027-12-01', hideAfter: '2028-06-01', validFrom: '2027-01-01', validUntil: '2027-12-31'),
+      id: 'de_m3_berlin', name: 'Modul 3', label: 'Stromnetz Berlin',
+      where: [
+        TariffWhere('DE', towns: ['Berlin'], auto: false),
+      ],
+      bands: [Band.offPeak, Band.mid, Band.peak],
+      cheapHours: '22:00–06:00',
+      listed: false,
+      gridFee: true,
+      periods: [
+        TariffPeriod([
+          TariffRow(['all'], Band.mid, hours: [TariffHours(0, 360, Band.offPeak), TariffHours(1035, 1215, Band.peak), TariffHours(1320, 1440, Band.offPeak)]),
+        ]),
+      ],
+  ),
+  TariffRule(RuleMeta('de_m3_swm', sourceName: 'SWM Infrastruktur, Preisblatt Strom 2027', sourceUrl: 'https://www.swm-infrastruktur.de/dam/swm-infrastruktur/dokumente/strom/netzzugang-netznutzungsentgelte/preisblaetter-2027/strom-preisblatt-2027.pdf', checked: '2026-12-25', reviewBy: '2027-12-01', hideAfter: '2028-06-01', validFrom: '2027-01-01', validUntil: '2027-12-31'),
+      id: 'de_m3_swm', name: 'Modul 3', label: 'SWM Infrastruktur (München)',
+      where: [
+        TariffWhere('DE', towns: ['München'], auto: false),
+      ],
+      bands: [Band.offPeak, Band.mid, Band.peak],
+      cheapHours: '23:00–06:30',
+      listed: false,
+      gridFee: true,
+      periods: [
+        TariffPeriod([
+          TariffRow(['all'], Band.mid, hours: [TariffHours(0, 390, Band.offPeak), TariffHours(390, 1260, Band.peak), TariffHours(1380, 1440, Band.offPeak)]),
+        ]),
+      ],
+  ),
+  TariffRule(RuleMeta('de_m3_rheinnetz', sourceName: 'RheinNetz, Preisblatt Strom 2027', sourceUrl: 'https://web.cdn.rheinnetz.de/cms/dokumente/netzentgelte-strom/netzentgelte-strom-rheinnetz-ab-dem-01.01.2027.pdf', checked: '2026-12-25', reviewBy: '2027-12-01', hideAfter: '2028-06-01', validFrom: '2027-01-01', validUntil: '2027-12-31'),
+      id: 'de_m3_rheinnetz', name: 'Modul 3', label: 'RheinNetz (Köln)',
+      where: [
+        TariffWhere('DE', towns: ['Köln'], auto: false),
+      ],
+      bands: [Band.offPeak, Band.mid, Band.peak],
+      cheapHours: '23:45–05:45',
+      listed: false,
+      gridFee: true,
+      periods: [
+        TariffPeriod([
+          TariffRow(['all'], Band.mid, hours: [TariffHours(0, 345, Band.offPeak), TariffHours(1035, 1170, Band.peak), TariffHours(1425, 1440, Band.offPeak)]),
+        ]),
+      ],
+  ),
+  TariffRule(RuleMeta('de_m3_duesseldorf', sourceName: 'Netzgesellschaft Düsseldorf, Preisblatt Strom 2027', sourceUrl: 'https://a.storyblok.com/f/274773/x/ba777a189c/2026-12-07_preisblatt-nne-strom-2027.pdf', checked: '2026-12-25', reviewBy: '2027-12-01', hideAfter: '2028-06-01', validFrom: '2027-01-01', validUntil: '2027-12-31'),
+      id: 'de_m3_duesseldorf', name: 'Modul 3', label: 'Netzgesellschaft Düsseldorf',
+      where: [
+        TariffWhere('DE', towns: ['Düsseldorf'], auto: false),
+      ],
+      bands: [Band.offPeak, Band.mid, Band.peak],
+      cheapHours: '02:00–05:00',
+      listed: false,
+      gridFee: true,
+      periods: [
+        TariffPeriod([
+          TariffRow(['all'], Band.mid, hours: [TariffHours(120, 300, Band.offPeak), TariffHours(1020, 1200, Band.peak)]),
+        ], from: '2027-01-01', until: '2027-03-31', cheapHours: '02:00–05:00'),
+        TariffPeriod([
+          TariffRow(['all'], Band.mid),
+        ], from: '2027-04-01', until: '2027-09-30', cheapHours: ''),
+        TariffPeriod([
+          TariffRow(['all'], Band.mid, hours: [TariffHours(120, 300, Band.offPeak), TariffHours(1020, 1200, Band.peak)]),
+        ], from: '2027-10-01', until: '2027-12-31', cheapHours: '02:00–05:00'),
+      ],
+  ),
+  TariffRule(RuleMeta('de_m3_enercity', sourceName: 'enercity Netz, Preisblatt Strom 2027', sourceUrl: 'https://www.enercity-netz.de/assets/cms/eng/marktpartner/pdfs/netzentgelte-strom/Endgueltiges-Preisblatt-Netzentgelte-Strom-2027-Jahr.pdf', checked: '2026-12-25', reviewBy: '2027-12-01', hideAfter: '2028-06-01', validFrom: '2027-01-01', validUntil: '2027-12-31'),
+      id: 'de_m3_enercity', name: 'Modul 3', label: 'enercity Netz (Hannover)',
+      where: [
+        TariffWhere('DE', towns: ['Hannover'], auto: false),
+      ],
+      bands: [Band.offPeak, Band.mid, Band.peak],
+      cheapHours: '22:15–07:45',
+      listed: false,
+      gridFee: true,
+      periods: [
+        TariffPeriod([
+          TariffRow(['all'], Band.mid, hours: [TariffHours(0, 465, Band.offPeak), TariffHours(960, 1215, Band.peak), TariffHours(1335, 1440, Band.offPeak)]),
+        ]),
+      ],
+  ),
+  TariffRule(RuleMeta('de_m3_suedhessen', sourceName: 'e-netz Südhessen, Preisblatt Strom 2027', sourceUrl: 'https://www.e-netz-suedhessen.de/fileadmin/download/preisblatt_strom_2027.pdf', checked: '2026-12-25', reviewBy: '2027-12-01', hideAfter: '2028-06-01', validFrom: '2027-01-01', validUntil: '2027-12-31'),
+      id: 'de_m3_suedhessen', name: 'Modul 3', label: 'e-netz Südhessen',
+      where: [
+        TariffWhere('DE', towns: ['Darmstadt'], auto: false),
+      ],
+      bands: [Band.offPeak, Band.mid, Band.peak],
+      cheapHours: '00:30–05:30',
+      listed: false,
+      gridFee: true,
+      periods: [
+        TariffPeriod([
+          TariffRow(['all'], Band.mid, hours: [TariffHours(30, 330, Band.offPeak), TariffHours(1080, 1320, Band.peak)]),
+        ], from: '2027-01-01', until: '2027-03-31', cheapHours: '00:30–05:30'),
+        TariffPeriod([
+          TariffRow(['all'], Band.mid),
+        ], from: '2027-04-01', until: '2027-09-30', cheapHours: ''),
+        TariffPeriod([
+          TariffRow(['all'], Band.mid, hours: [TariffHours(30, 330, Band.offPeak), TariffHours(1080, 1320, Band.peak)]),
+        ], from: '2027-10-01', until: '2027-12-31', cheapHours: '00:30–05:30'),
+      ],
+  ),
+  TariffRule(RuleMeta('de_m3_badenova', sourceName: 'badenovaNETZE, Preisblatt Strom 2027', sourceUrl: 'https://a.storyblok.com/f/307935/x/a0926454f4/nne_strom_2027_preisblatt.pdf', checked: '2026-12-25', reviewBy: '2027-12-01', hideAfter: '2028-06-01', validFrom: '2027-01-01', validUntil: '2027-12-31'),
+      id: 'de_m3_badenova', name: 'Modul 3', label: 'badenovaNETZE',
+      where: [
+        TariffWhere('DE', towns: ['Freiburg im Breisgau'], auto: false),
+      ],
+      bands: [Band.offPeak, Band.mid, Band.peak],
+      cheapHours: '22:30–07:30',
+      listed: false,
+      gridFee: true,
+      periods: [
+        TariffPeriod([
+          TariffRow(['all'], Band.mid, hours: [TariffHours(0, 450, Band.offPeak), TariffHours(480, 1260, Band.peak), TariffHours(1350, 1440, Band.offPeak)]),
+        ]),
+      ],
+  ),
+  TariffRule(RuleMeta('de_m3_naturenergie', sourceName: 'naturenergie netze, Preisblatt Strom 2027', sourceUrl: 'https://www.naturenergie-netze.de/fileadmin/ednetze/PDF/Geschaeftspartner/Lieferanten/Netzentgelte/2027/Preisblaetter_Gesamt_2027.pdf', checked: '2026-12-25', reviewBy: '2027-12-01', hideAfter: '2028-06-01', validFrom: '2027-01-01', validUntil: '2027-12-31'),
+      id: 'de_m3_naturenergie', name: 'Modul 3', label: 'naturenergie netze',
+      where: [
+        TariffWhere('DE', auto: false),
+      ],
+      bands: [Band.offPeak, Band.mid, Band.peak],
+      cheapHours: '10:30–13:30',
+      listed: false,
+      gridFee: true,
+      periods: [
+        TariffPeriod([
+          TariffRow(['all'], Band.mid),
+        ], from: '2027-01-01', until: '2027-03-31', cheapHours: ''),
+        TariffPeriod([
+          TariffRow(['all'], Band.mid, hours: [TariffHours(630, 810, Band.offPeak), TariffHours(1050, 1170, Band.peak)]),
+        ], from: '2027-04-01', until: '2027-09-30', cheapHours: '10:30–13:30'),
+        TariffPeriod([
+          TariffRow(['all'], Band.mid),
+        ], from: '2027-10-01', until: '2027-12-31', cheapHours: ''),
+      ],
+  ),
+  TariffRule(RuleMeta('de_m3_mainz', sourceName: 'Mainzer Netze, Preisblatt Strom 2027', sourceUrl: 'https://www.mainzer-netze.de/-/media/project/mainzer-stadtwerke/websites-mainzer-netze/mainzer-netze/dateien/ordnerstruktur-clean/g_s_w_preise-netzentgelte/strom/s_preisblatt_2027.pdf?rev=bd6cd33f00c7461eaebe8a9b071d0bcb', checked: '2026-12-25', reviewBy: '2027-12-01', hideAfter: '2028-06-01', validFrom: '2027-01-01', validUntil: '2027-12-31'),
+      id: 'de_m3_mainz', name: 'Modul 3', label: 'Mainzer Netze',
+      where: [
+        TariffWhere('DE', towns: ['Mainz'], auto: false),
+      ],
+      bands: [Band.offPeak, Band.mid, Band.peak],
+      cheapHours: '22:00–06:00',
+      listed: false,
+      gridFee: true,
+      periods: [
+        TariffPeriod([
+          TariffRow(['all'], Band.mid, hours: [TariffHours(0, 360, Band.offPeak), TariffHours(1005, 1185, Band.peak), TariffHours(1320, 1440, Band.offPeak)]),
+        ], from: '2027-01-01', until: '2027-03-31', cheapHours: '22:00–06:00'),
+        TariffPeriod([
+          TariffRow(['all'], Band.mid),
+        ], from: '2027-04-01', until: '2027-09-30', cheapHours: ''),
+        TariffPeriod([
+          TariffRow(['all'], Band.mid, hours: [TariffHours(0, 360, Band.offPeak), TariffHours(1005, 1185, Band.peak), TariffHours(1320, 1440, Band.offPeak)]),
+        ], from: '2027-10-01', until: '2027-12-31', cheapHours: '22:00–06:00'),
+      ],
+  ),
+  TariffRule(RuleMeta('de_m3_pfalzwerke', sourceName: 'Pfalzwerke Netz, Preisblatt Strom 2027', sourceUrl: 'https://www.pfalzwerke-netz.de/pfalzwerke-netz/downloads/unser-netz/Netzentgelte/2027/20261210_Preisblatt%20Pfalzwerke%20Netz%20AG%20final%202027.pdf', checked: '2026-12-25', reviewBy: '2027-12-01', hideAfter: '2028-06-01', validFrom: '2027-01-01', validUntil: '2027-12-31'),
+      id: 'de_m3_pfalzwerke', name: 'Modul 3', label: 'Pfalzwerke Netz',
+      where: [
+        TariffWhere('DE', auto: false),
+      ],
+      bands: [Band.offPeak, Band.mid, Band.peak],
+      cheapHours: '01:00–05:00',
+      listed: false,
+      gridFee: true,
+      periods: [
+        TariffPeriod([
+          TariffRow(['all'], Band.mid, hours: [TariffHours(60, 300, Band.offPeak), TariffHours(630, 810, Band.peak), TariffHours(1050, 1230, Band.peak)]),
+        ]),
+      ],
+  ),
+  TariffRule(RuleMeta('de_m3_mittelrhein', sourceName: 'Energienetze Mittelrhein, Preisblatt Strom 2027', sourceUrl: 'https://www.energienetze-mittelrhein.de/mediendateien/downloads/stromnetz/netzzugang-und-netzentgelte/2026-12-31-preisblatt-3-endgueltige-entgelte-2027.pdf?cid=37u', checked: '2026-12-25', reviewBy: '2027-12-01', hideAfter: '2028-06-01', validFrom: '2027-01-01', validUntil: '2027-12-31'),
+      id: 'de_m3_mittelrhein', name: 'Modul 3', label: 'Energienetze Mittelrhein',
+      where: [
+        TariffWhere('DE', towns: ['Koblenz'], auto: false),
+      ],
+      bands: [Band.offPeak, Band.mid, Band.peak],
+      cheapHours: '01:30–03:45',
+      listed: false,
+      gridFee: true,
+      periods: [
+        TariffPeriod([
+          TariffRow(['all'], Band.mid, hours: [TariffHours(90, 225, Band.offPeak), TariffHours(1080, 1215, Band.peak)]),
+        ], from: '2027-01-01', until: '2027-03-31', cheapHours: '01:30–03:45'),
+        TariffPeriod([
+          TariffRow(['all'], Band.mid),
+        ], from: '2027-04-01', until: '2027-09-30', cheapHours: ''),
+        TariffPeriod([
+          TariffRow(['all'], Band.mid, hours: [TariffHours(90, 225, Band.offPeak), TariffHours(1080, 1215, Band.peak)]),
+        ], from: '2027-10-01', until: '2027-12-31', cheapHours: '01:30–03:45'),
+      ],
+  ),
+  TariffRule(RuleMeta('de_m3_bielefeld', sourceName: 'Bielefelder Netz, Preisblatt Strom 2027', sourceUrl: 'https://www.bielefelder-netz.de/fileadmin/user_upload/Preisblatt_Strom_2027.pdf', checked: '2026-12-25', reviewBy: '2027-12-01', hideAfter: '2028-06-01', validFrom: '2027-01-01', validUntil: '2027-12-31'),
+      id: 'de_m3_bielefeld', name: 'Modul 3', label: 'Bielefelder Netz',
+      where: [
+        TariffWhere('DE', towns: ['Bielefeld'], auto: false),
+      ],
+      bands: [Band.offPeak, Band.mid, Band.peak],
+      cheapHours: '00:45–05:30',
+      listed: false,
+      gridFee: true,
+      periods: [
+        TariffPeriod([
+          TariffRow(['all'], Band.mid, hours: [TariffHours(45, 330, Band.offPeak), TariffHours(1005, 1185, Band.peak)]),
+        ], from: '2027-01-01', until: '2027-03-31', cheapHours: '00:45–05:30'),
+        TariffPeriod([
+          TariffRow(['all'], Band.mid),
+        ], from: '2027-04-01', until: '2027-09-30', cheapHours: ''),
+        TariffPeriod([
+          TariffRow(['all'], Band.mid, hours: [TariffHours(45, 330, Band.offPeak), TariffHours(1005, 1185, Band.peak)]),
+        ], from: '2027-10-01', until: '2027-12-31', cheapHours: '00:45–05:30'),
+      ],
+  ),
+  TariffRule(RuleMeta('de_m3_braunschweig', sourceName: 'Braunschweiger Netz, Preisblatt Strom 2027', sourceUrl: 'https://www.bs-netz.de/fileadmin/2026-12-18_endgueltiges_Preisblatt_Strom_2027.pdf', checked: '2026-12-25', reviewBy: '2027-12-01', hideAfter: '2028-06-01', validFrom: '2027-01-01', validUntil: '2027-12-31'),
+      id: 'de_m3_braunschweig', name: 'Modul 3', label: 'Braunschweiger Netz',
+      where: [
+        TariffWhere('DE', towns: ['Braunschweig'], auto: false),
+      ],
+      bands: [Band.offPeak, Band.mid, Band.peak],
+      cheapHours: '02:00–05:15',
+      listed: false,
+      gridFee: true,
+      periods: [
+        TariffPeriod([
+          TariffRow(['all'], Band.mid, hours: [TariffHours(120, 315, Band.offPeak), TariffHours(1020, 1185, Band.peak)]),
+        ], from: '2027-01-01', until: '2027-03-31', cheapHours: '02:00–05:15'),
+        TariffPeriod([
+          TariffRow(['all'], Band.mid),
+        ], from: '2027-04-01', until: '2027-09-30', cheapHours: ''),
+        TariffPeriod([
+          TariffRow(['all'], Band.mid, hours: [TariffHours(120, 315, Band.offPeak), TariffHours(1020, 1185, Band.peak)]),
+        ], from: '2027-10-01', until: '2027-12-31', cheapHours: '02:00–05:15'),
+      ],
+  ),
+  TariffRule(RuleMeta('de_m3_new', sourceName: 'NEW Netz, Preisblatt Strom 2027', sourceUrl: 'https://assets.eu.ctfassets.net/bbblvaav0iys/5gKlPdl6kOHNOH8Nc74rY5/43713c874b738279f6044e7ec81a851d/Preisblatt_Netznutzung_Strom_2027.pdf', checked: '2026-12-25', reviewBy: '2027-12-01', hideAfter: '2028-06-01', validFrom: '2027-01-01', validUntil: '2027-12-31'),
+      id: 'de_m3_new', name: 'Modul 3', label: 'NEW Netz',
+      where: [
+        TariffWhere('DE', towns: ['Mönchengladbach'], auto: false),
+      ],
+      bands: [Band.offPeak, Band.mid, Band.peak],
+      cheapHours: '00:00–06:00',
+      listed: false,
+      gridFee: true,
+      periods: [
+        TariffPeriod([
+          TariffRow(['all'], Band.mid, hours: [TariffHours(0, 360, Band.offPeak), TariffHours(1020, 1230, Band.peak)]),
+        ]),
+      ],
+  ),
+  TariffRule(RuleMeta('de_m3_regionetz', sourceName: 'Regionetz, Preisblatt Strom 2027', sourceUrl: 'https://www.regionetz.de/de/Service/Downloads/Preisblaetter-Strom-Regionetz-2027.pdf', checked: '2026-12-25', reviewBy: '2027-12-01', hideAfter: '2028-06-01', validFrom: '2027-01-01', validUntil: '2027-12-31'),
+      id: 'de_m3_regionetz', name: 'Modul 3', label: 'Regionetz (Aachen)',
+      where: [
+        TariffWhere('DE', towns: ['Aachen'], auto: false),
+      ],
+      bands: [Band.offPeak, Band.mid, Band.peak],
+      cheapHours: '00:00–06:00',
+      listed: false,
+      gridFee: true,
+      periods: [
+        TariffPeriod([
+          TariffRow(['all'], Band.mid, hours: [TariffHours(0, 360, Band.offPeak), TariffHours(990, 1215, Band.peak)]),
+        ]),
+      ],
+  ),
+  TariffRule(RuleMeta('de_m3_bonn', sourceName: 'Bonn-Netz, Preisblatt Strom 2027', sourceUrl: 'https://www.bonn-netz.de/fileadmin/dokumente/Weitere_Downloads/Preisblaetter/Preisblatt_Strom_2027.pdf', checked: '2026-12-25', reviewBy: '2027-12-01', hideAfter: '2028-06-01', validFrom: '2027-01-01', validUntil: '2027-12-31'),
+      id: 'de_m3_bonn', name: 'Modul 3', label: 'Bonn-Netz',
+      where: [
+        TariffWhere('DE', towns: ['Bonn'], auto: false),
+      ],
+      bands: [Band.offPeak, Band.mid, Band.peak],
+      cheapHours: '01:00–05:00',
+      listed: false,
+      gridFee: true,
+      periods: [
+        TariffPeriod([
+          TariffRow(['all'], Band.mid, hours: [TariffHours(60, 300, Band.offPeak), TariffHours(1020, 1200, Band.peak)]),
+        ], from: '2027-01-01', until: '2027-03-31', cheapHours: '01:00–05:00'),
+        TariffPeriod([
+          TariffRow(['all'], Band.mid),
+        ], from: '2027-04-01', until: '2027-09-30', cheapHours: ''),
+        TariffPeriod([
+          TariffRow(['all'], Band.mid, hours: [TariffHours(60, 300, Band.offPeak), TariffHours(1020, 1200, Band.peak)]),
+        ], from: '2027-10-01', until: '2027-12-31', cheapHours: '01:00–05:00'),
+      ],
+  ),
+  TariffRule(RuleMeta('de_m3_wsw', sourceName: 'WSW Netz, Preisblatt Strom 2027', sourceUrl: 'https://www.wsw-netz.de/fileadmin/wsw-netz/Dokumente/durchsuchbar/Stromnetz/Netzzugang/WSW-Netz-S-101_Preisblatt_Strom_2027.pdf', checked: '2026-12-25', reviewBy: '2027-12-01', hideAfter: '2028-06-01', validFrom: '2027-01-01', validUntil: '2027-12-31'),
+      id: 'de_m3_wsw', name: 'Modul 3', label: 'WSW Netz (Wuppertal)',
+      where: [
+        TariffWhere('DE', towns: ['Wuppertal'], auto: false),
+      ],
+      bands: [Band.offPeak, Band.mid, Band.peak],
+      cheapHours: '22:00–05:00',
+      listed: false,
+      gridFee: true,
+      periods: [
+        TariffPeriod([
+          TariffRow(['all'], Band.mid, hours: [TariffHours(0, 300, Band.offPeak), TariffHours(990, 1170, Band.peak), TariffHours(1320, 1440, Band.offPeak)]),
+        ], from: '2027-01-01', until: '2027-03-31', cheapHours: '22:00–05:00'),
+        TariffPeriod([
+          TariffRow(['all'], Band.mid),
+        ], from: '2027-04-01', until: '2027-09-30', cheapHours: ''),
+        TariffPeriod([
+          TariffRow(['all'], Band.mid, hours: [TariffHours(0, 300, Band.offPeak), TariffHours(990, 1170, Band.peak), TariffHours(1320, 1440, Band.offPeak)]),
+        ], from: '2027-10-01', until: '2027-12-31', cheapHours: '22:00–05:00'),
+      ],
+  ),
+  TariffRule(RuleMeta('de_m3_duisburg', sourceName: 'Netze Duisburg, Preisblatt Strom 2027', sourceUrl: 'https://www.netze-duisburg.de/fileadmin/user_upload/Netz_nutzen/Netzentgelte/Strom/261215_Netze_Duisburg_-_Preisblatt_Strom_2027_Final.pdf', checked: '2026-12-25', reviewBy: '2027-12-01', hideAfter: '2028-06-01', validFrom: '2027-01-01', validUntil: '2027-12-31'),
+      id: 'de_m3_duisburg', name: 'Modul 3', label: 'Netze Duisburg',
+      where: [
+        TariffWhere('DE', towns: ['Duisburg'], auto: false),
+      ],
+      bands: [Band.offPeak, Band.mid, Band.peak],
+      cheapHours: '00:15–06:15',
+      listed: false,
+      gridFee: true,
+      periods: [
+        TariffPeriod([
+          TariffRow(['all'], Band.mid, hours: [TariffHours(15, 375, Band.offPeak), TariffHours(885, 1155, Band.peak)]),
+        ], from: '2027-01-01', until: '2027-03-31', cheapHours: '00:15–06:15'),
+        TariffPeriod([
+          TariffRow(['all'], Band.mid),
+        ], from: '2027-04-01', until: '2027-09-30', cheapHours: ''),
+        TariffPeriod([
+          TariffRow(['all'], Band.mid, hours: [TariffHours(15, 375, Band.offPeak), TariffHours(885, 1155, Band.peak)]),
+        ], from: '2027-10-01', until: '2027-12-31', cheapHours: '00:15–06:15'),
+      ],
+  ),
+  TariffRule(RuleMeta('de_m3_fuerth', sourceName: 'infra fürth, Preisblatt Strom 2027', sourceUrl: 'https://www.infra-fuerth.de/files/documents/pflichtveroeffentlichungen/strom/entgelte/Preisblatt_2027.pdf', checked: '2026-12-25', reviewBy: '2027-12-01', hideAfter: '2028-06-01', validFrom: '2027-01-01', validUntil: '2027-12-31'),
+      id: 'de_m3_fuerth', name: 'Modul 3', label: 'infra fürth',
+      where: [
+        TariffWhere('DE', towns: ['Fürth'], auto: false),
+      ],
+      bands: [Band.offPeak, Band.mid, Band.peak],
+      cheapHours: '02:00–04:00',
+      listed: false,
+      gridFee: true,
+      periods: [
+        TariffPeriod([
+          TariffRow(['all'], Band.mid, hours: [TariffHours(120, 240, Band.offPeak), TariffHours(1020, 1140, Band.peak)]),
+        ], from: '2027-01-01', until: '2027-03-31', cheapHours: '02:00–04:00'),
+        TariffPeriod([
+          TariffRow(['all'], Band.mid),
+        ], from: '2027-04-01', until: '2027-09-30', cheapHours: ''),
+        TariffPeriod([
+          TariffRow(['all'], Band.mid, hours: [TariffHours(120, 240, Band.offPeak), TariffHours(1020, 1140, Band.peak)]),
+        ], from: '2027-10-01', until: '2027-12-31', cheapHours: '02:00–04:00'),
+      ],
+  ),
+  TariffRule(RuleMeta('de_m3_ingolstadt', sourceName: 'SWI Netze, Preisblatt Strom 2027', sourceUrl: 'https://swi-netze.de/fileadmin/media/04_Netze/C_Netze_Downloads/PDFs/01_Strom/Entgelte/2027_01_01_Preisblatt_SWI_Strom_2027.pdf', checked: '2026-12-25', reviewBy: '2027-12-01', hideAfter: '2028-06-01', validFrom: '2027-01-01', validUntil: '2027-12-31'),
+      id: 'de_m3_ingolstadt', name: 'Modul 3', label: 'SWI Netze (Ingolstadt)',
+      where: [
+        TariffWhere('DE', towns: ['Ingolstadt'], auto: false),
+      ],
+      bands: [Band.offPeak, Band.mid, Band.peak],
+      cheapHours: '01:15–05:30',
+      listed: false,
+      gridFee: true,
+      periods: [
+        TariffPeriod([
+          TariffRow(['all'], Band.mid, hours: [TariffHours(75, 330, Band.offPeak), TariffHours(630, 900, Band.peak), TariffHours(990, 1110, Band.peak)]),
+        ], from: '2027-01-01', until: '2027-03-31', cheapHours: '01:15–05:30'),
+        TariffPeriod([
+          TariffRow(['all'], Band.mid),
+        ], from: '2027-04-01', until: '2027-09-30', cheapHours: ''),
+        TariffPeriod([
+          TariffRow(['all'], Band.mid, hours: [TariffHours(75, 330, Band.offPeak), TariffHours(630, 900, Band.peak), TariffHours(990, 1110, Band.peak)]),
+        ], from: '2027-10-01', until: '2027-12-31', cheapHours: '01:15–05:30'),
+      ],
+  ),
+  TariffRule(RuleMeta('de_m3_erlangen', sourceName: 'Erlanger Stadtwerke, Preisblatt Strom 2027', sourceUrl: 'https://netze.estw.de/de/Stromnetz/Netzzugang-Entgelte/Netzzugang-Entgelte/261222-ESTW-Anlage-7-Preisblatt-NNE-RLM-SLP-270101-mitSBL-endgueltig.pdf', checked: '2026-12-25', reviewBy: '2027-12-01', hideAfter: '2028-06-01', validFrom: '2027-01-01', validUntil: '2027-12-31'),
+      id: 'de_m3_erlangen', name: 'Modul 3', label: 'Erlanger Stadtwerke',
+      where: [
+        TariffWhere('DE', towns: ['Erlangen'], auto: false),
+      ],
+      bands: [Band.offPeak, Band.mid, Band.peak],
+      cheapHours: '23:00–07:00',
+      listed: false,
+      gridFee: true,
+      periods: [
+        TariffPeriod([
+          TariffRow(['all'], Band.mid, hours: [TariffHours(0, 420, Band.offPeak), TariffHours(1020, 1260, Band.peak), TariffHours(1380, 1440, Band.offPeak)]),
+        ], from: '2027-01-01', until: '2027-03-31', cheapHours: '23:00–07:00'),
+        TariffPeriod([
+          TariffRow(['all'], Band.mid),
+        ], from: '2027-04-01', until: '2027-09-30', cheapHours: ''),
+        TariffPeriod([
+          TariffRow(['all'], Band.mid, hours: [TariffHours(0, 420, Band.offPeak), TariffHours(1020, 1260, Band.peak), TariffHours(1380, 1440, Band.offPeak)]),
+        ], from: '2027-10-01', until: '2027-12-31', cheapHours: '23:00–07:00'),
+      ],
+  ),
+  TariffRule(RuleMeta('de_m3_wiesbaden', sourceName: 'Stadtwerke Wiesbaden Netz, Preisblatt Strom 2027', sourceUrl: 'https://www.sw-netz.de/wp-content/uploads/Preisblatt-ab-01.01.2027-Internet.pdf', checked: '2026-12-25', reviewBy: '2027-12-01', hideAfter: '2028-06-01', validFrom: '2027-01-01', validUntil: '2027-12-31'),
+      id: 'de_m3_wiesbaden', name: 'Modul 3', label: 'Stadtwerke Wiesbaden Netz',
+      where: [
+        TariffWhere('DE', towns: ['Wiesbaden'], auto: false),
+      ],
+      bands: [Band.offPeak, Band.mid, Band.peak],
+      cheapHours: '00:00–05:15',
+      listed: false,
+      gridFee: true,
+      periods: [
+        TariffPeriod([
+          TariffRow(['all'], Band.mid, hours: [TariffHours(0, 315, Band.offPeak), TariffHours(960, 1170, Band.peak)]),
+        ]),
+      ],
+  ),
+  TariffRule(RuleMeta('de_m3_kassel', sourceName: 'Städtische Werke Netz + Service, Preisblatt Strom 2027', sourceUrl: 'https://www.netzplusservice.de/fileadmin/netzplusservice/docs/fuer-partner_netzentgelte-netzzugang/Netzentgelte_Strom/Preisblatt_Strom_2027_NSG.pdf', checked: '2026-12-25', reviewBy: '2027-12-01', hideAfter: '2028-06-01', validFrom: '2027-01-01', validUntil: '2027-12-31'),
+      id: 'de_m3_kassel', name: 'Modul 3', label: 'Städtische Werke Netz + Service (Kassel)',
+      where: [
+        TariffWhere('DE', towns: ['Kassel'], auto: false),
+      ],
+      bands: [Band.offPeak, Band.mid, Band.peak],
+      cheapHours: '23:00–06:45',
+      listed: false,
+      gridFee: true,
+      periods: [
+        TariffPeriod([
+          TariffRow(['all'], Band.mid, hours: [TariffHours(0, 405, Band.offPeak), TariffHours(510, 915, Band.peak), TariffHours(1035, 1275, Band.peak), TariffHours(1380, 1440, Band.offPeak)]),
+        ], from: '2027-01-01', until: '2027-03-31', cheapHours: '23:00–06:45'),
+        TariffPeriod([
+          TariffRow(['all'], Band.mid),
+        ], from: '2027-04-01', until: '2027-09-30', cheapHours: ''),
+        TariffPeriod([
+          TariffRow(['all'], Band.mid, hours: [TariffHours(0, 405, Band.offPeak), TariffHours(510, 915, Band.peak), TariffHours(1035, 1275, Band.peak), TariffHours(1380, 1440, Band.offPeak)]),
+        ], from: '2027-10-01', until: '2027-12-31', cheapHours: '23:00–06:45'),
+      ],
+  ),
+  TariffRule(RuleMeta('de_m3_erfurt', sourceName: 'SWE Netz, Preisblatt Strom 2027', sourceUrl: 'https://www.swe-netz.de/pb/site/netz/get/documents_E-207486089/netz/documents/stromnetz/netzentgelte_strom/ab_2027/Strom_Preisblatt_2027_endg%C3%BCltig.pdf', checked: '2026-12-25', reviewBy: '2027-12-01', hideAfter: '2028-06-01', validFrom: '2027-01-01', validUntil: '2027-12-31'),
+      id: 'de_m3_erfurt', name: 'Modul 3', label: 'SWE Netz (Erfurt)',
+      where: [
+        TariffWhere('DE', towns: ['Erfurt'], auto: false),
+      ],
+      bands: [Band.offPeak, Band.mid, Band.peak],
+      cheapHours: '21:45–06:45',
+      listed: false,
+      gridFee: true,
+      periods: [
+        TariffPeriod([
+          TariffRow(['all'], Band.mid, hours: [TariffHours(0, 405, Band.offPeak), TariffHours(630, 780, Band.peak), TariffHours(960, 1185, Band.peak), TariffHours(1305, 1440, Band.offPeak)]),
+        ]),
+      ],
+  ),
+  TariffRule(RuleMeta('de_m3_creos', sourceName: 'Creos Deutschland, Preisblatt Strom 2027', sourceUrl: 'https://www.creos-net.de/fileadmin/dokumente/Creos_Deutschland_Stromnetz/Netze/Netzentgelte/261209_Preisbl%C3%A4tter_NNE_Strom_2027_endg%C3%BCltig_Creos.pdf', checked: '2026-12-25', reviewBy: '2027-12-01', hideAfter: '2028-06-01', validFrom: '2027-01-01', validUntil: '2027-12-31'),
+      id: 'de_m3_creos', name: 'Modul 3', label: 'Creos Deutschland',
+      where: [
+        TariffWhere('DE', auto: false),
+      ],
+      bands: [Band.offPeak, Band.mid, Band.peak],
+      cheapHours: '01:00–04:00',
+      listed: false,
+      gridFee: true,
+      periods: [
+        TariffPeriod([
+          TariffRow(['all'], Band.mid, hours: [TariffHours(60, 240, Band.offPeak), TariffHours(360, 480, Band.peak)]),
+        ]),
+      ],
+  ),
+  TariffRule(RuleMeta('de_m3_harz', sourceName: 'Harz Energie Netz, Preisblatt Strom 2027', sourceUrl: 'https://www.harzenergie-netz.de/de/Ueber-uns/Veroeffentlichungen-EnWG-Veroeffentlichungen-/Stromnetz/Netzzugang-Entgelte/20261014-Strom-Preisblatt-Harz-Energie-Netz-GmbH-2027-vorlaeufig.pdf', checked: '2026-12-25', reviewBy: '2027-01-31', hideAfter: '2027-07-31', validFrom: '2027-01-01', validUntil: '2027-12-31'),
+      id: 'de_m3_harz', name: 'Modul 3', label: 'Harz Energie Netz',
+      where: [
+        TariffWhere('DE', towns: ['Goslar'], auto: false),
+      ],
+      bands: [Band.offPeak, Band.mid, Band.peak],
+      cheapHours: '23:00–06:30',
+      listed: false,
+      gridFee: true,
+      periods: [
+        TariffPeriod([
+          TariffRow(['all'], Band.mid, hours: [TariffHours(0, 390, Band.offPeak), TariffHours(990, 1200, Band.peak), TariffHours(1380, 1440, Band.offPeak)]),
+        ], from: '2027-01-01', until: '2027-03-31', cheapHours: '23:00–06:30'),
+        TariffPeriod([
+          TariffRow(['all'], Band.mid),
+        ], from: '2027-04-01', until: '2027-09-30', cheapHours: ''),
+        TariffPeriod([
+          TariffRow(['all'], Band.mid, hours: [TariffHours(0, 390, Band.offPeak), TariffHours(990, 1200, Band.peak), TariffHours(1380, 1440, Band.offPeak)]),
+        ], from: '2027-10-01', until: '2027-12-31', cheapHours: '23:00–06:30'),
+      ],
+  ),
+  TariffRule(RuleMeta('de_m3_teutoburg', sourceName: 'SWTE Netz, Preisblatt Strom 2027', sourceUrl: 'https://www.swte.de/de/SWTE-Netz/Netze/Stromnetz1/Netzzugang-Entgelte/Veroeffentlichung-Strom-2027-endgueltig.pdf', checked: '2026-12-25', reviewBy: '2027-12-01', hideAfter: '2028-06-01', validFrom: '2027-01-01', validUntil: '2027-12-31'),
+      id: 'de_m3_teutoburg', name: 'Modul 3', label: 'SWTE Netz',
+      where: [
+        TariffWhere('DE', towns: ['Ibbenbueren'], auto: false),
+      ],
+      bands: [Band.offPeak, Band.mid, Band.peak],
+      cheapHours: '23:00–06:45',
+      listed: false,
+      gridFee: true,
+      periods: [
+        TariffPeriod([
+          TariffRow(['all'], Band.mid, hours: [TariffHours(0, 405, Band.offPeak), TariffHours(510, 915, Band.peak), TariffHours(1035, 1275, Band.peak), TariffHours(1380, 1440, Band.offPeak)]),
+        ], from: '2027-01-01', until: '2027-03-31', cheapHours: '23:00–06:45'),
+        TariffPeriod([
+          TariffRow(['all'], Band.mid),
+        ], from: '2027-04-01', until: '2027-09-30', cheapHours: ''),
+        TariffPeriod([
+          TariffRow(['all'], Band.mid, hours: [TariffHours(0, 405, Band.offPeak), TariffHours(510, 915, Band.peak), TariffHours(1035, 1275, Band.peak), TariffHours(1380, 1440, Band.offPeak)]),
+        ], from: '2027-10-01', until: '2027-12-31', cheapHours: '23:00–06:45'),
+      ],
+  ),
+  TariffRule(RuleMeta('de_m3_avu', sourceName: 'AVU Netz, Preisblatt Strom 2027', sourceUrl: 'https://avu-netz.de/wp-content/uploads/2026/12/2027-01-01-Netzentgelte-Strom-2027-final-1.pdf', checked: '2026-12-25', reviewBy: '2027-12-01', hideAfter: '2028-06-01', validFrom: '2027-01-01', validUntil: '2027-12-31'),
+      id: 'de_m3_avu', name: 'Modul 3', label: 'AVU Netz',
+      where: [
+        TariffWhere('DE', towns: ['Schwelm'], auto: false),
+      ],
+      bands: [Band.offPeak, Band.mid, Band.peak],
+      cheapHours: '22:00–06:00',
+      listed: false,
+      gridFee: true,
+      periods: [
+        TariffPeriod([
+          TariffRow(['all'], Band.mid, hours: [TariffHours(0, 360, Band.offPeak), TariffHours(1020, 1200, Band.peak), TariffHours(1320, 1440, Band.offPeak)]),
+        ]),
+      ],
+  ),
+  TariffRule(RuleMeta('de_m3_gelsenwasser', sourceName: 'Gelsenwasser Energienetze, Preisblatt Strom 2027', sourceUrl: 'https://www.gw-energienetze.de/fileadmin/gw-energienetze/30_marktpartner/30.2_netznutzungsentgelte/2026-10-15_preisblatt_gwn_strom_2027_vorl%C3%A4ufig.pdf', checked: '2026-12-25', reviewBy: '2027-01-31', hideAfter: '2027-07-31', validFrom: '2027-01-01', validUntil: '2027-12-31'),
+      id: 'de_m3_gelsenwasser', name: 'Modul 3', label: 'Gelsenwasser Energienetze',
+      where: [
+        TariffWhere('DE', auto: false),
+      ],
+      bands: [Band.offPeak, Band.mid, Band.peak],
+      cheapHours: '09:45–17:15',
+      listed: false,
+      gridFee: true,
+      periods: [
+        TariffPeriod([
+          TariffRow(['all'], Band.mid, hours: [TariffHours(405, 465, Band.peak), TariffHours(585, 1035, Band.offPeak), TariffHours(1170, 1350, Band.peak)]),
+        ]),
+      ],
+  ),
+  TariffRule(RuleMeta('de_m3_karlsruhe', sourceName: 'Stadtwerke Karlsruhe Netzservice, Preisblatt Strom 2027', sourceUrl: 'https://www.netzservice-swka.de/netze-wAssets/docs/downloads/preisblatt-strom-2027.pdf', checked: '2026-12-25', reviewBy: '2027-12-01', hideAfter: '2028-06-01', validFrom: '2027-01-01', validUntil: '2027-12-31'),
+      id: 'de_m3_karlsruhe', name: 'Modul 3', label: 'Stadtwerke Karlsruhe Netzservice',
+      where: [
+        TariffWhere('DE', towns: ['Karlsruhe'], auto: false),
+      ],
+      bands: [Band.offPeak, Band.mid, Band.peak],
+      cheapHours: '01:00–05:00',
+      listed: false,
+      gridFee: true,
+      periods: [
+        TariffPeriod([
+          TariffRow(['all'], Band.mid, hours: [TariffHours(60, 300, Band.offPeak), TariffHours(1020, 1260, Band.peak)]),
+        ]),
+      ],
+  ),
+  TariffRule(RuleMeta('de_m3_mittelhessen', sourceName: 'MIT.N Mittelhessen Netz, Preisblatt Strom 2027', sourceUrl: 'https://www.mit-n.de/fileadmin/user_upload/Dateien/Marktpartner/Strom/Netzentgelte/MIT.N_Preisblatt_Strom_2027.pdf', checked: '2026-12-25', reviewBy: '2027-12-01', hideAfter: '2028-06-01', validFrom: '2027-01-01', validUntil: '2027-12-31'),
+      id: 'de_m3_mittelhessen', name: 'Modul 3', label: 'MIT.N Mittelhessen Netz',
+      where: [
+        TariffWhere('DE', towns: ['Gießen'], auto: false),
+      ],
+      bands: [Band.offPeak, Band.mid, Band.peak],
+      cheapHours: '11:00–15:00, 23:00–06:00',
+      listed: false,
+      gridFee: true,
+      periods: [
+        TariffPeriod([
+          TariffRow(['all'], Band.mid, hours: [TariffHours(0, 360, Band.offPeak), TariffHours(660, 900, Band.offPeak), TariffHours(1020, 1200, Band.peak), TariffHours(1320, 1380, Band.peak), TariffHours(1380, 1440, Band.offPeak)]),
+        ]),
+      ],
+  ),
+  TariffRule(RuleMeta('de_m3_rhoen', sourceName: 'Überlandwerk Rhön, Preisblatt Strom 2027', sourceUrl: 'https://www.uew-rhoen.de/de/Netz/Veroeffentlichungen/Stromnetz/Netzzugang-Entgelte/NN-Entgelt-01.01.2027-vorlaeufig.pdf', checked: '2026-12-25', reviewBy: '2027-01-31', hideAfter: '2027-07-31', validFrom: '2027-01-01', validUntil: '2027-12-31'),
+      id: 'de_m3_rhoen', name: 'Modul 3', label: 'Überlandwerk Rhön',
+      where: [
+        TariffWhere('DE', auto: false),
+      ],
+      bands: [Band.offPeak, Band.mid, Band.peak],
+      cheapHours: '13:00–16:00, 22:00–06:00',
+      listed: false,
+      gridFee: true,
+      periods: [
+        TariffPeriod([
+          TariffRow(['all'], Band.mid, hours: [TariffHours(0, 360, Band.offPeak), TariffHours(780, 960, Band.offPeak), TariffHours(1080, 1320, Band.peak), TariffHours(1320, 1440, Band.offPeak)]),
+        ]),
+      ],
+  ),
+  TariffRule(RuleMeta('de_m3_uez', sourceName: 'ÜZ Mainfranken, Preisblatt Strom 2027', sourceUrl: 'https://www.uez.de/_Resources/Persistent/4/7/a/c/47ac5bf2c5aeb81162e691832cf7aecd00ec0446/2027_Pb_NNE.pdf', checked: '2026-12-25', reviewBy: '2027-12-01', hideAfter: '2028-06-01', validFrom: '2027-01-01', validUntil: '2027-12-31'),
+      id: 'de_m3_uez', name: 'Modul 3', label: 'ÜZ Mainfranken',
+      where: [
+        TariffWhere('DE', auto: false),
+      ],
+      bands: [Band.offPeak, Band.mid, Band.peak],
+      cheapHours: '00:00–05:00, 12:00–14:00',
+      listed: false,
+      gridFee: true,
+      periods: [
+        TariffPeriod([
+          TariffRow(['all'], Band.mid, hours: [TariffHours(0, 300, Band.offPeak), TariffHours(720, 840, Band.offPeak), TariffHours(1020, 1260, Band.peak)]),
+        ]),
+      ],
+  ),
+  TariffRule(RuleMeta('de_m3_wesernetz', sourceName: 'wesernetz, Preisblatt Strom 2027', sourceUrl: 'https://www.wesernetz.de/-/media/wesernetz/downloads-aktuell/fuer-partner/energielieferanten/stromnetz/stromentgelte/hb/nenu_hb_108_009_preisblatt_5_strom_paragraph_14a_enwg_web.pdf', checked: '2026-12-26', reviewBy: '2027-12-01', hideAfter: '2028-06-01', validFrom: '2027-01-01', validUntil: '2027-12-31'),
+      id: 'de_m3_wesernetz', name: 'Modul 3', label: 'wesernetz (Bremen)',
+      where: [
+        TariffWhere('DE', towns: ['Bremen'], auto: false),
+      ],
+      bands: [Band.offPeak, Band.mid, Band.peak],
+      cheapHours: '01:00–05:00',
+      listed: false,
+      gridFee: true,
+      periods: [
+        TariffPeriod([
+          TariffRow(['all'], Band.mid, hours: [TariffHours(60, 300, Band.offPeak), TariffHours(1020, 1170, Band.peak)]),
+        ]),
+      ],
+  ),
+  TariffRule(RuleMeta('de_m3_allgaeu', sourceName: 'AllgäuNetz, Preisblatt Strom 2027', sourceUrl: 'https://www.allgaeunetz.com/download/2026_12_10_preisblatt_netzentgelte_2027_final.pdf', checked: '2026-12-25', reviewBy: '2027-12-01', hideAfter: '2028-06-01', validFrom: '2027-01-01', validUntil: '2027-12-31'),
+      id: 'de_m3_allgaeu', name: 'Modul 3', label: 'AllgäuNetz',
+      where: [
+        TariffWhere('DE', towns: ['Kempten'], auto: false),
+      ],
+      bands: [Band.offPeak, Band.mid, Band.peak],
+      cheapHours: '02:00–04:00',
+      listed: false,
+      gridFee: true,
+      periods: [
+        TariffPeriod([
+          TariffRow(['all'], Band.mid, hours: [TariffHours(120, 240, Band.offPeak), TariffHours(1050, 1170, Band.peak)]),
+        ], from: '2027-01-01', until: '2027-03-31', cheapHours: '02:00–04:00'),
+        TariffPeriod([
+          TariffRow(['all'], Band.mid),
+        ], from: '2027-04-01', until: '2027-09-30', cheapHours: ''),
+        TariffPeriod([
+          TariffRow(['all'], Band.mid, hours: [TariffHours(120, 240, Band.offPeak), TariffHours(1050, 1170, Band.peak)]),
+        ], from: '2027-10-01', until: '2027-12-31', cheapHours: '02:00–04:00'),
+      ],
+  ),
+  TariffRule(RuleMeta('de_m3_leipzig', sourceName: 'Netz Leipzig, Preisblatt Strom 2027', sourceUrl: 'https://files.l.de/lde-typo3/Netz/Downloads/Netznutzung/Strom/Netz_Leipzig_Preisblatt_NNE_Strom_2027.pdf', checked: '2026-12-25', reviewBy: '2027-12-01', hideAfter: '2028-06-01', validFrom: '2027-01-01', validUntil: '2027-12-31'),
+      id: 'de_m3_leipzig', name: 'Modul 3', label: 'Netz Leipzig',
+      where: [
+        TariffWhere('DE', towns: ['Leipzig'], auto: false),
+      ],
+      bands: [Band.offPeak, Band.mid, Band.peak],
+      cheapHours: '02:45–03:45',
+      listed: false,
+      gridFee: true,
+      periods: [
+        TariffPeriod([
+          TariffRow(['all'], Band.mid, hours: [TariffHours(165, 225, Band.offPeak), TariffHours(1050, 1170, Band.peak)]),
+        ], from: '2027-01-01', until: '2027-03-31', cheapHours: '02:45–03:45'),
+        TariffPeriod([
+          TariffRow(['all'], Band.mid),
+        ], from: '2027-04-01', until: '2027-09-30', cheapHours: ''),
+        TariffPeriod([
+          TariffRow(['all'], Band.mid, hours: [TariffHours(165, 225, Band.offPeak), TariffHours(1050, 1170, Band.peak)]),
+        ], from: '2027-10-01', until: '2027-12-31', cheapHours: '02:45–03:45'),
+      ],
+  ),
+  TariffRule(RuleMeta('de_m3_wemag', sourceName: 'WEMAG Netz, Preisblatt Strom 2027', sourceUrl: 'https://www.wemag-netz.de/sites/default/files/2026-12/261211-wemag-netz-gmbh-preisblatt-netzentgelte-2027.pdf', checked: '2026-12-25', reviewBy: '2027-12-01', hideAfter: '2028-06-01', validFrom: '2027-01-01', validUntil: '2027-12-31'),
+      id: 'de_m3_wemag', name: 'Modul 3', label: 'WEMAG Netz',
+      where: [
+        TariffWhere('DE', auto: false),
+      ],
+      bands: [Band.offPeak, Band.mid, Band.peak],
+      cheapHours: '23:30–06:30',
+      listed: false,
+      gridFee: true,
+      periods: [
+        TariffPeriod([
+          TariffRow(['all'], Band.mid, hours: [TariffHours(0, 390, Band.offPeak), TariffHours(480, 795, Band.peak), TariffHours(975, 1230, Band.peak), TariffHours(1410, 1440, Band.offPeak)]),
+        ], from: '2027-01-01', until: '2027-03-31', cheapHours: '23:30–06:30'),
+        TariffPeriod([
+          TariffRow(['all'], Band.mid),
+        ], from: '2027-04-01', until: '2027-09-30', cheapHours: ''),
+        TariffPeriod([
+          TariffRow(['all'], Band.mid, hours: [TariffHours(0, 390, Band.offPeak), TariffHours(480, 795, Band.peak), TariffHours(975, 1230, Band.peak), TariffHours(1410, 1440, Band.offPeak)]),
+        ], from: '2027-10-01', until: '2027-12-31', cheapHours: '23:30–06:30'),
+      ],
+  ),
+  TariffRule(RuleMeta('de_m3_muenster', sourceName: 'Stadtnetze Münster, Preisblatt Strom 2027', sourceUrl: 'https://www.stadtnetze-muenster.de/Stadtnetze/Dokumente/Strom/Marktpartner%20Strom/Netzentgelte/Netznutzungsentgelte%20Strom%202027.pdf', checked: '2026-12-25', reviewBy: '2027-12-01', hideAfter: '2028-06-01', validFrom: '2027-01-01', validUntil: '2027-12-31'),
+      id: 'de_m3_muenster', name: 'Modul 3', label: 'Stadtnetze Münster',
+      where: [
+        TariffWhere('DE', towns: ['Münster'], auto: false),
+      ],
+      bands: [Band.offPeak, Band.mid, Band.peak],
+      cheapHours: '00:00–05:45',
+      listed: false,
+      gridFee: true,
+      periods: [
+        TariffPeriod([
+          TariffRow(['all'], Band.mid, hours: [TariffHours(0, 345, Band.offPeak), TariffHours(930, 1215, Band.peak)]),
+        ]),
+      ],
+  ),
+  TariffRule(RuleMeta('de_m3_regensburg', sourceName: 'Regensburg Netz, Preisblatt Strom 2027', sourceUrl: 'https://www.regensburg-netz.de/fileadmin/Downloads/Fuer_Partner/Netzkunden_Lieferanten/Netzentgelte_Umlagen/2027/Preisblaetter_Gesamt_endgueltig_2027.pdf', checked: '2026-12-25', reviewBy: '2027-12-01', hideAfter: '2028-06-01', validFrom: '2027-01-01', validUntil: '2027-12-31'),
+      id: 'de_m3_regensburg', name: 'Modul 3', label: 'Regensburg Netz',
+      where: [
+        TariffWhere('DE', towns: ['Regensburg'], auto: false),
+      ],
+      bands: [Band.offPeak, Band.mid, Band.peak],
+      cheapHours: '02:15–05:15',
+      listed: false,
+      gridFee: true,
+      periods: [
+        TariffPeriod([
+          TariffRow(['all'], Band.mid, hours: [TariffHours(135, 315, Band.offPeak), TariffHours(495, 1215, Band.peak)]),
+        ], from: '2027-01-01', until: '2027-03-31', cheapHours: '02:15–05:15'),
+        TariffPeriod([
+          TariffRow(['all'], Band.mid),
+        ], from: '2027-04-01', until: '2027-09-30', cheapHours: ''),
+        TariffPeriod([
+          TariffRow(['all'], Band.mid, hours: [TariffHours(135, 315, Band.offPeak), TariffHours(495, 1215, Band.peak)]),
+        ], from: '2027-10-01', until: '2027-12-31', cheapHours: '02:15–05:15'),
+      ],
+  ),
+  TariffRule(RuleMeta('de_m3_heilbronn', sourceName: 'NHF Netzgesellschaft Heilbronn-Franken, Preisblatt Strom 2027', sourceUrl: 'https://www.n-hf.de/netznutzung/strom/preisblaetter.html?file=files/downloads/pdf/netznutzung_strom/preisblaetter/NHF_Preisbl%C3%A4tter_Strom_2027.pdf&cid=5167', checked: '2026-12-25', reviewBy: '2027-12-01', hideAfter: '2028-06-01', validFrom: '2027-01-01', validUntil: '2027-12-31'),
+      id: 'de_m3_heilbronn', name: 'Modul 3', label: 'NHF Netzgesellschaft Heilbronn-Franken',
+      where: [
+        TariffWhere('DE', towns: ['Heilbronn'], auto: false),
+      ],
+      bands: [Band.offPeak, Band.mid, Band.peak],
+      cheapHours: '00:00–06:00',
+      listed: false,
+      gridFee: true,
+      periods: [
+        TariffPeriod([
+          TariffRow(['all'], Band.mid, hours: [TariffHours(0, 360, Band.offPeak), TariffHours(1020, 1200, Band.peak)]),
+        ]),
+      ],
+  ),
+  TariffRule(RuleMeta('de_m3_offenbach', sourceName: 'Energienetze Offenbach, Preisblatt Strom 2027', sourceUrl: 'https://www.energienetze-offenbach.de/fileadmin/user_upload_eno/Dokumente/Strom/Netzzugang/Netzentgelte_Strom/20261215_ENO_Preisblaetter_Strom_2027_Of.pdf', checked: '2026-12-25', reviewBy: '2027-12-01', hideAfter: '2028-06-01', validFrom: '2027-01-01', validUntil: '2027-12-31'),
+      id: 'de_m3_offenbach', name: 'Modul 3', label: 'Energienetze Offenbach',
+      where: [
+        TariffWhere('DE', towns: ['Offenbach'], auto: false),
+      ],
+      bands: [Band.offPeak, Band.mid, Band.peak],
+      cheapHours: '00:00–07:00',
+      listed: false,
+      gridFee: true,
+      periods: [
+        TariffPeriod([
+          TariffRow(['all'], Band.mid, hours: [TariffHours(0, 420, Band.offPeak), TariffHours(1020, 1200, Band.peak)]),
+        ], from: '2027-01-01', until: '2027-03-31', cheapHours: '00:00–07:00'),
+        TariffPeriod([
+          TariffRow(['all'], Band.mid),
+        ], from: '2027-04-01', until: '2027-09-30', cheapHours: ''),
+        TariffPeriod([
+          TariffRow(['all'], Band.mid, hours: [TariffHours(0, 420, Band.offPeak), TariffHours(1020, 1200, Band.peak)]),
+        ], from: '2027-10-01', until: '2027-12-31', cheapHours: '00:00–07:00'),
+      ],
+  ),
+  TariffRule(RuleMeta('de_m3_ulm', sourceName: 'Ulm-Netze, Preisblatt Strom 2027', sourceUrl: 'https://www.ulm-netze.de/fileadmin/content/downloadcenter/Strom/Preisblaetter/Ulm-Netze-Strom-Netznutzungspreise-2027.pdf', checked: '2026-12-25', reviewBy: '2027-12-01', hideAfter: '2028-06-01', validFrom: '2027-01-01', validUntil: '2027-12-31'),
+      id: 'de_m3_ulm', name: 'Modul 3', label: 'Ulm-Netze',
+      where: [
+        TariffWhere('DE', towns: ['Ulm'], auto: false),
+      ],
+      bands: [Band.offPeak, Band.mid, Band.peak],
+      cheapHours: '10:00–14:00',
+      listed: false,
+      gridFee: true,
+      periods: [
+        TariffPeriod([
+          TariffRow(['all'], Band.mid),
+        ], from: '2027-01-01', until: '2027-03-31', cheapHours: ''),
+        TariffPeriod([
+          TariffRow(['all'], Band.mid, hours: [TariffHours(600, 840, Band.offPeak), TariffHours(1020, 1320, Band.peak)]),
+        ], from: '2027-04-01', until: '2027-09-30', cheapHours: '10:00–14:00'),
+        TariffPeriod([
+          TariffRow(['all'], Band.mid),
+        ], from: '2027-10-01', until: '2027-12-31', cheapHours: ''),
+      ],
+  ),
+  TariffRule(RuleMeta('de_m3_fairnetz', sourceName: 'FairNetz, Preisblatt Strom 2027', sourceUrl: 'https://www.fairnetzgmbh.de/Downloads/PDF/Strom/Preise-Preisbl%C3%A4tter/2027/Preisblatt_Netznutzung%20Strom_01.2027.pdf', checked: '2026-12-25', reviewBy: '2027-12-01', hideAfter: '2028-06-01', validFrom: '2027-01-01', validUntil: '2027-12-31'),
+      id: 'de_m3_fairnetz', name: 'Modul 3', label: 'FairNetz (Reutlingen)',
+      where: [
+        TariffWhere('DE', towns: ['Reutlingen'], auto: false),
+      ],
+      bands: [Band.offPeak, Band.mid, Band.peak],
+      cheapHours: '00:00–04:00, 10:00–14:00',
+      listed: false,
+      gridFee: true,
+      periods: [
+        TariffPeriod([
+          TariffRow(['all'], Band.mid, hours: [TariffHours(0, 240, Band.offPeak), TariffHours(240, 600, Band.peak), TariffHours(600, 840, Band.offPeak), TariffHours(1020, 1320, Band.peak)]),
+        ]),
+      ],
+  ),
+  TariffRule(RuleMeta('de_m3_tuebingen', sourceName: 'Stadtwerke Tübingen, Preisblatt Strom 2027', sourceUrl: 'https://www.swtue.de/fileadmin/user_upload/5Netze/Netznutzung/Netzentgelte_Strom/Preisblatt_Netzentgelte_Strom_2027_v2.pdf', checked: '2026-12-25', reviewBy: '2027-12-01', hideAfter: '2028-06-01', validFrom: '2027-01-01', validUntil: '2027-12-31'),
+      id: 'de_m3_tuebingen', name: 'Modul 3', label: 'Stadtwerke Tübingen',
+      where: [
+        TariffWhere('DE', towns: ['Tübingen'], auto: false),
+      ],
+      bands: [Band.offPeak, Band.mid, Band.peak],
+      cheapHours: '01:00–06:00',
+      listed: false,
+      gridFee: true,
+      periods: [
+        TariffPeriod([
+          TariffRow(['all'], Band.mid, hours: [TariffHours(60, 360, Band.offPeak), TariffHours(705, 795, Band.peak), TariffHours(1065, 1155, Band.peak)]),
+        ], from: '2027-01-01', until: '2027-03-31', cheapHours: '01:00–06:00'),
+        TariffPeriod([
+          TariffRow(['all'], Band.mid),
+        ], from: '2027-04-01', until: '2027-09-30', cheapHours: ''),
+        TariffPeriod([
+          TariffRow(['all'], Band.mid, hours: [TariffHours(60, 360, Band.offPeak), TariffHours(705, 795, Band.peak), TariffHours(1065, 1155, Band.peak)]),
+        ], from: '2027-10-01', until: '2027-12-31', cheapHours: '01:00–06:00'),
+      ],
+  ),
+  TariffRule(RuleMeta('de_m3_rostock', sourceName: 'Stadtwerke Rostock Netz, Preisblatt Strom 2027', sourceUrl: 'https://www.swro-netze.de/sites/default/files/dokumente/2027-01-01_Preisblatt_Netzentgelte_Strom_SWRO_2027_0.pdf', checked: '2026-12-25', reviewBy: '2027-12-01', hideAfter: '2028-06-01', validFrom: '2027-01-01', validUntil: '2027-12-31'),
+      id: 'de_m3_rostock', name: 'Modul 3', label: 'Stadtwerke Rostock Netz',
+      where: [
+        TariffWhere('DE', towns: ['Rostock'], auto: false),
+      ],
+      bands: [Band.offPeak, Band.mid, Band.peak],
+      cheapHours: '00:00–06:15',
+      listed: false,
+      gridFee: true,
+      periods: [
+        TariffPeriod([
+          TariffRow(['all'], Band.mid, hours: [TariffHours(0, 375, Band.offPeak), TariffHours(960, 1140, Band.peak)]),
+        ], from: '2027-01-01', until: '2027-03-31', cheapHours: '00:00–06:15'),
+        TariffPeriod([
+          TariffRow(['all'], Band.mid),
+        ], from: '2027-04-01', until: '2027-09-30', cheapHours: ''),
+        TariffPeriod([
+          TariffRow(['all'], Band.mid, hours: [TariffHours(0, 375, Band.offPeak), TariffHours(960, 1140, Band.peak)]),
+        ], from: '2027-10-01', until: '2027-12-31', cheapHours: '00:00–06:15'),
+      ],
+  ),
+  TariffRule(RuleMeta('de_m3_halle', sourceName: 'Energieversorgung Halle Netz, Preisblatt Strom 2027', sourceUrl: 'https://netzhalle.de/sixcms/media.php/233/Preisblatt%201%20Strom%202027.pdf', checked: '2026-12-25', reviewBy: '2027-12-01', hideAfter: '2028-06-01', validFrom: '2027-01-01', validUntil: '2027-12-31'),
+      id: 'de_m3_halle', name: 'Modul 3', label: 'Energieversorgung Halle Netz',
+      where: [
+        TariffWhere('DE', towns: ['Halle (Saale)'], auto: false),
+      ],
+      bands: [Band.offPeak, Band.mid, Band.peak],
+      cheapHours: '01:15–07:00',
+      listed: false,
+      gridFee: true,
+      periods: [
+        TariffPeriod([
+          TariffRow(['all'], Band.mid, hours: [TariffHours(75, 420, Band.offPeak), TariffHours(1035, 1170, Band.peak)]),
+        ]),
+      ],
+  ),
+  TariffRule(RuleMeta('de_m3_jena', sourceName: 'Stadtwerke Jena Netze, Preisblatt Strom 2027', sourceUrl: 'https://www.stadtwerke-jena-netze.de/dam/jcr:55419f4d-1b73-4e56-93bb-961d33224179/NBS_2027_endg%C3%BCltiges_%C2%A714a-V2.pdf', checked: '2026-12-25', reviewBy: '2027-12-01', hideAfter: '2028-06-01', validFrom: '2027-01-01', validUntil: '2027-12-31'),
+      id: 'de_m3_jena', name: 'Modul 3', label: 'Stadtwerke Jena Netze',
+      where: [
+        TariffWhere('DE', towns: ['Jena'], auto: false),
+      ],
+      bands: [Band.offPeak, Band.mid, Band.peak],
+      cheapHours: '22:15–06:15',
+      listed: false,
+      gridFee: true,
+      periods: [
+        TariffPeriod([
+          TariffRow(['all'], Band.mid, hours: [TariffHours(0, 375, Band.offPeak), TariffHours(675, 765, Band.peak), TariffHours(1005, 1185, Band.peak), TariffHours(1335, 1440, Band.offPeak)]),
+        ], from: '2027-01-01', until: '2027-03-31', cheapHours: '22:15–06:15'),
+        TariffPeriod([
+          TariffRow(['all'], Band.mid),
+        ], from: '2027-04-01', until: '2027-09-30', cheapHours: ''),
+        TariffPeriod([
+          TariffRow(['all'], Band.mid, hours: [TariffHours(0, 375, Band.offPeak), TariffHours(675, 765, Band.peak), TariffHours(1005, 1185, Band.peak), TariffHours(1335, 1440, Band.offPeak)]),
+        ], from: '2027-10-01', until: '2027-12-31', cheapHours: '22:15–06:15'),
+      ],
+  ),
+  TariffRule(RuleMeta('de_m3_ludwigshafen', sourceName: 'TWL Netze, Preisblatt Strom 2027', sourceUrl: 'https://www.twl-netze.de/fileadmin/user_upload/twl_netze/02_Dokumente/03_Fuer-Marktpartner/3.2_Netzzugang_Strom/a_Preisblatt/3.2.a.Preisblatt_Netznutzung_Strom_2027_endg.pdf', checked: '2026-12-25', reviewBy: '2027-12-01', hideAfter: '2028-06-01', validFrom: '2027-01-01', validUntil: '2027-12-31'),
+      id: 'de_m3_ludwigshafen', name: 'Modul 3', label: 'TWL Netze (Ludwigshafen)',
+      where: [
+        TariffWhere('DE', towns: ['Ludwigshafen am Rhein'], auto: false),
+      ],
+      bands: [Band.offPeak, Band.mid, Band.peak],
+      cheapHours: '03:15–04:45',
+      listed: false,
+      gridFee: true,
+      periods: [
+        TariffPeriod([
+          TariffRow(['all'], Band.mid, hours: [TariffHours(195, 285, Band.offPeak), TariffHours(1020, 1155, Band.peak)]),
+        ]),
+      ],
+  ),
+  TariffRule(RuleMeta('de_m3_wuerzburg', sourceName: 'Mainfranken Netze, Preisblatt Strom 2027', sourceUrl: 'https://www.mainfrankennetze.de/downloadcenter/01-netzkunden/strom/veroeffentlichungspflichten/netzentgelte/2026/preisblatt-steuve-2027.pdf', checked: '2026-12-25', reviewBy: '2027-12-01', hideAfter: '2028-06-01', validFrom: '2027-01-01', validUntil: '2027-12-31'),
+      id: 'de_m3_wuerzburg', name: 'Modul 3', label: 'Mainfranken Netze (Würzburg)',
+      where: [
+        TariffWhere('DE', towns: ['Würzburg'], auto: false),
+      ],
+      bands: [Band.offPeak, Band.mid, Band.peak],
+      cheapHours: '23:15–06:45',
+      listed: false,
+      gridFee: true,
+      periods: [
+        TariffPeriod([
+          TariffRow(['all'], Band.mid, hours: [TariffHours(0, 405, Band.offPeak), TariffHours(1005, 1185, Band.peak), TariffHours(1395, 1440, Band.offPeak)]),
+        ], from: '2027-01-01', until: '2027-03-31', cheapHours: '23:15–06:45'),
+        TariffPeriod([
+          TariffRow(['all'], Band.mid),
+        ], from: '2027-04-01', until: '2027-09-30', cheapHours: ''),
+        TariffPeriod([
+          TariffRow(['all'], Band.mid, hours: [TariffHours(0, 405, Band.offPeak), TariffHours(1005, 1185, Band.peak), TariffHours(1395, 1440, Band.offPeak)]),
+        ], from: '2027-10-01', until: '2027-12-31', cheapHours: '23:15–06:45'),
+      ],
+  ),
+  TariffRule(RuleMeta('de_m3_hanau', sourceName: 'Hanau Netz, Preisblatt Strom 2027', sourceUrl: 'https://hanau-netz.de/assets/img/04_Marktpartner/01_Strom/2026-12-31_PB-NN-Strom-ab-01.01.2027_v1.0.pdf', checked: '2026-12-25', reviewBy: '2027-12-01', hideAfter: '2028-06-01', validFrom: '2027-01-01', validUntil: '2027-12-31'),
+      id: 'de_m3_hanau', name: 'Modul 3', label: 'Hanau Netz',
+      where: [
+        TariffWhere('DE', towns: ['Hanau am Main'], auto: false),
+      ],
+      bands: [Band.offPeak, Band.mid, Band.peak],
+      cheapHours: '01:15–05:00',
+      listed: false,
+      gridFee: true,
+      periods: [
+        TariffPeriod([
+          TariffRow(['all'], Band.mid, hours: [TariffHours(75, 300, Band.offPeak), TariffHours(840, 855, Band.peak), TariffHours(990, 1170, Band.peak)]),
+        ], from: '2027-01-01', until: '2027-03-31', cheapHours: '01:15–05:00'),
+        TariffPeriod([
+          TariffRow(['all'], Band.mid),
+        ], from: '2027-04-01', until: '2027-09-30', cheapHours: ''),
+        TariffPeriod([
+          TariffRow(['all'], Band.mid, hours: [TariffHours(75, 300, Band.offPeak), TariffHours(840, 855, Band.peak), TariffHours(990, 1170, Band.peak)]),
+        ], from: '2027-10-01', until: '2027-12-31', cheapHours: '01:15–05:00'),
+      ],
+  ),
+  TariffRule(RuleMeta('de_m3_kommenergie', sourceName: 'KommEnergie, Preisblatt Strom 2027', sourceUrl: 'https://www.kommenergie.de/_Resources/Persistent/4/2/8/d/428db688a523e9f31f144e3a5164f00260e15b62/20261231_KE_PB_Strom_2027_Gesamt.pdf', checked: '2026-12-25', reviewBy: '2027-12-01', hideAfter: '2028-06-01', validFrom: '2027-01-01', validUntil: '2027-12-31'),
+      id: 'de_m3_kommenergie', name: 'Modul 3', label: 'KommEnergie',
+      where: [
+        TariffWhere('DE', towns: ['Puchheim'], auto: false),
+      ],
+      bands: [Band.offPeak, Band.mid, Band.peak],
+      cheapHours: '00:00–05:00',
+      listed: false,
+      gridFee: true,
+      periods: [
+        TariffPeriod([
+          TariffRow(['all'], Band.mid, hours: [TariffHours(0, 300, Band.offPeak), TariffHours(1020, 1260, Band.peak)]),
+        ]),
+      ],
+  ),
+  TariffRule(RuleMeta('de_m3_chemnitz', sourceName: 'inetz, Preisblatt Strom 2027', sourceUrl: 'https://www.inetz.de/fileadmin/dokumente/02_Netzzugang/01_Netzentgelte/Strom/20270101_Preisblatt____14a_EnWG.pdf', checked: '2026-12-25', reviewBy: '2027-12-01', hideAfter: '2028-06-01', validFrom: '2027-01-01', validUntil: '2027-12-31'),
+      id: 'de_m3_chemnitz', name: 'Modul 3', label: 'inetz (Chemnitz)',
+      where: [
+        TariffWhere('DE', towns: ['Chemnitz'], auto: false),
+      ],
+      bands: [Band.offPeak, Band.mid, Band.peak],
+      cheapHours: '01:15–05:15',
+      listed: false,
+      gridFee: true,
+      periods: [
+        TariffPeriod([
+          TariffRow(['all'], Band.mid, hours: [TariffHours(75, 315, Band.offPeak), TariffHours(1005, 1125, Band.peak)]),
+        ], from: '2027-01-01', until: '2027-03-31', cheapHours: '01:15–05:15'),
+        TariffPeriod([
+          TariffRow(['all'], Band.mid),
+        ], from: '2027-04-01', until: '2027-09-30', cheapHours: ''),
+        TariffPeriod([
+          TariffRow(['all'], Band.mid, hours: [TariffHours(75, 315, Band.offPeak), TariffHours(1005, 1125, Band.peak)]),
+        ], from: '2027-10-01', until: '2027-12-31', cheapHours: '01:15–05:15'),
+      ],
+  ),
+  TariffRule(RuleMeta('de_m3_kiel', sourceName: 'SWKiel Netz, Preisblatt Strom 2027', sourceUrl: 'https://www.swkiel-netz.de/fileadmin/user_upload_swk_netz/dokumente/strom/marktpartner/entgelte/2027/SWKN_Preisblatt_Strom_2027.pdf', checked: '2026-12-25', reviewBy: '2027-12-01', hideAfter: '2028-06-01', validFrom: '2027-01-01', validUntil: '2027-12-31'),
+      id: 'de_m3_kiel', name: 'Modul 3', label: 'SWKiel Netz',
+      where: [
+        TariffWhere('DE', towns: ['Kiel'], auto: false),
+      ],
+      bands: [Band.offPeak, Band.mid, Band.peak],
+      cheapHours: '00:15–06:15',
+      listed: false,
+      gridFee: true,
+      periods: [
+        TariffPeriod([
+          TariffRow(['all'], Band.mid, hours: [TariffHours(15, 375, Band.offPeak), TariffHours(1005, 1305, Band.peak)]),
+        ], from: '2027-01-01', until: '2027-03-31', cheapHours: '00:15–06:15'),
+        TariffPeriod([
+          TariffRow(['all'], Band.mid),
+        ], from: '2027-04-01', until: '2027-09-30', cheapHours: ''),
+        TariffPeriod([
+          TariffRow(['all'], Band.mid, hours: [TariffHours(15, 375, Band.offPeak), TariffHours(1005, 1305, Band.peak)]),
+        ], from: '2027-10-01', until: '2027-12-31', cheapHours: '00:15–06:15'),
+      ],
+  ),
+  TariffRule(RuleMeta('de_m3_heidenheim', sourceName: 'Hellenstein-Energie-Logistik, Preisblatt Strom 2027', sourceUrl: 'https://www.hellenstein-energie-logistik.de/images/download/netznutzung_strom/helog-strom-preisblatt-netznutzungspreise-2027-vorlaeufig.pdf', checked: '2026-12-25', reviewBy: '2027-01-31', hideAfter: '2027-07-31', validFrom: '2027-01-01', validUntil: '2027-12-31'),
+      id: 'de_m3_heidenheim', name: 'Modul 3', label: 'Hellenstein-Energie-Logistik (Heidenheim)',
+      where: [
+        TariffWhere('DE', towns: ['Heidenheim an der Brenz'], auto: false),
+      ],
+      bands: [Band.offPeak, Band.mid, Band.peak],
+      cheapHours: '22:00–06:00',
+      listed: false,
+      gridFee: true,
+      periods: [
+        TariffPeriod([
+          TariffRow(['all'], Band.mid, hours: [TariffHours(0, 360, Band.offPeak), TariffHours(720, 795, Band.peak), TariffHours(1005, 1170, Band.peak), TariffHours(1320, 1440, Band.offPeak)]),
+        ], from: '2027-01-01', until: '2027-03-31', cheapHours: '22:00–06:00'),
+        TariffPeriod([
+          TariffRow(['all'], Band.mid),
+        ], from: '2027-04-01', until: '2027-09-30', cheapHours: ''),
+        TariffPeriod([
+          TariffRow(['all'], Band.mid, hours: [TariffHours(0, 360, Band.offPeak), TariffHours(720, 795, Band.peak), TariffHours(1005, 1170, Band.peak), TariffHours(1320, 1440, Band.offPeak)]),
+        ], from: '2027-10-01', until: '2027-12-31', cheapHours: '22:00–06:00'),
+      ],
+  ),
+  TariffRule(RuleMeta('de_m3_filstal', sourceName: 'Energieversorgung Filstal, Preisblatt Strom 2027', sourceUrl: 'https://evf.de/dateien/netze-2021/vorlaeufiges-preisblatt-nne-strom-01.01.2027.pdf', checked: '2026-12-25', reviewBy: '2027-01-31', hideAfter: '2027-07-31', validFrom: '2027-01-01', validUntil: '2027-12-31'),
+      id: 'de_m3_filstal', name: 'Modul 3', label: 'Energieversorgung Filstal (Göppingen)',
+      where: [
+        TariffWhere('DE', towns: ['Göppingen'], auto: false),
+      ],
+      bands: [Band.offPeak, Band.mid, Band.peak],
+      cheapHours: '22:00–07:00',
+      listed: false,
+      gridFee: true,
+      periods: [
+        TariffPeriod([
+          TariffRow(['all'], Band.mid, hours: [TariffHours(0, 420, Band.offPeak), TariffHours(600, 840, Band.peak), TariffHours(960, 1200, Band.peak), TariffHours(1320, 1440, Band.offPeak)]),
+        ], from: '2027-01-01', until: '2027-03-31', cheapHours: '22:00–07:00'),
+        TariffPeriod([
+          TariffRow(['all'], Band.mid),
+        ], from: '2027-04-01', until: '2027-09-30', cheapHours: ''),
+        TariffPeriod([
+          TariffRow(['all'], Band.mid, hours: [TariffHours(0, 420, Band.offPeak), TariffHours(600, 840, Band.peak), TariffHours(960, 1200, Band.peak), TariffHours(1320, 1440, Band.offPeak)]),
+        ], from: '2027-10-01', until: '2027-12-31', cheapHours: '22:00–07:00'),
+      ],
+  ),
+  TariffRule(RuleMeta('de_m3_gera', sourceName: 'GeraNetz, Preisblatt Strom 2027', sourceUrl: 'https://www.geranetz.de/fileadmin/user_upload/strom/Netznutzung-Lieferant-Letztverbraucher/Preisblaetter/2027/Preisblatt_2_a_Entnahme_fuer_steuerbare_Verbrauchseinrichtungen_Stand_01.01.27.pdf', checked: '2026-12-25', reviewBy: '2027-12-01', hideAfter: '2028-06-01', validFrom: '2027-01-01', validUntil: '2027-12-31'),
+      id: 'de_m3_gera', name: 'Modul 3', label: 'GeraNetz',
+      where: [
+        TariffWhere('DE', towns: ['Gera'], auto: false),
+      ],
+      bands: [Band.offPeak, Band.mid, Band.peak],
+      cheapHours: '00:45–05:00',
+      listed: false,
+      gridFee: true,
+      periods: [
+        TariffPeriod([
+          TariffRow(['all'], Band.mid, hours: [TariffHours(45, 300, Band.offPeak), TariffHours(645, 780, Band.peak), TariffHours(975, 1200, Band.peak)]),
+        ], from: '2027-01-01', until: '2027-03-31', cheapHours: '00:45–05:00'),
+        TariffPeriod([
+          TariffRow(['all'], Band.mid),
+        ], from: '2027-04-01', until: '2027-09-30', cheapHours: ''),
+        TariffPeriod([
+          TariffRow(['all'], Band.mid, hours: [TariffHours(45, 300, Band.offPeak), TariffHours(645, 780, Band.peak), TariffHours(975, 1200, Band.peak)]),
+        ], from: '2027-10-01', until: '2027-12-31', cheapHours: '00:45–05:00'),
+      ],
+  ),
+  TariffRule(RuleMeta('de_m3_lippe_weser', sourceName: 'Stadtwerke Lippe-Weser Service, Preisblatt Strom 2027', sourceUrl: 'https://www.stadtwerke-lippe-weser-service.de/de/Stromnetz1/Netzzugang-Entgelte/SW-LWS-vorl.-Preisblatt-NN-Strom-2027.pdf', checked: '2026-12-25', reviewBy: '2027-01-31', hideAfter: '2027-07-31', validFrom: '2027-01-01', validUntil: '2027-12-31'),
+      id: 'de_m3_lippe_weser', name: 'Modul 3', label: 'Stadtwerke Lippe-Weser Service',
+      where: [
+        TariffWhere('DE', towns: ['Lemgo'], auto: false),
+      ],
+      bands: [Band.offPeak, Band.mid, Band.peak],
+      cheapHours: '00:00–06:00',
+      listed: false,
+      gridFee: true,
+      periods: [
+        TariffPeriod([
+          TariffRow(['all'], Band.mid, hours: [TariffHours(0, 360, Band.offPeak), TariffHours(1020, 1320, Band.peak)]),
+        ]),
+      ],
+  ),
+  TariffRule(RuleMeta('de_m3_detmold', sourceName: 'Stadtwerke Detmold, Preisblatt Strom 2027', sourceUrl: 'https://www.stadtwerke-detmold.de/Kopfnavigation/Netze/Preisblatt-2027-Netznutzung-Strom-Detmold.pdf', checked: '2026-12-25', reviewBy: '2027-12-01', hideAfter: '2028-06-01', validFrom: '2027-01-01', validUntil: '2027-12-31'),
+      id: 'de_m3_detmold', name: 'Modul 3', label: 'Stadtwerke Detmold',
+      where: [
+        TariffWhere('DE', towns: ['Detmold'], auto: false),
+      ],
+      bands: [Band.offPeak, Band.mid, Band.peak],
+      cheapHours: '00:00–06:00',
+      listed: false,
+      gridFee: true,
+      periods: [
+        TariffPeriod([
+          TariffRow(['all'], Band.mid, hours: [TariffHours(0, 360, Band.offPeak), TariffHours(915, 1155, Band.peak)]),
+        ], from: '2027-01-01', until: '2027-03-31', cheapHours: '00:00–06:00'),
+        TariffPeriod([
+          TariffRow(['all'], Band.mid),
+        ], from: '2027-04-01', until: '2027-09-30', cheapHours: ''),
+        TariffPeriod([
+          TariffRow(['all'], Band.mid, hours: [TariffHours(0, 360, Band.offPeak), TariffHours(915, 1155, Band.peak)]),
+        ], from: '2027-10-01', until: '2027-12-31', cheapHours: '00:00–06:00'),
+      ],
+  ),
+  TariffRule(RuleMeta('de_m3_herne', sourceName: 'Stadtwerke Herne, Preisblatt Strom 2027', sourceUrl: 'https://www.stadtwerke-herne.de/IV.Netze/Netze_2026/Weitere%20Services/Ver%C3%B6ffentlichungpflichten/Netzzugang%20Strom/SW-Herne_Netzentgelte-Strom-g%C3%BCltig-ab-01.01.2027.pdf', checked: '2026-12-25', reviewBy: '2027-12-01', hideAfter: '2028-06-01', validFrom: '2027-01-01', validUntil: '2027-12-31'),
+      id: 'de_m3_herne', name: 'Modul 3', label: 'Stadtwerke Herne',
+      where: [
+        TariffWhere('DE', towns: ['Herne'], auto: false),
+      ],
+      bands: [Band.offPeak, Band.mid, Band.peak],
+      cheapHours: '02:30–04:45',
+      listed: false,
+      gridFee: true,
+      periods: [
+        TariffPeriod([
+          TariffRow(['all'], Band.mid, hours: [TariffHours(150, 285, Band.offPeak), TariffHours(1050, 1200, Band.peak)]),
+        ]),
+      ],
+  ),
+  TariffRule(RuleMeta('de_m3_iserlohn', sourceName: 'Stadtwerke Iserlohn, Preisblatt Strom 2027', sourceUrl: 'https://www.stadtwerke-iserlohn.de/582364-stadtwerke-iserlohn-de-wAssets/docs/netz/stromnetz/netzentgelte-strom/finales-preisblatt-strom-nne-2027-2026_12_18.pdf', checked: '2026-12-25', reviewBy: '2027-12-01', hideAfter: '2028-06-01', validFrom: '2027-01-01', validUntil: '2027-12-31'),
+      id: 'de_m3_iserlohn', name: 'Modul 3', label: 'Stadtwerke Iserlohn',
+      where: [
+        TariffWhere('DE', towns: ['Iserlohn'], auto: false),
+      ],
+      bands: [Band.offPeak, Band.mid, Band.peak],
+      cheapHours: '00:00–01:00',
+      listed: false,
+      gridFee: true,
+      periods: [
+        TariffPeriod([
+          TariffRow(['all'], Band.mid, hours: [TariffHours(0, 60, Band.offPeak), TariffHours(960, 1080, Band.peak)]),
+        ]),
+      ],
+  ),
+  TariffRule(RuleMeta('de_m3_leinetal', sourceName: 'Überlandwerk Leinetal, Preisblatt Strom 2027', sourceUrl: 'https://www.uewl.de/fileadmin/user_upload/web1/pdf_uewl/NETZ/netzzugang/Netzentgelte/2026-12-14_NNE_Preisblatt_2027_entgueltig.pdf', checked: '2026-12-25', reviewBy: '2027-12-01', hideAfter: '2028-06-01', validFrom: '2027-01-01', validUntil: '2027-12-31'),
+      id: 'de_m3_leinetal', name: 'Modul 3', label: 'Überlandwerk Leinetal',
+      where: [
+        TariffWhere('DE', auto: false),
+      ],
+      bands: [Band.offPeak, Band.mid, Band.peak],
+      cheapHours: '01:30–05:15',
+      listed: false,
+      gridFee: true,
+      periods: [
+        TariffPeriod([
+          TariffRow(['all'], Band.mid, hours: [TariffHours(90, 315, Band.offPeak), TariffHours(990, 1155, Band.peak)]),
+        ], from: '2027-01-01', until: '2027-03-31', cheapHours: '01:30–05:15'),
+        TariffPeriod([
+          TariffRow(['all'], Band.mid),
+        ], from: '2027-04-01', until: '2027-09-30', cheapHours: ''),
+        TariffPeriod([
+          TariffRow(['all'], Band.mid, hours: [TariffHours(90, 315, Band.offPeak), TariffHours(990, 1155, Band.peak)]),
+        ], from: '2027-10-01', until: '2027-12-31', cheapHours: '01:30–05:15'),
+      ],
+  ),
+  TariffRule(RuleMeta('de_m3_hildesheim', sourceName: 'EVI Hildesheim, Preisblatt Strom 2027', sourceUrl: 'https://www.evi-netz.de/netz/Service/Netzinformationen/Stromnetz/20261216-endg.-Preisblatt-NNE-Strom-2027.pdf', checked: '2026-12-25', reviewBy: '2027-12-01', hideAfter: '2028-06-01', validFrom: '2027-01-01', validUntil: '2027-12-31'),
+      id: 'de_m3_hildesheim', name: 'Modul 3', label: 'EVI Hildesheim',
+      where: [
+        TariffWhere('DE', towns: ['Hildesheim'], auto: false),
+      ],
+      bands: [Band.offPeak, Band.mid, Band.peak],
+      cheapHours: '02:00–04:45',
+      listed: false,
+      gridFee: true,
+      periods: [
+        TariffPeriod([
+          TariffRow(['all'], Band.mid, hours: [TariffHours(120, 285, Band.offPeak), TariffHours(990, 1170, Band.peak)]),
+        ], from: '2027-01-01', until: '2027-03-31', cheapHours: '02:00–04:45'),
+        TariffPeriod([
+          TariffRow(['all'], Band.mid),
+        ], from: '2027-04-01', until: '2027-09-30', cheapHours: ''),
+        TariffPeriod([
+          TariffRow(['all'], Band.mid, hours: [TariffHours(120, 285, Band.offPeak), TariffHours(990, 1170, Band.peak)]),
+        ], from: '2027-10-01', until: '2027-12-31', cheapHours: '02:00–04:45'),
+      ],
+  ),
+  TariffRule(RuleMeta('de_m3_bayreuth', sourceName: 'Stadtwerke Bayreuth, Preisblatt Strom 2027', sourceUrl: 'https://www.stadtwerke-bayreuth.de/fileadmin/user_upload/netz/Netzentgelte___Preise/preisblaetter-fuer-die-netznutzung-2027-endgueltig.pdf', checked: '2026-12-25', reviewBy: '2027-12-01', hideAfter: '2028-06-01', validFrom: '2027-01-01', validUntil: '2027-12-31'),
+      id: 'de_m3_bayreuth', name: 'Modul 3', label: 'Stadtwerke Bayreuth',
+      where: [
+        TariffWhere('DE', towns: ['Bayreuth'], auto: false),
+      ],
+      bands: [Band.offPeak, Band.mid, Band.peak],
+      cheapHours: '00:00–06:00',
+      listed: false,
+      gridFee: true,
+      periods: [
+        TariffPeriod([
+          TariffRow(['all'], Band.mid, hours: [TariffHours(0, 360, Band.offPeak), TariffHours(1020, 1260, Band.peak)]),
+        ], from: '2027-01-01', until: '2027-03-31', cheapHours: '00:00–06:00'),
+        TariffPeriod([
+          TariffRow(['all'], Band.mid),
+        ], from: '2027-04-01', until: '2027-09-30', cheapHours: ''),
+        TariffPeriod([
+          TariffRow(['all'], Band.mid, hours: [TariffHours(0, 360, Band.offPeak), TariffHours(1020, 1260, Band.peak)]),
+        ], from: '2027-10-01', until: '2027-12-31', cheapHours: '00:00–06:00'),
+      ],
+  ),
+  TariffRule(RuleMeta('de_m3_selb', sourceName: 'ESM Selb-Marktredwitz, Preisblatt Strom 2027', sourceUrl: 'https://www.esm-selb.de/fileadmin/migrated/mobile/netz/strom/ESM_Preisblatt_Netznutzung_Strom_2027.pdf', checked: '2026-12-25', reviewBy: '2027-12-01', hideAfter: '2028-06-01', validFrom: '2027-01-01', validUntil: '2027-12-31'),
+      id: 'de_m3_selb', name: 'Modul 3', label: 'ESM Selb-Marktredwitz',
+      where: [
+        TariffWhere('DE', towns: ['Selb'], auto: false),
+      ],
+      bands: [Band.offPeak, Band.mid, Band.peak],
+      cheapHours: '00:00–05:00',
+      listed: false,
+      gridFee: true,
+      periods: [
+        TariffPeriod([
+          TariffRow(['all'], Band.mid, hours: [TariffHours(0, 300, Band.offPeak), TariffHours(990, 1200, Band.peak)]),
+        ], from: '2027-01-01', until: '2027-03-31', cheapHours: '00:00–05:00'),
+        TariffPeriod([
+          TariffRow(['all'], Band.mid),
+        ], from: '2027-04-01', until: '2027-09-30', cheapHours: ''),
+        TariffPeriod([
+          TariffRow(['all'], Band.mid, hours: [TariffHours(0, 300, Band.offPeak), TariffHours(990, 1200, Band.peak)]),
+        ], from: '2027-10-01', until: '2027-12-31', cheapHours: '00:00–05:00'),
+      ],
+  ),
+  TariffRule(RuleMeta('de_m3_norderstedt', sourceName: 'Stadtwerke Norderstedt, Preisblatt Strom 2027', sourceUrl: 'https://www.stadtwerke-norderstedt.de/fileadmin/user_upload/Dokumente/Energiewirtschaftsgesetz/Strom/Lieferantenrahmenvertrag_Strom/270101_Preisblatt_Strom.pdf', checked: '2026-12-25', reviewBy: '2027-12-01', hideAfter: '2028-06-01', validFrom: '2027-01-01', validUntil: '2027-12-31'),
+      id: 'de_m3_norderstedt', name: 'Modul 3', label: 'Stadtwerke Norderstedt',
+      where: [
+        TariffWhere('DE', towns: ['Norderstedt'], auto: false),
+      ],
+      bands: [Band.offPeak, Band.mid, Band.peak],
+      cheapHours: '00:00–06:00',
+      listed: false,
+      gridFee: true,
+      periods: [
+        TariffPeriod([
+          TariffRow(['all'], Band.mid, hours: [TariffHours(0, 360, Band.offPeak), TariffHours(1080, 1320, Band.peak)]),
+        ], from: '2027-01-01', until: '2027-03-31', cheapHours: '00:00–06:00'),
+        TariffPeriod([
+          TariffRow(['all'], Band.mid),
+        ], from: '2027-04-01', until: '2027-09-30', cheapHours: ''),
+        TariffPeriod([
+          TariffRow(['all'], Band.mid, hours: [TariffHours(0, 360, Band.offPeak), TariffHours(1080, 1320, Band.peak)]),
+        ], from: '2027-10-01', until: '2027-12-31', cheapHours: '00:00–06:00'),
+      ],
+  ),
+  TariffRule(RuleMeta('de_m3_worms', sourceName: 'EWR Netz, Preisblatt Strom 2027', sourceUrl: 'https://www.ewr-netz.de/fileadmin/data/downloads/Unternehmen/Veroeffentlichungspflichten/Netzkosten/Preisblaetter/Strom/2027/20261215_EWR_Netz_GmbH_Preisblatt_NE-Strom_27_endg%C3%BCltig.pdf', checked: '2026-12-25', reviewBy: '2027-12-01', hideAfter: '2028-06-01', validFrom: '2027-01-01', validUntil: '2027-12-31'),
+      id: 'de_m3_worms', name: 'Modul 3', label: 'EWR Netz (Worms)',
+      where: [
+        TariffWhere('DE', towns: ['Worms'], auto: false),
+      ],
+      bands: [Band.offPeak, Band.mid, Band.peak],
+      cheapHours: '23:45–06:30',
+      listed: false,
+      gridFee: true,
+      periods: [
+        TariffPeriod([
+          TariffRow(['all'], Band.mid, hours: [TariffHours(0, 390, Band.offPeak), TariffHours(675, 705, Band.peak), TariffHours(1050, 1155, Band.peak), TariffHours(1425, 1440, Band.offPeak)]),
+        ], from: '2027-01-01', until: '2027-03-31', cheapHours: '23:45–06:30'),
+        TariffPeriod([
+          TariffRow(['all'], Band.mid),
+        ], from: '2027-04-01', until: '2027-09-30', cheapHours: ''),
+        TariffPeriod([
+          TariffRow(['all'], Band.mid, hours: [TariffHours(0, 390, Band.offPeak), TariffHours(675, 705, Band.peak), TariffHours(1050, 1155, Band.peak), TariffHours(1425, 1440, Band.offPeak)]),
+        ], from: '2027-10-01', until: '2027-12-31', cheapHours: '23:45–06:30'),
+      ],
+  ),
+  TariffRule(RuleMeta('de_m3_speyer', sourceName: 'Stadtwerke Speyer, Preisblatt Strom 2027', sourceUrl: 'https://www.stadtwerke-speyer.de/de/Ueber-uns/Netze1/Stromnetz/Netzzugang-Entgelte/20261211-Preisblatt-StromNE-2027-final.pdf', checked: '2026-12-25', reviewBy: '2027-12-01', hideAfter: '2028-06-01', validFrom: '2027-01-01', validUntil: '2027-12-31'),
+      id: 'de_m3_speyer', name: 'Modul 3', label: 'Stadtwerke Speyer',
+      where: [
+        TariffWhere('DE', towns: ['Speyer'], auto: false),
+      ],
+      bands: [Band.offPeak, Band.mid, Band.peak],
+      cheapHours: '02:15–05:45',
+      listed: false,
+      gridFee: true,
+      periods: [
+        TariffPeriod([
+          TariffRow(['all'], Band.mid, hours: [TariffHours(135, 345, Band.offPeak), TariffHours(735, 840, Band.peak), TariffHours(990, 1155, Band.peak)]),
+        ], from: '2027-01-01', until: '2027-03-31', cheapHours: '02:15–05:45'),
+        TariffPeriod([
+          TariffRow(['all'], Band.mid),
+        ], from: '2027-04-01', until: '2027-09-30', cheapHours: ''),
+        TariffPeriod([
+          TariffRow(['all'], Band.mid, hours: [TariffHours(135, 345, Band.offPeak), TariffHours(735, 840, Band.peak), TariffHours(990, 1155, Band.peak)]),
+        ], from: '2027-10-01', until: '2027-12-31', cheapHours: '02:15–05:45'),
+      ],
+  ),
+  TariffRule(RuleMeta('de_m3_neustadt_wein', sourceName: 'Stadtwerke Neustadt, Preisblatt Strom 2027', sourceUrl: 'https://www.swneustadt.de/wp-content/uploads/2026/10/2026-10-15-Preisblatt-vorlNE27-SWN-STROM.pdf', checked: '2026-12-25', reviewBy: '2027-01-31', hideAfter: '2027-07-31', validFrom: '2027-01-01', validUntil: '2027-12-31'),
+      id: 'de_m3_neustadt_wein', name: 'Modul 3', label: 'Stadtwerke Neustadt (Weinstraße)',
+      where: [
+        TariffWhere('DE', towns: ['Neustadt an der Weinstraße'], auto: false),
+      ],
+      bands: [Band.offPeak, Band.mid, Band.peak],
+      cheapHours: '00:30–06:30',
+      listed: false,
+      gridFee: true,
+      periods: [
+        TariffPeriod([
+          TariffRow(['all'], Band.mid, hours: [TariffHours(30, 390, Band.offPeak), TariffHours(660, 840, Band.peak), TariffHours(1020, 1140, Band.peak)]),
+        ], from: '2027-01-01', until: '2027-03-31', cheapHours: '00:30–06:30'),
+        TariffPeriod([
+          TariffRow(['all'], Band.mid),
+        ], from: '2027-04-01', until: '2027-09-30', cheapHours: ''),
+        TariffPeriod([
+          TariffRow(['all'], Band.mid, hours: [TariffHours(30, 390, Band.offPeak), TariffHours(660, 840, Band.peak), TariffHours(1020, 1140, Band.peak)]),
+        ], from: '2027-10-01', until: '2027-12-31', cheapHours: '00:30–06:30'),
+      ],
+  ),
+  TariffRule(RuleMeta('de_m3_marburg', sourceName: 'Stadtwerke Marburg, Preisblatt Strom 2027', sourceUrl: 'https://www.stadtwerke-marburg.de/fileadmin/user_upload/Seiteninhalte/Strom/Netznutzungsentgelte/2027/NE_Strom_SLP_Kd._2027.pdf', checked: '2026-12-25', reviewBy: '2027-12-01', hideAfter: '2028-06-01', validFrom: '2027-01-01', validUntil: '2027-12-31'),
+      id: 'de_m3_marburg', name: 'Modul 3', label: 'Stadtwerke Marburg',
+      where: [
+        TariffWhere('DE', towns: ['Marburg an der Lahn'], auto: false),
+      ],
+      bands: [Band.offPeak, Band.mid, Band.peak],
+      cheapHours: '22:00–06:00',
+      listed: false,
+      gridFee: true,
+      periods: [
+        TariffPeriod([
+          TariffRow(['all'], Band.mid, hours: [TariffHours(0, 360, Band.offPeak), TariffHours(510, 810, Band.peak), TariffHours(1020, 1170, Band.peak), TariffHours(1320, 1440, Band.offPeak)]),
+        ]),
+      ],
+  ),
+  TariffRule(RuleMeta('de_m3_waldeck', sourceName: 'Energie Waldeck-Frankenberg, Preisblatt Strom 2027', sourceUrl: 'https://www.ewf.de/fileadmin/user_upload/netz/strom/20261013_EWF_STROM_01_Netznutzungsentgelte_2027_vorlaeufig.pdf', checked: '2026-12-25', reviewBy: '2027-01-31', hideAfter: '2027-07-31', validFrom: '2027-01-01', validUntil: '2027-12-31'),
+      id: 'de_m3_waldeck', name: 'Modul 3', label: 'Energie Waldeck-Frankenberg',
+      where: [
+        TariffWhere('DE', towns: ['Korbach'], auto: false),
+      ],
+      bands: [Band.offPeak, Band.mid, Band.peak],
+      cheapHours: '00:00–06:30',
+      listed: false,
+      gridFee: true,
+      periods: [
+        TariffPeriod([
+          TariffRow(['all'], Band.mid, hours: [TariffHours(0, 390, Band.offPeak), TariffHours(660, 900, Band.peak)]),
+        ]),
+      ],
+  ),
+  TariffRule(RuleMeta('de_m3_wetzlar', sourceName: 'enwag, Preisblatt Strom 2027', sourceUrl: 'https://www.enwag.de/de/Netze/Veroeffentlichungen-Auskuenfte/Stromnetzdaten1/Netzzugang-Entgelte1/NNE-Strom-enwag-2027-final.pdf', checked: '2026-12-25', reviewBy: '2027-12-01', hideAfter: '2028-06-01', validFrom: '2027-01-01', validUntil: '2027-12-31'),
+      id: 'de_m3_wetzlar', name: 'Modul 3', label: 'enwag (Wetzlar)',
+      where: [
+        TariffWhere('DE', towns: ['Wetzlar'], auto: false),
+      ],
+      bands: [Band.offPeak, Band.mid, Band.peak],
+      cheapHours: '21:45–05:30',
+      listed: false,
+      gridFee: true,
+      periods: [
+        TariffPeriod([
+          TariffRow(['all'], Band.mid, hours: [TariffHours(0, 330, Band.offPeak), TariffHours(465, 825, Band.peak), TariffHours(1305, 1440, Band.offPeak)]),
+        ]),
+      ],
+  ),
+  TariffRule(RuleMeta('de_m3_solingen', sourceName: 'SWS Netze Solingen, Preisblatt Strom 2027', sourceUrl: 'https://www.netze-solingen.de/fileadmin/SWS_Netze/Marktpartner/Veroeffentlichungspflichten_Strom/Netzengelte_Strom_Preisblaetter/2026_10_15_VORLAEUFIGE_Entgelte_fuer_Netznutzung_Strom_gueltig_ab_01-01-2027.pdf', checked: '2026-12-25', reviewBy: '2027-01-31', hideAfter: '2027-07-31', validFrom: '2027-01-01', validUntil: '2027-12-31'),
+      id: 'de_m3_solingen', name: 'Modul 3', label: 'SWS Netze Solingen',
+      where: [
+        TariffWhere('DE', towns: ['Solingen'], auto: false),
+      ],
+      bands: [Band.offPeak, Band.mid, Band.peak],
+      cheapHours: '02:15–04:45',
+      listed: false,
+      gridFee: true,
+      periods: [
+        TariffPeriod([
+          TariffRow(['all'], Band.mid, hours: [TariffHours(135, 285, Band.offPeak), TariffHours(915, 1185, Band.peak)]),
+        ], from: '2027-01-01', until: '2027-03-31', cheapHours: '02:15–04:45'),
+        TariffPeriod([
+          TariffRow(['all'], Band.mid),
+        ], from: '2027-04-01', until: '2027-09-30', cheapHours: ''),
+        TariffPeriod([
+          TariffRow(['all'], Band.mid, hours: [TariffHours(135, 285, Band.offPeak), TariffHours(915, 1185, Band.peak)]),
+        ], from: '2027-10-01', until: '2027-12-31', cheapHours: '02:15–04:45'),
+      ],
+  ),
+  TariffRule(RuleMeta('de_m3_velbert', sourceName: 'Stadtwerke Velbert, Preisblatt Strom 2027', sourceUrl: 'https://www.stadtwerke-velbert.de/fileadmin/documents/netze/strom/STW_Preisblatt-NetznutzungsentgelteStrom_2027.pdf', checked: '2026-12-25', reviewBy: '2027-12-01', hideAfter: '2028-06-01', validFrom: '2027-01-01', validUntil: '2027-12-31'),
+      id: 'de_m3_velbert', name: 'Modul 3', label: 'Stadtwerke Velbert',
+      where: [
+        TariffWhere('DE', towns: ['Velbert'], auto: false),
+      ],
+      bands: [Band.offPeak, Band.mid, Band.peak],
+      cheapHours: '00:00–06:00',
+      listed: false,
+      gridFee: true,
+      periods: [
+        TariffPeriod([
+          TariffRow(['all'], Band.mid, hours: [TariffHours(0, 360, Band.offPeak), TariffHours(1020, 1320, Band.peak)]),
+        ], from: '2027-01-01', until: '2027-03-31', cheapHours: '00:00–06:00'),
+        TariffPeriod([
+          TariffRow(['all'], Band.mid),
+        ], from: '2027-04-01', until: '2027-09-30', cheapHours: ''),
+        TariffPeriod([
+          TariffRow(['all'], Band.mid, hours: [TariffHours(0, 360, Band.offPeak), TariffHours(1020, 1320, Band.peak)]),
+        ], from: '2027-10-01', until: '2027-12-31', cheapHours: '00:00–06:00'),
+      ],
+  ),
+  TariffRule(RuleMeta('de_m3_langen', sourceName: 'Stadtwerke Langen, Preisblatt Strom 2027', sourceUrl: 'https://stadtwerke-langen.de/wp-content/uploads/2026/12/Preise-Netzentgelte-Strom-2027.pdf', checked: '2026-12-25', reviewBy: '2027-12-01', hideAfter: '2028-06-01', validFrom: '2027-01-01', validUntil: '2027-12-31'),
+      id: 'de_m3_langen', name: 'Modul 3', label: 'Stadtwerke Langen',
+      where: [
+        TariffWhere('DE', towns: ['Langen'], auto: false),
+      ],
+      bands: [Band.offPeak, Band.mid, Band.peak],
+      cheapHours: '10:00–14:00',
+      listed: false,
+      gridFee: true,
+      periods: [
+        TariffPeriod([
+          TariffRow(['all'], Band.mid, hours: [TariffHours(600, 840, Band.offPeak), TariffHours(1020, 1320, Band.peak)]),
+        ]),
+      ],
+  ),
+  TariffRule(RuleMeta('de_m3_erding', sourceName: 'Überlandwerk Erding, Preisblatt Strom 2027', sourceUrl: 'https://www.stadtwerke-erding.de/de/Kopfnavigation/Netze/stromnetz/endgueltig-UeE-Preisblatt-01.01.2027-Final.pdf', checked: '2026-12-25', reviewBy: '2027-12-01', hideAfter: '2028-06-01', validFrom: '2027-01-01', validUntil: '2027-12-31'),
+      id: 'de_m3_erding', name: 'Modul 3', label: 'Überlandwerk Erding',
+      where: [
+        TariffWhere('DE', towns: ['Erding'], auto: false),
+      ],
+      bands: [Band.offPeak, Band.mid, Band.peak],
+      cheapHours: '01:30–07:00',
+      listed: false,
+      gridFee: true,
+      periods: [
+        TariffPeriod([
+          TariffRow(['all'], Band.mid, hours: [TariffHours(90, 420, Band.offPeak), TariffHours(1080, 1200, Band.peak)]),
+        ]),
+      ],
+  ),
+  TariffRule(RuleMeta('de_m3_freising', sourceName: 'Stromnetz Erdinger und Freisinger Land, Preisblatt Strom 2027', sourceUrl: 'https://www.stadtwerke-erding.de/de/Kopfnavigation/Netze/Netz-Stromnetz-Erdinger-Freisinger-Land/endguelig-SEF-Preisblatt-01.01.2027-Final.pdf', checked: '2026-12-25', reviewBy: '2027-12-01', hideAfter: '2028-06-01', validFrom: '2027-01-01', validUntil: '2027-12-31'),
+      id: 'de_m3_freising', name: 'Modul 3', label: 'Stromnetz Erdinger und Freisinger Land',
+      where: [
+        TariffWhere('DE', towns: ['Freising'], auto: false),
+      ],
+      bands: [Band.offPeak, Band.mid, Band.peak],
+      cheapHours: '01:30–07:00',
+      listed: false,
+      gridFee: true,
+      periods: [
+        TariffPeriod([
+          TariffRow(['all'], Band.mid, hours: [TariffHours(90, 420, Band.offPeak), TariffHours(1080, 1200, Band.peak)]),
+        ]),
+      ],
+  ),
+  TariffRule(RuleMeta('de_m3_pforzheim', sourceName: 'Stadtwerke Pforzheim, Preisblatt Strom 2027', sourceUrl: 'https://www.stadtwerke-pforzheim.de/fileadmin/user_upload/Downloads/Netze/Netznutzung_Strom/SWP_vorlaeufiges_Preisblatt_2027_Strom.pdf', checked: '2026-12-25', reviewBy: '2027-01-31', hideAfter: '2027-07-31', validFrom: '2027-01-01', validUntil: '2027-12-31'),
+      id: 'de_m3_pforzheim', name: 'Modul 3', label: 'Stadtwerke Pforzheim',
+      where: [
+        TariffWhere('DE', towns: ['Pforzheim'], auto: false),
+      ],
+      bands: [Band.offPeak, Band.mid, Band.peak],
+      cheapHours: '02:00–06:00',
+      listed: false,
+      gridFee: true,
+      periods: [
+        TariffPeriod([
+          TariffRow(['all'], Band.mid, hours: [TariffHours(120, 360, Band.offPeak), TariffHours(570, 765, Band.peak), TariffHours(1035, 1170, Band.peak)]),
+        ]),
+      ],
+  ),
+  TariffRule(RuleMeta('de_m3_schwerin', sourceName: 'Netzgesellschaft Schwerin, Preisblatt Strom 2027', sourceUrl: 'https://www.ngs-schwerin.de/media/pages/fuer-partner/netzentgelte/380f6ba875-1797597970/2026_12_31_ngs_preisblatt_nn_strom_2027.pdf', checked: '2026-12-25', reviewBy: '2027-12-01', hideAfter: '2028-06-01', validFrom: '2027-01-01', validUntil: '2027-12-31'),
+      id: 'de_m3_schwerin', name: 'Modul 3', label: 'Netzgesellschaft Schwerin',
+      where: [
+        TariffWhere('DE', towns: ['Schwerin'], auto: false),
+      ],
+      bands: [Band.offPeak, Band.mid, Band.peak],
+      cheapHours: '22:15–05:30',
+      listed: false,
+      gridFee: true,
+      periods: [
+        TariffPeriod([
+          TariffRow(['all'], Band.mid, hours: [TariffHours(0, 330, Band.offPeak), TariffHours(495, 825, Band.peak), TariffHours(945, 1260, Band.peak), TariffHours(1335, 1440, Band.offPeak)]),
+        ], from: '2027-01-01', until: '2027-03-31', cheapHours: '22:15–05:30'),
+        TariffPeriod([
+          TariffRow(['all'], Band.mid),
+        ], from: '2027-04-01', until: '2027-09-30', cheapHours: ''),
+        TariffPeriod([
+          TariffRow(['all'], Band.mid, hours: [TariffHours(0, 330, Band.offPeak), TariffHours(495, 825, Band.peak), TariffHours(945, 1260, Band.peak), TariffHours(1335, 1440, Band.offPeak)]),
+        ], from: '2027-10-01', until: '2027-12-31', cheapHours: '22:15–05:30'),
+      ],
+  ),
+  TariffRule(RuleMeta('de_m3_frankfurt', sourceName: 'NRM Netzdienste Rhein-Main, Preisblatt Strom 2027', sourceUrl: 'https://www.nrm-netzdienste.de/resource/blob/175058/4b5f94b52af797f6aa0c8197e9116258/20261211-pb-1-strom-ab-01-01-2027-nrm-1--data.xlsx', checked: '2026-12-25', reviewBy: '2027-12-01', hideAfter: '2028-06-01', validFrom: '2027-01-01', validUntil: '2027-12-31'),
+      id: 'de_m3_frankfurt', name: 'Modul 3', label: 'NRM Netzdienste Rhein-Main (Frankfurt)',
+      where: [
+        TariffWhere('DE', towns: ['Frankfurt am Main'], auto: false),
+      ],
+      bands: [Band.offPeak, Band.mid, Band.peak],
+      cheapHours: '01:15–06:15',
+      listed: false,
+      gridFee: true,
+      periods: [
+        TariffPeriod([
+          TariffRow(['all'], Band.mid, hours: [TariffHours(75, 375, Band.offPeak), TariffHours(1035, 1200, Band.peak)]),
+        ], from: '2027-01-01', until: '2027-03-31', cheapHours: '01:15–06:15'),
+        TariffPeriod([
+          TariffRow(['all'], Band.mid),
+        ], from: '2027-04-01', until: '2027-09-30', cheapHours: ''),
+        TariffPeriod([
+          TariffRow(['all'], Band.mid, hours: [TariffHours(75, 375, Band.offPeak), TariffHours(1035, 1200, Band.peak)]),
+        ], from: '2027-10-01', until: '2027-12-31', cheapHours: '01:15–06:15'),
+      ],
+  ),
+  TariffRule(RuleMeta('de_m3_osnabrueck', sourceName: 'SWO Netz, Preisblatt Strom 2027', sourceUrl: 'https://www.swo-netz.de/ueber-uns/veroeffentlichungspflichten', checked: '2026-12-25', reviewBy: '2027-12-01', hideAfter: '2028-06-01', validFrom: '2027-01-01', validUntil: '2027-12-31'),
+      id: 'de_m3_osnabrueck', name: 'Modul 3', label: 'SWO Netz (Osnabrück)',
+      where: [
+        TariffWhere('DE', towns: ['Osnabrück'], auto: false),
+      ],
+      bands: [Band.offPeak, Band.mid, Band.peak],
+      cheapHours: '23:00–06:45',
+      listed: false,
+      gridFee: true,
+      periods: [
+        TariffPeriod([
+          TariffRow(['all'], Band.mid, hours: [TariffHours(0, 405, Band.offPeak), TariffHours(510, 915, Band.peak), TariffHours(1035, 1275, Band.peak), TariffHours(1380, 1440, Band.offPeak)]),
+        ], from: '2027-01-01', until: '2027-03-31', cheapHours: '23:00–06:45'),
+        TariffPeriod([
+          TariffRow(['all'], Band.mid),
+        ], from: '2027-04-01', until: '2027-09-30', cheapHours: ''),
+        TariffPeriod([
+          TariffRow(['all'], Band.mid, hours: [TariffHours(0, 405, Band.offPeak), TariffHours(510, 915, Band.peak), TariffHours(1035, 1275, Band.peak), TariffHours(1380, 1440, Band.offPeak)]),
+        ], from: '2027-10-01', until: '2027-12-31', cheapHours: '23:00–06:45'),
+      ],
+  ),
+  TariffRule(RuleMeta('de_m3_donetz', sourceName: 'DONETZ, Preisblatt Strom 2027', sourceUrl: 'https://do-netz.de/fileadmin/user_upload/Dokumente/PDF/Netzentgelte/Strom/2027/Endgueltige_Preisblaetter/DONETZ_Preisblatt_1_NNE_Strom_2027.pdf', checked: '2026-12-25', reviewBy: '2027-12-01', hideAfter: '2028-06-01', validFrom: '2027-01-01', validUntil: '2027-12-31'),
+      id: 'de_m3_donetz', name: 'Modul 3', label: 'DONETZ (Dortmund)',
+      where: [
+        TariffWhere('DE', towns: ['Dortmund'], auto: false),
+      ],
+      bands: [Band.offPeak, Band.mid, Band.peak],
+      cheapHours: '23:30–05:30',
+      listed: false,
+      gridFee: true,
+      periods: [
+        TariffPeriod([
+          TariffRow(['all'], Band.mid, hours: [TariffHours(0, 330, Band.offPeak), TariffHours(900, 1200, Band.peak), TariffHours(1410, 1440, Band.offPeak)]),
+        ]),
+      ],
+  ),
+  TariffRule(RuleMeta('de_m3_enervie', sourceName: 'ENERVIE Vernetzt, Preisblatt Strom 2027', sourceUrl: 'https://www.enervie-vernetzt.de/Portaldata/1/Resources/_02_downloads/strom/netzentgelte_/Preisblatt_Strom_2027_der_ENERVIE_Vernetzt_GmbH.pdf', checked: '2026-12-25', reviewBy: '2027-12-01', hideAfter: '2028-06-01', validFrom: '2027-01-01', validUntil: '2027-12-31'),
+      id: 'de_m3_enervie', name: 'Modul 3', label: 'ENERVIE Vernetzt (Hagen, Lüdenscheid)',
+      where: [
+        TariffWhere('DE', towns: ['Lüdenscheid'], auto: false),
+      ],
+      bands: [Band.offPeak, Band.mid, Band.peak],
+      cheapHours: '00:00–04:00',
+      listed: false,
+      gridFee: true,
+      periods: [
+        TariffPeriod([
+          TariffRow(['all'], Band.mid, hours: [TariffHours(0, 240, Band.offPeak), TariffHours(1080, 1260, Band.peak)]),
+        ]),
+      ],
+  ),
+  TariffRule(RuleMeta('de_m3_lsw', sourceName: 'LSW Netz, Preisblatt Strom 2027', sourceUrl: 'https://www.lsw-netz.de/fileadmin/user_upload/lsw-netz/strom/netznutzung/Preisblatt_f%C3%BCr_Netznutzung_Strom_01.01.-31.12.2027_endg_20261218.pdf', checked: '2026-12-25', reviewBy: '2027-12-01', hideAfter: '2028-06-01', validFrom: '2027-01-01', validUntil: '2027-12-31'),
+      id: 'de_m3_lsw', name: 'Modul 3', label: 'LSW Netz (Wolfsburg)',
+      where: [
+        TariffWhere('DE', towns: ['Wolfsburg'], auto: false),
+      ],
+      bands: [Band.offPeak, Band.mid, Band.peak],
+      cheapHours: '23:00–05:00',
+      listed: false,
+      gridFee: true,
+      periods: [
+        TariffPeriod([
+          TariffRow(['all'], Band.mid, hours: [TariffHours(0, 300, Band.offPeak), TariffHours(1020, 1260, Band.peak), TariffHours(1380, 1440, Band.offPeak)]),
+        ], from: '2027-01-01', until: '2027-03-31', cheapHours: '23:00–05:00'),
+        TariffPeriod([
+          TariffRow(['all'], Band.mid),
+        ], from: '2027-04-01', until: '2027-09-30', cheapHours: ''),
+        TariffPeriod([
+          TariffRow(['all'], Band.mid, hours: [TariffHours(0, 300, Band.offPeak), TariffHours(1020, 1260, Band.peak), TariffHours(1380, 1440, Band.offPeak)]),
+        ], from: '2027-10-01', until: '2027-12-31', cheapHours: '23:00–05:00'),
+      ],
+  ),
+  TariffRule(RuleMeta('de_m3_mannheim', sourceName: 'MVV Netze, Preisblatt Strom 2027', sourceUrl: 'https://www.mvv-netze.de/fileadmin/user_upload_mvv-netze/Dokumente/energie_beziehen/netzentgelte/strom/20261215_MVV_Netze_finale_Preisblaetter_Strom_2027_Ma_ohneUmlagen.pdf', checked: '2026-12-25', reviewBy: '2027-12-01', hideAfter: '2028-06-01', validFrom: '2027-01-01', validUntil: '2027-12-31'),
+      id: 'de_m3_mannheim', name: 'Modul 3', label: 'MVV Netze (Mannheim)',
+      where: [
+        TariffWhere('DE', towns: ['Mannheim'], auto: false),
+      ],
+      bands: [Band.offPeak, Band.mid, Band.peak],
+      cheapHours: '00:00–06:00',
+      listed: false,
+      gridFee: true,
+      periods: [
+        TariffPeriod([
+          TariffRow(['all'], Band.mid, hours: [TariffHours(0, 360, Band.offPeak), TariffHours(960, 1200, Band.peak)]),
+        ], from: '2027-01-01', until: '2027-03-31', cheapHours: '00:00–06:00'),
+        TariffPeriod([
+          TariffRow(['all'], Band.mid),
+        ], from: '2027-04-01', until: '2027-09-30', cheapHours: ''),
+        TariffPeriod([
+          TariffRow(['all'], Band.mid, hours: [TariffHours(0, 360, Band.offPeak), TariffHours(960, 1200, Band.peak)]),
+        ], from: '2027-10-01', until: '2027-12-31', cheapHours: '00:00–06:00'),
+      ],
+  ),
+  TariffRule(RuleMeta('de_m3_krefeld', sourceName: 'NGN Netzgesellschaft Niederrhein, Preisblatt Strom 2027', sourceUrl: 'https://cdn.swk.de/assets/download/Preisblatt%20Netzentgelte_Strom_2027_gueltig_ab_01.01.2027.pdf', checked: '2026-12-25', reviewBy: '2027-12-01', hideAfter: '2028-06-01', validFrom: '2027-01-01', validUntil: '2027-12-31'),
+      id: 'de_m3_krefeld', name: 'Modul 3', label: 'NGN Netzgesellschaft Niederrhein (Krefeld)',
+      where: [
+        TariffWhere('DE', towns: ['Krefeld'], auto: false),
+      ],
+      bands: [Band.offPeak, Band.mid, Band.peak],
+      cheapHours: '00:00–05:00',
+      listed: false,
+      gridFee: true,
+      periods: [
+        TariffPeriod([
+          TariffRow(['all'], Band.mid, hours: [TariffHours(0, 300, Band.offPeak), TariffHours(960, 1260, Band.peak)]),
+        ]),
+      ],
+  ),
+  TariffRule(RuleMeta('de_m3_saarbruecken', sourceName: 'Stadtwerke Saarbrücken Netz, Preisblatt Strom 2027', sourceUrl: 'https://www.saarbruecker-stadtwerke.de/media/download-6b227a892ed05', checked: '2026-12-25', reviewBy: '2027-12-01', hideAfter: '2028-06-01', validFrom: '2027-01-01', validUntil: '2027-12-31'),
+      id: 'de_m3_saarbruecken', name: 'Modul 3', label: 'Stadtwerke Saarbrücken Netz',
+      where: [
+        TariffWhere('DE', towns: ['Saarbrücken'], auto: false),
+      ],
+      bands: [Band.offPeak, Band.mid, Band.peak],
+      cheapHours: '00:00–06:00',
+      listed: false,
+      gridFee: true,
+      periods: [
+        TariffPeriod([
+          TariffRow(['all'], Band.mid, hours: [TariffHours(0, 360, Band.offPeak), TariffHours(1020, 1140, Band.peak)]),
+        ], from: '2027-01-01', until: '2027-03-31', cheapHours: '00:00–06:00'),
+        TariffPeriod([
+          TariffRow(['all'], Band.mid),
+        ], from: '2027-04-01', until: '2027-09-30', cheapHours: ''),
+        TariffPeriod([
+          TariffRow(['all'], Band.mid, hours: [TariffHours(0, 360, Band.offPeak), TariffHours(1020, 1140, Band.peak)]),
+        ], from: '2027-10-01', until: '2027-12-31', cheapHours: '00:00–06:00'),
+      ],
+  ),
+  TariffRule(RuleMeta('de_m3_energis', sourceName: 'energis-Netzgesellschaft, Preisblatt Strom 2027', sourceUrl: 'https://www.energis-netzgesellschaft.de/fileadmin/dokumente/energie_beziehen/Preise/S_eNetz_Preisblatt_NNE_2027.pdf', checked: '2026-12-25', reviewBy: '2027-12-01', hideAfter: '2028-06-01', validFrom: '2027-01-01', validUntil: '2027-12-31'),
+      id: 'de_m3_energis', name: 'Modul 3', label: 'energis-Netzgesellschaft',
+      where: [
+        TariffWhere('DE', auto: false),
+      ],
+      bands: [Band.offPeak, Band.mid, Band.peak],
+      cheapHours: '00:00–06:00',
+      listed: false,
+      gridFee: true,
+      periods: [
+        TariffPeriod([
+          TariffRow(['all'], Band.mid, hours: [TariffHours(0, 360, Band.offPeak), TariffHours(960, 1260, Band.peak)]),
+        ], from: '2027-01-01', until: '2027-03-31', cheapHours: '00:00–06:00'),
+        TariffPeriod([
+          TariffRow(['all'], Band.mid),
+        ], from: '2027-04-01', until: '2027-09-30', cheapHours: ''),
+        TariffPeriod([
+          TariffRow(['all'], Band.mid, hours: [TariffHours(0, 360, Band.offPeak), TariffHours(960, 1260, Band.peak)]),
+        ], from: '2027-10-01', until: '2027-12-31', cheapHours: '00:00–06:00'),
+      ],
+  ),
+  TariffRule(RuleMeta('de_m3_odr', sourceName: 'Netze ODR, Preisblatt Strom 2027', sourceUrl: 'https://www.netze-odr.de/fileadmin/Netze-ODR/Dokumente/Unternehmen/Veroeffentlichungen/Netzentgelte/Netzentgelte_Strom_2027.pdf', checked: '2026-12-25', reviewBy: '2027-12-01', hideAfter: '2028-06-01', validFrom: '2027-01-01', validUntil: '2027-12-31'),
+      id: 'de_m3_odr', name: 'Modul 3', label: 'Netze ODR (Ellwangen)',
+      where: [
+        TariffWhere('DE', towns: ['Ellwangen'], auto: false),
+      ],
+      bands: [Band.offPeak, Band.mid, Band.peak],
+      cheapHours: '10:00–17:00',
+      listed: false,
+      gridFee: true,
+      periods: [
+        TariffPeriod([
+          TariffRow(['all'], Band.mid),
+        ], from: '2027-01-01', until: '2027-03-31', cheapHours: ''),
+        TariffPeriod([
+          TariffRow(['all'], Band.mid, hours: [TariffHours(0, 360, Band.peak), TariffHours(600, 1020, Band.offPeak), TariffHours(1320, 1440, Band.peak)]),
+        ], from: '2027-04-01', until: '2027-09-30', cheapHours: '10:00–17:00'),
+        TariffPeriod([
+          TariffRow(['all'], Band.mid),
+        ], from: '2027-10-01', until: '2027-12-31', cheapHours: ''),
+      ],
+  ),
+  TariffRule(RuleMeta('de_m3_svo', sourceName: 'SVO Netz, Preisblatt Strom 2027', sourceUrl: 'https://www.svo-netz.de/downloads/cun/_pdf/finale-pb-svo-netz-nne-strom-zum-01.01.2027-stand-11.12.2026.pdf', checked: '2026-12-25', reviewBy: '2027-12-01', hideAfter: '2028-06-01', validFrom: '2027-01-01', validUntil: '2027-12-31'),
+      id: 'de_m3_svo', name: 'Modul 3', label: 'SVO Netz (Celle, Uelzen)',
+      where: [
+        TariffWhere('DE', towns: ['Celle', 'Uelzen'], auto: false),
+      ],
+      bands: [Band.offPeak, Band.mid, Band.peak],
+      cheapHours: '23:00–05:00',
+      listed: false,
+      gridFee: true,
+      periods: [
+        TariffPeriod([
+          TariffRow(['all'], Band.mid, hours: [TariffHours(0, 300, Band.offPeak), TariffHours(960, 1260, Band.peak), TariffHours(1380, 1440, Band.offPeak)]),
+        ], from: '2027-01-01', until: '2027-03-31', cheapHours: '23:00–05:00'),
+        TariffPeriod([
+          TariffRow(['all'], Band.mid),
+        ], from: '2027-04-01', until: '2027-09-30', cheapHours: ''),
+        TariffPeriod([
+          TariffRow(['all'], Band.mid, hours: [TariffHours(0, 300, Band.offPeak), TariffHours(960, 1260, Band.peak), TariffHours(1380, 1440, Band.offPeak)]),
+        ], from: '2027-10-01', until: '2027-12-31', cheapHours: '23:00–05:00'),
+      ],
+  ),
+  TariffRule(RuleMeta('de_m3_thuega', sourceName: 'Thüga Energienetze, Preisblatt Strom 2027', sourceUrl: 'https://www.thuega-netze.de/wp-content/uploads/ThuegaNETZE_Lieferanten_Strom_Netzentgelte_01.01.2027-bis-31.12.2027.pdf', checked: '2026-12-25', reviewBy: '2027-12-01', hideAfter: '2028-06-01', validFrom: '2027-01-01', validUntil: '2027-12-31'),
+      id: 'de_m3_thuega', name: 'Modul 3', label: 'Thüga Energienetze',
+      where: [
+        TariffWhere('DE', auto: false),
+      ],
+      bands: [Band.offPeak, Band.mid, Band.peak],
+      cheapHours: '00:00–06:30',
+      listed: false,
+      gridFee: true,
+      periods: [
+        TariffPeriod([
+          TariffRow(['all'], Band.mid, hours: [TariffHours(0, 390, Band.offPeak), TariffHours(615, 825, Band.peak), TariffHours(1035, 1155, Band.peak)]),
+        ], from: '2027-01-01', until: '2027-03-31', cheapHours: '00:00–06:30'),
+        TariffPeriod([
+          TariffRow(['all'], Band.mid),
+        ], from: '2027-04-01', until: '2027-09-30', cheapHours: ''),
+        TariffPeriod([
+          TariffRow(['all'], Band.mid, hours: [TariffHours(0, 390, Band.offPeak), TariffHours(615, 825, Band.peak), TariffHours(1035, 1155, Band.peak)]),
+        ], from: '2027-10-01', until: '2027-12-31', cheapHours: '00:00–06:30'),
+      ],
+  ),
+  TariffRule(RuleMeta('de_m3_flensburg', sourceName: 'Stadtwerke Flensburg, Preisblatt Strom 2027', sourceUrl: 'https://www.stadtwerke-flensburg.de/fileadmin/user_upload/PDFs/1.2_Service/1.2.7_Downloads/Netze/netzentgelte-strom-2027__1_.pdf', checked: '2026-12-25', reviewBy: '2027-12-01', hideAfter: '2028-06-01', validFrom: '2027-01-01', validUntil: '2027-12-31'),
+      id: 'de_m3_flensburg', name: 'Modul 3', label: 'Stadtwerke Flensburg',
+      where: [
+        TariffWhere('DE', towns: ['Flensburg'], auto: false),
+      ],
+      bands: [Band.offPeak, Band.mid, Band.peak],
+      cheapHours: '11:00–16:00',
+      listed: false,
+      gridFee: true,
+      periods: [
+        TariffPeriod([
+          TariffRow(['all'], Band.mid),
+        ], from: '2027-01-01', until: '2027-03-31', cheapHours: ''),
+        TariffPeriod([
+          TariffRow(['all'], Band.mid, hours: [TariffHours(360, 540, Band.peak), TariffHours(660, 960, Band.offPeak), TariffHours(1080, 1320, Band.peak)]),
+        ], from: '2027-04-01', until: '2027-09-30', cheapHours: '11:00–16:00'),
+        TariffPeriod([
+          TariffRow(['all'], Band.mid),
+        ], from: '2027-10-01', until: '2027-12-31', cheapHours: ''),
+      ],
+  ),
+  TariffRule(RuleMeta('de_m3_kaiserslautern', sourceName: 'SWK Stadtwerke Kaiserslautern, Preisblatt Strom 2027', sourceUrl: 'https://www.swk-kl.de/_Resources/Persistent/5/2/9/a/529ad5919a079adbb13b8e1cfd0b2dbd1f8b6e93/Preisblatt%20NNE%202027%20SWK%2020261412.pdf', checked: '2026-12-25', reviewBy: '2027-12-01', hideAfter: '2028-06-01', validFrom: '2027-01-01', validUntil: '2027-12-31'),
+      id: 'de_m3_kaiserslautern', name: 'Modul 3', label: 'SWK Stadtwerke Kaiserslautern',
+      where: [
+        TariffWhere('DE', towns: ['Kaiserslautern'], auto: false),
+      ],
+      bands: [Band.offPeak, Band.mid, Band.peak],
+      cheapHours: '23:30–06:15',
+      listed: false,
+      gridFee: true,
+      periods: [
+        TariffPeriod([
+          TariffRow(['all'], Band.mid, hours: [TariffHours(0, 375, Band.offPeak), TariffHours(420, 1275, Band.peak), TariffHours(1410, 1440, Band.offPeak)]),
+        ], from: '2027-01-01', until: '2027-03-31', cheapHours: '23:30–06:15'),
+        TariffPeriod([
+          TariffRow(['all'], Band.mid),
+        ], from: '2027-04-01', until: '2027-09-30', cheapHours: ''),
+        TariffPeriod([
+          TariffRow(['all'], Band.mid, hours: [TariffHours(0, 375, Band.offPeak), TariffHours(420, 1275, Band.peak), TariffHours(1410, 1440, Band.offPeak)]),
+        ], from: '2027-10-01', until: '2027-12-31', cheapHours: '23:30–06:15'),
+      ],
+  ),
+  TariffRule(RuleMeta('de_m3_aschaffenburg', sourceName: 'Aschaffenburger Versorgungs-GmbH, Preisblatt Strom 2027', sourceUrl: 'https://www.netze-stwab.de/Stromnetz/Netzzugang-Entgelte/Vorlaeufiges-Preisblatt-ohne-Leistungsmessung-2027.pdf', checked: '2026-12-25', reviewBy: '2027-01-31', hideAfter: '2027-07-31', validFrom: '2027-01-01', validUntil: '2027-12-31'),
+      id: 'de_m3_aschaffenburg', name: 'Modul 3', label: 'Aschaffenburger Versorgungs-GmbH',
+      where: [
+        TariffWhere('DE', towns: ['Aschaffenburg'], auto: false),
+      ],
+      bands: [Band.offPeak, Band.mid, Band.peak],
+      cheapHours: '00:00–06:15',
+      listed: false,
+      gridFee: true,
+      periods: [
+        TariffPeriod([
+          TariffRow(['all'], Band.mid, hours: [TariffHours(0, 375, Band.offPeak), TariffHours(1020, 1140, Band.peak)]),
+        ]),
+      ],
+  ),
+  TariffRule(RuleMeta('de_m3_schweinfurt', sourceName: 'Stadtwerke Schweinfurt, Preisblatt Strom 2027', sourceUrl: 'https://www.stadtwerke-sw.de/_Resources/Persistent/3/a/5/8/3a582aa22169ea834c02661ea928cc377154ff5a/Preisblatt%20Netzentgelte%20Strom%202027.pdf', checked: '2026-12-25', reviewBy: '2027-12-01', hideAfter: '2028-06-01', validFrom: '2027-01-01', validUntil: '2027-12-31'),
+      id: 'de_m3_schweinfurt', name: 'Modul 3', label: 'Stadtwerke Schweinfurt',
+      where: [
+        TariffWhere('DE', towns: ['Schweinfurt'], auto: false),
+      ],
+      bands: [Band.offPeak, Band.mid, Band.peak],
+      cheapHours: '00:00–03:00',
+      listed: false,
+      gridFee: true,
+      periods: [
+        TariffPeriod([
+          TariffRow(['all'], Band.mid, hours: [TariffHours(0, 180, Band.offPeak), TariffHours(690, 750, Band.peak), TariffHours(1020, 1080, Band.peak)]),
+        ], from: '2027-01-01', until: '2027-03-31', cheapHours: '00:00–03:00'),
+        TariffPeriod([
+          TariffRow(['all'], Band.mid),
+        ], from: '2027-04-01', until: '2027-09-30', cheapHours: ''),
+        TariffPeriod([
+          TariffRow(['all'], Band.mid, hours: [TariffHours(0, 180, Band.offPeak), TariffHours(690, 750, Band.peak), TariffHours(1020, 1080, Band.peak)]),
+        ], from: '2027-10-01', until: '2027-12-31', cheapHours: '00:00–03:00'),
+      ],
+  ),
+  TariffRule(RuleMeta('de_m3_bamberg', sourceName: 'Stadtwerke Bamberg, Preisblatt Strom 2027', sourceUrl: 'https://www.stadtwerke-bamberg.de/fileadmin/user_upload/Dokumente/Netze/Stromnetz/Preisblaetter/Preisblatt_Stromnetz_ab_2027.pdf', checked: '2026-12-25', reviewBy: '2027-12-01', hideAfter: '2028-06-01', validFrom: '2027-01-01', validUntil: '2027-12-31'),
+      id: 'de_m3_bamberg', name: 'Modul 3', label: 'Stadtwerke Bamberg',
+      where: [
+        TariffWhere('DE', towns: ['Bamberg'], auto: false),
+      ],
+      bands: [Band.offPeak, Band.mid, Band.peak],
+      cheapHours: '02:00–03:00',
+      listed: false,
+      gridFee: true,
+      periods: [
+        TariffPeriod([
+          TariffRow(['all'], Band.mid, hours: [TariffHours(120, 180, Band.offPeak), TariffHours(1020, 1140, Band.peak)]),
+        ], from: '2027-01-01', until: '2027-03-31', cheapHours: '02:00–03:00'),
+        TariffPeriod([
+          TariffRow(['all'], Band.mid),
+        ], from: '2027-04-01', until: '2027-09-30', cheapHours: ''),
+        TariffPeriod([
+          TariffRow(['all'], Band.mid, hours: [TariffHours(120, 180, Band.offPeak), TariffHours(1020, 1140, Band.peak)]),
+        ], from: '2027-10-01', until: '2027-12-31', cheapHours: '02:00–03:00'),
+      ],
+  ),
+  TariffRule(RuleMeta('de_m3_dueren', sourceName: 'Leitungspartner, Preisblatt Strom 2027', sourceUrl: 'https://www.leitungspartner.de/download/preisblatt-vorlaeufig-strom/', checked: '2026-12-25', reviewBy: '2027-01-31', hideAfter: '2027-07-31', validFrom: '2027-01-01', validUntil: '2027-12-31'),
+      id: 'de_m3_dueren', name: 'Modul 3', label: 'Leitungspartner (Düren)',
+      where: [
+        TariffWhere('DE', towns: ['Düren'], auto: false),
+      ],
+      bands: [Band.offPeak, Band.mid, Band.peak],
+      cheapHours: '00:00–06:30',
+      listed: false,
+      gridFee: true,
+      periods: [
+        TariffPeriod([
+          TariffRow(['all'], Band.mid, hours: [TariffHours(0, 390, Band.offPeak), TariffHours(840, 1170, Band.peak)]),
+        ]),
+      ],
+  ),
+  TariffRule(RuleMeta('de_m3_ludwigsburg', sourceName: 'Stadtwerke Ludwigsburg-Kornwestheim, Preisblatt Strom 2027', sourceUrl: 'https://www.swlb.de/de/Netze1/Veroeffentlichungspflichten/Netze/Stromnetz/Netzzugang-Entgelte/98-Anlage-Preisblatt-Strom-2027.pdf', checked: '2026-12-25', reviewBy: '2027-12-01', hideAfter: '2028-06-01', validFrom: '2027-01-01', validUntil: '2027-12-31'),
+      id: 'de_m3_ludwigsburg', name: 'Modul 3', label: 'Stadtwerke Ludwigsburg-Kornwestheim',
+      where: [
+        TariffWhere('DE', towns: ['Ludwigsburg'], auto: false),
+      ],
+      bands: [Band.offPeak, Band.mid, Band.peak],
+      cheapHours: '22:00–06:00',
+      listed: false,
+      gridFee: true,
+      periods: [
+        TariffPeriod([
+          TariffRow(['all'], Band.mid, hours: [TariffHours(0, 360, Band.offPeak), TariffHours(960, 1320, Band.peak), TariffHours(1320, 1440, Band.offPeak)]),
+        ], from: '2027-01-01', until: '2027-03-31', cheapHours: '22:00–06:00'),
+        TariffPeriod([
+          TariffRow(['all'], Band.mid),
+        ], from: '2027-04-01', until: '2027-09-30', cheapHours: ''),
+        TariffPeriod([
+          TariffRow(['all'], Band.mid, hours: [TariffHours(0, 360, Band.offPeak), TariffHours(960, 1320, Band.peak), TariffHours(1320, 1440, Band.offPeak)]),
+        ], from: '2027-10-01', until: '2027-12-31', cheapHours: '22:00–06:00'),
+      ],
+  ),
+  TariffRule(RuleMeta('de_m3_zwickau', sourceName: 'Zwickauer Energieversorgung, Preisblatt Strom 2027', sourceUrl: 'https://www.zev-energie.de/download.php?download=Preisblatt_SLP_Strom_27.pdf', checked: '2026-12-25', reviewBy: '2027-12-01', hideAfter: '2028-06-01', validFrom: '2027-01-01', validUntil: '2027-12-31'),
+      id: 'de_m3_zwickau', name: 'Modul 3', label: 'Zwickauer Energieversorgung',
+      where: [
+        TariffWhere('DE', towns: ['Zwickau'], auto: false),
+      ],
+      bands: [Band.offPeak, Band.mid, Band.peak],
+      cheapHours: '01:00–04:00',
+      listed: false,
+      gridFee: true,
+      periods: [
+        TariffPeriod([
+          TariffRow(['all'], Band.mid, hours: [TariffHours(60, 240, Band.offPeak), TariffHours(660, 780, Band.peak), TariffHours(1050, 1110, Band.peak)]),
+        ]),
+      ],
+  ),
+  TariffRule(RuleMeta('de_m3_goerlitz', sourceName: 'Stadtwerke Görlitz, Preisblatt Strom 2027', sourceUrl: 'https://content.stadtwerke-goerlitz.de/assets/netz/stromnetz/netznutzung/swg_pb_nne_strom_sve_2027.pdf', checked: '2026-12-25', reviewBy: '2027-12-01', hideAfter: '2028-06-01', validFrom: '2027-01-01', validUntil: '2027-12-31'),
+      id: 'de_m3_goerlitz', name: 'Modul 3', label: 'Stadtwerke Görlitz',
+      where: [
+        TariffWhere('DE', towns: ['Görlitz'], auto: false),
+      ],
+      bands: [Band.offPeak, Band.mid, Band.peak],
+      cheapHours: '22:00–06:00',
+      listed: false,
+      gridFee: true,
+      periods: [
+        TariffPeriod([
+          TariffRow(['all'], Band.mid, hours: [TariffHours(0, 360, Band.offPeak), TariffHours(420, 540, Band.peak), TariffHours(660, 720, Band.peak), TariffHours(1020, 1140, Band.peak), TariffHours(1320, 1440, Band.offPeak)]),
+        ]),
+      ],
+  ),
+  TariffRule(RuleMeta('de_m3_nordhausen', sourceName: 'Nordhausen Netz, Preisblatt Strom 2027', sourceUrl: 'https://www.nordhausen-netz.de/de/Preisblaetter/Preisblaetter/Preisblatt-Netznutzungsentgelte-Strom-ab-01.01.2027.pdf', checked: '2026-12-25', reviewBy: '2027-12-01', hideAfter: '2028-06-01', validFrom: '2027-01-01', validUntil: '2027-12-31'),
+      id: 'de_m3_nordhausen', name: 'Modul 3', label: 'Nordhausen Netz',
+      where: [
+        TariffWhere('DE', towns: ['Nordhausen'], auto: false),
+      ],
+      bands: [Band.offPeak, Band.mid, Band.peak],
+      cheapHours: '00:00–05:00',
+      listed: false,
+      gridFee: true,
+      periods: [
+        TariffPeriod([
+          TariffRow(['all'], Band.mid, hours: [TariffHours(0, 300, Band.offPeak), TariffHours(540, 810, Band.peak), TariffHours(975, 1170, Band.peak)]),
+        ]),
+      ],
+  ),
+  TariffRule(RuleMeta('de_m3_gotha', sourceName: 'Gothaer Stadtwerke Netz, Preisblatt Strom 2027', sourceUrl: 'https://www.gothaer-stadtwerke-netz.de/_Resources/Persistent/4/d/3/c/4d3c91ed6abe68abc4f9b8f39fc99805da778951/NNE%20GSWN%20Preisblatt%20STV_Strom%20012027.pdf', checked: '2026-12-25', reviewBy: '2027-12-01', hideAfter: '2028-06-01', validFrom: '2027-01-01', validUntil: '2027-12-31'),
+      id: 'de_m3_gotha', name: 'Modul 3', label: 'Gothaer Stadtwerke Netz',
+      where: [
+        TariffWhere('DE', towns: ['Gotha'], auto: false),
+      ],
+      bands: [Band.offPeak, Band.mid, Band.peak],
+      cheapHours: '22:00–06:00',
+      listed: false,
+      gridFee: true,
+      periods: [
+        TariffPeriod([
+          TariffRow(['all'], Band.mid, hours: [TariffHours(0, 360, Band.offPeak), TariffHours(645, 795, Band.peak), TariffHours(1035, 1110, Band.peak), TariffHours(1320, 1440, Band.offPeak)]),
+        ], from: '2027-01-01', until: '2027-03-31', cheapHours: '22:00–06:00'),
+        TariffPeriod([
+          TariffRow(['all'], Band.mid),
+        ], from: '2027-04-01', until: '2027-09-30', cheapHours: ''),
+        TariffPeriod([
+          TariffRow(['all'], Band.mid, hours: [TariffHours(0, 360, Band.offPeak), TariffHours(645, 795, Band.peak), TariffHours(1035, 1110, Band.peak), TariffHours(1320, 1440, Band.offPeak)]),
+        ], from: '2027-10-01', until: '2027-12-31', cheapHours: '22:00–06:00'),
+      ],
+  ),
+  TariffRule(RuleMeta('de_m3_weimar', sourceName: 'ENWG Weimar, Preisblatt Strom 2027', sourceUrl: 'https://enwg-weimar.de/fileadmin/user_upload/Enwg/Formularpool/2_Netzkunden_Lieferanten/ENWG_FEX0501_Aktuelles_PB_Strom.pdf', checked: '2026-12-25', reviewBy: '2027-12-01', hideAfter: '2028-06-01', validFrom: '2027-01-01', validUntil: '2027-12-31'),
+      id: 'de_m3_weimar', name: 'Modul 3', label: 'ENWG Weimar',
+      where: [
+        TariffWhere('DE', towns: ['Weimar'], auto: false),
+      ],
+      bands: [Band.offPeak, Band.mid, Band.peak],
+      cheapHours: '01:00–05:15',
+      listed: false,
+      gridFee: true,
+      periods: [
+        TariffPeriod([
+          TariffRow(['all'], Band.mid, hours: [TariffHours(60, 315, Band.offPeak), TariffHours(645, 765, Band.peak), TariffHours(990, 1200, Band.peak)]),
+        ], from: '2027-01-01', until: '2027-03-31', cheapHours: '01:00–05:15'),
+        TariffPeriod([
+          TariffRow(['all'], Band.mid),
+        ], from: '2027-04-01', until: '2027-09-30', cheapHours: ''),
+        TariffPeriod([
+          TariffRow(['all'], Band.mid, hours: [TariffHours(60, 315, Band.offPeak), TariffHours(645, 765, Band.peak), TariffHours(990, 1200, Band.peak)]),
+        ], from: '2027-10-01', until: '2027-12-31', cheapHours: '01:00–05:15'),
+      ],
+  ),
+  TariffRule(RuleMeta('de_m3_albstadt', sourceName: 'Albstadtwerke, Preisblatt Strom 2027', sourceUrl: 'https://www.albstadtwerke.de/fileadmin/media/_downloads/asw/veroeffentlichungspflichten/stromnetz/netzzugang_netznutzungsentgelte/Vorl_Netzentgelte_Strom_15102026.pdf', checked: '2026-12-25', reviewBy: '2027-01-31', hideAfter: '2027-07-31', validFrom: '2027-01-01', validUntil: '2027-12-31'),
+      id: 'de_m3_albstadt', name: 'Modul 3', label: 'Albstadtwerke',
+      where: [
+        TariffWhere('DE', towns: ['Albstadt'], auto: false),
+      ],
+      bands: [Band.offPeak, Band.mid, Band.peak],
+      cheapHours: '00:00–06:00',
+      listed: false,
+      gridFee: true,
+      periods: [
+        TariffPeriod([
+          TariffRow(['all'], Band.mid, hours: [TariffHours(0, 360, Band.offPeak), TariffHours(1020, 1260, Band.peak)]),
+        ], from: '2027-01-01', until: '2027-03-31', cheapHours: '00:00–06:00'),
+        TariffPeriod([
+          TariffRow(['all'], Band.mid),
+        ], from: '2027-04-01', until: '2027-09-30', cheapHours: ''),
+        TariffPeriod([
+          TariffRow(['all'], Band.mid, hours: [TariffHours(0, 360, Band.offPeak), TariffHours(1020, 1260, Band.peak)]),
+        ], from: '2027-10-01', until: '2027-12-31', cheapHours: '00:00–06:00'),
+      ],
+  ),
+  TariffRule(RuleMeta('de_m3_schwaebisch_hall', sourceName: 'Stadtwerke Schwäbisch Hall, Preisblatt Strom 2027', sourceUrl: 'https://stadtwerke-hall.de/fileadmin/files/Downloads/Netzdaten_Strom/4_Netzentgelte/4Preisblatt_NNE_Strom_2027.pdf', checked: '2026-12-25', reviewBy: '2027-12-01', hideAfter: '2028-06-01', validFrom: '2027-01-01', validUntil: '2027-12-31'),
+      id: 'de_m3_schwaebisch_hall', name: 'Modul 3', label: 'Stadtwerke Schwäbisch Hall',
+      where: [
+        TariffWhere('DE', towns: ['Schwäbisch Hall'], auto: false),
+      ],
+      bands: [Band.offPeak, Band.mid, Band.peak],
+      cheapHours: '22:00–07:30',
+      listed: false,
+      gridFee: true,
+      periods: [
+        TariffPeriod([
+          TariffRow(['all'], Band.mid, hours: [TariffHours(0, 450, Band.offPeak), TariffHours(660, 840, Band.peak), TariffHours(1080, 1200, Band.peak), TariffHours(1320, 1440, Band.offPeak)]),
+        ], from: '2027-01-01', until: '2027-03-31', cheapHours: '22:00–07:30'),
+        TariffPeriod([
+          TariffRow(['all'], Band.mid),
+        ], from: '2027-04-01', until: '2027-09-30', cheapHours: ''),
+        TariffPeriod([
+          TariffRow(['all'], Band.mid, hours: [TariffHours(0, 450, Band.offPeak), TariffHours(660, 840, Band.peak), TariffHours(1080, 1200, Band.peak), TariffHours(1320, 1440, Band.offPeak)]),
+        ], from: '2027-10-01', until: '2027-12-31', cheapHours: '22:00–07:30'),
+      ],
+  ),
+  TariffRule(RuleMeta('de_m3_baden_baden', sourceName: 'Stadtwerke Baden-Baden, Preisblatt Strom 2027', sourceUrl: 'https://www.stadtwerke-baden-baden.de/media/docs/privatkunden/strom/downloadbereich/netznutzungsentgelte/Netznutzungsentgelte_Strom_01_01_27.pdf', checked: '2026-12-25', reviewBy: '2027-12-01', hideAfter: '2028-06-01', validFrom: '2027-01-01', validUntil: '2027-12-31'),
+      id: 'de_m3_baden_baden', name: 'Modul 3', label: 'Stadtwerke Baden-Baden',
+      where: [
+        TariffWhere('DE', towns: ['Baden-Baden'], auto: false),
+      ],
+      bands: [Band.offPeak, Band.mid, Band.peak],
+      cheapHours: '00:00–05:30',
+      listed: false,
+      gridFee: true,
+      periods: [
+        TariffPeriod([
+          TariffRow(['all'], Band.mid, hours: [TariffHours(0, 330, Band.offPeak), TariffHours(1035, 1380, Band.peak)]),
+        ]),
+      ],
+  ),
+  TariffRule(RuleMeta('de_m3_ravensburg', sourceName: 'TWS Netz, Preisblatt Strom 2027', sourceUrl: 'https://www.tws-netz.de/de/Unsere-Netze/Veroeffentlichungspflichten/Stromnetz/Netzzugang-Entgelte/C9947762-20261216-Preisblatt-NNE-Strom-2027-final.pdf', checked: '2026-12-25', reviewBy: '2027-12-01', hideAfter: '2028-06-01', validFrom: '2027-01-01', validUntil: '2027-12-31'),
+      id: 'de_m3_ravensburg', name: 'Modul 3', label: 'TWS Netz (Ravensburg)',
+      where: [
+        TariffWhere('DE', towns: ['Ravensburg'], auto: false),
+      ],
+      bands: [Band.offPeak, Band.mid, Band.peak],
+      cheapHours: '00:00–06:00',
+      listed: false,
+      gridFee: true,
+      periods: [
+        TariffPeriod([
+          TariffRow(['all'], Band.mid, hours: [TariffHours(0, 360, Band.offPeak), TariffHours(1020, 1320, Band.peak)]),
+        ]),
+      ],
+  ),
+  TariffRule(RuleMeta('de_m3_albwerk', sourceName: 'Albwerk Netze, Preisblatt Strom 2027', sourceUrl: 'https://www.albwerk.de/de/Metanavigation/Stromnetz/Albwerk-Netze/Stromnetz/Preisblatt-Netzentgelte-ab-2027-vorlaeufig-N045.pdf', checked: '2026-12-25', reviewBy: '2027-01-31', hideAfter: '2027-07-31', validFrom: '2027-01-01', validUntil: '2027-12-31'),
+      id: 'de_m3_albwerk', name: 'Modul 3', label: 'Albwerk Netze (Geislingen)',
+      where: [
+        TariffWhere('DE', towns: ['Geislingen an der Steige'], auto: false),
+      ],
+      bands: [Band.offPeak, Band.mid, Band.peak],
+      cheapHours: '08:00–16:30',
+      listed: false,
+      gridFee: true,
+      periods: [
+        TariffPeriod([
+          TariffRow(['all'], Band.mid, hours: [TariffHours(480, 990, Band.offPeak), TariffHours(1020, 1350, Band.peak)]),
+        ]),
+      ],
+  ),
+  TariffRule(RuleMeta('de_m3_rastatt', sourceName: 'Stadtwerke Rastatt, Preisblatt Strom 2027', sourceUrl: 'https://www.stadtwerke-rastatt.de/media/docs/service-und-beratung/netze/stromnetz/netzentgelte/Vorlaeufiges-Preisblatt-NNe-Strom-2027.pdf', checked: '2026-12-25', reviewBy: '2027-01-31', hideAfter: '2027-07-31', validFrom: '2027-01-01', validUntil: '2027-12-31'),
+      id: 'de_m3_rastatt', name: 'Modul 3', label: 'Stadtwerke Rastatt',
+      where: [
+        TariffWhere('DE', towns: ['Rastatt'], auto: false),
+      ],
+      bands: [Band.offPeak, Band.mid, Band.peak],
+      cheapHours: '00:00–06:00',
+      listed: false,
+      gridFee: true,
+      periods: [
+        TariffPeriod([
+          TariffRow(['all'], Band.mid, hours: [TariffHours(0, 360, Band.offPeak), TariffHours(690, 810, Band.peak), TariffHours(1020, 1200, Band.peak)]),
+        ], from: '2027-01-01', until: '2027-03-31', cheapHours: '00:00–06:00'),
+        TariffPeriod([
+          TariffRow(['all'], Band.mid),
+        ], from: '2027-04-01', until: '2027-09-30', cheapHours: ''),
+        TariffPeriod([
+          TariffRow(['all'], Band.mid, hours: [TariffHours(0, 360, Band.offPeak), TariffHours(690, 810, Band.peak), TariffHours(1020, 1200, Band.peak)]),
+        ], from: '2027-10-01', until: '2027-12-31', cheapHours: '00:00–06:00'),
+      ],
+  ),
+  TariffRule(RuleMeta('de_m3_bocholt', sourceName: 'BEW Netze, Preisblatt Strom 2027', sourceUrl: 'https://www.bew-bocholt.de/fileadmin/bew-bocholt/content/downloads/netze/stromnetz/netznutzungsentgelte-strom/netznutzungsentgelte_strom_vorl.pdf', checked: '2026-12-25', reviewBy: '2027-01-31', hideAfter: '2027-07-31', validFrom: '2027-01-01', validUntil: '2027-12-31'),
+      id: 'de_m3_bocholt', name: 'Modul 3', label: 'BEW Netze (Bocholt)',
+      where: [
+        TariffWhere('DE', towns: ['Bocholt'], auto: false),
+      ],
+      bands: [Band.offPeak, Band.mid, Band.peak],
+      cheapHours: '00:00–05:00',
+      listed: false,
+      gridFee: true,
+      periods: [
+        TariffPeriod([
+          TariffRow(['all'], Band.mid, hours: [TariffHours(0, 300, Band.offPeak), TariffHours(990, 1230, Band.peak)]),
+        ]),
+      ],
+  ),
+  TariffRule(RuleMeta('de_m3_greifswald', sourceName: 'Stadtwerke Greifswald, Preisblatt Strom 2027', sourceUrl: 'https://www.sw-greifswald.de/fileadmin/Media/PDFs/Netzbetreiber/Stromnetz/Preisblatt_NNE_Strom_2027.pdf', checked: '2026-12-25', reviewBy: '2027-12-01', hideAfter: '2028-06-01', validFrom: '2027-01-01', validUntil: '2027-12-31'),
+      id: 'de_m3_greifswald', name: 'Modul 3', label: 'Stadtwerke Greifswald',
+      where: [
+        TariffWhere('DE', towns: ['Greifswald'], auto: false),
+      ],
+      bands: [Band.offPeak, Band.mid, Band.peak],
+      cheapHours: '23:00–06:00',
+      listed: false,
+      gridFee: true,
+      periods: [
+        TariffPeriod([
+          TariffRow(['all'], Band.mid, hours: [TariffHours(0, 360, Band.offPeak), TariffHours(1020, 1140, Band.peak), TariffHours(1380, 1440, Band.offPeak)]),
+        ], from: '2027-01-01', until: '2027-03-31', cheapHours: '23:00–06:00'),
+        TariffPeriod([
+          TariffRow(['all'], Band.mid),
+        ], from: '2027-04-01', until: '2027-09-30', cheapHours: ''),
+        TariffPeriod([
+          TariffRow(['all'], Band.mid, hours: [TariffHours(0, 360, Band.offPeak), TariffHours(1020, 1140, Band.peak), TariffHours(1380, 1440, Band.offPeak)]),
+        ], from: '2027-10-01', until: '2027-12-31', cheapHours: '23:00–06:00'),
+      ],
+  ),
+  TariffRule(RuleMeta('de_m3_bruchsal', sourceName: 'Stadtwerke Bruchsal, Preisblatt Strom 2027', sourceUrl: 'https://www.stadtwerke-bruchsal.de/wp-content/uploads/2026/12/NNE_STROM_2027_endgueltig.pdf', checked: '2026-12-25', reviewBy: '2027-12-01', hideAfter: '2028-06-01', validFrom: '2027-01-01', validUntil: '2027-12-31'),
+      id: 'de_m3_bruchsal', name: 'Modul 3', label: 'Stadtwerke Bruchsal',
+      where: [
+        TariffWhere('DE', towns: ['Bruchsal'], auto: false),
+      ],
+      bands: [Band.offPeak, Band.mid, Band.peak],
+      cheapHours: '00:00–02:00',
+      listed: false,
+      gridFee: true,
+      periods: [
+        TariffPeriod([
+          TariffRow(['all'], Band.mid, hours: [TariffHours(0, 120, Band.offPeak), TariffHours(645, 750, Band.peak), TariffHours(1140, 1320, Band.peak)]),
+        ]),
+      ],
+  ),
+  TariffRule(RuleMeta('de_m3_sindelfingen', sourceName: 'Stadtwerke Sindelfingen, Preisblatt Strom 2027', sourceUrl: 'https://www.stadtwerke-sindelfingen.de/fileadmin/stadtwerke-sindelfingen.de/assets/netze/stromnetz/Netzentgelte/preisblaetter/strom-preisblatt-nne-2027-stadtwerke-sindelfingen_vorlaeufig.pdf?t=1792051051', checked: '2026-12-25', reviewBy: '2027-01-31', hideAfter: '2027-07-31', validFrom: '2027-01-01', validUntil: '2027-12-31'),
+      id: 'de_m3_sindelfingen', name: 'Modul 3', label: 'Stadtwerke Sindelfingen',
+      where: [
+        TariffWhere('DE', towns: ['Sindelfingen'], auto: false),
+      ],
+      bands: [Band.offPeak, Band.mid, Band.peak],
+      cheapHours: '10:00–14:00',
+      listed: false,
+      gridFee: true,
+      periods: [
+        TariffPeriod([
+          TariffRow(['all'], Band.mid, hours: [TariffHours(600, 840, Band.offPeak), TariffHours(990, 1320, Band.peak)]),
+        ]),
+      ],
+  ),
+  TariffRule(RuleMeta('de_m3_neubrandenburg', sourceName: 'neu.sw, Preisblatt Strom 2027', sourceUrl: 'https://www.neu-sw.de/downloads/netze/stromnetz/veroeffentlichungspflichten/netzzugang_entgelte/preisblatt_netznutzungsentgelte_2027.pdf', checked: '2026-12-25', reviewBy: '2027-12-01', hideAfter: '2028-06-01', validFrom: '2027-01-01', validUntil: '2027-12-31'),
+      id: 'de_m3_neubrandenburg', name: 'Modul 3', label: 'neu.sw (Neubrandenburg)',
+      where: [
+        TariffWhere('DE', towns: ['Neubrandenburg'], auto: false),
+      ],
+      bands: [Band.offPeak, Band.mid, Band.peak],
+      cheapHours: '22:00–07:30',
+      listed: false,
+      gridFee: true,
+      periods: [
+        TariffPeriod([
+          TariffRow(['all'], Band.mid, hours: [TariffHours(0, 450, Band.offPeak), TariffHours(660, 780, Band.peak), TariffHours(1065, 1200, Band.peak), TariffHours(1320, 1440, Band.offPeak)]),
+        ], from: '2027-01-01', until: '2027-03-31', cheapHours: '22:00–07:30'),
+        TariffPeriod([
+          TariffRow(['all'], Band.mid),
+        ], from: '2027-04-01', until: '2027-09-30', cheapHours: ''),
+        TariffPeriod([
+          TariffRow(['all'], Band.mid, hours: [TariffHours(0, 450, Band.offPeak), TariffHours(660, 780, Band.peak), TariffHours(1065, 1200, Band.peak), TariffHours(1320, 1440, Band.offPeak)]),
+        ], from: '2027-10-01', until: '2027-12-31', cheapHours: '22:00–07:30'),
+      ],
+  ),
+  TariffRule(RuleMeta('de_m3_villingen_schwenningen', sourceName: 'Stadtwerke Villingen-Schwenningen, Preisblatt Strom 2027', sourceUrl: 'https://www.svs-energie.de/fileadmin/user_upload/Netze/Strom/Netzentgelte/SVS_Preisblatt_Strom_2027.pdf', checked: '2026-12-25', reviewBy: '2027-12-01', hideAfter: '2028-06-01', validFrom: '2027-01-01', validUntil: '2027-12-31'),
+      id: 'de_m3_villingen_schwenningen', name: 'Modul 3', label: 'Stadtwerke Villingen-Schwenningen',
+      where: [
+        TariffWhere('DE', towns: ['Villingen-Schwenningen'], auto: false),
+      ],
+      bands: [Band.offPeak, Band.mid, Band.peak],
+      cheapHours: '23:30–04:15',
+      listed: false,
+      gridFee: true,
+      periods: [
+        TariffPeriod([
+          TariffRow(['all'], Band.mid),
+        ], from: '2027-01-01', until: '2027-03-31', cheapHours: ''),
+        TariffPeriod([
+          TariffRow(['all'], Band.mid, hours: [TariffHours(0, 255, Band.offPeak), TariffHours(420, 915, Band.peak), TariffHours(1410, 1440, Band.offPeak)]),
+        ], from: '2027-04-01', until: '2027-09-30', cheapHours: '23:30–04:15'),
+        TariffPeriod([
+          TariffRow(['all'], Band.mid),
+        ], from: '2027-10-01', until: '2027-12-31', cheapHours: ''),
+      ],
+  ),
+  TariffRule(RuleMeta('de_m3_ansbach', sourceName: 'Stadtwerke Ansbach, Preisblatt Strom 2027', sourceUrl: 'https://www.stwan.de/Kopfnavigation/Netze/Veroeffentlichungspflichten/Stromnetz/Netzzugang-Entgelte/Netznutzungsentgelte-final-2027-Strom.pdf', checked: '2026-12-25', reviewBy: '2027-12-01', hideAfter: '2028-06-01', validFrom: '2027-01-01', validUntil: '2027-12-31'),
+      id: 'de_m3_ansbach', name: 'Modul 3', label: 'Stadtwerke Ansbach',
+      where: [
+        TariffWhere('DE', towns: ['Ansbach'], auto: false),
+      ],
+      bands: [Band.offPeak, Band.mid, Band.peak],
+      cheapHours: '02:00–05:00',
+      listed: false,
+      gridFee: true,
+      periods: [
+        TariffPeriod([
+          TariffRow(['all'], Band.mid),
+        ], from: '2027-01-01', until: '2027-03-31', cheapHours: ''),
+        TariffPeriod([
+          TariffRow(['all'], Band.mid, hours: [TariffHours(120, 300, Band.offPeak), TariffHours(1035, 1215, Band.peak)]),
+        ], from: '2027-04-01', until: '2027-09-30', cheapHours: '02:00–05:00'),
+        TariffPeriod([
+          TariffRow(['all'], Band.mid),
+        ], from: '2027-10-01', until: '2027-12-31', cheapHours: ''),
+      ],
+  ),
+  TariffRule(RuleMeta('de_m3_amberg', sourceName: 'Stadtwerke Amberg, Preisblatt Strom 2027', sourceUrl: 'https://www.stadtwerke-amberg.de/stromnetz?file=files/cto_layout/content/netze/strom/tab/Stadtwerke_Amberg_Preisblatt_Netznutzungsentgelte_Strom_2027.pdf&cid=132573', checked: '2026-12-25', reviewBy: '2027-12-01', hideAfter: '2028-06-01', validFrom: '2027-01-01', validUntil: '2027-12-31'),
+      id: 'de_m3_amberg', name: 'Modul 3', label: 'Stadtwerke Amberg',
+      where: [
+        TariffWhere('DE', towns: ['Amberg'], auto: false),
+      ],
+      bands: [Band.offPeak, Band.mid, Band.peak],
+      cheapHours: '09:00–17:00',
+      listed: false,
+      gridFee: true,
+      periods: [
+        TariffPeriod([
+          TariffRow(['all'], Band.mid, hours: [TariffHours(360, 540, Band.peak), TariffHours(540, 1020, Band.offPeak), TariffHours(1020, 1200, Band.peak)]),
+        ]),
+      ],
+  ),
+  TariffRule(RuleMeta('de_m3_brandenburg', sourceName: 'StWB Brandenburg an der Havel, Preisblatt Strom 2027', sourceUrl: 'https://www.stwb.de/wp-content/uploads/30122026_Preisblatt_Strom_2027_Final.pdf', checked: '2026-12-25', reviewBy: '2027-12-01', hideAfter: '2028-06-01', validFrom: '2027-01-01', validUntil: '2027-12-31'),
+      id: 'de_m3_brandenburg', name: 'Modul 3', label: 'StWB Brandenburg an der Havel',
+      where: [
+        TariffWhere('DE', towns: ['Brandenburg an der Havel'], auto: false),
+      ],
+      bands: [Band.offPeak, Band.mid, Band.peak],
+      cheapHours: '23:45–06:45',
+      listed: false,
+      gridFee: true,
+      periods: [
+        TariffPeriod([
+          TariffRow(['all'], Band.mid, hours: [TariffHours(0, 405, Band.offPeak), TariffHours(525, 810, Band.peak), TariffHours(1005, 1335, Band.peak), TariffHours(1425, 1440, Band.offPeak)]),
+        ], from: '2027-01-01', until: '2027-03-31', cheapHours: '23:45–06:45'),
+        TariffPeriod([
+          TariffRow(['all'], Band.mid),
+        ], from: '2027-04-01', until: '2027-09-30', cheapHours: ''),
+        TariffPeriod([
+          TariffRow(['all'], Band.mid, hours: [TariffHours(0, 405, Band.offPeak), TariffHours(525, 810, Band.peak), TariffHours(1005, 1335, Band.peak), TariffHours(1425, 1440, Band.offPeak)]),
+        ], from: '2027-10-01', until: '2027-12-31', cheapHours: '23:45–06:45'),
+      ],
+  ),
+  TariffRule(RuleMeta('de_m3_eregio', sourceName: 'e-regio Netz, Preisblatt Strom 2027', sourceUrl: 'https://cms.e-regio.de/assets/global/Dokumente/e-regio-netz.de/2026-12-14-endg%C3%BCltiges-Preisblatt-e-regio-Netz-2027.pdf', checked: '2026-12-25', reviewBy: '2027-12-01', hideAfter: '2028-06-01', validFrom: '2027-01-01', validUntil: '2027-12-31'),
+      id: 'de_m3_eregio', name: 'Modul 3', label: 'e-regio Netz (Euskirchen)',
+      where: [
+        TariffWhere('DE', towns: ['Euskirchen'], auto: false),
+      ],
+      bands: [Band.offPeak, Band.mid, Band.peak],
+      cheapHours: '00:00–06:00',
+      listed: false,
+      gridFee: true,
+      periods: [
+        TariffPeriod([
+          TariffRow(['all'], Band.mid, hours: [TariffHours(0, 360, Band.offPeak), TariffHours(900, 1200, Band.peak)]),
+        ]),
+      ],
+  ),
+  TariffRule(RuleMeta('de_m3_lokalwerke', sourceName: 'LokalWerke, Preisblatt Strom 2027', sourceUrl: 'https://lokalwerke.de/wp-content/uploads/2026/12/2027_PB_NNE-Strom.pdf', checked: '2026-12-25', reviewBy: '2027-12-01', hideAfter: '2028-06-01', validFrom: '2027-01-01', validUntil: '2027-12-31'),
+      id: 'de_m3_lokalwerke', name: 'Modul 3', label: 'LokalWerke (Ahaus, Vreden)',
+      where: [
+        TariffWhere('DE', towns: ['Ahaus'], auto: false),
+      ],
+      bands: [Band.offPeak, Band.mid, Band.peak],
+      cheapHours: '00:00–06:00',
+      listed: false,
+      gridFee: true,
+      periods: [
+        TariffPeriod([
+          TariffRow(['all'], Band.mid, hours: [TariffHours(0, 360, Band.offPeak), TariffHours(990, 1260, Band.peak)]),
+        ]),
+      ],
+  ),
+  TariffRule(RuleMeta('de_m3_rosenheim', sourceName: 'Stadtwerke Rosenheim Netze, Preisblatt Strom 2027', sourceUrl: 'https://www.swro-netze.de/sites/default/files/dokumente/2027-01-01_Preisblatt_Netzentgelte_Strom_SWRO_2027_0.pdf', checked: '2026-12-25', reviewBy: '2027-12-01', hideAfter: '2028-06-01', validFrom: '2027-01-01', validUntil: '2027-12-31'),
+      id: 'de_m3_rosenheim', name: 'Modul 3', label: 'Stadtwerke Rosenheim Netze',
+      where: [
+        TariffWhere('DE', towns: ['Rosenheim'], auto: false),
+      ],
+      bands: [Band.offPeak, Band.mid, Band.peak],
+      cheapHours: '00:00–06:15',
+      listed: false,
+      gridFee: true,
+      periods: [
+        TariffPeriod([
+          TariffRow(['all'], Band.mid, hours: [TariffHours(0, 375, Band.offPeak), TariffHours(960, 1140, Band.peak)]),
+        ], from: '2027-01-01', until: '2027-03-31', cheapHours: '00:00–06:15'),
+        TariffPeriod([
+          TariffRow(['all'], Band.mid),
+        ], from: '2027-04-01', until: '2027-09-30', cheapHours: ''),
+        TariffPeriod([
+          TariffRow(['all'], Band.mid, hours: [TariffHours(0, 375, Band.offPeak), TariffHours(960, 1140, Band.peak)]),
+        ], from: '2027-10-01', until: '2027-12-31', cheapHours: '00:00–06:15'),
+      ],
+  ),
+  TariffRule(RuleMeta('de_m3_ostmuensterland', sourceName: 'Stadtwerke Ostmünsterland, Preisblatt Strom 2027', sourceUrl: 'https://www.so.de/_cache/downloads/2040-2861a908ba/cms/Netze/endgueltiges-Preisblatt-Strom-2027.pdf', checked: '2026-12-25', reviewBy: '2027-12-01', hideAfter: '2028-06-01', validFrom: '2027-01-01', validUntil: '2027-12-31'),
+      id: 'de_m3_ostmuensterland', name: 'Modul 3', label: 'Stadtwerke Ostmünsterland (Telgte)',
+      where: [
+        TariffWhere('DE', towns: ['Telgte'], auto: false),
+      ],
+      bands: [Band.offPeak, Band.mid, Band.peak],
+      cheapHours: '00:15–06:15',
+      listed: false,
+      gridFee: true,
+      periods: [
+        TariffPeriod([
+          TariffRow(['all'], Band.mid, hours: [TariffHours(15, 375, Band.offPeak), TariffHours(930, 1185, Band.peak)]),
+        ]),
+      ],
+  ),
+  TariffRule(RuleMeta('de_m3_gronau', sourceName: 'Stadtwerke Gronau, Preisblatt Strom 2027', sourceUrl: 'https://www.stadtwerke-gronau.de/fileadmin/co_theme/Default/Media/Dokumente/4.0_Netze/4.2_Netzinformationen/4.2.2_Strom/Preisblatt_NNE_Strom_2027.pdf', checked: '2026-12-25', reviewBy: '2027-12-01', hideAfter: '2028-06-01', validFrom: '2027-01-01', validUntil: '2027-12-31'),
+      id: 'de_m3_gronau', name: 'Modul 3', label: 'Stadtwerke Gronau',
+      where: [
+        TariffWhere('DE', towns: ['Gronau'], auto: false),
+      ],
+      bands: [Band.offPeak, Band.mid, Band.peak],
+      cheapHours: '00:00–06:00',
+      listed: false,
+      gridFee: true,
+      periods: [
+        TariffPeriod([
+          TariffRow(['all'], Band.mid, hours: [TariffHours(0, 360, Band.offPeak), TariffHours(990, 1260, Band.peak)]),
+        ]),
+      ],
+  ),
+  TariffRule(RuleMeta('de_m3_rheine', sourceName: 'Stadtwerke Rheine, Preisblatt Strom 2027', sourceUrl: 'https://www.stadtwerke-rheine.de/de/Netze/Stromnetz/Preisblatt-Strom-2027-vorlaeufig.pdf', checked: '2026-12-25', reviewBy: '2027-01-31', hideAfter: '2027-07-31', validFrom: '2027-01-01', validUntil: '2027-12-31'),
+      id: 'de_m3_rheine', name: 'Modul 3', label: 'Stadtwerke Rheine',
+      where: [
+        TariffWhere('DE', towns: ['Rheine'], auto: false),
+      ],
+      bands: [Band.offPeak, Band.mid, Band.peak],
+      cheapHours: '00:00–06:00',
+      listed: false,
+      gridFee: true,
+      periods: [
+        TariffPeriod([
+          TariffRow(['all'], Band.mid, hours: [TariffHours(0, 360, Band.offPeak), TariffHours(1020, 1260, Band.peak)]),
+        ]),
+      ],
+  ),
+  TariffRule(RuleMeta('de_m3_weinheim', sourceName: 'Stadtwerke Weinheim, Preisblatt Strom 2027', sourceUrl: 'https://netz.sww.de/downloads/netz/20261215_Preisblatt_NE_Strom_2027_SWW.pdf', checked: '2026-12-25', reviewBy: '2027-12-01', hideAfter: '2028-06-01', validFrom: '2027-01-01', validUntil: '2027-12-31'),
+      id: 'de_m3_weinheim', name: 'Modul 3', label: 'Stadtwerke Weinheim',
+      where: [
+        TariffWhere('DE', towns: ['Weinheim'], auto: false),
+      ],
+      bands: [Band.offPeak, Band.mid, Band.peak],
+      cheapHours: '00:00–09:00',
+      listed: false,
+      gridFee: true,
+      periods: [
+        TariffPeriod([
+          TariffRow(['all'], Band.mid, hours: [TariffHours(0, 540, Band.offPeak), TariffHours(1020, 1230, Band.peak)]),
+        ], from: '2027-01-01', until: '2027-03-31', cheapHours: '00:00–09:00'),
+        TariffPeriod([
+          TariffRow(['all'], Band.mid),
+        ], from: '2027-04-01', until: '2027-09-30', cheapHours: ''),
+        TariffPeriod([
+          TariffRow(['all'], Band.mid, hours: [TariffHours(0, 540, Band.offPeak), TariffHours(1020, 1230, Band.peak)]),
+        ], from: '2027-10-01', until: '2027-12-31', cheapHours: '00:00–09:00'),
+      ],
+  ),
+  TariffRule(RuleMeta('de_m3_wittenberg', sourceName: 'Stadtwerke Wittenberg, Preisblatt Strom 2027', sourceUrl: 'https://www.stadtwerke-wittenberg.de/fileadmin/mediamanager/Stadtwerke_Wittenberg/Netze/Stromnetz/2._Anlagen_und_Preisbl%C3%A4tter/Finales_NNE_Preisblatt_SLW_2027.pdf', checked: '2026-12-25', reviewBy: '2027-12-01', hideAfter: '2028-06-01', validFrom: '2027-01-01', validUntil: '2027-12-31'),
+      id: 'de_m3_wittenberg', name: 'Modul 3', label: 'Stadtwerke Wittenberg',
+      where: [
+        TariffWhere('DE', towns: ['Wittenberg'], auto: false),
+      ],
+      bands: [Band.offPeak, Band.mid, Band.peak],
+      cheapHours: '22:00–05:00',
+      listed: false,
+      gridFee: true,
+      periods: [
+        TariffPeriod([
+          TariffRow(['all'], Band.mid, hours: [TariffHours(0, 300, Band.offPeak), TariffHours(1020, 1200, Band.peak), TariffHours(1320, 1440, Band.offPeak)]),
+        ], from: '2027-01-01', until: '2027-03-31', cheapHours: '22:00–05:00'),
+        TariffPeriod([
+          TariffRow(['all'], Band.mid),
+        ], from: '2027-04-01', until: '2027-09-30', cheapHours: ''),
+        TariffPeriod([
+          TariffRow(['all'], Band.mid, hours: [TariffHours(0, 300, Band.offPeak), TariffHours(1020, 1200, Band.peak), TariffHours(1320, 1440, Band.offPeak)]),
+        ], from: '2027-10-01', until: '2027-12-31', cheapHours: '22:00–05:00'),
+      ],
+  ),
+  TariffRule(RuleMeta('de_m3_vwew', sourceName: 'VWEW-energie, Preisblatt Strom 2027', sourceUrl: 'https://vwew-energie.de/netznutzung?file=files/cto_layout/downloads-netz/netznutzung/vwew-energie_netzbetrieb_preisblatt-2027.pdf&cid=121937', checked: '2026-12-25', reviewBy: '2027-12-01', hideAfter: '2028-06-01', validFrom: '2027-01-01', validUntil: '2027-12-31'),
+      id: 'de_m3_vwew', name: 'Modul 3', label: 'VWEW-energie (Kaufbeuren)',
+      where: [
+        TariffWhere('DE', towns: ['Kaufbeuren'], auto: false),
+      ],
+      bands: [Band.offPeak, Band.mid, Band.peak],
+      cheapHours: '00:00–05:00',
+      listed: false,
+      gridFee: true,
+      periods: [
+        TariffPeriod([
+          TariffRow(['all'], Band.mid, hours: [TariffHours(0, 300, Band.offPeak), TariffHours(1020, 1200, Band.peak)]),
+        ]),
+      ],
+  ),
+  TariffRule(RuleMeta('de_m3_heidelberg', sourceName: 'Stadtwerke Heidelberg Netze, Preisblatt Strom 2027', sourceUrl: 'https://www.netze-heidelberg.de/de/Veroeffentlichungspflichten/Stromnetz/Preisblatt-Netznutzung-Strom-2027.pdf', checked: '2026-12-25', reviewBy: '2027-12-01', hideAfter: '2028-06-01', validFrom: '2027-01-01', validUntil: '2027-12-31'),
+      id: 'de_m3_heidelberg', name: 'Modul 3', label: 'Stadtwerke Heidelberg Netze',
+      where: [
+        TariffWhere('DE', towns: ['Heidelberg'], auto: false),
+      ],
+      bands: [Band.offPeak, Band.mid, Band.peak],
+      cheapHours: '01:00–05:00',
+      listed: false,
+      gridFee: true,
+      periods: [
+        TariffPeriod([
+          TariffRow(['all'], Band.mid, hours: [TariffHours(60, 300, Band.offPeak), TariffHours(540, 660, Band.peak), TariffHours(1020, 1140, Band.peak)]),
+        ], from: '2027-01-01', until: '2027-06-30', cheapHours: '01:00–05:00'),
+        TariffPeriod([
+          TariffRow(['all'], Band.mid),
+        ], from: '2027-07-01', until: '2027-12-31', cheapHours: ''),
+      ],
+  ),
+  TariffRule(RuleMeta('de_m3_lingen', sourceName: 'Stadtwerke Lingen, Preisblatt Strom 2027', sourceUrl: 'https://netz.stadtwerke-lingen.de/fileadmin/user_upload/netz/pdf/nne_vorl_s.pdf', checked: '2026-12-25', reviewBy: '2027-01-31', hideAfter: '2027-07-31', validFrom: '2027-01-01', validUntil: '2027-12-31'),
+      id: 'de_m3_lingen', name: 'Modul 3', label: 'Stadtwerke Lingen',
+      where: [
+        TariffWhere('DE', towns: ['Lingen'], auto: false),
+      ],
+      bands: [Band.offPeak, Band.mid, Band.peak],
+      cheapHours: '23:00–05:00',
+      listed: false,
+      gridFee: true,
+      periods: [
+        TariffPeriod([
+          TariffRow(['all'], Band.mid, hours: [TariffHours(0, 300, Band.offPeak), TariffHours(690, 870, Band.peak), TariffHours(1380, 1440, Band.offPeak)]),
+        ], from: '2027-01-01', until: '2027-03-31', cheapHours: '23:00–05:00'),
+        TariffPeriod([
+          TariffRow(['all'], Band.mid),
+        ], from: '2027-04-01', until: '2027-09-30', cheapHours: ''),
+        TariffPeriod([
+          TariffRow(['all'], Band.mid, hours: [TariffHours(0, 300, Band.offPeak), TariffHours(690, 870, Band.peak), TariffHours(1380, 1440, Band.offPeak)]),
+        ], from: '2027-10-01', until: '2027-12-31', cheapHours: '23:00–05:00'),
+      ],
+  ),
+  TariffRule(RuleMeta('de_m3_schwabach', sourceName: 'Stadtwerke Schwabach, Preisblatt Strom 2027', sourceUrl: 'https://www.stadtwerke-schwabach.de/Top-Menue/Netze/Stromnetz/Netzzugang-Entgelte/Vorlaeufiges-Preisblatt-Netznutzung-Strom-2027-20261014.pdf', checked: '2026-12-25', reviewBy: '2027-01-31', hideAfter: '2027-07-31', validFrom: '2027-01-01', validUntil: '2027-12-31'),
+      id: 'de_m3_schwabach', name: 'Modul 3', label: 'Stadtwerke Schwabach',
+      where: [
+        TariffWhere('DE', towns: ['Schwabach'], auto: false),
+      ],
+      bands: [Band.offPeak, Band.mid, Band.peak],
+      cheapHours: '00:00–06:00',
+      listed: false,
+      gridFee: true,
+      periods: [
+        TariffPeriod([
+          TariffRow(['all'], Band.mid),
+        ], from: '2027-01-01', until: '2027-03-31', cheapHours: ''),
+        TariffPeriod([
+          TariffRow(['all'], Band.mid, hours: [TariffHours(0, 360, Band.offPeak), TariffHours(1020, 1260, Band.peak)]),
+        ], from: '2027-04-01', until: '2027-06-30', cheapHours: '00:00–06:00'),
+        TariffPeriod([
+          TariffRow(['all'], Band.mid),
+        ], from: '2027-07-01', until: '2027-09-30', cheapHours: ''),
+        TariffPeriod([
+          TariffRow(['all'], Band.mid, hours: [TariffHours(0, 360, Band.offPeak), TariffHours(1020, 1260, Band.peak)]),
+        ], from: '2027-10-01', until: '2027-12-31', cheapHours: '00:00–06:00'),
+      ],
+  ),
+  TariffRule(RuleMeta('de_m3_heinsberg', sourceName: 'Alliander Netz Heinsberg, Preisblatt Strom 2027', sourceUrl: 'https://www.alliander-netz.de/wp-content/uploads/2026/10/vorl_Preisblatt_Heinsberg_Strom_2027.pdf', checked: '2026-12-25', reviewBy: '2027-01-31', hideAfter: '2027-07-31', validFrom: '2027-01-01', validUntil: '2027-12-31'),
+      id: 'de_m3_heinsberg', name: 'Modul 3', label: 'Alliander Netz Heinsberg',
+      where: [
+        TariffWhere('DE', towns: ['Heinsberg'], auto: false),
+      ],
+      bands: [Band.offPeak, Band.mid, Band.peak],
+      cheapHours: '00:00–06:00',
+      listed: false,
+      gridFee: true,
+      periods: [
+        TariffPeriod([
+          TariffRow(['all'], Band.mid, hours: [TariffHours(0, 360, Band.offPeak), TariffHours(1020, 1200, Band.peak)]),
+        ], from: '2027-01-01', until: '2027-03-31', cheapHours: '00:00–06:00'),
+        TariffPeriod([
+          TariffRow(['all'], Band.mid),
+        ], from: '2027-04-01', until: '2027-09-30', cheapHours: ''),
+        TariffPeriod([
+          TariffRow(['all'], Band.mid, hours: [TariffHours(0, 360, Band.offPeak), TariffHours(1020, 1200, Band.peak)]),
+        ], from: '2027-10-01', until: '2027-12-31', cheapHours: '00:00–06:00'),
+      ],
+  ),
+  TariffRule(RuleMeta('de_m3_lohr_karlstadt', sourceName: 'Energieversorgung Lohr-Karlstadt, Preisblatt Strom 2027', sourceUrl: 'https://die-energie.de/fileadmin/netz/Netzinfo/Netzentgelte/Strom/ENERGIE_Strom_Preisblatt_2027_endg%C3%BCltig_20261215.pdf', checked: '2026-12-25', reviewBy: '2027-12-01', hideAfter: '2028-06-01', validFrom: '2027-01-01', validUntil: '2027-12-31'),
+      id: 'de_m3_lohr_karlstadt', name: 'Modul 3', label: 'Energieversorgung Lohr-Karlstadt',
+      where: [
+        TariffWhere('DE', towns: ['Karlstadt'], auto: false),
+      ],
+      bands: [Band.offPeak, Band.mid, Band.peak],
+      cheapHours: '10:00–15:00',
+      listed: false,
+      gridFee: true,
+      periods: [
+        TariffPeriod([
+          TariffRow(['all'], Band.mid),
+        ], from: '2027-01-01', until: '2027-03-31', cheapHours: ''),
+        TariffPeriod([
+          TariffRow(['all'], Band.mid, hours: [TariffHours(600, 900, Band.offPeak), TariffHours(1020, 1320, Band.peak)]),
+        ], from: '2027-04-01', until: '2027-09-30', cheapHours: '10:00–15:00'),
+        TariffPeriod([
+          TariffRow(['all'], Band.mid),
+        ], from: '2027-10-01', until: '2027-12-31', cheapHours: ''),
+      ],
+  ),
+  TariffRule(RuleMeta('de_m3_frankenthal', sourceName: 'Stadtwerke Frankenthal, Preisblatt Strom 2027', sourceUrl: 'https://www.stw-frankenthal.de/_Resources/Persistent/7/a/a/f/7aaf96531c4bba3542a827b721298849a41e34ed/Preisblatt%20FT%20Stromnetzentgelte%20%28ab%2001.01.2027%29.pdf', checked: '2026-12-25', reviewBy: '2027-12-01', hideAfter: '2028-06-01', validFrom: '2027-01-01', validUntil: '2027-12-31'),
+      id: 'de_m3_frankenthal', name: 'Modul 3', label: 'Stadtwerke Frankenthal',
+      where: [
+        TariffWhere('DE', towns: ['Frankenthal'], auto: false),
+      ],
+      bands: [Band.offPeak, Band.mid, Band.peak],
+      cheapHours: '02:15–05:45',
+      listed: false,
+      gridFee: true,
+      periods: [
+        TariffPeriod([
+          TariffRow(['all'], Band.mid, hours: [TariffHours(135, 345, Band.offPeak), TariffHours(585, 1335, Band.peak)]),
+        ]),
+      ],
+  ),
+  TariffRule(RuleMeta('de_m3_warendorf', sourceName: 'Stadtwerke Warendorf, Preisblatt Strom 2027', sourceUrl: 'https://www.stadtwerke-warendorf.de/Netze/Stromnetz/Stadtwerke-Warendorf-GmbH-Netzentgelte-Strom-2027.pdf', checked: '2026-12-25', reviewBy: '2027-12-01', hideAfter: '2028-06-01', validFrom: '2027-01-01', validUntil: '2027-12-31'),
+      id: 'de_m3_warendorf', name: 'Modul 3', label: 'Stadtwerke Warendorf',
+      where: [
+        TariffWhere('DE', towns: ['Warendorf'], auto: false),
+      ],
+      bands: [Band.offPeak, Band.mid, Band.peak],
+      cheapHours: '00:00–06:00',
+      listed: false,
+      gridFee: true,
+      periods: [
+        TariffPeriod([
+          TariffRow(['all'], Band.mid, hours: [TariffHours(0, 360, Band.offPeak), TariffHours(990, 1140, Band.peak)]),
+        ], from: '2027-01-01', until: '2027-03-31', cheapHours: '00:00–06:00'),
+        TariffPeriod([
+          TariffRow(['all'], Band.mid),
+        ], from: '2027-04-01', until: '2027-09-30', cheapHours: ''),
+        TariffPeriod([
+          TariffRow(['all'], Band.mid, hours: [TariffHours(0, 360, Band.offPeak), TariffHours(990, 1140, Band.peak)]),
+        ], from: '2027-10-01', until: '2027-12-31', cheapHours: '00:00–06:00'),
+      ],
+  ),
+  TariffRule(RuleMeta('de_m3_huntetal', sourceName: 'Stadtwerke EVB Huntetal Netz, Preisblatt Strom 2027', sourceUrl: 'https://www.stadtwerke-huntetal.de/de/Netze/Netzbetrieb/stromnetz/Netzzugang-Entgelte/Preisblatt-Strom-2027-Stadtwerke-EVB-Huntetal-Netz-GmbH-endgueltig.pdf', checked: '2026-12-25', reviewBy: '2027-12-01', hideAfter: '2028-06-01', validFrom: '2027-01-01', validUntil: '2027-12-31'),
+      id: 'de_m3_huntetal', name: 'Modul 3', label: 'Stadtwerke EVB Huntetal Netz (Diepholz)',
+      where: [
+        TariffWhere('DE', towns: ['Diepholz'], auto: false),
+      ],
+      bands: [Band.offPeak, Band.mid, Band.peak],
+      cheapHours: '23:45–05:45',
+      listed: false,
+      gridFee: true,
+      periods: [
+        TariffPeriod([
+          TariffRow(['all'], Band.mid, hours: [TariffHours(0, 345, Band.offPeak), TariffHours(1020, 1170, Band.peak), TariffHours(1425, 1440, Band.offPeak)]),
+        ], from: '2027-01-01', until: '2027-03-31', cheapHours: '23:45–05:45'),
+        TariffPeriod([
+          TariffRow(['all'], Band.mid),
+        ], from: '2027-04-01', until: '2027-09-30', cheapHours: ''),
+        TariffPeriod([
+          TariffRow(['all'], Band.mid, hours: [TariffHours(0, 345, Band.offPeak), TariffHours(1020, 1170, Band.peak), TariffHours(1425, 1440, Band.offPeak)]),
+        ], from: '2027-10-01', until: '2027-12-31', cheapHours: '23:45–05:45'),
+      ],
+  ),
+  TariffRule(RuleMeta('de_m3_osterholz', sourceName: 'Osterholzer Stadtwerke, Preisblatt Strom 2027', sourceUrl: 'https://osterholzer-stadtwerke.de/wp-content/uploads/2026/12/Preisblatt-NNE-Strom-2027-Osterolzer-SW.pdf', checked: '2026-12-25', reviewBy: '2027-12-01', hideAfter: '2028-06-01', validFrom: '2027-01-01', validUntil: '2027-12-31'),
+      id: 'de_m3_osterholz', name: 'Modul 3', label: 'Osterholzer Stadtwerke',
+      where: [
+        TariffWhere('DE', towns: ['Osterholz-Scharmbeck'], auto: false),
+      ],
+      bands: [Band.offPeak, Band.mid, Band.peak],
+      cheapHours: '23:00–07:00',
+      listed: false,
+      gridFee: true,
+      periods: [
+        TariffPeriod([
+          TariffRow(['all'], Band.mid, hours: [TariffHours(0, 420, Band.offPeak), TariffHours(660, 780, Band.peak), TariffHours(1020, 1140, Band.peak), TariffHours(1380, 1440, Band.offPeak)]),
+        ], from: '2027-01-01', until: '2027-03-31', cheapHours: '23:00–07:00'),
+        TariffPeriod([
+          TariffRow(['all'], Band.mid),
+        ], from: '2027-04-01', until: '2027-09-30', cheapHours: ''),
+        TariffPeriod([
+          TariffRow(['all'], Band.mid, hours: [TariffHours(0, 420, Band.offPeak), TariffHours(660, 780, Band.peak), TariffHours(1020, 1140, Band.peak), TariffHours(1380, 1440, Band.offPeak)]),
+        ], from: '2027-10-01', until: '2027-12-31', cheapHours: '23:00–07:00'),
+      ],
+  ),
+  TariffRule(RuleMeta('de_m3_heilbronner_land', sourceName: 'Netzgesellschaft Heilbronner Land, Preisblatt Strom 2027', sourceUrl: 'https://www.n-hl.de/netznutzung/preisblaetter.html?file=files/downloads/pdf/netznutzung_strom/preisblaetter/NHL_Preisblaetter_Strom_2027.pdf&cid=5570', checked: '2026-12-25', reviewBy: '2027-12-01', hideAfter: '2028-06-01', validFrom: '2027-01-01', validUntil: '2027-12-31'),
+      id: 'de_m3_heilbronner_land', name: 'Modul 3', label: 'Netzgesellschaft Heilbronner Land',
+      where: [
+        TariffWhere('DE', auto: false),
+      ],
+      bands: [Band.offPeak, Band.mid, Band.peak],
+      cheapHours: '00:00–06:00',
+      listed: false,
+      gridFee: true,
+      periods: [
+        TariffPeriod([
+          TariffRow(['all'], Band.mid, hours: [TariffHours(0, 360, Band.offPeak), TariffHours(1020, 1200, Band.peak)]),
+        ]),
+      ],
+  ),
+  TariffRule(RuleMeta('de_m3_kempen', sourceName: 'Stadtwerke Kempen, Preisblatt Strom 2027', sourceUrl: 'https://www.stadtwerke-kempen.de/de/Strom/Stromnetz1/Netznutzungsentgelte/Netznutzungsentgelte-Strom-2027.pdf', checked: '2026-12-25', reviewBy: '2027-12-01', hideAfter: '2028-06-01', validFrom: '2027-01-01', validUntil: '2027-12-31'),
+      id: 'de_m3_kempen', name: 'Modul 3', label: 'Stadtwerke Kempen',
+      where: [
+        TariffWhere('DE', towns: ['Kempen'], auto: false),
+      ],
+      bands: [Band.offPeak, Band.mid, Band.peak],
+      cheapHours: '01:00–05:15',
+      listed: false,
+      gridFee: true,
+      periods: [
+        TariffPeriod([
+          TariffRow(['all'], Band.mid, hours: [TariffHours(60, 315, Band.offPeak), TariffHours(1020, 1140, Band.peak)]),
+        ]),
+      ],
+  ),
+  TariffRule(RuleMeta('de_m3_luenen', sourceName: 'Stadtwerke Lünen, Preisblatt Strom 2027', sourceUrl: 'https://www.stadtwerke-luenen.de/fileadmin/dokumente/strom/SWL_Netznutzung_Strom_Preisblatt_2027_vorl%C3%A4ufig.pdf', checked: '2026-12-25', reviewBy: '2027-01-31', hideAfter: '2027-07-31', validFrom: '2027-01-01', validUntil: '2027-12-31'),
+      id: 'de_m3_luenen', name: 'Modul 3', label: 'Stadtwerke Lünen',
+      where: [
+        TariffWhere('DE', towns: ['Lünen'], auto: false),
+      ],
+      bands: [Band.offPeak, Band.mid, Band.peak],
+      cheapHours: '23:00–06:45',
+      listed: false,
+      gridFee: true,
+      periods: [
+        TariffPeriod([
+          TariffRow(['all'], Band.mid, hours: [TariffHours(0, 405, Band.offPeak), TariffHours(510, 915, Band.peak), TariffHours(1035, 1275, Band.peak), TariffHours(1380, 1440, Band.offPeak)]),
+        ], from: '2027-01-01', until: '2027-03-31', cheapHours: '23:00–06:45'),
+        TariffPeriod([
+          TariffRow(['all'], Band.mid),
+        ], from: '2027-04-01', until: '2027-09-30', cheapHours: ''),
+        TariffPeriod([
+          TariffRow(['all'], Band.mid, hours: [TariffHours(0, 405, Band.offPeak), TariffHours(510, 915, Band.peak), TariffHours(1035, 1275, Band.peak), TariffHours(1380, 1440, Band.offPeak)]),
+        ], from: '2027-10-01', until: '2027-12-31', cheapHours: '23:00–06:45'),
+      ],
+  ),
+  TariffRule(RuleMeta('de_m3_leinenetz', sourceName: 'LeineNetz, Preisblatt Strom 2027', sourceUrl: 'https://www.leinenetz.de/_Resources/Persistent/2/0/b/e/20bea4a9bda9dba3dd9042b1f1e9f97b128b55b2/2026-12-10%2C%20LNG_PB_STROM_2027.pdf', checked: '2026-12-25', reviewBy: '2027-12-01', hideAfter: '2028-06-01', validFrom: '2027-01-01', validUntil: '2027-12-31'),
+      id: 'de_m3_leinenetz', name: 'Modul 3', label: 'LeineNetz (Garbsen, Neustadt)',
+      where: [
+        TariffWhere('DE', towns: ['Garbsen'], auto: false),
+      ],
+      bands: [Band.offPeak, Band.mid, Band.peak],
+      cheapHours: '23:30–06:15',
+      listed: false,
+      gridFee: true,
+      periods: [
+        TariffPeriod([
+          TariffRow(['all'], Band.mid),
+        ], from: '2027-01-01', until: '2027-06-30', cheapHours: ''),
+        TariffPeriod([
+          TariffRow(['all'], Band.mid, hours: [TariffHours(0, 375, Band.offPeak), TariffHours(1035, 1155, Band.peak), TariffHours(1410, 1440, Band.offPeak)]),
+        ], from: '2027-07-01', until: '2027-12-31', cheapHours: '23:30–06:15'),
+      ],
+  ),
+  TariffRule(RuleMeta('de_m3_bietigheim', sourceName: 'Stadtwerke Bietigheim-Bissingen, Preisblatt Strom 2027', sourceUrl: 'https://www.sw-bb.de/_Resources/Persistent/a/8/3/2/a832402099c68b9eaec15912951b235200964fce/vorl%C3%A4ufige%20stromnetzentgelte_2027.pdf', checked: '2026-12-25', reviewBy: '2027-01-31', hideAfter: '2027-07-31', validFrom: '2027-01-01', validUntil: '2027-12-31'),
+      id: 'de_m3_bietigheim', name: 'Modul 3', label: 'Stadtwerke Bietigheim-Bissingen',
+      where: [
+        TariffWhere('DE', towns: ['Bietigheim-Bissingen'], auto: false),
+      ],
+      bands: [Band.offPeak, Band.mid, Band.peak],
+      cheapHours: '01:00–05:45',
+      listed: false,
+      gridFee: true,
+      periods: [
+        TariffPeriod([
+          TariffRow(['all'], Band.mid, hours: [TariffHours(60, 345, Band.offPeak), TariffHours(1020, 1185, Band.peak)]),
+        ], from: '2027-01-01', until: '2027-03-31', cheapHours: '01:00–05:45'),
+        TariffPeriod([
+          TariffRow(['all'], Band.mid),
+        ], from: '2027-04-01', until: '2027-09-30', cheapHours: ''),
+        TariffPeriod([
+          TariffRow(['all'], Band.mid, hours: [TariffHours(60, 345, Band.offPeak), TariffHours(1020, 1185, Band.peak)]),
+        ], from: '2027-10-01', until: '2027-12-31', cheapHours: '01:00–05:45'),
+      ],
+  ),
+  TariffRule(RuleMeta('de_m3_duelmen', sourceName: 'Stadtwerke Dülmen, Preisblatt Strom 2027', sourceUrl: 'https://www.stadtwerke-duelmen.de/download/preisblatt-netznutzung-strom/?tmstv=1798156890', checked: '2026-12-25', reviewBy: '2027-12-01', hideAfter: '2028-06-01', validFrom: '2027-01-01', validUntil: '2027-12-31'),
+      id: 'de_m3_duelmen', name: 'Modul 3', label: 'Stadtwerke Dülmen',
+      where: [
+        TariffWhere('DE', towns: ['Dülmen'], auto: false),
+      ],
+      bands: [Band.offPeak, Band.mid, Band.peak],
+      cheapHours: '00:00–06:00',
+      listed: false,
+      gridFee: true,
+      periods: [
+        TariffPeriod([
+          TariffRow(['all'], Band.mid, hours: [TariffHours(0, 360, Band.offPeak), TariffHours(900, 1200, Band.peak)]),
+        ]),
+      ],
+  ),
+  TariffRule(RuleMeta('de_m3_greven', sourceName: 'Stadtwerke Greven, Preisblatt Strom 2027', sourceUrl: 'https://netz.stadtwerke-greven.de/de/Stromnetz/20261215-Strom-Preisblatt-2027.pdf', checked: '2026-12-25', reviewBy: '2027-12-01', hideAfter: '2028-06-01', validFrom: '2027-01-01', validUntil: '2027-12-31'),
+      id: 'de_m3_greven', name: 'Modul 3', label: 'Stadtwerke Greven',
+      where: [
+        TariffWhere('DE', towns: ['Greven'], auto: false),
+      ],
+      bands: [Band.offPeak, Band.mid, Band.peak],
+      cheapHours: '01:00–06:00',
+      listed: false,
+      gridFee: true,
+      periods: [
+        TariffPeriod([
+          TariffRow(['all'], Band.mid, hours: [TariffHours(60, 360, Band.offPeak), TariffHours(690, 780, Band.peak), TariffHours(1050, 1110, Band.peak)]),
+        ], from: '2027-01-01', until: '2027-03-31', cheapHours: '01:00–06:00'),
+        TariffPeriod([
+          TariffRow(['all'], Band.mid),
+        ], from: '2027-04-01', until: '2027-09-30', cheapHours: ''),
+        TariffPeriod([
+          TariffRow(['all'], Band.mid, hours: [TariffHours(60, 360, Band.offPeak), TariffHours(690, 780, Band.peak), TariffHours(1050, 1110, Band.peak)]),
+        ], from: '2027-10-01', until: '2027-12-31', cheapHours: '01:00–06:00'),
+      ],
+  ),
+  TariffRule(RuleMeta('de_m3_deggendorf', sourceName: 'Stadtwerke Deggendorf, Preisblatt Strom 2027', sourceUrl: 'https://www.stadtwerke-deggendorf.de/download-global/send/9-stromnetz-netzzugang/137-preisblatt-netzentgelte-2027', checked: '2026-12-25', reviewBy: '2027-12-01', hideAfter: '2028-06-01', validFrom: '2027-01-01', validUntil: '2027-12-31'),
+      id: 'de_m3_deggendorf', name: 'Modul 3', label: 'Stadtwerke Deggendorf',
+      where: [
+        TariffWhere('DE', towns: ['Deggendorf'], auto: false),
+      ],
+      bands: [Band.offPeak, Band.mid, Band.peak],
+      cheapHours: '10:15–15:15',
+      listed: false,
+      gridFee: true,
+      periods: [
+        TariffPeriod([
+          TariffRow(['all'], Band.mid),
+        ], from: '2027-01-01', until: '2027-03-31', cheapHours: ''),
+        TariffPeriod([
+          TariffRow(['all'], Band.mid, hours: [TariffHours(615, 915, Band.offPeak), TariffHours(1080, 1230, Band.peak)]),
+        ], from: '2027-04-01', until: '2027-09-30', cheapHours: '10:15–15:15'),
+        TariffPeriod([
+          TariffRow(['all'], Band.mid),
+        ], from: '2027-10-01', until: '2027-12-31', cheapHours: ''),
+      ],
+  ),
+  TariffRule(RuleMeta('de_m3_witten', sourceName: 'Stadtwerke Witten, Preisblatt Strom 2027', sourceUrl: 'https://netze.stadtwerke-witten.de/media/documents/STWW_NS_-_Netzentgelte_Strom_2027.pdf', checked: '2026-12-25', reviewBy: '2027-12-01', hideAfter: '2028-06-01', validFrom: '2027-01-01', validUntil: '2027-12-31'),
+      id: 'de_m3_witten', name: 'Modul 3', label: 'Stadtwerke Witten',
+      where: [
+        TariffWhere('DE', towns: ['Witten'], auto: false),
+      ],
+      bands: [Band.offPeak, Band.mid, Band.peak],
+      cheapHours: '00:30–05:30',
+      listed: false,
+      gridFee: true,
+      periods: [
+        TariffPeriod([
+          TariffRow(['all'], Band.mid, hours: [TariffHours(30, 330, Band.offPeak), TariffHours(660, 780, Band.peak), TariffHours(1065, 1215, Band.peak)]),
+        ], from: '2027-01-01', until: '2027-03-31', cheapHours: '00:30–05:30'),
+        TariffPeriod([
+          TariffRow(['all'], Band.mid),
+        ], from: '2027-04-01', until: '2027-09-30', cheapHours: ''),
+        TariffPeriod([
+          TariffRow(['all'], Band.mid, hours: [TariffHours(30, 330, Band.offPeak), TariffHours(660, 780, Band.peak), TariffHours(1065, 1215, Band.peak)]),
+        ], from: '2027-10-01', until: '2027-12-31', cheapHours: '00:30–05:30'),
+      ],
+  ),
+  TariffRule(RuleMeta('de_m3_steinfurt', sourceName: 'Stadtwerke Steinfurt, Preisblatt Strom 2027', sourceUrl: 'https://www.swst.de/medien/stromnetz/vorlaeufiges_preisblatt_strom_2027_sw-steinfurt.pdf', checked: '2026-12-25', reviewBy: '2027-12-01', hideAfter: '2028-06-01', validFrom: '2027-01-01', validUntil: '2027-12-31'),
+      id: 'de_m3_steinfurt', name: 'Modul 3', label: 'Stadtwerke Steinfurt',
+      where: [
+        TariffWhere('DE', towns: ['Steinfurt'], auto: false),
+      ],
+      bands: [Band.offPeak, Band.mid, Band.peak],
+      cheapHours: '01:00–05:15',
+      listed: false,
+      gridFee: true,
+      periods: [
+        TariffPeriod([
+          TariffRow(['all'], Band.mid, hours: [TariffHours(60, 315, Band.offPeak), TariffHours(1020, 1140, Band.peak)]),
+        ]),
+      ],
+  ),
+  TariffRule(RuleMeta('de_m3_emsdetten', sourceName: 'Stadtwerke Emsdetten, Preisblatt Strom 2027', sourceUrl: 'https://www.stadtwerke-emsdetten.de/wp-content/uploads/Preisblatt_Strom_NN_2027-1.pdf', checked: '2026-12-25', reviewBy: '2027-12-01', hideAfter: '2028-06-01', validFrom: '2027-01-01', validUntil: '2027-12-31'),
+      id: 'de_m3_emsdetten', name: 'Modul 3', label: 'Stadtwerke Emsdetten',
+      where: [
+        TariffWhere('DE', towns: ['Emsdetten'], auto: false),
+      ],
+      bands: [Band.offPeak, Band.mid, Band.peak],
+      cheapHours: '00:00–05:00',
+      listed: false,
+      gridFee: true,
+      periods: [
+        TariffPeriod([
+          TariffRow(['all'], Band.mid, hours: [TariffHours(0, 300, Band.offPeak), TariffHours(1020, 1170, Band.peak)]),
+        ], from: '2027-01-01', until: '2027-03-31', cheapHours: '00:00–05:00'),
+        TariffPeriod([
+          TariffRow(['all'], Band.mid),
+        ], from: '2027-04-01', until: '2027-09-30', cheapHours: ''),
+        TariffPeriod([
+          TariffRow(['all'], Band.mid, hours: [TariffHours(0, 300, Band.offPeak), TariffHours(1020, 1170, Band.peak)]),
+        ], from: '2027-10-01', until: '2027-12-31', cheapHours: '00:00–05:00'),
+      ],
+  ),
+  TariffRule(RuleMeta('de_m3_potsdam', sourceName: 'Netzgesellschaft Potsdam, Preisblatt Strom 2027', sourceUrl: 'https://www.ngp-potsdam.de/content/pdf/unsere_sparten_1/strom_1/veroeffentlichungspflichten_strom/netzentgelte_strom/preisblatt_strom_2027_endg__nne_17_12__mit_umlagen.pdf', checked: '2026-12-25', reviewBy: '2027-12-01', hideAfter: '2028-06-01', validFrom: '2027-01-01', validUntil: '2027-12-31'),
+      id: 'de_m3_potsdam', name: 'Modul 3', label: 'Netzgesellschaft Potsdam',
+      where: [
+        TariffWhere('DE', towns: ['Potsdam'], auto: false),
+      ],
+      bands: [Band.offPeak, Band.mid, Band.peak],
+      cheapHours: '00:00–06:00',
+      listed: false,
+      gridFee: true,
+      periods: [
+        TariffPeriod([
+          TariffRow(['all'], Band.mid, hours: [TariffHours(0, 360, Band.offPeak), TariffHours(675, 795, Band.peak), TariffHours(1020, 1185, Band.peak)]),
+        ], from: '2027-01-01', until: '2027-03-31', cheapHours: '00:00–06:00'),
+        TariffPeriod([
+          TariffRow(['all'], Band.mid),
+        ], from: '2027-04-01', until: '2027-09-30', cheapHours: ''),
+        TariffPeriod([
+          TariffRow(['all'], Band.mid, hours: [TariffHours(0, 360, Band.offPeak), TariffHours(675, 795, Band.peak), TariffHours(1020, 1185, Band.peak)]),
+        ], from: '2027-10-01', until: '2027-12-31', cheapHours: '00:00–06:00'),
+      ],
+  ),
+  TariffRule(RuleMeta('de_m3_peine', sourceName: 'Stadtwerke Peine, Preisblatt Strom 2027', sourceUrl: 'https://www.stadtwerke-peine.de/files/12726-10628-0-934b/Preisblatt%20Strom%20NNE%202027%20SW%20Peine%20GmbH.pdf.pdf', checked: '2026-12-25', reviewBy: '2027-12-01', hideAfter: '2028-06-01', validFrom: '2027-01-01', validUntil: '2027-12-31'),
+      id: 'de_m3_peine', name: 'Modul 3', label: 'Stadtwerke Peine',
+      where: [
+        TariffWhere('DE', towns: ['Peine'], auto: false),
+      ],
+      bands: [Band.offPeak, Band.mid, Band.peak],
+      cheapHours: '23:30–06:15',
+      listed: false,
+      gridFee: true,
+      periods: [
+        TariffPeriod([
+          TariffRow(['all'], Band.mid, hours: [TariffHours(0, 375, Band.offPeak), TariffHours(1080, 1215, Band.peak), TariffHours(1410, 1440, Band.offPeak)]),
+        ], from: '2027-01-01', until: '2027-03-31', cheapHours: '23:30–06:15'),
+        TariffPeriod([
+          TariffRow(['all'], Band.mid),
+        ], from: '2027-04-01', until: '2027-09-30', cheapHours: ''),
+        TariffPeriod([
+          TariffRow(['all'], Band.mid, hours: [TariffHours(0, 375, Band.offPeak), TariffHours(1080, 1215, Band.peak), TariffHours(1410, 1440, Band.offPeak)]),
+        ], from: '2027-10-01', until: '2027-12-31', cheapHours: '23:30–06:15'),
+      ],
+  ),
+  TariffRule(RuleMeta('de_m3_bad_kreuznach', sourceName: 'Stadtwerke Bad Kreuznach, Preisblatt Strom 2027', sourceUrl: 'https://www.kreuznacherstadtwerke.de/fileadmin/user_upload/_Energie-fuer-Ihr-Zuhause/Netz/Preisblaetter_Stromnetz_2027_Stadtwerke_GmbH_Bad_Kreuznach.pdf', checked: '2026-12-25', reviewBy: '2027-12-01', hideAfter: '2028-06-01', validFrom: '2027-01-01', validUntil: '2027-12-31'),
+      id: 'de_m3_bad_kreuznach', name: 'Modul 3', label: 'Stadtwerke Bad Kreuznach',
+      where: [
+        TariffWhere('DE', towns: ['Bad Kreuznach'], auto: false),
+      ],
+      bands: [Band.offPeak, Band.mid, Band.peak],
+      cheapHours: '20:00–07:00',
+      listed: false,
+      gridFee: true,
+      periods: [
+        TariffPeriod([
+          TariffRow(['all'], Band.mid, hours: [TariffHours(0, 420, Band.offPeak), TariffHours(660, 780, Band.peak), TariffHours(960, 1200, Band.peak), TariffHours(1200, 1440, Band.offPeak)]),
+        ], from: '2027-01-01', until: '2027-03-31', cheapHours: '20:00–07:00'),
+        TariffPeriod([
+          TariffRow(['all'], Band.mid),
+        ], from: '2027-04-01', until: '2027-09-30', cheapHours: ''),
+        TariffPeriod([
+          TariffRow(['all'], Band.mid, hours: [TariffHours(0, 420, Band.offPeak), TariffHours(660, 780, Band.peak), TariffHours(960, 1200, Band.peak), TariffHours(1200, 1440, Band.offPeak)]),
+        ], from: '2027-10-01', until: '2027-12-31', cheapHours: '20:00–07:00'),
+      ],
+  ),
+  TariffRule(RuleMeta('de_m3_swl_lengerich', sourceName: 'SWL Verteilungsnetzgesellschaft, Preisblatt Strom 2027', sourceUrl: 'https://netzinfo.swl-unser-stadtwerk.de/wp-content/uploads/2026/12/Endgueltiges-PB-2027-VNG-Strom.pdf', checked: '2026-12-25', reviewBy: '2027-12-01', hideAfter: '2028-06-01', validFrom: '2027-01-01', validUntil: '2027-12-31'),
+      id: 'de_m3_swl_lengerich', name: 'Modul 3', label: 'SWL Verteilungsnetzgesellschaft (Lengerich)',
+      where: [
+        TariffWhere('DE', towns: ['Lengerich'], auto: false),
+      ],
+      bands: [Band.offPeak, Band.mid, Band.peak],
+      cheapHours: '03:00–04:00',
+      listed: false,
+      gridFee: true,
+      periods: [
+        TariffPeriod([
+          TariffRow(['all'], Band.mid, hours: [TariffHours(180, 240, Band.offPeak), TariffHours(720, 840, Band.peak)]),
+        ]),
+      ],
+  ),
+  TariffRule(RuleMeta('de_m3_stade', sourceName: 'Stadtwerke Stade, Preisblatt Strom 2027', sourceUrl: 'https://www.stadtwerke-stade.de/fileadmin/Assets/Downloads/Netzdaten/Netzdaten_Strom/Netzentgelte_Strom/Allgemeine_Dokumente/Vorl%C3%A4ufiges_Preisblatt_per_15.10.2026_Netzentgelte_SWS_Strom_ab_01.01.2027_V1.pdf', checked: '2026-12-25', reviewBy: '2027-01-31', hideAfter: '2027-07-31', validFrom: '2027-01-01', validUntil: '2027-12-31'),
+      id: 'de_m3_stade', name: 'Modul 3', label: 'Stadtwerke Stade',
+      where: [
+        TariffWhere('DE', towns: ['Stade'], auto: false),
+      ],
+      bands: [Band.offPeak, Band.mid, Band.peak],
+      cheapHours: '00:00–06:00',
+      listed: false,
+      gridFee: true,
+      periods: [
+        TariffPeriod([
+          TariffRow(['all'], Band.mid),
+        ], from: '2027-01-01', until: '2027-06-30', cheapHours: ''),
+        TariffPeriod([
+          TariffRow(['all'], Band.mid, hours: [TariffHours(0, 360, Band.offPeak), TariffHours(1020, 1260, Band.peak)]),
+        ], from: '2027-07-01', until: '2027-12-31', cheapHours: '00:00–06:00'),
+      ],
+  ),
+  TariffRule(RuleMeta('de_m3_homburg', sourceName: 'Stadtwerke Homburg, Preisblatt Strom 2027', sourceUrl: 'https://www.stadtwerke-homburg.de/fileadmin/dokumente/Netze/Stromnetz/Netzentgelte/2027/20270101_STROM_01_Netzentgelte_SWH_2027_final.pdf', checked: '2026-12-25', reviewBy: '2027-12-01', hideAfter: '2028-06-01', validFrom: '2027-01-01', validUntil: '2027-12-31'),
+      id: 'de_m3_homburg', name: 'Modul 3', label: 'Stadtwerke Homburg',
+      where: [
+        TariffWhere('DE', towns: ['Homburg'], auto: false),
+      ],
+      bands: [Band.offPeak, Band.mid, Band.peak],
+      cheapHours: '23:00–06:30',
+      listed: false,
+      gridFee: true,
+      periods: [
+        TariffPeriod([
+          TariffRow(['all'], Band.mid, hours: [TariffHours(0, 390, Band.offPeak), TariffHours(690, 750, Band.peak), TariffHours(1080, 1200, Band.peak), TariffHours(1380, 1440, Band.offPeak)]),
+        ], from: '2027-01-01', until: '2027-03-31', cheapHours: '23:00–06:30'),
+        TariffPeriod([
+          TariffRow(['all'], Band.mid),
+        ], from: '2027-04-01', until: '2027-09-30', cheapHours: ''),
+        TariffPeriod([
+          TariffRow(['all'], Band.mid, hours: [TariffHours(0, 390, Band.offPeak), TariffHours(690, 750, Band.peak), TariffHours(1080, 1200, Band.peak), TariffHours(1380, 1440, Band.offPeak)]),
+        ], from: '2027-10-01', until: '2027-12-31', cheapHours: '23:00–06:30'),
       ],
   ),
 ];

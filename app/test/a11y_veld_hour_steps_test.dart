@@ -46,7 +46,7 @@ void main() {
     priceStripHourTapEnabled = kPriceStripHourTap;
   });
 
-  testWidgets('increase steps to the next hour, in a live region', (t) async {
+  testWidgets('increase steps to the next hour, read once', (t) async {
     final sem = t.ensureSemantics();
     priceStripHourTapEnabled = true;
     await t.pumpWidget(_strip(_hours(DateTime.utc(2026, 11, 8, 23))));
@@ -65,8 +65,10 @@ void main() {
     await t.pump();
     expect(t.widget<Text>(find.byKey(const ValueKey('stroomkaart_uur'))).data,
         contains('01:00'));
+    // The phone reads the new value of the strip itself: a live line under
+    // it read every step a second time.
     final live = t.getSemantics(find.byKey(const ValueKey('stroomkaart_uur')));
-    expect(live.getSemanticsData().flagsCollection.isLiveRegion, isTrue);
+    expect(live.getSemanticsData().flagsCollection.isLiveRegion, isFalse);
     sem.dispose();
   });
 

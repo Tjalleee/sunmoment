@@ -25,6 +25,7 @@ import '../../data/day_prices.dart' show offersDynamicPrices;
 import '../../data/settings.dart';
 import '../../l10n/strings.dart';
 import '../icon_scale.dart';
+import '../leave_time.dart';
 import '../place_picker.dart';
 import '../setup_fields.dart';
 import '../today/ask_cards.dart' show eveningHelpsWhenAway;
@@ -87,7 +88,7 @@ class HomeAwayGroup extends SettingsGroup {
             // a25fix5 (home-2): with a week schedule a tap is an answer for
             // every day (it clears the schedule below).
             if (v == s.someoneHome && s.weekHome == null) return;
-            _change(() {
+            final back = _change(() {
               s.someoneHome = v;
               // Away in the daytime: plan the washing to be done when
               // someone comes home (17:00 unless changed).
@@ -103,7 +104,9 @@ class HomeAwayGroup extends SettingsGroup {
                 s.morningNotification &&
                 !s.eveningNotification &&
                 eveningHelpsWhenAway(s)) {
-              unawaited(eveningOnForAway());
+              unawaited(eveningOnForAway(
+                  what: back == null ? null : S.weekroosterTitel,
+                  undo: back));
             }
           },
         ),
@@ -182,6 +185,15 @@ class HomeAwayGroup extends SettingsGroup {
             ),
           ],
         ],
+        if (leaveTimeMatters(s)) ...[
+          const SizedBox(height: 8),
+          LeaveTimeHint(
+              settings: s,
+              onChanged: () {
+                setState(() {});
+                unawaited(save());
+              }),
+        ],
         // r4-m1 (review 4, #34): per weekday, only here (not in the start).
         // Spacing standard (21 Nov 2026): not flush under the box above.
         const SizedBox(height: 12),
@@ -200,22 +212,22 @@ class HomeAwayGroup extends SettingsGroup {
   }
 
   /// One answer for every day, saved. Where it wipes a week filled in day
-  /// by day, "Ongedaan maken" brings that week back.
-  void _change(VoidCallback apply) {
+  /// by day, "Ongedaan maken" brings that week back; returned, for a
+  /// message that takes that bar's place.
+  VoidCallback? _change(VoidCallback apply) {
     final week = s.weekHome;
     final home = s.someoneHome, hour = s.homecomingHour;
     setState(apply);
     // Answered here: Today does not ask it again.
     s.openAsks.remove(Settings.askHome);
     unawaited(save());
-    if (week == null || s.weekHome != null) return;
-    settingsChanged(
-        host,
-        S.weekroosterTitel,
-        () => s
-          ..weekHome = week
-          ..someoneHome = home
-          ..homecomingHour = hour);
+    if (week == null || s.weekHome != null) return null;
+    void back() => s
+      ..weekHome = week
+      ..someoneHome = home
+      ..homecomingHour = hour;
+    settingsChanged(host, S.weekroosterTitel, back);
+    return back;
   }
 
   /// "Overdag niemand thuis · niet 's nachts", or the pause.
@@ -439,9 +451,11 @@ class HomeAwayGroup extends SettingsGroup {
     // ([Settings.quietRange] is null then).
     Widget hour(String label, int value, int other,
             ValueChanged<int> onSelected, String key) =>
-        DropdownMenu<int>(
-          key: ValueKey(key),
+        sizedMenu(
           width: scaledMenuWidth(context, 150),
+          menu: DropdownMenu<int>(
+          key: ValueKey(key),
+          expandedInsets: EdgeInsets.zero,
           menuHeight: 300,
           label: Text(label),
           initialSelection: value,
@@ -457,15 +471,17 @@ class HomeAwayGroup extends SettingsGroup {
             setState(() => onSelected(h));
             save();
           },
-        );
+        ));
     // [kQuietHalfHours]: the same dropdown in half hours, the value in
     // minutes of the day.
     String clock(int m) => hhmm(DateTime(2000, 1, 1, m ~/ 60, m % 60));
     Widget halfHour(String label, int value, int other,
             void Function(int h, int m) onSelected, String key) =>
-        DropdownMenu<int>(
-          key: ValueKey(key),
+        sizedMenu(
           width: scaledMenuWidth(context, 150),
+          menu: DropdownMenu<int>(
+          key: ValueKey(key),
+          expandedInsets: EdgeInsets.zero,
           menuHeight: 300,
           label: Text(label),
           initialSelection: value,
@@ -481,7 +497,7 @@ class HomeAwayGroup extends SettingsGroup {
             setState(() => onSelected(m ~/ 60, m % 60));
             save();
           },
-        );
+        ));
     final half = quietHalfHoursEnabled;
     final from = s.quietFromHour * 60 + (half ? s.quietFromMinute : 0);
     final to = s.quietToHour * 60 + (half ? s.quietToMinute : 0);
@@ -495,7 +511,7 @@ class HomeAwayGroup extends SettingsGroup {
           keepRanges(S.stilleUrenTijden(clock(from), clock(to))),
           S.stilleUrenUitleg,
           if (s.evPhases > 0) S.stilleUrenAuto,
-        ].join(' '))),
+        ].join(S.zinTussen))),
         value: s.quietHours,
         onChanged: (v) {
           setState(() {
@@ -594,9 +610,11 @@ class HomeAwayGroup extends SettingsGroup {
   /// hour that leaves less than 8 hours with the other end is not offered.
   Widget awake(String label, int value, int lo, int hi,
           ValueChanged<int> onSelected, String key) =>
-      DropdownMenu<int>(
-        key: ValueKey(key),
+      sizedMenu(
         width: scaledMenuWidth(context, 150),
+        menu: DropdownMenu<int>(
+        key: ValueKey(key),
+        expandedInsets: EdgeInsets.zero,
         menuHeight: 300,
         label: Text(label),
         initialSelection: value,
@@ -616,7 +634,7 @@ class HomeAwayGroup extends SettingsGroup {
           setState(() => onSelected(h));
           save();
         },
-      );
+      ));
 
   /// Review 5, §3.5 (r5-c): one pause for "Even geen meldingen" (r4-a,
   /// [Settings.quietUntil]: no messages; the plan and the widget stay)

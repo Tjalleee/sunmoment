@@ -189,14 +189,14 @@ void main() {
       expect(p.text, startsWith('Je meldingen staan stil'));
     });
 
-    test('trial over, switched off: said, no button', () {
+    test('trial over, switched off: the way to each', () {
       expect(notificationProblem(diag(unlocked: false), nowUtc: now)!.fix,
-          isNull);
+          NotificationFix.full);
       final off = notificationProblem(
           diag(settings: utrecht()..morningNotification = false),
           nowUtc: now)!;
       expect(off.text, S.checkGeplandUit);
-      expect(off.fix, isNull);
+      expect(off.fix, NotificationFix.messages);
     });
 
     test('Android: notifications, then the morning category', () {

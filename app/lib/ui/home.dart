@@ -4,6 +4,7 @@ import 'package:flutter/material.dart';
 
 import '../background/notifications.dart' show Notifications;
 import '../background/scheduler.dart';
+import '../background/widget_sync.dart' show dropWidgetPlan;
 import '../billing/shop.dart';
 import '../data/migrations.dart';
 import '../data/settings.dart';
@@ -94,6 +95,8 @@ class _SunMomentHomeState extends State<SunMomentHome> {
     // stop until the settings read again or a new start.
     if (settingsUnreadable) {
       unawaited(Notifications.cancelAllMessages()
+          .catchError((Object e) => logError('settings.unreadable', e)));
+      unawaited(dropWidgetPlan()
           .catchError((Object e) => logError('settings.unreadable', e)));
     }
     if (!mounted) return;

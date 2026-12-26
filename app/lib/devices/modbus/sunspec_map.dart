@@ -12,6 +12,16 @@
 //   124 storage     ChaState @8 uint16 % (ChaState_SF @22), ChaSt @11
 //   802 battery     SoC @11 uint16 % (SoC_SF @56), ChaSt @16 enum16,
 //                   W @47 int16 (W_SF @63)
+//   Read on 25 December 2026, same source:
+//   111/112/113 inverter in float32: W @22, St @38
+//   211–214 meter in float32: W @28
+//   160 MPPT    DCW_SF @4, N @8, then N blocks of 20 from @10: DCW @11
+//   701 DER AC  InvSt @4 (0 OFF, 1 SLEEPING, 2 STARTING, 3 RUNNING,
+//               4 THROTTLED, 5 SHUTTING_DOWN, 6 FAULT, 7 STANDBY),
+//               W @10 int16 ("positive for DER generation"), W_SF @116
+//   713 storage SoC @4 uint16 % (Pct_SF @8)
+//   714 DER DC  NPrt @4, DCW_SF @17, then ports of 25 from @20: PrtTyp @0
+//               (0 PV, 1 ESS, …), DCW @12 int16
 //   ChaSt (124, 802): 1 OFF, 2 EMPTY, 3 DISCHARGING, 4 CHARGING, 5 FULL,
 //                   6 HOLDING, 7 TESTING.
 // "Not implemented": int16 0x8000, uint16 0xFFFF, acc32 0, sunssf 0x8000.
@@ -19,6 +29,8 @@
 // profile: register 40001 = protocol address 40000 [P]); 0 and 50000 are
 // tried too. Pure: no I/O.
 library;
+
+import 'dart:typed_data' show ByteData;
 
 /// "SunS".
 const kSunSpecMarker = [0x5375, 0x6E53];
@@ -32,12 +44,21 @@ const kSunSpecEnd = 0xFFFF;
 /// A chain longer than this is not a real device.
 const kSunSpecMaxModels = 64;
 
+/// The most blocks read of a model that repeats (160, 714).
+const kSunSpecMaxBlocks = 8;
+
 /// How many registers of each model this app needs (ID and L included).
 int sunSpecNeeded(int id) => switch (id) {
       1 => 66,
       101 || 102 || 103 => 39,
+      111 || 112 || 113 => 39,
       >= 201 && <= 204 => 55,
+      >= 211 && <= 214 => 30,
       124 => 23,
+      160 => 10 + 20 * kSunSpecMaxBlocks,
+      701 => 117,
+      713 => 9,
+      714 => 20 + 25 * kSunSpecMaxBlocks,
       802 => 64,
       _ => 0,
     };
@@ -61,6 +82,37 @@ const kSunSpecStFault = 7;
 /// AM25: SunSpec St OFF and STANDBY: the inverter is not producing.
 const kSunSpecStOff = 1;
 const kSunSpecStStandby = 8;
+
+/// SLEEPING: the state at night (SolarEdge: "Sleeping (auto-shutdown) –
+/// Night mode"; Fronius lists it too).
+const kSunSpecStSleeping = 2;
+
+/// The states in which an inverter produces nothing.
+const kSunSpecIdleStates = {
+  kSunSpecStOff,
+  kSunSpecStSleeping,
+  kSunSpecStStandby,
+};
+
+/// Model 701's InvSt in the numbers of the older models' St, so that one
+/// rule decides; null: a state this app does not use.
+int? _stateOf701(int? s) => switch (s) {
+      0 => kSunSpecStOff,
+      1 => kSunSpecStSleeping,
+      6 => kSunSpecStFault,
+      7 => kSunSpecStStandby,
+      _ => null,
+    };
+
+/// float32, high word first; "not implemented" is NaN.
+double? float32(int hi, int lo) {
+  final d = ByteData(4)
+    ..setUint16(0, hi)
+    ..setUint16(2, lo);
+  final v = d.getFloat32(0);
+  return v.isFinite ? v : null;
+}
+
 int? acc32(int hi, int lo) {
   final v = (hi << 16) | lo;
   return v == 0 ? null : v;
@@ -112,8 +164,25 @@ class SunSpecValues {
   int? inverterState;
 
   /// The meter's total power. Its sign differs per device and is not
-  /// verified [NV], so it is kept here but not used as the grid value.
+  /// verified [NV], so it is kept here but not used as the grid value,
+  /// except for a maker whose sign is known ([gridMeterW]).
   double? meterW;
+
+  /// The power of the first meter that its own Common block calls
+  /// "Export+Import" (SolarEdge's option text): the one at the grid
+  /// connection, not a production or consumption meter. Sign as read.
+  double? gridMeterW;
+
+  /// The options text (Opt) of the last Common block after the first: a
+  /// meter behind the inverter has its own.
+  String? _meterOption;
+  bool _hasCommon = false;
+
+  /// DC power per tracker (model 160), in the device's order.
+  List<double?> trackersW = const [];
+
+  /// The panels' DC power from model 714's ports of type PV.
+  double? pvPortsW;
 
   /// Battery charge (%), from 802 or else 124.
   double? socPct;
@@ -133,19 +202,66 @@ void readSunSpecModel(SunSpecModel m, List<int> r, SunSpecValues v) {
   int? i16(int i) => at(i) == null ? null : int16(at(i)!);
   int? u16(int i) => at(i) == null ? null : uint16(at(i)!);
   int? sf(int i) => at(i) == null ? null : sunssf(at(i)!);
+  double? f32(int i) =>
+      at(i) == null || at(i + 1) == null ? null : float32(at(i)!, at(i + 1)!);
+  void meter(double? w) {
+    v.meterW ??= w;
+    final opt = v._meterOption?.replaceAll(' ', '').toLowerCase();
+    if (opt == 'export+import') v.gridMeterW ??= w;
+  }
+
   switch (m.id) {
     case 1:
-      if (r.length >= 66) {
+      // A meter behind the inverter brings its own Common block in the same
+      // chain (SolarEdge): the first one is the inverter's.
+      if (v._hasCommon) {
+        v._meterOption =
+            r.length >= 42 ? sunSpecString(r.sublist(34, 42)) : null;
+      } else if (r.length >= 66) {
+        v._hasCommon = true;
         v.manufacturer = sunSpecString(r.sublist(2, 18));
         v.model = sunSpecString(r.sublist(18, 34));
         v.version = sunSpecString(r.sublist(42, 50));
         v.serial = sunSpecString(r.sublist(50, 66));
       }
+    // Some devices put the whole-number and the float model of the same
+    // inverter in one chain: the first with a value counts, never both.
     case 101 || 102 || 103:
-      v.inverterW = scaled(i16(14), sf(15));
-      v.inverterState = at(38) == null ? null : enum16(at(38)!);
+      v.inverterW ??= scaled(i16(14), sf(15));
+      v.inverterState ??= at(38) == null ? null : enum16(at(38)!);
+    case 111 || 112 || 113:
+      v.inverterW ??= f32(22);
+      v.inverterState ??= at(38) == null ? null : enum16(at(38)!);
+    case 701:
+      v.inverterW ??= scaled(i16(10), sf(116));
+      v.inverterState ??= _stateOf701(at(4) == null ? null : enum16(at(4)!));
     case >= 201 && <= 204:
-      v.meterW = scaled(i16(18), sf(22));
+      meter(scaled(i16(18), sf(22)));
+    case >= 211 && <= 214:
+      meter(f32(28));
+    case 160:
+      final n = u16(8);
+      if (n == null || n > kSunSpecMaxBlocks) return;
+      v.trackersW = [
+        for (var i = 0; i < n; i++) scaled(u16(10 + 20 * i + 11), sf(4)),
+      ];
+    case 713:
+      v.hasStorage = true;
+      v.socPct ??= scaled(u16(4), sf(8));
+    case 714:
+      final n = u16(4);
+      if (n == null || n > kSunSpecMaxBlocks) return;
+      double? sum;
+      for (var i = 0; i < n; i++) {
+        final p = 20 + 25 * i;
+        if (at(p) == 1) v.hasStorage = true;
+        if (at(p) != 0) continue;
+        final w = scaled(i16(p + 12), sf(17));
+        // One port without a value: the sum would be too low.
+        if (w == null) return;
+        sum = (sum ?? 0) + w;
+      }
+      v.pvPortsW = sum;
     case 124:
       v.hasStorage = true;
       v.socPct ??= scaled(u16(8), sf(22));

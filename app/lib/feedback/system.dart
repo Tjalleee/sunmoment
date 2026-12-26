@@ -61,6 +61,15 @@ class SystemChannel {
   static Future<bool?> batteryUnrestricted() =>
       _call<bool>('batteryUnrestricted');
 
+  /// Which of the planned messages [ids] Android still holds an alarm for
+  /// (none after a forced stop). Null when unknown: iOS, the background.
+  static Future<Set<int>?> heldMessages(Iterable<int> ids) async {
+    if (defaultTargetPlatform != TargetPlatform.android) return null;
+    final held =
+        await _call<List<Object?>>('heldMessages', {'ids': ids.toList()});
+    return held?.whereType<int>().toSet();
+  }
+
   static Future<bool> openAppSettings() async =>
       await _call<bool>('openAppSettings') ?? false;
 

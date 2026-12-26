@@ -28,7 +28,7 @@ import 'package:sunmoment/devices/device_secrets.dart';
 import 'package:sunmoment/l10n/strings.dart';
 import 'package:sunmoment/ui/assumptions_screen.dart';
 import 'package:sunmoment/ui/balcony_trial.dart' show balconyPanelWp;
-import 'package:sunmoment/ui/faq_screen.dart';
+import 'package:sunmoment/ui/faq_search.dart';
 import 'package:sunmoment/ui/grid_company_screen.dart';
 import 'package:sunmoment/ui/info_screens.dart' show oldestRuleCheck, ruleCheckDates;
 import 'package:sunmoment/ui/move_and_shade.dart' show EvChargeFields;
@@ -167,6 +167,9 @@ void main() {
                 .selected,
             isTrue);
         expect(find.text(S.iRichtingGeschat(S.compassLong[4])),
+            findsOneWidget);
+        // Group BN: and how to find out, right there.
+        expect(find.byKey(const ValueKey('panelen_onbekend_hulp')),
             findsOneWidget);
       });
       expect(s, isNotNull);
@@ -391,10 +394,11 @@ void main() {
   });
 
   test('the FAQ search ignores accents', () {
-    expect(faqMatches('Électricité et chauffage', 'electricite'), isTrue);
-    expect(faqMatches('Die Wärmepumpe', 'warmepumpe'), isTrue);
-    expect(faqMatches('Wat doet de app?', 'app  WAT'), isTrue);
-    expect(faqMatches('Wat doet de app?', 'app hond'), isFalse);
+    List<int> found(String title, String query) =>
+        faqSearch([FaqSearchEntry(title, '', const [])], query);
+    expect(found('Électricité et chauffage', 'electricite'), [0]);
+    expect(found('Die Wärmepumpe', 'warmepumpe'), [0]);
+    expect(found('Wat doet de app?', 'hond'), isEmpty);
   });
 
   group('off-grid fields say a number out of range', () {

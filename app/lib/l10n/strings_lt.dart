@@ -2,6 +2,7 @@ import '../core/day_plan.dart';
 import '../core/place_clock.dart' show clockTexts;
 import '../core/nudge_budget.dart';
 import '../core/explanation.dart';
+import '../core/shift_share.dart' show kSchuifKwh;
 import '../data/countries.dart';
 import '../feedback/feedback_kind.dart';
 import '../feedback/morning_why.dart' show DayNote;
@@ -66,7 +67,7 @@ class StringsLt extends Strings {
       "Čia už į tinklą atiduotą elektrą gaunate mažiau, nei kainuoja elektra iš tinklo. Todėl naudoti ją patiems apsimoka.";
   @override
   String get terugkoopEigen =>
-      "Čia užmokestis už į tinklą atiduotą elektrą nurodytas jūsų pačių sutartyje su tiekėju. Įveskite jį prie savo kainų, ir programėlė parodys, kiek verta naudoti savo elektrą.";
+      "Čia užmokestis už į tinklą atiduotą elektrą nurodytas jūsų pačių sutartyje su tiekėju. Įveskite jį prie savo kainų ($instellingen → $stroomEnPrijs), ir programėlė parodys, kiek verta naudoti savo elektrą.";
   @override
   String get regelPiekNetbedrijf =>
       "Dalis jūsų tinklo mokesčio priklauso nuo to, kiek elektros naudojate vienu metu. Kaip tai matuojama, sprendžia jūsų tinklo operatorius. Daug didelių prietaisų vienu metu paprastai jį padidina.";
@@ -176,7 +177,7 @@ class StringsLt extends Strings {
       'Sekmadienio vakarą: geriausia savaitės skalbimo diena tamsiuoju metų laiku';
   @override
   String weekTitel(int weekday) =>
-      'Geriausia skalbimo diena šią savaitę: ${weekdagLang(weekday)}';
+      'Geriausia skalbimo diena: ${weekdagLang(weekday)}';
   @override
   String weekTekst(String venster) =>
       'Daugiausia saulės apie $venster. Neaišku: tą rytą patikrinkite programėlę.';
@@ -311,9 +312,10 @@ class StringsLt extends Strings {
       'Su elektriniu vandens šildytuvu arba elektromobiliu gali būti '
       '40⁠–⁠370 € per metus.';
   @override
-  String besparingAlgemeenKort(String gap) =>
+  String besparingAlgemeenKort(String gap,
+          {String kwh = kSchuifKwh}) =>
       'Skalbimo mašina, indaplovė ir džiovyklė kartu gali perkelti apie '
-      '50⁠–⁠220 kWh per metus į saulėtas valandas. Kiekviena pačių '
+      '$kwh kWh per metus į saulėtas valandas. Kiekviena pačių '
       'suvartota kWh verta maždaug $gap daugiau nei atiduota į tinklą.';
   @override
   String get besparingAlgemeenExtra =>
@@ -322,6 +324,22 @@ class StringsLt extends Strings {
   String get wattPerPaneelKort => 'Vieno modulio galia, W (žr. pasiūlymą, pvz., 430)';
   @override
   String get codeGekopieerd => 'Kodas nukopijuotas.';
+  // Group BR: the full version, said where a locked part is.
+  @override
+  String get widgetVolledig =>
+      "Valdiklis priklauso pilnajai versijai.";
+  @override
+  String get beurtenVolledig =>
+      "Paleidimų skaičiavimas priklauso pilnajai versijai.";
+  @override
+  String get autoBoilerVolledig =>
+      "Automobilis ir vandens šildytuvas priklauso pilnajai versijai.";
+  @override
+  String proefEinde(String dag, String tijd) =>
+      "Bandomojo laikotarpio pabaiga: $dag, $tijd";
+  @override
+  String proefDaarnaStil(String einde) =>
+      "$einde. Po to pranešimų nebebus.";
   @override
   String get meldingenVolledig => 'Pranešimai yra pilnoje versijoje.';
   @override
@@ -943,7 +961,7 @@ class StringsLt extends Strings {
       "Kiekvienas turėtų galėti protingai naudotis savo saulės elektra ar pigiomis valandomis, net kai kurį laiką trūksta pinigų. Kiekvienos savo saulės elektros kWh, kurią sunaudojate patys, nereikia imti iš tinklo. Todėl SunMoment galite naudotis ir nemokamai. Šiame telefone gaunate viską, be klausimų.";
   @override
   String get gratisVragenUitleg2 =>
-      "Vėliau seksis geriau? Visada galėsite įsigyti programėlę arba palikti arbatpinigių. Taip padėsite ir kitiems, kurie negali sumokėti.";
+      "Vėliau seksis geriau? Visada galėsite įsigyti programėlę arba palikti arbatpinigių ($instellingen → $volledigTitel). Taip padėsite ir kitiems, kurie negali sumokėti.";
   @override
   String get gratisVragenJa =>
       "Naudoti nemokamai";
@@ -979,6 +997,9 @@ class StringsLt extends Strings {
       "Orai: KNMI ir Vokietijos meteorologijos tarnyba (DWD)";
   @override
   String get knmiBron => "Šaltinis: KNMI, CC BY 4.0, apdorota";
+  @override
+  String bronBewerkt(String bron) =>
+      "Šaltinis: $bron, apdorota";
   @override
   String weerKortVan(String namen) => 'Orai: $namen';
   @override
@@ -1059,6 +1080,18 @@ class StringsLt extends Strings {
   @override
   String get thuisAlleenAan =>
       "Tada prietaisą planuojame tik tada, kai kas nors yra namie. Dieną, kai jūsų nėra, jis palauks, kol grįšite.";
+  @override
+  String voorVertrek(String name, int pct, int later) =>
+      "$name: įjunkite prieš pat išeidami. Saulė: ${approxPercent(pct)} (grįžus namo ${approxPercent(later)}). Tik jei tai saugu šiam prietaisui.";
+  @override
+  String zodraThuis(String name) =>
+      "$name: įjunkite vos grįžę namo. Kas valandą saulės vis mažiau.";
+  @override
+  String get avondMaaktNietUit =>
+      "Kai grįžtate namo, saulės jau beveik nėra. Tada nesvarbu, kurią valandą ką nors įjungsite.";
+  @override
+  String get eerderWegHint =>
+      "Išeinate anksčiau? Tegul pranešimas ateina anksčiau.";
   @override
   String nietThuisOpDag(String names, {required bool isToday}) => isToday
       ? "$names: šiandien dieną nieko nėra namie."
@@ -1165,7 +1198,7 @@ class StringsLt extends Strings {
       'Jūsų sutaupymą programėlė skaičiuoja pagal jūsų pigių valandų kainą aukščiau, o ne pagal šią kainą.';
   @override
   String get tariefBandLeeg =>
-      'Aukščiau įrašykite savo pigių ir brangių valandų kainą. Tada programėlė apskaičiuos jūsų sutaupymą.';
+      'Aukščiau įrašykite savo pigių ir brangių valandų kainą.';
   @override
   String get tariefUurUitleg =>
       'Kiek vidutiniškai mokate už kWh su mokesčiais ir PVM. Taigi ne tik tai, kas pridedama prie biržos kainos.';
@@ -1242,7 +1275,25 @@ class StringsLt extends Strings {
       "Pigios tinklo valandos (§ 14a, 3 modulis)";
   @override
   String get netUrenUitleg =>
-      "Ar iš savo tinklo operatoriaus turite laike kintantį tinklo mokestį šilumos siurbliui, įkrovikliui ar namų baterijai? Įveskite pigias valandas iš savo operatoriaus kainyno. Jos skiriasi pagal operatorių; programėlė jų pati nežino.";
+      "Ar iš savo tinklo operatoriaus turite laike kintantį tinklo mokestį šilumos siurbliui, įkrovikliui ar namų baterijai? Pasirinkite savo tinklo operatorių. Jei jo sąraše nėra, įveskite pigias valandas iš jo kainyno.";
+  @override
+  String get netUrenOpRekening =>
+      'Elektros sąskaitoje ieškokite žodžio „Netzbetreiber“. Tai gali būti kita įmonė nei jūsų tiekėjas.';
+  @override
+  String get netUrenZoek =>
+      'Ieškoti pagal pavadinimą arba vietą';
+  @override
+  String get netUrenOmgeving =>
+      'Jūsų apylinkėse';
+  @override
+  String get netUrenAlle =>
+      'Visi tinklo operatoriai';
+  @override
+  String netUrenVanafDag(String datum) =>
+      "Nuo $datum tinklo mokestis priklauso nuo paros laiko. Tada programėlė planuoja pigesnėmis valandomis.";
+  @override
+  String get netUrenZelf =>
+      'Šios įmonės valandų programėlėje nėra. Įveskite jas iš kainyno.';
   @override
   String get netUrenToevoegen =>
       "Pridėti valandas";
@@ -1280,7 +1331,7 @@ class StringsLt extends Strings {
   String get uurEenheid => 'val.';
   @override
   String get ogMeldingSchatting =>
-      "Tai tik įvertis: programėlė nežino, kiek įkrautas jūsų akumuliatorius. Pažiūrėkite, kiek jis įkrautas, ir įveskite tai programėlėje.";
+      "Tai tik įvertis: programėlė nežino, kiek įkrautas jūsų akumuliatorius. Pažiūrėkite, kiek jis įkrautas, ir įveskite tai programėlėje ($vandaag → $ogStandKnop).";
   @override
   String ogOverApparaten(String kwh, {required bool isToday}) => isToday
       ? 'Šiandien lieka: ${approxKwh(kwh)} dideliems prietaisams.'
@@ -1308,7 +1359,7 @@ class StringsLt extends Strings {
   // u3today agent (update 3: the phone's clock is wrong).
   @override
   String get telefoonKlokFout =>
-      "Jūsų telefono laikrodis rodo netikslų laiką. Nustatykite laiką automatiškai, tada programėlės laikai bus teisingi.";
+      "Jūsų telefono laikrodis rodo netikslų laiką. Telefono nustatymuose pasirinkite automatinį laiką, tada programėlės laikai bus teisingi.";
   // u3msg agent (update 3: missed evening messages, the off-grid warning
   // switch while messages are off, D83 clock-change hint).
   @override
@@ -1316,7 +1367,7 @@ class StringsLt extends Strings {
       'Vakarinis pranešimas per pastarąsias dienas neatėjo $n ${_plural(n, one: 'kartą', few: 'kartus', other: 'kartų')}. Dažnai telefonas sustabdo programėlę, kad taupytų akumuliatorių.';
   @override
   String get ogWaarschuwAlsMeldingenAan =>
-      'Veikia, kai pranešimai įjungti.';
+      'Veikia, kai pranešimai įjungti ($grpMeldingenThuis).';
   @override
   String tijdNaKlokwissel(String tijd, String oud) =>
       '$tijd (prietaiso laikrodis dar nepersuktas? Tada $oud)';
@@ -1485,7 +1536,7 @@ class StringsLt extends Strings {
       'Palaukite iki ${_weekdagIki(weekday)}${onzeker ? ' (dar neaišku)' : ''}';
   @override
   String weekTitelApparaten(int weekday) =>
-      'Geriausia diena šią savaitę: ${weekdagLang(weekday)}';
+      'Geriausia diena jūsų prietaisams: ${weekdagLang(weekday)}';
   // GROUP-L end
   // GROUP-J agent (cycle 3, systems and extremes 91–100, 17 November 2026,
   // internal notes).
@@ -1761,6 +1812,18 @@ class StringsLt extends Strings {
   String get koppelStapEcoTracker =>
       "Įveskite čia savo EcoTracker IP adresą; jį rasite savo maršrutizatoriuje. Nėra ryšio? Patikrinkite everHome programėlėje, ar įjungta Lokaler HTTP-Server.";
   @override
+  String get aqKoppelStapAdres =>
+      "Įveskite čia šio įrenginio IP adresą; jį rasite savo maršrutizatoriuje. Programėlė tik skaito.";
+  @override
+  String get aqKoppelStapGoEController =>
+      "go-e programėlėje įjunkite savo Controller vietinę HTTP API v2. Čia įveskite Controller IP adresą. Programėlė skaito tik tinklą ir saulės modulius.";
+  @override
+  String get aqKoppelStapSmartEvse =>
+      "Įveskite savo SmartEVSE IP adresą. Programėlė skaito skaitiklį, kuris meniu vadinasi EV METER; jei jis nustatytas į Disabled, galios nuskaityti negalima.";
+  @override
+  String aqKoppelMenu(String pad) =>
+      "Gamintojo meniu: $pad. Kita kalba pavadinimas gali skirtis.";
+  @override
   String get koppelStapEvcc =>
       "Įveskite čia įrenginio, kuriame veikia evcc, IP adresą; jį rasite savo maršrutizatoriuje. Programėlė iš evcc skaito jūsų namų bateriją, jūsų modulius ir tai, ką dabar krauna jūsų įkroviklis, prievadas 7070. Ji nieko nevaldo. Jei evcc turi tinklo skaitiklį, programėlė skaito ir tai, ką jis matuoja.";
   @override
@@ -1906,7 +1969,7 @@ class StringsLt extends Strings {
       "Ką duotų namų baterija?";
   @override
   String batterijCheckUitkomst(String size, String low, String high, int n) =>
-      "Su $size\u00A0kWh baterija: apie $low–$high\u00A0kWh per dieną iš baterijos jūsų namams per artimiausias $n d.";
+      "Su $size\u00A0kWh baterija: apie ${oneOrRange(low, high)}\u00A0kWh per dieną iš baterijos jūsų namams per artimiausias $n d.";
   @override
   String get batterijCheckGeen =>
       "Artimiausiomis dienomis liks per mažai saulės baterijai įkrauti.";
@@ -2584,7 +2647,7 @@ class StringsLt extends Strings {
       'Nepavyksta su pavadinimu? Tada įveskite IP adresą; jį rasite savo maršrutizatoriuje.';
   @override
   String get amKoppelShellyGeenEm =>
-      'Šis Shelly neturi energijos skaitiklio, kurį skaito programėlė. Programėlė skaito Shelly Pro 3EM, Pro EM arba EM Gen3.';
+      'Šis Shelly neturi energijos skaitiklio, kurį skaito programėlė. Programėlė skaito Shelly EM, 3EM, Pro 3EM, Pro EM arba EM Gen3.';
   @override
   String get amKoppelGeenMeterData =>
       'Įrenginys atsako, bet dabar negauna duomenų iš jūsų skaitiklio. Ar jis gerai prijungtas prie skaitiklio prievado? Pabandykite po minutės.';
@@ -2961,6 +3024,12 @@ class StringsLt extends Strings {
       "$dagen ${_plural(dagen, one: 'diena', few: 'dienos', other: 'dienų')} nemokamai, vėliau vienkartinis mokėjimas, jei norite.";
   @override
   String get kiesEerstPlaats => "Pirmiausia pasirinkite vietovę.";
+  @override
+  String get kiesPlaatsUitLijst => "Palieskite savo vietovę sąraše.";
+  @override
+  String get zonVoorbijVandaag => "Šiandienos saulė jau baigėsi.";
+  @override
+  String get zonnigsteUrenVoorbij => "Saulėčiausios šiandienos valandos jau praėjo.";
   @override
   String nogGratis(int days) => "Dar $days ${_plural(days, one: 'diena', few: 'dienos', other: 'dienų')} nemokamai";
   @override
@@ -3366,6 +3435,15 @@ class StringsLt extends Strings {
   String autoRest(String kwh, {String? from, String? to}) =>
       from == null || to == null ? "Likusi dalis (${approxKwh(kwh)}) bus iš tinklo." : "Likusi dalis (${approxKwh(kwh)}): nuo $from iki $to.";
   @override
+  String get autoOp1FaseMeer =>
+      "Per 1 fazę daugiau energijos ateis nuo jūsų stogo.";
+  @override
+  String autoWeinigZon(String from, String to, {required bool today}) =>
+      "Automobilis: ${today ? 'šiandien' : 'rytoj'} lieka mažai saulės. Vis tiek reikia krauti? Daugiausia saulės bus nuo $from iki $to.";
+  @override
+  String get ampMinUitleg =>
+      "Negalite sumažinti įkrovimo srovės? Tada pasirinkite tą pačią kaip aukščiau.";
+  @override
   String get autoDeelsNet =>
       "Dalis bus iš tinklo.";
   @override
@@ -3578,13 +3656,21 @@ class StringsLt extends Strings {
         ('Mokestis už atiduotą elektrą',
             'Ką tiekėjas ima už elektrą, kurią atiduodate į tinklą.'),
         ('Wp ir kWp',
-            'Piko galia: kiek daugiausia modulis duoda pilnoje saulėje. 1 kWp yra 1000 Wp.'),
+            'Piko galia: kiek modulis duoda standartiniame bandyme ryškioje saulėje (1000\u00A0W/m², 25\u00A0°C). Lauke dažniausiai būna kiek mažiau, šaltą giedrą dieną kartais daugiau. 1 kWp yra 1000 Wp.'),
         ('Inverteris',
             'Įrenginys, kuris modulių elektrą pritaiko jūsų namams.'),
         ('Galios tarifas',
             'Mokate ir už savo didžiausią vartojimą vienu metu, ne tik už visą kiekį.'),
         ('Dinaminė sutartis',
             'Jūsų elektros kaina keičiasi kas valandą ar kas 15 minučių kartu su biržos kaina.'),
+        ('Atlygis už atiduotą elektrą',
+            'Kiek gaunate už kiekvieną į tinklą atiduotą kWh.'),
+        ('Ciklas',
+            'Vienas prietaiso veikimo kartas, pavyzdžiui, vienas skalbimas.'),
+        ('Sava saulė',
+            'Jūsų pačių modulių elektra, kurią iš karto suvartojate namuose.'),
+        ('Biržos kaina',
+            'Elektros kaina biržoje, be mokesčių ir be tiekėjo sąnaudų.'),
       ];
   // R3-A (review 6 round 3, §5.1, §5.5-5.8, §5.10): notifications.
   @override
@@ -3708,7 +3794,7 @@ class StringsLt extends Strings {
       "Jūsų kaina ciklo metu, su viskuo: vidutiniškai $prijs už kWh. Įprastu metu ($van–$tot) tą dieną: vidutiniškai $gewoon.";
   @override
   String get tipEigenDroger =>
-      "Skaičiuota pagal jūsų džiovyklę (žr. $grpApparaten).";
+      "Skaičiuota pagal jūsų džiovyklę (žr. $instellingen → $grpApparaten).";
   @override
   String get uurGeenZon =>
       "Su saulės moduliais programėlė planuoja pagal jūsų saulę: saulėtomis valandomis jūsų elektra pigiausia. Apsiniaukusiomis dienomis žiūrėkite savo tiekėjo programėlėje.";
@@ -3847,7 +3933,7 @@ class StringsLt extends Strings {
       "ne miego metu";
   @override
   String wegKort(String datum) =>
-      "išvykę iki $datum imtinai";
+      "ne namie iki $datum imtinai";
   @override
   String tariefKortKaal(String paid, String back) =>
       "$paid · atiduota $back";
@@ -3871,8 +3957,8 @@ class StringsLt extends Strings {
   String get batterijVooraf =>
       "Jūsų telefonas riboja šios programėlės akumuliatoriaus naudojimą. Pranešimas tada gali ateiti per vėlai arba visai neateiti. Nustatykite programėlės akumuliatoriaus naudojimą į „Neapribota“.";
   @override
-  String get proefLaterStarten =>
-      "Bandomąjį laikotarpį galite pradėti ir vėliau, kai grįš saulė. Iki tol saulėčiausia šios dienos akimirka lieka nemokama.";
+  String proefLaterStarten({required bool zon}) =>
+      "Bandomąjį laikotarpį galite pradėti ir vėliau, kai grįš saulė.${zon ? ' Iki tol saulėčiausia šios dienos akimirka lieka nemokama.' : ''}";
   @override
   String proefNietsGemeten(int dagen) =>
       "Per jūsų $dagen ${_plural(dagen, one: 'dienos', few: 'dienų', other: 'dienų')} bandomąjį laikotarpį dar nesuskaičiuotas nė vienas ciklas ar patarimas: saulės buvo mažai.";
@@ -3891,6 +3977,21 @@ class StringsLt extends Strings {
   @override
   String get hintNacht =>
       "Geriau ne naktį?";
+  @override
+  String get nieuwTijden =>
+      "Programėlė dabar tiksliau parenka paleidimo laikus. Todėl jie gali skirtis nuo įprastų.";
+  @override
+  String get nieuwOverdagWeg =>
+      "Dieną nieko nėra namie? Programėlė dabar pasako, ką geriausia padaryti prieš išeinant ir ką grįžus namo.";
+  @override
+  String get nieuwAutoZon =>
+      "Jūsų automobilis dabar dažniau gauna įkrovimo laiką iš jūsų pačių saulės.";
+  @override
+  String get nieuwLangApparaat =>
+      "Baseino siurblys ar kitas valandų valandas veikiantis prietaisas dabar gauna saulėčiausias valandas.";
+  @override
+  String get nieuwTimerStap =>
+      "Jūsų laikmatis nustatomas 2 ar 3 valandų žingsniais? Dabar tai galite nurodyti prie savo prietaisų. Tada patarimas tiks jūsų laikmačiui.";
   @override
   String get nieuwKoppelenZon =>
       "Nauja: prijunkite skaitiklį, inverterį ar namų bateriją, dažniausiai savo wifi tinkle. Tada programėlė parodys, kiek moduliai iš tikrųjų duoda dabar ir kiek lieka.";
@@ -4041,8 +4142,8 @@ class StringsLt extends Strings {
   @override
   String get proefBegonnenTitel => 'Jūsų bandomasis laikotarpis prasidėjo';
   @override
-  String proefBegonnenTekst(int dagen, int proberen) =>
-      'Dabar programėlė tikrai gali jums padėti. Todėl nuo šiandien prasideda jūsų nemokamas $dagen ${_plural(dagen, one: 'dienos', few: 'dienų', other: 'dienų')} bandomasis laikotarpis. Norėjote tik išbandyti? Per $proberen ${_plural(proberen, one: 'dieną', few: 'dienas', other: 'dienų')} grąžinkite ankstesnius nustatymus, ir šis bandomasis laikotarpis nebus įskaičiuotas. Tai galima padaryti tik vieną kartą.';
+  String proefBegonnenTekst(int dagen, int proberen, String pad) =>
+      'Dabar programėlė tikrai gali jums padėti. Todėl nuo šiandien prasideda jūsų nemokamas $dagen ${_plural(dagen, one: 'dienos', few: 'dienų', other: 'dienų')} bandomasis laikotarpis. Norėjote tik išbandyti? Per $proberen ${_plural(proberen, one: 'dieną', few: 'dienas', other: 'dienų')} grąžinkite ankstesnius nustatymus ($pad), ir šis bandomasis laikotarpis nebus įskaičiuotas. Tai galima padaryti tik vieną kartą.';
   @override
   String avondNachtStil(String van, String tot) =>
       '„$stilleUrenTitel“ įjungta ($van\u2060–\u2060$tot). Todėl šis pranešimas neateina: naktį programėlė tada nieko neplanuoja.';
@@ -4133,7 +4234,7 @@ class StringsLt extends Strings {
       "Sodyba";
   @override
   String get huisNieuwStart =>
-      "Nauji namai pradeda su tais pačiais nustatymais, be žurnalo. Tada nustatymuose pasirinkite tų namų vietą ir modulius.";
+      "Nauji namai pradeda su tais pačiais nustatymais, be žurnalo. Tada nustatymuose ($grpPlaatsPanelen) pasirinkite tų namų vietą ir modulius.";
   @override
   String huisWisselMislukt(String name) =>
       "Pakeisti nepavyko. Liekate namuose „$name“. Bandykite vėliau.";
@@ -4831,7 +4932,7 @@ class StringsLt extends Strings {
   @override
   String winterTekst(int maand, {bool balkon = false}) => balkon
       ? 'Jūsų balkono saulės elektrinė gauna mažai saulės maždaug iki ${const ['sausio', 'vasario', 'kovo', 'balandžio', 'gegužės', 'birželio', 'liepos', 'rugpjūčio', 'rugsėjo', 'spalio', 'lapkričio', 'gruodžio'][maand - 1]}. Saulėtą dieną čia vis tiek matysite geriausią laiką.'
-      : 'Jūsų stogas gauna mažai saulės maždaug iki ${const ['sausio', 'vasario', 'kovo', 'balandžio', 'gegužės', 'birželio', 'liepos', 'rugpjūčio', 'rugsėjo', 'spalio', 'lapkričio', 'gruodžio'][maand - 1]}. Saulėtą dieną čia vis tiek matysite geriausią laiką.';
+      : 'Jūsų moduliai gauna mažai saulės maždaug iki ${const ['sausio', 'vasario', 'kovo', 'balandžio', 'gegužės', 'birželio', 'liepos', 'rugpjūčio', 'rugsėjo', 'spalio', 'lapkričio', 'gruodžio'][maand - 1]}. Saulėtą dieną čia vis tiek matysite geriausią laiką.';
   @override
   String netTip(String van, String tot) =>
       "Gerai elektros tinklui: nuo $van iki $tot naudokite kuo mažiau elektros. Šviesa, televizorius ir nešiojamas kompiuteris netrukdo.";
@@ -5090,6 +5191,9 @@ class StringsLt extends Strings {
   @override
   String get urenOntbreken =>
       'Pasirinkite, kurios valandos pigesnės. Iki tol programėlė skaičiuoja su viena kaina.';
+  @override
+  String urenVerlopen(String naam) =>
+      'Programėlė nėra tikra, ar jūsų valandos ($naam) dar teisingos. Atnaujinkite programėlę arba įveskite savo pigias valandas. Iki tol programėlė skaičiuoja su viena kaina.';
   @override
   String get urenKiezen =>
       'Pasirinkite pigias valandas';
@@ -5407,6 +5511,9 @@ class StringsLt extends Strings {
   String get bandDal =>
       'Pigios valandos';
   @override
+  String waaromDeelsGoedkoop(String tijd) =>
+      "Dalis programos veikia pigiomis valandomis ($tijd).";
+  @override
   String get bandMidden =>
       'Įprastos valandos';
   @override
@@ -5670,6 +5777,9 @@ class StringsLt extends Strings {
   String ogTeZwaar(String names) =>
       'Per galingas jūsų inverteriui: $names.';
   @override
+  String get ogKoudeWas =>
+      "Skalbiant šaltai vanduo nešildomas ir reikia daug mažiau elektros.";
+  @override
   String get ogMeldingTitel =>
       'Rytoj elektros bus mažai';
   @override
@@ -5758,7 +5868,7 @@ class StringsLt extends Strings {
       "Patikimumas: žemas. Naudokite įvertį tik kaip apytikslę kryptį.";
   @override
   String schattingBijgewerkt(String datum) =>
-      "Šie skaičiai atnaujinti $datum.";
+      "Šie skaičiai atnaujinti ${datumEind(datum)}";
   @override
   String get schattingBronnenUitleg =>
       "Įvertis yra mūsų pačių darbas, padarytas iš atvirų duomenų. Šiuos duomenis apdorojome. Duomenų autoriai įverčio nei padarė, nei patvirtino.";
@@ -6099,7 +6209,7 @@ class StringsLt extends Strings {
   String get waakhondUitlegTitel => 'Ką daro sargas?';
   @override
   String get waakhondUitleg =>
-      'Kasdien programėlė apskaičiuoja, kiek elektros turėtų pagaminti jūsų moduliai.\n\nRetkarčiais įveskite, ką rodo inverterio programėlė. Tada sargas palygina šiuos du skaičius. Skaičiuojamos tik dienos, kai pakanka saulės.\n\nKai įvesite bent 5 tokias dienas, sargas palygina jūsų paskutinių 4 mėnesių įvestų dienų vidurkį su tuo, ko buvo tikimasi. Rezultatą matote čia, ekrane Šiandien. Jei jis aiškiai per mažas, gali būti kas nors negerai: vis atsijungiantis inverteris, sugedęs modulis, nešvarumai ar naujas šešėlis.\n\nTai, ką įvedate, programėlė taip pat naudoja prognozei pritaikyti. Labiausiai skaičiuojasi naujausios dienos.\n\nJei nieko neįvesite, sargas nieko nedaro.';
+      'Kasdien programėlė apskaičiuoja, kiek elektros turėtų pagaminti jūsų moduliai.\n\nRetkarčiais įveskite, ką rodo inverterio programėlė. Tada sargas palygina šiuos du skaičius. Skaičiuojamos tik dienos, kai pakanka saulės.\n\nKai įvesite bent 5 tokias dienas, sargas palygina jūsų vėliausiai įvestų dienų (ne daugiau kaip 20) vidurkį su tuo, ko buvo tikimasi. Rezultatą matote čia, ekrane Šiandien. Jei jis aiškiai per mažas, gali būti kas nors negerai: vis atsijungiantis inverteris, sugedęs modulis, nešvarumai ar naujas šešėlis.\n\nTai, ką įvedate, programėlė taip pat naudoja prognozei pritaikyti. Didžiausią svorį turi naujausios dienos.\n\nJei nieko neįvesite, sargas nieko nedaro.';
   @override
   String get begrepen => 'Supratau';
   @override
@@ -6180,6 +6290,8 @@ class StringsLt extends Strings {
 
   @override
   String get feedbackTitel => 'Atsiliepimai ir pagalba';
+  @override
+  String get feedbackRij => 'Parašykite mums žinutę';
   @override
   String feedbackNaar(String email) => 'Mūsų el. pašto adresas: $email';
   @override
@@ -7167,10 +7279,10 @@ class StringsLt extends Strings {
       "Iš pradžių pusvalandžiais, vėliau valandomis? Tada pasirinkite „$uur“.";
   @override
   String timerMerkStapEerstHalf(String grens, String uur) =>
-      "Kai laikas ilgesnis nei $grens, šis prietaisas nustatomas visomis valandomis. Žingsniu pasirinkite „$uur“.";
+      "Kai laikas ilgesnis nei $grens, šio prietaiso laikmatis nustatomas tik sveikomis valandomis. Žingsniu pasirinkite „$uur“.";
   @override
   String timerMerkStapVan(String uren) =>
-      "Šio prietaiso žingsnis: $uren.";
+      "Šio prietaiso laikmačio žingsnis: $uren.";
   @override
   String get timerMerkMaxVerschilt =>
       "Kiek galima nustatyti į priekį, priklauso nuo modelio.";
@@ -7249,6 +7361,24 @@ class StringsLt extends Strings {
   @override
   String get timerMerkTeKort =>
       "Laikas trumpesnis už programą? Tada prietaisas pradeda iškart.";
+  @override
+  String timerStapZelfAan(String naam, String stap, String tijd) =>
+      "$naam: kai laikmačio žingsnis yra $stap, netelpa į saulėtas valandas. Galite įjungti patys $tijd.";
+  @override
+  String get timerMerkVensterStart =>
+      "Laikrodyje pasirenkate tik pradžios laiką. Perkelkite jį iš programėlės.";
+  @override
+  String get timerMerkVensterUren =>
+      "Laikrodyje pasirenkate pradžios laiką, o tada valandų skaičių. Suskaičiuokite valandas nuo pradžios iki pabaigos programėlėje.";
+  @override
+  String get timerMerkStopKnop =>
+      "Norite atšaukti? Dar kartą paspauskite laikmačio mygtuką.";
+  @override
+  String get timerMerkSlotOpen =>
+      "Ar įkroviklis užrakintas? Tada įkrovimas neprasidės. Pirmiausia jį atrakinkite.";
+  @override
+  String get timerMerkLaadklep =>
+      "Prijunkite laidą ir užrakinkite automobilį. Tada per minutę paspauskite mygtuką įkrovimo dangtelyje. Tik tada automobilis laukia.";
   @override
   String get timerMerkVenster =>
       "Laikrodyje pasirenkate pradžios ir pabaigos laiką. Perkelkite juos iš programėlės.";
@@ -7373,10 +7503,16 @@ class StringsLt extends Strings {
       'iPhone ar iPad jūsų duomenys yra paties įrenginio atsarginėje kopijoje (iCloud arba kompiuteryje), jei ji įjungta.';
   // alsogood1 (V4, kAlsoGood): a second good start under the day's advice.
   @override
-  String ookGoed(String tijd) => "Taip pat tinka: įjungti $tijd";
+  String tochThuis({required bool isToday}) => isToday
+      ? "Šiandien vis dėlto kas nors bus namie"
+      : "Rytoj vis dėlto kas nors bus namie";
   @override
-  String ookGoedVoor(String apparaat, String tijd) =>
-      "$apparaat: taip pat tinka įjungti $tijd";
+  String nogEenWas(String van, String tot) =>
+      "Turite dar skalbinių? Įjunkite tarp $van ir $tot, ir šis skalbimas taip pat veiks daugiausia iš saulės.";
+  @override
+  String nogTeKomen(String kwh) => "Dar laukiama: ${approxKwh(kwh)}.";
+  @override
+  String ookGoed(String tijd) => "Taip pat tinka: įjungti $tijd";
 
   // V5 "Betere vertaling?" (succesvolle-apps-lessen-2026-11.md)
   @override
@@ -7529,7 +7665,7 @@ class StringsLt extends Strings {
       "Daugiau už elektrą įtemptomis valandomis";
   @override
   String get regelFeitPiekVergoeding =>
-      "Tinklo įmonės privalo mokėti už elektrą, kurią namai atiduoda įtemptomis valandomis. Paklauskite tiekėjo, kurios tai valandos ir kiek gausite.";
+      "Tinklo operatoriai privalo mokėti už elektrą, kurią namai atiduoda įtemptomis valandomis. Paklauskite tiekėjo, kurios tai valandos ir kiek gausite.";
   @override
   String get regelFeitUurprijsTitel =>
       "Pasirinkite valandines kainas";
@@ -7559,7 +7695,7 @@ class StringsLt extends Strings {
       "Panaudokite kreditą kitiems namams";
   @override
   String get regelFeitAnderHuis =>
-      "Ar liko kredito už atiduotą elektrą? Jį galite panaudoti ir kitiems jūsų vardu registruotiems namams, jei tinklo įmonė arba tiekėjas tas pats. Pasiteiraukite.";
+      "Ar liko kredito už atiduotą elektrą? Jį galite panaudoti ir kitiems jūsų vardu registruotiems namams, jei tinklo operatorius arba tiekėjas tas pats. Pasiteiraukite.";
   @override
   String get regelFeitPerMaandTitel =>
       "Užskaitoma kas mėnesį";
@@ -7590,6 +7726,66 @@ class StringsLt extends Strings {
   @override
   String get regelFeitKortingOver =>
       "Po 2025 m. įrengtoms saulės elektrinėms federalinio mokesčio kredito nebėra. Ar liko dalis ankstesnio kredito? Galite ją perkelti į kitą deklaraciją.";
+  @override
+  String get regelFeitOudeDatumTitel =>
+      "Senoji tvarka baigiasi konkrečią dieną";
+  @override
+  String get regelFeitOudeDatum =>
+      "Ar jums vis dar taikoma senoji tvarka, kai į tinklą atiduota elektra atimama iš jūsų suvartojimo? Visiems ji baigiasi čia nurodytą dieną. Po jos išmintingiau saulės elektrą naudoti namuose.";
+  @override
+  String get regelFeitMeldNaTitel =>
+      "Nauja saulės elektrinė? Užregistruokite ją";
+  @override
+  String regelFeitMeldNa(String naam) =>
+      "Užregistruokite naują saulės elektrinę: $naam. Jei tai padarysite per keturias savaites nuo paleidimo, suspėsite laiku.";
+  @override
+  String get regelFeitMeldVoorTitel =>
+      "Pirma registruokite, tada įjunkite";
+  @override
+  String regelFeitMeldVoor(String naam) =>
+      "Užregistruokite saulės elektrinę prieš jai pradedant gaminti elektrą: $naam. Dažnai tai padaro montuotojai. Pasiteiraukite.";
+  @override
+  String get regelFeitNulBtwTitel =>
+      "Namų saulės elektrinei PVM netaikomas";
+  @override
+  String get regelFeitNulBtw =>
+      "Įsirengiate saulės elektrinę ant savo namo? Už modulius ir įrengimą PVM nemokate.";
+  @override
+  String get regelFeitKleinBelastingvrijTitel =>
+      "Maža elektrinė? Pajamų mokesčio nėra";
+  @override
+  String get regelFeitKleinBelastingvrij =>
+      "Parduodate savo namo saulės elektrinės elektrą? Jei elektrinė maža, pajamų mokesčio už tai nemokate. Šaltinyje rasite, iki kokio dydžio tai galioja.";
+  @override
+  String get regelFeitTwintigJaarTitel =>
+      "Atlygis mokamas 20 metų";
+  @override
+  String get regelFeitTwintigJaar =>
+      "Įstatymo nustatytas atlygis už į tinklą atiduotą elektrą mokamas 20 metų. Pasitikrinkite, kada jis baigiasi jums. Tada laiku pasirinksite ką nors nauja.";
+  @override
+  String get regelFeitUurMarktTitel =>
+      "Atlygis priklauso nuo to momento kainos";
+  @override
+  String get regelFeitUurMarkt =>
+      "Neturite kito susitarimo su tinklo operatoriumi? Tada atlygis už į tinklą atiduotą elektrą priklauso nuo to momento rinkos kainos. Saulėtomis valandomis ji gali būti maža. Mažoms elektrinėms lieka mažiausias atlygis.";
+  @override
+  String get regelFeitOpAfstandTitel =>
+      "Avariniu atveju galia mažinama nuotoliu";
+  @override
+  String get regelFeitOpAfstand =>
+      "Naujų saulės elektrinių galią turi būti galima sumažinti arba išjungti jas nuotoliu. Tai daroma tik elektros tinklo avarijos atveju, kaip paskutinė priemonė. Kartais tai galioja tik nuo tam tikro dydžio.";
+  @override
+  String get regelFeitStopcontactTitel =>
+      "Saulės elektra dingus elektrai";
+  @override
+  String get regelFeitStopcontact =>
+      "Dingo elektra? Daug saulės elektrinių turi avarinį režimą su atskiru kištukiniu lizdu. Jau dabar išsiaiškinkite, kur tas lizdas ir kaip įjungti avarinį režimą.";
+  @override
+  String get regelFeitSteunTitel =>
+      "Parama saulės elektrinei namuose";
+  @override
+  String regelFeitSteun(String naam) =>
+      "Saulės elektrinei ant jūsų namo yra parama: $naam. Šaltinyje pasitikrinkite, ar galite ją gauti. Padarykite tai prieš ką nors užsakydami.";
 
   // V7 simple1: "Eenvoudige weergave" (ui/today/simple_view.dart).
   @override
@@ -7891,7 +8087,7 @@ class StringsLt extends Strings {
       'Nauja kaina nuo datos';
   @override
   String get prijsVanafUitleg =>
-      'Pavyzdžiui, nauja sutartis nuo sausio 1 d. Iki tos dienos programėlė skaičiuoja su dabartine kaina, po to su nauja. Tai, ką sutaupėte ankstesniais metais, ir toliau skaičiuojama senąja kaina. Bet tai, ką sutaupėte tais metais iki tos dienos, tada skaičiuojama nauja kaina.';
+      'Pavyzdžiui, nauja sutartis nuo sausio 1 d. Diena gali būti ir jau praėjusi. Iki tos dienos programėlė skaičiuoja su dabartine kaina, po to su nauja. Tai, ką sutaupėte ankstesniais metais, ir toliau skaičiuojama senąja kaina. Bet tai, ką sutaupėte tais metais iki tos dienos, tada skaičiuojama nauja kaina.';
   @override
   String get prijsVanafDag =>
       'Nuo';
@@ -7960,10 +8156,10 @@ class StringsLt extends Strings {
       'Pasirinkite pradžios ir pabaigos laiką. Kitaip šis blokas neskaičiuojamas.';
   @override
   String get prijsAndereOok =>
-      'Įveskite ir kitą kainą, tada apskaičiuosime jūsų sutaupymą.';
+      'Įveskite ir kitą kainą.';
   @override
   String contractLiepKop(String datum) =>
-      "Jūsų sutartis galiojo iki $datum. Ar jūsų pigios valandos ir kaina vis dar teisingos?";
+      "Jūsų sutartis galiojo iki ${datumEind(datum)} Ar jūsų pigios valandos ir kaina vis dar teisingos?";
   // end fixer 18
   // fixer 20 (r50): the outcome while the average is the app's own
   // estimate from today's (and tomorrow's) hourly prices, not the bill.
@@ -7976,6 +8172,12 @@ class StringsLt extends Strings {
   // fixer 22: the later line for a timer that counts to the end, the
   // evening clock time with the timer not known, feed-in costs in the
   // new-price sheet.
+  @override
+  String get meldingLaterApp =>
+      'Nustatysite vėliau? Tinkamą nustatymą tada matysite programėlėje.';
+  @override
+  String get gisterenAlGezet => 'Laikmatį nustatėte jau vakar vakare? Palikite jį taip.';
+
   @override
   String meldingLaterKlaar(String tijd) =>
       'Nustatysite vėliau? Pasirinkite nustatymą, su kuriuo jis baigs apie $tijd.';
@@ -8018,8 +8220,13 @@ class StringsLt extends Strings {
       "$dag vienas prietaiso ciklas gali gauti ${approxKwh(kwhDag)} savos saulės, ${isToday ? 'šiandien' : 'rytoj'} ${approxKwh(kwhNu)}. ${isToday ? 'Šiandien' : 'Rytoj'} nėra gero saulėto momento jūsų prietaisams, tą dieną tikriausiai bus.";
   // Fixer 10 (r29): what "Nee, zelfde panelen" clears after a move.
   @override
-  String get zelfdePanelenUitleg =>
-      "Tie patys moduliai? Tada programėlė ištrins šešėlį ir tai, ką išmoko apie jūsų modulius. Jūsų moduliai ir baterija liks.";
+  String zelfdePanelenUitleg({required bool batterij}) =>
+      "Tie patys moduliai? Tada programėlė ištrins šešėlį ir tai, ką išmoko apie jūsų modulius. Jūsų moduliai${batterij ? ' ir baterija' : ''} liks.";
+  @override
+  String verhuisOokGewist(String namen) => 'Taip pat ištrinama: $namen.';
+  @override
+  String verhuisDakOokGewist(String ja, String namen) =>
+      'Pasirinkus „$ja“ taip pat ištrinama: $namen.';
   // Fixer 11 (reviews r31, r32, r36): a detail number outside its
   // range; what "Nee, zelfde panelen" clears; what a change of
   // country clears besides the roof.
@@ -8082,7 +8289,7 @@ class StringsLt extends Strings {
   // Fixer 63: a rule whose start differs per grid area (capacity-at).
   @override
   String regelUiterlijkVanaf(String datum) =>
-      "Galioja vėliausiai nuo $datum. Kai kuriose tinklo zonose anksčiau.";
+      "Galioja vėliausiai nuo ${datumEind(datum)} Kai kuriose tinklo zonose anksčiau.";
 
   // fixer 66 (review 169): why the grid company list opens by itself
   // after a move in Denmark.
@@ -8091,7 +8298,7 @@ class StringsLt extends Strings {
       "Jūs persikraustėte. Dabar jūsų tinklo operatorius gali būti kitas.";
   // Fixer 39: help under the car questions in Settings.
   @override
-  String get autoFaseUitleg =>
+  String autoFaseUitleg({bool noordAmerika = false}) =>
       "Svarbu, kaip kraunamas jūsų automobilis, o ne namo įvadas. Nežinote? Rinkitės 1 fazę.";
   @override
   String get ampUitleg =>
@@ -8157,6 +8364,9 @@ class StringsLt extends Strings {
 
   // fixer 50 (r131): no new trial is promised once one has started.
   @override
+  String get gratisVoorJouUurGeen =>
+      "Neturite saulės modulių, o programėlė negali parodyti jūsų valandinių kainų. Kol taip yra, viskas programėlėje lieka nemokama.";
+  @override
   String get gratisVoorJouProefAl =>
       "Neturite saulės modulių ir visą dieną mokate tą pačią kainą. Tada nėra ko atrakinti: viskas programėlėje lieka nemokama. Jei atsiras moduliai, pigios valandos ar valandinės kainos, naujas nemokamas bandomasis laikotarpis neprasidės. Galioja jūsų ankstesnis bandomasis laikotarpis.";
 
@@ -8180,7 +8390,7 @@ class StringsLt extends Strings {
       "Didžiausia jūsų prijungimo galia";
   @override
   String get eigenGrensUitleg =>
-      "Tuščia = ribos nėra. Pavyzdžiui, jūsų pagrindinis saugiklis arba galia sutartyje. Programėlė įspėja, kai jūsų planas kartu viršija ribą. Pati ji nieko neperkelia. Kilovatais: 3 × 25\u00A0A yra apie 17 kW, 1 × 40\u00A0A apie 9 kW.";
+      "Tuščia = ribos nėra. Pavyzdžiui, jūsų pagrindinis saugiklis arba galia sutartyje. Programėlė įspėja, kai jūsų plano prietaisai kartu viršija ribą. Tik automobilis tada gauna kitą laiką arba mažesnę įkrovimo srovę, visa kita lieka. Kilovatais: 3 × 25\u00A0A yra apie 17 kW, 1 × 40\u00A0A apie 9 kW.";
   @override
   String get eigenGrensIt =>
       "Italijoje daugumos namų galia yra 3\u00A0kW; skaitiklis leidžia bent 10\u00A0% daugiau, apie 3,3\u00A0kW.";
@@ -8198,8 +8408,8 @@ class StringsLt extends Strings {
   @override
   String get eigenGrensDeBoiler => "vandens šildytuvas";
   @override
-  String get eigenGrensAuto =>
-      "Ar tuo metu kraunamas automobilis? Pasirinkite mažesnę įkrovimo srovę arba kraukite vėliau.";
+  String eigenGrensAuto(String pad) =>
+      "Ar tuo metu kraunamas automobilis? Pasirinkite mažesnę įkrovimo srovę ($pad) arba kraukite vėliau.";
   @override
   String get klaarVoor =>
       "Paruošta iki";
@@ -8273,7 +8483,7 @@ class StringsLt extends Strings {
       "Neužpildyta";
   @override
   String contractEindeKop(String datum) =>
-      "Jūsų sutartis galioja iki $datum. Geras metas ramiai peržiūrėti:";
+      "Jūsų sutartis galioja iki ${datumEind(datum)} Geras metas ramiai peržiūrėti:";
   @override
   String get contractKijkUren =>
       "ar joje yra pigių valandų, ir kokių";
@@ -8378,7 +8588,7 @@ class StringsLt extends Strings {
       "Generatorius: ${isToday ? 'šiandien' : 'rytoj'} nereikalingas. Saulė vis tiek įkraus akumuliatorių.";
   @override
   String ogWeerVoor(String plaats) =>
-      "Orai skirti vietai $plaats. Esate kitur? Pasirinkite vietą nustatymuose.";
+      "Orai skirti vietai $plaats. Esate kitur? Pasirinkite vietą ($instellingen → $grpPlaatsPanelen → $grpPlaats).";
   @override
   String panelenMeerDan(int max, String pad) =>
       "Daugiau nei $max? Pasirinkite $max. Skiltyje $pad likusius pridėkite kaip antrą stogo dalį.";
@@ -8393,7 +8603,7 @@ class StringsLt extends Strings {
       "Prie to dar prisideda jūsų tinklo operatoriaus tarifas. Programėlė jį įskaičiuoja.";
   @override
   String frAchtUren(String duur) =>
-      "Prancūzijoje skaitiklis su pigiomis valandomis turi 8 pigias valandas per parą. Jūs įvedėte $duur. Gal trūksta bloko, pavyzdžiui, po pietų?";
+      "Prancūzijoje skaitiklis su pigiomis valandomis turi 8 pigias valandas per parą. Jūs įvedėte ${datumEind(duur)} Gal trūksta bloko, pavyzdžiui, po pietų?";
   @override
   String totaalBeurten(int runs) =>
       '$runs× savo saulės energija';
@@ -8405,7 +8615,7 @@ class StringsLt extends Strings {
       "Tai įprastas ciklas: programėlė remiasi tokiu suvartojimu.";
   @override
   String aannameProgramma(String naam, String duur) =>
-      "$naam: programėlei programa trunka $duur.";
+      "$naam: programėlei programa trunka ${datumEind(duur)}";
   @override
   String get timerAndersKop =>
       "Ne visai tinka?";
@@ -8643,6 +8853,18 @@ class StringsLt extends Strings {
   String get uitnodigingBlijvenProberen =>
       "Nėra ryšio. Bandome toliau.";
   @override
+  String get huisUitlegPrijs =>
+      "Susiekite telefonus savo namuose. Tada matote, ką kitas jau įjungė. Viskas užšifruota; mes to perskaityti negalime.";
+  @override
+  String get huisAlleenZonPrijs =>
+      "Namiškiai mato, ką įjungėte šiandien ar vakar ir kada, taip pat „$alGedaan“. Kiek sutaupote, skaičiuojama tik jūsų telefone. „$vandaagNiet“ lieka tik jūsų.";
+  @override
+  String get uitnodigingNieuweApp =>
+      "Dar neturite SunMoment telefone? Įdiekite programėlę, pirmame ekrane palieskite „$alElders“ ir įklijuokite kodą.";
+  @override
+  String get uitnodigingEerstApp =>
+      "Kitame telefone dar nėra SunMoment? Pirmiausia ten įdiekite programėlę. Kodas veikia tik 10 minučių.";
+  @override
   String iKwpSamen(String totaal, String wp) =>
       "Iš viso apie $totaal\u00A0kWp (vieno modulio galia $wp)";
   @override
@@ -8671,6 +8893,9 @@ class StringsLt extends Strings {
   @override
   String get lVoorDeZon =>
       "Prieš saulėtas valandas, kad saulė liktų džiovyklei.";
+  @override
+  String get bwZonEnPrijs =>
+      "Parinkta pagal saulę ir elektros kainą.";
   @override
   String get sJaarBedragFout =>
       "Įrašykite sumą per metus, su kableliu arba tašku.";
@@ -8842,8 +9067,58 @@ class StringsLt extends Strings {
   String get nachtKanNiet =>
       'Taip būti negali. Dar kartą patikrinkite rodmenis ir valandas.';
   @override
+  String aiStapGevolg(String echt, String best) =>
+      "Todėl prietaisas įsijungs apie $echt, o ne geriausiu metu, apie $best.";
+  @override
+  String aiStapPrecies(String tijd) =>
+      "Jei laikmatį nustatysite $tijd, prietaisas įsijungs geriausiu metu.";
+  @override
+  String aiMorgenAan(String tijd) =>
+      'Įjunkite rytoj $tijd.';
+  @override
+  String aiStilSamen(String namen, String van, String tot,
+          {required bool isToday}) =>
+      '${isToday ? 'Šiandien nėra tinkamo laiko: $namen.' : 'Rytoj nėra tinkamo laiko: $namen.'} Pagal jūsų nustatymus nuo $van iki $tot nieko neplanuojama.';
+  @override
+  String aiAccuRijDag(String name, String tijd, {required bool isToday}) =>
+      isToday ? "$name: šiandien iš baterijos, nuo $tijd" : "$name: rytoj iš baterijos, nuo $tijd";
+  @override
   String liveOverGenoeg(String kw, String namen) =>
       "Dabar $kw\u00A0kW perteklius, pakanka: $namen.";
+  @override
+  String prijsVerwachtingOud(String tijd) =>
+      "Čia rodomos valandinės kainos yra prognozė (paskutinis atnaujinimas: $tijd). Naujesnės dabar nėra, todėl kainos gali būti kitokios.";
+  @override
+  String backupLogBestand(String bestand) =>
+      "Trūksta senesnių įrašų? Tada pasirinkite „$bestand“. Šis failas sukurtas prieš sugendant žurnalui.";
+  @override
+  String get logBeschadigd =>
+      "Dalis jūsų žurnalo buvo sugadinta ir jos nepavyko perskaityti. Todėl čia gali trūkti senesnių įrašų. Nuo šiol programėlė skaičiuoja toliau kaip įprasta.";
+  @override
+  String get opbrengstTitelDag =>
+      "Įveskite savo modulių gamybą";
+  @override
+  String get opbrengstVraagDag =>
+      "Kiek kWh jūsų inverterio programėlė rodo už šią dieną?";
+  @override
+  String opbrengstKlopt(String verwacht, String knop) =>
+      "Tą dieną programėlė tikėjosi $verwacht. Skirtumas didelis. Ar skaičius ir diena teisingi? Tada dar kartą palieskite „$knop“.";
+  @override
+  String antwoordFactor(int pct, String vraag, {required bool lager}) => lager
+      ? "Dabar programėlė tikisi ${percent(pct)} mažiau. Taip yra dėl jūsų atsakymų į „$vraag“."
+      : "Dabar programėlė tikisi ${percent(pct)} daugiau. Taip yra dėl jūsų atsakymų į „$vraag“.";
+  @override
+  String get tipLijnLijst =>
+      "Šiltą, saulėtą dieną skalbinius džiaukite lauke, o ne džiovyklėje.";
+  @override
+  String grafiekVerwachtGemeten(String kwh) =>
+      "Išmatuotomis valandomis programėlė tikėjosi $kwh saulės.";
+  @override
+  String csvBereik(int dagen) =>
+      "Faile yra jūsų ciklai per paskutines $dagen dienų.";
+  @override
+  String bespaardBekend(String bedrag) =>
+      "Sutaupyta per ciklus, kurių kaina žinoma: $bedrag.";
 }
 
 /// Lithuanian plural by the CLDR rules (plural.dart): [one] 1, 21, 31 …

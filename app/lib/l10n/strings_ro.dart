@@ -2,6 +2,7 @@ import '../core/day_plan.dart';
 import '../core/place_clock.dart' show clockTexts;
 import '../core/nudge_budget.dart';
 import '../core/explanation.dart';
+import '../core/shift_share.dart' show kSchuifKwh;
 import '../data/countries.dart';
 import '../feedback/feedback_kind.dart';
 import '../feedback/morning_why.dart' show DayNote;
@@ -79,7 +80,7 @@ class StringsRo extends Strings {
       "Aici primești pentru curentul livrat în rețea mai puțin decât costă curentul din rețea. Deci merită să-l folosești tu.";
   @override
   String get terugkoopEigen =>
-      "Aici plata pentru energia livrată în rețea este în propriul tău contract cu furnizorul. Introdu-o la prețurile tale, iar aplicația arată cât valorează să-ți folosești propria energie.";
+      "Aici plata pentru energia livrată în rețea este în propriul tău contract cu furnizorul. Introdu-o la prețurile tale ($instellingen → $stroomEnPrijs), iar aplicația arată cât valorează să-ți folosești propria energie.";
   @override
   String get regelPiekNetbedrijf =>
       "O parte din taxa ta de rețea depinde de cât curent folosești în același timp. Operatorul de rețea alege cum se măsoară. Multe aparate mari pornite deodată o scumpesc de obicei.";
@@ -316,9 +317,10 @@ class StringsRo extends Strings {
       'Cu un boiler electric sau o mașină electrică pot fi '
       '40⁠–⁠370 € pe an.';
   @override
-  String besparingAlgemeenKort(String gap) =>
+  String besparingAlgemeenKort(String gap,
+          {String kwh = kSchuifKwh}) =>
       'Mașina de spălat, mașina de spălat vase și uscătorul pot muta împreună '
-      'cam 50⁠–⁠220 kWh pe an în orele cu soare. Un kWh consumat de tine '
+      'cam $kwh kWh pe an în orele cu soare. Un kWh consumat de tine '
       'valorează cam cu $gap mai mult decât unul livrat în rețea.';
   @override
   String get besparingAlgemeenExtra =>
@@ -328,6 +330,22 @@ class StringsRo extends Strings {
       'Wați pe panou (în oferta ta, de ex. 430)';
   @override
   String get codeGekopieerd => 'Cod copiat.';
+  // Group BR: the full version, said where a locked part is.
+  @override
+  String get widgetVolledig =>
+      "Widgetul face parte din versiunea completă.";
+  @override
+  String get beurtenVolledig =>
+      "Numărarea pornirilor face parte din versiunea completă.";
+  @override
+  String get autoBoilerVolledig =>
+      "Mașina electrică și boilerul fac parte din versiunea completă.";
+  @override
+  String proefEinde(String dag, String tijd) =>
+      "Sfârșitul perioadei de probă: $dag, $tijd";
+  @override
+  String proefDaarnaStil(String einde) =>
+      "$einde. După aceea nu mai vin notificări.";
   @override
   String get meldingenVolledig =>
       'Notificările fac parte din versiunea completă.';
@@ -966,7 +984,7 @@ class StringsRo extends Strings {
       "Oricine merită să-și folosească inteligent propriul soare sau orele ieftine, chiar și când banii sunt puțini o vreme. Fiecare kWh din propria energie solară pe care îl folosești tu nu mai trebuie luat din rețea. De aceea poți folosi SunMoment și gratuit. Primești totul pe acest telefon, fără întrebări.";
   @override
   String get gratisVragenUitleg2 =>
-      "O duci mai bine mai târziu? Poți oricând să cumperi aplicația sau să lași un bacșiș. Așa îi ajuți și pe alții care nu și-o permit.";
+      "O duci mai bine mai târziu? Poți oricând să cumperi aplicația sau să lași un bacșiș ($instellingen → $volledigTitel). Așa îi ajuți și pe alții care nu și-o permit.";
   @override
   String get gratisVragenJa =>
       "Folosește gratuit";
@@ -1002,6 +1020,9 @@ class StringsRo extends Strings {
       "Vreme: KNMI și serviciul meteo german (DWD)";
   @override
   String get knmiBron => "Sursa: KNMI, CC BY 4.0, prelucrat";
+  @override
+  String bronBewerkt(String bron) =>
+      "Sursa: $bron, prelucrat";
   @override
   String weerKortVan(String namen) => 'Vreme: $namen';
   @override
@@ -1082,6 +1103,18 @@ class StringsRo extends Strings {
   @override
   String get thuisAlleenAan =>
       "Atunci planificăm aparatul doar când e cineva acasă. Într-o zi în care nu ești acasă, așteaptă până te întorci.";
+  @override
+  String voorVertrek(String name, int pct, int later) =>
+      "$name: pornește chiar înainte să pleci. Soare: ${approxPercent(pct)} (după ce ajungi acasă ${approxPercent(later)}). Doar dacă este sigur pentru acest aparat.";
+  @override
+  String zodraThuis(String name) =>
+      "$name: pornește imediat ce ajungi acasă. Cu fiecare oră mai târziu e mai puțin soare.";
+  @override
+  String get avondMaaktNietUit =>
+      "Când ajungi acasă, soarele aproape a dispărut. Atunci nu mai contează la ce oră pornești ceva.";
+  @override
+  String get eerderWegHint =>
+      "Pleci mai devreme? Atunci alege o oră mai devreme pentru notificare.";
   @override
   String nietThuisOpDag(String names, {required bool isToday}) => isToday
       ? "$names: azi nu e nimeni acasă în timpul zilei."
@@ -1188,7 +1221,7 @@ class StringsRo extends Strings {
       'Aplicația îți calculează economia cu prețul tău pentru orele ieftine de mai sus, nu cu acest preț.';
   @override
   String get tariefBandLeeg =>
-      'Completează mai sus prețul tău pentru orele ieftine și pentru cele scumpe. Atunci aplicația îți calculează economia.';
+      'Completează mai sus prețul tău pentru orele ieftine și pentru cele scumpe.';
   @override
   String get tariefUurUitleg =>
       'Cât plătești în medie pe kWh, cu taxe și TVA. Deci nu doar ce se adaugă la prețul bursei.';
@@ -1265,7 +1298,25 @@ class StringsRo extends Strings {
       "Ore de rețea ieftine (§ 14a, modulul 3)";
   @override
   String get netUrenUitleg =>
-      "Ai la operatorul de rețea un tarif de rețea variabil în timp pentru pompa de căldură, stația de încărcare sau bateria de acasă? Introdu orele ieftine din lista de prețuri a operatorului tău. Diferă de la un operator la altul; aplicația nu le cunoaște singură.";
+      "Ai la operatorul de rețea un tarif de rețea variabil în timp pentru pompa de căldură, stația de încărcare sau bateria de acasă? Alege operatorul tău de rețea. Dacă nu este în listă, introdu orele ieftine din lista lui de prețuri.";
+  @override
+  String get netUrenOpRekening =>
+      'Pe factura de curent caută „Netzbetreiber”. Poate fi altă firmă decât furnizorul tău.';
+  @override
+  String get netUrenZoek =>
+      'Caută după nume sau loc';
+  @override
+  String get netUrenOmgeving =>
+      'În zona ta';
+  @override
+  String get netUrenAlle =>
+      'Toți operatorii de rețea';
+  @override
+  String netUrenVanafDag(String datum) =>
+      "De la $datum, tariful de rețea depinde de oră. Atunci aplicația planifică în orele mai ieftine.";
+  @override
+  String get netUrenZelf =>
+      'Aplicația nu are orele acestei firme. Introdu-le chiar tu din lista de prețuri.';
   @override
   String get netUrenToevoegen =>
       "Adaugă ore";
@@ -1303,7 +1354,7 @@ class StringsRo extends Strings {
   String get uurEenheid => 'h';
   @override
   String get ogMeldingSchatting =>
-      "Este o estimare: aplicația nu știe cât de plină e bateria ta. Uită-te cât de plină este și introdu asta în aplicație.";
+      "Este o estimare: aplicația nu știe cât de plină e bateria ta. Uită-te cât de plină este și introdu asta în aplicație ($vandaag → $ogStandKnop).";
   @override
   String ogOverApparaten(String kwh, {required bool isToday}) => isToday
       ? 'Azi mai rămân ${approxKwh(kwh)} pentru aparatele mari.'
@@ -1331,7 +1382,7 @@ class StringsRo extends Strings {
   // u3today agent (update 3: the phone's clock is wrong).
   @override
   String get telefoonKlokFout =>
-      "Ceasul telefonului tău nu este corect. Setează ora pe automat, iar orele din aplicație vor fi corecte.";
+      "Ceasul telefonului tău nu este corect. Setează ora pe automat în setările telefonului, iar orele din aplicație vor fi corecte.";
   // u3msg agent (update 3: missed evening messages, the off-grid warning
   // switch while messages are off, D83 clock-change hint).
   @override
@@ -1339,7 +1390,7 @@ class StringsRo extends Strings {
       'Notificarea de seară a lipsit ${_plural(n, one: 'o dată', few: 'de $n ori', other: 'de $n de ori')} în ultimele zile. Adesea telefonul oprește aplicația ca să economisească bateria.';
   @override
   String get ogWaarschuwAlsMeldingenAan =>
-      'Funcționează când notificările sunt pornite.';
+      'Funcționează când notificările sunt pornite ($grpMeldingenThuis).';
   @override
   String tijdNaKlokwissel(String tijd, String oud) =>
       '$tijd (ceasul aparatului încă nu e schimbat? Atunci $oud)';
@@ -1508,7 +1559,7 @@ class StringsRo extends Strings {
       'Așteaptă până ${weekdagLang(weekday)}${onzeker ? ' (încă nesigur)' : ''}';
   @override
   String weekTitelApparaten(int weekday) =>
-      'Cea mai bună zi a săptămânii: ${weekdagLang(weekday)}';
+      'Cea mai bună zi pentru aparatele tale: ${weekdagLang(weekday)}';
   // GROUP-L end
   // GROUP-J agent (cycle 3, systems and extremes 91–100, 17 November 2026,
   // internal notes).
@@ -1784,6 +1835,18 @@ class StringsRo extends Strings {
   String get koppelStapEcoTracker =>
       "Scrie aici adresa IP a EcoTracker-ului tău; o găsești în router. Nu se conectează? Verifică în aplicația everHome dacă Lokaler HTTP-Server este pornit.";
   @override
+  String get aqKoppelStapAdres =>
+      "Scrie aici adresa IP a acestui aparat; o găsești în routerul tău. Aplicația doar citește.";
+  @override
+  String get aqKoppelStapGoEController =>
+      "În aplicația go-e, pornește API-ul HTTP v2 local al Controllerului tău. Scrie aici adresa IP a Controllerului. Aplicația citește doar rețeaua și panourile.";
+  @override
+  String get aqKoppelStapSmartEvse =>
+      "Scrie adresa IP a stației tale SmartEVSE. Aplicația citește contorul numit EV METER în meniu; dacă este pe Disabled, nu există putere de citit.";
+  @override
+  String aqKoppelMenu(String pad) =>
+      "În meniul producătorului: $pad. În altă limbă numele poate fi diferit.";
+  @override
   String get koppelStapEvcc =>
       "Scrie aici adresa IP a dispozitivului pe care rulează evcc; o găsești în router. Aplicația citește din evcc bateria ta de acasă, panourile tale și ce încarcă acum stația ta, portul 7070. Nu controlează nimic. Dacă evcc are un contor de rețea, aplicația citește și ce măsoară acesta.";
   @override
@@ -1929,7 +1992,7 @@ class StringsRo extends Strings {
       "Ce ar face o baterie de acasă?";
   @override
   String batterijCheckUitkomst(String size, String low, String high, int n) =>
-      "Cu o baterie de $size\u00A0kWh: aproximativ $low–$high\u00A0kWh pe zi din baterie pentru casa ta, în următoarele $n zile.";
+      "Cu o baterie de $size\u00A0kWh: aproximativ ${oneOrRange(low, high)}\u00A0kWh pe zi din baterie pentru casa ta, în următoarele $n zile.";
   @override
   String get batterijCheckGeen =>
       "În următoarele zile rămâne prea puțin soare pentru a încărca o baterie.";
@@ -2607,7 +2670,7 @@ class StringsRo extends Strings {
       'Nu merge cu numele? Atunci scrie adresa IP; o găsești în routerul tău.';
   @override
   String get amKoppelShellyGeenEm =>
-      'Acest Shelly nu are un contor de energie pe care aplicația îl citește. Aplicația citește un Shelly Pro 3EM, Pro EM sau EM Gen3.';
+      'Acest Shelly nu are un contor de energie pe care aplicația îl citește. Aplicația citește un Shelly EM, 3EM, Pro 3EM, Pro EM sau EM Gen3.';
   @override
   String get amKoppelGeenMeterData =>
       'Dispozitivul răspunde, dar acum nu primește date de la contorul tău. Este conectat bine la portul contorului? Încearcă din nou peste un minut.';
@@ -2984,6 +3047,12 @@ class StringsRo extends Strings {
       "${_zile(dagen)} gratuit, apoi plătești o singură dată, dacă vrei.";
   @override
   String get kiesEerstPlaats => "Alege mai întâi localitatea.";
+  @override
+  String get kiesPlaatsUitLijst => "Atinge localitatea ta în listă.";
+  @override
+  String get zonVoorbijVandaag => "Soarele de azi s-a terminat.";
+  @override
+  String get zonnigsteUrenVoorbij => "Cele mai însorite ore de azi au trecut.";
   @override
   String nogGratis(int days) => "Încă ${_zile(days)} gratuit";
   @override
@@ -3389,6 +3458,15 @@ class StringsRo extends Strings {
   String autoRest(String kwh, {String? from, String? to}) =>
       from == null || to == null ? "Restul (${approxKwh(kwh)}) vine din rețea." : "Restul (${approxKwh(kwh)}): de la $from la $to.";
   @override
+  String get autoOp1FaseMeer =>
+      "Pe 1 fază vine mai mult de pe acoperiș.";
+  @override
+  String autoWeinigZon(String from, String to, {required bool today}) =>
+      "Mașină: ${today ? 'azi' : 'mâine'} rămâne puțin soare. Trebuie totuși să încarci? Cel mai mult soare e de la $from la $to.";
+  @override
+  String get ampMinUitleg =>
+      "Nu poți reduce curentul de încărcare? Alege atunci același ca mai sus.";
+  @override
   String get autoDeelsNet =>
       "O parte vine din rețea.";
   @override
@@ -3601,13 +3679,21 @@ class StringsRo extends Strings {
         ('Costuri de livrare în rețea',
             'Ce îți cere furnizorul pentru curentul pe care îl livrezi în rețea.'),
         ('Wp și kWp',
-            'Watt-vârf: cât dă cel mult un panou în plin soare. 1 kWp înseamnă 1000 Wp.'),
+            'Watt-vârf: cât dă un panou într-un test standard, în soare puternic (1000\u00A0W/m², 25\u00A0°C). Afară e de obicei puțin mai mic, iar într-o zi rece și senină uneori mai mare. 1 kWp înseamnă 1000 Wp.'),
         ('Invertor',
             'Aparatul care transformă curentul continuu al panourilor în curent alternativ pentru casă.'),
         ('Tarif de capacitate',
             'Plătești și pentru cel mai mare consum al tău dintr-un moment, nu doar pentru total.'),
         ('Contract dinamic',
             'Prețul curentului tău se schimbă în fiecare oră sau sfert de oră, odată cu prețul pieței.'),
+        ('Valoarea unui kWh livrat',
+            'Cât primești pentru fiecare kWh pe care îl livrezi în rețea.'),
+        ('Pornire',
+            'O dată când merge un aparat, de exemplu o spălare.'),
+        ('Soarele tău',
+            'Curentul panourilor tale pe care îl folosești pe loc acasă.'),
+        ('Prețul bursei',
+            'Prețul curentului la bursă, fără taxe și fără costurile furnizorului.'),
       ];
   // R3-A (review 6 round 3, §5.1, §5.5-5.8, §5.10): notifications.
   @override
@@ -3731,7 +3817,7 @@ class StringsRo extends Strings {
       "Prețul tău în timpul programului, cu tot inclus: în medie $prijs pe kWh. La o oră obișnuită ($van–$tot) în acea zi: în medie $gewoon.";
   @override
   String get tipEigenDroger =>
-      "Calculat cu uscătorul tău (vezi $grpApparaten).";
+      "Calculat cu uscătorul tău (vezi $instellingen → $grpApparaten).";
   @override
   String get uurGeenZon =>
       "Cu panouri, aplicația planifică după soarele tău: în orele însorite curentul tău e cel mai ieftin. În zilele înnorate, uită-te în aplicația furnizorului tău.";
@@ -3894,8 +3980,8 @@ class StringsRo extends Strings {
   String get batterijVooraf =>
       "Telefonul tău limitează consumul de baterie al acestei aplicații. O notificare poate veni atunci târziu sau deloc. Setează consumul de baterie al aplicației la „Fără restricții”.";
   @override
-  String get proefLaterStarten =>
-      "Poți începe perioada de probă și mai târziu, când se întoarce soarele. Până atunci, cel mai însorit moment de azi rămâne gratuit.";
+  String proefLaterStarten({required bool zon}) =>
+      "Poți începe perioada de probă și mai târziu, când se întoarce soarele.${zon ? ' Până atunci, cel mai însorit moment de azi rămâne gratuit.' : ''}";
   @override
   String proefNietsGemeten(int dagen) =>
       "În perioada ta de probă de ${_zile(dagen)} nu s-a numărat încă nicio pornire și niciun sfat: a fost puțin soare.";
@@ -3914,6 +4000,21 @@ class StringsRo extends Strings {
   @override
   String get hintNacht =>
       "Mai bine nu noaptea?";
+  @override
+  String get nieuwTijden =>
+      "Aplicația alege acum mai precis orele de pornire. De aceea pot fi diferite de cele cu care te-ai obișnuit.";
+  @override
+  String get nieuwOverdagWeg =>
+      "Ziua nu e nimeni acasă? Aplicația îți spune acum ce e cel mai bine să faci înainte de plecare și ce când ajungi acasă.";
+  @override
+  String get nieuwAutoZon =>
+      "Mașina ta primește acum mai des o oră de încărcare cu soarele tău.";
+  @override
+  String get nieuwLangApparaat =>
+      "O pompă de piscină sau un alt aparat care merge ore întregi primește acum cele mai însorite ore.";
+  @override
+  String get nieuwTimerStap =>
+      "Temporizatorul tău merge în pași de 2 sau 3 ore? Acum poți indica asta la aparatele tale. Atunci sfatul se potrivește cu temporizatorul.";
   @override
   String get nieuwKoppelenZon =>
       "Nou: conectează contorul, invertorul sau bateria de acasă, de obicei în propria rețea wifi. Atunci aplicația arată ce dau cu adevărat panourile acum și ce rămâne în plus.";
@@ -4064,8 +4165,8 @@ class StringsRo extends Strings {
   @override
   String get proefBegonnenTitel => 'Perioada ta de probă a început';
   @override
-  String proefBegonnenTekst(int dagen, int proberen) =>
-      'Acum aplicația te poate ajuta cu adevărat. De aceea, perioada ta de probă gratuită de ${_zile(dagen)} începe de azi. Voiai doar să încerci aplicația? Readu setările cum erau în cel mult ${_zile(proberen)} și această perioadă de probă nu se mai socotește. Se poate o singură dată.';
+  String proefBegonnenTekst(int dagen, int proberen, String pad) =>
+      'Acum aplicația te poate ajuta cu adevărat. De aceea, perioada ta de probă gratuită de ${_zile(dagen)} începe de azi. Voiai doar să încerci aplicația? Readu setările ($pad) cum erau în cel mult ${_zile(proberen)} și această perioadă de probă nu se mai socotește. Se poate o singură dată.';
   @override
   String avondNachtStil(String van, String tot) =>
       'Opțiunea „$stilleUrenTitel” e pornită ($van\u2060–\u2060$tot). De aceea această notificare nu vine: noaptea aplicația nu planifică nimic.';
@@ -4156,7 +4257,7 @@ class StringsRo extends Strings {
       "Casă de vacanță";
   @override
   String get huisNieuwStart =>
-      "Noua locuință pornește cu aceleași setări, fără jurnal. Apoi alege în Setări locul și panourile ei.";
+      "Noua locuință pornește cu aceleași setări, fără jurnal. Apoi alege în Setări ($grpPlaatsPanelen) locul și panourile ei.";
   @override
   String huisWisselMislukt(String name) =>
       "Schimbarea nu a mers. Rămâi la $name. Încearcă din nou mai târziu.";
@@ -4854,7 +4955,7 @@ class StringsRo extends Strings {
   @override
   String winterTekst(int maand, {bool balkon = false}) => balkon
       ? 'Kitul tău solar de balcon primește puțin soare până pe la ${maandNaam(maand)}. Într-o zi însorită vezi totuși aici cel mai bun moment.'
-      : 'Acoperișul tău primește puțin soare până pe la ${maandNaam(maand)}. Într-o zi însorită vezi totuși aici cel mai bun moment.';
+      : 'Panourile tale primesc puțin soare până pe la ${maandNaam(maand)}. Într-o zi însorită vezi totuși aici cel mai bun moment.';
   @override
   String netTip(String van, String tot) =>
       "Bine pentru rețea: între $van și $tot folosește cât mai puțin curent. Lumina, televizorul și laptopul nu sunt o problemă.";
@@ -5113,6 +5214,9 @@ class StringsRo extends Strings {
   @override
   String get urenOntbreken =>
       'Alege ce ore sunt mai ieftine. Până atunci, aplicația calculează cu un singur preț.';
+  @override
+  String urenVerlopen(String naam) =>
+      'Aplicația nu este sigură că orele tale ($naam) mai sunt corecte. Actualizează aplicația sau completează chiar tu orele ieftine. Până atunci, aplicația calculează cu un singur preț.';
   @override
   String get urenKiezen =>
       'Alege orele ieftine';
@@ -5432,6 +5536,9 @@ class StringsRo extends Strings {
   String get bandDal =>
       'Ore ieftine';
   @override
+  String waaromDeelsGoedkoop(String tijd) =>
+      "O parte din program rulează în orele ieftine ($tijd).";
+  @override
   String get bandMidden =>
       'Ore obișnuite';
   @override
@@ -5694,6 +5801,9 @@ class StringsRo extends Strings {
   @override
   String ogTeZwaar(String names) =>
       'Prea puternic pentru invertorul tău: $names.';
+  @override
+  String get ogKoudeWas =>
+      "O spălare la rece nu încălzește apa și are nevoie de mult mai puțin curent.";
   @override
   String get ogMeldingTitel =>
       'Mâine vei avea puțină energie';
@@ -6117,7 +6227,7 @@ class StringsRo extends Strings {
   String get waakhondUitlegTitel => 'Ce face paznicul?';
   @override
   String get waakhondUitleg =>
-      'În fiecare zi, aplicația calculează cât curent ar trebui să producă panourile tale.\n\nDin când în când, introdu ce arată aplicația invertorului. Paznicul compară apoi cele două numere. Contează doar zilele cu destul soare.\n\nDupă ce ai introdus cel puțin 5 astfel de zile, paznicul pune media zilelor introduse în ultimele 4 luni lângă ce era de așteptat. Vezi rezultatul aici, pe ecranul Azi. Dacă e clar prea mic, poate fi ceva în neregulă: un invertor care se tot oprește, un panou stricat, murdărie sau umbră nouă.\n\nAplicația folosește ce introduci și ca să ajusteze prognoza. Zilele recente contează cel mai mult.\n\nDacă nu introduci nimic, paznicul nu face nimic.';
+      'În fiecare zi, aplicația calculează cât curent ar trebui să producă panourile tale.\n\nDin când în când, introdu ce arată aplicația invertorului. Paznicul compară apoi cele două numere. Contează doar zilele cu destul soare.\n\nDupă ce ai introdus cel puțin 5 astfel de zile, paznicul pune media ultimelor zile introduse (cel mult 20) lângă ce era de așteptat. Vezi rezultatul aici, pe ecranul Azi. Dacă e clar prea mic, poate fi ceva în neregulă: un invertor care se tot oprește, un panou stricat, murdărie sau umbră nouă.\n\nAplicația folosește ce introduci și ca să ajusteze prognoza. Zilele recente contează cel mai mult.\n\nDacă nu introduci nimic, paznicul nu face nimic.';
   @override
   String get begrepen => 'Am înțeles';
   @override
@@ -6200,6 +6310,8 @@ class StringsRo extends Strings {
 
   @override
   String get feedbackTitel => 'Feedback și ajutor';
+  @override
+  String get feedbackRij => 'Trimite-ne un mesaj';
   @override
   String feedbackNaar(String email) => 'Adresa noastră de e-mail: $email';
   @override
@@ -7188,10 +7300,10 @@ class StringsRo extends Strings {
       "Întâi din jumătate în jumătate de oră, apoi din oră în oră? Alege „$uur”.";
   @override
   String timerMerkStapEerstHalf(String grens, String uur) =>
-      "Peste $grens, această mașină merge din oră în oră. La pași, alege „$uur”.";
+      "Peste $grens, temporizatorul acestei mașini merge din oră în oră. La pași, alege „$uur”.";
   @override
   String timerMerkStapVan(String uren) =>
-      "Această mașină merge în pași de $uren.";
+      "Temporizatorul acestei mașini merge în pași de $uren.";
   @override
   String get timerMerkMaxVerschilt =>
       "Maximul diferă de la un model la altul.";
@@ -7270,6 +7382,24 @@ class StringsRo extends Strings {
   @override
   String get timerMerkTeKort =>
       "Timpul e mai scurt decât programul? Atunci începe imediat.";
+  @override
+  String timerStapZelfAan(String naam, String stap, String tijd) =>
+      "$naam: cu pași de $stap la temporizator nu încape în orele cu soare. Poți porni aparatul manual la $tijd.";
+  @override
+  String get timerMerkVensterStart =>
+      "Alegi pe ceas doar o oră de început. Ia-o din aplicație.";
+  @override
+  String get timerMerkVensterUren =>
+      "Alegi pe ceas o oră de început și apoi un număr de ore. Numără orele de la început până la sfârșit în aplicație.";
+  @override
+  String get timerMerkStopKnop =>
+      "Vrei să anulezi? Apasă încă o dată butonul temporizatorului.";
+  @override
+  String get timerMerkSlotOpen =>
+      "Stația de încărcare este blocată? Atunci încărcarea nu începe. Deblocheaz-o mai întâi.";
+  @override
+  String get timerMerkLaadklep =>
+      "Conectează cablul și încuie mașina. Apoi apasă, în cel mult un minut, butonul din clapeta de încărcare. Abia atunci mașina așteaptă.";
   @override
   String get timerMerkVenster =>
       "Alegi pe ceas o oră de început și una de sfârșit. Ia-le din aplicație.";
@@ -7397,10 +7527,16 @@ class StringsRo extends Strings {
       'Pe iPhone sau iPad, datele tale sunt în copia de rezervă a dispozitivului (iCloud sau calculatorul), dacă ai activat-o.';
   // alsogood1 (V4, kAlsoGood): a second good start under the day's advice.
   @override
-  String ookGoed(String tijd) => "Merge și: pornire la $tijd";
+  String tochThuis({required bool isToday}) => isToday
+      ? "Azi e totuși cineva acasă"
+      : "Mâine e totuși cineva acasă";
   @override
-  String ookGoedVoor(String apparaat, String tijd) =>
-      "$apparaat: merge și pornirea la $tijd";
+  String nogEenWas(String van, String tot) =>
+      "Mai ai o spălare? Pornește-o între $van și $tot și merge și ea mai mult pe soare.";
+  @override
+  String nogTeKomen(String kwh) => "Mai urmează: ${approxKwh(kwh)}.";
+  @override
+  String ookGoed(String tijd) => "Merge și: pornire la $tijd";
 
   // V5 "Betere vertaling?" (succesvolle-apps-lessen-2026-11.md)
   @override
@@ -7614,6 +7750,66 @@ class StringsRo extends Strings {
   @override
   String get regelFeitKortingOver =>
       "Pentru panouri montate după 2025 nu mai există credit fiscal federal. Ți-a rămas o parte dintr-un credit mai vechi? O poți trece în declarația următoare.";
+  @override
+  String get regelFeitOudeDatumTitel =>
+      "Sistemul vechi se termină la o dată fixă";
+  @override
+  String get regelFeitOudeDatum =>
+      "Mai ai sistemul vechi, în care curentul livrat se scade din consum? Se termină pentru toată lumea la data afișată aici. După aceea e mai bine să folosești curentul solar acasă.";
+  @override
+  String get regelFeitMeldNaTitel =>
+      "Panouri solare noi? Înregistrează-le";
+  @override
+  String regelFeitMeldNa(String naam) =>
+      "Înregistrează panourile solare noi: $naam. Dacă faci asta în patru săptămâni de la pornire, te încadrezi în termen.";
+  @override
+  String get regelFeitMeldVoorTitel =>
+      "Întâi înregistrezi, apoi pornești";
+  @override
+  String regelFeitMeldVoor(String naam) =>
+      "Înregistrează panourile solare înainte să producă curent: $naam. De multe ori o face firma de montaj. Întreabă.";
+  @override
+  String get regelFeitNulBtwTitel =>
+      "Fără TVA la panouri solare acasă";
+  @override
+  String get regelFeitNulBtw =>
+      "Îți montezi panouri solare pe casă? Nu plătești TVA pentru panouri și montaj.";
+  @override
+  String get regelFeitKleinBelastingvrijTitel =>
+      "Sistem mic? Fără impozit pe venit";
+  @override
+  String get regelFeitKleinBelastingvrij =>
+      "Vinzi curent de la panourile solare de pe casa ta? La un sistem mic nu plătești impozit pe venit pentru asta. La sursă vezi până la ce mărime.";
+  @override
+  String get regelFeitTwintigJaarTitel =>
+      "Plata durează 20 de ani";
+  @override
+  String get regelFeitTwintigJaar =>
+      "Plata prevăzută de lege pentru curentul livrat durează 20 de ani. Caută când se termină a ta. Așa poți alege din timp altceva.";
+  @override
+  String get regelFeitUurMarktTitel =>
+      "Plata urmează prețul momentului";
+  @override
+  String get regelFeitUurMarkt =>
+      "Nu ai altă înțelegere cu operatorul de rețea? Atunci plata pentru curentul livrat urmează prețul pieței din acel moment. În orele cu soare poate fi mic. Sistemele mici păstrează o plată minimă.";
+  @override
+  String get regelFeitOpAfstandTitel =>
+      "Panouri reduse de la distanță la urgență";
+  @override
+  String get regelFeitOpAfstand =>
+      "Panourile solare noi trebuie să poată fi reduse sau oprite de la distanță. Se întâmplă doar la o urgență în rețea, ca ultimă soluție. Uneori se aplică abia de la o anumită mărime.";
+  @override
+  String get regelFeitStopcontactTitel =>
+      "Curent solar când se ia curentul";
+  @override
+  String get regelFeitStopcontact =>
+      "S-a luat curentul? Multe sisteme solare au un mod de urgență cu priză proprie. Află de pe acum unde este priza și cum pornești modul de urgență.";
+  @override
+  String get regelFeitSteunTitel =>
+      "Sprijin pentru panouri solare acasă";
+  @override
+  String regelFeitSteun(String naam) =>
+      "Există sprijin pentru panouri solare pe casa ta: $naam. Verifică la sursă dacă îl poți primi. Fă asta înainte să comanzi ceva.";
 
   // V7 simple1: "Eenvoudige weergave" (ui/today/simple_view.dart).
   @override
@@ -7912,7 +8108,7 @@ class StringsRo extends Strings {
       'Preț nou de la o dată';
   @override
   String get prijsVanafUitleg =>
-      'De exemplu, un contract nou de la 1 ianuarie. Până în acea zi aplicația calculează cu prețul tău de acum, apoi cu cel nou. Ce ai economisit în anii anteriori rămâne socotit cu prețul vechi. Dar ce ai economisit în acel an înainte de acea zi se socotește atunci cu prețul nou.';
+      'De exemplu, un contract nou de la 1 ianuarie. Ziua poate fi și deja trecută. Până în acea zi aplicația calculează cu prețul tău de acum, apoi cu cel nou. Ce ai economisit în anii anteriori rămâne socotit cu prețul vechi. Dar ce ai economisit în acel an înainte de acea zi se socotește atunci cu prețul nou.';
   @override
   String get prijsVanafDag =>
       'De la';
@@ -7981,7 +8177,7 @@ class StringsRo extends Strings {
       'Alege și ora de început, și ora de sfârșit. Altfel, acest interval nu contează.';
   @override
   String get prijsAndereOok =>
-      'Completează și celălalt preț și îți calculăm economia.';
+      'Completează și celălalt preț.';
   @override
   String contractLiepKop(String datum) =>
       "Contractul tău a fost valabil până la $datum. Mai sunt corecte orele ieftine și prețul?";
@@ -7997,6 +8193,12 @@ class StringsRo extends Strings {
   // fixer 22: the later line for a timer that counts to the end, the
   // evening clock time with the timer not known, feed-in costs in the
   // new-price sheet.
+  @override
+  String get meldingLaterApp =>
+      'O setezi mai târziu? Vezi atunci setarea potrivită în aplicație.';
+  @override
+  String get gisterenAlGezet => 'Ai setat temporizatorul deja aseară? Lasă-l așa.';
+
   @override
   String meldingLaterKlaar(String tijd) =>
       'O setezi mai târziu? Alege setarea cu care e gata pe la $tijd.';
@@ -8032,15 +8234,20 @@ class StringsRo extends Strings {
   @override
   String waaromWacht(String dag, String kwhDag, String kwhNu, String grens,
           {required bool isToday}) =>
-      "$dag un ciclu al unui aparat poate primi ${approxKwh(kwhDag)} de soare propriu, ${isToday ? 'azi' : 'mâine'} ${approxKwh(kwhNu)}. Aplicația spune „lasă aparatele” doar dacă o zi următoare dă cu cel puțin $grens\u00A0kWh mai mult.";
+      "$dag o pornire a unui aparat poate primi ${approxKwh(kwhDag)} de soare propriu, ${isToday ? 'azi' : 'mâine'} ${approxKwh(kwhNu)}. Aplicația spune „lasă aparatele” doar dacă o zi următoare dă cu cel puțin $grens\u00A0kWh mai mult.";
   @override
   String waaromWachtZonniger(String dag, String kwhDag, String kwhNu,
           {required bool isToday}) =>
-      "$dag un ciclu al unui aparat poate primi ${approxKwh(kwhDag)} de soare propriu, ${isToday ? 'azi' : 'mâine'} ${approxKwh(kwhNu)}. ${isToday ? 'Azi' : 'Mâine'} nu e un moment însorit bun pentru aparatele tale; în ziua aceea, probabil că da.";
+      "$dag o pornire a unui aparat poate primi ${approxKwh(kwhDag)} de soare propriu, ${isToday ? 'azi' : 'mâine'} ${approxKwh(kwhNu)}. ${isToday ? 'Azi' : 'Mâine'} nu e un moment însorit bun pentru aparatele tale; în ziua aceea, probabil că da.";
   // Fixer 10 (r29): what "Nee, zelfde panelen" clears after a move.
   @override
-  String get zelfdePanelenUitleg =>
-      "Aceleași panouri? Atunci aplicația șterge umbra și ce a învățat despre panourile tale. Panourile și bateria ta rămân.";
+  String zelfdePanelenUitleg({required bool batterij}) =>
+      "Aceleași panouri? Atunci aplicația șterge umbra și ce a învățat despre panourile tale. Panourile${batterij ? ' și bateria ta' : ''} rămân.";
+  @override
+  String verhuisOokGewist(String namen) => 'Se șterge și: $namen.';
+  @override
+  String verhuisDakOokGewist(String ja, String namen) =>
+      'La „$ja” se șterge și: $namen.';
   // Fixer 11 (reviews r31, r32, r36): a detail number outside its
   // range; what "Nee, zelfde panelen" clears; what a change of
   // country clears besides the roof.
@@ -8112,7 +8319,7 @@ class StringsRo extends Strings {
       "Te-ai mutat. Poate ai acum alt operator de rețea.";
   // Fixer 39: help under the car questions in Settings.
   @override
-  String get autoFaseUitleg =>
+  String autoFaseUitleg({bool noordAmerika = false}) =>
       "Contează cum se încarcă mașina ta, nu racordul casei. Nu știi? Alege 1 fază.";
   @override
   String get ampUitleg =>
@@ -8178,6 +8385,9 @@ class StringsRo extends Strings {
 
   // fixer 50 (r131): no new trial is promised once one has started.
   @override
+  String get gratisVoorJouUurGeen =>
+      "Nu ai panouri solare, iar aplicația nu poate arăta prețurile tale orare. Cât timp e așa, totul în aplicație rămâne gratuit.";
+  @override
   String get gratisVoorJouProefAl =>
       "Nu ai panouri solare și plătești același preț toată ziua. Atunci nu e nimic de deblocat: totul în aplicație rămâne gratuit. Dacă adaugi panouri, ore ieftine sau prețuri orare, nu începe o nouă perioadă de probă gratuită. Perioada ta de probă de dinainte rămâne valabilă.";
 
@@ -8201,7 +8411,7 @@ class StringsRo extends Strings {
       "Puterea maximă a racordului tău";
   @override
   String get eigenGrensUitleg =>
-      "Gol = fără limită. De exemplu siguranța principală sau puterea din contract. Aplicația te avertizează când planul tău trece în total de limită. Nu mută nimic singură. În kW: 3 × 25\u00A0A înseamnă aproximativ 17 kW, 1 × 40\u00A0A aproximativ 9 kW.";
+      "Gol = fără limită. De exemplu siguranța principală sau puterea din contract. Aplicația te avertizează când planul tău trece în total de limită. Doar mașina primește atunci altă oră sau un curent de încărcare mai mic; restul rămâne. În kW: 3 × 25\u00A0A înseamnă aproximativ 17 kW, 1 × 40\u00A0A aproximativ 9 kW.";
   @override
   String get eigenGrensIt =>
       "În Italia, majoritatea caselor au 3\u00A0kW; contorul permite cu cel puțin 10% mai mult, adică circa 3,3\u00A0kW.";
@@ -8219,8 +8429,8 @@ class StringsRo extends Strings {
   @override
   String get eigenGrensDeBoiler => "boilerul";
   @override
-  String get eigenGrensAuto =>
-      "Se încarcă mașina atunci? Alege un curent de încărcare mai mic sau încarcă mai târziu.";
+  String eigenGrensAuto(String pad) =>
+      "Se încarcă mașina atunci? Alege un curent de încărcare mai mic ($pad) sau încarcă mai târziu.";
   @override
   String get klaarVoor =>
       "Gata înainte de";
@@ -8399,7 +8609,7 @@ class StringsRo extends Strings {
       "Generator: nu e nevoie ${isToday ? 'azi' : 'mâine'}. Soarele umple oricum bateria.";
   @override
   String ogWeerVoor(String plaats) =>
-      "Vremea este pentru $plaats. Ești în altă parte? Alege locul în Setări.";
+      "Vremea este pentru $plaats. Ești în altă parte? Alege locul ($instellingen → $grpPlaatsPanelen → $grpPlaats).";
   @override
   String panelenMeerDan(int max, String pad) =>
       "Mai mult de $max? Alege $max. La $pad adaugi restul ca a doua suprafață de acoperiș.";
@@ -8423,7 +8633,7 @@ class StringsRo extends Strings {
       "Planul întreg";
   @override
   String get gebruiktAanname =>
-      "Este un ciclu obișnuit: aplicația pornește de la acest consum.";
+      "Este o pornire obișnuită: aplicația pornește de la acest consum.";
   @override
   String aannameProgramma(String naam, String duur) =>
       "$naam: pentru aplicație, un program durează $duur.";
@@ -8664,6 +8874,18 @@ class StringsRo extends Strings {
   String get uitnodigingBlijvenProberen =>
       "Nicio conexiune. Încercăm în continuare.";
   @override
+  String get huisUitlegPrijs =>
+      "Conectează telefoanele din casă. Atunci vezi ce a pornit deja altcineva. Totul e criptat; noi nu putem citi nimic.";
+  @override
+  String get huisAlleenZonPrijs =>
+      "Familia vede ce ai pornit azi sau ieri și la ce oră, și „$alGedaan”. Cât economisești contează doar pe telefonul tău. „$vandaagNiet” rămâne doar al tău.";
+  @override
+  String get uitnodigingNieuweApp =>
+      "Nu ai încă SunMoment pe telefon? Instalează aplicația, atinge „$alElders” pe primul ecran și lipește codul.";
+  @override
+  String get uitnodigingEerstApp =>
+      "Celălalt telefon nu are încă SunMoment? Instalează mai întâi aplicația acolo. Codul funcționează doar 10 minute.";
+  @override
   String iKwpSamen(String totaal, String wp) =>
       "În total circa $totaal\u00A0kWp ($wp pe panou)";
   @override
@@ -8692,6 +8914,9 @@ class StringsRo extends Strings {
   @override
   String get lVoorDeZon =>
       "Înainte de orele cu soare, ca soarele să rămână pentru uscător.";
+  @override
+  String get bwZonEnPrijs =>
+      "Ales după soare și prețul energiei electrice.";
   @override
   String get sJaarBedragFout =>
       "Scrie o sumă pe an, cu virgulă sau punct.";
@@ -8819,13 +9044,13 @@ class StringsRo extends Strings {
       'Lună de lună';
   @override
   String get perMaandTelefoon =>
-      'Acestea sunt ciclurile de pe acest telefon.';
+      'Acestea sunt pornirile de pe acest telefon.';
   @override
   String perMaandEerder(String sinds) =>
-      'Aplicația nu mai știe luna ciclurilor mai vechi. Ele se numără la „$sinds”.';
+      'Aplicația nu mai știe luna pornirilor mai vechi. Ele se numără la „$sinds”.';
   @override
   String eersteBeurt(String maand) =>
-      'Primul ciclu: $maand';
+      'Prima pornire: $maand';
   @override
   String get balkonOvernemen =>
       'Am acest kit';
@@ -8863,8 +9088,58 @@ class StringsRo extends Strings {
   String get nachtKanNiet =>
       'Nu poate fi corect. Verifică din nou valorile și orele.';
   @override
+  String aiStapGevolg(String echt, String best) =>
+      "De aceea pornește pe la $echt și nu la cel mai bun moment, pe la $best.";
+  @override
+  String aiStapPrecies(String tijd) =>
+      "Dacă setezi temporizatorul la $tijd, pornește la cel mai bun moment.";
+  @override
+  String aiMorgenAan(String tijd) =>
+      'Pornire mâine la $tijd.';
+  @override
+  String aiStilSamen(String namen, String van, String tot,
+          {required bool isToday}) =>
+      '${isToday ? 'Azi nu e niciun moment pentru: $namen.' : 'Mâine nu e niciun moment pentru: $namen.'} Nu vrei nimic planificat între $van și $tot.';
+  @override
+  String aiAccuRijDag(String name, String tijd, {required bool isToday}) =>
+      isToday ? "$name: azi din baterie, de la $tijd" : "$name: mâine din baterie, de la $tijd";
+  @override
   String liveOverGenoeg(String kw, String namen) =>
       "Acum ai $kw\u00A0kW în plus, destul pentru: $namen.";
+  @override
+  String prijsVerwachtingOud(String tijd) =>
+      "Prețurile pe oră de aici sunt o prognoză (ultima actualizare: $tijd). Acum nu există una mai nouă, așa că prețurile pot fi diferite.";
+  @override
+  String backupLogBestand(String bestand) =>
+      "Îți lipsesc înregistrări mai vechi? Atunci alege „$bestand”. Este dinainte ca jurnalul să se deterioreze.";
+  @override
+  String get logBeschadigd =>
+      "O parte din jurnalul tău era deteriorată și nu a putut fi citită. De aceea pot lipsi aici înregistrări mai vechi. De acum înainte, aplicația numără mai departe ca de obicei.";
+  @override
+  String get opbrengstTitelDag =>
+      "Introdu producția panourilor tale";
+  @override
+  String get opbrengstVraagDag =>
+      "Câți kWh arată aplicația invertorului pentru această zi?";
+  @override
+  String opbrengstKlopt(String verwacht, String knop) =>
+      "În ziua aceea aplicația estima $verwacht. E o diferență mare. Sunt corecte numărul și ziua? Atunci apasă încă o dată pe „$knop”.";
+  @override
+  String antwoordFactor(int pct, String vraag, {required bool lager}) => lager
+      ? "Aplicația estimează acum cu ${percent(pct)} mai puțin. Asta vine din răspunsurile tale la „$vraag”."
+      : "Aplicația estimează acum cu ${percent(pct)} mai mult. Asta vine din răspunsurile tale la „$vraag”.";
+  @override
+  String get tipLijnLijst =>
+      "Într-o zi caldă și însorită, întinde rufele afară în loc să folosești uscătorul.";
+  @override
+  String grafiekVerwachtGemeten(String kwh) =>
+      "În orele măsurate, aplicația estima $kwh de soare.";
+  @override
+  String csvBereik(int dagen) =>
+      "Fișierul conține pornirile tale din ultimele $dagen de zile.";
+  @override
+  String bespaardBekend(String bedrag) =>
+      "Economisit la pornirile cu preț cunoscut: $bedrag.";
 }
 
 /// X7: [t] is a bare clock time ("05:15"), not a phrase that brings

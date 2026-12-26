@@ -150,7 +150,15 @@ void main() {
         blocks: [HourBlock(11 * 60, 14 * 60)],
       );
     final late = await _today(t, s, DateTime(2027, 1, 13), 15);
-    expect(late, contains(S.prijsNietDuur(S.applianceName('wasmachine'))));
+    // One line for both: the same reason (test/groep_ai_stil_test.dart).
+    expect(
+      late,
+      contains(
+        S.prijsNietDuur(
+          S.joinNames(['wasmachine', 'vaatwasser'].map(S.applianceName)),
+        ),
+      ),
+    );
     expect(late, contains(S.prijsMorgenGoedkoop('11:00–14:00')));
     final morning = await _today(t, s, DateTime(2027, 1, 13), 9);
     expect(morning, isNot(contains(S.prijsMorgenGoedkoop('11:00–14:00'))));

@@ -103,7 +103,7 @@ String buildShareText({
   final window = rangeText(at(plan.windowStartUtc!), at(plan.windowEndUtc!));
   final lines = [
     S.deelKop(
-      sunny: plan.verdict == DayVerdict.zonnig,
+      sunny: plan.sky == DayVerdict.zonnig,
       window: window,
       isToday: isToday,
     ),
@@ -242,6 +242,12 @@ String? buildPriceShareText(WidgetDay? day,
     S.appName,
   ].join('\n');
 }
+
+/// [text] under a first line with the date of its [day] ("za 26 dec."):
+/// "Morgen" sent in the evening is read the next morning too, by someone
+/// without the app to check it with.
+String withDate(String text, DateTime day) =>
+    '${S.datumMetDag(day)}\n$text';
 
 /// GROUP-AA (angle 269, behind kShareHomeTime): [text] with the line
 /// "De tijden zijn die van de klok thuis." when the sender's phone is in

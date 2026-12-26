@@ -100,6 +100,44 @@ Map<String, dynamic>? sharedDataOf(Object? block) {
   };
 }
 
+/// Whether [shared] ([sharedDataOf]) comes from an app of 1.0.34 or
+/// before: its list of shared keys has no 'gridFeeId' yet.
+bool _fromOlderApp(Map<String, dynamic> shared) {
+  final known = shared[_metaKeys];
+  return known is! List || !known.contains('gridFeeId');
+}
+
+/// Timer steps an app of 1.0.34 or before does not know: it reads them as
+/// its default.
+const _newTimerSteps = {120, 180};
+
+/// [data] (as [sharedDataOf]) as an app of 1.0.34 or before keeps it: a
+/// timer in steps of two or three hours becomes one of an hour, and a
+/// lowest current of the car other than 6, 8 or 10 A becomes 6 A. Without
+/// this such a housemate always seemed to have changed that answer, and
+/// taking over its settings put it back.
+Map<String, dynamic> _asOlderAppKeeps(Map<String, dynamic> data) {
+  final out = Map<String, dynamic>.of(data);
+  for (final k in const ['washerTimerStepMinutes', 'dryerTimerStepMinutes']) {
+    if (_newTimerSteps.contains(out[k])) {
+      out[k] = Settings.defaultTimerStepMinutes;
+    }
+  }
+  if (_newTimerSteps.contains(out['dishwasherTimerStepMinutes'])) {
+    out.remove('dishwasherTimerStepMinutes');
+  }
+  if (!const {null, 8, 10}.contains(out['evMinAmps'])) out.remove('evMinAmps');
+  if (out['customAppliances'] case final List own) {
+    out['customAppliances'] = [
+      for (final c in own)
+        c is Map && _newTimerSteps.contains(c['timerStepMinutes'])
+            ? {...c, 'timerStepMinutes': Settings.defaultTimerStepMinutes}
+            : c,
+    ];
+  }
+  return out;
+}
+
 final _wireKeyPattern =
     RegExp('^${CustomAppliance.idPrefix}[0-9]+@[0-9a-f]{8}\$');
 
@@ -361,6 +399,19 @@ Settings? takeOverSettings(Settings mine, Map<String, dynamic> shared,
             (kSafePair || !_safePairOnly.contains(e.key)))
           e.key: e.value,
     });
+    // An older app could not keep this phone's answer: what it made of it
+    // is no answer of the housemate.
+    final older = _fromOlderApp(shared);
+    if (older) {
+      final own = mine.toJson(), kept = _asOlderAppKeeps(own);
+      for (final k in own.keys) {
+        if (k != 'customAppliances' &&
+            own[k] != kept[k] &&
+            shared[k] == kept[k]) {
+          merged[k] = own[k];
+        }
+      }
+    }
     final wire = shared[_metaWire] is Map
         ? (shared[_metaWire] as Map).cast<String, String>()
         : const <String, String>{};
@@ -411,7 +462,18 @@ Settings? takeOverSettings(Settings mine, Map<String, dynamic> shared,
       idHere[c.id] = id;
       localOf[c.id] = id;
       if (w != null && !(tag != null && w == '$id@$tag')) given[id] = w;
-      out.customAppliances.add(CustomAppliance.fromJson({...c.toJson(), 'id': id})!);
+      final step = mine.customAppliances
+          .where((o) => o.id == id)
+          .firstOrNull
+          ?.timerStepMinutes;
+      out.customAppliances.add(CustomAppliance.fromJson({
+        ...c.toJson(),
+        'id': id,
+        if (older &&
+            _newTimerSteps.contains(step) &&
+            c.timerStepMinutes == Settings.defaultTimerStepMinutes)
+          'timerStepMinutes': step,
+      })!);
     }
     // Cluster epsilon tester (30 Nov 2026), N16 (kMachineNotes): a note
     // on one of the housemate's own appliances follows that appliance to
@@ -742,7 +804,9 @@ class SharedSettingsStore {
   static Map<String, List<Object?>> differencesFrom(
       Map<String, dynamic> mine, Map<String, dynamic> theirs) {
     bool plain(Object? v) => v == null || v is num || v is String || v is bool;
-    final own = houseView(mine), other = houseView(theirs);
+    final older = _fromOlderApp(theirs);
+    final own = houseView(older ? _asOlderAppKeeps(mine) : mine),
+        other = houseView(theirs);
     final known = theirs[_metaKeys];
     final keys = <String>{
       for (final k in theirs.keys)
@@ -755,6 +819,8 @@ class SharedSettingsStore {
     for (final k in keys) {
       final a = own[k], b = other[k];
       if (_same(a, b)) continue;
+      // Read from the town: an older app does not know every region.
+      if (older && k == 'placeAdm' && b == null) continue;
       out[k] = plain(mine[k]) && plain(theirs[k])
           ? [mine[k], theirs[k]]
           : [null, null];

@@ -3,6 +3,7 @@ import 'package:flutter/material.dart';
 
 import '../background/scheduler.dart' show runMorningPipeline;
 import '../config.dart';
+import '../core/grid_areas.dart' show kGridAreaSources;
 import '../core/place_clock.dart' show clockTexts, isoDay, placeNow;
 import '../core/regelboek.dart';
 import '../data/countries.dart';
@@ -33,6 +34,7 @@ import 'content_width.dart';
 import 'net_log_screen.dart';
 import 'rules_screen.dart';
 import 'save_or_say.dart';
+import 'settings_screen.dart' show SettingsScreen, SettingsSpot;
 import 'test_message.dart';
 import 'app_icon.dart';
 import 'icon_scale.dart' show scaledIconSize;
@@ -229,7 +231,20 @@ class _MeldingHulpScreenState extends State<MeldingHulpScreen> {
     } catch (e) {
       await logError('fg.pipeline', e);
     }
-    if (mounted) setState(() => _diagnostics = collectDiagnostics());
+    if (!mounted) return;
+    setState(() {
+      _diagnostics = collectDiagnostics();
+    });
+  }
+
+  /// Settings at the place that fixes it; back here the check runs again.
+  Future<void> _openSettings(Widget Function(Settings) screen) async {
+    await Navigator.of(context).push<void>(
+        MaterialPageRoute(builder: (_) => screen(widget.settings!)));
+    if (!mounted) return;
+    setState(() {
+      _diagnostics = collectDiagnostics();
+    });
   }
 
   @override
@@ -253,9 +268,18 @@ class _MeldingHulpScreenState extends State<MeldingHulpScreen> {
               failed: snap.hasError,
               // vertrouwen1 N4: every check on this one screen.
               showAllChecks: notificationChecklistEnabled,
-              onRecheck: () =>
-                  setState(() => _diagnostics = collectDiagnostics()),
+              onRecheck: () => setState(() {
+                _diagnostics = collectDiagnostics();
+              }),
               onResume: widget.settings == null ? null : _resume,
+              onOpenMessages: widget.settings == null
+                  ? null
+                  : () => _openSettings((s) =>
+                      SettingsScreen(settings: s, openAt: SettingsSpot.messages)),
+              onOpenFull: widget.settings == null
+                  ? null
+                  : () => _openSettings(
+                      (s) => SettingsScreen(settings: s, openFull: true)),
             ),
           ),
           // Spacing standard (21 Nov 2026): 12 under a card.
@@ -608,6 +632,13 @@ class PrivacyScreen extends StatelessWidget {
           if (sourceCreditsOwnLanguageEnabled) ...[
             const SizedBox(height: 8),
             Text(S.bronnenData, key: const ValueKey('bron_data')),
+          ],
+          // The grid companies per place, in the countries that use them.
+          if (kGridAreaSources[country?.name.toUpperCase()]
+              case final source?) ...[
+            const SizedBox(height: 8),
+            Text(S.bronBewerkt(source),
+                key: const ValueKey('bron_netgebied')),
           ],
           // When the rules and amounts of the user's country were last
           // checked (review-4 #27).

@@ -24,7 +24,7 @@ Widget _app(Widget home) => MaterialApp(
     );
 
 Future<void> _pump(WidgetTester t) async {
-  t.view.physicalSize = const Size(1080, 20000);
+  t.view.physicalSize = const Size(1080, 40000);
   t.view.devicePixelRatio = 2.5;
   addTearDown(t.view.reset);
   await t.pumpWidget(_app(const TimerHelpScreen()));
@@ -50,15 +50,30 @@ void main() {
     test('the brands read, alphabetical, no others', () {
       expect(timerBrands, [
         'AEG',
+        'Amica',
+        'AQUA',
+        'Ariston',
+        'Aroma',
         'Asko',
         'AstralPool',
+        'Balay',
+        'Bauknecht',
         'Beko',
         'Bosch',
         'Brastemp',
+        'BYD',
         'Candy',
+        'ChargePoint',
+        'Chevrolet',
+        'Constructa',
+        'Crock-Pot',
         'Cuckoo',
+        'Cuisinart',
+        'Cupra',
         'Daikin',
         'De\'Longhi',
+        'Defy',
+        'Drean',
         'Dux',
         'Electrolux',
         'Emerald',
@@ -66,42 +81,71 @@ void main() {
         'Frigidaire',
         'Fujitsu',
         'GE',
+        'go-e',
         'Gorenje',
+        'Gree',
         'Grundig',
         'Haier',
+        'Hayward',
+        'Hisense',
         'Hitachi',
+        'Hoover',
         'Hotpoint',
         'Hyundai',
+        'IFB',
         'IKEA',
         'Indesit',
         'Instant Pot',
+        'Jandy',
+        'Kia',
         'KitchenAid',
         'LG',
+        'Madimack',
         'Maytag',
+        'Mazda',
         'Midea',
         'Miele',
         'Mitsubishi Electric',
+        'myenergi',
+        'Neff',
         'Nissan',
+        'Ohme',
         'Omni-X',
         'Panasonic',
         'Pentair',
+        'Peugeot',
         'Philco',
+        'Pod Point',
+        'Polestar',
+        'Renault',
         'Rinnai',
         'Samsung',
+        'Schneider Electric',
         'Sharp',
         'Siemens',
         'Solahart',
+        'SolarEdge',
+        'Speed Queen',
+        'Teka',
+        'Tiger',
         'Toshiba',
+        'Toyota',
+        'V-ZUG',
         'Vestel',
+        'Volkswagen',
+        'Wallbox',
         'Westinghouse',
         'Whirlpool',
         'Zanussi',
+        'Zojirushi',
       ]);
-      final sorted = [...timerBrands]..sort();
+      int byLetter(String a, String b) =>
+          a.toLowerCase().compareTo(b.toLowerCase());
+      final sorted = [...timerBrands]..sort(byLetter);
       expect(timerBrands, sorted);
       // Each brand's entries stand together (one tile per brand).
       final order = [for (final e in timerBrandEntries) e.brand];
-      expect(order, [...order]..sort());
+      expect(order, [...order]..sort(byLetter));
     });
 
     test('every entry has a source, a button name, a language and a kind',
@@ -111,11 +155,15 @@ void main() {
         expect(Uri.parse(e.sourceUrl).scheme, 'https', reason: why);
         expect(Uri.parse(e.sourceUrl).host, isNotEmpty, reason: why);
         expect(e.buttonName.trim(), isNotEmpty, reason: why);
-        expect(['nl', 'en', 'de', 'tr', 'ja', 'pt', 'fr', 'es'],
+        expect(['nl', 'en', 'de', 'tr', 'ja', 'pt', 'fr', 'es', 'pl', 'ko'],
             contains(e.manualLanguage), reason: why);
         // A window on the clock and a known fault match no timer kind.
         expect(e.kind == TimerKind.none,
-            e.clockWindow || e.faultModels != null, reason: why);
+            e.clockWindow ||
+                e.startClock ||
+                e.startPlusHours ||
+                e.faultModels != null,
+            reason: why);
         if (e.stepMinutes != null) {
           expect([10, ...Settings.timerStepChoices], contains(e.stepMinutes),
               reason: why);
@@ -284,10 +332,24 @@ void main() {
         timerBrandsEnabled = true;
         useLanguage(l);
         await _pump(t);
-        for (final b in timerBrands) {
-          await _open(t, b);
+        // Ten at a time: with 85 brands open at once every frame laid
+        // out hundreds of rows and the test took minutes.
+        for (var i = 0; i < timerBrands.length; i += 10) {
+          final ten = timerBrands.skip(i).take(10).toList();
+          await t.pumpWidget(const SizedBox());
+          await _pump(t);
+          for (final b in ten) {
+            final tile = find.byKey(ValueKey('timer_merk_$b'));
+            await t.ensureVisible(tile);
+            await t.pump();
+            await t.tap(tile);
+            // The fold in one step, not frame by frame.
+            await t.pump();
+            await t.pump(const Duration(seconds: 1));
+          }
+          await t.pumpAndSettle();
+          expect(find.text(S.timerMerkBron), findsNWidgets(ten.length));
         }
-        expect(find.text(S.timerMerkBron), findsNWidgets(timerBrands.length));
         expect(t.takeException(), isNull);
       });
     }

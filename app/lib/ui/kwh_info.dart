@@ -72,7 +72,9 @@ class KwhInfoLink extends StatelessWidget {
 /// the inverter's app, less fed back against the meter; the saving is an
 /// estimate and cannot be measured.
 class SelfCheckLines extends StatelessWidget {
-  const SelfCheckLines({super.key});
+  /// Off-grid nothing goes to the grid: no line about the meter.
+  final bool offGrid;
+  const SelfCheckLines({super.key, this.offGrid = false});
 
   @override
   Widget build(BuildContext context) {
@@ -88,7 +90,7 @@ class SelfCheckLines extends StatelessWidget {
         // under the last (the screen adds what follows).
         for (final t in [
           S.controleOpbrengst,
-          S.controleNet,
+          if (!offGrid) S.controleNet,
           S.controleBesparing,
         ])
           Padding(

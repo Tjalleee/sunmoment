@@ -47,6 +47,7 @@ import 'ui/icon_scale.dart';
 import 'feedback/screen_trail.dart';
 import 'ui/theme.dart';
 import 'ui/whole_words.dart' show RoomyDialogs;
+import 'ui/hands_free.dart' show watchInput;
 import 'ui/home.dart';
 import 'ui/settings_unreadable.dart';
 import 'ui/system_bars.dart';
@@ -60,6 +61,8 @@ Future<void> main() async {
   // Errors nothing else catches go into the error log, and Today offers a
   // report once (feedback/crash_report.dart; nothing is sent by itself).
   installCrashHandlers();
+  // A finger, or a keyboard, a switch, a voice (ui/hands_free.dart).
+  watchInput();
   // The time zone database (about 140 ms of work) on another core, while
   // the settings below come from storage (core/place_clock.dart).
   final tzReady = loadTzInBackground();
@@ -205,6 +208,22 @@ Future<void> main() async {
         'locations and adds the region. Villages of the other countries '
         '(GeoNames cities500, same licence): filtered, rounded, and in the '
         'US, Canada and Australia named with their state.',
+      )));
+  // The grid companies per place (tool/grid_areas_gen.py).
+  LicenseRegistry.addLicense(() => Stream.value(const LicenseEntryWithLineBreaks(
+        ['Grid companies per place'],
+        'Germany: Marktstammdatenregister, Bundesnetzagentur '
+        '(https://www.marktstammdatenregister.de/MaStR/Datendownload), '
+        'export of 25 December 2026, and municipal areas © BKG (2026) '
+        '(https://www.bkg.bund.de), Datenquellen: '
+        'https://sgx.geodatenzentrum.de/web_public/gdz/datenquellen/datenquellen_vg_nuts.pdf. '
+        'Both under the Datenlizenz Deutschland – Namensnennung – Version '
+        '2.0, https://www.govdata.de/dl-de/by-2-0. Switzerland: electricity '
+        'tariffs 2027, ElCom (https://www.strompreis.elcom.admin.ch), and '
+        'swissBOUNDARIES3D, Bundesamt für Landestopografie swisstopo. '
+        'Modified: SunMoment counted which grid companies work in a '
+        'municipality and keeps only their names on a coarse grid; nothing '
+        'about an installation or its owner.',
       )));
   // 24 December 2026: Energinet's day-ahead prices are not under its open
   // licence ([kEnerginetPrices] off); the Danish grid tariffs are.
@@ -507,7 +526,10 @@ Future<void> _startServices(Settings? settings) async {
       : null));
   // Purchases: listen and refresh (no store: nothing happens).
   final store = shop;
-  if (store is PlayShop) unawaited(store.start());
+  if (store is PlayShop) {
+    unawaited(store.start());
+    store.followApp();
+  }
   // After a purchase the notifications and the widget open up at once, not
   // only at the next morning run (review of 25 October 2026).
   store.changes.listen((e) {
@@ -522,7 +544,19 @@ Future<void> _startServices(Settings? settings) async {
   });
 }
 
-class SunMomentApp extends StatelessWidget {
+/// Builds everything below [context] again. A new language must reach every
+/// text on the screen, also in the parts Flutter skips because they did not
+/// change (`const` widgets).
+void _rebuildBelow(BuildContext context) {
+  void again(Element e) {
+    e.markNeedsBuild();
+    e.visitChildren(again);
+  }
+
+  context.visitChildElements(again);
+}
+
+class SunMomentApp extends StatefulWidget {
   /// From main(): the settings read before the first frame, and the start
   /// of the other services ([SunMomentHome]).
   final Settings? settings;
@@ -530,6 +564,27 @@ class SunMomentApp extends StatelessWidget {
   final Future<void>? services;
   const SunMomentApp(
       {super.key, this.settings, this.settingsLoaded = false, this.services});
+
+  @override
+  State<SunMomentApp> createState() => _SunMomentAppState();
+}
+
+class _SunMomentAppState extends State<SunMomentApp> {
+  @override
+  void initState() {
+    super.initState();
+    appLanguage.addListener(_onLanguage);
+  }
+
+  @override
+  void dispose() {
+    appLanguage.removeListener(_onLanguage);
+    super.dispose();
+  }
+
+  void _onLanguage() {
+    if (mounted) _rebuildBelow(context);
+  }
 
   @override
   Widget build(BuildContext context) {
@@ -594,9 +649,9 @@ class SunMomentApp extends StatelessWidget {
         // The screens opened, for "Deze zin klopt niet" in the feedback.
         navigatorObservers: [ScreenTrail.app],
         home: SunMomentHome(
-            settings: settings,
-            settingsLoaded: settingsLoaded,
-            services: services),
+            settings: widget.settings,
+            settingsLoaded: widget.settingsLoaded,
+            services: widget.services),
       ),
     );
   }

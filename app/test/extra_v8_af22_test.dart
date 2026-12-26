@@ -67,7 +67,7 @@ void main() {
     ownPowerLimitEnabled = own;
   });
 
-  test('ownSunKwAt: the roof\'s power inside the sun window only', () {
+  test('ownSunKwAt: the roof\'s power on a day with a sunny window', () {
     final (steps, ac) = _sunDay();
     final plan = DayPlan(
         verdict: DayVerdict.zonnig,
@@ -77,8 +77,9 @@ void main() {
         runs: const []);
     final sun = ownSunKwAt(plan, steps, ac);
     expect(sun(_at(12, 30)), ac[12]);
-    expect(sun(_at(9, 30)), 0, reason: 'before the window');
-    expect(sun(_at(16)), 0, reason: 'the window\'s end');
+    expect(sun(_at(9, 30)), ac[9], reason: 'before the window too');
+    expect(sun(_at(16)), ac[16], reason: 'and after it');
+    expect(sun(_at(24, 30)), 0, reason: 'past the day');
     expect(ownSunKwAt(plan, const [], const [])(_at(12)), 0);
     expect(leastSunKw(sun, _at(11), _at(13)), ac[11]);
   });
@@ -126,19 +127,19 @@ void main() {
         isNull);
   });
 
-  test('outside the sun window the full draw counts', () {
+  test('a run just outside a short window: its own sun comes off too', () {
     final (steps, ac) = _sunDay();
     const washer = Appliance.washer;
-    // The run at 17:00, after a window that ends at 16:00, while the roof
-    // still gives a little: no sun comes off.
+    // Broken cloud: the window is half an hour, the run beside it still
+    // gets kilowatts from the roof.
     final plan = DayPlan(
         verdict: DayVerdict.zonnig,
-        windowStartUtc: _at(10),
-        windowEndUtc: _at(16),
+        windowStartUtc: _at(13),
+        windowEndUtc: _at(13, 30),
         maxSurplusKw: 5,
-        runs: [PlannedRun(appliance: washer, startUtc: _at(17))]);
-    expect(ac[17], greaterThan(0));
+        runs: [PlannedRun(appliance: washer, startUtc: _at(14))]);
+    expect(ac[14], greaterThan(1));
     expect(stackedPeak(plan, someoneHome: true, steps: steps, acKw: ac)!.kw,
-        stackedPeak(plan, someoneHome: true)!.kw);
+        lessThan(stackedPeak(plan, someoneHome: true)!.kw));
   });
 }

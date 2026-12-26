@@ -70,7 +70,7 @@ class OffGridCard extends StatelessWidget {
             if (isToday && now != null) S.ogNu(outlook.pct(now)),
             if (day != null)
               S.ogAvond(outlook.pct(day.endKwh), isToday: isToday),
-          ].join('\u00A0·  ');
+          ].join('\u00A0· ');
     final String? status;
     final Color? statusColor;
     if (day == null) {
@@ -528,6 +528,9 @@ Future<({int pct, int? systemVolt})?> askBatteryLevel(
                     const SizedBox(height: 12),
                     SegmentedButton<bool>(
                       key: const ValueKey('offgrid_stand_eenheid'),
+                      // As in the set-up: no check mark pushed in, so the
+                      // words stay under the finger.
+                      showSelectedIcon: false,
                       segments: [
                         ButtonSegment(value: false, label: Text(S.ogInProcent)),
                         ButtonSegment(value: true, label: Text(S.ogInVolt)),
@@ -561,6 +564,7 @@ Future<({int pct, int? systemVolt})?> askBatteryLevel(
                     const SizedBox(height: 8),
                     SegmentedButton<int>(
                       key: const ValueKey('offgrid_stand_systeem'),
+                      showSelectedIcon: false,
                       segments: [
                         for (final s in OffGrid.systemVolts)
                           ButtonSegment(value: s, label: Text(unitText('$s V'))),

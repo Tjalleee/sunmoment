@@ -181,7 +181,7 @@ void main() {
             phases: 1,
             maxAmps: 10);
         final block =
-            withClock(at6, () => s.boilerClockNow(d0, plan.heatingKw));
+            withClock(at6, () => s.boilerClockShown);
         final p = s.boilerProfileNow;
         final boilerKw = block == null
             ? 0.0
@@ -348,37 +348,25 @@ void main() {
     expect(sun(weighted), BoilerSun.part);
   });
 
-  test('Q6 one boiler block: the sums use the block the card shows', () {
-    var differedBefore = 0;
+  test('Q6 one boiler block: the same on every day of the heat pump', () {
+    // The block is for weeks: a warm or a cold day does not change it.
+    var changed = 0;
+    BoilerClock? before;
     for (var i = 0; i < 365; i += 2) {
       final day = DateTime(2027, 1, 1 + i);
-      final next = DateTime(2027, 1, 2 + i);
       final s = Settings(placeName: 'Utrecht', lat: _lat, lon: _lon)
         ..panels = 12
         ..heatPumpKw = 3
         ..boiler = BoilerKind.heatPump;
       withClock(Clock.fixed(placeDateUtc(day.year, day.month, day.day, 9)),
           () {
-        final ins = planDays(s, {day: _sky(day), next: _sky(next)}, day);
-        // The card (flex_card.dart): today's block, the heat pump by
-        // today's forecast on today's tab and by the month on Morgen.
-        final cardToday = s.boilerClockNow(
-            day, s.extraLoadKwFor(placeNow(), ins[0].steps));
-        final cardTomorrow =
-            s.boilerClockNow(day, s.extraLoadKwFor(placeNow(), const []));
-        expect(s.boilerClockOn(day, ins[0].plan.heatingKw), cardToday,
+        final now = s.boilerClockShown;
+        expect(now, s.boilerClockNow(day, s.extraLoadKwOn(placeNow())),
             reason: '$day');
-        expect(s.boilerClockOn(next, ins[1].plan.heatingKw), cardTomorrow,
-            reason: '$next');
-        // The old rules: the battery's month block today, the day's own
-        // block for the car's busy hours tomorrow.
-        if (s.boilerClockNow(day, s.extraLoadKwOn(placeNow())) !=
-                cardToday ||
-            s.boilerClockNow(next, ins[1].plan.heatingKw) != cardTomorrow) {
-          differedBefore++;
-        }
+        if (i > 0 && now != before) changed++;
+        before = now;
       });
     }
-    expect(differedBefore, greaterThan(10));
+    expect(changed, inInclusiveRange(2, 20));
   });
 }

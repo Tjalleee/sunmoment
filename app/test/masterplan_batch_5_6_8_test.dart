@@ -87,6 +87,10 @@ void main() {
         await t.pumpWidget(_app(RulesScreen(settings: s)));
         await t.pumpAndSettle();
         expect(find.text(S.regelsUitleg), findsOneWidget);
+        // Below Austria's facts: scroll to it.
+        await t.scrollUntilVisible(
+            find.byKey(const ValueKey('regel_capacity-at')), 200,
+            scrollable: find.byType(Scrollable).first);
         expect(find.byKey(const ValueKey('regel_capacity-at')), findsOneWidget);
         // a25fix7 (rules-3): for everyone from 1 July 2028 (E-Control).
         // Fixer 63: "at the latest", some grid areas start earlier.

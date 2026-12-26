@@ -9,6 +9,7 @@ import '../../core/appliance_spec.dart';
 import '../../core/day_plan.dart';
 import '../../data/settings.dart';
 import '../../l10n/strings.dart';
+import '../calm_column.dart';
 import '../setup_fields.dart';
 import '../timer_help.dart';
 import '../icon_scale.dart';
@@ -215,9 +216,9 @@ class _TimerQuestionCardState extends State<TimerQuestionCard> {
     return Padding(
       key: ValueKey('timer_${a.id}'),
       padding: const EdgeInsets.only(bottom: 16),
-      child: Column(
+      child: CalmColumn(
         key: _questionKeys[a],
-        crossAxisAlignment: CrossAxisAlignment.start,
+        stretch: false,
         children: [
           if (followable)
             CheckboxListTile(
@@ -263,7 +264,11 @@ class _TimerQuestionCardState extends State<TimerQuestionCard> {
             // R3-D (review 6, §4.5): once the kind of timer is known.
             // Core batch (P055-1): for every machine, not only the first:
             // the timer fixes one end of the run, the program the other.
-            if (_kind[a] != null) _programRow(a),
+            growSmooth(
+                context,
+                _kind[a] == null
+                    ? const SizedBox(width: double.infinity)
+                    : _programRow(a)),
           ],
         ],
       ),
@@ -310,7 +315,12 @@ class _TimerQuestionCardState extends State<TimerQuestionCard> {
                     onChanged: (v) => setState(
                         () => v ? _ids.add(a.id) : _ids.remove(a.id)),
                   ),
-                  if (_has(a)) _timerOf(a),
+                  // Its questions open and close under the box.
+                  growSmooth(
+                      context,
+                      _has(a)
+                          ? _timerOf(a)
+                          : const SizedBox(width: double.infinity)),
                 ],
                 // Read out when it appears, not only shown in red.
                 if (_noAppliance)
@@ -321,7 +331,7 @@ class _TimerQuestionCardState extends State<TimerQuestionCard> {
                   ),
               ] else
                 for (final a in ApplianceId.values)
-                  if (_has(a)) _timerOf(a),
+                  if (_has(a)) growSmooth(context, _timerOf(a)),
               // The two side by side; under each other with large text.
               const SizedBox(height: 12),
               Align(
@@ -399,7 +409,7 @@ class _KindChoices extends StatelessWidget {
               label: Semantics(
                 label: spokenLabel(label),
                 excludeSemantics: true,
-                child: Text(label),
+                child: ChipText(label),
               ),
               avatar: ChoiceMark(selected: on(k, u)),
               selected: on(k, u),
@@ -412,7 +422,9 @@ class _KindChoices extends StatelessWidget {
       children: [
         for (final (label, why, k, u) in choices)
           Semantics(
-            label: '${spokenLabel(label)}. $why',
+            // One full stop: "Fertig in Std." already ends in one.
+            label: '${spokenLabel(label).replaceFirst(RegExp(r'\.$'), '')}${S.zinPunt}${S.zinTussen}'
+                '$why',
             inMutuallyExclusiveGroup: true,
             checked: on(k, u),
             button: true,

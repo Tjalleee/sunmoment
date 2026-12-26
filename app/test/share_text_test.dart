@@ -186,7 +186,9 @@ void main() {
     await settle();
     await tester.tap(find.byTooltip(S.deelKnop));
     await settle();
-    expect(copied, startsWith('Morgen '));
+    // Under its date: "Morgen" may be read the next day.
+    final next = DateTime(now.year, now.month, now.day + 1);
+    expect(copied, startsWith('${S.datumMetDag(next)}\nMorgen '));
     expect(copied, contains(S.deelVoet));
     expect(find.text(S.feedbackGekopieerd), findsOneWidget);
   });

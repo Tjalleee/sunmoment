@@ -256,6 +256,32 @@ void main() {
     expect(bad, isEmpty, reason: bad.join('\n'));
   });
 
+  test('every other text around a date gets one full stop too', () {
+    final bad = <String>[];
+    for (final l in AppLanguage.values) {
+      final s = Strings.of(l);
+      for (var m = 1; m <= 12; m++) {
+        final day = DateTime(2027, m, 5);
+        final short = s.datumKort(day), full = s.datumMetJaar(day);
+        for (final t in [
+          s.klokVerzetOp(short),
+          s.recordSinds(short),
+          s.netUrenVanafDag(short),
+          s.contractLiepKop(full),
+          s.contractEindeKop(full),
+          s.regelUiterlijkVanaf(full),
+          s.regelVanaf(full),
+          s.regelTotEnMet(full),
+          s.regelNagekeken(full),
+          s.schattingBijgewerkt(full),
+        ]) {
+          if (t.contains('..') || t.contains('.。')) bad.add('${l.name}: $t');
+        }
+      }
+    }
+    expect(bad, isEmpty, reason: bad.join('\n'));
+  });
+
   test('Turkish puts no fixed suffix on a value it does not know', () {
     // "$at'te": right for 13:00 ("on üç'te"), wrong for 11:00 ("on bir'de").
     final suffix = RegExp(r"\$\{?[A-Za-z_.()]+\}?['’][a-zçğıöşü]");

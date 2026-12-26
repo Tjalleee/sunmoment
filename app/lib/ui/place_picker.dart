@@ -14,6 +14,7 @@ import 'icon_scale.dart';
 import 'whole_words.dart';
 import 'announce.dart';
 import 'app_icon.dart';
+import 'lazy_menu.dart';
 import 'place_query.dart';
 
 export '../data/places.dart' show foldForSearch;
@@ -89,16 +90,13 @@ String worldCountryName(String? cc) {
 List<(Place, List<String>)> get _index {
   if (!identical(_indexOf, placesWorld)) {
     _indexOf = placesWorld;
+    // Folded by the reading isolate; only a test's own towns here.
+    final folded = placesWorldKeys;
+    final keys = folded.length == placesWorld.length
+        ? folded
+        : worldTownKeys(placesWorld);
     _indexCache = [
-      for (final p in placesWorld)
-        (p, [
-          foldForSearch(p.name),
-          if (p.ascii != null) foldForSearch(p.ascii!),
-          for (final n in p.otherNames ?? const <String>[]) foldForSearch(n),
-          // "Bombay".
-          for (final (c, other, name) in worldTownAliases)
-            if (c == p.cc && name == p.name) foldForSearch(other),
-        ]),
+      for (var i = 0; i < keys.length; i++) (placesWorld[i], keys[i]),
     ];
   }
   return _indexCache;
@@ -213,11 +211,14 @@ List<Place> _lastTries(String q, int limit,
     if (hits.isNotEmpty) return hits.take(limit).toList();
   }
   final sq = _squash(q);
+  // Only a name with a space is written anew: this walks every village
+  // (77,000 in Germany) for each letter typed after a slip.
+  final glued = sq.length != q.length;
   final squashed = [
     for (final (p, keys) in all)
-      if (keys.any((k) => k.contains(' ') || sq.length != q.length
-          ? _squash(k).startsWith(sq)
-          : false))
+      if (keys.any((k) => k.contains(' ')
+          ? k.codeUnitAt(0) == sq.codeUnitAt(0) && _squash(k).startsWith(sq)
+          : glued && k.startsWith(sq)))
         p
   ];
   if (squashed.isNotEmpty) return squashed.take(limit).toList();
@@ -226,10 +227,12 @@ List<Place> _lastTries(String q, int limit,
   // One slip: from five letters on, and the first letter is right. A
   // state behind the name ("Springfield (Illinois)") does not count.
   if (q.length < 5) return const [];
+  final letter = q.codeUnitAt(0);
   bool near(Place p, String k) {
+    if (k.isEmpty || k.codeUnitAt(0) != letter) return false;
     final cut = p.name.indexOf(_stateBehind);
     final bare = cut > 0 && k.length > cut ? k.substring(0, cut).trim() : k;
-    return bare.isNotEmpty && bare[0] == q[0] && _oneSlip(bare, q);
+    return bare.isNotEmpty && _oneSlip(bare, q);
   }
 
   return [
@@ -455,49 +458,55 @@ class CountryPicker extends StatelessWidget {
   final ValueChanged<String> onChanged;
   const CountryPicker({super.key, required this.code, required this.onChanged});
 
-  static List<(String, String)> _entries() {
+  /// The list per language: sorting 250 folded names on every build (each
+  /// key typed in the introduction) was work for nothing.
+  static final _sorted = <AppLanguage, List<(String, String)>>{};
+  static List<(String, String)> _entries() =>
+      _sorted[appLanguage.value] ??= _sortedNames();
+
+  static List<(String, String)> _sortedNames() {
     final out = <(String, String)>[
       for (final c in Country.values)
         if (c != Country.world) (codeOf(c), S.countryName(c)),
       for (final cc in worldCountryNames.keys)
         (cc, worldCountryName(cc)),
     ];
-    out.sort((a, b) => foldForSearch(a.$2).compareTo(foldForSearch(b.$2)));
+    // Each name is folded once, not twice per comparison.
+    final keys = {for (final (cc, n) in out) cc: foldForSearch(n)};
+    out.sort((a, b) => keys[a.$1]!.compareTo(keys[b.$1]!));
     return out;
   }
 
-  @override
-  Widget build(BuildContext context) {
-    return DropdownMenu<String>(
-      key: ValueKey(('land', appLanguage.value, code)),
-      width: double.infinity,
-      // At most 60 % of the room the keyboard leaves (as in
-      // contract_fields): a phone held sideways keeps the field in view.
-      menuHeight: max(160.0, min(360.0,
-          (MediaQuery.sizeOf(context).height -
-                  MediaQuery.viewInsetsOf(context).bottom) *
-              0.6)),
-      enableFilter: true,
-      filterCallback: countryFilter,
-      requestFocusOnTap: true,
-      label: Text(S.land),
-      trailingIcon: menuArrow(context),
-      selectedTrailingIcon: menuArrow(context, open: true),
-      leadingIcon:
-          ConstrainedBox(
-              constraints: const BoxConstraints(minWidth: 48),
-              child: Center(widthFactor: 1, child: CountryBadge(code))),
-      initialSelection: code,
-      dropdownMenuEntries: [
+  static final _menuRows = <AppLanguage, List<LazyMenuRow>>{};
+  static List<LazyMenuRow> _rows() => _menuRows[appLanguage.value] ??= [
         for (final (cc, name) in _entries())
           DropdownMenuEntry(
               value: cc,
               label: name,
               labelWidget: WholeWords(child: Text(name)),
               trailingIcon: CountryBadge(cc)),
-      ],
+      ];
+
+  @override
+  Widget build(BuildContext context) {
+    return LazyMenu(
+      key: ValueKey(('land', appLanguage.value, code)),
+      // At most 60 % of the room the keyboard leaves (as in
+      // contract_fields): a phone held sideways keeps the field in view.
+      menuHeight: max(160.0, min(360.0,
+          (MediaQuery.sizeOf(context).height -
+                  MediaQuery.viewInsetsOf(context).bottom) *
+              0.6)),
+      filter: countryFilter,
+      label: Text(S.land),
+      leading:
+          ConstrainedBox(
+              constraints: const BoxConstraints(minWidth: 48),
+              child: Center(widthFactor: 1, child: CountryBadge(code))),
+      selected: code,
+      rows: _rows(),
       onSelected: (cc) {
-        if (cc != null && cc != code) onChanged(cc);
+        if (cc != code) onChanged(cc);
       },
     );
   }
@@ -847,6 +856,19 @@ class _VillageMemory with WidgetsBindingObserver {
   }
 }
 
+/// The name of [p] in the list for what was [typed]. A world town found
+/// by its name in another language shows that name too ("Napoli": "Naples
+/// (Napoli)"), so the user sees it is the town that was meant.
+String foundTownName(Place p, String typed) {
+  final q = foldForSearch(typed);
+  bool fits(String name) => foldForSearch(name).startsWith(q);
+  if (q.isEmpty || fits(p.name) || (p.ascii != null && fits(p.ascii!))) {
+    return p.name;
+  }
+  final other = p.otherNames?.where(fits).firstOrNull;
+  return other == null ? p.name : '${p.name} (\u2068$other\u2069)';
+}
+
 /// The line under a village whose name occurs more than once in its
 /// country ("Bergen": Noord-Holland, Lower Saxony, …), or under a listed
 /// town that shares its name with a village in another province; null
@@ -1077,6 +1099,9 @@ class PlacePickerTyped {
 
   /// Whether another town than the chosen one is being typed.
   bool get open => _picker?._typedOpen ?? false;
+
+  /// Whether the list below the field has towns for that text.
+  bool get listed => open && (_picker?._hits().isNotEmpty ?? false);
 
   /// Takes the one town the text can be, as the keyboard's search key
   /// does. False when a typed text is still open.
@@ -1540,7 +1565,7 @@ class _PlacePickerState extends State<PlacePicker> {
                     ListTile(
                       leading: CountryBadge(
                           _world ? p.cc : codeOf(widget.country)),
-                      title: Text(p.name),
+                      title: Text(foundTownName(p, _ctrl.text)),
                       // The country is clear once it was chosen.
                       subtitle: _world && widget.countryCode == null
                           ? Text(worldCountryName(p.cc))

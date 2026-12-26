@@ -20,6 +20,7 @@ import '../../core/nudge_budget.dart';
 import '../../core/off_grid.dart';
 import '../../core/price_advice.dart';
 import '../../core/price_plan.dart';
+import '../../core/run_clock.dart';
 import '../../core/run_view.dart';
 import '../../core/season.dart' show lowSunHalfYear;
 import '../../data/access.dart';
@@ -128,6 +129,7 @@ Future<void> planMessages(Settings settings,
           await Notifications.isMorningChannelOn() == false
       ? false
       : allowed;
+  await noteMessagesBlocked(shown == false);
   await AheadLog.countCame(shown: shown);
   // Kernflow B5 (§4, "Vanzelf stil"): five messages without a tap and
   // without opening the app: quiet until the app is opened again. M7
@@ -302,11 +304,12 @@ bool eveningOutOfReach(Settings settings, DayPlan? plan, DateTime day) {
   final deliveryUtc = placeDateUtc(day.year, day.month, day.day - 1,
       settings.eveningHour, settings.eveningMinute);
   // update 4 (a50 #9): the run the evening message leads with.
-  return leadFirst(runViews(plan, deliveryUtc),
-              unknownAll: timerUnknown(settings))
-          .first
-          .settableFromUtc !=
-      null;
+  final first = leadFirst(runViews(plan, deliveryUtc),
+          unknownAll: timerUnknown(settings))
+      .first;
+  // With the timer not known the message says a clock time ("laat hem
+  // rond 10:00 starten"), as for a machine without one: no reach to go by.
+  return !runTimerUnknownIn(settings, first) && first.settableFromUtc != null;
 }
 
 /// Kernflow B4 (§4): without panels, "Op het moment zelf" is the message
@@ -375,7 +378,7 @@ Future<void> _scheduleStartNudge(Settings settings,
   if (!await Notifications.scheduleStartNudge(
       title: msg.title,
       body: settings.notifyWhen == NotifyWhen.moment
-          ? await withLastBeforeQuiet(msg.body)
+          ? await withClosingLine(msg.body, msg.atUtc, lockAtUtc)
           : msg.body,
       atUtc: msg.atUtc,
       run: msg.run,
@@ -569,7 +572,11 @@ Future<void> _scheduleCheapNow(
   // later run (the app opened at 12:05 after the 12:00 message) plans no
   // second one at the next half hour; a late one that still waits under
   // its id is today's: left alone.
-  if (await cameOn(cheapNowAtKey, today)) return;
+  // One set ahead for today (ahead.dart) is today's too.
+  if (await cameOn(cheapNowAtKey, today) ||
+      await AheadLog.cameToday(now, aheadCheapNow)) {
+    return;
+  }
   // Logic cycle 3, round 1: not the same news twice: no "Nu goedkoop"
   // after the low-price message reached the phone today.
   final alertCame = priceAlertEnabled && await cameOn(priceAlertKey, today);
@@ -589,7 +596,11 @@ Future<void> _scheduleCheapNow(
       ? cheapNowFor(settings, today,
           nowUtc: utcNow(),
           lockAtUtc: lockAtUtc,
-          sunPlan: settings.hasPanels ? planFor(settings, byDay, today) : null,
+          // The plan on the price alone ([noSunPlan]), as Today's card:
+          // nothing is left to the sun there.
+          sunPlan: settings.hasPanels && !noSunPlan(settings)
+              ? planFor(settings, byDay, today)
+              : null,
           hours: pricesOf(prices, now, today),
           nextHours: pricesOf(
               prices, now, DateTime(today.year, today.month, today.day + 1)),
@@ -630,7 +641,6 @@ Future<void> _scheduleCheapNow(
 /// awake (07:00–22:00, or outside the quiet hours when those are on:
 /// review 5, §3.6; a night run is set with the timer in the morning
 /// message). Off-grid and one price: never.
-@visibleForTesting
 ({String title, String body, DateTime atUtc, DateTime untilUtc})? cheapNowFor(
     Settings settings, DateTime day,
     {required DateTime nowUtc,
@@ -641,7 +651,9 @@ Future<void> _scheduleCheapNow(
     Map<String, DateTime?> started = const {},
     Map<String, DateTime> lastNight = const {}}) {
   if (settings.offGrid != null || settings.quietOn(day)) return null;
-  if (settings.hasPanels && sunPlan == null) return null;
+  if (settings.hasPanels && !noSunPlan(settings) && sunPlan == null) {
+    return null;
+  }
   final plan = pricePlan(settings, day,
       nowUtc: nowUtc,
       isToday: true,
@@ -654,6 +666,8 @@ Future<void> _scheduleCheapNow(
   if (plan == null || plan.runs.isEmpty || window == null) return null;
   final first = plan.runs.first;
   final at = first.startUtc;
+  // A run that begins before the cheap stretch: not "cheap now".
+  if (at.isBefore(window.fromUtc)) return null;
   // Update 1 (u1msg): only its fields are read (R12 #21, [placeFields]).
   final w = placeFields(at);
   // r5-a (review 5, §3.6): with the quiet hours on, those hours are the
@@ -762,9 +776,11 @@ Future<bool> _scheduleWeek(
     title: msg.title,
     body: msg.body,
     atLocal: slot,
-    // Gone at the end of the day it names (built by date fields: DST).
-    expiresUtc:
-        placeDateUtc(best!.day.year, best.day.month, best.day.day + 1),
+    // Group BL: gone when the sunny hours it names are over, as the
+    // morning message; before, "Beste wasdag: maandag" stood there until
+    // Monday night.
+    expiresUtc: best!.toUtc ??
+        placeDateUtc(best.day.year, best.day.month, best.day.day + 1),
   )) {
     await Notifications.cancelWeekly();
     return false;
@@ -966,7 +982,10 @@ Future<DateTime?> _scheduleMorningDay(
   final todayLate = await Notifications.morningWaiting(now);
   final todayLater = !todayLate &&
       !sameDate(target, now) &&
-      await Notifications.morningLaterToday(now);
+      (await Notifications.morningLaterToday(now) ||
+          // Today's price message set ahead for the moment its timer
+          // reaches the cheap hours (ahead.dart).
+          noSunPlan(settings) && await aheadLaterOn(today));
   if ((!settings.morningNotification && !eveningFallback) ||
       silent ||
       cheapMoment) {
@@ -1068,7 +1087,10 @@ Future<DateTime?> _scheduleMorningDay(
       week.grabDay(dayIndex(now, target), nowUtc: notifyUtc) != null;
   // With a price contract: the cheapest moment for what does not fit in
   // the sun, as the price card on Today says it.
-  final cheap = hourlyOffered(settings) || settings.tariffSchedule != null
+  final started = await shiftStarted(settings, target,
+      // Review 64: also for tomorrow (runs marked tonight).
+      sun: await sunStarted(settings, target));
+  final cheapRuns = hourlyOffered(settings) || settings.tariffSchedule != null
       ? pricePlan(settings, target,
               nowUtc: notifyUtc,
               isToday: true,
@@ -1079,12 +1101,20 @@ Future<DateTime?> _scheduleMorningDay(
               lastNight: sameDate(target, now)
                   ? await shiftLastNight(settings, target)
                   : const {},
-              // Review 64: also for tomorrow (runs marked tonight).
-              started: await shiftStarted(settings, target,
-                  sun: await sunStarted(settings, target)))
+              started: started)
           ?.runs
-          .firstOrNull
       : null;
+  final cheapPlanned = cheapRuns?.firstOrNull;
+  // At the start the timer gives when set at this message, as Today's rows.
+  final cheap = cheapPlanned == null
+      ? null
+      : cheapRunAsSet(cheapPlanned, settings, notifyUtc,
+          dryerByHand: priceDryerWaits(
+              cheapRuns!,
+              {for (final a in settings.toAppliances()) a.id: a},
+              started,
+              plan,
+              notifyUtc));
   // A forecast that will be older than [aheadFreshFor] when the message
   // comes (a cache after failed fetches, an old world pack): no times, as
   // the messages set ahead on iOS (ahead.dart). Times from a forecast of
@@ -1116,6 +1146,16 @@ Future<DateTime?> _scheduleMorningDay(
       !sunBack &&
       steadyEnds(week, dayIndex(now, target),
           stored: await NudgeLog.steadyStreak(), today: isoDay(target));
+  // The machine whose timer cannot reach the sun: when to switch it on
+  // by hand, as Today says it; not one started or left alone today.
+  final byHand = handStartsFor(settings, plan, target,
+      fromUtc: notifyUtc,
+      except: sameDate(target, now)
+          ? {
+              ...await skipsOn(target),
+              ...(await sunStarted(settings, target)).keys,
+            }
+          : const {});
   final msg0 = built != null && old
       ? (title: S.vooruitTitel, body: S.vooruitTekst)
       : sunBack
@@ -1128,17 +1168,29 @@ Future<DateTime?> _scheduleMorningDay(
                   '${built.title}${S.zinPunt}${S.zinTussen}${built.body}',
                   plan, notifyUtc,
                   unknownIds: settings.timerUnknownIds,
-                  unknownAll: timerUnknown(settings))
+                  unknownAll: timerUnknown(settings),
+                  byHand: byHand)
             )
           : built == null
-              ? null
+              // Nobody home and nothing on a timer: what to switch on
+              // before leaving.
+              ? (old || !beforeLock(lockAtUtc, notifyUtc)
+                  ? null
+                  : buildLeaveMessage(settings, plan, target, notifyUtc,
+                      except: sameDate(target, now)
+                          ? {
+                              ...await skipsOn(target),
+                              ...(await sunStarted(settings, target)).keys,
+                            }
+                          : const {}))
               // R5-B (user test): every run's hours, and the way to the
               // plan, under the first line.
               : (
                   title: built.title,
                   body: morningBodyWithPlan(built.body, plan, notifyUtc,
                       unknownIds: settings.timerUnknownIds,
-                      unknownAll: timerUnknown(settings))
+                      unknownAll: timerUnknown(settings),
+                      byHand: byHand)
                 );
   // Review 65: with "Daarna minder zon." at the end ([greyAfter]) the
   // closing line in front would say it twice.
@@ -1162,7 +1214,8 @@ Future<DateTime?> _scheduleMorningDay(
       await _release(settings, now, target);
       return null;
     }
-    return _schedulePriceMorning(settings, now, target, lockAtUtc, prices);
+    return _schedulePriceMorning(settings, now, target, lockAtUtc, prices,
+        sunPlan: plan);
   }
   if (msg == null) {
     await _release(settings, now, target);
@@ -1258,14 +1311,22 @@ Future<DateTime?> _scheduleMorningDay(
   }
   // P038-0: the first message of a quiet sunny streak says so.
   final opens = !old && !closing && await startsSteadyStreak(settings, target);
+  final body = !old &&
+          eveningNamedTimer(settings, plan, target, notifyUtc) &&
+          await Notifications.eveningOn(
+              DateTime(target.year, target.month, target.day - 1))
+      ? underFirstLine(msg.body, S.gisterenAlGezet)
+      : msg.body;
   final scheduled = await Notifications.scheduleMorning(
+    lockAtUtc: lockAtUtc,
     title: msg.title,
     body: opens
-        ? withSteadyOpener(msg.body, week, dayIndex(now, target))
-        : msg.body,
+        ? withSteadyOpener(body, week, dayIndex(now, target))
+        : body,
     hour: settings.notifyHour,
     minute: settings.notifyMinute,
-    expiresUtc: old ? null : plan.doneByUtc,
+    expiresUtc:
+        old ? null : (built == null ? plan.windowStartUtc : plan.doneByUtc),
     day: target,
     runs: runs,
   );
@@ -1317,36 +1378,40 @@ Future<bool> momentCoversGreyDay(
 /// "Aangezet" / "Timer gezet" buttons. Not on a day the time does not
 /// matter, nor when nothing is left to do. As often as the rhythm in
 /// Settings asks, spread over the week ([priceNudgeAllowed]): a price plan
-/// is much the same every day, so not every day by default.
+/// is much the same every day, so not every day by default. [sunPlan]:
+/// with panels, on a day without a run on the sun: only what that plan
+/// leaves to the price, as Today's rows. Before, a machine Today ran
+/// "vanavond uit je batterij" got the cheap night in the message.
 Future<DateTime?> _schedulePriceMorning(Settings settings, DateTime now,
-    DateTime target, DateTime? lockAtUtc, List<List<PriceHour>> prices) async {
+    DateTime target, DateTime? lockAtUtc, List<List<PriceHour>> prices,
+    {DayPlan? sunPlan}) async {
   // Group AA (round 5): placeDateUtc, as the morning message with panels.
   final notifyUtc = placeDateUtc(target.year, target.month, target.day,
       settings.notifyHour, settings.notifyMinute);
   final isToday = sameDate(target, now);
-  final price = pricePlan(settings, target,
-      nowUtc: notifyUtc,
-      isToday: true,
-      hours: pricesOf(prices, now, target),
-      nextHours: pricesOf(
-          prices, now, DateTime(target.year, target.month, target.day + 1)),
-      lastNight: isToday ? await shiftLastNight(settings, target) : const {},
-      // Review 64: also for tomorrow ("Start morgen rond 11:00", marked
-      // tonight): [ShiftLog.startedFor] takes those for its daytime.
-      started: await shiftStarted(settings, target));
-  final plan = price == null || price.runs.isEmpty
-      ? null
-      : pricePlanAsDay(price, settings);
+  final lastNight = isToday
+      ? await shiftLastNight(settings, target)
+      : const <String, DateTime>{};
+  // Review 64: also for tomorrow ("Start morgen rond 11:00", marked
+  // tonight): [ShiftLog.startedFor] takes those for its daytime.
+  final started = await shiftStarted(settings, target,
+      sun: sunPlan == null ? const {} : await sunStarted(settings, target));
   // When the timer cannot be set yet at the usual time (a cheap night
   // with a 12-hour timer): at the moment it can, the same day.
   // u1surf (C5): with the timer not known the act is a clock time: no
   // waiting for a guessed timer's reach, and no guessed setting.
-  final atUtc = plan == null
-      ? notifyUtc
-      : priceMorningAt(plan, notifyUtc,
-          unknownIds: settings.timerUnknownIds,
-          unknownAll: timerUnknown(settings),
-          quiet: settings.quietRange);
+  final (:price, :plan, :atUtc) = priceMorningPlan(
+      settings,
+      notifyUtc,
+      (at) => pricePlan(settings, target,
+          nowUtc: at,
+          isToday: true,
+          sunPlan: sunPlan,
+          hours: pricesOf(prices, now, target),
+          nextHours: pricesOf(prices, now,
+              DateTime(target.year, target.month, target.day + 1)),
+          lastNight: lastNight,
+          started: started));
   final atLocal = placeTime(atUtc);
   final msg = plan != null && beforeLock(lockAtUtc, atUtc)
       ? priceMorningMessageFor(settings, price!, plan, atUtc)
@@ -1367,6 +1432,7 @@ Future<DateTime?> _schedulePriceMorning(Settings settings, DateTime now,
     return null;
   }
   final scheduled = await Notifications.scheduleMorning(
+    lockAtUtc: lockAtUtc,
     title: msg.title,
     // Fixer 26: as the sun message ([morningBodyWithPlan]): every run
     // with a button has its setting in the text, not only the first.
@@ -1402,7 +1468,6 @@ Future<DateTime?> _schedulePriceMorning(Settings settings, DateTime now,
 /// hides the morning time in Settings; on a price day without a cheap
 /// stretch ([PricePlan.cheapWindow] null: "Plan voor vandaag") nothing
 /// comes at that hidden time, so null.
-@visibleForTesting
 ({String title, String body})? priceMorningMessageFor(
     Settings settings, PricePlan price, DayPlan plan, DateTime atUtc) {
   if (settings.notifyWhen == NotifyWhen.moment && price.cheapWindow == null) {
@@ -1520,6 +1585,7 @@ Future<bool> _firstWeekMorning(Settings settings, WeekOutlook week,
         day: target, tooLittle: tooLittle, offGrid: offGrid, hours: hours);
   }
   return Notifications.scheduleMorning(
+    lockAtUtc: lockAtUtc,
     title: msg.title,
     body: msg.body,
     hour: settings.notifyHour,
@@ -1597,6 +1663,36 @@ bool eveningLeftToMorning(Settings settings, DayPlan? plan, DateTime about) {
       !sameDate(placeFields(from), placeFields(deliveryUtc));
 }
 
+/// Group BL: with the evening before and the morning both on, whether the
+/// evening message about [about] gave a setting for the timer of the run
+/// the morning message at [notifyUtc] leads with. Whoever set it then
+/// reads "zet de timer op 6 uur" again with another number of hours; one
+/// line says to leave it ([Strings.gisterenAlGezet]).
+@visibleForTesting
+bool eveningNamedTimer(
+    Settings settings, DayPlan plan, DateTime about, DateTime notifyUtc) {
+  if (settings.notifyWhen != NotifyWhen.both ||
+      settings.offGrid != null ||
+      plan.verdict == DayVerdict.weinigZon ||
+      plan.runs.isEmpty ||
+      timerUnknown(settings)) {
+    return false;
+  }
+  RunView? lead(DateTime at) => leadFirst([
+        for (final v in runViews(plan, at))
+          if (!v.over) v,
+      ], unknownIds: settings.timerUnknownIds)
+          .firstOrNull;
+  final evening = lead(placeDateUtc(about.year, about.month, about.day - 1,
+      settings.eveningHour, settings.eveningMinute));
+  final morning = lead(notifyUtc);
+  return evening != null &&
+      morning?.applianceId == evening.applianceId &&
+      evening.instr.kind != TimerKind.none &&
+      evening.settableFromUtc == null &&
+      !runTimerUnknownIn(settings, evening);
+}
+
 /// True when an evening message is scheduled for tonight (or one already
 /// went out tonight). [morningDay] is the day the morning message is
 /// planned for: its count stays.
@@ -1634,6 +1730,7 @@ Future<bool> _scheduleEvening(
   if (warning != null) {
     // Review 64: not planned (the phone's night abroad): none tonight.
     if (!await Notifications.scheduleEvening(
+        lockAtUtc: lockAtUtc,
         title: warning.title,
         body: warning.body,
         hour: settings.eveningHour,
@@ -1703,7 +1800,9 @@ Future<bool> _scheduleEvening(
       ? null
       : buildEveningMessage(plan, deliveryUtc,
           greyAfter: week.grabDay(dayIndex(now, about)) != null,
-          unknownAll: timerUnknown(settings));
+          unknownAll: timerUnknown(settings),
+          byHand: handStartsFor(settings, plan, about, fromUtc: deliveryUtc)
+              .isNotEmpty);
   // A later run on Sunday evening: the weekly message has (or will have)
   // gone out today, so no evening message on top (at most two a day).
   // Update 1 (u1msg): the same for the month message on the 1st.
@@ -1751,6 +1850,7 @@ Future<bool> _scheduleEvening(
   // Review 64: not planned (the phone's night abroad): the day does not
   // count for the rhythm, nor as a message that was not tapped.
   if (!await Notifications.scheduleEvening(
+      lockAtUtc: lockAtUtc,
       title: msg.title,
       body: withEveningBattery(
           opens
@@ -1892,6 +1992,7 @@ Future<bool> _schedulePriceEvening(Settings settings, DateTime now,
   }
   // Review 64: not planned (the phone's night abroad): as no message.
   if (!await Notifications.scheduleEvening(
+      lockAtUtc: lockAtUtc,
       title: msg.title,
       body: msg.body,
       hour: h,

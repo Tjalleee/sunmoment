@@ -3,6 +3,7 @@ import 'dart:io' show Platform;
 import 'dart:math' show min;
 
 import 'package:flutter/foundation.dart';
+import 'package:flutter/widgets.dart' show AppLifecycleListener;
 import 'package:in_app_purchase/in_app_purchase.dart';
 import 'package:in_app_purchase_android/billing_client_wrappers.dart';
 import 'package:in_app_purchase_android/in_app_purchase_android.dart';
@@ -241,6 +242,35 @@ class PlayShop implements Shop, TrialShop, TipShop, CodeShop {
   Future<void> start() {
     if (_sub != null) return Future.value();
     return _starting ??= _start().whenComplete(() => _starting = null);
+  }
+
+  AppLifecycleListener? _life;
+
+  /// Group BR: from now on [resumed] at every return to the app (main.dart,
+  /// once).
+  void followApp() =>
+      _life ??= AppLifecycleListener(onResume: () => unawaited(resumed()));
+
+  /// Group BR: the app comes back to the front. A store that could not be
+  /// reached at the start (no network yet) is asked again. And while a
+  /// payment waits (cash, a slow bank), Google Play is asked whether it
+  /// came through: before, the full version opened only after the app was
+  /// closed and started anew.
+  @visibleForTesting
+  Future<void> resumed() async {
+    if (_sub == null) return start();
+    if (usesAppleTrial) return; // the App Store reports it on the stream
+    try {
+      if (!await Access.buyPending()) return;
+      final owned = await _refreshOwned();
+      // The payment was cancelled or never made: said, or the buy button
+      // came back without a word.
+      if (owned == false && !await Access.buyPending()) {
+        _events.add(ShopEvent.failed);
+      }
+    } catch (e) {
+      await logError('shop', e, typeOnly: true);
+    }
   }
 
   Future<void> _start() async {

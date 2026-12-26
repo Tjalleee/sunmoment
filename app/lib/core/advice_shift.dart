@@ -143,6 +143,16 @@ String settingsPrint(Map<String, dynamic> json) {
   return h.toRadixString(16);
 }
 
+/// The build of this app: another version may plan the same day otherwise.
+const _appBuild = String.fromEnvironment('FLUTTER_BUILD_NUMBER');
+
+/// [AdviceMark.inputs]: everything but the forecast that feeds the plan,
+/// the settings ([json]) and the [build] of the app. Without the build, the
+/// first forecast after an app update got the blame for a start that the
+/// new version moved ("Nieuw weerbericht: de start is nu 13:00").
+String adviceInputs(Map<String, dynamic> json, {String build = _appBuild}) =>
+    '$build|${settingsPrint(json)}';
+
 /// The run the line is about: of [runs] (today's sun plan), the one with
 /// the head's appliance [actId], or without a head the one run still to
 /// start. Never a run in [settled] (started, "Vandaag niet", "Al gedaan")

@@ -210,7 +210,14 @@ List<String> _timerBroken(PlannedRun r, DateTime now) {
   if (i.startNow) return out;
   final ready = readyAtUtc(r, i, now);
   final start = ready.subtract(a.programDuration);
-  if (start.isBefore(r.startUtc.subtract(kStartNowEarly))) {
+  // More than a quarter of an hour early only within the room around the
+  // start, and never before what the run waits for.
+  var first = r.startUtc.subtract(kStartNowEarly);
+  final room = r.room;
+  if (room != null && room.fromUtc.isBefore(first)) first = room.fromUtc;
+  final hard = room?.notBeforeUtc;
+  if (hard != null && hard.isAfter(first)) first = hard;
+  if (start.isBefore(first)) {
     out.add('${a.id} ${a.usableTimerKind} at $now starts $start, planned '
         '${r.startUtc}: too early');
   }

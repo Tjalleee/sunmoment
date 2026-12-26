@@ -232,6 +232,8 @@ void main() {
       t.view.devicePixelRatio = 1;
       addTearDown(t.view.reset);
       await t.pumpWidget(_app(SettingsScreen(settings: _home(), openFull: true)));
+      // It opens once it is known who has what, then the page moves.
+      await _settle(t);
       await _settle(t);
       // The group is open: its purchase card is built and in view.
       expect(find.byKey(const ValueKey('groep6')).hitTestable(), findsWidgets);

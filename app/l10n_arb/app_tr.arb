@@ -103,7 +103,7 @@
   "@weekTitel": {
     "x-dart-only": true,
     "x-dart-reason": "call to weekdagLang",
-    "x-dart": "String weekTitel(int weekday) =>\n      'Bu haftanın en iyi çamaşır günü: ${weekdagLang(weekday)}';"
+    "x-dart": "String weekTitel(int weekday) =>\n      'En iyi çamaşır günü: ${weekdagLang(weekday)}';"
   },
   "weekTekst": "En çok güneş: yaklaşık {venster}. Henüz kesin değil: o sabah uygulamaya bakın.",
   "weerdata": "Hava durumu verileri: Deutscher Wetterdienst (DWD), ICON dünya modeli, lisans CC BY 4.0, SunMoment tarafından kendi hava durumu dosyalarına çevrilir (Bunny.net). Android'de bazen yedek olarak Bright Sky üzerinden. Bazı yerler için ayrıca DMI (HARMONIE DINI) ve ECMWF (IFS open data), lisans CC BY 4.0, ABD'de ise NOAA (HRRR). SunMoment tarafından güneş enerjisine çevrilir. Yer başına tipik güneş yılı: PVGIS, © Avrupa Birliği.",
@@ -187,11 +187,16 @@
   "besparingKop": "Yılda yaklaşık {amount}",
   "besparingModelKort": "2027'den itibaren, çamaşır makinesi, bulaşık makinesi ve kurutma makinesi kendi güneş enerjinizle çalışırsa (ortalama hane).",
   "besparingModelExtra": "Elektrikli termosifon veya elektrikli araçla yılda €40⁠–⁠370 olabilir.",
-  "besparingAlgemeenKort": "Çamaşır makinesi, bulaşık makinesi ve kurutma makinesi birlikte yılda yaklaşık 50⁠–⁠220 kWh elektriği güneşli saatlere kaydırabilir. Kendi kullandığınız bir kWh, şebekeye verdiğinizden yaklaşık {gap} daha değerlidir.",
+  "besparingAlgemeenKort": "Çamaşır makinesi, bulaşık makinesi ve kurutma makinesi birlikte yılda yaklaşık {kwh} kWh elektriği güneşli saatlere kaydırabilir. Kendi kullandığınız bir kWh, şebekeye verdiğinizden yaklaşık {gap} daha değerlidir.",
   "besparingAlgemeenExtra": "Elektrikli termosifon veya elektrikli araçla çok daha fazla olabilir.",
   "wattPerPaneelKort": "Panel başına watt (teklifinizde, ör. 430)",
   "codeGekopieerd": "Kod kopyalandı.",
   "meldingenVolledig": "Bildirimler tam sürümün parçasıdır.",
+  "widgetVolledig": "Widget tam sürümün parçasıdır.",
+  "autoBoilerVolledig": "Araç ve termosifon tam sürümün parçasıdır.",
+  "beurtenVolledig": "Çalıştırmaların sayılması tam sürümün parçasıdır.",
+  "proefEinde": "Denemenin bitişi: {dag}, {tijd}",
+  "proefDaarnaStil": "{einde}. Ondan sonra bildirim gelmez.",
   "panelenNaar": "",
   "@panelenNaar": {
     "x-dart-only": true,
@@ -642,7 +647,12 @@
   "gratisVragenKnop": "Şu an ödeyemiyor musunuz? SunMoment'i ücretsiz kullanın.",
   "gratisVragenTitel": "SunMoment'i ücretsiz kullanın",
   "gratisVragenUitleg": "Para bir süre kısıtlı olsa bile herkes kendi güneşini ya da ucuz saatleri akıllıca kullanmayı hak eder. Kendi güneş elektriğinizden kendiniz kullandığınız her kWh, şebekeden almanız gerekmeyen bir kWh'dir. Bu yüzden SunMoment'i ücretsiz de kullanabilirsiniz. Hiçbir soru sorulmadan bu telefonda tüm özelliklere erişirsiniz.",
-  "gratisVragenUitleg2": "İleride durumunuz düzelirse istediğiniz zaman satın alabilir ya da bahşiş bırakabilirsiniz. Böylece ödeyemeyen başkalarına da yardım etmiş olursunuz.",
+  "gratisVragenUitleg2": "",
+  "@gratisVragenUitleg2": {
+    "x-dart-only": true,
+    "x-dart-reason": "$instellingen is not a simple parameter",
+    "x-dart": "String get gratisVragenUitleg2 =>\n      \"İleride durumunuz düzelirse istediğiniz zaman ($instellingen → $volledigTitel) satın alabilir ya da bahşiş bırakabilirsiniz. Böylece ödeyemeyen başkalarına da yardım etmiş olursunuz.\";"
+  },
   "gratisVragenJa": "Ücretsiz kullan",
   "gratisGekozen": "SunMoment'i ücretsiz kullanıyorsunuz. Aramızda olmanıza çok sevindik.",
   "gratisGekozenKort": "SunMoment'i ücretsiz kullanıyorsunuz.",
@@ -654,6 +664,7 @@
   "weerKortKnmi": "Hava: KNMI",
   "weerKortKnmiDwd": "Hava: KNMI ve Alman Meteoroloji Servisi (DWD)",
   "knmiBron": "Kaynak: KNMI, CC BY 4.0, değiştirildi",
+  "bronBewerkt": "Kaynak: {bron}, değiştirildi",
   "weerKortVan": "Hava: {namen}",
   "dmiBron": "Kaynak: DMI, CC BY 4.0, değiştirildi",
   "ecmwfBron": "Bu hizmet, European Centre for Medium-Range Weather Forecasts (ECMWF) verilerine ve ürünlerine dayanır. Kaynak: www.ecmwf.int, lisans CC BY 4.0, SunMoment tarafından değiştirildi. ECMWF, verilerdeki hata veya eksikliklerden, verilerin erişilebilirliğinden ya da kullanımlarından doğan zararlardan sorumlu değildir.",
@@ -686,6 +697,15 @@
     "x-dart-reason": "parameter isToday (bool)",
     "x-dart": "String nietThuisOpDag(String names, {required bool isToday}) => isToday\n      ? \"$names: bugün gündüz evde kimse yok.\"\n      : \"$names: yarın gündüz evde kimse olmayacak.\";"
   },
+  "voorVertrek": "",
+  "@voorVertrek": {
+    "x-dart-only": true,
+    "x-dart-reason": "call to approxPercent",
+    "x-dart": "String voorVertrek(String name, int pct, int later) =>\n      \"$name: evden çıkmadan hemen önce açın. Güneş: ${approxPercent(pct)} (eve dönünce ${approxPercent(later)}). Yalnızca bu cihaz için güvenliyse.\";"
+  },
+  "zodraThuis": "{name}: eve döner dönmez açın. Her geçen saat güneş azalır.",
+  "avondMaaktNietUit": "Eve döndüğünüzde güneş neredeyse gitmiş olur. O zaman bir şeyi saat kaçta açtığınız fark etmez.",
+  "eerderWegHint": "Evden daha erken mi çıkıyorsunuz? Bildirimin daha erken gelmesini seçin.",
   "thuisMetZon": "",
   "@thuisMetZon": {
     "x-dart-only": true,
@@ -759,7 +779,7 @@
   "opnieuwInstellen": "Baştan ayarla",
   "plaatsCorsica": "Korsika henüz kapsanmıyor. Orada şebekeye verdiğiniz elektrik için Fransa anakarasından farklı kurallar geçerli.",
   "tariefBandUitleg": "Uygulama tasarrufunuzu bu fiyatla değil, yukarıdaki ucuz saatler fiyatınızla hesaplar.",
-  "tariefBandLeeg": "Yukarıya ucuz ve pahalı saatler için fiyatınızı girin. Uygulama tasarrufunuzu o zaman hesaplar.",
+  "tariefBandLeeg": "Yukarıya ucuz ve pahalı saatler için fiyatınızı girin.",
   "tariefUurUitleg": "kWh başına ortalama ne ödediğiniz, vergiler ve KDV dahil. Yani yalnızca borsa fiyatının üstüne eklenen kısım değil.",
   "gesaldeerdTelt": "",
   "@gesaldeerdTelt": {
@@ -800,7 +820,13 @@
   "deNieuwUitleg": "O zaman borsa fiyatının sıfırın altında olduğu saatlerde şebekeye verdiğiniz elektrik için ödeme almayabilirsiniz.",
   "de60Voorstel": "Öneri: gücün %60'ı, {watt}. Akıllı sayacı olmayan yeni sistemler çoğu zaman daha fazlasını şebekeye veremez. Sizde farklıysa değiştirin.",
   "netUrenTitel": "Ucuz şebeke saatleri (§ 14a, modül 3)",
-  "netUrenUitleg": "Dağıtım şirketinizden ısı pompanız, şarj istasyonunuz veya ev bataryanız için zamana göre değişen bir şebeke ücretiniz var mı? Dağıtım şirketinizin fiyat listesindeki ucuz saatleri girin. Bu saatler şirkete göre değişir; uygulama bunları kendisi bilmez.",
+  "netUrenUitleg": "Dağıtım şirketinizden ısı pompanız, şarj istasyonunuz veya ev bataryanız için zamana göre değişen bir şebeke ücretiniz var mı? Dağıtım şirketinizi seçin. Listede yoksa fiyat listesindeki ucuz saatleri girin.",
+  "netUrenOpRekening": "Elektrik faturanızda “Netzbetreiber” kelimesine bakın. Tedarikçinizden farklı bir şirket olabilir.",
+  "netUrenZoek": "Ada veya yere göre arayın",
+  "netUrenOmgeving": "Çevrenizde",
+  "netUrenAlle": "Tüm dağıtım şirketleri",
+  "netUrenVanafDag": "Şebeke ücretinizin saate göre değişmeye başladığı tarih: {datum}. Uygulama o zaman daha ucuz saatlere plan yapar.",
+  "netUrenZelf": "Bu şirketin saatleri uygulamada yok. Fiyat listesinden kendiniz girin.",
   "netUrenToevoegen": "Saat ekleyin",
   "netUrenGeen": "Girilmedi",
   "deAdviesEigenApp": "Kendi fiyat uygulamanıza bakın; fiyat orada negatifse şebekeye elektrik vermemeniz daha iyi olur.",
@@ -813,7 +839,12 @@
   "boilerBalkonEenPrijs": "Termosifon: balkon paneliniz termosifon için çok küçük. Saat, faturanızı değiştirmez.",
   "boilerBalkonNacht": "Termosifon: balkon paneliniz termosifon için çok küçük. Gece ısınmasına izin verin.",
   "uurEenheid": "sa",
-  "ogMeldingSchatting": "Bu bir tahmin: uygulama akünüzün ne kadar dolu olduğunu bilmiyor. Ne kadar dolu olduğuna bakın ve uygulamaya girin.",
+  "ogMeldingSchatting": "",
+  "@ogMeldingSchatting": {
+    "x-dart-only": true,
+    "x-dart-reason": "$vandaag is not a simple parameter",
+    "x-dart": "String get ogMeldingSchatting =>\n      \"Bu bir tahmin: uygulama akünüzün ne kadar dolu olduğunu bilmiyor. Ne kadar dolu olduğuna bakın ve uygulamaya girin ($vandaag → $ogStandKnop).\";"
+  },
   "ogOverApparaten": "",
   "@ogOverApparaten": {
     "x-dart-only": true,
@@ -830,9 +861,14 @@
     "x-dart": "String get contractHintUur =>\n      \"Sözleşmenizde “dinamik” yazıyor mu ya da tedarikçinizin uygulaması saatlik ya da çeyrek saatlik fiyat gösteriyor mu? O zaman “$contractUur” seçeneğini seçin.\";"
   },
   "contractUurWel": "Uygulama her gün bölgenizin saatlik fiyatlarını alır ve cihazlarınızın en ucuza ne zaman çalıştığını söyler.",
-  "telefoonKlokFout": "Telefonunuzun saati yanlış. Saati otomatik olarak ayarlayın, böylece uygulamadaki saatler doğru olur.",
+  "telefoonKlokFout": "Telefonunuzun saati yanlış. Telefonun ayarlarından saati otomatik yapın, böylece uygulamadaki saatler doğru olur.",
   "meldingAvondGemist": "Akşam bildiriminiz son günlerde {n} kez gelmedi. Bunun nedeni çoğu zaman telefonun pil tasarrufu için uygulamayı durdurmasıdır.",
-  "ogWaarschuwAlsMeldingenAan": "Bildirimler açıkken çalışır.",
+  "ogWaarschuwAlsMeldingenAan": "",
+  "@ogWaarschuwAlsMeldingenAan": {
+    "x-dart-only": true,
+    "x-dart-reason": "$grpMeldingenThuis is not a simple parameter",
+    "x-dart": "String get ogWaarschuwAlsMeldingenAan =>\n      'Bildirimler açıkken çalışır ($grpMeldingenThuis).';"
+  },
   "tijdNaKlokwissel": "{tijd} (makinenin saati henüz değişmedi mi? O zaman {oud})",
   "infoOver": "Açıklama: {onderwerp}",
   "jaarOpbrengstAnderePlek": "Bu sayı önceki yerinize ait ve burada hesaba katılmıyor. Panellerinizin burada bir yılda ne ürettiğini öğrendiğinizde bunu girin.",
@@ -931,7 +967,7 @@
   "@weekTitelApparaten": {
     "x-dart-only": true,
     "x-dart-reason": "call to weekdagLang",
-    "x-dart": "String weekTitelApparaten(int weekday) =>\n      'Bu haftanın en iyi günü: ${weekdagLang(weekday)}';"
+    "x-dart": "String weekTitelApparaten(int weekday) =>\n      'Cihazlarınız için en iyi gün: ${weekdagLang(weekday)}';"
   },
   "bewarenMislukt": "Kaydedilemedi. Telefonunuz dolu mu? Biraz yer açın ve tekrar deneyin.",
   "tijdVanTot": "{van} ile {tot} arası",
@@ -1048,6 +1084,10 @@
   "koppelStapSparky": "Yerel API, 95 sürümlü yazılımdan itibaren açıktır (Flint: 105). Chargee uygulamasında kontrol edebilirsiniz: Profile → My House → Local API. Uygulama yalnızca Hollanda ve Belçika'daki gibi şifrelemesiz bir sayacı okur.",
   "koppelStapSmartGateways": "Ağ geçidini Smart Gateways kılavuzunda anlatıldığı gibi wifi ağınıza bağlayın. Ağ geçidinin IP adresini buraya yazın; modeminizde bulabilirsiniz. Uygulama 82 numaralı portu okur.",
   "koppelStapEcoTracker": "EcoTracker cihazınızın IP adresini buraya yazın; modeminizde bulabilirsiniz. Bağlantı yok mu? everHome uygulamasında Lokaler HTTP-Server seçeneğinin açık olduğunu kontrol edin.",
+  "aqKoppelStapAdres": "Bu cihazın IP adresini buraya yazın; modeminizde bulabilirsiniz. Uygulama yalnızca okur.",
+  "aqKoppelStapGoEController": "go-e uygulamasında Controller'ınızın yerel HTTP API v2'sini açın. Controller'ın IP adresini buraya yazın. Uygulama yalnızca şebekeyi ve panelleri okur.",
+  "aqKoppelStapSmartEvse": "SmartEVSE'nizin IP adresini yazın. Uygulama, menüde EV METER adlı sayacı okur; Disabled ise okunacak güç yoktur.",
+  "aqKoppelMenu": "Üreticinin menüsünde: {pad}. Başka bir dilde adı farklı olabilir.",
   "koppelStapEvcc": "evcc'nin çalıştığı cihazın IP adresini buraya yazın; modeminizde bulabilirsiniz. Uygulama evcc'den ev bataryanızı, panellerinizi ve şarj istasyonunuzun şu anda ne şarj ettiğini okur, port 7070. Hiçbir şeyi kontrol etmez. evcc'nin bir şebeke sayacı varsa, uygulama onun ölçtüğünü de okur.",
   "koppelStapIammeter": "IAMMETER'inizi wifi ağınıza bağlayın. IP adresini buraya yazın; modeminizde bulabilirsiniz. Uygulama yalnızca gücü okur, IAMMETER bulutu olmadan.",
   "koppelStapIotawatt": "IoTaWatt'ta şebeke bağlantınızın serisine Grid, panellerinizinkine Solar adını verin. Uygulamanın şebekeye ne zaman verdiğinizi görmesi için Grid'de “Allow negative values” seçeneğini açın. IoTaWatt'ınızda şifre var mı? O zaman uygulama onu şimdilik okuyamaz. Şifreyi açık bırakın.",
@@ -1082,9 +1122,23 @@
   "uitnodigingBericht": "",
   "@uitnodigingBericht": {
     "x-dart-only": true,
-    "x-dart-reason": "$uitnodigingGeldig is not a simple parameter",
-    "x-dart": "String uitnodigingBericht(String code) =>\n      '$uitnodigingGeldig ${huisBericht(code)}';",
+    "x-dart-reason": "parameter appSite (String?)",
+    "x-dart": "String uitnodigingBericht(String code, {String? appSite}) => [\n        '$uitnodigingGeldig ${huisBericht('')}'.trimRight(),\n        appSite == null\n            ? uitnodigingNieuweApp\n            : '$uitnodigingNieuweApp\\n$appSite',\n        code,\n      ].join('\\n\\n');",
     "x-inherited": true
+  },
+  "uitnodigingNieuweApp": "",
+  "@uitnodigingNieuweApp": {
+    "x-dart-only": true,
+    "x-dart-reason": "$alElders is not a simple parameter",
+    "x-dart": "String get uitnodigingNieuweApp =>\n      \"Telefonunuzda henüz SunMoment yok mu? Uygulamayı yükleyin, ilk ekranda “$alElders” seçeneğine dokunun ve kodu yapıştırın.\";"
+  },
+  "uitnodigingEerstApp": "Diğer telefonda henüz SunMoment yok mu? Önce uygulamayı oraya yükleyin. Kod yalnızca 10 dakika çalışır.",
+  "huisUitlegPrijs": "Evinizdeki telefonları bağlayın. Böylece başkasının neyi zaten başlattığını görürsünüz. Her şey şifrelenir; biz okuyamayız.",
+  "huisAlleenZonPrijs": "",
+  "@huisAlleenZonPrijs": {
+    "x-dart-only": true,
+    "x-dart-reason": "$alGedaan is not a simple parameter",
+    "x-dart": "String get huisAlleenZonPrijs =>\n      \"Ev halkı bugün veya dün neyi ne zaman başlattığınızı görür; “$alGedaan” bilgisini de. Tasarrufunuz yalnızca kendi telefonunuzda sayılır. “$vandaagNiet” sizde kalır.\";"
   },
   "koppelShellyKanalen": "Tüm kanalları topla",
   "koppelShellyKanalenHulp": "Shelly cihazınızda birden fazla kanal var. Birlikte tüm evi mi ölçüyorlar? Bunu açın. Bir kanal yalnızca panelleri veya tek bir cihazı mı ölçüyor? Kapalı bırakın.",
@@ -1132,7 +1186,12 @@
   "liveMinderZon": "Panelleriniz şu an beklenenden az üretiyor.",
   "liveOmvormerStoring": "İnvertörünüz bir arıza bildiriyor. Kendi uygulamasına bakın veya kurulumcunuzu arayın.",
   "batterijCheckVraag": "Bir ev bataryası ne sağlardı?",
-  "batterijCheckUitkomst": "{size} kWh'lik bir bataryayla: önümüzdeki {n} gün boyunca eviniz için bataryadan günde yaklaşık {low}–{high} kWh.",
+  "batterijCheckUitkomst": "",
+  "@batterijCheckUitkomst": {
+    "x-dart-only": true,
+    "x-dart-reason": "call to oneOrRange",
+    "x-dart": "String batterijCheckUitkomst(String size, String low, String high, int n) =>\n      \"$size\\u00A0kWh'lik bir bataryayla: önümüzdeki $n gün boyunca eviniz için bataryadan günde yaklaşık ${oneOrRange(low, high)}\\u00A0kWh.\";"
+  },
   "batterijCheckGeen": "Önümüzdeki günlerde bir bataryayı şarj edecek kadar güneş artmıyor.",
   "batterijCheckUitleg": "Hava tahmini ve uygulamanın hesapladığı tüketimden bir tahmin (%90 kullanılabilir, %89 verim). Satın alma tavsiyesi değildir ve geri ödeme süresi hakkında bir şey söylemez.",
   "autoKmKnop": "Kilometreden",
@@ -1366,7 +1425,7 @@
   "amKoppelMeterPin": "WattWächter'ınız sayacınızdan henüz güç değeri almıyor. Sayacın optik portunda mı? Hâlâ bir şey vermiyorsa, önce sayacınızın PIN kodunu açın.",
   "amKoppelEsphomeNamen": "ESPHome okuyucunuzda “Power Consumed” ve “Power Produced” adlı sensörler yok. Uygulama yalnızca SlimmeLezer'deki bu adları okur.",
   "amKoppelLocalNaam": "Adla olmuyor mu? O zaman IP adresini yazın; onu modeminizde bulabilirsiniz.",
-  "amKoppelShellyGeenEm": "Bu Shelly'de uygulamanın okuduğu bir enerji ölçer yok. Uygulama Shelly Pro 3EM, Pro EM veya EM Gen3 okur.",
+  "amKoppelShellyGeenEm": "Bu Shelly'de uygulamanın okuduğu bir enerji ölçer yok. Uygulama Shelly EM, 3EM, Pro 3EM, Pro EM veya EM Gen3 okur.",
   "amKoppelGeenMeterData": "Cihaz yanıt veriyor, ancak şu anda sayacınızdan veri almıyor. Sayacın portuna düzgün bağlı mı? Bir dakika sonra yeniden deneyin.",
   "amKoppelHaGeenSensoren": "Home Assistant yanıt veriyor, ancak Enerji panonuz henüz şebekeyi, panelleri veya bataryayı tanımıyor. Bunları orada ayarlayın ve yeniden Dene'ye dokunun.",
   "amKoppelTasmotaPad": "Uygulama bu değeri Tasmota cihazınızda bulamıyor. Cihazın verdikleri: {paden}. Bunlardan birini Değer alanına yazın.",
@@ -1547,6 +1606,9 @@
   },
   "proefEenRegel": "{dagen} gün ücretsiz, sonra isterseniz tek seferlik ödeme.",
   "kiesEerstPlaats": "Önce yerinizi seçin.",
+  "kiesPlaatsUitLijst": "Listede yaşadığınız yere dokunun.",
+  "zonVoorbijVandaag": "Bugünün güneşi bitti.",
+  "zonnigsteUrenVoorbij": "Bugünün en güneşli saatleri geçti.",
   "nogGratis": "{days} gün daha ücretsiz",
   "weerKort": "Hava: Alman Meteoroloji Servisi (DWD)",
   "prijsRedenMinstDuur": "Uygun olan en ucuz zaman.",
@@ -1649,7 +1711,12 @@
   "maandBlokken": "Burada fiyatınız saate değil, ayda ne kadar elektrik kullandığınıza bağlıdır.",
   "terugleverenLevertNiets": "Burada şebekeye verdiğiniz elektrik için hiçbir şey almazsınız. Kendiniz kullandığınız her kWh, elektriğin tam fiyatını kazandırır.",
   "terugleverenMinder": "Burada şebekeye verdiğiniz elektrik için, şebeke elektriğinin fiyatından daha az alırsınız. Yani kendiniz kullanmak kazandırır.",
-  "terugkoopEigen": "Burada şebekeye verilen elektriğin geri alım ücreti, tedarikçinizle yaptığınız kendi sözleşmenizde yazar. Bunu fiyatlarınıza girin; uygulama kendi elektriğinizi kullanmanın ne kazandırdığını gösterir.",
+  "terugkoopEigen": "",
+  "@terugkoopEigen": {
+    "x-dart-only": true,
+    "x-dart-reason": "$instellingen is not a simple parameter",
+    "x-dart": "String get terugkoopEigen =>\n      \"Burada şebekeye verilen elektriğin geri alım ücreti, tedarikçinizle yaptığınız kendi sözleşmenizde yazar. Bunu fiyatlarınıza girin ($instellingen → $stroomEnPrijs); uygulama kendi elektriğinizi kullanmanın ne kazandırdığını gösterir.\";"
+  },
   "regelPiekNetbedrijf": "Şebeke ücretinizin bir kısmı, aynı anda ne kadar elektrik kullandığınıza bağlıdır. Bunun nasıl ölçüleceğine dağıtım şirketiniz karar verir. Aynı anda çalışan çok sayıda büyük cihaz genellikle bunu artırır.",
   "regelPiekBlokken": "Şebeke ücretinizin bir kısmı, her zaman dilimi için anlaşılan gücünüze bağlıdır. Bu, her dilimdeki en yüksek beş çeyrek saatinizin ekimden eylüle kadar ölçülen ortalamasıdır. Bunu aşarsanız fazlası için ek ücret ödersiniz. Aynı anda çalışan çok sayıda büyük cihaz bunu artırır. Anlaşılan gücün değiştirilmesini dağıtım şirketinizden isteyebilirsiniz.",
   "piekNotitieAlgemeen": "Aynı anda değil, art arda: böylece en yüksek tüketiminiz ve onunla şebeke ücretinizin bir kısmı düşük kalır.",
@@ -1811,6 +1878,14 @@
     "x-dart-reason": "parameter from (String?), to (String?)",
     "x-dart": "String autoRest(String kwh, {String? from, String? to}) =>\n      from == null || to == null ? \"Kalanı (${approxKwh(kwh)}) şebekeden gelir.\" : \"Kalanı (${approxKwh(kwh)}): $from ile $to arası.\";"
   },
+  "autoOp1FaseMeer": "1 fazda çatınızdan daha fazlası gelir.",
+  "autoWeinigZon": "",
+  "@autoWeinigZon": {
+    "x-dart-only": true,
+    "x-dart-reason": "parameter today (bool)",
+    "x-dart": "String autoWeinigZon(String from, String to, {required bool today}) =>\n      \"Araç: ${today ? 'bugün' : 'yarın'} az güneş artıyor. Yine de şarj etmeniz mi gerekiyor? En güneşli saatler $from ile $to arası.\";"
+  },
+  "ampMinUitleg": "Şarj akımını düşüremiyor musunuz? O zaman yukarıdakiyle aynısını seçin.",
   "autoDeelsNet": "Bir kısmı şebekeden gelir.",
   "autoZelf": "Evet, şarj istasyonum bunu kendisi ayarlıyor",
   "warmtepompProgramma": "Sıcak su: ısı pompanızın sıcak su programını {from}⁠–⁠{to} olarak ayarlayın.",
@@ -2040,8 +2115,8 @@
   "tipEigenDroger": "",
   "@tipEigenDroger": {
     "x-dart-only": true,
-    "x-dart-reason": "$grpApparaten is not a simple parameter",
-    "x-dart": "String get tipEigenDroger =>\n      \"Kendi kurutma makinenizle hesaplandı (bkz. $grpApparaten).\";"
+    "x-dart-reason": "$instellingen is not a simple parameter",
+    "x-dart": "String get tipEigenDroger =>\n      \"Kendi kurutma makinenizle hesaplandı (bkz. $instellingen → $grpApparaten).\";"
   },
   "uurGeenZon": "Panelleriniz varsa uygulama kendi güneşinize göre planlar: güneşli saatlerde kendi elektriğiniz en ucuzdur. Kapalı günlerde tedarikçinizin uygulamasına bakın.",
   "uurGeenLeverancier": "Ucuz saatler için tedarikçinizin uygulamasına bakın.",
@@ -2121,7 +2196,12 @@
   },
   "meldingOplossen": "Düzelt",
   "batterijVooraf": "Telefonunuz bu uygulamanın pil kullanımını kısıtlıyor. Bir bildirim bu yüzden geç gelebilir ya da hiç gelmeyebilir. Uygulamanın pil kullanımını “Kısıtlanmamış” olarak ayarlayın.",
-  "proefLaterStarten": "Denemeyi daha sonra, güneş geri geldiğinde de başlatabilirsiniz. O zamana kadar bugünün en güneşli anı ücretsiz kalır.",
+  "proefLaterStarten": "",
+  "@proefLaterStarten": {
+    "x-dart-only": true,
+    "x-dart-reason": "parameter zon (bool)",
+    "x-dart": "String proefLaterStarten({required bool zon}) =>\n      \"Denemeyi daha sonra, güneş geri geldiğinde de başlatabilirsiniz.${zon ? ' O zamana kadar bugünün en güneşli anı ücretsiz kalır.' : ''}\";"
+  },
   "proefNietsGemeten": "{dagen} günlük deneme sürenizde henüz hiçbir çalıştırma veya ipucu sayılmadı: güneş azdı.",
   "proefNietsGeteld": "{dagen} günlük deneme sürenizde henüz hiçbir çalıştırma veya ipucu sayılmadı.",
   "thuisWisselt": "Güne göre değişir",
@@ -2133,6 +2213,11 @@
     "x-dart": "String get thuisWisseltMeer =>\n      \"Her gün için ayrı bir saati $instellingen → $grpMeldingenThuis → $grpThuisWeg bölümünde seçersiniz.\";"
   },
   "hintNacht": "Gece olmasın mı?",
+  "nieuwTijden": "Uygulama artık başlama saatlerinizi daha hassas seçiyor. Bu yüzden alıştığınızdan farklı olabilirler.",
+  "nieuwOverdagWeg": "Gündüz evde kimse yok mu? Uygulama artık çıkmadan önce ve eve dönünce ne yapmanın iyi olacağını söylüyor.",
+  "nieuwAutoZon": "Arabanız artık daha sık kendi güneşinizle şarj saati alıyor.",
+  "nieuwLangApparaat": "Havuz pompası veya saatlerce çalışan başka bir cihaz artık en güneşli saatleri alıyor.",
+  "nieuwTimerStap": "Zamanlayıcınız 2 veya 3 saatlik adımlarla mı ilerliyor? Artık bunu cihazlarınızda belirtebilirsiniz. O zaman öneri zamanlayıcınıza uyar.",
   "nieuwKoppelenZon": "Yeni: sayacınızı, invertörünüzü veya ev bataryanızı çoğunlukla kendi wifi'nizde bağlayın. O zaman uygulama panellerinizin şu an gerçekten ne verdiğini ve ne kadarının arttığını gösterir.",
   "nieuwKoppelenAccu": "Yeni: invertörünüzü veya bataryanızı çoğunlukla kendi wifi'nizde bağlayın. O zaman uygulama bataryanızın şu an gerçekten ne kadar dolu olduğunu ve panellerinizin ne verdiğini gösterir.",
   "nieuwKoppelenMeter": "Yeni: akıllı sayacınızı kendi wifi'nizde bağlayın. O zaman uygulama evinizin şu an şebekeden ne çektiğini gösterir. Yalnızca okuma, yalnızca evde.",
@@ -2238,7 +2323,7 @@
     "x-dart": "String eersteWeekBedrag(String kop) =>\n      '$kop: bu kadar kazandırabilir. Size ne kazandırdığını birkaç hafta sonra “$overzichtTitel” bölümünde görürsünüz.';"
   },
   "proefBegonnenTitel": "Deneme süreniz başladı",
-  "proefBegonnenTekst": "Uygulama artık size gerçekten yardımcı olabilir. Bu yüzden {dagen} günlük ücretsiz deneme süreniz bugün başlıyor. Sadece denemek mi istediniz? Ayarlarınızı {proberen} gün içinde eski haline getirirseniz bu deneme sayılmaz. Bunu yalnızca bir kez yapabilirsiniz.",
+  "proefBegonnenTekst": "Uygulama artık size gerçekten yardımcı olabilir. Bu yüzden {dagen} günlük ücretsiz deneme süreniz bugün başlıyor. Sadece denemek mi istediniz? Ayarlarınızı ({pad}) {proberen} gün içinde eski haline getirirseniz bu deneme sayılmaz. Bunu yalnızca bir kez yapabilirsiniz.",
   "avondNachtStil": "",
   "@avondNachtStil": {
     "x-dart-only": true,
@@ -2282,7 +2367,12 @@
   "huisNaamNieuw": "Yeni evin adı",
   "huisNaamThuis": "Ev",
   "huisNaamVakantie": "Yazlık",
-  "huisNieuwStart": "Yeni ev aynı ayarlarla, kayıt olmadan başlar. Ardından ayarlardan o evin yerini ve panellerini seçin.",
+  "huisNieuwStart": "",
+  "@huisNieuwStart": {
+    "x-dart-only": true,
+    "x-dart-reason": "$grpPlaatsPanelen is not a simple parameter",
+    "x-dart": "String get huisNieuwStart =>\n      \"Yeni ev aynı ayarlarla, kayıt olmadan başlar. Ardından ayarlardan ($grpPlaatsPanelen) o evin yerini ve panellerini seçin.\";"
+  },
   "huisWisselMislukt": "Geçiş olmadı. Hâlâ {name} evini kullanıyorsunuz. Lütfen daha sonra tekrar deneyin.",
   "huisWisselVraag": "{name} evine geçilsin mi? Uygulama o evin ayarları ve kaydıyla yeniden başlar.",
   "huisWisselen": "Geç",
@@ -2579,7 +2669,7 @@
     "x-dart-reason": "$andersMenu is not a simple parameter",
     "x-dart": "String runKeuzes(String naam) =>\n      '$andersMenu, $naam: bugün değil veya zaten yapıldı';"
   },
-  "drogerMorgen": "Yarın saat {tijd} kurutma makinesi güneş enerjisiyle çalışabilir.",
+  "drogerMorgen": "Yarın {tijd} saatinde kurutma makinesi güneş enerjisiyle çalışabilir.",
   "meldingWinterSub": "Kışın: pazar akşamı haftanın en iyi çamaşır günü, varsa. Güneşli bir günde de sabah bir bildirim.",
   "meldingAvondSub": "Güneşli bir günden önceki akşam: yarın için hazırlayacaklarınız.",
   "meldingGemist": "Sabah bildiriminiz son günlerde {n} kez gelmedi. Bunun nedeni çoğu zaman telefonun pil tasarrufu için uygulamayı durdurmasıdır.",
@@ -2702,7 +2792,7 @@
   "@winterTekst": {
     "x-dart-only": true,
     "x-dart-reason": "parameter balkon (bool)",
-    "x-dart": "String winterTekst(int maand, {bool balkon = false}) => balkon\n      ? 'Balkon güneş setiniz yaklaşık ${maandNaam(maand)} ayına kadar az güneş alıyor. Güneşli bir günde en iyi zamanı yine burada görürsünüz.'\n      : 'Çatınız yaklaşık ${maandNaam(maand)} ayına kadar az güneş alıyor. Güneşli bir günde en iyi zamanı yine burada görürsünüz.';"
+    "x-dart": "String winterTekst(int maand, {bool balkon = false}) => balkon\n      ? 'Balkon güneş setiniz yaklaşık ${maandNaam(maand)} ayına kadar az güneş alıyor. Güneşli bir günde en iyi zamanı yine burada görürsünüz.'\n      : 'Panelleriniz yaklaşık ${maandNaam(maand)} ayına kadar az güneş alıyor. Güneşli bir günde en iyi zamanı yine burada görürsünüz.';"
   },
   "netTip": "Şebeke için iyi: {van} ile {tot} arasında olabildiğince az elektrik kullanın. Işık, televizyon ve dizüstü bilgisayar sorun değil.",
   "netTipBron": "Kaynak: Hollanda hükümeti (Rijksoverheid)",
@@ -2854,6 +2944,7 @@
   "beveiligingMail": "Güvenlik sorunu mu var? Bize e-posta gönderin.",
   "meldingAanzetten": "Aç",
   "urenOntbreken": "Hangi saatlerin daha ucuz olduğunu seçin. O zamana kadar uygulama tek fiyatla hesaplar.",
+  "urenVerlopen": "Uygulama, saatlerinizin ({naam}) hâlâ doğru olduğundan emin değil. Uygulamayı güncelleyin veya ucuz saatlerinizi kendiniz girin. O zamana kadar uygulama tek fiyatla hesaplar.",
   "urenKiezen": "Ucuz saatlerinizi seçin",
   "uurprijzenNogNiet": "Bu günün saatlik fiyatları henüz gelmedi. Yarının fiyatları genellikle öğleden sonra veya akşam gelir.",
   "dektMetZon": "",
@@ -3087,6 +3178,7 @@
   "bandLaag": "Ücretsiz ya da çok ucuz",
   "bandDal": "Ucuz saatler",
   "bandMidden": "Normal saatler",
+  "waaromDeelsGoedkoop": "Programın bir kısmı ucuz saatlerde çalışır ({tijd}).",
   "bandPiek": "Pahalı saatler",
   "bandNaam": "",
   "@bandNaam": {
@@ -3268,6 +3360,7 @@
     "x-dart": "String ogPastNiet(String names, {required bool isToday}) =>\n      isToday ? 'Bugün aküye sığmıyor: $names.' : 'Yarın aküye sığmıyor: $names.';"
   },
   "ogTeZwaar": "İnvertörünüz için çok güçlü: {names}.",
+  "ogKoudeWas": "Soğuk yıkama suyu ısıtmaz ve çok daha az elektrik ister.",
   "ogMeldingTitel": "Yarın akü zor yetecek",
   "ogMeldingTekst": "",
   "@ogMeldingTekst": {
@@ -3577,7 +3670,7 @@
   "opbrengstVraag": "İnvertör uygulamanız dün için kaç kWh gösterdi?",
   "opbrengstVeld": "Dünkü üretim",
   "waakhondUitlegTitel": "Bekçi ne yapar?",
-  "waakhondUitleg": "Uygulama her gün panellerinizin ne kadar elektrik üretmesi gerektiğini hesaplar.\n\nArada bir, invertör uygulamanızın gösterdiğini girin. Bekçi bu iki sayıyı karşılaştırır. Yalnızca yeterince güneşli günler sayılır.\n\nBu tür en az 5 gün girdiğinizde bekçi, son 4 ayda girdiğiniz günlerin ortalamasını beklenenle karşılaştırır. Sonucu burada, Bugün ekranında görürsünüz. Açıkça çok düşükse bir sorun olabilir: sürekli devre dışı kalan bir invertör, bozuk bir panel, kir veya yeni bir gölge.\n\nUygulama girdiklerinizi tahmini ayarlamak için de kullanır. Son günler en çok sayılır.\n\nHiçbir şey girmezseniz bekçi hiçbir şey yapmaz.",
+  "waakhondUitleg": "Uygulama her gün panellerinizin ne kadar elektrik üretmesi gerektiğini hesaplar.\n\nArada bir, invertör uygulamanızın gösterdiğini girin. Bekçi bu iki sayıyı karşılaştırır. Yalnızca yeterince güneşli günler sayılır.\n\nBu tür en az 5 gün girdiğinizde bekçi, en son girdiğiniz günlerin (en fazla 20) ortalamasını beklenenle karşılaştırır. Sonucu burada, Bugün ekranında görürsünüz. Açıkça çok düşükse bir sorun olabilir: sürekli devre dışı kalan bir invertör, bozuk bir panel, kir veya yeni bir gölge.\n\nUygulama girdiklerinizi tahmini ayarlamak için de kullanır. Son günler en çok sayılır.\n\nHiçbir şey girmezseniz bekçi hiçbir şey yapmaz.",
   "begrepen": "Anladım",
   "opslaan": "Kaydet",
   "annuleren": "İptal",
@@ -3606,7 +3699,7 @@
   "avondEindtijd": "{name}: bu akşam bitiş saatini {tijd} olarak ayarlayın.",
   "avondTeVer": "{name}: zamanlayıcınız için henüz çok erken — yarın sabah kurun.",
   "avondVanaf": "{name}: zamanlayıcınız için henüz çok erken — saat {tijd} olduktan sonra kurun.",
-  "avondStartOm": "{name}: yarın saat {tijd} açın.",
+  "avondStartOm": "{name}: yarın {tijd} saatinde açın.",
   "widgetWeinigZon": "",
   "@widgetWeinigZon": {
     "x-dart-only": true,
@@ -3626,6 +3719,7 @@
   "widgetPinKnop": "Widget ekle",
   "nietNu": "Şimdi değil",
   "feedbackTitel": "Geri bildirim ve yardım",
+  "feedbackRij": "Bize mesaj gönderin",
   "feedbackUitleg": "Bir şey doğru değil mi, ya da bir fikriniz mi var? Mesajınız kendi e-posta veya mesajlaşma uygulamanızla gider. Türkçe yazabilirsiniz.",
   "feedbackNaar": "E-posta adresimiz: {email}",
   "feedbackSoort": "",
@@ -3748,8 +3842,8 @@
   },
   "timerStapVraag": "Zamanlayıcınız hangi adımlarla ilerliyor?",
   "timerStapHint": "Önce yarım saat, sonra tam saat mi? O zaman “{uur}” seçin.",
-  "timerMerkStapEerstHalf": "Bu makine {grens} üzerinde tam saat ilerler. Adım olarak “{uur}” seçin.",
-  "timerMerkStapVan": "Bu makinenin adımı: {uren}.",
+  "timerMerkStapEerstHalf": "{grens} üzerinde bu makinenin zamanlayıcısı birer saat ilerler. Adım olarak “{uur}” seçin.",
+  "timerMerkStapVan": "Bu makinenin zamanlayıcı adımı: {uren}.",
   "timerMerkMaxVerschilt": "En uzun süre modele göre değişir.",
   "timerLetOpKop": "Makine başka bir şey mi yapıyor?",
   "timerLetOpStart": "Geri sayım başlamıyor mu? Kapağın iyice kapalı olduğuna ve başlata bastığınıza bakın.",
@@ -3777,6 +3871,12 @@
   "timerMerkGeenSchakelaar": "Prizle bu makine arasına zaman saati veya başka bir anahtar koymayın. Kullanım kılavuzu bunu yasaklar.",
   "timerMerkTeKort": "Süre programdan kısa mı? O zaman hemen başlar.",
   "timerMerkVenster": "Saatten bir başlangıç ve bir bitiş saati seçersiniz. Bunları uygulamadan alın.",
+  "timerStapZelfAan": "{naam}: zamanlayıcı adımı {stap} olduğu için güneşli saatlere sığmıyor. Cihazı saat {tijd} itibarıyla kendiniz çalıştırabilirsiniz.",
+  "timerMerkVensterStart": "Saatten yalnızca bir başlangıç saati seçersiniz. Bunu uygulamadan alın.",
+  "timerMerkVensterUren": "Saatten bir başlangıç saati, sonra da kaç saat süreceğini seçersiniz. Uygulamadaki başlangıçtan bitişe kadar olan saatleri sayın.",
+  "timerMerkStopKnop": "İptal etmek mi istiyorsunuz? Zamanlayıcı düğmesine bir kez daha basın.",
+  "timerMerkSlotOpen": "Şarj istasyonu kilitli mi? O zaman şarj başlamaz. Önce kilidini açın.",
+  "timerMerkLaadklep": "Kabloyu takın ve arabayı kilitleyin. Sonra bir dakika içinde şarj kapağındaki düğmeye basın. Araba ancak o zaman bekler.",
   "timerLetOpSchakelklok": "Çamaşır makinesini, kurutma makinesini veya bulaşık makinesini zaman saatine ya da akıllı prize bağlamayın. Birçok üretici bunu yasaklar. Makinenin kendi zamanlayıcısını kullanın.",
   "timerMerkFout": "Ağustos–Kasım 2024 arasında üretilmiş {modellen} modeliniz mi var? Bir arıza yüzünden hemen başlayabilir. Üretici bunu ücretsiz onarır.",
   "timerMerkStap10": "Bu makine onar dakikalık adımlarla ayarlanır.",
@@ -3834,8 +3934,20 @@
     "x-dart": "String get backupTerugzetten =>\n      'Geri yüklemek için “$verhuisOpenen” düğmesine dokunun ve o klasördeki en yeni dosyayı seçin.';"
   },
   "backupIphone": "iPhone veya iPad'inizde, yedekleme açıksa verileriniz cihazın kendi yedeğindedir (iCloud'da veya bilgisayarınızda).",
+  "tochThuis": "",
+  "@tochThuis": {
+    "x-dart-only": true,
+    "x-dart-reason": "parameter isToday (bool)",
+    "x-dart": "String tochThuis({required bool isToday}) => isToday\n      ? \"Bugün evde biri var\"\n      : \"Yarın evde biri olacak\";"
+  },
+  "nogEenWas": "Bir çamaşır daha mı var? {van} ile {tot} arasında başlatın, o da çoğunlukla güneşle çalışır.",
+  "nogTeKomen": "",
+  "@nogTeKomen": {
+    "x-dart-only": true,
+    "x-dart-reason": "call to approxKwh",
+    "x-dart": "String nogTeKomen(String kwh) => \"Bugün daha beklenen: ${approxKwh(kwh)}.\";"
+  },
   "ookGoed": "Bu da olur: başlangıç saat {tijd}",
-  "ookGoedVoor": "{apparaat} – bu da olur: başlangıç saat {tijd}",
   "betereVertalingLink": "Daha iyi bir çeviri mi? Bize bildirin",
   "regelWaardeBesparing": "Kendi kullandığınız bir kWh, şebekeye verdiğiniz bir kWh'ten yaklaşık {bedrag} daha değerlidir.",
   "regelWaardeSchatting": "Bu temkinli bir tahmindir. Aşağıdaki kaynakla kendimiz hesapladık.",
@@ -3884,7 +3996,7 @@
   "regelFeitGeenBtwTitel": "Şimdi panel ve bataryada KDV yok",
   "regelFeitGeenBtw": "Güneş paneli ya da ev bataryası mı taktırıyorsunuz? Şimdi KDV ödemezsiniz. Sonra %5 olacak. Montajsız alırsanız KDV ödersiniz.",
   "regelFeitPiekVergoedingTitel": "Yoğun saatlerde verilen elektriğe ek para",
-  "regelFeitPiekVergoeding": "Şebeke şirketleri, evlerin yoğun saatlerde verdiği elektrik için ödeme yapmak zorunda. Hangi saatler olduğunu ve ne alacağınızı elektrik şirketinize sorun.",
+  "regelFeitPiekVergoeding": "Dağıtım şirketleri, evlerin yoğun saatlerde verdiği elektrik için ödeme yapmak zorunda. Hangi saatler olduğunu ve ne alacağınızı elektrik şirketinize sorun.",
   "regelFeitUurprijsTitel": "Saatlik fiyatları seçmek",
   "regelFeitUurprijs": "Verdiğiniz elektrik için hâlâ aylık fiyat mı alıyorsunuz? Elektrik şirketinizden saatlik fiyat isteyebilirsiniz. O zaman kalan alacağınızın daha büyük kısmı ödenebilir. Aylık fiyata geri dönemezsiniz.",
   "regelFeitAftrekTitel": "2026 panelleri için vergi indirimi",
@@ -3905,6 +4017,26 @@
   "regelFeitHelft": "Normalde çatınızdaki elektriğin yarısına kadarını şebekeye satabilirsiniz. Hane olarak bunun için şirket kurmanız gerekmez.",
   "regelFeitKortingOverTitel": "Önceki yıllardan vergi indirimi kaldı mı?",
   "regelFeitKortingOver": "2025'ten sonra takılan güneş panelleri için artık federal vergi indirimi yok. Önceki indirimden kullanmadığınız kısım mı var? Onu bir sonraki beyannamenize aktarabilirsiniz.",
+  "regelFeitOudeDatumTitel": "Eski sistem belli bir günde bitiyor",
+  "regelFeitOudeDatum": "Şebekeye verdiğiniz elektriğin tüketiminizden düşüldüğü eski sistemde misiniz? Bu sistem herkes için burada görünen tarihte biter. Sonrasında güneş elektriğini evde kullanmak daha akıllıca.",
+  "regelFeitMeldNaTitel": "Yeni güneş paneli mi var? Kaydettirin",
+  "regelFeitMeldNa": "Yeni güneş panellerini kaydettirin: {naam}. Bunu başlangıçtan sonraki dört hafta içinde yaparsanız zamanında olur.",
+  "regelFeitMeldVoorTitel": "Önce kayıt, sonra çalıştırma",
+  "regelFeitMeldVoor": "Güneş panellerini elektrik üretmeye başlamadan önce kaydettirin: {naam}. Bunu çoğu zaman montaj firması yapar. Sorun.",
+  "regelFeitNulBtwTitel": "Evdeki güneş panellerinde KDV yok",
+  "regelFeitNulBtw": "Evinize güneş paneli mi taktırıyorsunuz? Paneller ve montaj için KDV ödemezsiniz.",
+  "regelFeitKleinBelastingvrijTitel": "Küçük sistem mi? Gelir vergisi yok",
+  "regelFeitKleinBelastingvrij": "Kendi evinizdeki güneş panellerinin elektriğini mi satıyorsunuz? Küçük bir sistemde bunun için gelir vergisi ödemezsiniz. Hangi büyüklüğe kadar geçerli olduğu kaynakta yazar.",
+  "regelFeitTwintigJaarTitel": "Ödeme 20 yıl sürer",
+  "regelFeitTwintigJaar": "Şebekeye verdiğiniz elektrik için yasal ödeme 20 yıl sürer. Sizinkinin ne zaman bittiğine bakın. Böylece zamanında yeni bir seçim yapabilirsiniz.",
+  "regelFeitUurMarktTitel": "Ödeme o anki fiyatı izler",
+  "regelFeitUurMarkt": "Dağıtım şirketinizle başka bir anlaşmanız yok mu? O zaman şebekeye verdiğiniz elektriğin ödemesi o anki piyasa fiyatını izler. Güneşli saatlerde düşük olabilir. Küçük sistemler için en az ödeme sürer.",
+  "regelFeitOpAfstandTitel": "Acil durumda paneller uzaktan kısılır",
+  "regelFeitOpAfstand": "Yeni güneş panelleri uzaktan kısılabilmeli ya da kapatılabilmelidir. Bu yalnızca şebekedeki acil durumlarda, son çare olarak yapılır. Bazen yalnızca belli bir büyüklükten sonra geçerlidir.",
+  "regelFeitStopcontactTitel": "Elektrik kesilince güneş elektriği",
+  "regelFeitStopcontact": "Elektrik mi kesildi? Birçok güneş sisteminde kendi prizi olan bir acil durum modu vardır. Bu prizin nerede olduğunu ve modun nasıl açıldığını şimdiden öğrenin.",
+  "regelFeitSteunTitel": "Evde güneş paneli için destek",
+  "regelFeitSteun": "Evinize güneş paneli için destek var: {naam}. Alıp alamayacağınıza kaynaktan bakın. Bunu sipariş vermeden önce yapın.",
   "eenvoudigeWeergave": "Basit görünüm",
   "eenvoudigeWeergaveUitleg": "Yalnızca şimdi ne yapmanız gerektiğini büyük yazıyla gösterir.",
   "meerContrast": "Daha fazla kontrast",
@@ -4050,7 +4182,7 @@
     "x-dart": "String specialWaarom(bool avoid, String from, String to) => avoid\n      ? 'Bugün $from ile $to arasında elektrik kullanmamayı istediniz. Uygulama o saatlere bir şey planlamaz.'\n      : 'Bugün $from ile $to arasında elektriğin ücretsiz ya da çok ucuz olduğunu belirttiniz. Uygulama mümkünse bu saatleri seçer.';"
   },
   "prijsVanafKnop": "Bir tarihten itibaren yeni fiyat",
-  "prijsVanafUitleg": "Örneğin 1 Ocak'tan itibaren yeni bir sözleşme. O güne kadar uygulama şimdiki fiyatınızla, sonra yenisiyle hesaplar. Önceki yıllarda tasarruf ettiğiniz, eski fiyatla sayılmaya devam eder. Ama aynı yıl o günden önce tasarruf ettiğiniz, artık yeni fiyatla sayılır.",
+  "prijsVanafUitleg": "Örneğin 1 Ocak'tan itibaren yeni bir sözleşme. Bu gün geçmişte de olabilir. O güne kadar uygulama şimdiki fiyatınızla, sonra yenisiyle hesaplar. Önceki yıllarda tasarruf ettiğiniz, eski fiyatla sayılmaya devam eder. Ama aynı yıl o günden önce tasarruf ettiğiniz, artık yeni fiyatla sayılır.",
   "prijsVanafDag": "Başlangıç",
   "prijsVanafRegel": "{datum} itibarıyla: {bedragen}",
   "margeRand": "Program hâlâ sığıyorsa uygulama ucuz saatlerin başından ve sonundan {min} dakika uzak durur. Sayacınızın saati biraz farklı olabilir. Bu {min} dakika uygulamanın kendi seçimidir.",
@@ -4090,11 +4222,13 @@
   "alNetUrenAlEr": "Bu saatler zaten listede.",
   "alNetUrenAfgerond": "Tam çeyrek saatlere yuvarlandı: {uren}.",
   "blokHalf": "Lütfen hem başlangıç hem bitiş saati seçin. Yoksa bu blok sayılmaz.",
-  "prijsAndereOok": "Diğer fiyatı da girin, tasarrufunuzu hesaplayalım.",
+  "prijsAndereOok": "Diğer fiyatı da girin.",
   "contractLiepKop": "Sözleşmeniz {datum} tarihine kadardı. Ucuz saatleriniz ve fiyatınız hâlâ doğru mu?",
   "vergelijkUurGoedkoperSchatting": "Uygulamanın şu an bildiği saatlik fiyatlarla, bu sabit fiyattan kWh başına yaklaşık {verschil} daha az öderdiniz. Bir iki gün, bütün bir yıl hakkında pek az şey söyler.",
   "vergelijkVastGoedkoperSchatting": "Uygulamanın şu an bildiği saatlik fiyatlarla bu sabit fiyat, kWh başına yaklaşık {verschil} daha düşük olurdu. Bir iki gün, bütün bir yıl hakkında pek az şey söyler.",
+  "gisterenAlGezet": "Zamanlayıcıyı dün akşam kurdunuz mu? Öyle bırakın.",
   "meldingLaterKlaar": "Sonra mı ayarlayacaksınız? Saat {tijd} civarında bitiren ayarı seçin.",
+  "meldingLaterApp": "Sonra mı ayarlayacaksınız? Doğru ayarı o zaman uygulamada görürsünüz.",
   "avondLaatRond": "{name}: yarın saat {tijd} civarında başlasın.",
   "prijsVanafKosten": "Şebekeye verilen elektrik masrafı da değişiyor mu? O gün bunu kendiniz değiştirin.",
   "widgetTijdWeinigUit": "Saat faturanızı pek değiştirmez",
@@ -4115,7 +4249,14 @@
     "x-dart-reason": "parameter isToday (bool)",
     "x-dart": "String waaromWachtZonniger(String dag, String kwhDag, String kwhNu,\n          {required bool isToday}) =>\n      \"$dag bir cihaz çalıştırması güneşinizden ${approxKwh(kwhDag)} alabilir; ${isToday ? 'bugün' : 'yarın'} ise ${approxKwh(kwhNu)}. ${isToday ? 'Bugün' : 'Yarın'} cihazlarınız için iyi bir güneşli an yok; o gün muhtemelen var.\";"
   },
-  "zelfdePanelenUitleg": "Aynı paneller mi? O zaman uygulama gölgeyi ve panelleriniz hakkında öğrendiklerini siler. Panelleriniz ve bataryanız kalır.",
+  "zelfdePanelenUitleg": "",
+  "@zelfdePanelenUitleg": {
+    "x-dart-only": true,
+    "x-dart-reason": "parameter batterij (bool)",
+    "x-dart": "String zelfdePanelenUitleg({required bool batterij}) =>\n      \"Aynı paneller mi? O zaman uygulama gölgeyi ve panelleriniz hakkında öğrendiklerini siler. Panelleriniz${batterij ? ' ve bataryanız' : ''} kalır.\";"
+  },
+  "verhuisOokGewist": "Ayrıca silinir: {namen}.",
+  "verhuisDakOokGewist": "“{ja}” derseniz ayrıca silinir: {namen}.",
   "detailBereik": "{van} ile {tot} {eenheid} arasında bir sayı girin.",
   "verhuisPrijzenWeg": "Kendi elektrik fiyatlarınız ve sözleşmenizle ilgili yanıtlarınız da silinir.",
   "timerReiktTeKort": "Bu zamanlayıcı programın süresinden daha ileri gitmiyor. Uygulama o zaman cihazı kendiniz açmanız için bir saat verir.",
@@ -4133,7 +4274,12 @@
   "regelPiekReferentie": "Referans gücünüzün üstündeki şebeke ücreti",
   "regelUiterlijkVanaf": "Geçerlilik başlangıcı: en geç {datum}. Bazı şebeke bölgelerinde daha erken.",
   "netbedrijfVerhuisd": "Taşındınız. Dağıtım şirketiniz artık farklı olabilir.",
-  "autoFaseUitleg": "Önemli olan aracınızın nasıl şarj olduğu, evinizin bağlantısı değil. Bilmiyor musunuz? 1 faz seçin.",
+  "autoFaseUitleg": "",
+  "@autoFaseUitleg": {
+    "x-dart-only": true,
+    "x-dart-reason": "parameter noordAmerika (bool)",
+    "x-dart": "String autoFaseUitleg({bool noordAmerika = false}) =>\n      \"Önemli olan aracınızın nasıl şarj olduğu, evinizin bağlantısı değil. Bilmiyor musunuz? 1 faz seçin.\";"
+  },
   "ampUitleg": "Bunu uygulamada veya şarj istasyonunuzun etiketinde bulabilirsiniz. Aracınız daha düşük akımla şarj oluyorsa, aracın kaldırabileceğini seçin.",
   "autoGemeten": "Şarj istasyonunuzun ölçtüğü: {kw} kW.",
   "autoGemetenOvernemen": "Bunu kullanın",
@@ -4186,17 +4332,18 @@
   "vergelijkGoedkoopHoger": "Ucuz saatlerdeki fiyat, pahalı saatlerdeki fiyattan yüksek. Bu doğru mu?",
   "somTipDoeIk": "Bir ipucu, “{doeIk}” düğmesine dokunduğunuz anda sayılır.",
   "gratisVoorJouProefAl": "Güneş paneliniz yok ve gün boyu aynı fiyatı ödüyorsunuz. O zaman kilidi açılacak bir şey yok: uygulamadaki her şey ücretsiz kalır. Panel, ucuz saatler veya saatlik fiyatlar eklenirse yeni bir ücretsiz deneme başlamaz. Önceki denemeniz geçerli olmaya devam eder.",
+  "gratisVoorJouUurGeen": "Güneş paneliniz yok ve uygulama saatlik fiyatlarınızı gösteremiyor. Böyle olduğu sürece uygulamadaki her şey ücretsiz kalır.",
   "verhuisFoutTeGroot": "Bu dosya çok büyük. Bir SunMoment dosyası çok daha küçüktür. Eski telefonunuzda oluşturulan dosyayı seçin.",
   "bronnenData": "Yerler: GeoNames (CC BY 4.0). Cihazların güç tüketimi seyri: REFIT, University of Strathclyde (CC BY 4.0). Yer başına güneş yılı: PVGIS, © Avrupa Birliği. Uygulama bu verileri işledi.",
   "terugleverGrensUitlegPlan": "Boş = sınır yok. Dağıtım şirketiniz veya kurulumcunuz bilir. O zaman uygulama çok elektrik çeken cihazları tercihen panellerinizin bu sınırdan fazlasını verdiği saatlere koyar.",
   "eigenGrens": "Bağlantınızın en yüksek gücü",
-  "eigenGrensUitleg": "Boş = sınır yok. Örneğin ana sigortanız veya sözleşmenizdeki güç. Uygulama, planınız toplamda sınırı aştığında uyarır. Kendiliğinden hiçbir şeyi kaydırmaz. kW olarak: 3 × 25 A yaklaşık 17 kW, 1 × 40 A yaklaşık 9 kW eder.",
+  "eigenGrensUitleg": "Boş = sınır yok. Örneğin ana sigortanız veya sözleşmenizdeki güç. Uygulama, planınız toplamda sınırı aştığında uyarır. O zaman yalnızca araba başka bir saat veya daha düşük şarj akımı alır; geri kalan yerinde kalır. kW olarak: 3 × 25 A yaklaşık 17 kW, 1 × 40 A yaklaşık 9 kW eder.",
   "eigenGrensNotitie": "Art arda, aynı anda değil: bu, {kw} sınırınızın altında kalmanıza yardım eder.",
   "eigenGrensBoven": "Saat {tijd} civarında planınız toplamda yaklaşık {kw} çeker. Bu, {grens} sınırınızdan fazla. Bir cihazı daha sonra başlatın.",
   "eigenGrensTegelijk": "Aynı anda: {lijst}. Uygulama, evin geri kalanının tüketimi için bir tahmin ekler.",
   "eigenGrensDeAuto": "araba",
   "eigenGrensDeBoiler": "termosifon",
-  "eigenGrensAuto": "Araba o sırada şarj mı oluyor? Daha düşük bir şarj akımı seçin veya daha sonra şarj edin.",
+  "eigenGrensAuto": "Araba o sırada şarj mı oluyor? Daha düşük bir şarj akımı seçin ({pad}) veya daha sonra şarj edin.",
   "klaarVoor": "Şu saatten önce bitsin",
   "klaarVoorUitleg": "Zamanında bitmesi mi gerekiyor? O zaman uygulama ondan önce biten en iyi anı seçer.",
   "klaarVoorGeen": "Sabit saat yok",
@@ -4273,7 +4420,12 @@
     "x-dart-reason": "parameter isToday (bool)",
     "x-dart": "String ogGeneratorNietNodig({required bool isToday}) =>\n      \"Jeneratör: ${isToday ? 'bugün' : 'yarın'} gerekmiyor. Güneş aküyü zaten dolduruyor.\";"
   },
-  "ogWeerVoor": "Hava durumu {plaats} için. Başka bir yerde misiniz? Yeri Ayarlar'dan seçin.",
+  "ogWeerVoor": "",
+  "@ogWeerVoor": {
+    "x-dart-only": true,
+    "x-dart-reason": "$instellingen is not a simple parameter",
+    "x-dart": "String ogWeerVoor(String plaats) =>\n      \"Hava durumu $plaats için. Başka bir yerde misiniz? Yeri seçin ($instellingen → $grpPlaatsPanelen → $grpPlaats).\";"
+  },
   "panelenMeerDan": "{max} panelden fazla mı? {max} seçin. Kalanını {pad} bölümünde ikinci bir çatı yüzeyi olarak ekleyin.",
   "aannamePanelenGeschat": "Panel sayısı bir tahmin: kurulumda henüz bilmiyordunuz.",
   "accuStandHuisUitleg": "Bataryanızın veya invertörünüzün uygulamasına bakın. Orada yazan yüzdeyi girin.",
@@ -4359,6 +4511,7 @@
   "iKwpEenheid": "kWp",
   "lGrijsBeste": "{apparaat} – gerekirse en iyisi saat {tijd}",
   "lVoorDeZon": "Güneşli saatlerden önce, böylece güneş kurutma makinesine kalır.",
+  "bwZonEnPrijs": "Güneşe ve elektrik fiyatına göre seçildi.",
   "sJaarBedragFout": "Yıllık bir tutar girin, virgül veya noktayla.",
   "sGetalGroterDanNul": "0'dan büyük bir sayı girin.",
   "zAccuAannamesEigen": "",
@@ -4410,6 +4563,21 @@
   },
   "vWaakhondGrens": "Şebekeye verebileceğiniz elektrik için bir sınır girdiniz. Güneşli günlerde bu sınır panellerinizi kısabilir. O zaman daha düşük üretim normaldir.",
   "vCsvLeeg": "Kaydınızda henüz çalıştırma yok. Bu yüzden paylaşılacak bir şey de yok.",
+  "aiStapGevolg": "Bu yüzden en iyi saat olan {best} civarında değil, {echt} civarında başlar.",
+  "aiStapPrecies": "Zamanlayıcıyı saat {tijd} olduğunda ayarlarsanız en iyi saatte başlar.",
+  "aiMorgenAan": "Yarın {tijd} saatinde açın.",
+  "aiStilSamen": "",
+  "@aiStilSamen": {
+    "x-dart-only": true,
+    "x-dart-reason": "parameter isToday (bool)",
+    "x-dart": "String aiStilSamen(String namen, String van, String tot,\n          {required bool isToday}) =>\n      '${isToday ? 'Bugün şunlar için uygun an yok: $namen.' : 'Yarın şunlar için uygun an yok: $namen.'} $van ile $tot arasında plan istemiyorsunuz.';"
+  },
+  "aiAccuRijDag": "",
+  "@aiAccuRijDag": {
+    "x-dart-only": true,
+    "x-dart-reason": "parameter isToday (bool)",
+    "x-dart": "String aiAccuRijDag(String name, String tijd, {required bool isToday}) =>\n      isToday ? \"$name: bugün bataryanızdan, $tijd itibarıyla\" : \"$name: yarın bataryanızdan, $tijd itibarıyla\";"
+  },
   "liveOverGenoeg": "Şu an {kw} kW fazla, şunlar için yeterli: {namen}.",
   "klokVerzetOp": "{datum} tarihinde saatler bir saat değişir. O gün buraya tekrar bakın: saat farklı olabilir.",
   "meldTijdTip": "Cihazlarınızı genellikle {tijd} civarında çalıştırıyorsunuz. Bildirim hemen öncesinde gelebilir.",
@@ -4432,5 +4600,21 @@
   "perMaand": "Aylara göre",
   "perMaandTelefoon": "Bunlar bu telefondaki çalıştırmalardır.",
   "perMaandEerder": "Uygulama daha eski çalıştırmaların ayını artık bilmiyor. Bunlar “{sinds}” bölümünde sayılır.",
-  "eersteBeurt": "İlk çalıştırma: {maand}"
+  "eersteBeurt": "İlk çalıştırma: {maand}",
+  "prijsVerwachtingOud": "Buradaki saatlik fiyatlar bir tahmindir (son güncelleme: {tijd}). Şu anda daha yenisi yok, bu yüzden fiyatlar farklı olabilir.",
+  "backupLogBestand": "Eski kayıtlarınız mı eksik? O zaman “{bestand}” dosyasını seçin. Bu dosya, kayıt bozulmadan öncesine ait.",
+  "logBeschadigd": "Kaydınızın bir kısmı bozulmuştu ve okunamadı. Bu yüzden burada eski kayıtlar eksik olabilir. Uygulama bundan sonra her zamanki gibi saymaya devam eder.",
+  "opbrengstTitelDag": "Panellerinizin üretimini girin",
+  "opbrengstVraagDag": "İnvertör uygulamanız bu gün için kaç kWh gösteriyor?",
+  "opbrengstKlopt": "Uygulama o gün {verwacht} bekliyordu. Bu büyük bir fark. Sayı ve gün doğru mu? O zaman bir kez daha “{knop}” düğmesine dokunun.",
+  "antwoordFactor": "",
+  "@antwoordFactor": {
+    "x-dart-only": true,
+    "x-dart-reason": "parameter lager (bool)",
+    "x-dart": "String antwoordFactor(int pct, String vraag, {required bool lager}) => lager\n      ? \"Uygulama şimdi ${percent(pct)} daha az bekliyor. Bu, şu soruya verdiğiniz yanıtlardan geliyor: “$vraag”.\"\n      : \"Uygulama şimdi ${percent(pct)} daha fazla bekliyor. Bu, şu soruya verdiğiniz yanıtlardan geliyor: “$vraag”.\";"
+  },
+  "tipLijnLijst": "Sıcak ve güneşli bir günde çamaşırları kurutma makinesi yerine dışarıda kurutun.",
+  "grafiekVerwachtGemeten": "Ölçülen saatlerde uygulama {kwh} güneş bekliyordu.",
+  "csvBereik": "Dosyada son {dagen} günün çalıştırmaları bulunur.",
+  "bespaardBekend": "Fiyatı bilinen çalıştırmalarda tasarruf: {bedrag}."
 }

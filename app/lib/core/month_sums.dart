@@ -100,4 +100,31 @@ class MonthHistory {
     }
     return MonthHistory(months, complete: runs >= lifeRuns);
   }
+
+  /// What the months of [year] add up to.
+  MonthSum yearSum(int year) => months
+      .where((m) => m.year == year)
+      .fold(const MonthSum(0, 0), (a, m) => a.plus(m.sum.runs, m.sum.kwh));
+
+  /// This year's whole months against the same months of last year, seen
+  /// from [today] (a local date): not the month that still runs, and only
+  /// months after the first one of the log (that one may be half). Null
+  /// without such a month, or with no run in either.
+  SameMonths? sameMonths(DateTime today) {
+    if (months.isEmpty) return null;
+    final first = months.last, last = today.year - 1;
+    if (first.year > last) return null;
+    final from = first.year == last ? first.month + 1 : 1;
+    final to = today.month - 1;
+    if (from > to) return null;
+    int runs(int year) => months
+        .where((m) => m.year == year && m.month >= from && m.month <= to)
+        .fold(0, (a, m) => a + m.sum.runs);
+    final now = runs(today.year), before = runs(last);
+    if (now == 0 && before == 0) return null;
+    return (from: from, to: to, runs: now, lastYear: last, lastRuns: before);
+  }
 }
+
+/// The runs of the months [from]–[to] this year and in [lastYear].
+typedef SameMonths = ({int from, int to, int runs, int lastYear, int lastRuns});

@@ -7,7 +7,7 @@
 // Settings keeps a getter and setter per old field name for the call sites.
 library;
 
-import 'package:flutter/foundation.dart' show listEquals;
+import 'package:flutter/foundation.dart' show listEquals, setEquals;
 
 import '../config.dart' show quietHalfHoursEnabled, secondQuietBlockEnabled;
 import '../core/place_clock.dart' show isoDay;
@@ -29,6 +29,12 @@ class HomeRhythm {
   /// (the default, and every setting from before): each day follows
   /// [someoneHome] and [homecomingHour]. Unmodifiable.
   final List<int>? weekHome;
+
+  /// Days ('yyyy-mm-dd', the roof's clock) on which someone is home all
+  /// day although the rhythm above says otherwise ("Vandaag is er wel
+  /// iemand thuis"). Only today and later days are kept
+  /// ([withHomeDay]). Unmodifiable.
+  final Set<String> homeDays;
 
   /// r4-m1 (review 4, #42): "Ik ben weg van … tot …": the first and last
   /// day away ('yyyy-mm-dd', the roof's clock; both set or both null).
@@ -63,6 +69,7 @@ class HomeRhythm {
     this.someoneHome = true,
     this.homecomingHour,
     List<int>? weekHome,
+    Set<String> homeDays = const {},
     this.awayFrom,
     this.awayUntil,
     this.quietUntil,
@@ -74,7 +81,8 @@ class HomeRhythm {
     this.quiet2 = false,
     this.quiet2FromHour = defaultQuiet2FromHour,
     this.quiet2ToHour = defaultQuiet2ToHour,
-  }) : weekHome = weekHome == null ? null : List.unmodifiable(weekHome);
+  })  : weekHome = weekHome == null ? null : List.unmodifiable(weekHome),
+        homeDays = Set.unmodifiable(homeDays);
 
   static const homeAllDay = -1;
   static const awayNoHour = -2;
@@ -89,6 +97,7 @@ class HomeRhythm {
     bool? someoneHome,
     Object? homecomingHour = _keep,
     Object? weekHome = _keep,
+    Set<String>? homeDays,
     Object? awayFrom = _keep,
     Object? awayUntil = _keep,
     Object? quietUntil = _keep,
@@ -109,6 +118,7 @@ class HomeRhythm {
         weekHome: identical(weekHome, _keep)
             ? this.weekHome
             : weekHome as List<int>?,
+        homeDays: homeDays ?? this.homeDays,
         awayFrom:
             identical(awayFrom, _keep) ? this.awayFrom : awayFrom as String?,
         awayUntil:
@@ -133,8 +143,24 @@ class HomeRhythm {
       someoneHome ? homeAllDay : (homecomingHour ?? awayNoHour);
 
   /// The schedule's entry for [localDay] (the usual answer without one).
-  int dayHome(DateTime localDay) =>
-      weekHome?[localDay.weekday - 1] ?? usualDayHome;
+  /// A day of [homeDays] goes first.
+  int dayHome(DateTime localDay) => homeDayOn(localDay)
+      ? homeAllDay
+      : weekHome?[localDay.weekday - 1] ?? usualDayHome;
+
+  /// Whether [localDay] is one of [homeDays].
+  bool homeDayOn(DateTime localDay) =>
+      homeDays.isNotEmpty && homeDays.contains(isoDay(localDay));
+
+  /// This value with [localDay] in or out of [homeDays]; the days before
+  /// [localToday] go.
+  HomeRhythm withHomeDay(DateTime localDay, bool home,
+          {required DateTime localToday}) =>
+      copyWith(homeDays: {
+        for (final d in homeDays)
+          if (d.compareTo(isoDay(localToday)) >= 0 && d != isoDay(localDay)) d,
+        if (home) isoDay(localDay),
+      });
 
   /// Whether someone is home in the daytime on [localDay].
   bool homeOn(DateTime localDay) => dayHome(localDay) == homeAllDay;
@@ -254,6 +280,11 @@ class HomeRhythm {
         _ => null,
       },
       weekHome: storedWeekHome(j['weekHome']),
+      homeDays: {
+        if (j['homeDays'] is List)
+          for (final d in j['homeDays'] as List)
+            if (d is String && RegExp(r'^\d{4}-\d{2}-\d{2}$').hasMatch(d)) d,
+      },
       awayFrom: away?.$1,
       awayUntil: away?.$2,
       quietUntil: switch (j['quietUntil']) {
@@ -317,6 +348,7 @@ class HomeRhythm {
       other.someoneHome == someoneHome &&
       other.homecomingHour == homecomingHour &&
       listEquals(other.weekHome, weekHome) &&
+      setEquals(other.homeDays, homeDays) &&
       other.awayFrom == awayFrom &&
       other.awayUntil == awayUntil &&
       other.quietUntil == quietUntil &&
@@ -334,6 +366,7 @@ class HomeRhythm {
       someoneHome,
       homecomingHour,
       weekHome == null ? null : Object.hashAll(weekHome!),
+      Object.hashAllUnordered(homeDays),
       awayFrom,
       awayUntil,
       quietUntil,

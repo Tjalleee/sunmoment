@@ -30,6 +30,7 @@
 [knop] East and west
 [knop; gekozen] Don't know
 [tekst] Until you know, the app uses the sunniest side: South.
+[knop] I don't know how many panels I have, or which way they face
 [tekst] 21 days with everything open. After that, today's sunniest moment stays free; for the rest you pay once, if you want to.
 [knop] Back
 [knop] Show my plan

@@ -1,7 +1,8 @@
 // Masterplan P2 (internal notes P2, review 14 #6): a
 // run of grey days. After a week with little sun on the roof, one calm
 // line in the one box (card_budget.dart, group 5): the app is not broken,
-// there is just little sun. Once per run of grey days; the messages are
+// there is just little sun. Once per run of grey days, and at most once in
+// [kGreyRunAgainDays] days; the messages are
 // not changed.
 library;
 
@@ -26,6 +27,10 @@ const kGreyRunDays = 7;
 /// winter grey days bring no morning message, so many people look every
 /// three days or less, and their run never reached a week.
 const kGreyRunGapDays = 4;
+
+/// The line does not come again within this many days: a winter has many
+/// runs of grey days, and the line says the same each time (own choice).
+const kGreyRunAgainDays = 60;
 
 /// The run of grey days as the app saw it: the first grey day of the run
 /// ([start]), the last day the app looked ([last]), and the run the line
@@ -59,9 +64,15 @@ class GreyRun {
       _days(start!, today) >= kGreyRunDays - 1;
 
   /// Whether the line belongs on [today]: a long run it was not shown for,
-  /// or shown for today (it stays the whole day).
-  bool due(String today) =>
-      long(today) && (toldFor != start || toldOn == today);
+  /// or shown for today (it stays the whole day); not again within
+  /// [kGreyRunAgainDays].
+  bool due(String today) {
+    if (!long(today)) return false;
+    if (toldOn == today) return true;
+    if (toldFor == start) return false;
+    final ago = toldOn == null ? -1 : _days(toldOn!, today);
+    return ago < 0 || ago >= kGreyRunAgainDays;
+  }
 
   /// The run once the line is shown on [today].
   GreyRun told(String today) =>

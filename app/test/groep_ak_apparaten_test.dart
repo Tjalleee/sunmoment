@@ -123,7 +123,7 @@ void main() {
 
   group('screen', () {
     Future<void> pump(WidgetTester t, {double width = 1080}) async {
-      t.view.physicalSize = Size(width, 14000);
+      t.view.physicalSize = Size(width, 30000);
       t.view.devicePixelRatio = 2.5;
       addTearDown(t.view.reset);
       await t.pumpWidget(const MaterialApp(home: TimerHelpScreen()));

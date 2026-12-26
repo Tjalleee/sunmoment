@@ -3,6 +3,8 @@ import 'package:flutter/services.dart';
 
 import '../core/off_grid.dart';
 import '../l10n/strings.dart';
+import 'calm_column.dart';
+import 'choice_mark.dart';
 import 'detail_number_field.dart';
 import 'setup_fields.dart' show LabelAboveWhenLarge, PlainSliders;
 import 'stepped_slider.dart';
@@ -87,8 +89,17 @@ class OffGridFields extends StatefulWidget {
 }
 
 class _OffGridFieldsState extends State<OffGridFields> {
+  /// The setup's one question. Its size starts empty with "Weet ik niet"
+  /// chosen: a number already in the field reads as something the app
+  /// knows about this battery.
+  bool get _setup => !widget.withSwitch && !widget.allDetails;
   late final _kwh = TextEditingController(
-      text: _fieldText(widget.value?.batteryKwh ?? OffGrid.defaultBatteryKwh));
+      text: _setup &&
+              (widget.value?.batteryKwh ?? OffGrid.defaultBatteryKwh) ==
+                  OffGrid.defaultBatteryKwh
+          ? ''
+          : _fieldText(
+              widget.value?.batteryKwh ?? OffGrid.defaultBatteryKwh));
   late final _base = TextEditingController(
       text: _fieldText(widget.value?.baseKwhPerDay ?? OffGrid.defaultBaseKwh));
   late final _inverter =
@@ -102,7 +113,10 @@ class _OffGridFieldsState extends State<OffGridFields> {
     final og = widget.value, was = old.value;
     if (og == null || identical(og, was)) return;
     if (og.batteryKwh != was?.batteryKwh &&
-        parseOffGridNumber(_kwh.text) != og.batteryKwh) {
+        parseOffGridNumber(_kwh.text) != og.batteryKwh &&
+        !(_setup &&
+            _kwh.text.trim().isEmpty &&
+            og.batteryKwh == OffGrid.defaultBatteryKwh)) {
       _kwh.text = _fieldText(og.batteryKwh);
     }
     // The least the plan takes counts for a smaller number typed; that
@@ -127,6 +141,9 @@ class _OffGridFieldsState extends State<OffGridFields> {
   }
 
   OffGrid? get _og => widget.value;
+
+  static String get _defaultSize =>
+      '${S.decimalShort(OffGrid.defaultBatteryKwh)}\u00A0kWh';
 
   void _set(OffGrid og) => widget.onChanged(og);
 
@@ -341,19 +358,18 @@ class _OffGridFieldsState extends State<OffGridFields> {
       latinDigitsFormatter,
       FilteringTextInputFormatter.allow(RegExp(r'[0-9.,]')),
     ];
-    return Column(
-      crossAxisAlignment: CrossAxisAlignment.stretch,
+    return CalmColumn(
       children: [
         if (widget.allDetails)
           const SizedBox.shrink()
         else if (!widget.withSwitch)
-          Text('${S.ogVraagUitleg} ${S.ogOnderweg}', style: note)
+          Text('${S.ogVraagUitleg}${S.zinTussen}${S.ogOnderweg}', style: note)
         else
         SunSwitchTile(
           key: const ValueKey('offgrid_aan'),
           contentPadding: EdgeInsets.zero,
           title: Text(S.ogVraag),
-          subtitle: Text('${S.ogVraagUitleg} ${S.ogOnderweg}'),
+          subtitle: Text('${S.ogVraagUitleg}${S.zinTussen}${S.ogOnderweg}'),
           value: og != null,
           // Group S (round 4): a number the field marks as outside its
           // range is not used here either (it was cut to the range
@@ -401,6 +417,10 @@ class _OffGridFieldsState extends State<OffGridFields> {
             ),
             onChanged: (t) {
               setState(() {});
+              if (_setup && t.trim().isEmpty) {
+                _set(og.copyWith(batteryKwh: OffGrid.defaultBatteryKwh));
+                return;
+              }
               final v = parseOffGridNumber(t);
               if (v == null ||
                   v < OffGrid.minBatteryKwh ||
@@ -412,6 +432,33 @@ class _OffGridFieldsState extends State<OffGridFields> {
                       OffGrid.minBatteryKwh, OffGrid.maxBatteryKwh)));
             },
           )),
+          if (_setup) ...[
+            const SizedBox(height: 8),
+            Center(
+              child: ChoiceChip(
+                key: const ValueKey('offgrid_weet_niet'),
+                label: Text(S.tariefWeetNiet),
+                avatar: ChoiceMark(selected: _kwh.text.trim().isEmpty),
+                selected: _kwh.text.trim().isEmpty,
+                onSelected: (_) {
+                  setState(_kwh.clear);
+                  _set(og.copyWith(batteryKwh: OffGrid.defaultBatteryKwh));
+                },
+              ),
+            ),
+            if (_kwh.text.trim().isEmpty) ...[
+              const SizedBox(height: 8),
+              Text(
+                  // The amount reads left to right in Arabic and Hebrew.
+                  S.panelenGeschat(Directionality.of(context) ==
+                          TextDirection.rtl
+                      ? '\u2066$_defaultSize\u2069'
+                      : _defaultSize),
+                  key: const ValueKey('offgrid_geschat_start'),
+                  textAlign: TextAlign.center,
+                  style: theme.textTheme.bodyMedium),
+            ],
+          ],
           // The setup: only the battery's size up front; the rest has a
           // default and sits under "Meer details", as the roof does
           // (design §0: few questions at the start).
@@ -442,7 +489,8 @@ class _OffGridFieldsState extends State<OffGridFields> {
               subtitle: widget.messagesOff
                   ? Text(S.ogWaarschuwAlsMeldingenAan)
                   : widget.locked
-                      ? Text(S.meldingenVolledig)
+                      ? Text(
+                          '${S.meldingenVolledig} (${S.volledigTitel})')
                       : null,
               value: og.warnEvening,
               onChanged: widget.messagesOff || widget.locked

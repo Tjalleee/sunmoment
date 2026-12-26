@@ -461,12 +461,11 @@ void main() {
   });
 
   group('words (§15.2-15.4)', () {
-    test('a glossary of six words in every language', () {
+    test('a glossary in every language, with the words of the app itself', () {
       for (final l in AppLanguage.values) {
         final g = Strings.of(l).woordenlijst;
-        // P018-3: Dutch and English also explain the app's own words,
-        // English also "unit" on a bill.
-        expect(g, hasLength(switch (l) { AppLanguage.nl => 12, AppLanguage.en => 11, _ => 6 }),
+        // Dutch and English have a few words more, such as "unit" on a bill.
+        expect(g, hasLength(switch (l) { AppLanguage.nl => 12, AppLanguage.en => 11, _ => 10 }),
             reason: l.name);
         for (final (word, meaning) in g) {
           expect(word.trim(), isNotEmpty, reason: l.name);

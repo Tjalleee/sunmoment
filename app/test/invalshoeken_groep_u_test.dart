@@ -394,7 +394,8 @@ void main() {
       expect(p['zn_today_note'] as String, startsWith('Goedkoopste moment'));
       expect(p['zn_today_note'] as String, contains('23:00'));
       printOnFailure('${p['zn_today_note']}');
-      expect(p['zn_today_note'], 'Goedkoopste moment: 23:00–01:30 (Vaatwasser)');
+      expect(p['zn_today_note'],
+          'Goedkoopste moment: 23:00–01:30 (Vaatwasser) · Wasmachine klaar 05:50');
       // Said once: not again on the extra line of the larger sizes.
       expect(p['zn_today_extra_on_day'], '');
     });

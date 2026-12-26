@@ -177,6 +177,9 @@ bool moneyAllowed(Settings s, DateTime today) {
       choice.none == NoMoney.offGrid ||
       // Export pays more than power costs (the rule book): no money.
       choice.none == NoMoney.exportMore ||
+      // The own feed-in price is at least the price: a kWh of the own sun
+      // is worth nothing extra, and never hides the cheap hours' money.
+      choice.none == NoMoney.noGain ||
       // R6-C (review 6, §1.11): hourly contract without hourly prices.
       choice.none == NoMoney.hourly ||
       // R6-B (review 6, §1.3): a home battery of unknown size.

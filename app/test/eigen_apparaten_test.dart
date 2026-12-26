@@ -152,6 +152,9 @@ void main() {
     // Change the name (its row; the name is also under "how often").
     // The first: its own row (N16, kMachineNotes: a note row below has the
     // name too).
+    await t.ensureVisible(
+        find.widgetWithText(ListTile, S.voorbeeldEbike).first);
+    await t.pump();
     await t.tap(find.widgetWithText(ListTile, S.voorbeeldEbike).first);
     await t.pumpAndSettle();
     await t.enterText(find.byType(TextField).first, 'Fietsaccu');

@@ -202,9 +202,11 @@ void main() {
     expect(rows.morningNote, isTrue);
     expect(rows.beyondCount, greaterThan(0));
     expect(rows.latestSettable, isNotNull);
-    final dryer = _row(rows, 'wasdroger');
-    expect(dryer.view.instr.beyondTimerRange, isTrue);
-    expect(dryer.action, PlanRowAction.startOnly);
-    expect(dryer.startLine, isNull);
+    final dish = _row(rows, 'vaatwasser');
+    expect(dish.view.instr.beyondTimerRange, isTrue);
+    expect(dish.action, PlanRowAction.startOnly);
+    expect(dish.startLine, isNull);
+    // The dryer waits for its laundry: a clock time, no timer to set.
+    expect(_row(rows, 'wasdroger').line, 'Start om 13:00');
   });
 }

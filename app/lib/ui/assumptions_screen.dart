@@ -409,7 +409,7 @@ class _AssumptionsScreenState extends State<AssumptionsScreen> {
             for (final (i, r) in rows.indexed) _row(i, r, theme, muted),
             const Divider(height: 24),
             // §10.2 (E-49): which number the user can check.
-            const SelfCheckLines(),
+            SelfCheckLines(offGrid: settings.offGrid != null),
           ],
         ),
       ),

@@ -13,12 +13,14 @@ import '../core/day_plan.dart';
 import '../core/place_clock.dart';
 import '../data/brightsky.dart';
 import '../data/day_skips.dart';
+import '../data/hour_prices.dart';
 import '../data/forecast_cache.dart';
 import '../data/plan_anchor_store.dart';
 import '../data/profiles.dart';
 import '../data/settings.dart';
 import '../data/sun_log.dart';
 import '../feedback/error_log.dart';
+import '../feedback/system.dart';
 import '../l10n/strings.dart';
 import 'messages.dart';
 import 'notification_actions.dart';
@@ -425,6 +427,26 @@ class Notifications {
     }
   }
 
+  /// Whether a message still waits that is about [today]'s runs: the
+  /// morning message (also one set ahead), "Nu goedkoop", and with [price]
+  /// tonight's message about a cheap night (the evening message about the
+  /// sun is about tomorrow). Unknown: false.
+  static Future<bool> awaitsToday(DateTime today,
+      {required bool price}) async {
+    try {
+      await init();
+      return (await _plugin.pendingNotificationRequests()).any((p) {
+        if (p.id == _cheapNowId) return true;
+        if (p.id == _eveningId) return price;
+        if (p.id != _morningId && !aheadIds.contains(p.id)) return false;
+        final m = MessagePayload.decode(p.payload);
+        return m?.kind == MessagePayload.morning && m?.day == dayKey(today);
+      });
+    } catch (_) {
+      return false;
+    }
+  }
+
   /// M9 (verbeteringen ronde 3): whether a morning or evening message is
   /// on record as still to come while the phone no longer holds it:
   /// Android takes away every alarm of an app that was stopped by force
@@ -465,7 +487,11 @@ class Notifications {
       final pending = {
         for (final p in await _plugin.pendingNotificationRequests()) p.id
       };
-      return ids.any((id) => !pending.contains(id));
+      if (ids.any((id) => !pending.contains(id))) return true;
+      // Android: the list above is the plugin's own, which a forced stop
+      // leaves as it was; the phone knows whether the alarm is there.
+      final held = await SystemChannel.heldMessages(ids);
+      return held != null && ids.any((id) => !held.contains(id));
     } catch (_) {
       return false;
     }
@@ -524,14 +550,13 @@ class Notifications {
     DateTime? expiresUtc,
     DateTime? day,
     List<MorningAction> runs = const [],
+    DateTime? lockAtUtc,
   }) async {
     await init();
     // As scheduleReminder: the hour is the roof's, not the default zone's.
     await _followPlaceZone();
     // Review 5, §4.6 (r5-c): with several houses, which one.
     title = await withHouseName(title);
-    // GROUP-F (persona 51): the last one before the app goes quiet.
-    body = await withLastBeforeQuiet(body);
     await _ensureChannels();
     final now = tz.TZDateTime.from(utcNow(), tz.local);
     var at = day == null
@@ -548,6 +573,8 @@ class Notifications {
       await withdrawMorning();
       return false;
     }
+    // GROUP-F (persona 51): the last one before the app goes quiet.
+    body = await withClosingLine(body, at, lockAtUtc);
     // Before the next time overwrites the record, keep one that already went
     // out: opening the app after today's message must not erase it.
     final prefs = SharedPreferencesAsync();
@@ -559,7 +586,11 @@ class Notifications {
       }
       await prefs.setString(_morningAtKey, at.toUtc().toIso8601String());
     });
-    final timeout = _timeoutMs(at, expiresUtc);
+    // Without an end of its own ("Vandaag misschien zon"): over at the
+    // town's midnight. Group BL: on Android too; it stayed into the next
+    // day, until the next background run.
+    final timeout =
+        _timeoutMs(at, expiresUtc) ?? _untilMidnight(at).inMilliseconds;
     final payload = MessagePayload(
       kind: MessagePayload.morning,
       day: dayKey(at),
@@ -573,10 +604,8 @@ class Notifications {
       ],
       title: title,
       body: body,
-      // Without an end of its own: over at the town's midnight, so iOS
-      // (no timeoutAfter there) can still clear it ([clearExpired]).
-      untilMs: at.millisecondsSinceEpoch +
-          (timeout ?? _untilMidnight(at).inMilliseconds),
+      // iOS has no timeoutAfter: [clearExpired] takes it away.
+      untilMs: at.millisecondsSinceEpoch + timeout,
       // Review 6, §5.4: a last button "Vandaag niet" next to the run
       // buttons (at most two, so three in all: what Android shows).
       skip: runs.isNotEmpty && runs.length <= maxMorningActions,
@@ -695,7 +724,7 @@ class Notifications {
     // one go away by itself: only when buttons are left, the message comes
     // back with those, silently. No "Genoteerd" that would stay.
     if (_ios) {
-      await _confirmOnIos(next, noted);
+      await _confirmOnIos(next, noted, doneId);
       return;
     }
     // Update 2 (u2msg, D4): what shows is no longer the planned message.
@@ -726,7 +755,7 @@ class Notifications {
     }
     // Review 11.12.1: "Genoteerd" on top, the plan's own title below it,
     // so the lock screen does not lead with a task that is done.
-    final body = '${payload.title}\n${_withoutQuietLine(payload.body)}';
+    final body = await _leftOver(payload, doneId);
     await _plugin.show(
       id: id,
       title: await withHouseName(noted),
@@ -742,7 +771,8 @@ class Notifications {
     );
   }
 
-  static Future<void> _confirmOnIos(MessagePayload payload, String noted) async {
+  static Future<void> _confirmOnIos(
+      MessagePayload payload, String noted, String doneId) async {
     final until = payload.untilMs;
     if (payload.runs.isEmpty ||
         (until != null && until <= utcNow().millisecondsSinceEpoch)) {
@@ -757,7 +787,7 @@ class Notifications {
       // Ronde 6, groep AE (AE3): with several houses, which one, as on
       // Android.
       title: await withHouseName(noted),
-      body: '${payload.title}\n${_withoutQuietLine(payload.body)}',
+      body: await _leftOver(payload, doneId),
       payload: payload.encode(),
       notificationDetails: NotificationDetails(
         iOS: DarwinNotificationDetails(
@@ -841,6 +871,25 @@ class Notifications {
             quiet: true, undo: next.undo),
       ),
     );
+  }
+
+  /// The text under "Genoteerd" after a tap for [doneId]: the message
+  /// without the runs that need nothing more ([messageWithoutDone]).
+  static Future<String> _leftOver(MessagePayload payload, String doneId) async {
+    final offered = {
+      for (final t in payload.timers ?? const <String>[])
+        t.startsWith(clockMark) ? t.substring(clockMark.length) : t,
+    };
+    Iterable<String> chosen = const [];
+    try {
+      chosen = (await Settings.load())?.applianceIds ?? const [];
+    } catch (_) {
+      // Only to see where another appliance's line begins.
+    }
+    return messageWithoutDone(payload.title, _withoutQuietLine(payload.body),
+        done: {doneId, ...offered}.difference(payload.runs.toSet()),
+        open: payload.runs,
+        ids: {doneId, ...offered, ...payload.runs, ...chosen});
   }
 
   /// Fixer 24: [body] without the line [S.laatsteVoorStil]
@@ -1324,7 +1373,8 @@ class Notifications {
       }
       await init();
       final pending = await _plugin.pendingNotificationRequests();
-      return pending.any((p) => p.id == _morningId);
+      return pending.any((p) => p.id == _morningId) &&
+          await _alarmHeld(_morningId);
     } catch (_) {
       return false;
     }
@@ -1348,11 +1398,17 @@ class Notifications {
       // The plugin keeps a one-off scheduled message in this list until it
       // is shown (Android: ScheduledNotificationReceiver removes it then).
       final pending = await _plugin.pendingNotificationRequests();
-      return pending.any((p) => p.id == id);
+      return pending.any((p) => p.id == id) && await _alarmHeld(id);
     } catch (_) {
       return false;
     }
   }
+
+  /// Whether the phone still has the alarm of message [id], which the
+  /// plugin says is waiting; unknown counts as yes. After a forced stop it
+  /// is gone and the message never comes, so nothing waits for it.
+  static Future<bool> _alarmHeld(int id) async =>
+      (await SystemChannel.heldMessages([id]))?.contains(id) ?? true;
 
   static Future<bool> _sentToday(DateTime nowLocal, List<String> keys) async {
     for (final key in keys) {
@@ -1377,12 +1433,11 @@ class Notifications {
     int minute = 0,
     DateTime? day,
     bool aboutTonight = false,
+    DateTime? lockAtUtc,
   }) async {
     await init();
     // Review 5, §4.6 (r5-c): with several houses, which one.
     title = await withHouseName(title);
-    // GROUP-F (persona 51): the last one before the app goes quiet.
-    body = await withLastBeforeQuiet(body);
     await _ensureChannels();
     final now = tz.TZDateTime.from(utcNow(), tz.local);
     var at = day == null
@@ -1398,6 +1453,8 @@ class Notifications {
       await withdrawEvening();
       return false;
     }
+    // GROUP-F (persona 51): the last one before the app goes quiet.
+    body = await withClosingLine(body, at, lockAtUtc);
     // As for the morning: keep the record of one that already went out.
     final prefs = SharedPreferencesAsync();
     final old = await prefs.getString(_eveningAtKey);
@@ -1706,6 +1763,7 @@ class Notifications {
         final now = placeNow();
         // Ronde 6, groep AC: the advice as Today keeps it.
         await PlanAnchorStore.load();
+        await loadKnownHourPrices(s);
         final today = DateTime(now.year, now.month, now.day);
         final d = planDay(s, groupByLocalDay(cache.steps), today);
         if (d.hasForecast) {
@@ -1875,6 +1933,16 @@ class Notifications {
   static Future<bool> eveningSentToday(DateTime nowLocal) async =>
       await _sentToday(nowLocal, const [_eveningAtKey, _eveningSentKey]) ||
       await AheadLog.cameToday(nowLocal, aheadEvening);
+
+  /// Group BL: whether an evening message goes, or went, out on [day] (a
+  /// local date).
+  static Future<bool> eveningOn(DateTime day) async {
+    for (final key in const [_eveningAtKey, _eveningSentKey]) {
+      final at = await _readAt(key);
+      if (at != null && dayKey(placeTime(at)) == dayKey(day)) return true;
+    }
+    return false;
+  }
 
   static const _weeklyForKey = 'weekly_for_v1';
 
@@ -2214,6 +2282,31 @@ class Notifications {
     await _plugin.cancel(id: _cheapNowId);
     // As [cancelStartNudge]: a waiting one never comes.
     await forgetFutureRecord(cheapNowAtKey);
+    // Today's, when it was set ahead (ahead.dart).
+    final now = utcNow();
+    final today = isoDay(placeTime(now));
+    final ahead = (await AheadLog.load()).any((e) =>
+        e.kind == aheadCheapNow && e.day == today && e.atUtc.isAfter(now));
+    if (!ahead) return;
+    for (final p in await _plugin.pendingNotificationRequests()) {
+      if (aheadIds.contains(p.id) &&
+          MessagePayload.decode(p.payload)?.day == today) {
+        await _plugin.cancel(id: p.id);
+      }
+    }
+    await AheadLog.drop(today);
+  }
+
+  /// "Nu goedkoop" that still waits and is about [appliance] alone goes:
+  /// that run is done. One that names more stays right for the others.
+  static Future<void> cancelCheapNowFor(String appliance) async {
+    await init();
+    final about = S.nuGoedkoopTekst(appliance, '\n').split('\n').first;
+    for (final p in await _plugin.pendingNotificationRequests()) {
+      if (p.id == _cheapNowId && (p.body ?? '').startsWith(about)) {
+        await cancelCheapNow();
+      }
+    }
   }
 
   // FLAGS agent (16 November 2026): two messages behind their own switches
@@ -2597,6 +2690,9 @@ class AheadMessage {
   /// starts ('yyyy-mm-dd|from|to', [NudgeLog.steadyStreak]); kept once
   /// the message came ([AheadLog.countCame]).
   final String? steady;
+
+  /// "Nu goedkoop" on fixed cheap hours ([atUtc]: the cheap moment).
+  final bool cheapNow;
   const AheadMessage(
       {required this.day,
       required this.title,
@@ -2605,7 +2701,8 @@ class AheadMessage {
       this.expiresUtc,
       this.atUtc,
       this.evening = false,
-      this.steady});
+      this.steady,
+      this.cheapNow = false});
 
   AheadMessage withBody(String b) => AheadMessage(
       day: day,
@@ -2615,7 +2712,8 @@ class AheadMessage {
       expiresUtc: expiresUtc,
       atUtc: atUtc,
       evening: evening,
-      steady: steady);
+      steady: steady,
+      cheapNow: cheapNow);
 }
 
 /// The morning messages for the days after the next one. iOS gives an
@@ -2707,7 +2805,8 @@ Future<List<AheadMessage>> scheduleAheadMessages(List<AheadMessage> messages,
         expiresUtc: m.expiresUtc,
         atUtc: at.toUtc(),
         evening: m.evening,
-        steady: m.steady));
+        steady: m.steady,
+        cheapNow: m.cheapNow));
   }
   return set;
 }
@@ -2748,3 +2847,30 @@ Future<String> withLastBeforeQuiet(String body) async =>
     await NudgeLog.lastBeforeQuiet(placeNow())
         ? '$body\n${S.laatsteVoorStil}'
         : body;
+
+/// Group BR: "Proefperiode: eindigt morgen om 10:12. Daarna stoppen de
+/// meldingen." for a message at [at] in the last 24 hours before
+/// [lockAtUtc], the end of the trial; null otherwise. Before, the messages
+/// simply stopped, and whoever only reads the messages took the silence
+/// for "no sun". One neutral line: no price, nothing to tap.
+String? trialEndLine(DateTime at, DateTime? lockAtUtc) {
+  if (lockAtUtc == null || !at.isBefore(lockAtUtc)) return null;
+  if (lockAtUtc.difference(at) > const Duration(hours: 24)) return null;
+  final from = placeTime(at.toUtc()), end = placeTime(lockAtUtc);
+  final time = clockAt(lockAtUtc);
+  final line = from.day == end.day
+      ? S.proefEindigtOm(time)
+      : S.proefEindigtMorgenOm(time);
+  // "10:12 a.m." brings its own full stop.
+  return S.proefDaarnaStil(
+      line.endsWith('.') ? line.substring(0, line.length - 1) : line);
+}
+
+/// [body] with its closing line: the end of the trial ([trialEndLine]), or
+/// else the last one before the messages go quiet ([withLastBeforeQuiet]);
+/// never both.
+Future<String> withClosingLine(
+    String body, DateTime at, DateTime? lockAtUtc) async {
+  final line = trialEndLine(at, lockAtUtc);
+  return line == null ? await withLastBeforeQuiet(body) : '$body\n$line';
+}

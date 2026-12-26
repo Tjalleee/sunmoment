@@ -392,7 +392,8 @@ String _plannedText(Diagnostics d) {
   final today = DateTime(now.year, now.month, now.day);
   // Before the pause: resuming brings no messages without the full version.
   if (d.unlocked == false) {
-    return (text: S.meldingenVolledig, fix: null, battery: false);
+    return (
+        text: S.meldingenVolledig, fix: NotificationFix.full, battery: false);
   }
   final quiet = s == null || !messagesOn(s) ? null : quietThrough(s, today);
   if (quiet != null) {
@@ -400,6 +401,12 @@ String _plannedText(Diagnostics d) {
         text: S.pauzeCheck(S.datumMetDag(quiet)),
         fix: NotificationFix.resume,
         battery: false);
+  }
+  // The time does not matter for the bill: no message is sent, so neither
+  // the phone nor battery saving is the reason. Before "switched off":
+  // Settings shows no switch to turn on then.
+  if (s != null && dailyMessagesSilent(s) && !cheapNowOn(s)) {
+    return (text: S.meldingenGeenTijd, fix: null, battery: false);
   }
   // C40 (update 1, u1house): "off" only when the evening message is off
   // too; an evening-only home goes on to the permission, the zone and
@@ -410,12 +417,10 @@ String _plannedText(Diagnostics d) {
       !s.morningNotification &&
       !s.eveningNotification &&
       !cheapNowOn(s)) {
-    return (text: S.checkGeplandUit, fix: null, battery: false);
-  }
-  // The time does not matter for the bill: no message is sent, so neither
-  // the phone nor battery saving is the reason.
-  if (s != null && dailyMessagesSilent(s) && !cheapNowOn(s)) {
-    return (text: S.meldingenGeenTijd, fix: null, battery: false);
+    return (
+        text: S.checkGeplandUit,
+        fix: NotificationFix.messages,
+        battery: false);
   }
   if (d.notificationsAllowed == false) {
     return (
