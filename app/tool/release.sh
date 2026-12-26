@@ -88,6 +88,11 @@ esac
 # and the tests in two time zones. The iOS build runs the same script.
 # Exactly the tested package versions (review 11).
 flutter pub get --enforce-lockfile
+# GATE_DONE=1 (only release-bundel.yml, whose job "controle" ran the whole
+# gate on this commit, in two halves): check the settings, not the tests.
+if [ "${GATE_DONE:-}" = 1 ]; then
+  export RELEASE_CHECK_SETTINGS_ONLY=1
+fi
 tool/release_check.sh
 flutter build appbundle --release \
   --build-name="$BUILD_NAME" --build-number="$BUILD_NUMBER" \
