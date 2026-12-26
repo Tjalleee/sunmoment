@@ -15,6 +15,9 @@ The app itself is on Google Play and in the App Store; https://sunmoment.earth/
 tells what it does. This repository holds its source code, so that anyone can
 read how the advice is made.
 
+The folder `newsletter/` is separate from the app: the code behind the
+newsletter sign-up on the website, which stores addresses encrypted.
+
 **Here for...**
 
 - **the calculations?** Start in `app/lib/core/`: `solar_position.dart` (where

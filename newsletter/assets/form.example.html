@@ -1,0 +1,14 @@
+<!-- Example of the sign-up form. Hide .nb-hp off screen with CSS (README.md). -->
+<form class="nb-form" method="post" action="/nieuwsbrief/aanmelden.php" data-pow="/assets/nieuwsbrief-pow.js" data-sending="One moment…" data-invalid="Enter a valid email address, for example name@example.com." data-failed="That didn&#x27;t work. Please try again in a few minutes.">
+  <input type="hidden" name="lang" value="en">
+  <div class="nb-hp" aria-hidden="true"><label for="nb-website">Leave this field empty</label><input id="nb-website" type="text" name="website" tabindex="-1" autocomplete="off"></div>
+  <label class="nb-label" for="nb-email">Your email address</label>
+  <div class="nb-row">
+    <input id="nb-email" class="nb-input" type="email" name="email" required maxlength="254" autocomplete="email" spellcheck="false" aria-describedby="nb-consent">
+    <button class="btn" type="submit">Sign up</button>
+  </div>
+  <p class="nb-error" id="nb-error" hidden></p>
+  <p class="nb-consent" id="nb-consent">First you get an email with a link to confirm your sign-up. We use your address only for this newsletter. You can unsubscribe at any time with the link in every newsletter. You can sign up if you are 16 or older. More in the <a href="/privacy/">privacy policy</a>.</p>
+  <p class="nb-status" role="status" tabindex="-1"></p>
+</form>
+<script src="/assets/nieuwsbrief.js" defer></script>
