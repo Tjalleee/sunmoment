@@ -1,6 +1,21 @@
 {
   "@@locale": "lt",
   "@@x-source": "app/lib/l10n/strings_lt.dart",
+  "stroomuitvalTitel": "Nuolatinės valandos be elektros",
+  "stroomuitvalHint": "Elektra išjungiama pagal grafiką? Įrašykite valandas.",
+  "stroomuitvalUitleg": "Elektra pas jus išjungiama pagal grafiką? Įrašykite tas valandas čia. Tada programėlė tomis valandomis nieko neplanuoja, taip pat ir ketvirtį valandos prieš jas ir po jų. Grafikas keičiasi? Pakeiskite jį čia, nes programėlė pati jo negauna.",
+  "stroomuitvalDagen": "Kuriomis dienomis?",
+  "stroomuitvalNacht": "Tęsiasi po vidurnakčio? Tada pasirinkite dieną, kurią prasideda.",
+  "stroomuitvalGeenDag": "Pasirinkite bent vieną dieną.",
+  "uitvalTimer": "{namen}: prieš paleidimą dings elektra. Tada laikmačio nustatymas gali išsitrinti. Geriau nustatykite jį po {tijd}.",
+  "uitvalZon": "Pagal jūsų grafiką saulėtomis valandomis nėra elektros ({uren}). Todėl programėlė tada nieko neplanuoja.",
+  "uitvalPastNiet": "",
+  "@uitvalPastNiet": {
+    "x-dart-only": true,
+    "x-dart-reason": "parameter isToday (bool)",
+    "x-dart": "String uitvalPastNiet(String namen, String uren, {required bool isToday}) =>\n      isToday\n          ? 'Šiandien nėra tinkamo laiko: $namen. Programėlė nieko neplanuoja jūsų valandomis be elektros ($uren).'\n          : 'Rytoj nėra tinkamo laiko: $namen. Programėlė nieko neplanuoja jūsų valandomis be elektros ($uren).';"
+  },
+  "uitvalUren": "Pagal jūsų grafiką nėra elektros: {uren}.",
   "zonAlleenStil": "Saulės yra tik tomis valandomis, kai programėlė nieko neplanuoja ({van}–{tot}).",
   "besteKansGeenBeter": "",
   "@besteKansGeenBeter": {
@@ -990,6 +1005,7 @@
   "allesWissenHuizen": "Taip pat bus ištrinti kiti jūsų namai: {namen}.",
   "allesWissenHuishouden": "Šis telefonas taip pat atsijungs nuo jūsų namiškių. Kiti namiškiai pasilieka savo duomenis.",
   "laatsteVoorStil": "Norite ir toliau gauti pranešimus? Palieskite čia arba atidarykite programėlę. Kitaip pranešimai sustos savaime.",
+  "laatsteVoorStilLente": "Po to gausite ne daugiau kaip vieną pranešimą, kai pavasarį sugrįš saulė.",
   "liveTweeBatterijen": "",
   "@liveTweeBatterijen": {
     "x-dart-only": true,
@@ -2978,6 +2994,7 @@
     "x-dart": "String netbedrijfAndereZone({required bool oost}) => oost\n      ? 'Jūsų tinklo operatorius yra Rytų Danijoje (DK2), jūsų vietovė – Vakarų Danijoje (DK1). Programėlė naudoja jūsų tinklo operatoriaus kainas.'\n      : 'Jūsų tinklo operatorius yra Vakarų Danijoje (DK1), jūsų vietovė – Rytų Danijoje (DK2). Programėlė naudoja jūsų tinklo operatoriaus kainas.';"
   },
   "teWeinigZonKort": "Jūsų moduliai pagamins per mažai elektros jūsų prietaisams.",
+  "huisOnder16": "Jums dar nėra 16 metų? Tada pirmiausia paklauskite vieno iš tėvų.",
   "huisQrUitleg": "",
   "@huisQrUitleg": {
     "x-dart-only": true,
@@ -3592,6 +3609,27 @@
     "x-dart": "String leerFactor(int pct, int dagen, {required bool lager}) =>\n      'Programėlė dabar tikisi ${percent(pct)} ${lager ? 'mažiau' : 'daugiau'}. '\n      'To išmoko iš jūsų įvestų duomenų ($dagen ${_plural(dagen, one: 'diena', few: 'dienos', other: 'dienų')}).';"
   },
   "leerFactorGoed": "Prognozė atitinka tai, ką įvedėte ({dagen} {dagen, plural, one{diena} few{dienos} other{dienų}}).",
+  "ilTitel": "Mokytis iš jūsų inverterio",
+  "ilUitleg": "Vakare programėlė nuskaito, kiek elektros jūsų moduliai tą dieną pagamino. Taip prognozė vis geriau atitinka jūsų stogą. Įrenginys turi matuoti visus jūsų modulius.",
+  "ilWacht": "Dar neišmatuota nė viena visa diena. Atidarykite programėlę du vakarus iš eilės, po saulėlydžio ir namuose.",
+  "ilControle": "Išmatuota dienų: {n} iš 5. Po to programėlė iš jų mokosi.",
+  "ilAnders": "Matavimas labai skiriasi nuo to, ko tikisi programėlė. Todėl programėlė iš jo nesimoko. Ar įrenginys matuoja visus jūsų modulius? Ar jūsų duomenys skiltyje „{paneel}“ teisingi?",
+  "ilLeert": "Programėlė mokosi iš jūsų modulių. Išmatuota dienų: {n}.",
+  "ilWeg": "Išmatuotos dienos pašalintos. Tai, ką įvedėte patys, lieka.",
+  "ilFactor": "",
+  "@ilFactor": {
+    "x-dart-only": true,
+    "x-dart-reason": "parameter lager (bool)",
+    "x-dart": "String ilFactor(int pct, {required bool lager}) =>\n      'Programėlė dabar tikisi ${percent(pct)} ${lager ? 'mažiau' : 'daugiau'}. To išmoko iš jūsų išmatuotos gamybos.';"
+  },
+  "ilFactorGoed": "Prognozė atitinka jūsų išmatuotą gamybą.",
+  "ilMarge": "",
+  "@ilMarge": {
+    "x-dart-only": true,
+    "x-dart-reason": "call to percent",
+    "x-dart": "String ilMarge(int pct) =>\n      '4 dienas iš 5 jūsų moduliai pagamino ne daugiau kaip ${percent(pct)} daugiau ar mažiau, nei tikėtasi.';"
+  },
+  "ilWaakhond": "Ar „{titel}“ įjungta? Tada skaičiuojama ir tai, ką išmatuoja pati programėlė. Pirmenybė teikiama tam, ką įvedate patys.",
   "pakDag": "",
   "@pakDag": {
     "x-dart-only": true,
@@ -4208,6 +4246,10 @@
   "accuLaadPas": "Šiandien leiskite baterijai krautis tik nuo maždaug {tijd}. Tada jai dar liks vietos, kai turėsite daugiau saulės elektros, nei galite atiduoti į tinklą. Ne kiekviena baterijos programėlė leidžia nustatyti pradžios laiką.",
   "accuLaadPasMorgen": "Rytoj leiskite baterijai krautis tik nuo maždaug {tijd}. Tada jai dar liks vietos, kai turėsite daugiau saulės elektros, nei galite atiduoti į tinklą. Ne kiekviena baterijos programėlė leidžia nustatyti pradžios laiką.",
   "accuLaadPasWinst": "Jei saulė bus tokia, kaip tikimasi, taip išsaugosite apie {kwh} kWh saulės energijos, kuri kitaip būtų prarasta virš jūsų {watt} W tiekimo į tinklą ribos.",
+  "verhuisKoppelVraag": "Ar prijungti įrenginiai keliauja kartu?",
+  "verhuisKoppelUitleg": "Prijungta: {namen}.\n\nJei juos pasiimate, palikite ryšius. Jie lieka senoje vietoje? Tada programėlė nustoja skaityti ir ištrina jų raktus bei slaptažodžius iš šio telefono. Pasiimate tik dalį? Dabar palikite visus, o likusius atjunkite skiltyje „{plek}“.",
+  "verhuisKoppelHoud": "Palikti ryšius",
+  "verhuisKoppelWeg": "Ištrinti ryšius",
   "huisCameraUit": "SunMoment dar negali naudoti kameros. Leiskite naudoti kamerą telefono nustatymuose. Arba įklijuokite ar įveskite kodą.",
   "allInNetzentgelt": "",
   "@allInNetzentgelt": {
@@ -4292,12 +4334,6 @@
   "regelStekkerVlaanderen": "Jei rinkinys mažesnis nei {watts} W ir turite skaitmeninį skaitiklį, pranešti nereikia. Nuo {watts} W arba su senu skaitikliu praneškite apie jį tinklo operatoriui.",
   "nlDalNietAltijdGoedkoper": "Taip pat patikrinkite, ar pigios valandos tikrai pigesnės. Daugelis tiekėjų ima tą pačią kainą.",
   "regelPiekReferentie": "Tinklo mokestis virš jūsų bazinės galios",
-  "regelUiterlijkVanaf": "",
-  "@regelUiterlijkVanaf": {
-    "x-dart-only": true,
-    "x-dart-reason": "call to datumEind",
-    "x-dart": "String regelUiterlijkVanaf(String datum) =>\n      \"Galioja vėliausiai nuo ${datumEind(datum)} Kai kuriose tinklo zonose anksčiau.\";"
-  },
   "netbedrijfVerhuisd": "Jūs persikraustėte. Dabar jūsų tinklo operatorius gali būti kitas.",
   "autoFaseUitleg": "",
   "@autoFaseUitleg": {
@@ -4580,7 +4616,7 @@
   "koppelGevorderdenUitleg": "Šie įrenginiai nuskaitomi per Modbus ar kitą sąsają be slaptažodžio. Ją įjungiate jūs arba jūsų montuotojas. Pirmiausia perskaitykite įspėjimą.",
   "koppelOpenWaarschuwing": "Perskaitykite tai prieš įjungdami šią sąsają. Ji neturi slaptažodžio. Kol ji įjungta, bet kuris jūsų namų tinklo įrenginys, taip pat svečio ar užkrėstas įrenginys, gali nuskaityti jūsų įrenginį, o kartais ir jį valdyti. Neatidarykite maršrutizatoriuje jokio prievado į šį įrenginį. Kai nebenaudosite ryšio, vėl išjunkite sąsają: atjungimas SunMoment programėlėje to nepadaro. Abejojate? Palikite ją išjungtą; programėlė veikia ir be ryšio.",
   "koppelOpenUit": "Kai nebenaudosite sąsajos, vėl ją išjunkite savo įrenginyje.",
-  "koppelNieuwLabel": "Nauja – su šiuo prekės ženklu dar mažai išbandyta",
+  "koppelNieuwLabel": "Prijungimas yra naujas ir dar mažai išbandytas. Bandymas iškart parodo, ar jis veikia pas jus.",
   "koppelNieuwUitleg": "Šis ryšys sukurtas pagal gamintojo dokumentaciją, bet dar nepatvirtintas tikro įrenginio bandymo ataskaita; toliau esantis bandymas iškart parodys, ar jis veikia pas jus.",
   "koppelGarantieAlgemeen": "Programėlė tik nuskaito matavimus ir nesiunčia jūsų įrenginiui jokių nustatymų. Už garantiją atsako gamintojas; jei abejojate, pažiūrėkite savo garantijos sąlygas.",
   "koppelGarantieMaker": "Programėlė tik nuskaito; jei abejojate, pažiūrėkite savo garantijos sąlygas.",

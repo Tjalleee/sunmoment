@@ -1,6 +1,55 @@
 {
   "@@locale": "nl",
   "@@x-source": "app/lib/l10n/strings_nl.dart",
+  "stroomuitvalTitel": "Vaste uren zonder stroom",
+  "@stroomuitvalTitel": {
+    "description": "The hours without power on a schedule (load shedding), under \"Thuis en weg\": the row and its own screen. [stroomuitvalHint]: under the row while no hours are filled in."
+  },
+  "stroomuitvalHint": "Valt de stroom bij jou volgens een rooster uit? Vul de uren in.",
+  "stroomuitvalUitleg": "Valt de stroom bij jou volgens een rooster uit? Vul die uren hier in. De app plant dan niets in die uren, en ook niet in het kwartier ervoor en erna. Verandert het rooster? Pas het hier aan, want de app haalt het niet zelf op.",
+  "stroomuitvalDagen": "Op welke dagen?",
+  "@stroomuitvalDagen": {
+    "description": "Above the seven weekdays of one slot, and under them for a slot past midnight ([stroomuitvalNacht]) or without a day ([stroomuitvalGeenDag])."
+  },
+  "stroomuitvalNacht": "Loopt het door na middernacht? Kies dan de dag waarop het begint.",
+  "stroomuitvalGeenDag": "Kies minstens één dag.",
+  "uitvalTimer": "{namen}: vóór de start valt de stroom uit. De timer kan dan gewist zijn. Stel hem liever pas na {tijd} in.",
+  "@uitvalTimer": {
+    "description": "The power goes off between now and the start: a timer may lose its setting. [namen]: the appliances; [tijd]: the end of the last slot before the start.",
+    "placeholders": {
+      "namen": {
+        "type": "String"
+      },
+      "tijd": {
+        "type": "String"
+      }
+    }
+  },
+  "uitvalZon": "In de zonnige uren valt de stroom volgens je rooster uit ({uren}). Daarom plant de app dan niets.",
+  "@uitvalZon": {
+    "description": "The whole sunny part of the day lies in the hours without power ([uren]: \"09:00–17:00\").",
+    "placeholders": {
+      "uren": {
+        "type": "String"
+      }
+    }
+  },
+  "uitvalPastNiet": "",
+  "@uitvalPastNiet": {
+    "description": "Appliances the hours without power leave no moment for.",
+    "x-dart-only": true,
+    "x-dart-reason": "parameter isToday (bool)",
+    "x-dart": "String uitvalPastNiet(String namen, String uren, {required bool isToday}) =>\n      isToday\n          ? 'Vandaag geen moment voor: $namen. De app plant niets in je uren zonder stroom ($uren).'\n          : 'Morgen geen moment voor: $namen. De app plant niets in je uren zonder stroom ($uren).';"
+  },
+  "uitvalUren": "Volgens je rooster geen stroom: {uren}.",
+  "@uitvalUren": {
+    "description": "Under the car's and boiler's lines: the day's hours without power.",
+    "placeholders": {
+      "uren": {
+        "type": "String"
+      }
+    }
+  },
   "zonAlleenStil": "Er is alleen zon in de uren waarin de app niets plant ({van}–{tot}).",
   "@zonAlleenStil": {
     "description": "Group A (24 Dec 2026): after [pastNietInZon] when the day's sun lies wholly in the quiet hours (\"Niet plannen als je slaapt\", someone asleep by day): why nothing has a sunny moment. [van] and [tot] are the quiet hours.",
@@ -2309,6 +2358,10 @@
   "laatsteVoorStil": "Wil je meldingen blijven krijgen? Tik hierop of open de app. Anders stoppen de meldingen vanzelf.",
   "@laatsteVoorStil": {
     "description": "Persona 51: the line under the last message before the app goes quiet by itself (kAutoQuietAfter messages without a tap)."
+  },
+  "laatsteVoorStilLente": "Daarna krijg je hooguit nog één melding, als de zon in het voorjaar terug is.",
+  "@laatsteVoorStilLente": {
+    "description": "After [laatsteVoorStil], for a home that can still get \"De zon is terug\" in spring during the silence."
   },
   "liveTweeBatterijen": "",
   "@liveTweeBatterijen": {
@@ -7407,6 +7460,10 @@
   "@teWeinigZonKort": {
     "description": "The widget's line on a day the panels give too little ([DayPlan.tooLittleSun]): the first sentence of [teWeinigZon], without the day (two short lines; the widget shows it the evening before and on the day)."
   },
+  "huisOnder16": "Ben je jonger dan 16? Vraag het dan eerst aan een ouder.",
+  "@huisOnder16": {
+    "description": "Housemates, above the buttons to link ([kAgeSignal]): someone under 16 asks a parent first."
+  },
   "huisQrUitleg": "",
   "@huisQrUitleg": {
     "description": "Housemates: under the pairing code's QR code.",
@@ -8824,6 +8881,60 @@
     "placeholders": {
       "dagen": {
         "type": "int"
+      }
+    }
+  },
+  "ilTitel": "Leren van je omvormer",
+  "ilUitleg": "'s Avonds leest de app af hoeveel stroom je panelen die dag maakten. Zo past de voorspelling steeds beter bij je dak. Het apparaat moet al je panelen meten.",
+  "ilWacht": "Nog geen hele dag gemeten. Open de app twee avonden achter elkaar, na zonsondergang en thuis.",
+  "ilControle": "Gemeten dagen: {n} van 5. Daarna leert de app ervan.",
+  "@ilControle": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "ilAnders": "De meting wijkt ver af van wat de app verwacht. Daarom leert de app er niet van. Meet het apparaat al je panelen? Kloppen je gegevens bij „{paneel}”?",
+  "@ilAnders": {
+    "placeholders": {
+      "paneel": {
+        "type": "String"
+      }
+    }
+  },
+  "ilLeert": "De app leert van je panelen. Gemeten dagen: {n}.",
+  "@ilLeert": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "ilWeg": "De gemeten dagen zijn weg. Wat je zelf invulde, blijft staan.",
+  "ilFactor": "",
+  "@ilFactor": {
+    "x-dart-only": true,
+    "x-dart-reason": "parameter lager (bool)",
+    "x-dart": "String ilFactor(int pct, {required bool lager}) =>\n      'De app verwacht nu ${percent(pct)} ${lager ? 'minder' : 'meer'}. Dat leerde hij van je gemeten opbrengst.';"
+  },
+  "ilFactorGoed": "De voorspelling klopt goed met je gemeten opbrengst.",
+  "ilMarge": "",
+  "@ilMarge": {
+    "placeholders": {
+      "pct": {
+        "type": "int"
+      }
+    },
+    "x-dart-only": true,
+    "x-dart-reason": "call to percent",
+    "x-dart": "String ilMarge(int pct) =>\n      'Op 4 van de 5 dagen leverden je panelen hooguit ${percent(pct)} meer of minder dan verwacht.';"
+  },
+  "ilWaakhond": "Staat „{titel}” aan? Dan telt ook mee wat de app zelf meet. Wat je zelf invult, gaat voor.",
+  "@ilWaakhond": {
+    "placeholders": {
+      "titel": {
+        "type": "String"
       }
     }
   },
@@ -10496,6 +10607,23 @@
       }
     }
   },
+  "verhuisKoppelVraag": "Gaan je gekoppelde apparaten mee?",
+  "@verhuisKoppelVraag": {
+    "description": "A move with linked devices: whether they come along; [namen]: what is linked, [plek]: the screen where one device is unlinked."
+  },
+  "verhuisKoppelUitleg": "Gekoppeld: {namen}.\n\nNeem je ze mee, houd dan de koppelingen. Blijven ze achter? Dan stopt de app met lezen en wist hun sleutels en wachtwoorden van deze telefoon. Gaat maar een deel mee? Houd ze nu, en ontkoppel de rest bij „{plek}”.",
+  "@verhuisKoppelUitleg": {
+    "placeholders": {
+      "namen": {
+        "type": "String"
+      },
+      "plek": {
+        "type": "String"
+      }
+    }
+  },
+  "verhuisKoppelHoud": "Koppelingen houden",
+  "verhuisKoppelWeg": "Koppelingen wissen",
   "huisCameraUit": "SunMoment mag de camera nog niet gebruiken. Zet de camera aan bij de instellingen van je telefoon. Of plak of typ de code.",
   "allInNetzentgelt": "",
   "@allInNetzentgelt": {
@@ -10755,15 +10883,6 @@
     "description": "Under the Dutch dubbeltarief proposal: off-peak is often not cheaper."
   },
   "regelPiekReferentie": "Nettarief boven je referentievermogen",
-  "regelUiterlijkVanaf": "Geldt uiterlijk vanaf {datum}. In sommige netgebieden eerder.",
-  "@regelUiterlijkVanaf": {
-    "description": "Fixer 63: [regelVanaf] for a rule that starts on [datum] at the latest and earlier in some grid areas (capacity-at).",
-    "placeholders": {
-      "datum": {
-        "type": "String"
-      }
-    }
-  },
   "netbedrijfVerhuisd": "Je bent verhuisd. Je netbeheerder kan nu een andere zijn.",
   "autoFaseUitleg": "",
   "@autoFaseUitleg": {
@@ -11744,13 +11863,13 @@
   "@koppelOpenUit": {
     "description": "K9: after unlinking such an interface."
   },
-  "koppelNieuwLabel": "Nieuw – nog weinig getest met dit merk",
+  "koppelNieuwLabel": "Koppelen is nieuw en nog weinig getest. De test laat meteen zien of het bij jou werkt.",
   "@koppelNieuwLabel": {
-    "description": "K9 (owner): under a brand without a passed test report; never \"bèta\"."
+    "description": "K9: said once above the brand list while a brand in it has no passed test report; never \"bèta\"."
   },
   "koppelNieuwUitleg": "Deze koppeling is gemaakt volgens de documentatie van de maker, maar nog niet bevestigd met een testverslag van een echt apparaat; de test hieronder laat meteen zien of het bij jou werkt.",
   "@koppelNieuwUitleg": {
-    "description": "K9: what that label means, one sentence under the chosen brand."
+    "description": "K9: the same for the chosen brand, one sentence at its test."
   },
   "koppelGarantieAlgemeen": "De app leest alleen meetwaarden en stuurt geen instellingen naar je apparaat. Over de garantie gaat de fabrikant; kijk bij twijfel in je garantievoorwaarden.",
   "@koppelGarantieAlgemeen": {

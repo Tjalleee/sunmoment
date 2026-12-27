@@ -36,7 +36,6 @@ void main() {
       DateTime(2027, 1, 1),
       DateTime(2027, 7, 1),
       DateTime(2028, 1, 1),
-      // Cluster kappa (29 November 2026): Austria's advice from 1 July 2028.
       DateTime(2028, 7, 1),
     ];
     const ccs = [

@@ -1553,6 +1553,9 @@ class StringsTr extends Strings {
   @override
   String get laatsteVoorStil =>
       "Bildirim almaya devam etmek ister misiniz? Buna dokunun veya uygulamayı açın. Aksi halde bildirimler kendiliğinden durur.";
+  @override
+  String get laatsteVoorStilLente =>
+      "Ondan sonra, ilkbaharda güneş geri döndüğünde en fazla bir bildirim daha gelir.";
   // BACKLOG-DEVICES agent (16 November 2026): behind switches that are off in 1.0.
   @override
   String liveTweeBatterijen(int a, int b) =>
@@ -5206,6 +5209,9 @@ class StringsTr extends Strings {
   String get teWeinigZonKort =>
       'Panelleriniz cihazlarınız için çok az elektrik üretiyor.';
   @override
+  String get huisOnder16 =>
+      '16 yaşından küçük müsünüz? Önce anne veya babanıza sorun.';
+  @override
   String get huisQrUitleg =>
       'Yan yana mısınız? Bu kodu diğer telefonla tarayın: $huisHebCode, sonra $huisScan.';
   @override
@@ -6059,6 +6065,41 @@ class StringsTr extends Strings {
   @override
   String leerFactor(int pct, int dagen, {required bool lager}) =>
       'Uygulama artık ${percent(pct)} ${lager ? 'daha az' : 'daha fazla'} bekliyor. Bunu girdiğiniz $dagen günden öğrendi.';
+  // begin il
+  @override
+  String get ilTitel =>
+      'İnvertörünüzden öğrenme';
+  @override
+  String get ilUitleg =>
+      'Uygulama akşamları panellerinizin o gün ne kadar elektrik ürettiğini okur. Böylece tahmin çatınıza giderek daha iyi uyar. Cihaz bütün panellerinizi ölçmelidir.';
+  @override
+  String get ilWacht =>
+      'Henüz tam bir gün ölçülmedi. Uygulamayı iki akşam üst üste, gün batımından sonra ve evdeyken açın.';
+  @override
+  String ilControle(int n) =>
+      'Ölçülen gün: $n/5. Ardından uygulama bunlardan öğrenir.';
+  @override
+  String ilAnders(String paneel) =>
+      'Ölçüm, uygulamanın beklediğinden çok uzak. Bu yüzden uygulama ondan öğrenmiyor. Cihaz bütün panellerinizi ölçüyor mu? “$paneel” altındaki bilgileriniz doğru mu?';
+  @override
+  String ilLeert(int n) =>
+      'Uygulama panellerinizden öğreniyor. Ölçülen gün: $n.';
+  @override
+  String get ilWeg =>
+      'Ölçülen günler silindi. Kendi girdikleriniz kalır.';
+  @override
+  String ilFactor(int pct, {required bool lager}) =>
+      'Uygulama artık ${percent(pct)} ${lager ? 'daha az' : 'daha fazla'} bekliyor. Bunu ölçülen üretiminizden öğrendi.';
+  @override
+  String get ilFactorGoed =>
+      'Tahmin, ölçülen üretiminizle uyuşuyor.';
+  @override
+  String ilMarge(int pct) =>
+      'Her 5 günün 4’ünde panelleriniz beklenenden en fazla ${percent(pct)} daha fazla ya da daha az üretti.';
+  @override
+  String ilWaakhond(String titel) =>
+      '“$titel” açık mı? O zaman uygulamanın kendi ölçtüğü de sayılır. Kendi girdikleriniz önceliklidir.';
+  // end il
   @override
   String leerFactorGoed(int dagen) =>
       'Tahmin, girdiklerinizle uyuşuyor ($dagen gün).';
@@ -8167,6 +8208,16 @@ class StringsTr extends Strings {
   String zelfdePanelenUitleg({required bool batterij}) =>
       "Aynı paneller mi? O zaman uygulama gölgeyi ve panelleriniz hakkında öğrendiklerini siler. Panelleriniz${batterij ? ' ve bataryanız' : ''} kalır.";
   @override
+  String get verhuisKoppelVraag =>
+      "Bağlı cihazlarınız sizinle geliyor mu?";
+  @override
+  String verhuisKoppelUitleg(String namen, String plek) =>
+      "Bağlı: $namen.\n\nYanınızda götürüyorsanız bağlantıları koruyun. Geride mi kalıyorlar? O zaman uygulama onları okumayı bırakır, anahtarlarını ve şifrelerini bu telefondan siler. Yalnızca bir kısmı mı geliyor? Şimdilik koruyun, kalanların bağlantısını “$plek” bölümünde kesin.";
+  @override
+  String get verhuisKoppelHoud => "Bağlantıları koru";
+  @override
+  String get verhuisKoppelWeg => "Bağlantıları sil";
+  @override
   String verhuisOokGewist(String namen) => 'Ayrıca silinir: $namen.';
   @override
   String verhuisDakOokGewist(String ja, String namen) =>
@@ -8230,10 +8281,6 @@ class StringsTr extends Strings {
   @override
   String get regelPiekReferentie =>
       "Referans gücünüzün üstündeki şebeke ücreti";
-  // Fixer 63: a rule whose start differs per grid area (capacity-at).
-  @override
-  String regelUiterlijkVanaf(String datum) =>
-      "Geçerlilik başlangıcı: en geç $datum. Bazı şebeke bölgelerinde daha erken.";
 
   // fixer 66 (review 169): why the grid company list opens by itself
   // after a move in Denmark.
@@ -8892,7 +8939,7 @@ class StringsTr extends Strings {
       "Artık kullanmadığınızda cihazınızdaki arayüzü tekrar kapatın.";
   @override
   String get koppelNieuwLabel =>
-      "Yeni – bu markayla henüz az test edildi";
+      "Cihaz bağlama yeni ve henüz az test edildi. Test, sizde çalışıp çalışmadığını hemen gösterir.";
   @override
   String get koppelNieuwUitleg =>
       "Bu bağlantı üreticinin belgelerine göre yapıldı, ancak henüz gerçek bir cihazdan gelen bir test raporuyla doğrulanmadı; aşağıdaki test sizde çalışıp çalışmadığını hemen gösterir.";
@@ -9063,4 +9110,37 @@ class StringsTr extends Strings {
   @override
   String bespaardBekend(String bedrag) =>
       "Fiyatı bilinen çalıştırmalarda tasarruf: $bedrag.";
+  // The hours without power on a schedule.
+  @override
+  String get stroomuitvalTitel =>
+      'Elektriğin kesildiği sabit saatler';
+  @override
+  String get stroomuitvalHint =>
+      'Elektrik bir programa göre mi kesiliyor? Saatleri girin.';
+  @override
+  String get stroomuitvalUitleg =>
+      'Sizde elektrik bir programa göre mi kesiliyor? O saatleri buraya girin. Uygulama o saatlerde ve önceki ile sonraki on beş dakikada hiçbir şey planlamaz. Program değişirse buradan değiştirin, çünkü uygulama onu kendisi almaz.';
+  @override
+  String get stroomuitvalDagen =>
+      'Hangi günler?';
+  @override
+  String get stroomuitvalNacht =>
+      'Gece yarısından sonra da sürüyor mu? O zaman başladığı günü seçin.';
+  @override
+  String get stroomuitvalGeenDag =>
+      'En az bir gün seçin.';
+  @override
+  String uitvalTimer(String namen, String tijd) =>
+      '$namen: başlamadan önce elektrik kesiliyor. Zamanlayıcının ayarı silinebilir. Saat $tijd sonrasında ayarlamanız daha iyi olur.';
+  @override
+  String uitvalZon(String uren) =>
+      'Programınıza göre güneşli saatlerde elektrik yok ($uren). Bu yüzden uygulama o saatlerde hiçbir şey planlamaz.';
+  @override
+  String uitvalPastNiet(String namen, String uren, {required bool isToday}) =>
+      isToday
+          ? 'Bugün uygun zaman yok: $namen. Uygulama elektriğinizin olmadığı saatlerde hiçbir şey planlamaz ($uren).'
+          : 'Yarın uygun zaman yok: $namen. Uygulama elektriğinizin olmadığı saatlerde hiçbir şey planlamaz ($uren).';
+  @override
+  String uitvalUren(String uren) =>
+      'Programınıza göre elektrik yok: $uren.';
 }

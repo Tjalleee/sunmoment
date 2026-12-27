@@ -1005,6 +1005,8 @@ const Map<String, String> phoneMoveLeftOut = {
   // (b) Learned from the use of this phone.
   'opened_at_v1': '(b) when the app was last opened here',
   'auto_quiet_v1': '(b) messages stopped by themselves here',
+  'quiet_spring_v1': '(b) the one spring message while messages are '
+      'stopped here',
   'steady_sun_v1': '(b) learned streak on this phone',
   'steady_quiet_days_v1': '(b) learned streak on this phone',
   'timers_answered_day_v1': '(b) one ask card a day',

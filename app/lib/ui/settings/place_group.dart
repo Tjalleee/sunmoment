@@ -9,6 +9,7 @@ import 'package:flutter/material.dart';
 
 import '../../background/notifications.dart';
 import '../../core/dk_grid.dart' show GridCompany, GridTariff;
+import '../../core/outage_windows.dart' show OutageSlot;
 import '../../core/place_clock.dart';
 import '../../core/price_advice.dart' show AllInFormula;
 import '../../core/tariff.dart' show Contract, HourBlock;
@@ -20,8 +21,13 @@ import '../../data/savings.dart' show OwnTariff, PriceChange;
 import '../../data/price_notices.dart' show reopenHourlyNoPrices;
 import '../../data/settings.dart';
 import '../../data/yield_log.dart' show YieldLog;
+import '../../devices/cloud_http.dart' show deviceProtocolCloud;
+import '../../devices/device_config.dart' show DeviceConfig;
+import '../../devices/moved_links.dart';
+import '../../devices/smart_plug.dart' show SmartPlugs, smartPlugAvailable;
 import '../../l10n/strings.dart';
 import '../adaptive.dart';
+import '../devices_screen.dart' show deviceMakerName;
 import '../grid_company_screen.dart';
 import '../place_picker.dart';
 import '../whole_words.dart';
@@ -103,8 +109,10 @@ void samePanelsNewPlace(Settings s) {
   if (s.de60LimitW == null || s.exportLimitW != s.de60LimitW) {
     s.exportLimitW = null;
   }
-  // A-14 (cluster gamma): so does the fuse or agreed power.
+  // A-14 (cluster gamma): so does the fuse or agreed power, and the
+  // schedule of hours without power.
   s.powerLimitKw = null;
+  s.outages = const [];
   _forgetYieldFactor(s);
 }
 
@@ -124,7 +132,11 @@ typedef LearnedYieldBefore = ({
   double? k,
   String? forFp,
   Map<String, double> expected,
-  Map<String, double> shown
+  Map<String, double> shown,
+  Map<String, double> measured,
+  String? measuredSince,
+  String? measuredFor,
+  Map<String, Map<String, List<double>>> counters
 });
 
 /// Fixer 11 (review r33): the log's yardstick and expectations go, so
@@ -132,6 +144,7 @@ typedef LearnedYieldBefore = ({
 /// morning run to set a new yardstick). The entered yields stay. What the
 /// app said it expected goes too: next to a yield it speaks of "your
 /// panels", and today's figure was made for the old roof.
+/// Days a linked device measured were not typed: they go with the place.
 /// Returns what was there.
 @visibleForTesting
 LearnedYieldBefore forgetLearnedYield(YieldLog log) {
@@ -139,13 +152,18 @@ LearnedYieldBefore forgetLearnedYield(YieldLog log) {
     k: log.baselineK,
     forFp: log.baselineFor,
     expected: {...log.expected},
-    shown: {...log.shown}
+    shown: {...log.shown},
+    measured: {...log.measured},
+    measuredSince: log.measuredSince,
+    measuredFor: log.measuredFor,
+    counters: {...log.counters}
   );
   log
     ..baselineK = null
     ..baselineFor = null
     ..expected.clear()
-    ..shown.clear();
+    ..shown.clear()
+    ..forgetMeasured();
   return before;
 }
 
@@ -158,6 +176,13 @@ void restoreLearnedYield(YieldLog log, LearnedYieldBefore before) {
     ..baselineFor = before.forFp
     ..expected.addAll(before.expected)
     ..shown.addAll(before.shown);
+  if (log.measured.isEmpty && log.counters.isEmpty) {
+    log
+      ..measured.addAll(before.measured)
+      ..measuredSince = before.measuredSince
+      ..measuredFor = before.measuredFor
+      ..counters.addAll(before.counters);
+  }
 }
 
 /// "Ja, ander dak": the roof starts over. The correction back to 1, the
@@ -177,8 +202,10 @@ void startRoofOver(Settings s) {
     ..legacyNetting = false
     ..exportedKwhLastYear = null
     ..yourSystem = null;
-  // impl3-3: the fuse or agreed power belongs to the old address too.
+  // impl3-3: the fuse or agreed power belongs to the old address too,
+  // and so does the schedule of hours without power.
   s.powerLimitKw = null;
+  s.outages = const [];
   _forgetYieldFactor(s);
 }
 
@@ -292,6 +319,8 @@ class PlaceGroup extends SettingsGroup {
       return;
     }
     if (!mounted) return;
+    final links = await _askLinksGo();
+    if (!mounted) return;
     // Review 6, §1.9 (R6-D2): one wrong tap in the list wiped the
     // prices for good. What the change takes away is kept for
     // "Ongedaan maken".
@@ -358,7 +387,10 @@ class PlaceGroup extends SettingsGroup {
         // Without panels: the old address's fuse or agreed power
         // goes too ("Ongedaan maken" keeps it).
         s.powerLimitKw = null;
+        s.outages = const [];
       }
+      links?.remove(s);
+      undo.links = links;
     });
     unawaited(save());
     unawaited(reopenHourlyNoPrices());
@@ -370,8 +402,7 @@ class PlaceGroup extends SettingsGroup {
     // country: the town is the country's default one, and the
     // user picks their own next (that pick opens the panels).
     // No line about panels a home without them does not have.
-    final turnedLine =
-        turned && s.hasPanels ? S.panelenNaar(s.lat < 0) : null;
+    final turnedLine = _barExtra(turned, links);
     if (wiped) {
       _offerUndo(undo, extra: turnedLine);
     } else {
@@ -421,6 +452,8 @@ class PlaceGroup extends SettingsGroup {
       return;
     }
     if (!mounted) return;
+    final links = asked ? null : await _askLinksGo();
+    if (!mounted) return;
     // update 4 (a50 #33): another state or region in the same country
     // (Wallonia to Flanders, Florida to California): the worth of the
     // past years stays, and the old place's answers go, as on a change of
@@ -442,6 +475,11 @@ class PlaceGroup extends SettingsGroup {
         // A move without panels: the fuse or agreed power belongs to the
         // old address, as with panels ("Ongedaan maken" keeps it).
         s.powerLimitKw = null;
+        s.outages = const [];
+      }
+      if (links != null) {
+        links.remove(s);
+        undo.links = links;
       }
     });
     unawaited(save());
@@ -452,8 +490,63 @@ class PlaceGroup extends SettingsGroup {
       SettingsAccordion.maybeOf(context)?.value = const ValueKey('groep2');
     }
     settingsChanged(host, p?.name ?? s.placeName, () => undo.restore(this),
-        extra: turned && s.hasPanels ? S.panelenNaar(s.lat < 0) : null);
+        extra: _barExtra(turned, links));
     await _askGridCompanyAgain(undo);
+  }
+
+  /// What the undo bar says besides: the panels turned, and a cloud key
+  /// that was wiped here still works in the user's account.
+  String? _barExtra(bool turned, MovedLinks? gone) {
+    final said = [
+      if (turned && s.hasPanels) S.panelenNaar(s.lat < 0),
+      for (final m in {
+        for (final d in gone?.devices ?? const <DeviceConfig>[])
+          if (deviceProtocolCloud(d.protocol)) deviceMakerName(d)
+      })
+        S.koppelCloudSleutelIntrekken(m),
+    ];
+    return said.isEmpty ? null : said.join(S.zinTussen);
+  }
+
+  /// Linked devices (a meter, an inverter, a battery, a charger, machines):
+  /// do they come along? The links to remove, or null to keep them all:
+  /// nothing linked (then nothing is asked), "keep", or closed without an
+  /// answer.
+  Future<MovedLinks?> _askLinksGo() async {
+    if (smartPlugAvailable) await SmartPlugs.load();
+    if (!mounted) return null;
+    final links = MovedLinks.of(s);
+    if (links == null) return null;
+    final names = {
+      for (final d in links.devices) d.label,
+      if (!links.homeConnect.isEmpty) S.onlineHomeConnect,
+      if (links.plugs.isNotEmpty) S.stekkerTitel,
+    };
+    final remove = await showDialog<bool>(
+      // ignore: use_build_context_synchronously
+      context: context,
+      // ignore: use_build_context_synchronously
+      animationStyle: stillDialogStyle(context),
+      builder: (c) => AlertDialog.adaptive(
+        scrollable: true,
+        title: WholeWords(child: Text(S.verhuisKoppelVraag)),
+        content: Text(
+            S.verhuisKoppelUitleg(S.joinNames(names), S.koppelTitel),
+            key: const ValueKey('verhuis_koppel_uitleg')),
+        actions: [
+          dialogAction(c,
+              key: const ValueKey('verhuis_koppel_weg'),
+              label: S.verhuisKoppelWeg,
+              onPressed: () => Navigator.pop(c, true)),
+          dialogAction(c,
+              key: const ValueKey('verhuis_koppel_houd'),
+              label: S.verhuisKoppelHoud,
+              primary: true,
+              onPressed: () => Navigator.pop(c, false)),
+        ],
+      ),
+    );
+    return remove == true ? links : null;
   }
 
   /// Something a change of country takes away was entered: the prices, or
@@ -476,6 +569,7 @@ class PlaceGroup extends SettingsGroup {
   String? _limitsGone() {
     final names = [
       if (s.powerLimitKw != null) S.eigenGrens,
+      if (s.outages.isNotEmpty) S.stroomuitvalTitel,
       if (s.exportLimitW != null && s.exportLimitW != s.de60LimitW)
         S.terugleverGrens,
     ];
@@ -648,6 +742,7 @@ class _CountryUndo {
   final bool? deNewSystem;
   // A-14 (cluster gamma): the own power limit, emptied with a move.
   final double? powerLimitKw;
+  final List<OutageSlot> outages;
   final String yearly;
   // SCEN #7: the old country's answers.
   final Map<String, ({String answer, String day})> countryAnswers;
@@ -667,6 +762,8 @@ class _CountryUndo {
   final String? yieldFactorFor;
   final int yieldFactorDays;
   LearnedYieldBefore? logBefore;
+  /// The device links the user let go with the move.
+  MovedLinks? links;
   // What [Settings.forgetCountryContract] takes.
   final PriceChange? priceChange;
   final List<PriceChange> priceHistory;
@@ -719,6 +816,7 @@ class _CountryUndo {
       this.yourSystem,
       this.exportedKwhLastYear,
       this.powerLimitKw,
+      this.outages = const [],
       this.yearlyKwhKwp,
       this.yearlyKwhAt,
       this.yieldFactor,
@@ -769,6 +867,7 @@ class _CountryUndo {
         yourSystem: s.yourSystem,
         exportedKwhLastYear: s.exportedKwhLastYear,
         powerLimitKw: s.powerLimitKw,
+        outages: s.outages,
         yearlyKwhKwp: s.yearlyKwhKwp,
         yearlyKwhAt: s.yearlyKwhAt,
         yieldFactor: s.yieldFactor,
@@ -811,6 +910,7 @@ class _CountryUndo {
     s.exportLimitW = exportLimitW;
     s
       ..powerLimitKw = powerLimitKw
+      ..outages = outages
       ..priceChange = priceChange
       ..priceHistory = priceHistory
       ..contractEnd = contractEnd
@@ -831,5 +931,7 @@ class _CountryUndo {
     s.dkGridZone = dkGridZone;
     s.dkGridTariff = dkGridTariff;
     usePlaceZone(s.tzName);
+    links?.restore(s);
+    links = null;
   }
 }

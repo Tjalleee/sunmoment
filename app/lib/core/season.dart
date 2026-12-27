@@ -198,6 +198,18 @@ bool lowSunHalfYear(DateTime nowLocal, double latitude) {
   return northWinter == (latitude >= 0);
 }
 
+/// The spring at [latitude] that [day] lies in: its first day (1 March in
+/// the north, 1 September in the south; three months), or null outside
+/// spring and between the tropics ([kTropicLatitudeDeg]). By the calendar,
+/// as [lowSunHalfYear].
+DateTime? springStart(DateTime day, double latitude) {
+  if (latitude.abs() < kTropicLatitudeDeg) return null;
+  final first = latitude >= 0 ? 3 : 9;
+  return day.month >= first && day.month < first + 3
+      ? DateTime(day.year, first)
+      : null;
+}
+
 /// c5pkg4 (concurrentie p5-A): this roof's share of a typical year's
 /// yield per calendar month (12 values, January first, together 1), from
 /// the same model and town mix as [typicalYearKwh]. Null when the model

@@ -1,6 +1,21 @@
 {
   "@@locale": "fi",
   "@@x-source": "app/lib/l10n/strings_fi.dart",
+  "stroomuitvalTitel": "Kiinteät tunnit ilman sähköä",
+  "stroomuitvalHint": "Katkaistaanko sähkö aikataulun mukaan? Lisää tunnit.",
+  "stroomuitvalUitleg": "Katkaistaanko sinulta sähkö aikataulun mukaan? Lisää ne tunnit tähän. Sovellus ei silloin suunnittele mitään niille tunneille eikä varttiin ennen ja jälkeen. Muuttuuko aikataulu? Muuta se täällä, sillä sovellus ei hae sitä itse.",
+  "stroomuitvalDagen": "Minä päivinä?",
+  "stroomuitvalNacht": "Jatkuuko katko yli keskiyön? Valitse silloin päivä, jona se alkaa.",
+  "stroomuitvalGeenDag": "Valitse vähintään yksi päivä.",
+  "uitvalTimer": "{namen}: sähkö katkeaa ennen käynnistystä. Ajastimen asetus voi silloin kadota. Aseta se mieluummin vasta klo {tijd} jälkeen.",
+  "uitvalZon": "Aikataulusi mukaan sähkö on poikki aurinkoisina tunteina ({uren}). Siksi sovellus ei suunnittele silloin mitään.",
+  "uitvalPastNiet": "",
+  "@uitvalPastNiet": {
+    "x-dart-only": true,
+    "x-dart-reason": "parameter isToday (bool)",
+    "x-dart": "String uitvalPastNiet(String namen, String uren, {required bool isToday}) =>\n      isToday\n          ? 'Tänään ei löydy aikaa: $namen. Sovellus ei suunnittele mitään tunneille, joina sinulla ei ole sähköä ($uren).'\n          : 'Huomenna ei löydy aikaa: $namen. Sovellus ei suunnittele mitään tunneille, joina sinulla ei ole sähköä ($uren).';"
+  },
+  "uitvalUren": "Aikataulusi mukaan ei sähköä: {uren}.",
   "zonAlleenStil": "Aurinkoa on vain tunteina, joille sovellus ei suunnittele mitään ({van}–{tot}).",
   "besteKansGeenBeter": "",
   "@besteKansGeenBeter": {
@@ -981,6 +996,7 @@
   "allesWissenHuizen": "Myös muut talosi poistetaan: {namen}.",
   "allesWissenHuishouden": "Puhelin lähtee myös kotiväestäsi. Muut pitävät omat tietonsa.",
   "laatsteVoorStil": "Haluatko saada ilmoituksia jatkossakin? Napauta tätä tai avaa sovellus. Muuten ilmoitukset loppuvat itsestään.",
+  "laatsteVoorStilLente": "Sen jälkeen saat enintään yhden ilmoituksen, kun aurinko palaa keväällä.",
   "liveTweeBatterijen": "",
   "@liveTweeBatterijen": {
     "x-dart-only": true,
@@ -2964,6 +2980,7 @@
     "x-dart": "String netbedrijfAndereZone({required bool oost}) => oost\n      ? 'Verkkoyhtiösi on Itä-Tanskassa (DK2), paikkakuntasi Länsi-Tanskassa (DK1). Sovellus käyttää verkkoyhtiösi hintoja.'\n      : 'Verkkoyhtiösi on Länsi-Tanskassa (DK1), paikkakuntasi Itä-Tanskassa (DK2). Sovellus käyttää verkkoyhtiösi hintoja.';"
   },
   "teWeinigZonKort": "Paneelisi tuottavat liian vähän sähköä laitteillesi.",
+  "huisOnder16": "Oletko alle 16-vuotias? Kysy sitten ensin vanhemmaltasi.",
   "huisQrUitleg": "Vierekkäin? Skannaa koodi toisella puhelimella: Minulla on koodi, sitten Skannaa koodi.",
   "huisQrLabel": "Koodi QR-koodina. Skannaa se toisella puhelimella",
   "huisScan": "Skannaa koodi",
@@ -3568,6 +3585,27 @@
     "x-dart": "String leerFactor(int pct, int dagen, {required bool lager}) =>\n      'Sovellus odottaa nyt ${percent(pct)} ${lager ? 'vähemmän' : 'enemmän'}. Se oppi sen $dagen syöttämästäsi päivästä.';"
   },
   "leerFactorGoed": "Ennuste vastaa syöttämiäsi tietoja ({dagen} päivää).",
+  "ilTitel": "Opi invertteristäsi",
+  "ilUitleg": "Illalla sovellus lukee, kuinka paljon sähköä paneelisi tuottivat sinä päivänä. Näin ennuste sopii kattoosi yhä paremmin. Laitteen pitää mitata kaikki paneelisi.",
+  "ilWacht": "Yhtään kokonaista päivää ei ole vielä mitattu. Avaa sovellus kahtena iltana peräkkäin, auringonlaskun jälkeen ja kotona.",
+  "ilControle": "Mitattuja päiviä: {n}/5. Sen jälkeen sovellus oppii niistä.",
+  "ilAnders": "Mittaus poikkeaa paljon siitä, mitä sovellus odottaa. Siksi sovellus ei opi siitä. Mittaako laite kaikki paneelisi? Ovatko tietosi kohdassa ”{paneel}” oikein?",
+  "ilLeert": "Sovellus oppii paneeleistasi. Mitattuja päiviä: {n}.",
+  "ilWeg": "Mitatut päivät on poistettu. Itse syöttämäsi tiedot säilyvät.",
+  "ilFactor": "",
+  "@ilFactor": {
+    "x-dart-only": true,
+    "x-dart-reason": "parameter lager (bool)",
+    "x-dart": "String ilFactor(int pct, {required bool lager}) =>\n      'Sovellus odottaa nyt ${percent(pct)} ${lager ? 'vähemmän' : 'enemmän'}. Se oppi sen mitatusta tuotostasi.';"
+  },
+  "ilFactorGoed": "Ennuste vastaa mitattua tuottoasi.",
+  "ilMarge": "",
+  "@ilMarge": {
+    "x-dart-only": true,
+    "x-dart-reason": "call to percent",
+    "x-dart": "String ilMarge(int pct) =>\n      'Neljänä päivänä viidestä paneelisi tuottivat enintään ${percent(pct)} enemmän tai vähemmän kuin odotettiin.';"
+  },
+  "ilWaakhond": "Onko ”{titel}” päällä? Silloin myös sovelluksen omat mittaukset lasketaan mukaan. Itse syöttämäsi tiedot menevät edelle.",
   "pakDag": "",
   "@pakDag": {
     "x-dart-only": true,
@@ -4184,6 +4222,10 @@
   "accuLaadPas": "Anna akkusi alkaa latautua tänään vasta noin klo {tijd}. Silloin siinä on vielä tilaa, kun aurinkosähkösi nousee rajasi yli. Kaikki akkusovellukset eivät osaa asettaa aloitusaikaa.",
   "accuLaadPasMorgen": "Anna akkusi alkaa latautua huomenna vasta noin klo {tijd}. Silloin siinä on vielä tilaa, kun aurinkosähkösi nousee rajasi yli. Kaikki akkusovellukset eivät osaa asettaa aloitusaikaa.",
   "accuLaadPasWinst": "Jos aurinko paistaa odotetusti, säästät näin noin {kwh} kWh aurinkosähköä, joka muuten menisi hukkaan {watt} W:n syöttörajasi yli.",
+  "verhuisKoppelVraag": "Tulevatko yhdistetyt laitteet mukaan?",
+  "verhuisKoppelUitleg": "Yhdistetty: {namen}.\n\nJos otat ne mukaan, säilytä yhteydet. Jäävätkö ne paikoilleen? Silloin sovellus lopettaa lukemisen ja poistaa niiden avaimet ja salasanat tästä puhelimesta. Tuleeko vain osa mukaan? Säilytä ne nyt ja katkaise muiden yhteys kohdassa ”{plek}”.",
+  "verhuisKoppelHoud": "Säilytä yhteydet",
+  "verhuisKoppelWeg": "Poista yhteydet",
   "huisCameraUit": "SunMoment ei vielä saa käyttää kameraa. Salli kamera puhelimen asetuksista. Tai liitä tai kirjoita koodi.",
   "allInNetzentgelt": "",
   "@allInNetzentgelt": {
@@ -4263,7 +4305,6 @@
   "regelStekkerVlaanderen": "Alle {watts} watin sarjaa ei tarvitse ilmoittaa, jos sinulla on digitaalinen mittari. Kun teho on {watts} wattia tai enemmän tai mittari on vanha, ilmoita sarja verkkoyhtiöllesi.",
   "nlDalNietAltijdGoedkoper": "Tarkista myös, ovatko halvat tunnit todella halvempia. Monella myyjällä hinta on sama.",
   "regelPiekReferentie": "Siirtomaksu viitetehon ylittävästä osasta",
-  "regelUiterlijkVanaf": "Voimassa viimeistään {datum} alkaen. Joillakin verkkoalueilla aiemmin.",
   "netbedrijfVerhuisd": "Muutit. Verkkoyhtiösi voi nyt olla eri.",
   "autoFaseUitleg": "",
   "@autoFaseUitleg": {
@@ -4531,7 +4572,7 @@
   "koppelGevorderdenUitleg": "Nämä laitteet luetaan Modbusin tai muun salasanattoman liitännän kautta. Sen otat käyttöön sinä tai asentajasi. Lue ensin varoitus.",
   "koppelOpenWaarschuwing": "Lue tämä, ennen kuin otat tämän liitännän käyttöön. Siinä ei ole salasanaa. Kun se on päällä, mikä tahansa kotiverkkosi laite, myös vieraan laite tai saastunut laite, voi lukea laitettasi ja joskus myös ohjata sitä. Älä avaa reitittimeesi porttia tähän laitteeseen. Poista liitäntä käytöstä, kun et enää käytä yhteyttä: yhteyden poistaminen SunMomentissa ei tee sitä. Epäiletkö? Jätä se pois päältä; sovellus toimii myös ilman yhteyttä.",
   "koppelOpenUit": "Poista liitäntä käytöstä laitteestasi, kun et enää käytä sitä.",
-  "koppelNieuwLabel": "Uusi – vielä vähän testattu tällä merkillä",
+  "koppelNieuwLabel": "Yhdistäminen on uutta ja vielä vähän testattu. Testi näyttää heti, toimiiko se sinulla.",
   "koppelNieuwUitleg": "Tämä yhteys on tehty valmistajan dokumentaation mukaan, mutta sitä ei ole vielä vahvistettu oikean laitteen testiraportilla; alla oleva testi näyttää heti, toimiiko se sinulla.",
   "koppelGarantieAlgemeen": "Sovellus lukee vain mittausarvoja eikä lähetä laitteeseesi asetuksia. Takuusta vastaa valmistaja; tarkista epäselvissä tapauksissa takuuehtosi.",
   "koppelGarantieMaker": "Sovellus vain lukee; tarkista epäselvissä tapauksissa takuuehtosi.",

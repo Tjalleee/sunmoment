@@ -159,6 +159,7 @@
 [tekst] What you switch on yourself, and the dryer, the app only plans between 07:00 and 22:00.
 [invoerveld; dicht] From 07:00
 [invoerveld; dicht] Until 22:00
+[knop] Fixed hours without power / Is your power cut on a schedule? Fill in the hours.
 [knop] App / English · Same as your phone (hint: Expanded)
 [kop] Language and appearance
 [knop] Language English

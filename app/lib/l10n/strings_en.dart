@@ -1589,6 +1589,9 @@ class StringsEn extends Strings {
   @override
   String get laatsteVoorStil =>
       "Want to keep getting notifications? Tap this or open the app. Otherwise the notifications stop on their own.";
+  @override
+  String get laatsteVoorStilLente =>
+      "After that you get at most one more notification, when the sun is back in spring.";
   // BACKLOG-DEVICES agent (16 November 2026): behind switches that are off in 1.0.
   @override
   String liveTweeBatterijen(int a, int b) =>
@@ -5233,6 +5236,9 @@ class StringsEn extends Strings {
   String get teWeinigZonKort =>
       'Your panels give too little power for your appliances.';
   @override
+  String get huisOnder16 =>
+      'Are you under 16? Then ask a parent first.';
+  @override
   String get huisQrUitleg =>
       'Side by side? Scan this code with the other phone: $huisHebCode, then $huisScan.';
   @override
@@ -6100,6 +6106,41 @@ class StringsEn extends Strings {
   @override
   String leerFactor(int pct, int dagen, {required bool lager}) =>
       'The app now expects ${percent(pct)} ${lager ? 'less' : 'more'}. It learned that from $dagen days you entered.';
+  // begin il
+  @override
+  String get ilTitel =>
+      'Learn from your inverter';
+  @override
+  String get ilUitleg =>
+      'In the evening the app reads how much power your panels made that day. That way the forecast fits your roof better and better. The device must measure all your panels.';
+  @override
+  String get ilWacht =>
+      'No full day measured yet. Open the app two evenings in a row, after sunset and at home.';
+  @override
+  String ilControle(int n) =>
+      'Days measured: $n of 5. After that the app learns from them.';
+  @override
+  String ilAnders(String paneel) =>
+      'The readings are far from what the app expects. So the app does not learn from them. Does the device measure all your panels? Are your details under “$paneel” right?';
+  @override
+  String ilLeert(int n) =>
+      'The app is learning from your panels. Days measured: $n.';
+  @override
+  String get ilWeg =>
+      'The measured days are gone. What you entered yourself stays.';
+  @override
+  String ilFactor(int pct, {required bool lager}) =>
+      'The app now expects ${percent(pct)} ${lager ? 'less' : 'more'}. It learned that from how much your panels made.';
+  @override
+  String get ilFactorGoed =>
+      'The forecast matches how much your panels made.';
+  @override
+  String ilMarge(int pct) =>
+      'On 4 out of 5 days your panels were within ${percent(pct)} of what the app expected.';
+  @override
+  String ilWaakhond(String titel) =>
+      'Is “$titel” on? Then what the app measures itself counts too. What you enter yourself comes first.';
+  // end il
   @override
   String leerFactorGoed(int dagen) =>
       'The forecast matches what you entered ($dagen days).';
@@ -8206,6 +8247,16 @@ class StringsEn extends Strings {
   String zelfdePanelenUitleg({required bool batterij}) =>
       "Same panels? Then the app clears the shade and what it learned about your panels. Your panels${batterij ? ' and your battery' : ''} stay.";
   @override
+  String get verhuisKoppelVraag =>
+      "Are your linked devices coming along?";
+  @override
+  String verhuisKoppelUitleg(String namen, String plek) =>
+      "Linked: $namen.\n\nIf you take them with you, keep the links. Staying behind? Then the app stops reading them and wipes their keys and passwords from this phone. Only some coming along? Keep them for now and unlink the rest under “$plek”.";
+  @override
+  String get verhuisKoppelHoud => "Keep the links";
+  @override
+  String get verhuisKoppelWeg => "Remove the links";
+  @override
   String verhuisOokGewist(String namen) => 'Also cleared: $namen.';
   @override
   String verhuisDakOokGewist(String ja, String namen) =>
@@ -8269,10 +8320,6 @@ class StringsEn extends Strings {
   @override
   String get regelPiekReferentie =>
       "Grid charge above your reference power";
-  // Fixer 63: a rule whose start differs per grid area (capacity-at).
-  @override
-  String regelUiterlijkVanaf(String datum) =>
-      "Applies from $datum at the latest. Earlier in some grid areas.";
 
   // fixer 66 (review 169): why the grid company list opens by itself
   // after a move in Denmark.
@@ -8931,7 +8978,7 @@ class StringsEn extends Strings {
       "Turn the interface on your device off again when you no longer use it.";
   @override
   String get koppelNieuwLabel =>
-      "New – little tested with this brand yet";
+      "Linking is new and little tested yet. The test shows straight away whether it works for you.";
   @override
   String get koppelNieuwUitleg =>
       "This link was made from the maker's documentation but has not yet been confirmed by a test report from a real device; the test below shows straight away whether it works for you.";
@@ -9102,6 +9149,39 @@ class StringsEn extends Strings {
   @override
   String bespaardBekend(String bedrag) =>
       "Saved in the runs with a known price: $bedrag.";
+  // The hours without power on a schedule.
+  @override
+  String get stroomuitvalTitel =>
+      'Fixed hours without power';
+  @override
+  String get stroomuitvalHint =>
+      'Is your power cut on a schedule? Fill in the hours.';
+  @override
+  String get stroomuitvalUitleg =>
+      'Is your power cut on a schedule? Fill in those hours here. The app then plans nothing in them, nor in the quarter of an hour before and after. Does the schedule change? Change it here, because the app does not fetch it.';
+  @override
+  String get stroomuitvalDagen =>
+      'On which days?';
+  @override
+  String get stroomuitvalNacht =>
+      'Does it run past midnight? Then choose the day it starts on.';
+  @override
+  String get stroomuitvalGeenDag =>
+      'Choose at least one day.';
+  @override
+  String uitvalTimer(String namen, String tijd) =>
+      '$namen: the power goes off before the start. That can clear the timer. It is better to set it after $tijd.';
+  @override
+  String uitvalZon(String uren) =>
+      'The power is off in the sunny hours, by your schedule ($uren). That is why the app plans nothing then.';
+  @override
+  String uitvalPastNiet(String namen, String uren, {required bool isToday}) =>
+      isToday
+          ? 'No moment today for: $namen. The app plans nothing in your hours without power ($uren).'
+          : 'No moment tomorrow for: $namen. The app plans nothing in your hours without power ($uren).';
+  @override
+  String uitvalUren(String uren) =>
+      'No power by your schedule: $uren.';
 }
 
 String _ordinal(int n) {

@@ -10,8 +10,10 @@ import 'package:shared_preferences/shared_preferences.dart';
 import '../../core/place_clock.dart';
 import '../../core/day_inputs.dart' show carRoomFor, carWaitFor;
 import '../../core/flex_load.dart';
+import '../../core/outage_windows.dart' show OutageWindows;
 import '../../core/day_plan.dart';
 import '../../core/ev_charge.dart';
+import '../../core/outage_text.dart';
 import '../../core/price_advice.dart' show CheapRun, PriceHour;
 import '../../core/tariff.dart' show ContractKind;
 import '../../data/settings.dart';
@@ -174,6 +176,7 @@ class _FlexCardState extends State<FlexCard> {
           // R3-B (review 6, §25.7): the boiler's own numbers.
           profile: settings.boilerProfileNow,
           anySun: settings.boilerAnySun,
+          off: settings.outageWindows,
           // Audit of 9 December 2026, error 8: day/night band prices.
           priceAt: settings.boilerBandPriceAt);
       var clockChanged = false;
@@ -471,6 +474,9 @@ class _FlexCardState extends State<FlexCard> {
     if (lines.isEmpty) return const SizedBox.shrink();
     // A time on the price: the user sets it (we only advise).
     final carFoot = (ev == null || carAway) && realPrice && carHere;
+    // The hours without power on a schedule: the lines above may name
+    // "the night" or "cheap hours".
+    final cuts = outageDayText(settings.outageWindows, data.day);
     return Card(
       // Spacing standard (21 Nov 2026): 12 below, as every card (24 above
       // and 0 below before).
@@ -532,6 +538,12 @@ class _FlexCardState extends State<FlexCard> {
                         },
                   style: theme.textTheme.bodySmall),
             ],
+            if (cuts.isNotEmpty) ...[
+              const SizedBox(height: 4),
+              Text(S.uitvalUren(cuts),
+                  key: const ValueKey('flex_stroomuitval'),
+                  style: theme.textTheme.bodySmall),
+            ],
           ],
         ),
       ),
@@ -568,6 +580,7 @@ String evRestLineText(double restKwh,
     required double chargeKw,
     DateTime? afterUtc,
     Iterable<CheapRun> runs = const [],
+    OutageWindows? off,
     String? carPath}) {
   final kwh = S.decimal(restKwh, digits: 0);
   final need = evChargeTime(restKwh, chargeKw);
@@ -575,6 +588,7 @@ String evRestLineText(double restKwh,
   final from =
       afterUtc != null && afterUtc.isAfter(nowUtc) ? afterUtc : nowUtc;
   final a = evCheapAdvice(
+      off: off,
       slots: slots,
       nowUtc: from,
       // u2price (D25): the moment the car must be full after the search's

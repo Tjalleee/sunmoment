@@ -131,11 +131,18 @@ List<double> smallSurplusLeft({
         : 0.0;
   }
 
+  // Nothing charges while the power is cut on a schedule.
+  bool cut(WeatherStep s) =>
+      plan.quiet?.allOutages
+          ?.touches(s.startUtc, s.startUtc.add(s.duration)) ??
+      false;
   return [
     for (var i = 0; i < steps.length; i++)
-      plan.runs.any((r) =>
-              r.startUtc.isBefore(steps[i].startUtc.add(steps[i].duration)) &&
-              r.endUtc.isAfter(steps[i].startUtc))
+      cut(steps[i]) ||
+              plan.runs.any((r) =>
+                  r.startUtc.isBefore(
+                      steps[i].startUtc.add(steps[i].duration)) &&
+                  r.endUtc.isAfter(steps[i].startUtc))
           ? 0.0
           : max(
               0.0,

@@ -251,19 +251,50 @@ void main() {
     });
   });
 
-  group('the label per brand', () {
-    testWidgets('every brand without a report: "Nieuw", no "Bèta" line',
-        (t) async {
+  group('new and little tested', () {
+    testWidgets('said once above the list, not under every brand; the '
+        'explanation at the test', (t) async {
       await _open(t, _settings());
       expect(find.byKey(const ValueKey('koppel_proef_alle')), findsNothing);
-      await _show(t, 'merk_nieuw_fronius_solar_api');
-      final label = t.widget<Text>(
-          find.byKey(const ValueKey('merk_nieuw_fronius_solar_api')));
-      expect(label.data, S.koppelNieuwLabel);
-      expect(S.koppelNieuwLabel, 'Nieuw – nog weinig getest met dit merk');
+      expect(find.text(S.koppelNieuwLabel), findsOneWidget);
+      expect(
+          t.getTopLeft(find.byKey(const ValueKey('koppel_nieuw'))).dy,
+          lessThan(t
+              .getTopLeft(find.byKey(const ValueKey('koppel_zoek_merk')))
+              .dy));
+      expect(S.koppelNieuwLabel,
+          'Koppelen is nieuw en nog weinig getest. De test laat meteen zien '
+          'of het bij jou werkt.');
+      await _show(t, 'merk_fronius_solar_api');
+      expect(
+          t
+              .widget<ListTile>(
+                  find.byKey(const ValueKey('merk_fronius_solar_api')))
+              .subtitle,
+          isNull);
       // The sentence that says why, under the brand the user tapped.
       expect(find.byKey(const ValueKey('koppel_nieuw_uitleg')), findsNothing);
       await _tap(t, 'merk_fronius_solar_api');
+      await t.pumpAndSettle();
+      expect(find.text(S.koppelNieuwUitleg), findsOneWidget);
+    });
+
+    testWidgets('a brand with a linked device here: no "not confirmed yet"; '
+        'another brand still says so', (t) async {
+      final s = _settings()
+        ..devices = DevicesConfig([
+          DeviceConfig(
+              protocol: DeviceProtocol.froniusSolarApi,
+              host: '192.168.1.20',
+              label: 'Fronius',
+              addedAt: '2026-12-01')
+        ]);
+      await _open(t, s);
+      await _tap(t, 'merk_fronius_solar_api');
+      await t.pumpAndSettle();
+      expect(find.byKey(const ValueKey('koppel_ip')), findsOneWidget);
+      expect(find.byKey(const ValueKey('koppel_nieuw_uitleg')), findsNothing);
+      await _tap(t, 'merk_homeAssistant');
       await t.pumpAndSettle();
       expect(find.text(S.koppelNieuwUitleg), findsOneWidget);
     });

@@ -147,22 +147,40 @@ void main() {
     for (final id in [111, 112, 113]) {
       final (r, _) = await _read([
         _common('Fronius', 'GEN24'),
-        _model(id, 60, {22: [0x42F6, 0xCCCD], 38: [4]}),
+        _model(id, 60, {22: [0x42F6, 0xCCCD], 48: [4]}),
       ]);
       expect(r.pvW, closeTo(123.4, 0.001), reason: '$id');
     }
     final (r, _) = await _read([
       _common('Fronius', 'GEN24'),
-      _model(113, 60, {22: [0x7FC0, 0], 38: [4]}),
+      _model(113, 60, {22: [0x7FC0, 0], 48: [4]}),
     ]);
     expect(r.pvW, isNull);
+  });
+
+  // model_111.json: St @48; @38 is the DC power, whose first register is
+  // never a state.
+  test('float inverters: the state stands at 48, after the DC power', () async {
+    for (final (st, fault) in [(4, false), (7, true)]) {
+      final (r, _) = await _read([
+        _common('Fronius', 'GEN24'),
+        _model(113, 60, {22: _f(900), 38: _f(950), 48: [st]}),
+      ]);
+      expect(r.pvW, 900);
+      expect(r.inverterFault, fault, reason: '$st');
+    }
+    final (night, _) = await _read([
+      _common('Fronius', 'GEN24'),
+      _model(113, 60, {22: [0x7FC0, 0], 38: [0x7FC0, 0], 48: [2]}),
+    ]);
+    expect(night.pvW, 0, reason: 'asleep');
   });
 
   test('both forms of one inverter in a chain are never added', () async {
     final (r, _) = await _read([
       _common('APsystems', 'DS3'),
       _model(101, 50, {14: [123, 0], 38: [4]}),
-      _model(111, 60, {22: [0x42F6, 0xCCCD], 38: [4]}),
+      _model(111, 60, {22: [0x42F6, 0xCCCD], 48: [4]}),
     ]);
     expect(r.pvW, 123);
   });
@@ -227,7 +245,7 @@ void main() {
           for (var i = 0; i < w.length; i++) 10 + 20 * i + 11: [w[i]],
         });
     final m124 = _model(124, 24, {8: [80], 22: [0]});
-    final inv = _model(113, 60, {22: _f(900), 38: [4]});
+    final inv = _model(113, 60, {22: _f(900), 48: [4]});
     test('panels, charging and discharging apart', () async {
       final (r, _) = await _read(
           [_common('Fronius', 'GEN24'), inv, m160([1500, 800, 1300, 0]), m124]);

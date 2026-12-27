@@ -1,6 +1,21 @@
 {
   "@@locale": "nb",
   "@@x-source": "app/lib/l10n/strings_nb.dart",
+  "stroomuitvalTitel": "Faste timer uten strøm",
+  "stroomuitvalHint": "Blir strømmen koblet ut etter en plan? Fyll inn timene.",
+  "stroomuitvalUitleg": "Blir strømmen koblet ut hos deg etter en fast plan? Fyll inn de timene her. Da planlegger appen ingenting i de timene, og heller ikke i kvarteret før og etter. Endrer planen seg? Endre den her, for appen henter den ikke selv.",
+  "stroomuitvalDagen": "Hvilke dager?",
+  "stroomuitvalNacht": "Varer det over midnatt? Velg da dagen det begynner.",
+  "stroomuitvalGeenDag": "Velg minst én dag.",
+  "uitvalTimer": "{namen}: strømmen går før start. Da kan innstillingen på timeren bli borte. Still den heller inn etter kl. {tijd}.",
+  "uitvalZon": "Strømmen er koblet ut i soltimene ifølge planen din ({uren}). Derfor planlegger appen ingenting da.",
+  "uitvalPastNiet": "",
+  "@uitvalPastNiet": {
+    "x-dart-only": true,
+    "x-dart-reason": "parameter isToday (bool)",
+    "x-dart": "String uitvalPastNiet(String namen, String uren, {required bool isToday}) =>\n      isToday\n          ? 'Ikke noe tidspunkt i dag for: $namen. Appen planlegger ingenting i timene dine uten strøm ($uren).'\n          : 'Ikke noe tidspunkt i morgen for: $namen. Appen planlegger ingenting i timene dine uten strøm ($uren).';"
+  },
+  "uitvalUren": "Ingen strøm ifølge planen din: {uren}.",
   "zonAlleenStil": "Det er bare sol i timene da appen ikke planlegger noe ({van}–{tot}).",
   "besteKansGeenBeter": "",
   "@besteKansGeenBeter": {
@@ -980,6 +995,7 @@
   "allesWissenHuizen": "De andre husene dine slettes også: {namen}.",
   "allesWissenHuishouden": "Telefonen går også ut av husstanden din. De andre i husstanden beholder sine egne data.",
   "laatsteVoorStil": "Vil du fortsatt få varsler? Trykk her eller åpne appen. Ellers stopper varslene av seg selv.",
+  "laatsteVoorStilLente": "Etter det får du høyst ett til, når sola er tilbake på våren.",
   "liveTweeBatterijen": "",
   "@liveTweeBatterijen": {
     "x-dart-only": true,
@@ -2964,6 +2980,7 @@
     "x-dart": "String netbedrijfAndereZone({required bool oost}) => oost\n      ? 'Nettselskapet ditt ligger i Øst-Danmark (DK2), stedet ditt i Vest-Danmark (DK1). Appen bruker prisene til nettselskapet ditt.'\n      : 'Nettselskapet ditt ligger i Vest-Danmark (DK1), stedet ditt i Øst-Danmark (DK2). Appen bruker prisene til nettselskapet ditt.';"
   },
   "teWeinigZonKort": "Solcellene gir for lite strøm til apparatene dine.",
+  "huisOnder16": "Er du under 16? Spør da først en forelder.",
   "huisQrUitleg": "Ved siden av hverandre? Skann koden med den andre telefonen: «Jeg har en kode», deretter «Skann koden».",
   "huisQrLabel": "Kode som QR-kode. Skann den med den andre telefonen",
   "huisScan": "Skann koden",
@@ -3573,6 +3590,27 @@
     "x-dart": "String leerFactor(int pct, int dagen, {required bool lager}) =>\n      'Appen venter nå ${percent(pct)} ${lager ? 'mindre' : 'mer'}. Det har den lært av ${_dager(dagen)} du har skrevet inn.';"
   },
   "leerFactorGoed": "Prognosen stemmer godt med det du har skrevet inn ({dagen, plural, one{{dagen} dag} other{{dagen} dager}}).",
+  "ilTitel": "Lær av vekselretteren din",
+  "ilUitleg": "Om kvelden leser appen av hvor mye strøm panelene dine laget den dagen. Da passer prognosen stadig bedre til taket ditt. Enheten må måle alle panelene dine.",
+  "ilWacht": "Ingen hel dag er målt ennå. Åpne appen to kvelder på rad, etter solnedgang og hjemme.",
+  "ilControle": "Målte dager: {n} av 5. Etter det lærer appen av dem.",
+  "ilAnders": "Målingen ligger langt fra det appen venter. Derfor lærer ikke appen av den. Måler enheten alle panelene dine? Stemmer opplysningene dine under «{paneel}»?",
+  "ilLeert": "Appen lærer av panelene dine. Målte dager: {n}.",
+  "ilWeg": "De målte dagene er borte. Det du har skrevet inn selv, blir stående.",
+  "ilFactor": "",
+  "@ilFactor": {
+    "x-dart-only": true,
+    "x-dart-reason": "parameter lager (bool)",
+    "x-dart": "String ilFactor(int pct, {required bool lager}) =>\n      'Appen venter nå ${percent(pct)} ${lager ? 'mindre' : 'mer'}. Det har den lært av den målte produksjonen din.';"
+  },
+  "ilFactorGoed": "Prognosen stemmer godt med den målte produksjonen din.",
+  "ilMarge": "",
+  "@ilMarge": {
+    "x-dart-only": true,
+    "x-dart-reason": "call to percent",
+    "x-dart": "String ilMarge(int pct) =>\n      'På 4 av 5 dager ga solcellene dine høyst ${percent(pct)} mer eller mindre enn ventet.';"
+  },
+  "ilWaakhond": "Er «{titel}» på? Da teller også det appen måler selv. Det du skriver inn selv, går foran.",
   "pakDag": "",
   "@pakDag": {
     "x-dart-only": true,
@@ -4189,6 +4227,10 @@
   "accuLaadPas": "Vent med å lade batteriet ditt til rundt {tijd} i dag. Da har det fortsatt plass når sola di kommer over grensen din. Ikke alle batteriapper kan stille inn et starttidspunkt.",
   "accuLaadPasMorgen": "Vent med å lade batteriet ditt til rundt {tijd} i morgen. Da har det fortsatt plass når sola di kommer over grensen din. Ikke alle batteriapper kan stille inn et starttidspunkt.",
   "accuLaadPasWinst": "Hvis sola kommer som ventet, tar du vare på omtrent {kwh} kWh sol som ellers går tapt over grensen din for innmating på {watt} W.",
+  "verhuisKoppelVraag": "Blir de tilkoblede enhetene med?",
+  "verhuisKoppelUitleg": "Tilkoblet: {namen}.\n\nTar du dem med, så behold koblingene. Blir de igjen? Da slutter appen å lese og sletter nøklene og passordene deres fra denne telefonen. Blir bare noen med? Behold dem nå, og koble fra resten under «{plek}».",
+  "verhuisKoppelHoud": "Behold koblingene",
+  "verhuisKoppelWeg": "Slett koblingene",
   "huisCameraUit": "SunMoment får ikke bruke kameraet ennå. Slå på kameraet i innstillingene på telefonen. Eller lim inn eller skriv koden.",
   "allInNetzentgelt": "",
   "@allInNetzentgelt": {
@@ -4278,7 +4320,6 @@
   "regelStekkerVlaanderen": "Under {watts} watt og med digital måler trenger du ikke melde settet. Fra {watts} watt, eller med en gammel måler, melder du det til nettselskapet.",
   "nlDalNietAltijdGoedkoper": "Sjekk også om de billige timene virkelig er billigere. Hos mange leverandører koster de det samme.",
   "regelPiekReferentie": "Nettleie over referanseeffekten din",
-  "regelUiterlijkVanaf": "Gjelder senest fra {datum}. I noen nettområder tidligere.",
   "netbedrijfVerhuisd": "Du har flyttet. Kanskje har du nå et annet nettselskap.",
   "autoFaseUitleg": "",
   "@autoFaseUitleg": {
@@ -4546,7 +4587,7 @@
   "koppelGevorderdenUitleg": "Disse enhetene leses via Modbus eller et annet grensesnitt uten passord. Det slår du eller installatøren din på selv. Les advarselen først.",
   "koppelOpenWaarschuwing": "Les dette før du slår på dette grensesnittet. Det har ikke passord. Når det er på, kan alle enheter i hjemmenettet ditt, også en gjests eller en infisert enhet, lese av enheten din og noen ganger også styre den. Ikke åpne en port til denne enheten i ruteren din. Slå av grensesnittet igjen når du ikke bruker koblingen lenger: å koble fra i SunMoment gjør ikke det. I tvil? La det være av; appen virker også uten kobling.",
   "koppelOpenUit": "Slå av grensesnittet på enheten din igjen når du ikke bruker det lenger.",
-  "koppelNieuwLabel": "Ny – ennå lite testet med dette merket",
+  "koppelNieuwLabel": "Å koble til er nytt og ennå lite testet. Testen viser med en gang om det virker hos deg.",
   "koppelNieuwUitleg": "Denne koblingen er laget etter produsentens dokumentasjon, men er ennå ikke bekreftet av en testrapport fra en ekte enhet; testen nedenfor viser med en gang om den virker hos deg.",
   "koppelGarantieAlgemeen": "Appen leser bare måleverdier og sender ingen innstillinger til enheten din. Garantien er produsentens ansvar; se garantivilkårene dine hvis du er i tvil.",
   "koppelGarantieMaker": "Appen leser bare; se garantivilkårene dine hvis du er i tvil.",

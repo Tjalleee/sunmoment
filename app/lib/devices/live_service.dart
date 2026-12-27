@@ -27,6 +27,7 @@ import '../config.dart'
 import '../core/battery.dart' show liveHomeBatteryReading;
 import '../core/live_reading.dart';
 import '../core/measured_sun.dart';
+import '../core/panel_counter.dart';
 import '../core/place_clock.dart' show isoDay, placeTime;
 import '../core/solar_position.dart' show solarPosition;
 import '../data/measure_log.dart';
@@ -207,6 +208,39 @@ class EvSteadyWatch {
   }
 }
 
+/// "Leren van je omvormer" (data/device_yield.dart): what one round said
+/// about the panels' lifetime counters.
+class PanelRound {
+  /// When it was read (UTC).
+  final DateTime at;
+
+  /// Per device (its protocol's code) its counter; [total]: it counts the
+  /// whole system's panels, not only its own.
+  final List<({String code, bool total, PanelCounter counter})> counters;
+
+  /// Every linked inverter and battery answered, and each that has panels
+  /// has a counter (or a device that counts the whole system has).
+  final bool complete;
+
+  /// A battery is linked, or a device says it has one.
+  final bool battery;
+
+  /// Panels power while it is dark: not only the panels are counted.
+  final bool nightPower;
+
+  /// An inverter says it is held back now.
+  final bool heldBack;
+
+  const PanelRound(this.at, this.counters,
+      {this.complete = true,
+      this.battery = false,
+      this.nightPower = false,
+      this.heldBack = false});
+}
+
+/// How often the counters are asked for once the sun is down.
+const kPanelCounterEvery = Duration(minutes: 10);
+
 const kLiveEvery = Duration(seconds: 10);
 const kLiveMaxWait = Duration(seconds: 60);
 
@@ -259,6 +293,91 @@ class LiveService {
   /// screens only). Without it, the new address holds until Today starts
   /// again.
   Future<void> Function(DeviceConfig old, DeviceConfig moved)? onRelink;
+
+  /// "Leren van je omvormer": takes a round's counters while the user has
+  /// it on (Today sets it); null: nothing is asked or kept.
+  Future<void> Function(PanelRound)? Function()? onPanelRound;
+  DateTime? _countersAt;
+
+  /// Counter rounds in a row that missed something: tried twice more at
+  /// once, then as seldom as the others.
+  int _countersMissed = 0;
+  String? _heldDay;
+
+  /// Whether this round is one for the counters: the sun is down, and the
+  /// last such round is [kPanelCounterEvery] ago.
+  bool _counterRound(DateTime now) {
+    final at = place;
+    if (onPanelRound?.call() == null || at == null) return false;
+    final last = _countersAt;
+    return dayDoneAt(now, at.$1, at.$2) != null &&
+        (last == null || !keptWithin(now, last, kPanelCounterEvery));
+  }
+
+  /// Hands this round's counters over ([onPanelRound]). By day only when
+  /// an inverter says it is held back, once a day.
+  void _handCounters(List<DeviceConfig> devices,
+      List<(DeviceConfig, LiveReading?, Object?)> answers, bool night) {
+    final take = onPanelRound?.call();
+    if (take == null) return;
+    final now = clock.now().toUtc();
+    if (!night) {
+      if (!answers.any((a) => a.$2?.counter?.heldBack ?? false)) return;
+      final day = isoDay(placeTime(now));
+      if (_heldDay == day) return;
+      _heldDay = day;
+    }
+    final round = panelRound(
+        devices, {for (final (d, r, _) in answers) d.linkKey: ?r}, now, place);
+    if (night) {
+      final missed = !round.complete || round.counters.isEmpty;
+      _countersMissed = missed ? _countersMissed + 1 : 0;
+      if (!missed || _countersMissed % 3 == 0) _countersAt = now;
+      if (missed) return;
+    }
+    unawaited(take(round).catchError((Object e) {
+      unawaited(
+          logError('live.yield', e, typeOnly: true).catchError((Object _) {}));
+    }));
+  }
+
+  /// What the raw [answers] (by link key) of [devices] say together.
+  @visibleForTesting
+  static PanelRound panelRound(List<DeviceConfig> devices,
+      Map<String, LiveReading> answers, DateTime now, (double, double)? place) {
+    final counters = <({String code, bool total, PanelCounter counter})>[];
+    var answered = true, uncounted = false, battery = false, held = false;
+    var total = false, nightPower = false;
+    final dark = place != null &&
+        solarPosition(now, place.$1, place.$2).zenithDeg > 96;
+    for (final d in devices) {
+      final p = d.protocol!;
+      final r = answers[d.linkKey];
+      final makes = p.kind == DeviceKind.inverter || p.kind == DeviceKind.battery;
+      if (p.kind == DeviceKind.battery) battery = true;
+      if (r == null) {
+        if (makes) answered = false;
+        continue;
+      }
+      if (r.batteryW != null || r.batterySocPct != null || r.batterySocs != null) {
+        battery = true;
+      }
+      if (dark && (r.pvW ?? 0) > 50) nightPower = true;
+      final whole = _pvTotals.contains(p.brand);
+      if (r.counter case final c?) {
+        counters.add((code: p.code, total: whole, counter: c));
+        if (whole) total = true;
+        if (c.heldBack) held = true;
+      } else if (p.kind == DeviceKind.inverter || makes && r.pvW != null) {
+        uncounted = true;
+      }
+    }
+    return PanelRound(now, counters,
+        complete: answered && (total || !uncounted),
+        battery: battery,
+        nightPower: nightPower,
+        heldBack: held);
+  }
 
   /// K3: per device id, when it was last looked for; the hosts whose id
   /// was asked this session; the searches running.
@@ -559,7 +678,14 @@ class LiveService {
         }
       }
 
-      final answers = await Future.wait([for (final d in due) one(d)]);
+      final night = _counterRound(clock.now().toUtc());
+      final List<(DeviceConfig, LiveReading?, Object?)> answers;
+      askPanelCounter = night;
+      try {
+        answers = await Future.wait([for (final d in due) one(d)]);
+      } finally {
+        askPanelCounter = false;
+      }
       // Logic cycle 2, round 7: Today left (stop) or the devices changed
       // (a device unlinked or replaced) while this round read: its
       // answers are of a list that is no longer linked. They used to be
@@ -570,6 +696,7 @@ class LiveService {
       for (final (d, _, e) in answers) {
         if (e != null) missed(d, e);
       }
+      _handCounters(devices, answers, night);
       final got = [
         for (final (d, r, _) in answers)
           if (r != null) (d, unfreeze(d.linkKey, noNightSun(plausible(restamp(d, r))))),

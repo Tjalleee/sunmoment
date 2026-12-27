@@ -238,7 +238,8 @@ void main() {
             DateTime(2027, 6, d), DateTime(2027, 6, d, 11));
       }
       await plan(momentHome(), DateTime(2027, 6, 15, 5, 30));
-      expect(phone.pending[start]!['body'], endsWith(S.laatsteVoorStil));
+      expect(phone.pending[start]!['body'], 
+          endsWith(lastBeforeQuietLine(spring: true)));
     });
 
     test('"Herinner me" at the same moment: one message, not two', () async {

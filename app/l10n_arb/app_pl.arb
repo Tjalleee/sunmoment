@@ -1,6 +1,21 @@
 {
   "@@locale": "pl",
   "@@x-source": "app/lib/l10n/strings_pl.dart",
+  "stroomuitvalTitel": "Stałe godziny bez prądu",
+  "stroomuitvalHint": "Prąd jest wyłączany według harmonogramu? Wpisz godziny.",
+  "stroomuitvalUitleg": "Prąd jest u ciebie wyłączany według harmonogramu? Wpisz tu te godziny. Aplikacja nic wtedy nie planuje, także w kwadransie przed i po. Harmonogram się zmienia? Zmień go tutaj, bo aplikacja sama go nie pobiera.",
+  "stroomuitvalDagen": "W które dni?",
+  "stroomuitvalNacht": "Trwa po północy? Wybierz wtedy dzień, w którym się zaczyna.",
+  "stroomuitvalGeenDag": "Wybierz co najmniej jeden dzień.",
+  "uitvalTimer": "{namen}: przed startem nie będzie prądu. Ustawienie timera może wtedy zniknąć. Lepiej ustaw go dopiero po {tijd}.",
+  "uitvalZon": "Według harmonogramu w słonecznych godzinach nie ma prądu ({uren}). Dlatego aplikacja nic wtedy nie planuje.",
+  "uitvalPastNiet": "",
+  "@uitvalPastNiet": {
+    "x-dart-only": true,
+    "x-dart-reason": "parameter isToday (bool)",
+    "x-dart": "String uitvalPastNiet(String namen, String uren, {required bool isToday}) =>\n      isToday\n          ? 'Dziś brak dobrej pory dla: $namen. Aplikacja nic nie planuje w godzinach bez prądu ($uren).'\n          : 'Jutro brak dobrej pory dla: $namen. Aplikacja nic nie planuje w godzinach bez prądu ($uren).';"
+  },
+  "uitvalUren": "Bez prądu według harmonogramu: {uren}.",
   "zonAlleenStil": "Słońce jest tylko w godzinach, w których aplikacja nic nie planuje ({van}–{tot}).",
   "besteKansGeenBeter": "",
   "@besteKansGeenBeter": {
@@ -985,6 +1000,7 @@
   "allesWissenHuizen": "Usunięte zostaną też twoje inne domy: {namen}.",
   "allesWissenHuishouden": "Ten telefon opuści też twój dom. Pozostali domownicy zachowają swoje dane.",
   "laatsteVoorStil": "Chcesz dalej dostawać powiadomienia? Dotknij tutaj lub otwórz aplikację. W przeciwnym razie powiadomienia same się zatrzymają.",
+  "laatsteVoorStilLente": "Potem przyjdzie najwyżej jedno, gdy wiosną wróci słońce.",
   "liveTweeBatterijen": "",
   "@liveTweeBatterijen": {
     "x-dart-only": true,
@@ -2962,6 +2978,7 @@
     "x-dart": "String netbedrijfAndereZone({required bool oost}) => oost\n      ? 'Twój operator sieci jest we wschodniej Danii (DK2), twoja miejscowość w zachodniej (DK1). Aplikacja używa cen twojego operatora sieci.'\n      : 'Twój operator sieci jest w zachodniej Danii (DK1), twoja miejscowość we wschodniej (DK2). Aplikacja używa cen twojego operatora sieci.';"
   },
   "teWeinigZonKort": "Twoje panele dadzą za mało prądu dla twoich urządzeń.",
+  "huisOnder16": "Nie masz jeszcze 16 lat? Najpierw zapytaj rodzica.",
   "huisQrUitleg": "",
   "@huisQrUitleg": {
     "x-dart-only": true,
@@ -3571,6 +3588,27 @@
     "x-dart": "String leerFactor(int pct, int dagen, {required bool lager}) =>\n      'Aplikacja spodziewa się teraz o ${percent(pct)} ${lager ? 'mniej' : 'więcej'}. '\n      'Nauczyła się tego z $dagen ${_plural(dagen, one: 'wpisanego dnia', few: 'wpisanych dni', many: 'wpisanych dni')}.';"
   },
   "leerFactorGoed": "Prognoza zgadza się z twoimi wpisami ({dagen} {dagen, plural, one{dzień} few{dni} many{dni} other{dni}}).",
+  "ilTitel": "Uczenie się z falownika",
+  "ilUitleg": "Wieczorem aplikacja odczytuje, ile prądu wytworzyły tego dnia twoje panele. Dzięki temu prognoza coraz lepiej pasuje do twojego dachu. Urządzenie musi mierzyć wszystkie twoje panele.",
+  "ilWacht": "Nie ma jeszcze pomiaru z całego dnia. Otwórz aplikację przez dwa wieczory z rzędu, po zachodzie słońca i w domu.",
+  "ilControle": "Zmierzone dni: {n} z 5. Potem aplikacja się z nich uczy.",
+  "ilAnders": "Pomiar bardzo odbiega od tego, czego spodziewa się aplikacja. Dlatego aplikacja się z niego nie uczy. Czy urządzenie mierzy wszystkie twoje panele? Czy twoje dane w „{paneel}” są poprawne?",
+  "ilLeert": "Aplikacja uczy się z twoich paneli. Zmierzone dni: {n}.",
+  "ilWeg": "Zmierzone dni usunięto. Twoje własne wpisy zostają.",
+  "ilFactor": "",
+  "@ilFactor": {
+    "x-dart-only": true,
+    "x-dart-reason": "parameter lager (bool)",
+    "x-dart": "String ilFactor(int pct, {required bool lager}) =>\n      'Aplikacja spodziewa się teraz o ${percent(pct)} ${lager ? 'mniej' : 'więcej'}. Nauczyła się tego z twojej zmierzonej produkcji.';"
+  },
+  "ilFactorGoed": "Prognoza zgadza się z twoją zmierzoną produkcją.",
+  "ilMarge": "",
+  "@ilMarge": {
+    "x-dart-only": true,
+    "x-dart-reason": "call to percent",
+    "x-dart": "String ilMarge(int pct) =>\n      'W 4 na 5 dni twoje panele dały najwyżej o ${percent(pct)} więcej lub mniej, niż przewidywano.';"
+  },
+  "ilWaakhond": "Czy „{titel}” jest włączone? Wtedy liczy się też to, co mierzy sama aplikacja. Twoje własne wpisy mają pierwszeństwo.",
   "pakDag": "",
   "@pakDag": {
     "x-dart-only": true,
@@ -4187,6 +4225,10 @@
   "accuLaadPas": "Pozwól magazynowi energii ładować się dziś dopiero od około {tijd}. Wtedy będzie miał jeszcze miejsce, gdy będziesz mieć więcej prądu ze słońca, niż możesz oddać do sieci. Nie każda aplikacja magazynu pozwala ustawić godzinę startu.",
   "accuLaadPasMorgen": "Pozwól magazynowi energii ładować się jutro dopiero od około {tijd}. Wtedy będzie miał jeszcze miejsce, gdy będziesz mieć więcej prądu ze słońca, niż możesz oddać do sieci. Nie każda aplikacja magazynu pozwala ustawić godzinę startu.",
   "accuLaadPasWinst": "Jeśli słońce będzie takie, jak przewidujemy, zachowasz około {kwh} kWh słońca, które inaczej przepadłoby powyżej twojego limitu oddawania do sieci {watt} W.",
+  "verhuisKoppelVraag": "Czy połączone urządzenia przenosisz ze sobą?",
+  "verhuisKoppelUitleg": "Połączone: {namen}.\n\nJeśli je zabierasz, zachowaj połączenia. Zostają na miejscu? Wtedy aplikacja przestaje je odczytywać i usuwa ich klucze i hasła z tego telefonu. Zabierasz tylko część? Zachowaj je teraz, a resztę odłącz w „{plek}”.",
+  "verhuisKoppelHoud": "Zachowaj połączenia",
+  "verhuisKoppelWeg": "Usuń połączenia",
   "huisCameraUit": "SunMoment nie może jeszcze używać aparatu. Włącz aparat w ustawieniach telefonu. Albo wklej lub wpisz kod.",
   "allInNetzentgelt": "",
   "@allInNetzentgelt": {
@@ -4266,7 +4308,6 @@
   "regelStekkerVlaanderen": "Poniżej {watts} W i z licznikiem cyfrowym nie musisz zgłaszać zestawu. Od {watts} W albo ze starym licznikiem zgłoś go operatorowi sieci.",
   "nlDalNietAltijdGoedkoper": "Sprawdź też, czy tańsze godziny są naprawdę tańsze. U wielu sprzedawców kosztują tyle samo.",
   "regelPiekReferentie": "Opłata sieciowa ponad twoją moc referencyjną",
-  "regelUiterlijkVanaf": "Obowiązuje najpóźniej od {datum}. W niektórych obszarach sieci wcześniej.",
   "netbedrijfVerhuisd": "Po przeprowadzce możesz mieć innego operatora sieci.",
   "autoFaseUitleg": "",
   "@autoFaseUitleg": {
@@ -4544,7 +4585,7 @@
   "koppelGevorderdenUitleg": "Te urządzenia odczytuje się przez Modbus lub inny interfejs bez hasła. Włączasz go ty albo twój instalator. Najpierw przeczytaj ostrzeżenie.",
   "koppelOpenWaarschuwing": "Przeczytaj to, zanim włączysz ten interfejs. Nie ma on hasła. Gdy jest włączony, każde urządzenie w twojej sieci domowej, także urządzenie gościa lub zainfekowane, może odczytać twoje urządzenie, a czasem też nim sterować. Nie otwieraj w routerze żadnego portu do tego urządzenia. Wyłącz interfejs, gdy już nie korzystasz z połączenia: rozłączenie w SunMoment tego nie robi. Masz wątpliwości? Zostaw go wyłączonego; aplikacja działa też bez połączenia.",
   "koppelOpenUit": "Wyłącz interfejs w swoim urządzeniu, gdy już go nie używasz.",
-  "koppelNieuwLabel": "Nowość – jeszcze mało testowane z tą marką",
+  "koppelNieuwLabel": "Łączenie to nowość i jest jeszcze mało testowane. Test od razu pokazuje, czy działa u ciebie.",
   "koppelNieuwUitleg": "To połączenie powstało według dokumentacji producenta, ale nie zostało jeszcze potwierdzone raportem z testu na prawdziwym urządzeniu; test poniżej od razu pokaże, czy działa u ciebie.",
   "koppelGarantieAlgemeen": "Aplikacja tylko odczytuje pomiary i nie wysyła żadnych ustawień do twojego urządzenia. Za gwarancję odpowiada producent; w razie wątpliwości sprawdź warunki gwarancji.",
   "koppelGarantieMaker": "Aplikacja tylko odczytuje; w razie wątpliwości sprawdź warunki gwarancji.",

@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 
+import '../data/age_signal.dart';
 import '../background/notifications.dart' show Notifications;
 import '../billing/shop.dart';
 import '../config.dart';
@@ -72,7 +73,7 @@ Future<NewPhoneTodo> readNewPhoneTodo() async {
     // Ronde 8 (AI22): only when the file showed that the old phone was
     // linked ([phoneMoveWasLinked]).
     household = householdRowDue(
-        linkingExists: syncUrl.isNotEmpty,
+        linkingExists: syncUrl.isNotEmpty && !AgeSignal.underThirteen.value,
         wasLinked: syncUrl.isNotEmpty && await phoneMoveWasLinked(),
         linkedHere: syncUrl.isNotEmpty && await Household.load() != null);
   } catch (e) {

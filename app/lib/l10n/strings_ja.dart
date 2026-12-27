@@ -1511,6 +1511,9 @@ class StringsJa extends Strings {
   @override
   String get laatsteVoorStil =>
       "通知を引き続き受け取りますか？ここをタップするか、アプリを開いてください。そうしないと、通知は自動的に止まります。";
+  @override
+  String get laatsteVoorStilLente =>
+      "その後の通知は、春に太陽が戻ってきたときの多くても1回だけです。";
   // BACKLOG-DEVICES agent (16 November 2026): behind switches that are off in 1.0.
   @override
   String liveTweeBatterijen(int a, int b) =>
@@ -5155,6 +5158,9 @@ class StringsJa extends Strings {
   String get teWeinigZonKort =>
       '太陽光パネルの発電が家電には足りません。';
   @override
+  String get huisOnder16 =>
+      '16歳未満ですか？まず保護者に確認してください。';
+  @override
   String get huisQrUitleg =>
       '近くにいますか？もう1台のスマートフォンでこのコードを読み取ってください：「コードを持っている」→「コードを読み取る」。';
   @override
@@ -6011,6 +6017,41 @@ class StringsJa extends Strings {
   @override
   String leerFactor(int pct, int dagen, {required bool lager}) =>
       'アプリは現在${percent(pct)}${lager ? '少なめ' : '多め'}に予想しています。入力された$dagen日分から学習しました。';
+  // begin il
+  @override
+  String get ilTitel =>
+      'パワコンから学習';
+  @override
+  String get ilUitleg =>
+      '夕方以降、その日にパネルが発電した電力量をアプリが読み取ります。予報がお宅の屋根にだんだん合ってきます。機器がすべてのパネルを計測している必要があります。';
+  @override
+  String get ilWacht =>
+      'まだ丸1日の計測がありません。日没後に自宅で、2日続けてアプリを開いてください。';
+  @override
+  String ilControle(int n) =>
+      '計測した日数：5日中$n日。そのあとアプリが学習します。';
+  @override
+  String ilAnders(String paneel) =>
+      '計測値がアプリの予想と大きく違います。そのためアプリは学習しません。機器はすべてのパネルを計測していますか？「$paneel」の内容は正しいですか？';
+  @override
+  String ilLeert(int n) =>
+      'アプリがパネルから学習しています。計測した日数：$n。';
+  @override
+  String get ilWeg =>
+      '計測した日を削除しました。ご自分で入力した分は残ります。';
+  @override
+  String ilFactor(int pct, {required bool lager}) =>
+      'アプリは現在${percent(pct)}${lager ? '少なめ' : '多め'}に予想しています。計測した発電量から学習しました。';
+  @override
+  String get ilFactorGoed =>
+      '予報は計測した発電量と合っています。';
+  @override
+  String ilMarge(int pct) =>
+      '5日のうち4日は、パネルの発電量と予想の差が${percent(pct)}以内でした。';
+  @override
+  String ilWaakhond(String titel) =>
+      '「$titel」がオンですか？その場合はアプリが計測した分も数えます。ご自分で入力した分が優先です。';
+  // end il
   @override
   String leerFactorGoed(int dagen) => '予報は入力された値と合っています（$dagen日分）。';
   @override
@@ -8096,6 +8137,16 @@ class StringsJa extends Strings {
   String zelfdePanelenUitleg({required bool batterij}) =>
       "同じパネルの場合は、影の設定と、アプリがパネルについて学んだ内容が消えます。パネル${batterij ? 'と蓄電池' : ''}の設定はそのまま残ります。";
   @override
+  String get verhuisKoppelVraag =>
+      "接続した機器も一緒に引っ越しますか？";
+  @override
+  String verhuisKoppelUitleg(String namen, String plek) =>
+      "接続中：$namen\n\n持っていく場合は、接続を残してください。前の家に置いていきますか？その場合、アプリは読み取りをやめ、その機器のキーとパスワードをこのスマートフォンから消去します。一部だけ持っていきますか？今は残しておき、残りの機器は「$plek」で接続を解除してください。";
+  @override
+  String get verhuisKoppelHoud => "接続を残す";
+  @override
+  String get verhuisKoppelWeg => "接続を消去";
+  @override
   String verhuisOokGewist(String namen) => '次の設定も消えます：$namen。';
   @override
   String verhuisDakOokGewist(String ja, String namen) =>
@@ -8159,10 +8210,6 @@ class StringsJa extends Strings {
   @override
   String get regelPiekReferentie =>
       "基準電力を超えた分の託送料金";
-  // Fixer 63: a rule whose start differs per grid area (capacity-at).
-  @override
-  String regelUiterlijkVanaf(String datum) =>
-      "適用開始：遅くとも$datum。一部の送配電エリアではもっと早く。";
 
   // fixer 66 (review 169): why the grid company list opens by itself
   // after a move in Denmark.
@@ -8821,7 +8868,7 @@ class StringsJa extends Strings {
       "使わなくなったら、機器のインターフェースをオフに戻してください。";
   @override
   String get koppelNieuwLabel =>
-      "新規 – このメーカーではまだあまりテストされていません";
+      "機器の接続は新しい機能で、まだあまりテストされていません。お使いの機器で動くかは、テストですぐにわかります。";
   @override
   String get koppelNieuwUitleg =>
       "この接続はメーカーの資料をもとに作りましたが、実機でのテスト報告による確認はまだで、下のテストでお使いの機器で動くかすぐにわかります。";
@@ -8992,4 +9039,37 @@ class StringsJa extends Strings {
   @override
   String bespaardBekend(String bedrag) =>
       "料金がわかっている回の節約額：$bedrag。";
+  // The hours without power on a schedule.
+  @override
+  String get stroomuitvalTitel =>
+      '決まった停電の時間';
+  @override
+  String get stroomuitvalHint =>
+      '予定表どおりに停電しますか？時間を入力してください。';
+  @override
+  String get stroomuitvalUitleg =>
+      'お住まいの地域は予定表どおりに停電しますか？その時間をここに入力してください。アプリはその時間と、前後15分には何も予定を入れません。予定表が変わったら、ここで変更してください。アプリは予定表を自動では取得しません。';
+  @override
+  String get stroomuitvalDagen =>
+      '何曜日ですか？';
+  @override
+  String get stroomuitvalNacht =>
+      '夜中の0時をまたぐ場合は、始まる曜日を選んでください。';
+  @override
+  String get stroomuitvalGeenDag =>
+      '曜日を1つ以上選んでください。';
+  @override
+  String uitvalTimer(String namen, String tijd) =>
+      '$namen：開始前に停電があります。タイマーの設定が消えることがあります。$tijd以降に設定するほうが安心です。';
+  @override
+  String uitvalZon(String uren) =>
+      '予定表では、日差しのある時間帯に停電します（$uren）。そのため、アプリはその時間に何も予定を入れません。';
+  @override
+  String uitvalPastNiet(String namen, String uren, {required bool isToday}) =>
+      isToday
+          ? '今日は合う時間がありません：$namen。停電の時間（$uren）には予定を入れません。'
+          : '明日は合う時間がありません：$namen。停電の時間（$uren）には予定を入れません。';
+  @override
+  String uitvalUren(String uren) =>
+      '予定表による停電：$uren。';
 }

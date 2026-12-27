@@ -127,31 +127,38 @@ class _TwoColumns extends InheritedWidget {
 /// The bar grows with the text ([TextScaledIcons]). Three lines since
 /// Dec 2026: long fr/de/lt titles at 200% lost their second half.
 /// Lines that together fill the bar's whole height (two at the normal
-/// size, on a small phone) are drawn smaller, so the title does not touch
-/// the bar's top and bottom.
+/// size, on a small phone) are drawn smaller, as far as needed, so the
+/// title stays inside the bar.
 Widget appBarTitle(String text) => LayoutBuilder(builder: (context, box) {
       final style = DefaultTextStyle.of(context).style;
-      final words = TextPainter(
-        text: TextSpan(text: text, style: style),
-        textDirection: Directionality.of(context),
-        textScaler: MediaQuery.textScalerOf(context),
-      )..layout(maxWidth: box.maxWidth);
-      final lines = words.computeLineMetrics().length;
-      final tight = lines > 1 &&
-          words.height >
-              (Theme.of(context).appBarTheme.toolbarHeight ??
-                      kToolbarHeight) -
-                  8;
-      words.dispose();
+      final room = Theme.of(context).appBarTheme.toolbarHeight ?? kToolbarHeight;
+      (int, double) measure(TextStyle st) {
+        final words = TextPainter(
+          text: TextSpan(text: text, style: st),
+          textDirection: Directionality.of(context),
+          textScaler: MediaQuery.textScalerOf(context),
+        )..layout(maxWidth: box.maxWidth);
+        final out = (words.computeLineMetrics().length, words.height);
+        words.dispose();
+        return out;
+      }
+
+      TextStyle? smaller;
+      final (lines, height) = measure(style);
+      if (lines > 1 && height > room - 8) {
+        // As large as fits: three lines at 130% stood out of the bar.
+        for (final f in const [0.82, 0.76, 0.7, 0.64, 0.58]) {
+          smaller = TextStyle(fontSize: (style.fontSize ?? 22) * f, height: 1.2);
+          final (n, h) = measure(style.merge(smaller));
+          if (n <= 3 && h <= room) break;
+        }
+      }
       return WholeWords(
         child: Text(text,
             maxLines: 3,
             softWrap: true,
             overflow: TextOverflow.ellipsis,
-            style: tight
-                ? TextStyle(
-                    fontSize: (style.fontSize ?? 22) * 0.82, height: 1.2)
-                : null),
+            style: smaller),
       );
     });
 

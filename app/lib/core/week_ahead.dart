@@ -247,7 +247,8 @@ DayOutlook dayOutlook({
   // "best chance" and no day to wait for ([DayPlan.tooLittleSun]).
   final block =
       plan.tooLittleSun ? null : bestBlock(steps, acKw, quiet: quiet);
-  final windowed = plan.windowStartUtc != null;
+  // A window with (nearly) no power in it is no moment to wait for.
+  final windowed = plan.windowStartUtc != null && plan.windowCuts.isEmpty;
   return DayOutlook(
     day: day,
     index: index,
@@ -331,7 +332,7 @@ double bestWashKwh(List<WeatherStep> steps, List<double> acKw,
   for (var t = steps.first.startUtc;
       t.isBefore(end);
       t = t.add(const Duration(minutes: 30))) {
-    if (quiet != null && quiet.touches(t, t.add(washer.programDuration))) {
+    if (quiet != null && quiet.touchesRun(t, t.add(washer.programDuration))) {
       continue;
     }
     final share = sunShareAt(washer, t, sun, refit: true);
@@ -345,7 +346,7 @@ double bestWashKwh(List<WeatherStep> steps, List<double> acKw,
     final full = fullAtUtc;
     if (full != null &&
         full.isBefore(end) &&
-        !(quiet?.touches(full, full.add(washer.programDuration)) ?? false)) {
+        !(quiet?.touchesRun(full, full.add(washer.programDuration)) ?? false)) {
       saved = max(saved, batterySaved(full));
     }
     return saved;

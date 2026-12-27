@@ -1,5 +1,5 @@
-// The first plan after an update: the messages 1.0.34 had set on the phone
-// (test/fixtures/upgrade/messages_92.json) are replaced, not doubled, and
+// The first plan after an update: the messages a released build had set on
+// the phone (test/fixtures/upgrade/messages_NN.json) are replaced, not doubled, and
 // none goes missing.
 import 'dart:convert';
 import 'dart:io';
@@ -37,9 +37,14 @@ void main() {
     usePlaceZone(null);
   });
 
-  final homes = (jsonDecode(
-      File('test/fixtures/upgrade/messages_92.json').readAsStringSync())
-      as Map)['homes'] as Map;
+  final homes = {
+    for (final build in const [92, 93])
+      for (final e in ((jsonDecode(
+              File('test/fixtures/upgrade/messages_$build.json')
+                  .readAsStringSync()) as Map)['homes'] as Map)
+          .entries)
+        '$build ${e.key}': e.value as Map,
+  };
   for (final MapEntry(key: name, value: h) in homes.entries) {
     test('$name: every message once, at its own time', () async {
       ensureTzLoaded();

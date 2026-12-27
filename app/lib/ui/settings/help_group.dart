@@ -9,6 +9,7 @@ import 'dart:async';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart' show Clipboard, ClipboardData;
 
+import '../../data/age_signal.dart';
 import '../announce.dart' show barTime;
 import '../../config.dart';
 import '../../feedback/feedback_screen.dart';
@@ -125,7 +126,7 @@ class HelpGroup extends StatelessWidget {
           onTap: () => Navigator.of(context).push(MaterialPageRoute<void>(
               builder: (_) => const GlossaryScreen())),
         ),
-        ListTile(
+        NotUnderThirteen(child: ListTile(
           key: const ValueKey('bericht_rij'),
           contentPadding: EdgeInsets.zero,
           leading: const AppIcon(Icons.chat_bubble_outline),
@@ -136,7 +137,7 @@ class HelpGroup extends StatelessWidget {
           trailing: const AppIcon(Icons.chevron_right),
           onTap: () => Navigator.of(context).push(
               MaterialPageRoute(builder: (_) => const FeedbackScreen())),
-        ),
+        )),
         // A security problem (Cyber Resilience Act, art. 14 and 13(17);
         // internal notes, M6): the support mail with
         // the subject the terms ask for.
@@ -169,7 +170,8 @@ class HelpGroup extends StatelessWidget {
                       country: s.country))),
         ),
         // The terms of use on the privacy site; hidden without one, like
-        // the privacy statement. Dutch has its own translation.
+        // the privacy statement. Dutch has its own translation, French once
+        // kFrenchLegalOnline is on.
         if (privacySiteUrl.isNotEmpty)
           Semantics(
             onTapHint: S.opentInBrowser,
@@ -180,7 +182,9 @@ class HelpGroup extends StatelessWidget {
               title: WholeWordsText(S.voorwaarden),
               trailing: const AppIcon(Icons.open_in_new),
               onTap: () => openOrCopy(context, 
-                  termsUrl(dutch: s.language == AppLanguage.nl)),
+                  termsUrl(
+                      dutch: s.language == AppLanguage.nl,
+                      french: s.language == AppLanguage.fr)),
             ),
           ),
         // P074-2: the accessibility statement (EN 301 549, 12.1.1), also

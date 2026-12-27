@@ -317,7 +317,7 @@ void main() {
       expect(FreeCheapLine.textOf(_home(panels: false), monday), isNull);
     });
 
-    Future<void> today(WidgetTester t, Settings s, {int daysAgo = 70}) async {
+    Future<void> today(WidgetTester t, Settings s, {int daysAgo = 45}) async {
       t.view.physicalSize = const Size(400, 2400);
       t.view.devicePixelRatio = 1;
       addTearDown(t.view.reset);
@@ -425,7 +425,7 @@ void main() {
         shop = _PriceShop();
         await s.save();
         await SharedPreferencesAsync().setString('access_trial_start_utc',
-            utcNow().subtract(const Duration(days: 70)).toIso8601String());
+            utcNow().subtract(const Duration(days: 45)).toIso8601String());
         await t.pumpWidget(_app(TodayScreen(
           settings: s,
           weather: FakeWeatherSource(

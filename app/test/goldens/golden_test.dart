@@ -440,7 +440,7 @@ final _goldens = [
     setUp: () => shop = _FixedShop(),
     prefs: () => {
       'access_trial_start_utc':
-          _spring.toUtc().subtract(const Duration(days: 70)).toIso8601String(),
+          _spring.toUtc().subtract(const Duration(days: 45)).toIso8601String(),
     },
     height: 1400,
   ),

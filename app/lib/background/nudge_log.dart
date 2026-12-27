@@ -305,6 +305,60 @@ class NudgeLog {
     }
   }
 
+  /// The one message in a silence ([autoQuiet]): "De zon is terug" in
+  /// spring. Kept as 'opened|yyyy-mm-dd|UTC': the silence it belongs to
+  /// (when the app was last opened, [openedKey]), its day and its moment.
+  static const springKey = 'quiet_spring_v1';
+
+  /// The moment of the spring message of the current silence, or null when
+  /// none was set in it.
+  static Future<DateTime?> springAt() async {
+    final prefs = SharedPreferencesAsync();
+    final v = (await prefs.getString(springKey))?.split('|');
+    if (v == null || v.length != 3) return null;
+    if (v[0] != await prefs.getString(openedKey)) return null;
+    return DateTime.tryParse(v[2]);
+  }
+
+  /// Keeps the spring message about [day] at [atUtc]. An error is the
+  /// caller's: without a record the message must not go out.
+  static Future<void> springPlanned(DateTime day, DateTime atUtc) async {
+    final prefs = SharedPreferencesAsync();
+    await prefs.setString(
+        springKey,
+        '${await prefs.getString(openedKey) ?? ''}|${isoDay(day)}|'
+        '${atUtc.toUtc().toIso8601String()}');
+  }
+
+  /// The spring message that was still to come is taken away: it never
+  /// came, so a later sunny day may bring it.
+  static Future<void> forgetFutureSpring() async {
+    try {
+      final at = await springAt();
+      if (at != null && at.isAfter(utcNow())) {
+        await SharedPreferencesAsync().remove(springKey);
+      }
+    } catch (_) {
+      // At worst no message in this silence.
+    }
+  }
+
+  /// The last message that came by [now] (wall) since the app was last
+  /// opened, or null.
+  static Future<DateTime?> lastCameSinceOpened(DateTime now) async {
+    final opened = DateTime.tryParse(
+        await SharedPreferencesAsync().getString(openedKey) ?? '');
+    if (opened == null) return null;
+    DateTime? last;
+    for (final e in await _at.load()) {
+      final p = e.split('|');
+      final t = p.length == 2 ? DateTime.tryParse(p.last) : null;
+      if (t == null || !t.isAfter(opened) || t.isAfter(now)) continue;
+      if (last == null || t.isAfter(last)) last = t;
+    }
+    return last;
+  }
+
   /// Whether Today owes the card "De app was even stil".
   static Future<bool> wasQuiet() async {
     try {
@@ -550,6 +604,10 @@ class AheadLog {
         final wall =
             placeTime(DateTime.fromMillisecondsSinceEpoch(ms, isUtc: true));
         await NudgeLog.missed(wall);
+        // The spring message never showed: it may still come.
+        if ((await NudgeLog.springAt())?.millisecondsSinceEpoch == ms) {
+          await SharedPreferencesAsync().remove(NudgeLog.springKey);
+        }
       }
       await prefs.remove(missedKey);
     } catch (_) {

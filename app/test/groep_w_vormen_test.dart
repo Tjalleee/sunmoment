@@ -238,6 +238,31 @@ void main() {
     expect(bar.bottom - title.bottom, greaterThanOrEqualTo(4));
   });
 
+  testWidgets('a title of three lines stays inside the bar with large text',
+      (t) async {
+    if (!fonts) return markTestSkipped('no Roboto in the Flutter cache');
+    for (final scale in [1.3, 2.0]) {
+      for (final (l, title) in [
+        (AppLanguage.de, 'Günstige Netzstunden (§ 14a, Modul 3)'),
+        (AppLanguage.fr, 'Que donneraient 800 W sur mon balcon\u00A0?'),
+      ]) {
+        await show(
+            t,
+            TextScaledIcons(
+                child: Scaffold(
+                    appBar: AppBar(
+                        leading: const BackButton(),
+                        title: appBarTitle(title)))),
+            scale: scale,
+            l: l);
+        final bar = t.getRect(find.byType(AppBar));
+        final text = t.getRect(find.text(title));
+        expect(text.top, greaterThanOrEqualTo(bar.top), reason: '$scale');
+        expect(text.bottom, lessThanOrEqualTo(bar.bottom), reason: '$scale');
+      }
+    }
+  });
+
   testWidgets('a field label too long for a small phone stands above it',
       (t) async {
     if (!fonts) return markTestSkipped('no Roboto in the Flutter cache');

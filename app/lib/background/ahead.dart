@@ -24,6 +24,7 @@ import 'scheduler/message_policy.dart'
         eveningOutOfReach,
         priceMorningMessageFor,
         quietKeepsNightFree,
+        springMessagePossible,
         startNudgeFor;
 
 /// iOS (internal notes, 2c) and, as a safety net, Android (R11B, review 11,
@@ -631,7 +632,8 @@ Future<void> planAhead(
         m.withBody('${m.body}\n$line')
       else
         isoDay(m.day) == last
-            ? m.withBody('${m.body}\n${S.laatsteVoorStil}')
+            ? m.withBody('${m.body}\n${lastBeforeQuietLine(
+                spring: springMessagePossible(s, lockAtUtc: lockAtUtc))}')
             : m,
   ];
   final set = await scheduleAheadMessages(messages,

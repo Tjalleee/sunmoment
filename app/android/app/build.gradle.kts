@@ -12,6 +12,25 @@ val keystoreProperties = Properties().apply {
 // release with the debug key that Play rejects.
 val hasReleaseKey = rootProject.file("key.properties").exists()
 
+// The store's age signal: the one switch is kAgeSignal in lib/config.dart,
+// read here as text (as kDeviceLinkForAll below). Off: src/ageSignal/off,
+// an empty function, and Google's library is not in the app at all. On:
+// src/ageSignal/on with the library. `-P ageSignal=true` compiles and
+// tests that half without the switch; tool/age_signal.py checks that Dart,
+// Android and iOS agree.
+val ageSignal = run {
+    val found = Regex("""(?m)^const kAgeSignal = (true|false);$""")
+        .findAll(rootProject.file("../lib/config.dart").readText())
+        .map { it.groupValues[1] }.toList()
+    if (found.size != 1) {
+        throw GradleException(
+            "lib/config.dart: 'const kAgeSignal = true|false;' " +
+                "niet precies één keer gevonden (tool/age_signal.py).",
+        )
+    }
+    found[0] == "true" || project.findProperty("ageSignal")?.toString() == "true"
+}
+
 plugins {
     id("com.android.application")
     // The Flutter Gradle Plugin must be applied after the Android and Kotlin Gradle plugins.
@@ -112,6 +131,12 @@ android {
         }
     }
 
+    sourceSets.getByName("main").kotlin
+        .srcDir("src/ageSignal/${if (ageSignal) "on" else "off"}/kotlin")
+    if (ageSignal) {
+        sourceSets.getByName("test").kotlin.srcDir("src/ageSignal/test/kotlin")
+    }
+
     buildTypes {
         release {
             signingConfig = if (hasReleaseKey) {
@@ -138,6 +163,9 @@ dependencies {
     coreLibraryDesugaring("com.android.tools:desugar_jdk_libs:2.1.4")
     // Google Play In-App Review; the app asks for a rating only at milestones.
     implementation("com.google.android.play:review:2.0.2")
+    // Google Play Age Signals, only with kAgeSignal on: which age range
+    // the store shares where a law makes that mandatory (AgeSignalChannel.kt).
+    if (ageSignal) implementation("com.google.android.play:age-signals:0.0.6")
     // FileProvider: the file of "Naar een nieuwe telefoon" to the share
     // sheet (FileTransfer.kt). 1.17: WindowCompat.enableEdgeToEdge(window)
     // for Android 15 edge to edge (MainActivity.kt); needs compileSdk 36

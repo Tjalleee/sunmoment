@@ -41,6 +41,8 @@ import 'package:sunmoment/ui/rules_screen.dart';
 import 'package:sunmoment/ui/savings_screen.dart';
 import 'package:sunmoment/ui/settings/epsilon_fields.dart';
 import 'package:sunmoment/ui/settings/grid_hours_screen.dart';
+import 'package:sunmoment/ui/settings/outage_hours_screen.dart';
+import 'package:sunmoment/core/outage_windows.dart';
 import 'package:sunmoment/ui/settings/help_group.dart';
 import 'package:sunmoment/ui/settings_unreadable.dart';
 import 'package:sunmoment/ui/smart_plug_screen.dart';
@@ -127,6 +129,18 @@ final a11yCases = <A11yCase>[
       height: 2400),
   A11yCase('grid_hours',
       () => GridHoursScreen(settings: a11ySettings(), save: () async {}),
+      height: 2400),
+  A11yCase('outage_hours',
+      () => OutageHoursScreen(
+          settings: a11ySettings()
+            ..outages = const [
+              OutageSlot(840, 990),
+              OutageSlot(1320, 30, days: {1, 3, 5}),
+            ],
+          save: () async {}),
+      height: 2400),
+  A11yCase('outage_slot',
+      () => const OutageSlotScreen(slot: OutageSlot(1320, 30, days: {1, 3})),
       height: 2400),
   A11yCase('glossary', () => const GlossaryScreen(), height: 3000),
   A11yCase('tips', () => TipsScreen(settings: a11ySettings()), height: 3000),

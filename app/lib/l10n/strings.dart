@@ -59,6 +59,33 @@ export 'language.dart';
 /// translation is a compile error instead of an empty label. Never hardcode
 /// text in widgets: use [S].
 abstract class Strings {
+  /// The hours without power on a schedule (load shedding), under "Thuis en
+  /// weg": the row and its own screen. [stroomuitvalHint]: under the row
+  /// while no hours are filled in.
+  String get stroomuitvalTitel;
+  String get stroomuitvalHint;
+  String get stroomuitvalUitleg;
+
+  /// Above the seven weekdays of one slot, and under them for a slot past
+  /// midnight ([stroomuitvalNacht]) or without a day ([stroomuitvalGeenDag]).
+  String get stroomuitvalDagen;
+  String get stroomuitvalNacht;
+  String get stroomuitvalGeenDag;
+
+  /// The power goes off between now and the start: a timer may lose its
+  /// setting. [namen]: the appliances; [tijd]: the end of the last slot
+  /// before the start.
+  String uitvalTimer(String namen, String tijd);
+
+  /// The whole sunny part of the day lies in the hours without power
+  /// ([uren]: "09:00–17:00").
+  String uitvalZon(String uren);
+
+  /// Appliances the hours without power leave no moment for.
+  String uitvalPastNiet(String namen, String uren, {required bool isToday});
+
+  /// Under the car's and boiler's lines: the day's hours without power.
+  String uitvalUren(String uren);
   /// Group A (24 Dec 2026): after [pastNietInZon] when the day's sun lies
   /// wholly in the quiet hours ("Niet plannen als je slaapt", someone
   /// asleep by day): why nothing has a sunny moment. [van] and [tot] are
@@ -1528,6 +1555,9 @@ abstract class Strings {
   /// Persona 51: the line under the last message before the app goes
   /// quiet by itself (kAutoQuietAfter messages without a tap).
   String get laatsteVoorStil;
+  /// After [laatsteVoorStil], for a home that can still get "De zon is
+  /// terug" in spring during the silence.
+  String get laatsteVoorStilLente;
   // BACKLOG-DEVICES agent (16 November 2026,
   // internal notes): behind switches that are off
   // in 1.0: two batteries (kBatteryPair), the ongoing run (kRunOngoing),
@@ -3732,6 +3762,9 @@ abstract class Strings {
   /// without the day (two short lines; the widget shows it the evening
   /// before and on the day).
   String get teWeinigZonKort;
+  /// Housemates, above the buttons to link ([kAgeSignal]): someone under
+  /// 16 asks a parent first.
+  String get huisOnder16;
   /// Housemates: under the pairing code's QR code.
   String get huisQrUitleg;
   /// Read aloud for the QR code.
@@ -4338,6 +4371,18 @@ abstract class Strings {
   /// Watchdog card: what the entered yields changed in the forecast.
   String leerFactor(int pct, int dagen, {required bool lager});
   String leerFactorGoed(int dagen);
+  // "Leren van je omvormer" (data/device_yield.dart).
+  String get ilTitel;
+  String get ilUitleg;
+  String get ilWacht;
+  String ilControle(int n);
+  String ilAnders(String paneel);
+  String ilLeert(int n);
+  String get ilWeg;
+  String ilFactor(int pct, {required bool lager});
+  String get ilFactorGoed;
+  String ilMarge(int pct);
+  String ilWaakhond(String titel);
   /// Day card: a good day before [n] grey ones ("pak vandaag").
   String pakDag(int n, {required bool isToday});
   /// The end of the morning or evening message on such a day.
@@ -5091,6 +5136,13 @@ abstract class Strings {
   /// feed-in limit it is about ([watt], W).
   String accuLaadPasWinst(String kwh, String watt);
 
+  /// A move with linked devices: whether they come along; [namen]: what is
+  /// linked, [plek]: the screen where one device is unlinked.
+  String get verhuisKoppelVraag;
+  String verhuisKoppelUitleg(String namen, String plek);
+  String get verhuisKoppelHoud;
+  String get verhuisKoppelWeg;
+
   // fixer 96 (review 245): the camera permission is off on the scan
   // screen; the phone has a camera.
   String get huisCameraUit;
@@ -5214,9 +5266,6 @@ abstract class Strings {
   // Fixer 62 (finding 156): the rules screen's title for a capacity rule
   // on use above a reference power (Luxembourg), instead of [regelPiek].
   String get regelPiekReferentie;
-  /// Fixer 63: [regelVanaf] for a rule that starts on [datum] at the
-  /// latest and earlier in some grid areas (capacity-at).
-  String regelUiterlijkVanaf(String datum);
 
   // fixer 66 (review 169): why the grid company list opens by itself
   // after a move in Denmark.
@@ -5663,9 +5712,10 @@ abstract class Strings {
   String get koppelOpenWaarschuwing;
   /// K9: after unlinking such an interface.
   String get koppelOpenUit;
-  /// K9 (owner): under a brand without a passed test report; never "bèta".
+  /// K9: said once above the brand list while a brand in it has no passed
+  /// test report; never "bèta".
   String get koppelNieuwLabel;
-  /// K9: what that label means, one sentence under the chosen brand.
+  /// K9: the same for the chosen brand, one sentence at its test.
   String get koppelNieuwUitleg;
   /// K9 (advice step 5.7): the guarantee line of a brand whose maker states nothing of its own.
   String get koppelGarantieAlgemeen;

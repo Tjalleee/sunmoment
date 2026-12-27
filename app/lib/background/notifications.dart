@@ -540,6 +540,8 @@ class Notifications {
   /// gezet" ([morningActionRuns], notification_actions.dart), in the order
   /// of the plan.
   ///
+  /// [springAfter]: see [lastBeforeQuietLine].
+  ///
   /// True when it is scheduled; false when the time on [day] has passed
   /// (nothing then goes out).
   static Future<bool> scheduleMorning({
@@ -551,6 +553,7 @@ class Notifications {
     DateTime? day,
     List<MorningAction> runs = const [],
     DateTime? lockAtUtc,
+    bool springAfter = false,
   }) async {
     await init();
     // As scheduleReminder: the hour is the roof's, not the default zone's.
@@ -574,7 +577,8 @@ class Notifications {
       return false;
     }
     // GROUP-F (persona 51): the last one before the app goes quiet.
-    body = await withClosingLine(body, at, lockAtUtc);
+    body = await withClosingLine(body, at, lockAtUtc,
+        springAfter: springAfter);
     // Before the next time overwrites the record, keep one that already went
     // out: opening the app after today's message must not erase it.
     final prefs = SharedPreferencesAsync();
@@ -896,10 +900,13 @@ class Notifications {
   /// ([withLastBeforeQuiet]): shown again after a tap on a button, which
   /// already keeps the messages coming (NudgeLog.opened).
   static String _withoutQuietLine(String body) {
-    final line = '\n${S.laatsteVoorStil}';
-    return body.endsWith(line)
-        ? body.substring(0, body.length - line.length)
-        : body;
+    for (final spring in const [true, false]) {
+      final line = '\n${lastBeforeQuietLine(spring: spring)}';
+      if (body.endsWith(line)) {
+        return body.substring(0, body.length - line.length);
+      }
+    }
+    return body;
   }
 
   /// How long "Genoteerd" stays.
@@ -1434,6 +1441,7 @@ class Notifications {
     DateTime? day,
     bool aboutTonight = false,
     DateTime? lockAtUtc,
+    bool springAfter = false,
   }) async {
     await init();
     // Review 5, §4.6 (r5-c): with several houses, which one.
@@ -1454,7 +1462,8 @@ class Notifications {
       return false;
     }
     // GROUP-F (persona 51): the last one before the app goes quiet.
-    body = await withClosingLine(body, at, lockAtUtc);
+    body = await withClosingLine(body, at, lockAtUtc,
+        springAfter: springAfter);
     // As for the morning: keep the record of one that already went out.
     final prefs = SharedPreferencesAsync();
     final old = await prefs.getString(_eveningAtKey);
@@ -2843,10 +2852,20 @@ Future<String> withHouseName(String title) async {
 /// ([NudgeLog.lastBeforeQuiet]); a tap on it opens the app, and that keeps
 /// them coming. Worded so it stays true when a start message of the same
 /// day still follows.
-Future<String> withLastBeforeQuiet(String body) async =>
+///
+/// [springAfter]: see [lastBeforeQuietLine].
+Future<String> withLastBeforeQuiet(String body,
+        {bool springAfter = false}) async =>
     await NudgeLog.lastBeforeQuiet(placeNow())
-        ? '$body\n${S.laatsteVoorStil}'
+        ? '$body\n${lastBeforeQuietLine(spring: springAfter)}'
         : body;
+
+/// The line that the messages stop by themselves. With [spring] also that
+/// at most one more comes, when the sun is back in spring: only for a home
+/// that can get it (springMessagePossible, scheduler/message_policy.dart).
+String lastBeforeQuietLine({required bool spring}) => spring
+    ? '${S.laatsteVoorStil}${S.zinTussen}${S.laatsteVoorStilLente}'
+    : S.laatsteVoorStil;
 
 /// Group BR: "Proefperiode: eindigt morgen om 10:12. Daarna stoppen de
 /// meldingen." for a message at [at] in the last 24 hours before
@@ -2870,7 +2889,10 @@ String? trialEndLine(DateTime at, DateTime? lockAtUtc) {
 /// else the last one before the messages go quiet ([withLastBeforeQuiet]);
 /// never both.
 Future<String> withClosingLine(
-    String body, DateTime at, DateTime? lockAtUtc) async {
+    String body, DateTime at, DateTime? lockAtUtc,
+    {bool springAfter = false}) async {
   final line = trialEndLine(at, lockAtUtc);
-  return line == null ? await withLastBeforeQuiet(body) : '$body\n$line';
+  return line == null
+      ? await withLastBeforeQuiet(body, springAfter: springAfter)
+      : '$body\n$line';
 }

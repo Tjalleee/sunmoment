@@ -4,6 +4,7 @@ import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
+import '../data/age_signal.dart';
 import '../l10n/strings.dart';
 import 'error_log.dart';
 import 'feedback_kind.dart';
@@ -196,7 +197,8 @@ class CrashReportCard extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final theme = Theme.of(context);
-    return Padding(
+    return NotUnderThirteen(
+        child: Padding(
       key: const ValueKey('crash_rapport'),
       padding: const EdgeInsets.only(bottom: 12),
       child: Card(
@@ -247,6 +249,6 @@ class CrashReportCard extends StatelessWidget {
           ),
         ),
       ),
-    );
+    ));
   }
 }

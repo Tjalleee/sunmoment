@@ -1569,6 +1569,9 @@ class StringsLt extends Strings {
   @override
   String get laatsteVoorStil =>
       "Norite ir toliau gauti pranešimus? Palieskite čia arba atidarykite programėlę. Kitaip pranešimai sustos savaime.";
+  @override
+  String get laatsteVoorStilLente =>
+      "Po to gausite ne daugiau kaip vieną pranešimą, kai pavasarį sugrįš saulė.";
   // BACKLOG-DEVICES agent (16 November 2026): behind switches that are off in 1.0.
   @override
   String liveTweeBatterijen(int a, int b) =>
@@ -5220,6 +5223,9 @@ class StringsLt extends Strings {
   String get teWeinigZonKort =>
       'Jūsų moduliai pagamins per mažai elektros jūsų prietaisams.';
   @override
+  String get huisOnder16 =>
+      'Jums dar nėra 16 metų? Tada pirmiausia paklauskite vieno iš tėvų.';
+  @override
   String get huisQrUitleg =>
       'Esate šalia? Nuskaitykite šį kodą kitu telefonu: $huisHebCode, tada $huisScan.';
   @override
@@ -6102,6 +6108,41 @@ class StringsLt extends Strings {
   String leerFactor(int pct, int dagen, {required bool lager}) =>
       'Programėlė dabar tikisi ${percent(pct)} ${lager ? 'mažiau' : 'daugiau'}. '
       'To išmoko iš jūsų įvestų duomenų ($dagen ${_plural(dagen, one: 'diena', few: 'dienos', other: 'dienų')}).';
+  // begin il
+  @override
+  String get ilTitel =>
+      'Mokytis iš jūsų inverterio';
+  @override
+  String get ilUitleg =>
+      'Vakare programėlė nuskaito, kiek elektros jūsų moduliai tą dieną pagamino. Taip prognozė vis geriau atitinka jūsų stogą. Įrenginys turi matuoti visus jūsų modulius.';
+  @override
+  String get ilWacht =>
+      'Dar neišmatuota nė viena visa diena. Atidarykite programėlę du vakarus iš eilės, po saulėlydžio ir namuose.';
+  @override
+  String ilControle(int n) =>
+      'Išmatuota dienų: $n iš 5. Po to programėlė iš jų mokosi.';
+  @override
+  String ilAnders(String paneel) =>
+      'Matavimas labai skiriasi nuo to, ko tikisi programėlė. Todėl programėlė iš jo nesimoko. Ar įrenginys matuoja visus jūsų modulius? Ar jūsų duomenys skiltyje „$paneel“ teisingi?';
+  @override
+  String ilLeert(int n) =>
+      'Programėlė mokosi iš jūsų modulių. Išmatuota dienų: $n.';
+  @override
+  String get ilWeg =>
+      'Išmatuotos dienos pašalintos. Tai, ką įvedėte patys, lieka.';
+  @override
+  String ilFactor(int pct, {required bool lager}) =>
+      'Programėlė dabar tikisi ${percent(pct)} ${lager ? 'mažiau' : 'daugiau'}. To išmoko iš jūsų išmatuotos gamybos.';
+  @override
+  String get ilFactorGoed =>
+      'Prognozė atitinka jūsų išmatuotą gamybą.';
+  @override
+  String ilMarge(int pct) =>
+      '4 dienas iš 5 jūsų moduliai pagamino ne daugiau kaip ${percent(pct)} daugiau ar mažiau, nei tikėtasi.';
+  @override
+  String ilWaakhond(String titel) =>
+      'Ar „$titel“ įjungta? Tada skaičiuojama ir tai, ką išmatuoja pati programėlė. Pirmenybė teikiama tam, ką įvedate patys.';
+  // end il
   @override
   String leerFactorGoed(int dagen) =>
       'Prognozė atitinka tai, ką įvedėte ($dagen ${_plural(dagen, one: 'diena', few: 'dienos', other: 'dienų')}).';
@@ -8223,6 +8264,16 @@ class StringsLt extends Strings {
   String zelfdePanelenUitleg({required bool batterij}) =>
       "Tie patys moduliai? Tada programėlė ištrins šešėlį ir tai, ką išmoko apie jūsų modulius. Jūsų moduliai${batterij ? ' ir baterija' : ''} liks.";
   @override
+  String get verhuisKoppelVraag =>
+      "Ar prijungti įrenginiai keliauja kartu?";
+  @override
+  String verhuisKoppelUitleg(String namen, String plek) =>
+      "Prijungta: $namen.\n\nJei juos pasiimate, palikite ryšius. Jie lieka senoje vietoje? Tada programėlė nustoja skaityti ir ištrina jų raktus bei slaptažodžius iš šio telefono. Pasiimate tik dalį? Dabar palikite visus, o likusius atjunkite skiltyje „$plek“.";
+  @override
+  String get verhuisKoppelHoud => "Palikti ryšius";
+  @override
+  String get verhuisKoppelWeg => "Ištrinti ryšius";
+  @override
   String verhuisOokGewist(String namen) => 'Taip pat ištrinama: $namen.';
   @override
   String verhuisDakOokGewist(String ja, String namen) =>
@@ -8286,10 +8337,6 @@ class StringsLt extends Strings {
   @override
   String get regelPiekReferentie =>
       "Tinklo mokestis virš jūsų bazinės galios";
-  // Fixer 63: a rule whose start differs per grid area (capacity-at).
-  @override
-  String regelUiterlijkVanaf(String datum) =>
-      "Galioja vėliausiai nuo ${datumEind(datum)} Kai kuriose tinklo zonose anksčiau.";
 
   // fixer 66 (review 169): why the grid company list opens by itself
   // after a move in Denmark.
@@ -8948,7 +8995,7 @@ class StringsLt extends Strings {
       "Kai nebenaudosite sąsajos, vėl ją išjunkite savo įrenginyje.";
   @override
   String get koppelNieuwLabel =>
-      "Nauja – su šiuo prekės ženklu dar mažai išbandyta";
+      "Prijungimas yra naujas ir dar mažai išbandytas. Bandymas iškart parodo, ar jis veikia pas jus.";
   @override
   String get koppelNieuwUitleg =>
       "Šis ryšys sukurtas pagal gamintojo dokumentaciją, bet dar nepatvirtintas tikro įrenginio bandymo ataskaita; toliau esantis bandymas iškart parodys, ar jis veikia pas jus.";
@@ -9119,6 +9166,39 @@ class StringsLt extends Strings {
   @override
   String bespaardBekend(String bedrag) =>
       "Sutaupyta per ciklus, kurių kaina žinoma: $bedrag.";
+  // The hours without power on a schedule.
+  @override
+  String get stroomuitvalTitel =>
+      'Nuolatinės valandos be elektros';
+  @override
+  String get stroomuitvalHint =>
+      'Elektra išjungiama pagal grafiką? Įrašykite valandas.';
+  @override
+  String get stroomuitvalUitleg =>
+      'Elektra pas jus išjungiama pagal grafiką? Įrašykite tas valandas čia. Tada programėlė tomis valandomis nieko neplanuoja, taip pat ir ketvirtį valandos prieš jas ir po jų. Grafikas keičiasi? Pakeiskite jį čia, nes programėlė pati jo negauna.';
+  @override
+  String get stroomuitvalDagen =>
+      'Kuriomis dienomis?';
+  @override
+  String get stroomuitvalNacht =>
+      'Tęsiasi po vidurnakčio? Tada pasirinkite dieną, kurią prasideda.';
+  @override
+  String get stroomuitvalGeenDag =>
+      'Pasirinkite bent vieną dieną.';
+  @override
+  String uitvalTimer(String namen, String tijd) =>
+      '$namen: prieš paleidimą dings elektra. Tada laikmačio nustatymas gali išsitrinti. Geriau nustatykite jį po $tijd.';
+  @override
+  String uitvalZon(String uren) =>
+      'Pagal jūsų grafiką saulėtomis valandomis nėra elektros ($uren). Todėl programėlė tada nieko neplanuoja.';
+  @override
+  String uitvalPastNiet(String namen, String uren, {required bool isToday}) =>
+      isToday
+          ? 'Šiandien nėra tinkamo laiko: $namen. Programėlė nieko neplanuoja jūsų valandomis be elektros ($uren).'
+          : 'Rytoj nėra tinkamo laiko: $namen. Programėlė nieko neplanuoja jūsų valandomis be elektros ($uren).';
+  @override
+  String uitvalUren(String uren) =>
+      'Pagal jūsų grafiką nėra elektros: $uren.';
 }
 
 /// Lithuanian plural by the CLDR rules (plural.dart): [one] 1, 21, 31 …

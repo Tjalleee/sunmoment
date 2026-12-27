@@ -5,6 +5,7 @@
 import 'package:flutter/material.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
+import '../data/age_signal.dart';
 import '../core/place_clock.dart' show usePlaceZone;
 import '../data/settings.dart';
 import '../feedback/error_log.dart';
@@ -162,7 +163,7 @@ class _SettingsUnreadableScreenState extends State<SettingsUnreadableScreen> {
                 child: Text(S.opnieuwInstellen),
               ),
               const SizedBox(height: 8),
-              TextButton.icon(
+              NotUnderThirteen(child: TextButton.icon(
                 key: const ValueKey('onleesbaar_rapport'),
                 icon: const AppIcon(Icons.mail_outline),
                 label: Text(S.crashKaartKnop),
@@ -170,7 +171,7 @@ class _SettingsUnreadableScreenState extends State<SettingsUnreadableScreen> {
                     MaterialPageRoute<void>(
                         builder: (_) => const FeedbackScreen(
                             initialKind: FeedbackKind.fout))),
-              ),
+              )),
             ],
           ),
         ),

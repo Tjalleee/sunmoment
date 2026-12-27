@@ -117,7 +117,7 @@ PricePlan? pricePlan(
       oneAtATime: s.oneMachineAtATime,
       started: isToday ? started : const {},
       lastNight: isToday ? lastNight : const {},
-      quiet: s.quietRange,
+      quiet: s.noRunHours,
       // R12 #1: as the card; the timer's reach is no hard limit.
       timers: false,
       sunCost: sunCost,
@@ -162,7 +162,7 @@ PricePlan? pricePlan(
         // As the card: the cheap night may lie beyond the timer's reach
         // now; the run then says from when the timer can be set.
         timers: false,
-        quiet: s.quietRange,
+        quiet: s.noRunHours,
         // u2price (D53): tomorrow's daytime when it is cheap all day.
         oneAtATime: s.oneMachineAtATime,
         nextDayOk: s.planIntoNextDay(day),
@@ -196,6 +196,7 @@ PricePlan? pricePlan(
   }
   if (runs.isEmpty) return const PricePlan();
   final sorted = [...runs]..sort((a, b) => a.startUtc.compareTo(b.startUtc));
+  final cuts = s.outageWindows;
   return PricePlan(
       runs: sorted,
       cheapWindow: _cheapStretch(
@@ -203,7 +204,12 @@ PricePlan? pricePlan(
               ? cheapMomentOf(sorted, cheapAt)
               : sorted.first.startUtc,
           day,
-          cheapAt));
+          // The stretch ends where the power is cut on a schedule.
+          cuts == null
+              ? cheapAt
+              : (u) =>
+                  cheapAt(u) &&
+                  !cuts.touches(u, u.add(const Duration(minutes: 15)))));
 }
 
 /// How long a cheap stretch must be before it names a plan whose first
@@ -321,5 +327,11 @@ DayPlan pricePlanAsDay(PricePlan p, Settings s) {
     maxSurplusKw: 0,
     runs: runs,
     onPrice: true,
+    // A run set later than planned never slides into the hours without
+    // power.
+    quiet: switch (s.outageWindows) {
+      final cuts? => QuietHours.outages(cuts),
+      null => null,
+    },
   );
 }

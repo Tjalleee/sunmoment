@@ -4,6 +4,7 @@ import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_localizations/flutter_localizations.dart';
 
+import 'data/age_signal.dart';
 import 'billing/shop.dart';
 import 'devices/smart_plug.dart' show SmartPlugs, smartPlugAvailable;
 import 'config.dart'
@@ -509,6 +510,8 @@ Future<void> _startServices(Settings? settings) async {
   // folder, when it is on and due; again each time the app comes back.
   AutoBackup.settingsUnreadable = () => settingsUnreadable;
   AutoBackup.start();
+  // The store's age signal (kAgeSignal, off); nothing waits for it.
+  AgeSignal.start();
   // Masterplan R4 (off: kRuleRevocations): the signed list of withdrawn
   // rules; offline the last verified list stays.
   unawaited(ruleRevocationsReady().then((_) => refreshRuleRevocations()));

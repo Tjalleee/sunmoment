@@ -1563,6 +1563,9 @@ class StringsFi extends Strings {
   @override
   String get laatsteVoorStil =>
       "Haluatko saada ilmoituksia jatkossakin? Napauta tätä tai avaa sovellus. Muuten ilmoitukset loppuvat itsestään.";
+  @override
+  String get laatsteVoorStilLente =>
+      "Sen jälkeen saat enintään yhden ilmoituksen, kun aurinko palaa keväällä.";
   // BACKLOG-DEVICES agent (16 November 2026): behind switches that are off in 1.0.
   @override
   String liveTweeBatterijen(int a, int b) =>
@@ -5219,6 +5222,9 @@ class StringsFi extends Strings {
   String get teWeinigZonKort =>
       'Paneelisi tuottavat liian vähän sähköä laitteillesi.';
   @override
+  String get huisOnder16 =>
+      'Oletko alle 16-vuotias? Kysy sitten ensin vanhemmaltasi.';
+  @override
   String get huisQrUitleg =>
       'Vierekkäin? Skannaa koodi toisella puhelimella: Minulla on koodi, sitten Skannaa koodi.';
   @override
@@ -6085,6 +6091,41 @@ class StringsFi extends Strings {
   @override
   String leerFactor(int pct, int dagen, {required bool lager}) =>
       'Sovellus odottaa nyt ${percent(pct)} ${lager ? 'vähemmän' : 'enemmän'}. Se oppi sen $dagen syöttämästäsi päivästä.';
+  // begin il
+  @override
+  String get ilTitel =>
+      'Opi invertteristäsi';
+  @override
+  String get ilUitleg =>
+      'Illalla sovellus lukee, kuinka paljon sähköä paneelisi tuottivat sinä päivänä. Näin ennuste sopii kattoosi yhä paremmin. Laitteen pitää mitata kaikki paneelisi.';
+  @override
+  String get ilWacht =>
+      'Yhtään kokonaista päivää ei ole vielä mitattu. Avaa sovellus kahtena iltana peräkkäin, auringonlaskun jälkeen ja kotona.';
+  @override
+  String ilControle(int n) =>
+      'Mitattuja päiviä: $n/5. Sen jälkeen sovellus oppii niistä.';
+  @override
+  String ilAnders(String paneel) =>
+      'Mittaus poikkeaa paljon siitä, mitä sovellus odottaa. Siksi sovellus ei opi siitä. Mittaako laite kaikki paneelisi? Ovatko tietosi kohdassa ”$paneel” oikein?';
+  @override
+  String ilLeert(int n) =>
+      'Sovellus oppii paneeleistasi. Mitattuja päiviä: $n.';
+  @override
+  String get ilWeg =>
+      'Mitatut päivät on poistettu. Itse syöttämäsi tiedot säilyvät.';
+  @override
+  String ilFactor(int pct, {required bool lager}) =>
+      'Sovellus odottaa nyt ${percent(pct)} ${lager ? 'vähemmän' : 'enemmän'}. Se oppi sen mitatusta tuotostasi.';
+  @override
+  String get ilFactorGoed =>
+      'Ennuste vastaa mitattua tuottoasi.';
+  @override
+  String ilMarge(int pct) =>
+      'Neljänä päivänä viidestä paneelisi tuottivat enintään ${percent(pct)} enemmän tai vähemmän kuin odotettiin.';
+  @override
+  String ilWaakhond(String titel) =>
+      'Onko ”$titel” päällä? Silloin myös sovelluksen omat mittaukset lasketaan mukaan. Itse syöttämäsi tiedot menevät edelle.';
+  // end il
   @override
   String leerFactorGoed(int dagen) =>
       'Ennuste vastaa syöttämiäsi tietoja ($dagen päivää).';
@@ -8200,6 +8241,16 @@ class StringsFi extends Strings {
   String zelfdePanelenUitleg({required bool batterij}) =>
       "Samat paneelit? Silloin sovellus poistaa varjon ja sen, mitä se on oppinut paneeleistasi. Paneelisi${batterij ? ' ja akkusi' : ''} säilyvät.";
   @override
+  String get verhuisKoppelVraag =>
+      "Tulevatko yhdistetyt laitteet mukaan?";
+  @override
+  String verhuisKoppelUitleg(String namen, String plek) =>
+      "Yhdistetty: $namen.\n\nJos otat ne mukaan, säilytä yhteydet. Jäävätkö ne paikoilleen? Silloin sovellus lopettaa lukemisen ja poistaa niiden avaimet ja salasanat tästä puhelimesta. Tuleeko vain osa mukaan? Säilytä ne nyt ja katkaise muiden yhteys kohdassa ”$plek”.";
+  @override
+  String get verhuisKoppelHoud => "Säilytä yhteydet";
+  @override
+  String get verhuisKoppelWeg => "Poista yhteydet";
+  @override
   String verhuisOokGewist(String namen) => 'Poistetaan myös: $namen.';
   @override
   String verhuisDakOokGewist(String ja, String namen) =>
@@ -8263,10 +8314,6 @@ class StringsFi extends Strings {
   @override
   String get regelPiekReferentie =>
       "Siirtomaksu viitetehon ylittävästä osasta";
-  // Fixer 63: a rule whose start differs per grid area (capacity-at).
-  @override
-  String regelUiterlijkVanaf(String datum) =>
-      "Voimassa viimeistään $datum alkaen. Joillakin verkkoalueilla aiemmin.";
 
   // fixer 66 (review 169): why the grid company list opens by itself
   // after a move in Denmark.
@@ -8925,7 +8972,7 @@ class StringsFi extends Strings {
       "Poista liitäntä käytöstä laitteestasi, kun et enää käytä sitä.";
   @override
   String get koppelNieuwLabel =>
-      "Uusi – vielä vähän testattu tällä merkillä";
+      "Yhdistäminen on uutta ja vielä vähän testattu. Testi näyttää heti, toimiiko se sinulla.";
   @override
   String get koppelNieuwUitleg =>
       "Tämä yhteys on tehty valmistajan dokumentaation mukaan, mutta sitä ei ole vielä vahvistettu oikean laitteen testiraportilla; alla oleva testi näyttää heti, toimiiko se sinulla.";
@@ -9096,4 +9143,37 @@ class StringsFi extends Strings {
   @override
   String bespaardBekend(String bedrag) =>
       "Säästetty kerroilla, joiden hinta tiedetään: $bedrag.";
+  // The hours without power on a schedule.
+  @override
+  String get stroomuitvalTitel =>
+      'Kiinteät tunnit ilman sähköä';
+  @override
+  String get stroomuitvalHint =>
+      'Katkaistaanko sähkö aikataulun mukaan? Lisää tunnit.';
+  @override
+  String get stroomuitvalUitleg =>
+      'Katkaistaanko sinulta sähkö aikataulun mukaan? Lisää ne tunnit tähän. Sovellus ei silloin suunnittele mitään niille tunneille eikä varttiin ennen ja jälkeen. Muuttuuko aikataulu? Muuta se täällä, sillä sovellus ei hae sitä itse.';
+  @override
+  String get stroomuitvalDagen =>
+      'Minä päivinä?';
+  @override
+  String get stroomuitvalNacht =>
+      'Jatkuuko katko yli keskiyön? Valitse silloin päivä, jona se alkaa.';
+  @override
+  String get stroomuitvalGeenDag =>
+      'Valitse vähintään yksi päivä.';
+  @override
+  String uitvalTimer(String namen, String tijd) =>
+      '$namen: sähkö katkeaa ennen käynnistystä. Ajastimen asetus voi silloin kadota. Aseta se mieluummin vasta klo $tijd jälkeen.';
+  @override
+  String uitvalZon(String uren) =>
+      'Aikataulusi mukaan sähkö on poikki aurinkoisina tunteina ($uren). Siksi sovellus ei suunnittele silloin mitään.';
+  @override
+  String uitvalPastNiet(String namen, String uren, {required bool isToday}) =>
+      isToday
+          ? 'Tänään ei löydy aikaa: $namen. Sovellus ei suunnittele mitään tunneille, joina sinulla ei ole sähköä ($uren).'
+          : 'Huomenna ei löydy aikaa: $namen. Sovellus ei suunnittele mitään tunneille, joina sinulla ei ole sähköä ($uren).';
+  @override
+  String uitvalUren(String uren) =>
+      'Aikataulusi mukaan ei sähköä: $uren.';
 }

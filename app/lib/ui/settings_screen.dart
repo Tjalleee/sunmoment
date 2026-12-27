@@ -1,6 +1,7 @@
 import 'dart:async';
 import 'dart:convert';
 
+import '../data/age_signal.dart';
 import 'devices_screen.dart';
 import 'package:flutter/material.dart';
 
@@ -753,7 +754,11 @@ class _SettingsScreenState extends State<SettingsScreen>
             // Housemates: only when a sync server is set (config.dart).
             if (syncUrl.isNotEmpty)
               KeyedSubtree(
-                  key: _householdKey, child: HouseholdGroup(this).build()),
+                  key: _householdKey,
+                  // Linked already: the way to unlink stays.
+                  child: household == null
+                      ? NotUnderThirteen(child: HouseholdGroup(this).build())
+                      : HouseholdGroup(this).build()),
             if (houses case final hs? when hs.several && housesEnabled)
               HousesGroup(
                   key: const ValueKey(HousesGroup),

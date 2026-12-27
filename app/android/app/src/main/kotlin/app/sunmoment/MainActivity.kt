@@ -96,6 +96,9 @@ class MainActivity : FlutterActivity() {
         FolderBackup.register(this, flutterEngine.dartExecutor.binaryMessenger)
         // The household key in the Android Keystore (kAndroidKeystoreVault).
         KeystoreVault.register(this, flutterEngine.dartExecutor.binaryMessenger)
+        // The store's age signal; an empty function while kAgeSignal
+        // (lib/config.dart) is off (src/ageSignal/off).
+        AgeSignalChannel.register(this, flutterEngine.dartExecutor.binaryMessenger)
         MethodChannel(flutterEngine.dartExecutor.binaryMessenger, "app.sunmoment/widget")
             .setMethodCallHandler { call, result ->
                 val manager = AppWidgetManager.getInstance(applicationContext)

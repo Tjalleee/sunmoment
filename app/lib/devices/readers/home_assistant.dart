@@ -81,6 +81,7 @@ import 'dart:typed_data';
 import 'package:clock/clock.dart';
 
 import '../../core/live_reading.dart';
+import '../../core/panel_counter.dart';
 import '../device_reader.dart';
 import '../lan_hash.dart';
 
@@ -218,6 +219,26 @@ class HomeAssistantReader implements DeviceReader, DeviceInfoSource {
         }
         if (st != 200 || json is! Map || json['entity_id'] != id) return null;
         states.add(json);
+      }
+      if (askPanelCounter && _ok(pvEntity) == null) {
+        for (final id in e.pvEnergy.take(4)) {
+          final left = timeout - watch.elapsed;
+          if (left <= Duration.zero) break;
+          // An extra: without it the reading stands.
+          try {
+            final (st, json) = await getLanJson(
+              lanUri(secure ? 'https' : 'http', host, port ?? kHaPort,
+                  '/api/states/$id'),
+              timeout: left,
+              headers: {'Authorization': 'Bearer $_token'},
+            );
+            if (st == 200 && json is Map && json['entity_id'] == id) {
+              states.add(json);
+            }
+          } on DeviceException {
+            break;
+          }
+        }
       }
       return parse(
         prefs,
@@ -434,6 +455,7 @@ class HomeAssistantReader implements DeviceReader, DeviceInfoSource {
       batterySocPct: soc,
       batterySocs: socList,
       batteryWh: capKwh == null ? null : capKwh * 1000,
+      counter: p != null ? null : _counter(e, byId),
     );
     if (r.gridW == null &&
         r.pvW == null &&
@@ -443,6 +465,35 @@ class HomeAssistantReader implements DeviceReader, DeviceInfoSource {
       throw const DeviceException(DeviceFault.unknownAnswer, 'no values');
     }
     return r;
+  }
+
+  /// The panels' counter: the sum of the sensors the owner put under
+  /// "Solar production" in the energy dashboard (stat_energy_from), as old
+  /// as the one heard longest ago. Null when a panel source has none.
+  static PanelCounter? _counter(_EnergySensors e, Map<String, Map> byId) {
+    if (e.pvEnergy.isEmpty || e.pvEnergyMissing) return null;
+    var wh = 0.0, step = 0.0;
+    DateTime? oldest;
+    for (final id in e.pvEnergy) {
+      final st = byId[id];
+      final v = _value(st);
+      final f = switch (_unit(st)) {
+        'Wh' => 1.0,
+        'kWh' => 1000.0,
+        'MWh' => 1000000.0,
+        _ => null,
+      };
+      final at = [
+        for (final k in ['last_reported', 'last_updated'])
+          if (st?[k] case final String t) ?DateTime.tryParse(t)?.toUtc(),
+      ]..sort();
+      if (v == null || f == null || v < 0 || at.isEmpty) return null;
+      wh += v * f;
+      final own = stepOf(st!['state']) * f;
+      if (own > step) step = own;
+      if (oldest == null || at.last.isBefore(oldest)) oldest = at.last;
+    }
+    return PanelCounter.of(wh, stepWh: step, at: oldest, atPanels: true);
   }
 
   /// The sum of [ids]' power in W; null when any of them has no value (a
@@ -505,6 +556,8 @@ class HomeAssistantReader implements DeviceReader, DeviceInfoSource {
 class _EnergySensors {
   final List<String> grid = [];
   final List<String> pv = [];
+  final List<String> pvEnergy = [];
+  bool pvEnergyMissing = false;
   final List<String> batteryPower = [];
   final List<(String, double?)> soc = [];
   final List<double?> capacities = [];
@@ -532,6 +585,12 @@ class _EnergySensors {
         case 'solar':
           final r = HomeAssistantReader._ok(s['stat_rate']);
           if (r != null) e.pv.add(r);
+          final total = HomeAssistantReader._ok(s['stat_energy_from']);
+          if (total != null) {
+            e.pvEnergy.add(total);
+          } else {
+            e.pvEnergyMissing = true;
+          }
         case 'battery':
           final r = HomeAssistantReader._ok(s['stat_rate']);
           if (r != null) e.batteryPower.add(r);

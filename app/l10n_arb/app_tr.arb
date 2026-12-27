@@ -1,6 +1,21 @@
 {
   "@@locale": "tr",
   "@@x-source": "app/lib/l10n/strings_tr.dart",
+  "stroomuitvalTitel": "Elektriğin kesildiği sabit saatler",
+  "stroomuitvalHint": "Elektrik bir programa göre mi kesiliyor? Saatleri girin.",
+  "stroomuitvalUitleg": "Sizde elektrik bir programa göre mi kesiliyor? O saatleri buraya girin. Uygulama o saatlerde ve önceki ile sonraki on beş dakikada hiçbir şey planlamaz. Program değişirse buradan değiştirin, çünkü uygulama onu kendisi almaz.",
+  "stroomuitvalDagen": "Hangi günler?",
+  "stroomuitvalNacht": "Gece yarısından sonra da sürüyor mu? O zaman başladığı günü seçin.",
+  "stroomuitvalGeenDag": "En az bir gün seçin.",
+  "uitvalTimer": "{namen}: başlamadan önce elektrik kesiliyor. Zamanlayıcının ayarı silinebilir. Saat {tijd} sonrasında ayarlamanız daha iyi olur.",
+  "uitvalZon": "Programınıza göre güneşli saatlerde elektrik yok ({uren}). Bu yüzden uygulama o saatlerde hiçbir şey planlamaz.",
+  "uitvalPastNiet": "",
+  "@uitvalPastNiet": {
+    "x-dart-only": true,
+    "x-dart-reason": "parameter isToday (bool)",
+    "x-dart": "String uitvalPastNiet(String namen, String uren, {required bool isToday}) =>\n      isToday\n          ? 'Bugün uygun zaman yok: $namen. Uygulama elektriğinizin olmadığı saatlerde hiçbir şey planlamaz ($uren).'\n          : 'Yarın uygun zaman yok: $namen. Uygulama elektriğinizin olmadığı saatlerde hiçbir şey planlamaz ($uren).';"
+  },
+  "uitvalUren": "Programınıza göre elektrik yok: {uren}.",
   "zonAlleenStil": "Güneş yalnızca uygulamanın hiçbir şey planlamadığı saatlerde var ({van}–{tot}).",
   "besteKansGeenBeter": "",
   "@besteKansGeenBeter": {
@@ -985,6 +1000,7 @@
   "allesWissenHuizen": "Diğer evleriniz de silinir: {namen}.",
   "allesWissenHuishouden": "Bu telefon ev halkınızdan da ayrılır. Diğerleri kendi verilerini korur.",
   "laatsteVoorStil": "Bildirim almaya devam etmek ister misiniz? Buna dokunun veya uygulamayı açın. Aksi halde bildirimler kendiliğinden durur.",
+  "laatsteVoorStilLente": "Ondan sonra, ilkbaharda güneş geri döndüğünde en fazla bir bildirim daha gelir.",
   "liveTweeBatterijen": "",
   "@liveTweeBatterijen": {
     "x-dart-only": true,
@@ -2968,6 +2984,7 @@
     "x-dart": "String netbedrijfAndereZone({required bool oost}) => oost\n      ? 'Dağıtım şirketiniz Doğu Danimarka\\'da (DK2), yeriniz Batı Danimarka\\'da (DK1). Uygulama dağıtım şirketinizin fiyatlarını kullanır.'\n      : 'Dağıtım şirketiniz Batı Danimarka\\'da (DK1), yeriniz Doğu Danimarka\\'da (DK2). Uygulama dağıtım şirketinizin fiyatlarını kullanır.';"
   },
   "teWeinigZonKort": "Panelleriniz cihazlarınız için çok az elektrik üretiyor.",
+  "huisOnder16": "16 yaşından küçük müsünüz? Önce anne veya babanıza sorun.",
   "huisQrUitleg": "",
   "@huisQrUitleg": {
     "x-dart-only": true,
@@ -3577,6 +3594,27 @@
     "x-dart": "String leerFactor(int pct, int dagen, {required bool lager}) =>\n      'Uygulama artık ${percent(pct)} ${lager ? 'daha az' : 'daha fazla'} bekliyor. Bunu girdiğiniz $dagen günden öğrendi.';"
   },
   "leerFactorGoed": "Tahmin, girdiklerinizle uyuşuyor ({dagen} gün).",
+  "ilTitel": "İnvertörünüzden öğrenme",
+  "ilUitleg": "Uygulama akşamları panellerinizin o gün ne kadar elektrik ürettiğini okur. Böylece tahmin çatınıza giderek daha iyi uyar. Cihaz bütün panellerinizi ölçmelidir.",
+  "ilWacht": "Henüz tam bir gün ölçülmedi. Uygulamayı iki akşam üst üste, gün batımından sonra ve evdeyken açın.",
+  "ilControle": "Ölçülen gün: {n}/5. Ardından uygulama bunlardan öğrenir.",
+  "ilAnders": "Ölçüm, uygulamanın beklediğinden çok uzak. Bu yüzden uygulama ondan öğrenmiyor. Cihaz bütün panellerinizi ölçüyor mu? “{paneel}” altındaki bilgileriniz doğru mu?",
+  "ilLeert": "Uygulama panellerinizden öğreniyor. Ölçülen gün: {n}.",
+  "ilWeg": "Ölçülen günler silindi. Kendi girdikleriniz kalır.",
+  "ilFactor": "",
+  "@ilFactor": {
+    "x-dart-only": true,
+    "x-dart-reason": "parameter lager (bool)",
+    "x-dart": "String ilFactor(int pct, {required bool lager}) =>\n      'Uygulama artık ${percent(pct)} ${lager ? 'daha az' : 'daha fazla'} bekliyor. Bunu ölçülen üretiminizden öğrendi.';"
+  },
+  "ilFactorGoed": "Tahmin, ölçülen üretiminizle uyuşuyor.",
+  "ilMarge": "",
+  "@ilMarge": {
+    "x-dart-only": true,
+    "x-dart-reason": "call to percent",
+    "x-dart": "String ilMarge(int pct) =>\n      'Her 5 günün 4’ünde panelleriniz beklenenden en fazla ${percent(pct)} daha fazla ya da daha az üretti.';"
+  },
+  "ilWaakhond": "“{titel}” açık mı? O zaman uygulamanın kendi ölçtüğü de sayılır. Kendi girdikleriniz önceliklidir.",
   "pakDag": "",
   "@pakDag": {
     "x-dart-only": true,
@@ -4193,6 +4231,10 @@
   "accuLaadPas": "Bataryanızı bugün ancak saat {tijd} civarında şarj etmeye başlatın. Böylece şebekeye verebileceğinizden fazla güneş elektriğiniz olduğunda hâlâ yeri olur. Her batarya uygulaması bir başlangıç saati ayarlayamaz.",
   "accuLaadPasMorgen": "Bataryanızı yarın ancak saat {tijd} civarında şarj etmeye başlatın. Böylece şebekeye verebileceğinizden fazla güneş elektriğiniz olduğunda hâlâ yeri olur. Her batarya uygulaması bir başlangıç saati ayarlayamaz.",
   "accuLaadPasWinst": "Güneş beklendiği gibi gelirse, böylece aksi halde {watt} W şebekeye verme sınırınızın üstünde kaybolacak yaklaşık {kwh} kWh güneşi korursunuz.",
+  "verhuisKoppelVraag": "Bağlı cihazlarınız sizinle geliyor mu?",
+  "verhuisKoppelUitleg": "Bağlı: {namen}.\n\nYanınızda götürüyorsanız bağlantıları koruyun. Geride mi kalıyorlar? O zaman uygulama onları okumayı bırakır, anahtarlarını ve şifrelerini bu telefondan siler. Yalnızca bir kısmı mı geliyor? Şimdilik koruyun, kalanların bağlantısını “{plek}” bölümünde kesin.",
+  "verhuisKoppelHoud": "Bağlantıları koru",
+  "verhuisKoppelWeg": "Bağlantıları sil",
   "huisCameraUit": "SunMoment henüz kamerayı kullanamıyor. Telefonunuzun ayarlarından kameraya izin verin. Ya da kodu yapıştırın veya yazın.",
   "allInNetzentgelt": "",
   "@allInNetzentgelt": {
@@ -4272,7 +4314,6 @@
   "regelStekkerVlaanderen": "{watts} watt'ın altında ve dijital sayaçla setinizi bildirmeniz gerekmez. {watts} watt ve üzerinde ya da eski bir sayaçla dağıtım şirketinize bildirin.",
   "nlDalNietAltijdGoedkoper": "Ucuz saatlerin gerçekten daha ucuz olup olmadığına da bakın. Birçok tedarikçide fiyat aynıdır.",
   "regelPiekReferentie": "Referans gücünüzün üstündeki şebeke ücreti",
-  "regelUiterlijkVanaf": "Geçerlilik başlangıcı: en geç {datum}. Bazı şebeke bölgelerinde daha erken.",
   "netbedrijfVerhuisd": "Taşındınız. Dağıtım şirketiniz artık farklı olabilir.",
   "autoFaseUitleg": "",
   "@autoFaseUitleg": {
@@ -4535,7 +4576,7 @@
   "koppelGevorderdenUitleg": "Bu cihazlar Modbus veya şifresiz başka bir arayüz üzerinden okunur. Bunu siz veya kurulumcunuz açar. Önce uyarıyı okuyun.",
   "koppelOpenWaarschuwing": "Bu arayüzü açmadan önce bunu okuyun. Şifresi yoktur. Açık olduğu sürece ev ağınızdaki her cihaz, bir misafirin cihazı veya virüslü bir cihaz da, cihazınızı okuyabilir ve bazen kontrol de edebilir. Modeminizde bu cihaza port açmayın. Bağlantıyı artık kullanmadığınızda arayüzü tekrar kapatın: SunMoment'te bağlantıyı kesmek bunu yapmaz. Emin değil misiniz? Kapalı bırakın; uygulama bağlantı olmadan da çalışır.",
   "koppelOpenUit": "Artık kullanmadığınızda cihazınızdaki arayüzü tekrar kapatın.",
-  "koppelNieuwLabel": "Yeni – bu markayla henüz az test edildi",
+  "koppelNieuwLabel": "Cihaz bağlama yeni ve henüz az test edildi. Test, sizde çalışıp çalışmadığını hemen gösterir.",
   "koppelNieuwUitleg": "Bu bağlantı üreticinin belgelerine göre yapıldı, ancak henüz gerçek bir cihazdan gelen bir test raporuyla doğrulanmadı; aşağıdaki test sizde çalışıp çalışmadığını hemen gösterir.",
   "koppelGarantieAlgemeen": "Uygulama yalnızca ölçüm değerlerini okur ve cihazınıza hiçbir ayar göndermez. Garanti üreticinin sorumluluğundadır; emin değilseniz garanti koşullarınıza bakın.",
   "koppelGarantieMaker": "Uygulama yalnızca okur; emin değilseniz garanti koşullarınıza bakın.",

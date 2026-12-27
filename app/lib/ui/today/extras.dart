@@ -723,7 +723,7 @@ double yesterdayMinKwh(Settings? s) => s == null
 bool recentYieldEntered(YieldLog log, String today) {
   final t = DateTime.parse(today);
   final from = isoDay(DateTime(t.year, t.month, t.day - watchdogDays));
-  return log.actual.keys.any((d) => d.compareTo(from) >= 0);
+  return log.yieldDays.any((d) => d.compareTo(from) >= 0);
 }
 
 /// Whether "Klopte gisteren?" (or the quiet way to enter yesterday's
@@ -916,15 +916,22 @@ String? yesterdayCompareLine({double? expected, double? actual}) {
 /// whenever a factor counts, also before the watchdog has enough days and
 /// with "Controleer je installatie". Null when none counts, or when the
 /// limits leave the forecast as it was while the days say otherwise.
-String? learnedLine(Settings s, int days) {
+/// [measured]: a linked device measured (some of) the days, so "die je
+/// invulde" is not true.
+String? learnedLine(Settings s, int days, {bool measured = false}) {
   final f = s.activeYieldFactor;
   if (f == null) return null;
   final applied = s.computedCalibration() / s.yearlyFactor();
   if (applied < 0.97 || applied > 1.03) {
+    if (measured) {
+      return S.ilFactor(((applied - 1).abs() * 100).round(),
+          lager: applied < 1);
+    }
     return S.leerFactor(((applied - 1).abs() * 100).round(), days,
         lager: applied < 1);
   }
-  return f < 0.97 || f > 1.03 ? null : S.leerFactorGoed(days);
+  if (f < 0.97 || f > 1.03) return null;
+  return measured ? S.ilFactorGoed : S.leerFactorGoed(days);
 }
 
 /// What the answers to "Klopte gisteren?" changed in the forecast, as
@@ -960,7 +967,10 @@ String? marginLine(Settings s, YieldLog log, {DateTime? today}) {
       today: today ?? placeNow(),
       ratedKw: s.toPvSystem().ratedAcKw,
       skipDays: s.snowDays);
-  return m == null ? null : S.margeEigenDagen(m.pct, m.days);
+  if (m == null) return null;
+  return log.measured.isEmpty
+      ? S.margeEigenDagen(m.pct, m.days)
+      : S.ilMarge(m.pct);
 }
 
 class YesterdayCard extends StatefulWidget {
@@ -1006,7 +1016,7 @@ class YesterdayCard extends StatefulWidget {
       return true;
     }
     return await _askDue(log, firstWeek: firstWeek, settings: settings) ||
-        log.actual.isNotEmpty;
+        log.yieldDays.isNotEmpty;
   }
 
   /// Yields were entered, but too few to teach the forecast anything, and
@@ -1015,7 +1025,7 @@ class YesterdayCard extends StatefulWidget {
   static bool _needsMore(YieldLog log, Settings s) =>
       s.activeYieldFactor == null &&
       !s.yieldThrottled &&
-      !log.actual.containsKey(_YesterdayCardState._key(-1));
+      log.yieldOf(_YesterdayCardState._key(-1)) == null;
 
   static Future<bool> _askDue(YieldLog log,
       {required bool firstWeek, Settings? settings}) async {
@@ -1382,7 +1392,7 @@ class _YesterdayCardState extends State<YesterdayCard> {
   List<Widget> _compareLine(BuildContext context) {
     final log = _log;
     if (!widget.compare || log == null) return const [];
-    final actual = log.actual[_key(-1)];
+    final actual = log.yieldOf(_key(-1));
     if (actual == null && !widget.alwaysEntry) return const [];
     final line =
         yesterdayCompareLine(expected: log.shown[_key(-1)], actual: actual);
@@ -1425,7 +1435,7 @@ class _YesterdayCardState extends State<YesterdayCard> {
     if (log == null) return const SizedBox.shrink();
     // Yields entered long ago only: the question again when due, else
     // the watchdog ([recentYieldEntered]).
-    final old = log.actual.isNotEmpty;
+    final old = log.yieldDays.isNotEmpty;
     if (!_showsWatchdog(log)) {
       // r5-b (review 5, §5.4): not in the first week, and not about a day
       // the app expected little from (below [yesterdayMinKwh]: nothing
@@ -1513,7 +1523,8 @@ class _YesterdayCardState extends State<YesterdayCard> {
         skipDays: widget.settings.snowDays);
     // What the entered days changed in the forecast.
     final days = widget.settings.yieldFactorDays;
-    final learned = learnedLine(widget.settings, days);
+    final learned = learnedLine(widget.settings, days,
+        measured: log.measured.isNotEmpty);
     // c5pkg3 (concurrentie p4, step 3): the margin from the user's own
     // days, where the card compares (Settings; Today with the switch).
     final margin = widget.compare ? marginLine(widget.settings, log) : null;
@@ -1579,7 +1590,9 @@ class _YesterdayCardState extends State<YesterdayCard> {
                     builder: (context) => AlertDialog(
                       title: WholeWordsText(S.waakhondUitlegTitel, maxWidth: dialogTitleWidth(context)),
                       content: SingleChildScrollView(
-                          child: FirstThenMore(S.waakhondUitleg)),
+                          child: FirstThenMore(widget.settings.learnFromDevice
+                              ? '${S.waakhondUitleg}\n\n${S.ilWaakhond(S.ilTitel)}'
+                              : S.waakhondUitleg)),
                       actions: [
                         TextButton(
                           onPressed: () => Navigator.pop(context),

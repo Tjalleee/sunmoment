@@ -19,6 +19,7 @@ import '../../core/price_advice.dart';
 import '../../background/notifications.dart'
     show Notifications;
 import '../../core/day_plan.dart';
+import '../../core/outage_text.dart';
 import '../../core/day_sentence.dart' show endTimeClock, smallAfterColon;
 import '../../core/run_view.dart';
 import '../../core/also_good.dart';
@@ -616,7 +617,7 @@ String? alsoGoodOnPriceLine(Settings s, DateTime day, Appliance a,
   final byId = {for (final x in s.toAppliances()) x.id: x};
   final found = alsoGoodOnPrice(hours, a, run.startUtc,
       notBeforeUtc: from,
-      quiet: s.quietRange,
+      quiet: s.noRunHours,
       // As the plan itself ([Settings.sunCostsFeedIn]).
       sunCost: s.sunCostsFeedIn ? sunUpAt(s.lat, s.lon) : null,
       others: [
@@ -1229,7 +1230,7 @@ class _TariffDayState extends State<TariffDayCard> {
     );
     }
 
-    final planned = planWith(s.quietRange);
+    final planned = planWith(s.noRunHours);
     // SLOT-LOGICA-3: until 07:00 a run of last night has its own row here
     // ("Aangezet om 23:00", with the way back, [ShiftLog.runsFor]); the
     // appliance's next run (tonight's) comes on the card when that row
@@ -1735,9 +1736,21 @@ class _TariffDayState extends State<TariffDayCard> {
       if (schedule != null || (hourly && widget.isToday)) {
         final inRuns = {for (final r in runs) ...r.applianceIds};
         final quiet = s.quietRange;
+        // The hours without power on a schedule are in the way: named
+        // before the quiet hours.
+        final cuts = s.outageWindows;
+        final cutOut = cuts == null
+            ? const <String>{}
+            : {for (final r in planWith(quiet).runs) ...r.applianceIds};
         final withoutQuiet = quiet == null
             ? const <String>{}
-            : {for (final r in planWith(null).runs) ...r.applianceIds};
+            : {
+                for (final r in planWith(cuts == null
+                        ? null
+                        : QuietHours.outages(cuts))
+                    .runs)
+                  ...r.applianceIds
+              };
         // With a second block (a midday rest) the line names the block
         // that is in the way: the second one for what fits beside the
         // first alone.
@@ -1747,7 +1760,8 @@ class _TariffDayState extends State<TariffDayCard> {
                 for (final r in planWith(QuietHours(
                         quiet!.fromHour, quiet.toHour,
                         fromMinute: quiet.fromMinute,
-                        toMinute: quiet.toMinute))
+                        toMinute: quiet.toMinute,
+                        outages: cuts))
                     .runs)
                   ...r.applianceIds
               };
@@ -1786,8 +1800,19 @@ class _TariffDayState extends State<TariffDayCard> {
                 (_) => S.klaarVoorPrijsPastNiet(name, _readyByClock(by)));
             continue;
           }
-          if (!withoutQuiet.contains(a.id) && !byHand) waitForNext = true;
-          if (withoutQuiet.contains(a.id)) {
+          if (!withoutQuiet.contains(a.id) &&
+              !cutOut.contains(a.id) &&
+              !byHand) {
+            waitForNext = true;
+          }
+          if (cutOut.contains(a.id)) {
+            final hours = outageDayText(s.outageWindows, widget.day);
+            add(
+                'cut',
+                name,
+                (names) => S.uitvalPastNiet(S.joinNames(names), hours,
+                    isToday: isToday));
+          } else if (withoutQuiet.contains(a.id)) {
             final q = besideFirst.contains(a.id) ? quiet!.also! : quiet!;
             final from = hhmm(DateTime(2000, 1, 1, q.fromHour, q.fromMinute));
             final to = hhmm(DateTime(2000, 1, 1, q.toHour, q.toMinute));
@@ -1838,6 +1863,19 @@ class _TariffDayState extends State<TariffDayCard> {
         missing.add(S.klaarVoorPrijsDuurder(
             S.applianceName(e.key), _readyByClock(by)));
       }
+      // The power goes off before a start: the timer may lose its setting.
+      if (widget.isToday && !timerUnknown(s)) {
+        missing.addAll(timerCutLines([
+          for (final r in runs)
+            for (final id in r.applianceIds)
+              if (byId[id] case final a?)
+                runView(LateRun(r.runOf(a), over: false), nowUtc),
+        ], nowUtc, s.outageWindows, except: {
+          ...started.keys,
+          ...widget.skipped.keys,
+          ...s.timerUnknownIds,
+        }));
+      }
       if (missing.isNotEmpty) {
         rows.add(Padding(
           // Alignment round (30 Nov 2026): under the runs' words, not
@@ -1866,8 +1904,11 @@ class _TariffDayState extends State<TariffDayCard> {
         // A day cheap at two prices: the stretch of the run's own price,
         // as the message and the widget ([pricePlan]).
         final band = hourly ? null : schedule!.bandAt(placeFields(from));
+        // The power is cut on a schedule: the stretch ends there.
+        final cuts = s.outageWindows;
         bool same(DateTime t) =>
             cheapAt(t) &&
+            !(cuts?.touches(t, t.add(step)) ?? false) &&
             (band == null || schedule!.bandAt(placeFields(t)) == band);
         var to = from;
         for (var n = 0; n < 96 && same(from.subtract(step)); n++) {

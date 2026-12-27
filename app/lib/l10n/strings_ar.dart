@@ -1629,6 +1629,9 @@ class StringsAr extends Strings {
   @override
   String get laatsteVoorStil =>
       "هل تريد الاستمرار في تلقي الإشعارات؟ اضغط على هذا الإشعار أو افتح التطبيق، وإلا فستتوقف الإشعارات تلقائيًا.";
+  @override
+  String get laatsteVoorStilLente =>
+      "بعد ذلك يصلك إشعار واحد على الأكثر، عندما تعود الشمس في الربيع.";
   // BACKLOG-DEVICES agent (16 November 2026): behind switches that are off in 1.0.
   @override
   String liveTweeBatterijen(int a, int b) =>
@@ -5280,6 +5283,9 @@ class StringsAr extends Strings {
   String get teWeinigZonKort =>
       'ألواحك الشمسية لا تنتج ما يكفي لأجهزتك.';
   @override
+  String get huisOnder16 =>
+      'هل عمرك أقل من 16 عامًا؟ اسأل أحد والديك أولًا.';
+  @override
   String get huisQrUitleg =>
       'هل أنتما بجانب بعضكما؟ امسح هذا الرمز بالهاتف الآخر: لديّ رمز، ثم امسح الرمز.';
   @override
@@ -6142,6 +6148,41 @@ class StringsAr extends Strings {
   @override
   String leerFactor(int pct, int dagen, {required bool lager}) =>
       'يتوقع التطبيق الآن ${percent(pct)} ${lager ? 'أقل' : 'أكثر'}. تعلّم ذلك مما أدخلته عن ${_ayyam(dagen, gen: true)}.';
+  // begin il
+  @override
+  String get ilTitel =>
+      'التعلّم من العاكس لديك';
+  @override
+  String get ilUitleg =>
+      'في المساء يقرأ التطبيق كم أنتجت ألواحك من الكهرباء في ذلك اليوم. هكذا تناسب التوقعات سطحك أكثر فأكثر. يجب أن يقيس الجهاز كل ألواحك.';
+  @override
+  String get ilWacht =>
+      'لم يُقَس يوم كامل بعد. يلزم فتح التطبيق مساءين متتاليين، بعد غروب الشمس وفي البيت.';
+  @override
+  String ilControle(int n) =>
+      'الأيام المقيسة: $n من 5. بعدها يتعلّم التطبيق منها.';
+  @override
+  String ilAnders(String paneel) =>
+      'القياس بعيد جدًا عمّا يتوقعه التطبيق. لذلك لا يتعلّم التطبيق منه. هل يقيس الجهاز كل ألواحك؟ هل بياناتك في «$paneel» صحيحة؟';
+  @override
+  String ilLeert(int n) =>
+      'يتعلّم التطبيق من ألواحك. الأيام المقيسة: $n.';
+  @override
+  String get ilWeg =>
+      'حُذفت الأيام المقيسة. ما أدخلته بنفسك يبقى.';
+  @override
+  String ilFactor(int pct, {required bool lager}) =>
+      'يتوقع التطبيق الآن ${percent(pct)} ${lager ? 'أقل' : 'أكثر'}. تعلّم ذلك من إنتاجك المقيس.';
+  @override
+  String get ilFactorGoed =>
+      'التوقعات تطابق إنتاجك المقيس.';
+  @override
+  String ilMarge(int pct) =>
+      'في 4 من كل 5 أيام، أنتجت ألواحك أكثر أو أقل من المتوقع بنسبة ${percent(pct)} على الأكثر.';
+  @override
+  String ilWaakhond(String titel) =>
+      'هل «$titel» مُفعَّل؟ عندها يُحسب أيضًا ما يقيسه التطبيق نفسه. ما أدخلته بنفسك له الأولوية.';
+  // end il
   @override
   String leerFactorGoed(int dagen) =>
       'التوقعات تطابق ما أدخلته (${_ayyam(dagen)}).';
@@ -8245,6 +8286,16 @@ class StringsAr extends Strings {
   String zelfdePanelenUitleg({required bool batterij}) =>
       "الألواح نفسها؟ عندها يمسح التطبيق الظل وما تعلّمه عن ألواحك. تبقى ألواحك${batterij ? ' وبطاريتك' : ''}.";
   @override
+  String get verhuisKoppelVraag =>
+      "هل ستنتقل أجهزتك المرتبطة معك؟";
+  @override
+  String verhuisKoppelUitleg(String namen, String plek) =>
+      "المرتبط: $namen.\n\nإذا كنت ستأخذها معك، فأبقِ على الربط. هل ستبقى في مكانها؟ عندها يتوقف التطبيق عن قراءتها ويحذف مفاتيحها وكلمات مرورها من هذا الهاتف. ستأخذ بعضها فقط؟ أبقِ عليها الآن وألغِ ربط الباقي في «$plek».";
+  @override
+  String get verhuisKoppelHoud => "الإبقاء على الربط";
+  @override
+  String get verhuisKoppelWeg => "حذف الربط";
+  @override
   String verhuisOokGewist(String namen) => 'يُمسح أيضًا: $namen.';
   @override
   String verhuisDakOokGewist(String ja, String namen) =>
@@ -8309,10 +8360,6 @@ class StringsAr extends Strings {
   @override
   String get regelPiekReferentie =>
       "رسوم الشبكة فوق قدرتك المرجعية";
-  // Fixer 63: a rule whose start differs per grid area (capacity-at).
-  @override
-  String regelUiterlijkVanaf(String datum) =>
-      "تسري في موعد أقصاه $datum. وفي بعض مناطق الشبكة قبل ذلك.";
 
   // fixer 66 (review 169): why the grid company list opens by itself
   // after a move in Denmark.
@@ -8971,7 +9018,7 @@ class StringsAr extends Strings {
       "أوقف الواجهة مجددًا على جهازك عندما لا تعود تستخدمها.";
   @override
   String get koppelNieuwLabel =>
-      "جديد – لم يُختبر كثيرًا بعد مع هذه العلامة";
+      "الربط ميزة جديدة لم تُختبر كثيرًا بعد. يُظهر الاختبار فورًا إن كان يعمل لديك.";
   @override
   String get koppelNieuwUitleg =>
       "صُنع هذا الربط وفق وثائق الشركة المصنّعة، لكن لم يؤكده بعد تقرير اختبار من جهاز حقيقي؛ ويُظهر الاختبار أدناه فورًا إن كان يعمل لديك.";
@@ -9142,4 +9189,37 @@ class StringsAr extends Strings {
   @override
   String bespaardBekend(String bedrag) =>
       "التوفير في التشغيلات المعروف سعرها: ${_ltr(bedrag)}.";
+  // The hours without power on a schedule.
+  @override
+  String get stroomuitvalTitel =>
+      'ساعات ثابتة بلا كهرباء';
+  @override
+  String get stroomuitvalHint =>
+      'هل تنقطع الكهرباء حسب جدول؟ يمكن إدخال الساعات هنا.';
+  @override
+  String get stroomuitvalUitleg =>
+      'هل تنقطع الكهرباء في البيت حسب جدول؟ يمكن إدخال تلك الساعات هنا. عندها لا يخطط التطبيق لأي شيء فيها، ولا في ربع الساعة قبلها وبعدها. إذا تغيّر الجدول فيجب تعديله هنا، لأن التطبيق لا يجلبه بنفسه.';
+  @override
+  String get stroomuitvalDagen =>
+      'في أي أيام؟';
+  @override
+  String get stroomuitvalNacht =>
+      'هل يستمر الانقطاع بعد منتصف الليل؟ يُختار عندها اليوم الذي يبدأ فيه.';
+  @override
+  String get stroomuitvalGeenDag =>
+      'يجب اختيار يوم واحد على الأقل.';
+  @override
+  String uitvalTimer(String namen, String tijd) =>
+      '$namen: تنقطع الكهرباء قبل البدء. قد يضيع عندها إعداد المؤقت. من الأفضل ضبطه بعد الساعة $tijd.';
+  @override
+  String uitvalZon(String uren) =>
+      'حسب الجدول تنقطع الكهرباء في الساعات المشمسة ($uren). لذلك لا يخطط التطبيق لأي شيء فيها.';
+  @override
+  String uitvalPastNiet(String namen, String uren, {required bool isToday}) =>
+      isToday
+          ? 'لا وقت مناسب اليوم لـ: $namen. لا يخطط التطبيق لأي شيء في الساعات التي بلا كهرباء ($uren).'
+          : 'لا وقت مناسب غدًا لـ: $namen. لا يخطط التطبيق لأي شيء في الساعات التي بلا كهرباء ($uren).';
+  @override
+  String uitvalUren(String uren) =>
+      'لا كهرباء حسب الجدول: $uren.';
 }

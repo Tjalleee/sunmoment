@@ -18,6 +18,7 @@ import '../config.dart'
         customHeavyMinutesEnabled,
         dryerLabelKwhEnabled,
         evReadyQuarterEnabled,
+        outageWindowsEnabled,
         plugBatteryEstimateEnabled,
         readyByEnabled,
         seasonalShadeEnabled,
@@ -36,6 +37,7 @@ import '../core/battery.dart'
 import '../core/pv_model.dart' show typicalYearKwh;
 import '../core/price_advice.dart'
     show AllInFormula, QuietHours, kSunFeedInWeight;
+import '../core/outage_windows.dart' show OutageSlot, OutageWindows;
 import '../core/quiet_hours.dart' show setAwakeHours;
 import '../core/plan_context.dart';
 import '../core/pv_system.dart';
@@ -793,11 +795,19 @@ class Settings {
   /// so they all agree.
   String? get ruleTown => country == Country.world ? placeName : null;
 
+  /// The state for the rule book: a world town's ([placeAdm]), or the
+  /// Austrian state where that has rules of its own ([austrianState]).
+  String? get ruleAdm => switch (country) {
+        Country.world => placeAdm,
+        Country.at => austrianState(placeName, placeArea, lon),
+        _ => null,
+      };
+
   /// The codes of the place for the rule book: the state or region, then
-  /// the country ("US-CA", "US"; "BE-WAL", "BE"; "ES").
+  /// the country ("US-CA", "US"; "BE-WAL", "BE"; "AT-2", "AT"; "ES").
   List<String> get rulePlaces => country == Country.world
       ? [?placeAdm, ?placeCc]
-      : [?ruleWhere(country, region), ?ruleWhere(country)];
+      : [?ruleAdm, ?ruleWhere(country, region), ?ruleWhere(country)];
 
   /// A capacity rule asks not to stack runs here ([peakChargeRuleFor]):
   /// the ten countries by region, a world town by its state or country
@@ -805,7 +815,7 @@ class Settings {
   CapacityRule? get peakChargeRule => peakChargeRuleFor(country,
       region: region,
       cc: country == Country.world ? placeCc : null,
-      adm: country == Country.world ? placeAdm : null,
+      adm: ruleAdm,
       town: ruleTown);
 
   bool get hasPeakCharge => peakChargeRule != null;
@@ -1114,7 +1124,7 @@ class Settings {
   /// Where the roof is, for the tariff presets.
   TariffPlace get tariffPlace => TariffPlace(country,
       cc: placeCc,
-      adm: placeAdm,
+      adm: placeAdm ?? ruleAdm,
       region: region,
       placeName: placeName,
       area: placeArea,
@@ -2188,6 +2198,7 @@ class Settings {
         heatingKw: heatingKw,
         profile: boilerProfileNow,
         anySun: boilerAnySun,
+        off: outageWindows,
         priceAt: boilerBandPriceAt);
   }
 
@@ -2435,6 +2446,26 @@ class Settings {
 
   /// The quiet hours as the price advice takes them, or null when off.
   QuietHours? get quietRange => rhythm.quietRange;
+
+  /// The hours in which the power is cut on a schedule (load shedding), as
+  /// typed under "Thuis en weg"; a fact about the house, so shared with
+  /// the housemates. JSON `outages`, stored only when not empty.
+  List<OutageSlot> outages;
+
+  /// [outages] as the plans read them; null without any, with the switch
+  /// off ([kOutageWindows]) and off-grid (there is no grid to fail).
+  OutageWindows? get outageWindows =>
+      outageWindowsEnabled && outages.isNotEmpty && offGrid == null
+          ? OutageWindows(outages)
+          : null;
+
+  /// The hours no plan may use: the quiet hours and the hours without
+  /// power. [quietRange] alone is about when people sleep (messages).
+  QuietHours? get noRunHours {
+    final cuts = outageWindows, quiet = quietRange;
+    if (cuts == null) return quiet;
+    return quiet?.withOutages(cuts) ?? QuietHours.outages(cuts);
+  }
 
   /// The step the dishwasher and the dryer really use (see above).
   // u1plan (C51): without a washing machine "the same as the washing
@@ -2846,6 +2877,11 @@ class Settings {
   /// On how many days [yieldFactor] rests (for the text).
   int yieldFactorDays;
 
+  /// "Leren van je omvormer" (data/device_yield.dart): this phone may make
+  /// whole days' yields of a linked device's counter and learn from them.
+  /// Off until the user turns it on. JSON `learnFromDevice`, only when true.
+  bool learnFromDevice = false;
+
   /// The learned [yieldFactor] when it is for this roof, else null.
   /// update 4 (a50 #35): never off-grid. There the inverter throttles the
   /// roof once the battery is full, so the day's yield is what the house
@@ -2990,6 +3026,7 @@ class Settings {
     Set<String>? awayAllowed,
     Set<String>? smallDevices,
     this.dryerMayRunAway = false,
+    this.outages = const [],
     Map<String, int>? readyBy,
     this.notifyAbroadOffsetMin,
     Set<String>? openAsks,
@@ -3677,6 +3714,9 @@ class Settings {
           },
         if (awakeFromHour != 7 || awakeUntilHour != 22)
           'awakeHours': {'from': awakeFromHour, 'to': awakeUntilHour},
+        // Only when not empty (older settings stay byte for byte).
+        if (outages.isNotEmpty)
+          'outages': [for (final o in outages) o.toJson()],
         'timersConfirmed': timersConfirmed,
         // Stored only when false: saving an older user's settings
         // unchanged stays byte for byte the same.
@@ -3728,6 +3768,7 @@ class Settings {
         if (yieldFactor != null) 'yieldFactor': yieldFactor,
         if (yieldFactorFor != null) 'yieldFactorFor': yieldFactorFor,
         if (yieldFactorDays > 0) 'yieldFactorDays': yieldFactorDays,
+        if (learnFromDevice) 'learnFromDevice': true,
         if (runsPerWeek.isNotEmpty) 'runsPerWeek': runsPerWeek,
         'lastCustomApplianceNo': lastCustomApplianceNo,
         'devices': ?devices.toJson(),
@@ -3776,6 +3817,7 @@ class Settings {
     }
     ..countryAnswers = _storedCountryAnswers(j['countryAnswers'])
     ..devices = DevicesConfig.fromJson(j['devices'])
+    ..learnFromDevice = j['learnFromDevice'] == true
     ..homeConnect = HomeConnectConfig.fromJson(j['homeConnect'])
     // Review 10 #18: a setup from before the number had no steps yet.
     ..settingsSchema = j['schema'] is num ? (j['schema'] as num).toInt() : 0
@@ -4140,6 +4182,7 @@ class Settings {
           for (final a in (j['awayAllowed'] as List?) ?? const [])
             if (a is String) a,
         },
+        outages: OutageWindows.listFromJson(j['outages']),
         smallDevices: {
           for (final a in (j['smallDevices'] as List?) ?? const [])
             if (a is String) a,

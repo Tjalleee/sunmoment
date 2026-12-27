@@ -1,6 +1,21 @@
 {
   "@@locale": "hu",
   "@@x-source": "app/lib/l10n/strings_hu.dart",
+  "stroomuitvalTitel": "Rendszeres áramszünet órái",
+  "stroomuitvalHint": "Menetrend szerint kapcsolják le az áramot? Add meg az órákat.",
+  "stroomuitvalUitleg": "Nálad menetrend szerint kapcsolják le az áramot? Add meg itt ezeket az órákat. Az app ezekre az órákra nem tervez semmit, és az előttük és utánuk lévő negyedórára sem. Változik a menetrend? Módosítsd itt, mert az app nem kéri le magától.",
+  "stroomuitvalDagen": "Mely napokon?",
+  "stroomuitvalNacht": "Éjfél után is tart? Akkor azt a napot válaszd, amelyen kezdődik.",
+  "stroomuitvalGeenDag": "Válassz legalább egy napot.",
+  "uitvalTimer": "{namen}: az indulás előtt elmegy az áram. Ilyenkor elveszhet az időzítő beállítása. Inkább csak {tijd} után állítsd be.",
+  "uitvalZon": "A menetrended szerint a napos órákban nincs áram ({uren}). Ezért az app akkorra nem tervez semmit.",
+  "uitvalPastNiet": "",
+  "@uitvalPastNiet": {
+    "x-dart-only": true,
+    "x-dart-reason": "parameter isToday (bool)",
+    "x-dart": "String uitvalPastNiet(String namen, String uren, {required bool isToday}) =>\n      isToday\n          ? 'Ma nincs megfelelő időpont: $namen. Az app nem tervez semmit az áram nélküli óráidra ($uren).'\n          : 'Holnap nincs megfelelő időpont: $namen. Az app nem tervez semmit az áram nélküli óráidra ($uren).';"
+  },
+  "uitvalUren": "A menetrended szerint nincs áram: {uren}.",
   "zonAlleenStil": "Nap csak azokban az órákban süt, amikor az app nem tervez semmit ({van}–{tot}).",
   "besteKansGeenBeter": "",
   "@besteKansGeenBeter": {
@@ -980,6 +995,7 @@
   "allesWissenHuizen": "A többi házad is törlődik: {namen}.",
   "allesWissenHuishouden": "Ez a telefon a háztartásodból is kilép. A többiek megtartják a saját adataikat.",
   "laatsteVoorStil": "Szeretnél továbbra is értesítéseket kapni? Koppints erre, vagy nyisd meg az appot. Különben az értesítések maguktól leállnak.",
+  "laatsteVoorStilLente": "Ezután legfeljebb még egyet kapsz, amikor tavasszal visszatér a nap.",
   "liveTweeBatterijen": "",
   "@liveTweeBatterijen": {
     "x-dart-only": true,
@@ -3014,6 +3030,7 @@
     "x-dart": "String netbedrijfAndereZone({required bool oost}) => oost\n      ? 'A hálózati elosztód Kelet-Dániában van (DK2), a településed Nyugat-Dániában (DK1). Az app a hálózati elosztód árait használja.'\n      : 'A hálózati elosztód Nyugat-Dániában van (DK1), a településed Kelet-Dániában (DK2). Az app a hálózati elosztód árait használja.';"
   },
   "teWeinigZonKort": "A paneleid túl kevés áramot adnak a készülékeidhez.",
+  "huisOnder16": "Még nem vagy 16 éves? Akkor előbb kérdezd meg az egyik szülődet.",
   "huisQrUitleg": "Egymás mellett vagytok? Olvasd be ezt a kódot a másik telefonnal: Van kódom, majd Kód beolvasása.",
   "huisQrLabel": "Kód QR-kódként. Olvasd be a másik telefonnal",
   "huisScan": "Kód beolvasása",
@@ -3623,6 +3640,27 @@
     "x-dart": "String leerFactor(int pct, int dagen, {required bool lager}) =>\n      'Az app most ${percent(pct)}-kal ${lager ? 'kevesebbet' : 'többet'} vár. '\n      'Ezt $dagen általad megadott napból tanulta.';"
   },
   "leerFactorGoed": "Az előrejelzés egyezik azzal, amit megadtál ({dagen} nap).",
+  "ilTitel": "Tanulás az inverteredből",
+  "ilUitleg": "Este az app leolvassa, mennyi áramot termeltek aznap a paneleid. Így az előrejelzés egyre jobban illik a tetődhöz. Az eszköznek az összes paneledet mérnie kell.",
+  "ilWacht": "Még nincs egyetlen teljes megmért nap sem. Nyisd meg az appot két egymás utáni este, napnyugta után és otthon.",
+  "ilControle": "Megmért napok: {n} az 5-ből. Utána az app tanul belőlük.",
+  "ilAnders": "A mérés nagyon eltér attól, amit az app vár. Ezért az app nem tanul belőle. Az eszköz az összes paneledet méri? Jók az adataid itt: „{paneel}”?",
+  "ilLeert": "Az app tanul a paneleidből. Megmért napok: {n}.",
+  "ilWeg": "A megmért napok törölve. Amit te adtál meg, megmarad.",
+  "ilFactor": "",
+  "@ilFactor": {
+    "x-dart-only": true,
+    "x-dart-reason": "parameter lager (bool)",
+    "x-dart": "String ilFactor(int pct, {required bool lager}) =>\n      'Az app most ${percent(pct)}-kal ${lager ? 'kevesebbet' : 'többet'} vár. Ezt a mért termelésedből tanulta.';"
+  },
+  "ilFactorGoed": "Az előrejelzés egyezik a mért termeléseddel.",
+  "ilMarge": "",
+  "@ilMarge": {
+    "x-dart-only": true,
+    "x-dart-reason": "call to percent",
+    "x-dart": "String ilMarge(int pct) =>\n      '5 napból 4 napon a paneleid legfeljebb ${percent(pct)}-kal termeltek többet vagy kevesebbet a vártnál.';"
+  },
+  "ilWaakhond": "Be van kapcsolva ez: „{titel}”? Akkor az is számít, amit az app maga mér. Amit te adsz meg, elsőbbséget kap.",
   "pakDag": "",
   "@pakDag": {
     "x-dart-only": true,
@@ -4244,6 +4282,10 @@
   "accuLaadPas": "Ma csak {tijd} körül indítsd el az akkud töltését. Így még lesz benne hely, amikor több napenergiád van, mint amennyit visszatáplálhatsz. Nem minden akkuappban lehet kezdési időt beállítani.",
   "accuLaadPasMorgen": "Holnap csak {tijd} körül indítsd el az akkud töltését. Így még lesz benne hely, amikor több napenergiád van, mint amennyit visszatáplálhatsz. Nem minden akkuappban lehet kezdési időt beállítani.",
   "accuLaadPasWinst": "Ha a nap a vártnak megfelelően süt, így nagyjából {kwh} kWh napenergiát tartasz meg, ami különben elveszne a {watt} W-os betáplálási korlátod felett.",
+  "verhuisKoppelVraag": "Veled jönnek a csatlakoztatott eszközök?",
+  "verhuisKoppelUitleg": "Csatlakoztatva: {namen}.\n\nHa magaddal viszed őket, tartsd meg a kapcsolatokat. Ott maradnak? Akkor az app abbahagyja az olvasásukat, és törli a kulcsaikat és jelszavaikat erről a telefonról. Csak egy részüket viszed? Most tartsd meg őket, a többit pedig válaszd le itt: „{plek}”.",
+  "verhuisKoppelHoud": "Kapcsolatok megtartása",
+  "verhuisKoppelWeg": "Kapcsolatok törlése",
   "huisCameraUit": "A SunMoment még nem használhatja a kamerát. Engedélyezd a kamerát a telefon beállításaiban. Vagy illeszd be vagy írd be a kódot.",
   "allInNetzentgelt": "",
   "@allInNetzentgelt": {
@@ -4328,12 +4370,6 @@
   "regelStekkerVlaanderen": "{watts} watt alatt és digitális mérővel nem kell bejelentened a készletet. {watts} watttól, vagy régi mérővel, jelentsd be a hálózat üzemeltetőjénél.",
   "nlDalNietAltijdGoedkoper": "Nézd meg azt is, hogy az olcsó órák tényleg olcsóbbak-e. Sok szolgáltatónál ugyanannyiba kerülnek.",
   "regelPiekReferentie": "Hálózati díj a referencia-teljesítményed felett",
-  "regelUiterlijkVanaf": "",
-  "@regelUiterlijkVanaf": {
-    "x-dart-only": true,
-    "x-dart-reason": "call to datumEind",
-    "x-dart": "String regelUiterlijkVanaf(String datum) =>\n      \"Legkésőbb ettől érvényes: ${datumEind(datum)} Egyes hálózati területeken korábban.\";"
-  },
   "netbedrijfVerhuisd": "Elköltöztél. Lehet, hogy most más a hálózati elosztód.",
   "autoFaseUitleg": "",
   "@autoFaseUitleg": {
@@ -4606,7 +4642,7 @@
   "koppelGevorderdenUitleg": "Ezeket az eszközöket Modbuson vagy más, jelszó nélküli felületen olvassa ki az app. Ezt te vagy a telepítőd kapcsolja be. Előbb olvasd el a figyelmeztetést.",
   "koppelOpenWaarschuwing": "Olvasd el, mielőtt bekapcsolod ezt a felületet. Nincs jelszava. Amíg be van kapcsolva, az otthoni hálózatod bármely eszköze, egy vendégé vagy egy fertőzött eszköz is, kiolvashatja az eszközödet, és néha vezérelheti is. Ne nyiss a routereden portot ehhez az eszközhöz. Kapcsold ki újra a felületet, ha már nem használod a kapcsolatot: a leválasztás a SunMomentben ezt nem teszi meg. Bizonytalan vagy? Hagyd kikapcsolva; az app kapcsolat nélkül is működik.",
   "koppelOpenUit": "Kapcsold ki újra a felületet az eszközödön, ha már nem használod.",
-  "koppelNieuwLabel": "Új – ezzel a márkával még kevéssé tesztelt",
+  "koppelNieuwLabel": "A csatlakoztatás új, és még kevéssé tesztelt. A teszt azonnal megmutatja, működik-e nálad.",
   "koppelNieuwUitleg": "Ez a kapcsolat a gyártó dokumentációja alapján készült, de valódi eszközről szóló tesztjelentés még nem erősítette meg; az alábbi teszt azonnal megmutatja, működik-e nálad.",
   "koppelGarantieAlgemeen": "Az app csak mérési adatokat olvas, és nem küld beállítást az eszközödre. A garancia a gyártó ügye; kétség esetén nézd meg a garanciális feltételeidet.",
   "koppelGarantieMaker": "Az app csak olvas; kétség esetén nézd meg a garanciális feltételeidet.",

@@ -1,6 +1,7 @@
 import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
 
+import '../data/age_signal.dart';
 import '../background/scheduler.dart' show runMorningPipeline;
 import '../config.dart';
 import '../core/grid_areas.dart' show kGridAreaSources;
@@ -376,7 +377,7 @@ class _MeldingHulpScreenState extends State<MeldingHulpScreen> {
           Text(S.hulpLaatZien,
               key: const ValueKey('hulp_laat_zien'), style: style),
           const SizedBox(height: 8),
-          Align(
+          NotUnderThirteen(child: Align(
             alignment: AlignmentDirectional.centerStart,
             child: TextButton.icon(
               // Flush with the text above, as every link.
@@ -390,7 +391,7 @@ class _MeldingHulpScreenState extends State<MeldingHulpScreen> {
                 ),
               ),
             ),
-          ),
+          )),
         ],
       )),
     );

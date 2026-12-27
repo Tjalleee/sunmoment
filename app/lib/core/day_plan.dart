@@ -7,6 +7,7 @@ import '../config.dart'
 
 import 'battery.dart';
 import 'place_clock.dart';
+import 'outage_windows.dart' show OutageSpan;
 import 'quiet_hours.dart';
 import 'pv_system.dart';
 import 'run_shape.dart' show kRunShapes, runPieces;
@@ -902,6 +903,19 @@ class DayPlan {
           if (batteryRunOf(id) == null) id,
       ];
 
+  /// The hours without power on a schedule in the window, when they leave
+  /// less than an hour of it: the window is then only where the sun is, no
+  /// moment to start anything. Empty on any other day.
+  List<OutageSpan> get windowCuts {
+    final cuts = quiet?.allOutages;
+    final from = windowStartUtc, to = windowEndUtc;
+    if (cuts == null || from == null || to == null) return const [];
+    final free = cuts
+        .freeIn(from, to)
+        .fold(Duration.zero, (d, f) => d + f.toUtc.difference(f.fromUtc));
+    return free < const Duration(hours: 1) ? cuts.between(from, to) : const [];
+  }
+
   /// Off-grid: the appliances the battery has no room for on this day.
   List<String> get overBattery => [
         for (final e in skipped.entries)
@@ -1202,7 +1216,8 @@ DayPlan buildDayPlan({
   DateTime? timersSetUtc,
   bool clouds = false,
 }) {
-  DayPlan make(List<Appliance> list, {PlanAnchor? keep}) => _buildDayPlan(
+  DayPlan build(List<Appliance> list, PlanAnchor? keep, OutageSpan? within) =>
+      _buildDayPlan(
       steps: steps,
       acKw: acKw,
       appliances: list,
@@ -1223,7 +1238,46 @@ DayPlan buildDayPlan({
       earlyWashPrices: earlyWashPrices,
       keep: stickyPlanEnabled ? keep : null,
       timersSetUtc: someoneHome ? null : timersSetUtc,
-      clouds: clouds);
+      clouds: clouds,
+      within: within);
+  DayPlan make(List<Appliance> list, {PlanAnchor? keep}) {
+    final plan = build(list, keep, null);
+    // Hours without power on a schedule can split the sunny part of the
+    // day, and the longest piece is not always the one a program fits in:
+    // the piece whose runs save the most sun is the window then. The piece
+    // advised before stays unless another is clearly better.
+    final cuts = quiet?.allOutages;
+    if (cuts == null || steps.isEmpty || plan.windowStartUtc == null) {
+      return plan;
+    }
+    final before = keep?.windowStartUtc;
+    double worth(DayPlan p) {
+      final kwh = p.gainKwh;
+      final start = p.windowStartUtc;
+      return before != null && start != null && !cuts.touches(before, start) &&
+              !cuts.touches(start, before)
+          ? kwh + stickyMarginKwh(kwh)
+          : kwh;
+    }
+
+    var best = plan;
+    var most = worth(plan);
+    final free = cuts.freeIn(
+        steps.first.startUtc, steps.last.startUtc.add(steps.last.duration));
+    for (final span in free.length < 2 ? const <OutageSpan>[] : free) {
+      final other = build(list, keep, span);
+      final start = other.windowStartUtc;
+      if (start == null || start == best.windowStartUtc) continue;
+      final w = worth(other);
+      if (w > most + 0.01 ||
+          (w > most - 0.01 && other.runs.length > best.runs.length)) {
+        best = other;
+        most = w;
+      }
+    }
+    return best;
+  }
+
   // A-15 (kReadyBy): the plan with the own end times, and what they cost
   // against the same plan without them.
   if (!readyByEnabled || !appliances.any((a) => a.readyBy != null)) {
@@ -1259,6 +1313,8 @@ DayPlan _buildDayPlan({
   PlanAnchor? keep,
   DateTime? timersSetUtc,
   bool clouds = false,
+  // Only a window within these hours (one piece of a day with cuts).
+  OutageSpan? within,
 }) {
   assert(steps.length == acKw.length);
   // A broken value must not crash the plan; treat it as no sun.
@@ -1423,12 +1479,26 @@ DayPlan _buildDayPlan({
   final floor = min(
       baseLoadKw(someoneHome: someoneHome, heatingKw: heatingKw),
       basis.mixedKw);
+  bool inPiece(int i) =>
+      within == null ||
+      (!steps[i].startUtc.isBefore(within.fromUtc) &&
+          !steps[i].startUtc.add(stepLen).isAfter(within.toUtc));
+  // One piece of the day is measured by its own best hour: the noon peak
+  // of a cut is no use to it.
+  var top = maxSeries;
+  if (within != null) {
+    top = 0;
+    for (var i = 0; i < series.length; i++) {
+      if (inPiece(i)) top = max(top, series[i]);
+    }
+    if (top <= floor || top <= 0) top = maxSeries;
+  }
   final threshold = basis.onProduction
       ? min(
-          maxSeries,
-          min(basis.sunnyKw, floor + 0.6 * max(0.0, maxSeries - floor)),
+          top,
+          min(basis.sunnyKw, floor + 0.6 * max(0.0, top - floor)),
         )
-      : min(basis.sunnyKw, 0.6 * maxSeries);
+      : min(basis.sunnyKw, 0.6 * top);
   // Longest stretch above the threshold; between equally long stretches
   // the one with the most energy wins, not simply the earliest.
   //
@@ -1445,6 +1515,7 @@ DayPlan _buildDayPlan({
     for (var i = 0; i <= series.length; i++) {
       final inWindow = i < series.length &&
           series[i] >= threshold &&
+          inPiece(i) &&
           (!outside ||
               quiet == null ||
               !quiet.touches(
@@ -1467,7 +1538,7 @@ DayPlan _buildDayPlan({
   }
 
   var (bestStart, bestLen) = longest(outside: true);
-  if (bestStart < 0 && quiet != null) {
+  if (bestStart < 0 && quiet != null && within == null) {
     (bestStart, bestLen) = longest(outside: false);
   }
 
@@ -3292,7 +3363,7 @@ Duration _timerSlack(Appliance a) =>
 /// ([staggeredRuns]).
 bool runTouchesQuiet(QuietHours? quiet, Appliance a, DateTime at) =>
     quiet != null &&
-    quiet.touches(at, at.add(a.programDuration).add(_timerSlack(a)));
+    quiet.touchesRun(at, at.add(a.programDuration).add(_timerSlack(a)));
 
 /// Whether a run of [a] from [at] asks for a person while people sleep: a
 /// machine without a timer is switched on, and one that needs someone at
@@ -3516,15 +3587,24 @@ DateTime nextStartAfter(PlannedRun run) => _nextStart(run);
 /// window ends, clear of the heating of every planned run. Null when it is
 /// planned, when its timer goes in steps of an hour or less, for the dryer
 /// (it waits for the washing) and with an own end time.
-DateTime? handStartOf(DayPlan plan, Appliance a, {required DateTime fromUtc}) {
+///
+/// With hours without power on a schedule a step of an hour or less counts
+/// too: between two cuts it can be all that is missing. The moment may then
+/// lie in any piece of the day where the sun covers at least
+/// [kAfterSunMinShare] of the run; the best covered one, clear of the
+/// starts in [also] too.
+DateTime? handStartOf(DayPlan plan, Appliance a,
+    {required DateTime fromUtc, List<PlannedRun> also = const []}) {
   final from = plan.windowStartUtc, to = plan.windowEndUtc;
+  final cuts = plan.quiet?.allOutages;
   if (from == null ||
       to == null ||
       !plan.noRoomInSun.contains(a.id) ||
       !a.relativeTimer ||
-      a.timerStep <= const Duration(hours: 1) ||
+      (a.timerStep <= const Duration(hours: 1) && cuts == null) ||
       a.needsSomeoneHome ||
-      a.readyBy != null) {
+      a.readyBy != null ||
+      (cuts != null && a.id == Appliance.dryer.id)) {
     return null;
   }
   final byHand = a.copyWith(timerKind: TimerKind.none);
@@ -3533,16 +3613,41 @@ DateTime? handStartOf(DayPlan plan, Appliance a, {required DateTime fromUtc}) {
               appliance: x.copyWith(timerKind: TimerKind.none),
               startUtc: from))
           .difference(from);
+  bool clear(DateTime at) => plan.runs.followedBy(also).every((r) =>
+      !at.isBefore(r.startUtc.add(gap(r.appliance))) ||
+      !r.startUtc.isBefore(at.add(gap(byHand))));
+  if (cuts != null) {
+    final gain = plan.gain;
+    if (gain == null || gain.sun.steps.isEmpty) return null;
+    DateTime? best;
+    var most = kAfterSunMinShare - 0.01;
+    final first = gain.sun.steps.first.startUtc;
+    final last = gain.sun.steps.last.startUtc.add(gain.sun.steps.last.duration);
+    for (var at = roundToHalfHour(first.isAfter(fromUtc) ? first : fromUtc,
+            up: true);
+        !at.add(a.programDuration).isAfter(last);
+        at = at.add(const Duration(minutes: 30))) {
+      if (runTouchesQuiet(plan.quiet, byHand, at) ||
+          _nobodyAwake(byHand, at) ||
+          !clear(at)) {
+        continue;
+      }
+      final share = sunShareAfter(byHand, at, gain.sun,
+          [...plan.runs, ...also]..sort((x, y) => x.startUtc.compareTo(y.startUtc)),
+          refit: true);
+      if (share > most + 0.01) {
+        most = share;
+        best = at;
+      }
+    }
+    return best;
+  }
   for (var at = roundToHalfHour(from.isAfter(fromUtc) ? from : fromUtc,
           up: true);
       !at.add(a.programDuration).isAfter(to);
       at = at.add(const Duration(minutes: 30))) {
     if (runTouchesQuiet(plan.quiet, byHand, at)) continue;
-    if (plan.runs.every((r) =>
-        !at.isBefore(r.startUtc.add(gap(r.appliance))) ||
-        !r.startUtc.isBefore(at.add(gap(byHand))))) {
-      return at;
-    }
+    if (clear(at)) return at;
   }
   return null;
 }

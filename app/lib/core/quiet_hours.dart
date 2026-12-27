@@ -1,4 +1,5 @@
 import '../config.dart' show ownAwakeHoursEnabled;
+import 'outage_windows.dart';
 import 'place_clock.dart';
 
 /// Hand-started runs and runs that need someone at home (the dryer) only
@@ -36,11 +37,33 @@ class QuietHours {
   /// A second block kept free as well ([kSecondQuietBlock]): a midday
   /// rest beside the night. Null: one block.
   final QuietHours? also;
+
+  /// The hours without power on a schedule ([OutageWindows]), kept free by
+  /// the same rules. Null: none. Only in what a plan gets
+  /// ([Settings.noRunHours]), not in the hours people sleep.
+  final OutageWindows? outages;
   const QuietHours(this.fromHour, this.toHour,
-      {this.fromMinute = 0, this.toMinute = 0, this.also});
+      {this.fromMinute = 0, this.toMinute = 0, this.also, this.outages});
+
+  /// Only the hours without power [w].
+  const QuietHours.outages(OutageWindows w) : this(0, 0, outages: w);
+
+  /// These hours with [w] beside them.
+  QuietHours withOutages(OutageWindows? w) => QuietHours(fromHour, toHour,
+      fromMinute: fromMinute, toMinute: toMinute, also: also, outages: w);
+
+  /// [outages], also those of [also].
+  OutageWindows? get allOutages => outages ?? also?.allOutages;
+
+  /// Whether these are hours people sleep or want quiet, beside any
+  /// [outages].
+  bool get hasQuiet =>
+      fromHour * 60 + fromMinute != toHour * 60 + toMinute ||
+      (also?.hasQuiet ?? false);
 
   /// Whether the wall time [w] lies in these hours.
   bool containsWall(DateTime w) {
+    if (outages?.containsWall(w) ?? false) return true;
     if (also?.containsWall(w) ?? false) return true;
     final from = fromHour * 60 + fromMinute, to = toHour * 60 + toMinute;
     if (from == to) return false;
@@ -57,6 +80,8 @@ class QuietHours {
   /// hour, so nothing was planned wrong; this keeps it true for any start.
   bool touches(DateTime startUtc, DateTime endUtc) {
     if (!startUtc.isBefore(endUtc)) return false;
+    if (allOutages?.touches(startUtc, endUtc) ?? false) return true;
+    if (!hasQuiet) return false;
     // Update 1 (u1msg): fields only ([placeFields]).
     if (containsWall(placeFields(startUtc))) return true;
     const q = 15 * 60 * 1000;
@@ -70,6 +95,14 @@ class QuietHours {
     return false;
   }
 
+  /// [touches] for a planned run: it also stays [OutageWindows.margin]
+  /// away from hours without power.
+  bool touchesRun(DateTime startUtc, DateTime endUtc) =>
+      touches(startUtc, endUtc) ||
+      (allOutages?.touches(startUtc.subtract(OutageWindows.margin),
+              endUtc.add(OutageWindows.margin)) ??
+          false);
+
   @override
   bool operator ==(Object other) =>
       other is QuietHours &&
@@ -77,9 +110,10 @@ class QuietHours {
       other.toHour == toHour &&
       other.fromMinute == fromMinute &&
       other.toMinute == toMinute &&
-      other.also == also;
+      other.also == also &&
+      other.outages == outages;
 
   @override
   int get hashCode =>
-      Object.hash(fromHour, toHour, fromMinute, toMinute, also);
+      Object.hash(fromHour, toHour, fromMinute, toMinute, also, outages);
 }

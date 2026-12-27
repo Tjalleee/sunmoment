@@ -13,6 +13,7 @@ import 'package:flutter/material.dart';
 import '../../background/scheduler.dart' show messagesOn;
 import '../../config.dart'
     show
+        outageWindowsEnabled,
         ownAwakeHoursEnabled,
         quietHalfHoursEnabled,
         secondQuietBlockEnabled,
@@ -30,6 +31,7 @@ import '../place_picker.dart';
 import '../setup_fields.dart';
 import '../today/ask_cards.dart' show eveningHelpsWhenAway;
 import '../whole_words.dart';
+import 'outage_hours_screen.dart';
 import 'settings_group.dart';
 import '../app_icon.dart';
 import '../theme.dart' show SunMotion, kExpandCurve, kExpandDuration;
@@ -55,6 +57,14 @@ bool quietHoursApply(Settings s) =>
     (s.hasPanels ||
         priceTimeMatters(s,
             hourly: s.dynamicContract && offersDynamicPrices(s)));
+
+/// Whether the hours without power on a schedule can do anything for [s]:
+/// where the app plans something around a clock time, or where some are
+/// filled in already. Off-grid there is no grid to fail.
+bool outageHoursApply(Settings s) =>
+    outageWindowsEnabled &&
+    s.offGrid == null &&
+    (quietHoursApply(s) || s.outages.isNotEmpty);
 
 /// c5pkg6: per Settings screen ([SettingsHost]), the controller and key
 /// of "Thuis per weekdag" ([HomeAwayGroup._openWeekSchedule]).
@@ -207,9 +217,25 @@ class HomeAwayGroup extends SettingsGroup {
           const Divider(height: 32),
           ..._quietHoursFields(),
         ],
+        if (outageHoursApply(s)) _outageTile(),
       ],
     );
   }
+
+  /// The hours without power on a schedule: one quiet row, last in the
+  /// group, to a screen of its own.
+  Widget _outageTile() => ListTile(
+        key: const ValueKey('stroomuitval'),
+        contentPadding: EdgeInsets.zero,
+        title: WholeWords(child: Text(S.stroomuitvalTitel)),
+        subtitle: WholeWords(child: Text(outageHoursSummary(s))),
+        trailing: const AppIcon(Icons.chevron_right),
+        onTap: () async {
+          await Navigator.of(context).push<void>(MaterialPageRoute(
+              builder: (_) => OutageHoursScreen(settings: s, save: save)));
+          if (mounted) setState(() {});
+        },
+      );
 
   /// One answer for every day, saved. Where it wipes a week filled in day
   /// by day, "Ongedaan maken" brings that week back; returned, for a

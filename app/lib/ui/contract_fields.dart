@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 
+import '../data/age_signal.dart';
 import '../config.dart'
     show
         kNlUurWens,
@@ -1007,7 +1008,7 @@ class _ContractFieldsState extends State<ContractFields> {
           // [kNlUurWens] ([showsUurWilIk]); the hourly prices there wait
           // for a written licence, and the count of wishes helps decide.
           if (showsUurWilIk(widget.place.iso))
-            Align(
+            NotUnderThirteen(child: Align(
               alignment: AlignmentDirectional.centerStart,
               child: TextButton.icon(
                 style: startEdgeLink(),
@@ -1019,7 +1020,7 @@ class _ContractFieldsState extends State<ContractFields> {
                         builder: (_) => const FeedbackScreen(
                             initialKind: FeedbackKind.idee))),
               ),
-            ),
+            )),
         ],
         if (c.kind == ContractKind.timeOfUse) ...[
           const SizedBox(height: 8),

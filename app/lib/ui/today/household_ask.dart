@@ -8,6 +8,7 @@ library;
 import 'package:flutter/material.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
+import '../../data/age_signal.dart';
 import '../../l10n/strings.dart';
 import '../household_screen.dart';
 
@@ -30,6 +31,7 @@ class HouseholdAskCard extends StatefulWidget {
   /// until answered.
   static Future<bool> due({required int ownRuns, required bool linked}) async {
     if (debugHouseholdAskOff ||
+        AgeSignal.underThirteen.value ||
         linked ||
         ownRuns < kHouseholdAskAfterRuns) {
       return false;
@@ -52,7 +54,8 @@ class _HouseholdAskCardState extends State<HouseholdAskCard> {
   @override
   Widget build(BuildContext context) {
     if (_closed) return const SizedBox.shrink();
-    return Card(
+    return NotUnderThirteen(
+        child: Card(
       key: const ValueKey('huisgenoot_vraag'),
       // Spacing standard (21 Nov 2026): 12 below, as every card.
       margin: const EdgeInsets.only(bottom: 12),
@@ -90,6 +93,6 @@ class _HouseholdAskCardState extends State<HouseholdAskCard> {
           ],
         ),
       ),
-    );
+    ));
   }
 }

@@ -455,10 +455,10 @@ void main() {
     testWidgets('A14/A15/A24/A25/A45: the list and the fields', (t) async {
       await open(t, screen(settings(), secrets: _MapSecrets()));
       // K9 (owner, 23 Dec 2026): no "Bèta" once above the list any more;
-      // each brand without a test report says "Nieuw – nog weinig getest
-      // met dit merk" (test/k9_koppel_openbaar_test.dart).
+      // "new, little tested" stands there once
+      // (test/k9_koppel_openbaar_test.dart).
       expect(find.byKey(const ValueKey('koppel_proef_alle')), findsNothing);
-      expect(find.text(S.koppelNieuwLabel), findsWidgets);
+      expect(find.text(S.koppelNieuwLabel), findsOneWidget);
       await _type(t, 'koppel_zoek_merk', 'kostal');
       expect(_text(t, 'koppel_zoek_aantal'), S.koppelZoekAantal(2));
       await _type(t, 'koppel_zoek_merk', '');

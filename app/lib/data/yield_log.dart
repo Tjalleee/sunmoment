@@ -37,15 +37,74 @@ class YieldLog {
   /// ("Gisteren: verwacht …", [yieldMargin]). A log from before has none.
   final Map<String, double> shown;
 
+  /// 'yyyy-mm-dd' -> kWh of a whole day from a linked device's lifetime
+  /// counter (data/device_yield.dart, only with "Leren van je omvormer"
+  /// on). Never mixed with [actual]: what the user typed wins
+  /// ([yieldOf]), and turning the switch off takes these away again.
+  final Map<String, double> measured;
+
+  /// The first day measured by the devices linked now; the days before it
+  /// were measured by others, and had proved themselves.
+  String? measuredSince;
+
+  /// The [baselineFor] for which the measured days since [measuredSince]
+  /// were near enough to what the panels should give to be all of them.
+  /// Until then they teach nothing and the watchdog does not see them.
+  String? measuredFor;
+
+  /// The counters after sunset of the last days: day -> device protocol
+  /// -> [first seen, last seen, step] in Wh.
+  final Map<String, Map<String, List<double>>> counters;
+
+  /// Whether [measuredFor] holds for the yardstick of now.
+  bool get measuredProven => measuredFor != null && measuredFor == baselineFor;
+
+  /// The real yield of [day] ('yyyy-mm-dd'): what the user typed, else
+  /// what a linked device measured, once that proved to be all panels.
+  double? yieldOf(String day) {
+    final typed = actual[day];
+    if (typed != null) return typed;
+    final m = measured[day];
+    if (m == null) return null;
+    final since = measuredSince;
+    return measuredProven || (since != null && day.compareTo(since) < 0)
+        ? m
+        : null;
+  }
+
+  /// All days [yieldOf] knows.
+  Iterable<String> get yieldDays => measured.isEmpty
+      ? actual.keys
+      : {
+          ...actual.keys,
+          for (final d in measured.keys)
+            if (yieldOf(d) != null) d,
+        };
+
+  /// Everything the linked devices brought, gone ("Leren van je omvormer"
+  /// off, another house).
+  void forgetMeasured() {
+    measured.clear();
+    counters.clear();
+    measuredSince = null;
+    measuredFor = null;
+  }
+
   YieldLog(
       {this.baselineK,
       this.baselineFor,
       Map<String, double>? expected,
       Map<String, double>? actual,
-      Map<String, double>? shown})
+      Map<String, double>? shown,
+      Map<String, double>? measured,
+      this.measuredSince,
+      this.measuredFor,
+      Map<String, Map<String, List<double>>>? counters})
       : expected = expected ?? {},
         actual = actual ?? {},
-        shown = shown ?? {};
+        shown = shown ?? {},
+        measured = measured ?? {},
+        counters = counters ?? {};
 
   /// 'yyyy-mm-dd' of a wall date ([isoDay]).
   static String dayKey(DateTime d) => isoDay(d);
@@ -76,6 +135,11 @@ class YieldLog {
       // c5pkg3: only once there is a shown figure, so an older log is
       // written back byte for byte.
       if (log.shown.isNotEmpty) 'shown': log.shown,
+      // Only while a linked device teaches: without it, not a byte more.
+      if (log.measured.isNotEmpty) 'measured': log.measured,
+      'measuredSince': ?log.measuredSince,
+      'measuredFor': ?log.measuredFor,
+      if (log.counters.isNotEmpty) 'counters': log.counters,
     },
     backupKey: corruptBackupKey,
   );
@@ -120,6 +184,30 @@ class YieldLog {
       return out;
     }
 
+    // The counters: a night with anything odd in it is left out.
+    final counters = <String, Map<String, List<double>>>{};
+    if (m['counters'] case final Map c) {
+      for (final e in c.entries) {
+        final night = <String, List<double>>{};
+        var ok = e.key is String &&
+            _day.hasMatch(e.key as String) &&
+            e.value is Map;
+        if (ok) {
+          for (final d in (e.value as Map).entries) {
+            final l = d.value;
+            final n = [if (l is List) for (final x in l) ?finite(x)];
+            ok = ok && d.key is String && n.length == 3 && n.every((x) => x >= 0);
+            if (ok) night[d.key as String] = n;
+          }
+        }
+        if (ok) {
+          counters[e.key as String] = night;
+        } else {
+          damaged();
+        }
+      }
+    }
+    final since = m['measuredSince'], proven = m['measuredFor'];
     final k = m['baselineK'], f = m['baselineFor'];
     if ((k != null && finite(k) == null) || (f != null && f is! String)) {
       damaged();
@@ -130,6 +218,10 @@ class YieldLog {
       expected: days(m['expected'], maxExpectedDayKwh),
       actual: days(m['actual'], maxDayKwh),
       shown: days(m['shown'], maxExpectedDayKwh),
+      measured: days(m['measured'], maxExpectedDayKwh),
+      measuredSince: since is String && _day.hasMatch(since) ? since : null,
+      measuredFor: proven is String ? proven : null,
+      counters: counters,
     );
   }
 
@@ -144,6 +236,7 @@ class YieldLog {
     expected.removeWhere((k, _) => k.compareTo(cutoff) < 0);
     actual.removeWhere((k, _) => k.compareTo(cutoff) < 0);
     shown.removeWhere((k, _) => k.compareTo(cutoff) < 0);
+    measured.removeWhere((k, _) => k.compareTo(cutoff) < 0);
   }
 }
 
@@ -190,7 +283,7 @@ WatchdogStatus watchdogStatus(
       ratedKw == null ? minExpectedKwh : minComparableDayKwh(ratedKw);
   final days = <(String, double)>[];
   for (final e in log.expected.entries) {
-    final act = log.actual[e.key];
+    final act = log.yieldOf(e.key);
     if (act == null || e.value < floor) continue;
     if (skipDays.contains(e.key)) continue;
     if (from != null && e.key.compareTo(from) < 0) continue;
@@ -270,7 +363,7 @@ List<({int age, double ratio})> usableYieldDays(
   final minExpected = minComparableDayKwh(ratedKw);
   final out = <({int age, double ratio})>[];
   for (final e in log.expected.entries) {
-    final act = log.actual[e.key];
+    final act = log.yieldOf(e.key);
     if (act == null || e.value < minExpected) continue;
     // R11B (review 11, #11): a day the panels lay under snow teaches
     // nothing about the roof.
@@ -316,7 +409,7 @@ const kMarginMinDays = 10;
   final minShown = minComparableDayKwh(ratedKw);
   final off = <double>[];
   for (final e in log.shown.entries) {
-    final act = log.actual[e.key];
+    final act = log.yieldOf(e.key);
     if (act == null || e.value < minShown) continue;
     if (skipDays.contains(e.key)) continue;
     final d = DateTime.tryParse(e.key);

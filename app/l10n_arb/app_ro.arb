@@ -1,6 +1,21 @@
 {
   "@@locale": "ro",
   "@@x-source": "app/lib/l10n/strings_ro.dart",
+  "stroomuitvalTitel": "Ore fixe fără curent",
+  "stroomuitvalHint": "Curentul se oprește după un program? Completează orele.",
+  "stroomuitvalUitleg": "La tine curentul se oprește după un program? Completează aici acele ore. Aplicația nu planifică atunci nimic în ele, nici în sfertul de oră dinainte și de după. Se schimbă programul? Modifică-l aici, pentru că aplicația nu îl preia singură.",
+  "stroomuitvalDagen": "În ce zile?",
+  "stroomuitvalNacht": "Trece de miezul nopții? Atunci alege ziua în care începe.",
+  "stroomuitvalGeenDag": "Alege cel puțin o zi.",
+  "uitvalTimer": "{namen}: curentul se oprește înainte de pornire. Setarea temporizatorului se poate pierde. Mai bine îl setezi după {tijd}.",
+  "uitvalZon": "După programul tău, curentul este oprit în orele cu soare ({uren}). De aceea aplicația nu planifică nimic atunci.",
+  "uitvalPastNiet": "",
+  "@uitvalPastNiet": {
+    "x-dart-only": true,
+    "x-dart-reason": "parameter isToday (bool)",
+    "x-dart": "String uitvalPastNiet(String namen, String uren, {required bool isToday}) =>\n      isToday\n          ? 'Astăzi nu există un moment pentru: $namen. Aplicația nu planifică nimic în orele tale fără curent ($uren).'\n          : 'Mâine nu există un moment pentru: $namen. Aplicația nu planifică nimic în orele tale fără curent ($uren).';"
+  },
+  "uitvalUren": "Fără curent după programul tău: {uren}.",
   "zonAlleenStil": "Soare este doar în orele în care aplicația nu planifică nimic ({van}–{tot}).",
   "besteKansGeenBeter": "",
   "@besteKansGeenBeter": {
@@ -990,6 +1005,7 @@
   "allesWissenHuizen": "Se șterg și celelalte locuințe ale tale: {namen}.",
   "allesWissenHuishouden": "Telefonul iese și din familia ta. Ceilalți din familie își păstrează datele.",
   "laatsteVoorStil": "Vrei să primești în continuare notificări? Atinge aici sau deschide aplicația. Altfel, notificările se opresc de la sine.",
+  "laatsteVoorStilLente": "După aceea mai primești cel mult una, când se întoarce soarele primăvara.",
   "liveTweeBatterijen": "",
   "@liveTweeBatterijen": {
     "x-dart-only": true,
@@ -2974,6 +2990,7 @@
     "x-dart": "String netbedrijfAndereZone({required bool oost}) => oost\n      ? 'Operatorul tău de rețea e în estul Danemarcei (DK2), localitatea ta în vest (DK1). Aplicația folosește prețurile operatorului tău de rețea.'\n      : 'Operatorul tău de rețea e în vestul Danemarcei (DK1), localitatea ta în est (DK2). Aplicația folosește prețurile operatorului tău de rețea.';"
   },
   "teWeinigZonKort": "Panourile tale produc prea puțin curent pentru aparatele tale.",
+  "huisOnder16": "Ai sub 16 ani? Atunci întreabă mai întâi un părinte.",
   "huisQrUitleg": "",
   "@huisQrUitleg": {
     "x-dart-only": true,
@@ -3588,6 +3605,27 @@
     "x-dart": "String leerFactor(int pct, int dagen, {required bool lager}) =>\n      'Aplicația se așteaptă acum la ${percent(pct)} ${lager ? 'mai puțin' : 'mai mult'}. A învățat asta din ${_plural(dagen, one: '$dagen zi', few: '$dagen zile', other: '$dagen de zile')} introduse de tine.';"
   },
   "leerFactorGoed": "Prognoza se potrivește cu ce ai introdus ({dagen, plural, one{{dagen} zi} few{{dagen} zile} other{{dagen} de zile}}).",
+  "ilTitel": "Învățare de la invertorul tău",
+  "ilUitleg": "Seara, aplicația citește câtă energie au produs panourile tale în ziua aceea. Astfel, prognoza se potrivește tot mai bine cu acoperișul tău. Aparatul trebuie să măsoare toate panourile tale.",
+  "ilWacht": "Încă nu e măsurată nicio zi întreagă. Deschide aplicația două seri la rând, după apusul soarelui și acasă.",
+  "ilControle": "Zile măsurate: {n} din 5. După aceea, aplicația învață din ele.",
+  "ilAnders": "Măsurătoarea e departe de ce se așteaptă aplicația. De aceea aplicația nu învață din ea. Măsoară aparatul toate panourile tale? Sunt corecte datele tale la „{paneel}”?",
+  "ilLeert": "Aplicația învață de la panourile tale. Zile măsurate: {n}.",
+  "ilWeg": "Zilele măsurate au fost șterse. Ce ai introdus tu rămâne.",
+  "ilFactor": "",
+  "@ilFactor": {
+    "x-dart-only": true,
+    "x-dart-reason": "parameter lager (bool)",
+    "x-dart": "String ilFactor(int pct, {required bool lager}) =>\n      'Aplicația se așteaptă acum la ${percent(pct)} ${lager ? 'mai puțin' : 'mai mult'}. A învățat asta din producția ta măsurată.';"
+  },
+  "ilFactorGoed": "Prognoza se potrivește cu producția ta măsurată.",
+  "ilMarge": "",
+  "@ilMarge": {
+    "x-dart-only": true,
+    "x-dart-reason": "call to percent",
+    "x-dart": "String ilMarge(int pct) =>\n      'În 4 din 5 zile, panourile tale au produs cel mult cu ${percent(pct)} mai mult sau mai puțin decât se estima.';"
+  },
+  "ilWaakhond": "E pornit „{titel}”? Atunci contează și ce măsoară aplicația singură. Ce introduci tu are prioritate.",
   "pakDag": "",
   "@pakDag": {
     "x-dart-only": true,
@@ -4209,6 +4247,10 @@
   "accuLaadPas": "Lasă bateria să se încarce azi abia de pe la {tijd}. Așa mai are loc când ai mai mult curent solar decât poți da în rețea. Nu orice aplicație de baterie poate seta o oră de început.",
   "accuLaadPasMorgen": "Lasă bateria să se încarce mâine abia de pe la {tijd}. Așa mai are loc când ai mai mult curent solar decât poți da în rețea. Nu orice aplicație de baterie poate seta o oră de început.",
   "accuLaadPasWinst": "Dacă soarele vine cum ne așteptăm, așa păstrezi cam {kwh} kWh de soare care altfel s-ar pierde peste limita ta de injecție în rețea de {watt} W.",
+  "verhuisKoppelVraag": "Iei cu tine aparatele conectate?",
+  "verhuisKoppelUitleg": "Conectate: {namen}.\n\nDacă le iei cu tine, păstrează conexiunile. Rămân acolo? Atunci aplicația nu le mai citește și le șterge cheile și parolele de pe acest telefon. Iei doar o parte? Păstrează-le acum și deconectează restul la „{plek}”.",
+  "verhuisKoppelHoud": "Păstrează conexiunile",
+  "verhuisKoppelWeg": "Șterge conexiunile",
   "huisCameraUit": "SunMoment nu are încă voie să folosească camera. Permite camera în setările telefonului. Sau lipește ori scrie codul.",
   "allInNetzentgelt": "",
   "@allInNetzentgelt": {
@@ -4288,7 +4330,6 @@
   "regelStekkerVlaanderen": "Sub {watts} W și cu un contor digital nu trebuie să anunți kitul. De la {watts} W în sus, sau cu un contor vechi, anunță-l la operatorul de rețea.",
   "nlDalNietAltijdGoedkoper": "Verifică și dacă orele ieftine costă chiar mai puțin. La mulți furnizori costă la fel.",
   "regelPiekReferentie": "Tarif de rețea peste puterea ta de referință",
-  "regelUiterlijkVanaf": "Se aplică cel târziu de la {datum}. În unele zone de rețea, mai devreme.",
   "netbedrijfVerhuisd": "Te-ai mutat. Poate ai acum alt operator de rețea.",
   "autoFaseUitleg": "",
   "@autoFaseUitleg": {
@@ -4556,7 +4597,7 @@
   "koppelGevorderdenUitleg": "Aceste aparate se citesc prin Modbus sau altă interfață fără parolă. O pornești tu sau instalatorul tău. Citește mai întâi avertismentul.",
   "koppelOpenWaarschuwing": "Citește asta înainte să pornești această interfață. Nu are parolă. Cât timp e pornită, orice aparat din rețeaua ta de acasă, inclusiv al unui musafir sau un aparat infectat, îți poate citi aparatul și uneori îl poate și comanda. Nu deschide în router niciun port către acest aparat. Oprește din nou interfața când nu mai folosești conexiunea: deconectarea în SunMoment nu face asta. Ai îndoieli? Las-o oprită; aplicația funcționează și fără conexiune.",
   "koppelOpenUit": "Oprește din nou interfața de pe aparatul tău când nu o mai folosești.",
-  "koppelNieuwLabel": "Nou – încă puțin testat cu această marcă",
+  "koppelNieuwLabel": "Conectarea este nouă și încă puțin testată. Testul arată imediat dacă funcționează la tine.",
   "koppelNieuwUitleg": "Această conexiune a fost făcută după documentația producătorului, dar nu a fost încă confirmată de un raport de test pe un aparat real; testul de mai jos arată imediat dacă funcționează la tine.",
   "koppelGarantieAlgemeen": "Aplicația doar citește măsurători și nu trimite nicio setare aparatului tău. De garanție se ocupă producătorul; dacă ai dubii, uită-te în condițiile de garanție.",
   "koppelGarantieMaker": "Aplicația doar citește; dacă ai dubii, uită-te în condițiile de garanție.",

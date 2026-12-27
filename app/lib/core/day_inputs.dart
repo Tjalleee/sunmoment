@@ -21,6 +21,7 @@ import 'flex_load.dart';
 import 'money_starts.dart';
 import 'off_grid.dart';
 import 'off_main.dart';
+import 'outage_windows.dart' show OutageSpan;
 import 'place_clock.dart';
 import 'price_advice.dart' show CheapRun, PriceHour, priceDayFlat;
 import 'pv_model.dart';
@@ -136,11 +137,19 @@ Map<String, DateTime> handStartsFor(Settings s, DayPlan plan, DateTime day,
       s.tariffSchedule != null) {
     return const {};
   }
-  return {
-    for (final a in s.toAppliances())
-      if (!except.contains(a.id) && plan.batteryRunOf(a.id) == null)
-        a.id: ?handStartOf(plan, a, fromUtc: fromUtc),
-  };
+  final out = <String, DateTime>{};
+  final also = <PlannedRun>[];
+  for (final a in s.toAppliances()) {
+    if (except.contains(a.id) || plan.batteryRunOf(a.id) != null) continue;
+    final at = handStartOf(plan, a, fromUtc: fromUtc, also: also);
+    if (at == null) continue;
+    out[a.id] = at;
+    // Between two cuts several machines may want the same gap.
+    if (plan.quiet?.allOutages != null) {
+      also.add(PlannedRun(appliance: a, startUtc: at));
+    }
+  }
+  return out;
 }
 
 /// Whether the plan may say "too little sun" ([DayPlan.tooLittleSun]): on
@@ -508,7 +517,7 @@ DayInputs _planDay(
       // F9 (verbeteringen ronde 2): a "Liever geen stroom" window of this
       // day keeps the sun runs out too ([sunQuiet]).
       quiet: s.offGrid == null
-          ? sunQuiet(s.quietRange, s.specialToday, day)
+          ? sunQuiet(s.noRunHours, s.specialToday, day)
           : null,
       // A-12 (kExportLimitPlan, read in the planner): the inverter's
       // feed-in limit; not off-grid (nothing is fed in there).
@@ -733,9 +742,19 @@ DateTime? carHomeFromUtc(Settings s, DateTime day, DateTime? nowUtc) {
 }
 
 /// The waiting of the one-house plan ([kOneHousePlan]); with only an own
-/// power limit [carRoomFor] says what fits.
-List<BusySpan> carWaitFor(Settings s, DayPlan plan, DateTime day) =>
-    oneHousePlanEnabled ? carBusyFor(s, plan, day) : const [];
+/// power limit [carRoomFor] says what fits. And [day]'s hours without
+/// power ([Settings.outageWindows]).
+List<BusySpan> carWaitFor(Settings s, DayPlan plan, DateTime day) => [
+      if (oneHousePlanEnabled) ...carBusyFor(s, plan, day),
+      ...outagesOn(s, day),
+    ];
+
+/// The stretches without power on [day], by the town's clock
+/// ([Settings.outageWindows]); empty without a schedule.
+List<OutageSpan> outagesOn(Settings s, DateTime day) =>
+    s.outageWindows?.between(placeDateUtc(day.year, day.month, day.day),
+        placeDateUtc(day.year, day.month, day.day + 1)) ??
+    const [];
 
 /// The runs on the price ([runs]) the car should not charge beside on [day]:
 /// all of them, unless the own power limit ([Settings.powerLimitKw]) says
@@ -963,7 +982,7 @@ List<DayInputs> _withHomeBattery(Settings s, Battery b,
       moveAfterFull: true,
       // Logic cycle 2, round 4: "Niet 's nachts plannen" holds for the
       // runs from the battery too.
-      quiet: s.quietRange,
+      quiet: s.noRunHours,
       // a25fix3 (battery-3): today's runs from the battery from now on.
       nowUtc: nowUtc,
       homeFromOf: (d) => s.anchorEndUtcFor(d.day));
@@ -1050,7 +1069,7 @@ WeekOutlook _weekOutlookOf(
                 plan: d.plan,
                 hasForecast: d.hasForecast,
                 // u2plan (D56): the quiet hours, as the day plan has them.
-                quiet: s.offGrid == null ? s.quietRange : null,
+                quiet: s.offGrid == null ? s.noRunHours : null,
                 // On the grid with panels: a day to wait for must give a
                 // wash clearly more own sun ([kWaitMinKwh]). Off-grid the
                 // battery decides. r5-a (review 5, §2.6): with the day's
@@ -1064,7 +1083,7 @@ WeekOutlook _weekOutlookOf(
                             heatingKw: d.plan.heatingKw),
                         cap: ctx.sunShares[Appliance.washer.id] ?? 1,
                         runKwh: ctx.runKwhOverrides[Appliance.washer.id],
-                        quiet: s.quietRange,
+                        quiet: s.noRunHours,
                         // u2plan (D58): with a home battery, its own
                         // reckoning of what the wash saves.
                         batterySaved: _washerGain(s, d.plan),

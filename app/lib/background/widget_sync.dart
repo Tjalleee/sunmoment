@@ -6,6 +6,7 @@ import 'package:flutter/widgets.dart' show StringCharacters;
 import 'package:shared_preferences/shared_preferences.dart';
 
 import '../config.dart' show housesEnabled, whenShortcutEnabled;
+import '../core/outage_text.dart';
 import '../core/place_clock.dart';
 import '../core/day_plan.dart';
 import '../core/price_advice.dart' show CheapRun;
@@ -337,8 +338,20 @@ WidgetDay? widgetDay(
       verdict: plan.sky,
     );
   }
-  final window = windowText(plan.windowStartUtc!, plan.windowEndUtc!);
   final sunny = plan.sky == DayVerdict.zonnig;
+  // The power is off on a schedule in (nearly) the whole sunny part: the
+  // weather without hours to use, and those without power.
+  if (plan.windowCuts.isNotEmpty && plan.runs.isEmpty) {
+    return WidgetDay(
+      titleBefore: _labelOf((w) => S.avondTitel(sunny: sunny, window: w)),
+      titleOnDay: _labelOf((w) => S.ochtendTitel(sunny: sunny, window: w)),
+      line: quiet ? quietText : S.uitvalUren(outageDayText(plan.quiet?.allOutages, localDay)),
+      dayStartUtc: dayStart,
+      untilUtc: plan.windowEndUtc!,
+      verdict: plan.sky,
+    );
+  }
+  final window = windowText(plan.windowStartUtc!, plan.windowEndUtc!);
   final runs = [
     // u1surf (C6): netting said, or timing saves nothing (Kernflow B9):
     // Today shows no plan rows, so the widget shows no runs either.

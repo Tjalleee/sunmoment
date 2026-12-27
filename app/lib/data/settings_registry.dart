@@ -230,6 +230,9 @@ const List<SettingsKeyInfo> settingsRegistry = [
   // The second quiet block and the own awake hours: about the person too.
   SettingsKeyInfo('quietHours2', _a, ResetGroup.home),
   SettingsKeyInfo('awakeHours', _a, ResetGroup.home),
+  // The hours without power on a schedule: about the house, so shared; a
+  // phone that does not know the key does not undo it ('~keys').
+  SettingsKeyInfo('outages', _h, ResetGroup.home, shared: true),
   // The timers were confirmed: travels with the timers.
   SettingsKeyInfo('timersConfirmed', _h, ResetGroup.none, shared: true),
   // update 4 (#13): the reach was chosen; travels with the timers.
@@ -285,6 +288,9 @@ const List<SettingsKeyInfo> settingsRegistry = [
   SettingsKeyInfo('yieldFactor', _l, ResetGroup.none),
   SettingsKeyInfo('yieldFactorFor', _l, ResetGroup.none),
   SettingsKeyInfo('yieldFactorDays', _l, ResetGroup.none),
+  // "Leren van je omvormer": a choice of this phone, about what it reads
+  // itself; a housemate's phone has its own.
+  SettingsKeyInfo('learnFromDevice', _l, ResetGroup.none),
   SettingsKeyInfo('runsPerWeek', _l, ResetGroup.appliances),
   // Never shared: a housemate's number would clash with this phone's.
   SettingsKeyInfo('lastCustomApplianceNo', _l, ResetGroup.none),

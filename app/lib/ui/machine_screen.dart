@@ -20,6 +20,7 @@ import '../core/quiet_hours.dart' show QuietHours;
 import '../core/day_sentence.dart' show endTimeClock;
 import '../core/home_connect_logic.dart' show HomeConnectConfig;
 import '../core/place_clock.dart';
+import '../core/outage_text.dart';
 import '../core/run_view.dart';
 import '../data/day_skips.dart' show SkipKind;
 import '../feedback/system.dart';
@@ -273,6 +274,16 @@ class _MachineScreenState extends State<MachineScreen>
                   textKey: const ValueKey('machine_start'),
                   style: theme.textTheme.titleLarge),
             ],
+            // The power goes off before the start: the timer may lose its
+            // setting.
+            if (!over && lateLine == null)
+              for (final line in timerCutLines(
+                  [view], utcNow(), widget.plan?.quiet?.allOutages)) ...[
+                const SizedBox(height: 16),
+                WholeWordsText(line,
+                    textKey: const ValueKey('machine_stroomuitval'),
+                    style: theme.textTheme.bodyLarge),
+              ],
             // N16: the own note line, under what to set.
             if (widget.note case final note?) ...[
               const SizedBox(height: 24),

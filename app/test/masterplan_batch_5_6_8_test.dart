@@ -53,7 +53,7 @@ void main() {
       final peak = r.firstWhere((e) => e.meta.id == 'capacity-at');
       expect(peak.kind, RuleKind.capacity);
       expect(peak.future, isTrue);
-      expect(peak.meta.sourceUrl, startsWith('https://www.e-control.at/'));
+      expect(peak.meta.sourceUrl, startsWith('https://www.ris.bka.gv.at/'));
       expect(r.any((e) => e.meta.id == 'plug-at'), isTrue);
       // Every rule shown names a source and a check date.
       for (final e in r) {
@@ -92,12 +92,9 @@ void main() {
             find.byKey(const ValueKey('regel_capacity-at')), 200,
             scrollable: find.byType(Scrollable).first);
         expect(find.byKey(const ValueKey('regel_capacity-at')), findsOneWidget);
-        // a25fix7 (rules-3): for everyone from 1 July 2028 (E-Control).
-        // Fixer 63: "at the latest", some grid areas start earlier.
-        expect(find.textContaining(S.regelUiterlijkVanaf('1 jul. 2028')),
+        // Vienna: from 1 January 2028 (SNE-G-V, section 6 (3a)).
+        expect(find.textContaining(S.regelVanaf('1 jan. 2028')),
             findsOneWidget);
-        expect(find.textContaining(S.regelVanaf('1 jul. 2028')),
-            findsNothing);
         final button =
             find.byKey(const ValueKey('regel_klopt_niet_capacity-at'));
         await t.scrollUntilVisible(button, 200,

@@ -1,6 +1,21 @@
 {
   "@@locale": "cs",
   "@@x-source": "app/lib/l10n/strings_cs.dart",
+  "stroomuitvalTitel": "Pevné hodiny bez proudu",
+  "stroomuitvalHint": "Vypínají vám proud podle rozpisu? Zadejte hodiny.",
+  "stroomuitvalUitleg": "Vypínají vám proud podle rozpisu? Zadejte ty hodiny tady. Aplikace pak v nich nic neplánuje, ani čtvrt hodiny předtím a potom. Změní se rozpis? Upravte ho tady, protože aplikace si ho sama nestahuje.",
+  "stroomuitvalDagen": "Ve které dny?",
+  "stroomuitvalNacht": "Trvá to přes půlnoc? Pak vyberte den, kdy to začíná.",
+  "stroomuitvalGeenDag": "Vyberte aspoň jeden den.",
+  "uitvalTimer": "{namen}: před spuštěním vypadne proud. Nastavení časovače se tím může ztratit. Raději ho nastavte až po {tijd}.",
+  "uitvalZon": "Podle rozpisu v slunečných hodinách nejde proud ({uren}). Proto na ně aplikace nic neplánuje.",
+  "uitvalPastNiet": "",
+  "@uitvalPastNiet": {
+    "x-dart-only": true,
+    "x-dart-reason": "parameter isToday (bool)",
+    "x-dart": "String uitvalPastNiet(String namen, String uren, {required bool isToday}) =>\n      isToday\n          ? 'Dnes není vhodná doba pro: $namen. Aplikace nic neplánuje ve vašich hodinách bez proudu ($uren).'\n          : 'Zítra není vhodná doba pro: $namen. Aplikace nic neplánuje ve vašich hodinách bez proudu ($uren).';"
+  },
+  "uitvalUren": "Podle rozpisu bez proudu: {uren}.",
   "zonAlleenStil": "Slunce je jen v hodinách, kdy aplikace nic neplánuje ({van}–{tot}).",
   "besteKansGeenBeter": "",
   "@besteKansGeenBeter": {
@@ -995,6 +1010,7 @@
   "allesWissenHuizen": "Smažou se i vaše další domy: {namen}.",
   "allesWissenHuishouden": "Tento telefon také opustí vaši domácnost. Ostatní v domácnosti si svá data ponechají.",
   "laatsteVoorStil": "Chcete dál dostávat oznámení? Klepněte sem nebo otevřete aplikaci. Jinak oznámení sama přestanou chodit.",
+  "laatsteVoorStilLente": "Potom vám přijde nejvýš jedno, až bude na jaře slunce zpátky.",
   "liveTweeBatterijen": "",
   "@liveTweeBatterijen": {
     "x-dart-only": true,
@@ -2969,6 +2985,7 @@
     "x-dart": "String netbedrijfAndereZone({required bool oost}) => oost\n      ? 'Váš provozovatel sítě je ve východním Dánsku (DK2), vaše místo v západním (DK1). Aplikace používá ceny vašeho provozovatele sítě.'\n      : 'Váš provozovatel sítě je v západním Dánsku (DK1), vaše místo ve východním (DK2). Aplikace používá ceny vašeho provozovatele sítě.';"
   },
   "teWeinigZonKort": "Vaše panely dodají pro spotřebiče příliš málo elektřiny.",
+  "huisOnder16": "Je vám méně než 16 let? Zeptejte se nejdřív rodiče.",
   "huisQrUitleg": "Jste vedle sebe? Naskenujte tento kód druhým telefonem: Mám kód, pak Naskenovat kód.",
   "huisQrLabel": "Kód jako QR kód. Naskenujte ho druhým telefonem",
   "huisScan": "Naskenovat kód",
@@ -3573,6 +3590,27 @@
     "x-dart": "String leerFactor(int pct, int dagen, {required bool lager}) =>\n      'Aplikace teď počítá s výrobou o ${percent(pct)} ${lager ? 'nižší' : 'vyšší'}. '\n      'Naučila se to ${_plural(dagen, one: 'z $dagen zadaného dne', few: 'z $dagen zadaných dnů', other: 'z $dagen zadaných dnů')}.';"
   },
   "leerFactorGoed": "Předpověď odpovídá tomu, co jste zadali ({dagen, plural, one{{dagen} den} few{{dagen} dny} other{{dagen} dní}}).",
+  "ilTitel": "Učení se ze střídače",
+  "ilUitleg": "Večer aplikace přečte, kolik elektřiny vaše panely ten den vyrobily. Předpověď tak stále lépe odpovídá vaší střeše. Zařízení musí měřit všechny vaše panely.",
+  "ilWacht": "Zatím není změřený žádný celý den. Otevřete aplikaci dva večery po sobě, po západu slunce a doma.",
+  "ilControle": "Změřené dny: {n} z 5. Potom se z nich aplikace učí.",
+  "ilAnders": "Měření se hodně liší od toho, co aplikace čeká. Proto se z něj aplikace neučí. Měří zařízení všechny vaše panely? Jsou vaše údaje v části „{paneel}“ správně?",
+  "ilLeert": "Aplikace se učí z vašich panelů. Změřené dny: {n}.",
+  "ilWeg": "Změřené dny jsou pryč. Co jste zadali sami, zůstává.",
+  "ilFactor": "",
+  "@ilFactor": {
+    "x-dart-only": true,
+    "x-dart-reason": "parameter lager (bool)",
+    "x-dart": "String ilFactor(int pct, {required bool lager}) =>\n      'Aplikace teď počítá s výrobou o ${percent(pct)} ${lager ? 'nižší' : 'vyšší'}. Naučila se to z vaší změřené výroby.';"
+  },
+  "ilFactorGoed": "Předpověď odpovídá vaší změřené výrobě.",
+  "ilMarge": "",
+  "@ilMarge": {
+    "x-dart-only": true,
+    "x-dart-reason": "call to percent",
+    "x-dart": "String ilMarge(int pct) =>\n      'Ve 4 dnech z 5 vyrobily vaše panely nejvýš o ${percent(pct)} více nebo méně, než se čekalo.';"
+  },
+  "ilWaakhond": "Je zapnuté „{titel}“? Pak se počítá i to, co změří sama aplikace. Co zadáte sami, má přednost.",
   "pakDag": "",
   "@pakDag": {
     "x-dart-only": true,
@@ -4189,6 +4227,10 @@
   "accuLaadPas": "Nechte baterii dnes nabíjet až zhruba od {tijd}. Pak bude mít ještě místo, až budete mít víc solární elektřiny, než smíte dodat do sítě. Ne každá aplikace baterie umí nastavit čas začátku.",
   "accuLaadPasMorgen": "Nechte baterii zítra nabíjet až zhruba od {tijd}. Pak bude mít ještě místo, až budete mít víc solární elektřiny, než smíte dodat do sítě. Ne každá aplikace baterie umí nastavit čas začátku.",
   "accuLaadPasWinst": "Pokud slunce přijde podle očekávání, ponecháte si tak zhruba {kwh} kWh slunce, které by jinak přišlo nazmar nad vaším limitem dodávky do sítě {watt} W.",
+  "verhuisKoppelVraag": "Berete si propojená zařízení s sebou?",
+  "verhuisKoppelUitleg": "Propojeno: {namen}.\n\nPokud si je berete s sebou, propojení ponechte. Zůstanou na místě? Pak je aplikace přestane číst a smaže jejich klíče a hesla z tohoto telefonu. Berete si jen některá? Teď je ponechte a zbytek odpojte v části „{plek}“.",
+  "verhuisKoppelHoud": "Ponechat propojení",
+  "verhuisKoppelWeg": "Smazat propojení",
   "huisCameraUit": "SunMoment zatím nesmí používat fotoaparát. Povolte fotoaparát v nastavení telefonu. Nebo vložte či napište kód.",
   "allInNetzentgelt": "",
   "@allInNetzentgelt": {
@@ -4268,7 +4310,6 @@
   "regelStekkerVlaanderen": "Pod {watts} W a s digitálním elektroměrem sadu hlásit nemusíte. Od {watts} W nebo se starým elektroměrem ji nahlaste provozovateli distribuční soustavy.",
   "nlDalNietAltijdGoedkoper": "Podívejte se také, jestli je nízký tarif opravdu levnější. U mnoha dodavatelů stojí stejně.",
   "regelPiekReferentie": "Síťový poplatek nad referenčním výkonem",
-  "regelUiterlijkVanaf": "Platí nejpozději od {datum}. V některých oblastech sítě dříve.",
   "netbedrijfVerhuisd": "Přestěhovali jste se. Teď můžete mít jiného provozovatele sítě.",
   "autoFaseUitleg": "",
   "@autoFaseUitleg": {
@@ -4536,7 +4577,7 @@
   "koppelGevorderdenUitleg": "Tato zařízení se čtou přes Modbus nebo jiné rozhraní bez hesla. Zapínáte ho vy nebo vaše instalační firma. Nejdřív si přečtěte varování.",
   "koppelOpenWaarschuwing": "Přečtěte si to, než toto rozhraní zapnete. Nemá heslo. Když je zapnuté, může každé zařízení ve vaší domácí síti, i zařízení hosta nebo napadené zařízení, číst vaše zařízení a někdy ho i ovládat. Neotvírejte v routeru žádný port k tomuto zařízení. Až spojení přestanete používat, rozhraní zase vypněte: odpojení v SunMoment to neudělá. Nejste si jistí? Nechte ho vypnuté; aplikace funguje i bez spojení.",
   "koppelOpenUit": "Až rozhraní přestanete používat, vypněte ho ve svém zařízení.",
-  "koppelNieuwLabel": "Nové – s touto značkou zatím málo vyzkoušeno",
+  "koppelNieuwLabel": "Propojení je nové a zatím málo vyzkoušené. Test hned ukáže, zda u vás funguje.",
   "koppelNieuwUitleg": "Toto spojení vzniklo podle dokumentace výrobce, ale zatím ho nepotvrdila zpráva z testu na skutečném zařízení; test níže hned ukáže, zda u vás funguje.",
   "koppelGarantieAlgemeen": "Aplikace jen čte naměřené hodnoty a neposílá do vašeho zařízení žádná nastavení. Za záruku odpovídá výrobce; v případě pochybností se podívejte do svých záručních podmínek.",
   "koppelGarantieMaker": "Aplikace jen čte; v případě pochybností se podívejte do svých záručních podmínek.",

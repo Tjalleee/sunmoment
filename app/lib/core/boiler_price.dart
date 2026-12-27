@@ -18,6 +18,7 @@
 library;
 
 import 'ev_charge.dart' show evCheapAdvice;
+import 'outage_windows.dart' show OutageWindows;
 import 'price_advice.dart' show PriceHour;
 
 /// The cheapest stretch of [heatUp] (the boiler's heat-up time) in
@@ -25,11 +26,13 @@ import 'price_advice.dart' show PriceHour;
 /// ahead or the last price known, whichever comes first. Null when the
 /// prices do not hold a whole heat-up in that time, miss an hour on the
 /// way, or cost the same all through (the time then does not matter).
+/// Never in the hours without power ([off]).
 ({DateTime fromUtc, DateTime toUtc})? boilerCheapWindow({
   required List<PriceHour> slots,
   required DateTime nowUtc,
   required Duration heatUp,
   Duration horizon = const Duration(hours: 24),
+  OutageWindows? off,
 }) {
   if (slots.isEmpty || heatUp <= Duration.zero) return null;
   var end = nowUtc.add(horizon);
@@ -39,6 +42,7 @@ import 'price_advice.dart' show PriceHour;
   if (last.isBefore(end)) end = last;
   if (!end.isAfter(nowUtc)) return null;
   final a = evCheapAdvice(
+    off: off,
     slots: slots,
     nowUtc: nowUtc,
     readyByUtc: end,

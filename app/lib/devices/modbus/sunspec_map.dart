@@ -13,9 +13,11 @@
 //   802 battery     SoC @11 uint16 % (SoC_SF @56), ChaSt @16 enum16,
 //                   W @47 int16 (W_SF @63)
 //   Read on 25 December 2026, same source:
-//   111/112/113 inverter in float32: W @22, St @38
+//   111/112/113 inverter in float32: W @22, St @48 (@38 is DCW)
 //   211–214 meter in float32: W @28
 //   160 MPPT    DCW_SF @4, N @8, then N blocks of 20 from @10: DCW @11
+//   Read on 26 December 2026, same source (the lifetime counter):
+//   111/112/113 WH @32 float32; 701 TotWhInj @19 uint64 (TotWh_SF @120)
 //   701 DER AC  InvSt @4 (0 OFF, 1 SLEEPING, 2 STARTING, 3 RUNNING,
 //               4 THROTTLED, 5 SHUTTING_DOWN, 6 FAULT, 7 STANDBY),
 //               W @10 int16 ("positive for DER generation"), W_SF @116
@@ -30,6 +32,7 @@
 // tried too. Pure: no I/O.
 library;
 
+import 'dart:math' show max;
 import 'dart:typed_data' show ByteData;
 
 /// "SunS".
@@ -48,10 +51,14 @@ const kSunSpecMaxModels = 64;
 const kSunSpecMaxBlocks = 8;
 
 /// How many registers of each model this app needs (ID and L included).
-int sunSpecNeeded(int id) => switch (id) {
+///
+/// [counter]: also model 701's lifetime counter, four registers further
+/// (the other inverter models hold theirs in what is read anyway).
+int sunSpecNeeded(int id, {bool counter = false}) => switch (id) {
+      701 when counter => 121,
       1 => 66,
       101 || 102 || 103 => 39,
-      111 || 112 || 113 => 39,
+      111 || 112 || 113 => 49,
       >= 201 && <= 204 => 55,
       >= 211 && <= 214 => 30,
       124 => 23,
@@ -78,6 +85,9 @@ int? enum16(int r) => r == 0xFFFF ? null : r;
 
 /// SunSpec St (models 101–103): FAULT.
 const kSunSpecStFault = 7;
+
+/// SunSpec St THROTTLED: the inverter gives less than the panels could.
+const kSunSpecStThrottled = 5;
 
 /// AM25: SunSpec St OFF and STANDBY: the inverter is not producing.
 const kSunSpecStOff = 1;
@@ -116,6 +126,16 @@ double? float32(int hi, int lo) {
 int? acc32(int hi, int lo) {
   final v = (hi << 16) | lo;
   return v == 0 ? null : v;
+}
+
+/// uint64, high word first; "not implemented" is all ones.
+double? uint64(List<int?> r) {
+  if (r.any((x) => x == null) || r.every((x) => x == 0xFFFF)) return null;
+  var v = 0.0;
+  for (final x in r) {
+    v = v * 65536 + x!;
+  }
+  return v;
 }
 
 /// A scale factor: a power of ten, −10…10.
@@ -163,6 +183,13 @@ class SunSpecValues {
   double? inverterW;
   int? inverterState;
 
+  /// AC energy over the inverter's whole life (Wh) and its smallest step.
+  double? inverterWh;
+  double inverterWhStep = 1;
+
+  /// St/InvSt THROTTLED: held back at the moment of reading.
+  bool throttled = false;
+
   /// The meter's total power. Its sign differs per device and is not
   /// verified [NV], so it is kept here but not used as the grid value,
   /// except for a maker whose sign is known ([gridMeterW]).
@@ -202,6 +229,12 @@ void readSunSpecModel(SunSpecModel m, List<int> r, SunSpecValues v) {
   int? i16(int i) => at(i) == null ? null : int16(at(i)!);
   int? u16(int i) => at(i) == null ? null : uint16(at(i)!);
   int? sf(int i) => at(i) == null ? null : sunssf(at(i)!);
+  void energy(double? wh, double step) {
+    if (v.inverterWh != null || wh == null) return;
+    v.inverterWh = wh;
+    v.inverterWhStep = step;
+  }
+
   double? f32(int i) =>
       at(i) == null || at(i + 1) == null ? null : float32(at(i)!, at(i + 1)!);
   void meter(double? w) {
@@ -229,12 +262,25 @@ void readSunSpecModel(SunSpecModel m, List<int> r, SunSpecValues v) {
     case 101 || 102 || 103:
       v.inverterW ??= scaled(i16(14), sf(15));
       v.inverterState ??= at(38) == null ? null : enum16(at(38)!);
+      if (at(38) == kSunSpecStThrottled) v.throttled = true;
+      final wh = at(24) == null || at(25) == null
+          ? null
+          : acc32(at(24)!, at(25)!);
+      energy(scaled(wh, sf(26)), scaled(1, sf(26)) ?? 1);
     case 111 || 112 || 113:
       v.inverterW ??= f32(22);
-      v.inverterState ??= at(38) == null ? null : enum16(at(38)!);
+      v.inverterState ??= at(48) == null ? null : enum16(at(48)!);
+      if (at(48) == kSunSpecStThrottled) v.throttled = true;
+      final wh = f32(32);
+      // A float32 holds 24 bits: above 16.8 MWh its step is over 1 Wh.
+      energy(wh, wh == null ? 1 : max(1.0, wh / (1 << 23)));
     case 701:
       v.inverterW ??= scaled(i16(10), sf(116));
       v.inverterState ??= _stateOf701(at(4) == null ? null : enum16(at(4)!));
+      if (at(4) == 4) v.throttled = true;
+      final tot = uint64([for (var i = 19; i < 23; i++) at(i)]);
+      final step = scaled(1, sf(120));
+      if (tot != null && step != null) energy(tot * step, step);
     case >= 201 && <= 204:
       meter(scaled(i16(18), sf(22)));
     case >= 211 && <= 214:

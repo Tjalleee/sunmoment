@@ -7,6 +7,7 @@ library;
 
 import 'package:flutter/material.dart';
 
+import '../data/age_signal.dart';
 import '../core/holidays.dart' show HolidaySet, holidaysIn;
 import '../core/place_clock.dart' show clockHour, placeNow;
 import '../core/regelboek.dart';
@@ -541,12 +542,8 @@ class _RuleTile extends StatelessWidget {
                 // follows right under it, in the same style: the period
                 // reads as one, not as source data (fixer 58, review 151).
                 for (final line in [
-                  // Fixer 63: E-Control's day is the latest start; some
-                  // grid areas start earlier (capacity.json note).
                   if (rule.future && m.validFrom != null)
-                    m.id == 'capacity-at'
-                        ? S.regelUiterlijkVanaf(_day(m.validFrom!))
-                        : S.regelVanaf(_day(m.validFrom!)),
+                    S.regelVanaf(_day(m.validFrom!)),
                   if (m.validUntil != null) S.regelTotEnMet(_day(m.validUntil!)),
                   ...ruleLines(rule),
                 ])
@@ -580,7 +577,7 @@ class _RuleTile extends StatelessWidget {
               ],
             ),
           ),
-          TextButton(
+          NotUnderThirteen(child: TextButton(
             key: ValueKey('regel_klopt_niet_${m.id}'),
             // Group C, angle 25: 48 dp high (compact made it 40), for a
             // shaky hand; flush with the text above. Review (trust): the
@@ -597,7 +594,7 @@ class _RuleTile extends StatelessWidget {
             // button keeps its own tap action.
             child: Text(S.regelKloptNiet,
                 semanticsLabel: '${S.regelKloptNiet} ${_kindText(rule)}'),
-          ),
+          )),
         ],
       ),
     );

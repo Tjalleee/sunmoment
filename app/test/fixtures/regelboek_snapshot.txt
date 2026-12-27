@@ -1221,7 +1221,7 @@ be/brussels: gap 0.27..0.35 EUR | old - | old-gap 0.27..0.35 EUR | peak-charge f
 be/greatBritain: gap 0.2..0.35 EUR | old - | old-gap 0.2..0.35 EUR | peak-charge false | plug 800 | netting-ends null | grid-peak null-null
 be/northernIreland: gap 0.2..0.35 EUR | old - | old-gap 0.2..0.35 EUR | peak-charge false | plug 800 | netting-ends null | grid-peak null-null
 de: gap 0.2..0.3 EUR | old EEG-Vergütung über dem Strompreis oder volle Einspeisung | old-gap - | peak-charge false | plug 800 | netting-ends null | grid-peak null-null
-at: gap 0.11..0.28 EUR | old - | old-gap 0.11..0.28 EUR | peak-charge false | plug 800 | netting-ends null | grid-peak null-null
+at: gap 0.11..0.28 EUR | old - | old-gap 0.11..0.28 EUR | peak-charge true | plug 800 | netting-ends null | grid-peak null-null
 ch: gap 0.15..0.2 CHF | old - | old-gap 0.15..0.2 CHF | peak-charge false | plug 600 | netting-ends null | grid-peak null-null
 li: gap 0.12..0.19 CHF | old - | old-gap 0.12..0.19 CHF | peak-charge true | plug 600 | netting-ends null | grid-peak null-null
 lu: gap - | old - | old-gap - | peak-charge false | plug 800 | netting-ends null | grid-peak null-null

@@ -3,9 +3,10 @@ import 'dart:async';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 
+import '../data/age_signal.dart';
 import '../background/scheduler/common.dart' show noSunPlan;
 import '../config.dart'
-    show chartsEnabled, housesEnabled, kSafePair, shareSettingsChoiceEnabled;
+    show ageSignalEnabled, chartsEnabled, housesEnabled, kSafePair, shareSettingsChoiceEnabled;
 import '../core/place_clock.dart';
 import '../data/profiles.dart';
 import '../data/settings.dart';
@@ -848,12 +849,19 @@ class _HouseholdScreenState extends State<HouseholdScreen> {
                   // The start buttons and the code field take turns in one
                   // calm movement; each line its own node, as in the list.
                   if (h == null || entering)
-                    Semantics(
+                    NotUnderThirteen(
+                        child: Semantics(
                         container: true,
                         explicitChildNodes: true,
                         child: CalmColumn(
                             key: const ValueKey('huis_beginnen'),
                             children: [
+                  // Linking works on consent, from the age of 16 (GDPR
+                  // art. 8). Comes with the store's age signal.
+                  if (ageSignalEnabled) ...[
+                    Text(S.huisOnder16, key: const ValueKey('huis_onder_16')),
+                    const SizedBox(height: 12),
+                  ],
                   if (h == null && !_entering) ...[
                     // Before linking, not only after: what else goes to
                     // the housemates once the code is made or entered.
@@ -970,7 +978,7 @@ class _HouseholdScreenState extends State<HouseholdScreen> {
                       ),
                     if (h != null) const SizedBox(height: 12),
                   ],
-                  ])),
+                  ]))),
                   if (h != null) ...[
                     // How it stands: linked or not yet, when last updated.
                     Card(
@@ -1193,7 +1201,8 @@ class _HouseholdScreenState extends State<HouseholdScreen> {
                     ],
                             ]))),
                     if (linkedUp)
-                      _MoreRow(
+                      NotUnderThirteen(
+                          child: _MoreRow(
                           key: const ValueKey('huis_nog_een_telefoon'),
                           label: S.huisNogEenTelefoon,
                           open: _showCode,
@@ -1205,10 +1214,11 @@ class _HouseholdScreenState extends State<HouseholdScreen> {
                             // P031-5: the code is shown: look for the
                             // next phone that scans it.
                             if (_showCode) _startPolling();
-                          }),
+                          })),
                     // Update 2 (u2house, D40): never the old code once a
                     // housemate made a new one: it counts as given away.
-                    growSmooth(
+                    NotUnderThirteen(
+                        child: growSmooth(
                         context,
                         // Each line its own node for a screen reader, as
                         // when the lines stood in the list itself.
@@ -1318,7 +1328,7 @@ class _HouseholdScreenState extends State<HouseholdScreen> {
                       ),
                     ],
                     ],
-                            ]))),
+                            ])))),
                     // Leaving: apart, at the bottom, in the colour of a loss.
                     const Divider(height: 48),
                     Align(

@@ -1,6 +1,7 @@
 import 'package:timezone/timezone.dart' as tz;
 
 import '../background/widget_sync.dart' show WidgetDay;
+import '../core/outage_text.dart';
 import '../core/place_clock.dart';
 import '../core/day_plan.dart';
 import '../core/flex_load.dart' show FlexAdvice;
@@ -95,6 +96,13 @@ String buildShareText({
     // goed moment" above them would say the opposite.
     if (cheapHours) return '$lowSunLine$cheapBlock\n\n${S.deelVoet}';
     return '${S.geenGoedMoment(isToday: isToday)}\n$lowSunLine$cheapBlock\n\n${S.deelVoet}';
+  }
+  // The power is off on a schedule in (nearly) the whole sunny part: no
+  // "best moment" then, but why.
+  final cuts = plan.windowCuts;
+  if (cuts.isNotEmpty && plan.runs.isEmpty) {
+    return '${S.geenGoedMoment(isToday: isToday)}\n'
+        '${S.uitvalZon(outageText(cuts))}$cheapBlock\n\n${S.deelVoet}';
   }
   // u1surf (S8): as [windowText] ([rangeText]), the whole window isolated
   // in a right-to-left language or where the times carry a direction mark

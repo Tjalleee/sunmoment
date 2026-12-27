@@ -36,6 +36,7 @@ import 'dart:convert';
 import 'package:clock/clock.dart';
 
 import '../../core/live_reading.dart';
+import '../../core/panel_counter.dart';
 import '../device_reader.dart';
 
 /// The FEMS guest password ("user" by default).
@@ -48,6 +49,11 @@ const kFeneconChannels = [
   '_sum/GridActivePower',
   '_sum/ProductionActivePower',
 ];
+
+/// Asked only for the panels' counter ([askPanelCounter]): Sum.java's
+/// PRODUCTION_ACTIVE_ENERGY, "Accumulated electrical energy of DC- and
+/// AC-side generators, e.g. photovoltaics", in Wh (read 26 December 2026).
+const kFeneconEnergyChannel = '_sum/ProductionActiveEnergy';
 
 class FeneconReader implements DeviceReader {
   final String host;
@@ -69,7 +75,10 @@ class FeneconReader implements DeviceReader {
     final auth = base64.encode(utf8.encode('x:$password'));
     final values = <String, Object?>{};
     final sw = Stopwatch()..start();
-    for (final ch in kFeneconChannels) {
+    for (final ch in [
+      ...kFeneconChannels,
+      if (askPanelCounter) kFeneconEnergyChannel,
+    ]) {
       final left = timeout - sw.elapsed;
       if (left <= Duration.zero) {
         throw const DeviceException(DeviceFault.unreachable, 'timeout');
@@ -87,6 +96,10 @@ class FeneconReader implements DeviceReader {
                 ? DeviceFault.apiOff
                 : DeviceFault.expired,
             'login');
+      }
+      // The counter is an extra: without it the reading stands.
+      if (ch == kFeneconEnergyChannel && (status != 200 || json is! Map)) {
+        continue;
       }
       if (status == 404) continue; // no such channel on this system
       if (status != 200 || json is! Map) {
@@ -112,6 +125,10 @@ class FeneconReader implements DeviceReader {
     final bat = v('_sum/EssDischargePower');
     final grid = v('_sum/GridActivePower');
     final pv = v('_sum/ProductionActivePower');
+    final wh = answers[kFeneconEnergyChannel];
+    final energy = wh is Map && (wh['unit'] == 'Wh' || wh['unit'] == 'Wh_Σ')
+        ? v(kFeneconEnergyChannel)
+        : null;
     final r = LiveReading(
       at: atUtc,
       source: 'FENECON',
@@ -119,6 +136,7 @@ class FeneconReader implements DeviceReader {
       batteryW: bat,
       gridW: grid,
       pvW: pvOrZero(pv), // Verbeteringen B9
+      counter: PanelCounter.of(energy, atPanels: true),
     );
     if (r.batterySocPct == null &&
         r.batteryW == null &&

@@ -1,6 +1,26 @@
 {
   "@@locale": "ja",
   "@@x-source": "app/lib/l10n/strings_ja.dart",
+  "stroomuitvalTitel": "決まった停電の時間",
+  "stroomuitvalHint": "予定表どおりに停電しますか？時間を入力してください。",
+  "stroomuitvalUitleg": "お住まいの地域は予定表どおりに停電しますか？その時間をここに入力してください。アプリはその時間と、前後15分には何も予定を入れません。予定表が変わったら、ここで変更してください。アプリは予定表を自動では取得しません。",
+  "stroomuitvalDagen": "何曜日ですか？",
+  "stroomuitvalNacht": "夜中の0時をまたぐ場合は、始まる曜日を選んでください。",
+  "stroomuitvalGeenDag": "曜日を1つ以上選んでください。",
+  "uitvalTimer": "",
+  "@uitvalTimer": {
+    "x-dart-only": true,
+    "x-dart-reason": "$tijd以降に設定するほうが安心です is not a simple parameter",
+    "x-dart": "String uitvalTimer(String namen, String tijd) =>\n      '$namen：開始前に停電があります。タイマーの設定が消えることがあります。$tijd以降に設定するほうが安心です。';"
+  },
+  "uitvalZon": "予定表では、日差しのある時間帯に停電します（{uren}）。そのため、アプリはその時間に何も予定を入れません。",
+  "uitvalPastNiet": "",
+  "@uitvalPastNiet": {
+    "x-dart-only": true,
+    "x-dart-reason": "parameter isToday (bool)",
+    "x-dart": "String uitvalPastNiet(String namen, String uren, {required bool isToday}) =>\n      isToday\n          ? '今日は合う時間がありません：$namen。停電の時間（$uren）には予定を入れません。'\n          : '明日は合う時間がありません：$namen。停電の時間（$uren）には予定を入れません。';"
+  },
+  "uitvalUren": "予定表による停電：{uren}。",
   "zonAlleenStil": "日差しがあるのは、アプリが何も予定を入れない時間帯（{van}〜{tot}）だけです。",
   "besteKansGeenBeter": "",
   "@besteKansGeenBeter": {
@@ -1168,6 +1188,7 @@
   "allesWissenHuizen": "ほかの家も消えます：{namen}。",
   "allesWissenHuishouden": "このスマートフォンは家族からも外れます。ほかの人の記録はそのまま残ります。",
   "laatsteVoorStil": "通知を引き続き受け取りますか？ここをタップするか、アプリを開いてください。そうしないと、通知は自動的に止まります。",
+  "laatsteVoorStilLente": "その後の通知は、春に太陽が戻ってきたときの多くても1回だけです。",
   "liveTweeBatterijen": "",
   "@liveTweeBatterijen": {
     "x-dart-only": true,
@@ -3701,6 +3722,7 @@
     "x-dart": "String netbedrijfAndereZone({required bool oost}) => oost\n      ? '送配電会社はデンマーク東部（DK2）、お住まいの場所は西部（DK1）にあります。アプリは送配電会社の価格を使います。'\n      : '送配電会社はデンマーク西部（DK1）、お住まいの場所は東部（DK2）にあります。アプリは送配電会社の価格を使います。';"
   },
   "teWeinigZonKort": "太陽光パネルの発電が家電には足りません。",
+  "huisOnder16": "16歳未満ですか？まず保護者に確認してください。",
   "huisQrUitleg": "近くにいますか？もう1台のスマートフォンでこのコードを読み取ってください：「コードを持っている」→「コードを読み取る」。",
   "huisQrLabel": "QRコードで表示したコード。もう1台のスマートフォンで読み取ってください",
   "huisScan": "コードを読み取る",
@@ -4465,6 +4487,32 @@
     "x-dart-reason": "$dagen日分 is not a simple parameter",
     "x-dart": "String leerFactorGoed(int dagen) => '予報は入力された値と合っています（$dagen日分）。';"
   },
+  "ilTitel": "パワコンから学習",
+  "ilUitleg": "夕方以降、その日にパネルが発電した電力量をアプリが読み取ります。予報がお宅の屋根にだんだん合ってきます。機器がすべてのパネルを計測している必要があります。",
+  "ilWacht": "まだ丸1日の計測がありません。日没後に自宅で、2日続けてアプリを開いてください。",
+  "ilControle": "",
+  "@ilControle": {
+    "x-dart-only": true,
+    "x-dart-reason": "$n日 is not a simple parameter",
+    "x-dart": "String ilControle(int n) =>\n      '計測した日数：5日中$n日。そのあとアプリが学習します。';"
+  },
+  "ilAnders": "計測値がアプリの予想と大きく違います。そのためアプリは学習しません。機器はすべてのパネルを計測していますか？「{paneel}」の内容は正しいですか？",
+  "ilLeert": "アプリがパネルから学習しています。計測した日数：{n}。",
+  "ilWeg": "計測した日を削除しました。ご自分で入力した分は残ります。",
+  "ilFactor": "",
+  "@ilFactor": {
+    "x-dart-only": true,
+    "x-dart-reason": "parameter lager (bool)",
+    "x-dart": "String ilFactor(int pct, {required bool lager}) =>\n      'アプリは現在${percent(pct)}${lager ? '少なめ' : '多め'}に予想しています。計測した発電量から学習しました。';"
+  },
+  "ilFactorGoed": "予報は計測した発電量と合っています。",
+  "ilMarge": "",
+  "@ilMarge": {
+    "x-dart-only": true,
+    "x-dart-reason": "call to percent",
+    "x-dart": "String ilMarge(int pct) =>\n      '5日のうち4日は、パネルの発電量と予想の差が${percent(pct)}以内でした。';"
+  },
+  "ilWaakhond": "「{titel}」がオンですか？その場合はアプリが計測した分も数えます。ご自分で入力した分が優先です。",
   "pakDag": "",
   "@pakDag": {
     "x-dart-only": true,
@@ -5276,6 +5324,10 @@
     "x-dart": "String accuLaadPasMorgen(String tijd) =>\n      \"明日は蓄電池の充電を$tijd頃から始めてください。そうすれば、太陽光の発電が売電の上限を超えたときにまだ空きがあります。開始時刻を設定できない蓄電池アプリもあります。\";"
   },
   "accuLaadPasWinst": "太陽が予報どおりなら、これで、電力網への売電上限{watt}Wを超えて失われるはずの約{kwh}kWhの太陽光を残せます。",
+  "verhuisKoppelVraag": "接続した機器も一緒に引っ越しますか？",
+  "verhuisKoppelUitleg": "接続中：{namen}\n\n持っていく場合は、接続を残してください。前の家に置いていきますか？その場合、アプリは読み取りをやめ、その機器のキーとパスワードをこのスマートフォンから消去します。一部だけ持っていきますか？今は残しておき、残りの機器は「{plek}」で接続を解除してください。",
+  "verhuisKoppelHoud": "接続を残す",
+  "verhuisKoppelWeg": "接続を消去",
   "huisCameraUit": "SunMomentはまだカメラを使えません。スマートフォンの設定でカメラを許可してください。または、コードを貼り付けるか入力してください。",
   "allInNetzentgelt": "",
   "@allInNetzentgelt": {
@@ -5385,7 +5437,6 @@
   "regelStekkerVlaanderen": "{watts}W未満でデジタルメーターなら、届け出は不要です。{watts}W以上、または古いメーターの場合は、送配電会社に届け出てください。",
   "nlDalNietAltijdGoedkoper": "安い時間帯の料金が本当に安いかも確認してください。多くの電力会社では同じ料金です。",
   "regelPiekReferentie": "基準電力を超えた分の託送料金",
-  "regelUiterlijkVanaf": "適用開始：遅くとも{datum}。一部の送配電エリアではもっと早く。",
   "netbedrijfVerhuisd": "引っ越しましたね。送配電会社が変わったかもしれません。",
   "autoFaseUitleg": "",
   "@autoFaseUitleg": {
@@ -5723,7 +5774,7 @@
   "koppelGevorderdenUitleg": "これらの機器は、Modbusまたはパスワードのない別のインターフェースで読み取ります。オンにするのはあなたか施工業者です。先に注意をお読みください。",
   "koppelOpenWaarschuwing": "このインターフェースをオンにする前にお読みください。パスワードはありません。オンの間は、家のネットワークにあるどの機器でも、来客の機器や感染した機器でも、あなたの機器を読み取ることができ、操作できる場合もあります。ルーターでこの機器へのポートを開けないでください。接続を使わなくなったらインターフェースをオフに戻してください。SunMomentで接続を解除してもオフにはなりません。迷ったら？オフのままにしてください。アプリは接続なしでも使えます。",
   "koppelOpenUit": "使わなくなったら、機器のインターフェースをオフに戻してください。",
-  "koppelNieuwLabel": "新規 – このメーカーではまだあまりテストされていません",
+  "koppelNieuwLabel": "機器の接続は新しい機能で、まだあまりテストされていません。お使いの機器で動くかは、テストですぐにわかります。",
   "koppelNieuwUitleg": "この接続はメーカーの資料をもとに作りましたが、実機でのテスト報告による確認はまだで、下のテストでお使いの機器で動くかすぐにわかります。",
   "koppelGarantieAlgemeen": "アプリは測定値を読み取るだけで、機器に設定を送ることはありません。保証はメーカーの管轄です。迷ったら保証条件をご確認ください。",
   "koppelGarantieMaker": "アプリは読み取るだけです。迷ったら保証条件をご確認ください。",

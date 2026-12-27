@@ -28,6 +28,7 @@ import '../core/flex_load.dart';
 import '../core/ev_charge.dart';
 import '../core/off_grid.dart';
 import '../core/day_inputs.dart';
+import '../core/outage_text.dart';
 import '../core/day_plan.dart';
 import '../core/pv_system.dart' show WeatherStep;
 import '../core/snow_chance.dart';
@@ -56,6 +57,7 @@ import '../core/battery.dart'
         kBatterySlot;
 import '../core/battery_grid_advice.dart';
 import '../data/run_log.dart';
+import '../data/device_yield.dart';
 import '../data/settings.dart';
 import 'safe_start_card.dart' show carSettingsPath;
 import 'save_or_say.dart' show keepOrSay, saveOrSay;
@@ -736,6 +738,10 @@ class _TodayScreenState extends State<TodayScreen>
       s.devices = s.devices.replaced(old, moved);
       await s.save();
     };
+    // "Leren van je omvormer": only while the user has it on.
+    LiveService.instance.onPanelRound = () => deviceYieldOn(s)
+        ? (round) async => await recordPanelRound(s, round)
+        : null;
     LiveService.instance.start(widget.settings.devices,
         batteryKwh: widget.settings.homeBatterySpec?.capacityKwh,
         panelKwp: widget.settings.totalKwp,
@@ -800,7 +806,7 @@ class _TodayScreenState extends State<TodayScreen>
       started: _tab == 0
           ? loaded.marks.priceStarted(isoDay(day.day))
           : const {},
-      quiet: s.quietRange,
+      quiet: s.noRunHours,
       // R3-C (review 6, §7.4): "duur" only when it is felt, a real peak
       // against the last 30 days, and a flat day.
       noticeable: kNoticeableSpread,
@@ -966,7 +972,7 @@ class _TodayScreenState extends State<TodayScreen>
       isToday: _tab == 0,
       someoneHome: s.homeOn(day.day),
       homecomingHour: s.homecomingOn(day.day),
-      quiet: s.quietRange,
+      quiet: s.noRunHours,
     );
     return [
       for (final n in PriceAdviceCard.negativeInSun(
@@ -1069,11 +1075,13 @@ class _TodayScreenState extends State<TodayScreen>
     if (t != null) {
       final now = placeNow();
       final hours =
-          workdayCheapText(t, DateTime(now.year, now.month, now.day));
+          workdayCheapText(t, DateTime(now.year, now.month, now.day),
+              off: s.outageWindows);
       return hours == null ? null : S.boilerZonderPanelenDal(hours);
     }
     if (!s.dynamicContract || !tonight) return null;
     final w = boilerCheapWindow(
+        off: s.outageWindows,
         slots: [for (final day in loaded.prices) ...day],
         nowUtc: utcNow(),
         heatUp: s.boilerProfileNow.duration);
@@ -1108,6 +1116,7 @@ class _TodayScreenState extends State<TodayScreen>
     final readyBy =
         evReadyBy(noon, s.evReadyHour, minute: s.evReadyMinuteUsed);
     final a = evCheapAdvice(
+        off: s.outageWindows,
         slots: slots,
         nowUtc: noon,
         readyByUtc: readyBy,
@@ -1147,6 +1156,7 @@ class _TodayScreenState extends State<TodayScreen>
       return s.dynamicContract ? S.autoPrijzenNogNiet : null;
     }
     final a = evCheapAdvice(
+        off: s.outageWindows,
         slots: slots,
         nowUtc: nowUtc,
         readyByUtc: readyBy,
@@ -1188,6 +1198,7 @@ class _TodayScreenState extends State<TodayScreen>
     // whole stretch of one price, not at full power in the shortest one.
     if (kwh != null && s.hasPeakCharge) {
       final slow = evSlowCharge(
+          off: s.outageWindows,
           slots: slots,
           nowUtc: nowUtc,
           readyByUtc: readyBy,
@@ -1306,6 +1317,7 @@ class _TodayScreenState extends State<TodayScreen>
         // Cycle 3, group Q (angle 166): not at the same time as a run on
         // the price, as [_evPriceLine].
         runs: _runsBesideCar(loaded, nowUtc),
+        off: s.outageWindows,
         carPath: carSettingsPath(s));
   }
 
@@ -1988,7 +2000,7 @@ class _TodayScreenState extends State<TodayScreen>
           out.add(S.eigenGrensAuto(carSettingsPath(s)));
         }
       } else if (day.plan.runs.length > 1 &&
-          !s.country.hasPeakChargeIn(s.region) &&
+          !s.country.hasPeakChargeIn(s.region, adm: s.ruleAdm) &&
           // One load alone already above the limit: "na elkaar" would
           // be a promise that does not hold (review 2026-12).
           overAt(stacked: false) == null) {
@@ -2111,18 +2123,21 @@ class _TodayScreenState extends State<TodayScreen>
       ],
       // Kernflow B9 (§3.6): where everyone nets, the honest sentence
       // first; after "Klopt" it takes the plan's place.
-      // KE (§7.3): also after the trial: no buy card where the time of
-      // day saves nothing ("Klopt", or a no-gain tariff).
-      if (!away && s.nettingQuiet)
-        NettingLine(settings: s, onChanged: _timersChanged)
-      else if (!away && s.ownUseSavesNothing)
+      // KE (§7.3): also after the trial: no big buy card where the time of
+      // day saves nothing ("Klopt", or a no-gain tariff). The full version
+      // stays on offer there, in one calm line ([_quietOffer]).
+      if (!away && s.nettingQuiet) ...[
+        NettingLine(settings: s, onChanged: _timersChanged),
+        ?_quietOffer(v),
+      ] else if (!away && s.ownUseSavesNothing) ...[
         Padding(
           key: const ValueKey('zelf_gebruik_geen_winst'),
           padding: const EdgeInsets.only(bottom: 12),
           child: Text(_noGainLine(day.day),
               style: Theme.of(context).textTheme.bodyLarge),
-        )
-      else if (unlocked && away)
+        ),
+        ?_quietOffer(v),
+      ] else if (unlocked && away)
         _awayLine(day.day)
       // Audit of 9 December 2026, error 2: exporting pays more and the
       // price changes in the day: the plan on the price alone, as without
@@ -2166,56 +2181,10 @@ class _TodayScreenState extends State<TodayScreen>
           !_noPanels &&
           s.offGrid == null &&
           !loaded.access.trialNotStarted)
-        Padding(
-          key: const ValueKey('proef_voorbij_grijs'),
-          // Spacing standard (21 Nov 2026): 12 below, as every block.
-          padding: const EdgeInsets.only(bottom: 12),
-          child: Column(
-            crossAxisAlignment: CrossAxisAlignment.start,
-            children: [
-              // Kernflow B11 (§7.3): the day name stays free: "Weinig zon
-              // vandaag. Wacht tot zaterdag." (no hours).
-              // update 4 (a50 #5): the paid head's gates: never "wacht"
-              // where the time of day saves nothing ([timingQuiet], an
-              // old netting scheme too) or cheap hours come (kernflow
-              // B6); the day from the shared head (core/headline.dart).
-              if (!_sunQuiet &&
-                  greyCheapWindows(s, _tab, hours: _hoursOf(loaded, _tab)) ==
-                      null)
-                if (greyHeadline(loaded.week, _tab, utcNow(),
-                        tooLittle: day.plan.tooLittleSun)
-                    case HeadlineModel(kind: HeadKind.waitFor, day: final d?))
-                Padding(
-                  key: const ValueKey('wacht_tot_gratis'),
-                  padding: const EdgeInsets.only(bottom: 8),
-                  child: Text(
-                      S.wachtTotDag(S.weekdagLang(d.day.weekday),
-                          isToday: _tab == 0),
-                      style: Theme.of(context)
-                          .textTheme
-                          .bodyLarge
-                          ?.copyWith(fontWeight: FontWeight.w600)),
-                ),
-              // Fixer 2: "Vandaag mis je niets" only where no cheap
-              // hours come today; else no claim, only that it is over.
-              // Nor "er is weinig zon" under "Zonnige dag": the heat pump
-              // took the sun, the line above says so.
-              Text((day.plan.sky == DayVerdict.weinigZon) &&
-                      (s.timingQuiet ||
-                          greyCheapWindows(s, _tab,
-                                  hours: _hoursOf(loaded, _tab)) ==
-                              null)
-                  ? S.proefVoorbijGrijs
-                  : S.proefVoorbijTitel),
-              TextButton(
-                  style: TextButton.styleFrom(
-                      padding: EdgeInsets.zero,
-                      minimumSize: const Size(48, 48)),
-                  onPressed: () => _openSettings(full: true),
-                  child: Text(S.volledigTitel)),
-            ],
-          ),
-        )
+        _trialOverLine(grey: v)
+      // A month after the trial: the same calm line on every day.
+      else if (_buyCardCalm(v))
+        _trialOverLine()
       else
         // Spacing standard (21 Nov 2026): 12 below, as every block.
         Padding(
@@ -2226,6 +2195,85 @@ class _TodayScreenState extends State<TodayScreen>
               onOpenTariff: () => _openSettings(tariff: true)),
         ),
     ];
+  }
+
+  /// Under the honest sentence that the time of day saves nothing: the way
+  /// to the full version, or null when it is open. A trial that did not
+  /// start yet is not over: that one is offered by the card itself.
+  Widget? _quietOffer(_DayView v) => v.unlocked
+      ? null
+      : v.loaded.access.trialNotStarted
+          ? Padding(
+              padding: const EdgeInsets.only(bottom: 12),
+              child: PaywallCard(
+                  onUnlocked: _refresh,
+                  settings: s,
+                  onOpenTariff: () => _openSettings(tariff: true)))
+          : _trialOverLine();
+
+  /// From a month after the end of the trial the big buy card on Today
+  /// gives way to one calm line with the way to it ([Access.trialLongOver]).
+  bool _buyCardCalm(_DayView v) => v.loaded.access.trialLongOver(utcNow());
+
+  /// "Je proef is voorbij" with the way to the full version (the whole
+  /// purchase card, with "gratis gebruiken", in Settings). [grey]: a day
+  /// with little sun, which may also say that nothing is missed.
+  Widget _trialOverLine({_DayView? grey}) {
+    final loaded = grey?.loaded;
+    final day = grey?.day;
+    return Padding(
+      key: const ValueKey('proef_voorbij_grijs'),
+      // Spacing standard (21 Nov 2026): 12 below, as every block.
+      padding: const EdgeInsets.only(bottom: 12),
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          // Kernflow B11 (§7.3): the day name stays free: "Weinig zon
+          // vandaag. Wacht tot zaterdag." (no hours).
+          // update 4 (a50 #5): the paid head's gates: never "wacht"
+          // where the time of day saves nothing ([timingQuiet], an
+          // old netting scheme too) or cheap hours come (kernflow
+          // B6); the day from the shared head (core/headline.dart).
+          if (loaded != null &&
+              day != null &&
+              !_sunQuiet &&
+              greyCheapWindows(s, _tab, hours: _hoursOf(loaded, _tab)) ==
+                  null)
+            if (greyHeadline(loaded.week, _tab, utcNow(),
+                    tooLittle: day.plan.tooLittleSun)
+                case HeadlineModel(kind: HeadKind.waitFor, day: final d?))
+            Padding(
+              key: const ValueKey('wacht_tot_gratis'),
+              padding: const EdgeInsets.only(bottom: 8),
+              child: Text(
+                  S.wachtTotDag(S.weekdagLang(d.day.weekday),
+                      isToday: _tab == 0),
+                  style: Theme.of(context)
+                      .textTheme
+                      .bodyLarge
+                      ?.copyWith(fontWeight: FontWeight.w600)),
+            ),
+          // Fixer 2: "Vandaag mis je niets" only where no cheap
+          // hours come today; else no claim, only that it is over.
+          // Nor "er is weinig zon" under "Zonnige dag": the heat pump
+          // took the sun, the line above says so.
+          Text(loaded != null &&
+                  day?.plan.sky == DayVerdict.weinigZon &&
+                  (s.timingQuiet ||
+                      greyCheapWindows(s, _tab,
+                              hours: _hoursOf(loaded, _tab)) ==
+                          null)
+              ? S.proefVoorbijGrijs
+              : S.proefVoorbijTitel),
+          TextButton(
+              style: TextButton.styleFrom(
+                  padding: EdgeInsets.zero,
+                  minimumSize: const Size(48, 48)),
+              onPressed: () => _openSettings(full: true),
+              child: Text(S.volledigTitel)),
+        ],
+      ),
+    );
   }
 
   /// The day: the paywall, "away", the price day without panels, or the
@@ -2249,6 +2297,9 @@ class _TodayScreenState extends State<TodayScreen>
               day: day.day,
               hours: _hoursOf(loaded, _tab),
               isToday: _tab == 0),
+        if (_buyCardCalm(v))
+          _trialOverLine()
+        else
         // Spacing standard (21 Nov 2026): 12 below, as every block.
         Padding(
           padding: const EdgeInsets.only(bottom: 12),
@@ -4869,6 +4920,18 @@ class _TodayScreenState extends State<TodayScreen>
     ]));
     cards.addAll(_handStartLines(day,
         nowUtc: nowUtc, started: started, skipped: skipped));
+    // The power goes off before a start: the timer may lose its setting.
+    if (_tab == 0 && !timerUnknown) {
+      for (final line in timerCutLines(runs, nowUtc, plan.quiet?.allOutages,
+          except: {...started.keys, ...skipped.keys, ...s.timerUnknownIds})) {
+        cards.add(Padding(
+          padding: const EdgeInsets.only(bottom: 12),
+          child: Text(line,
+              key: const ValueKey('timer_stroomuitval'),
+              style: theme.textTheme.bodyMedium),
+        ));
+      }
+    }
     // Kernflow A3: nothing under the plan but the home battery. The kWh
     // or the money is in each run's "Waarom?"; what does not fit in the
     // sun and the capacity tariff are under "Meer details" ([_dayPart]).
@@ -5535,9 +5598,12 @@ class _TodayScreenState extends State<TodayScreen>
   String? _sunOnlyInQuiet(DayPlan plan) {
     final quiet = plan.quiet;
     final from = plan.windowStartUtc, to = plan.windowEndUtc;
-    if (quiet == null || quiet.also != null || from == null || to == null) {
-      return null;
-    }
+    if (quiet == null || from == null || to == null) return null;
+    // The power is off on a schedule in (nearly) the whole sunny part of
+    // the day: what is left is too short for any program.
+    final cuts = plan.windowCuts;
+    if (cuts.isNotEmpty) return S.uitvalZon(outageText(cuts));
+    if (!quiet.hasQuiet || quiet.also != null) return null;
     const step = Duration(minutes: 15);
     for (var t = from; t.isBefore(to); t = t.add(step)) {
       if (!quiet.touches(t, t.add(step))) return null;
@@ -6412,6 +6478,12 @@ class _TodayScreenState extends State<TodayScreen>
               child: _dayHero(v))
           : SimpleAdviceCard(
               advice: advice,
+              note: isToday && !timerUnknown(s) && !advice.row.logged
+                  ? timerCutLines([advice.row.view], nowUtc,
+                          day.plan.quiet?.allOutages,
+                          except: s.timerUnknownIds)
+                      .firstOrNull
+                  : null,
               button: _simpleButton(day, advice.row, started, nowUtc));
     }
     return Column(
@@ -6806,6 +6878,10 @@ String? batteryGridLine(Settings s, List<DayData> days, {LiveReading? live}) {
               .firstOrNull ??
           _midnightNight(schedule, today, midnight);
   if (night == null) return null;
+  // The power is cut in these hours: no amount to charge in them.
+  if (s.outageWindows?.touches(night.fromUtc, night.toUtc) ?? false) {
+    return null;
+  }
   final from = night.fromUtc.isBefore(nowUtc)
       ? roundToHalfHour(nowUtc, up: true)
       : night.fromUtc;

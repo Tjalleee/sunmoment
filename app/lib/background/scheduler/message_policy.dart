@@ -22,7 +22,8 @@ import '../../core/price_advice.dart';
 import '../../core/price_plan.dart';
 import '../../core/run_clock.dart';
 import '../../core/run_view.dart';
-import '../../core/season.dart' show lowSunHalfYear;
+import '../../core/season.dart'
+    show kTropicLatitudeDeg, lowSunHalfYear, springStart;
 import '../../data/access.dart';
 import '../../data/settings.dart';
 import '../../data/yield_log.dart';
@@ -138,13 +139,25 @@ Future<void> planMessages(Settings settings,
   if (inRoofZone && await NudgeLog.autoQuiet(now, shown: shown)) {
     await MorningWhyLog.record(
         await morningTarget(settings, now), MorningWhy.quiet);
+    // The silence's one spring message whose moment has come but that the
+    // phone still holds (late) is not taken away.
+    final springAt = await NudgeLog.springAt();
+    final springLate = springAt != null &&
+        !springAt.isAfter(utcNow()) &&
+        await Notifications.morningWaiting(now);
     // Update 1 (u1msg, C3): only what still waits; a shown one stays.
-    await _withdrawAll(now);
+    await _withdrawAll(now, keepMorning: springLate);
     // Update 2 (u2msg, low of D4): the days those messages were about no
     // longer count for the budget, as for a phone abroad below.
     await _release(settings, now, await morningTarget(settings, now));
     await _release(settings, now,
         _eveningAbout(await _eveningDelivery(settings, now)));
+    try {
+      await _scheduleQuietSpring(settings, byDay, now, week, lockAtUtc,
+          fetchedUtc: fetchedUtc, runUtc: runUtc);
+    } catch (e) {
+      await logError('bg.quietspring', e);
+    }
     return;
   }
   if (inRoofZone) {
@@ -241,8 +254,12 @@ Future<void> planMessages(Settings settings,
 /// Update 1 (u1msg, C3): no messages planned from here on (quiet by
 /// themselves, a phone abroad). Only what still waits goes; a message the
 /// phone already shows stays until its own end.
-Future<void> _withdrawAll(DateTime now) async {
-  await Notifications.withdrawMorning();
+/// [keepMorning]: the morning message is late and must still come.
+Future<void> _withdrawAll(DateTime now, {bool keepMorning = false}) async {
+  if (!keepMorning) {
+    await Notifications.withdrawMorning();
+    await NudgeLog.forgetFutureSpring();
+  }
   await Notifications.withdrawEvening();
   await Notifications.withdrawWeekly();
   await _withdrawCheapNow();
@@ -378,7 +395,9 @@ Future<void> _scheduleStartNudge(Settings settings,
   if (!await Notifications.scheduleStartNudge(
       title: msg.title,
       body: settings.notifyWhen == NotifyWhen.moment
-          ? await withClosingLine(msg.body, msg.atUtc, lockAtUtc)
+          ? await withClosingLine(msg.body, msg.atUtc, lockAtUtc,
+              springAfter:
+                  springMessagePossible(settings, lockAtUtc: lockAtUtc))
           : msg.body,
       atUtc: msg.atUtc,
       run: msg.run,
@@ -533,6 +552,141 @@ bool sunBackMessageDue(Settings settings,
     stored++;
   }
   return stored >= sunBackMinStoredDays;
+}
+
+/// "De zon is terug" around the regular morning message [built].
+({String title, String body}) sunBackMessage(Settings settings,
+        ({String title, String body}) built, DayPlan plan, DateTime notifyUtc,
+        {required Map<String, DateTime> byHand}) =>
+    (
+      title: S.zonTerugTitel,
+      // Kernflow B1: the act is the regular title; here it leads the text.
+      body: morningBodyWithPlan(
+          // update 4: the language's own full stop and gap.
+          '${built.title}${S.zinPunt}${S.zinTussen}${built.body}',
+          plan, notifyUtc,
+          unknownIds: settings.timerUnknownIds,
+          unknownAll: timerUnknown(settings),
+          byHand: byHand)
+    );
+
+/// Whether this home can get the one message in a silence ("De zon is
+/// terug" in spring, [_scheduleQuietSpring]): panels with a plan on the
+/// sun, not off-grid, daily messages on and useful, a place with a spring,
+/// and no trial that ends before. The last message before the silence
+/// promises it only then ([lastBeforeQuietLine]).
+bool springMessagePossible(Settings s, {required DateTime? lockAtUtc}) =>
+    lockAtUtc == null &&
+    !noSunPlan(s) &&
+    s.offGrid == null &&
+    (s.morningNotification || s.eveningNotification) &&
+    !dailyMessagesSilent(s) &&
+    s.lat.abs() >= kTropicLatitudeDeg;
+
+/// Whether [target] is the really sunny spring day for the one message in
+/// a silence: spring at the roof's place ([springStart]), sunny and bright
+/// ([brightEnoughDay]), and the sun was away: by the days on record
+/// ([sunBackMessageDue]), or because the last message ([lastCame]) came
+/// before this spring and at least [sunBackMinGapDays] days ago. Without
+/// the second a sunny February day would block the whole spring; without
+/// a gap at all, someone who ignored sunny April days would hear in April
+/// that the sun is back.
+@visibleForTesting
+bool quietSpringDue(Settings settings,
+    Map<DateTime, List<WeatherStep>> byDay, DateTime target, DayPlan plan,
+    YieldLog log,
+    {required DateTime? lastCame, DateTime? lastPlanned}) {
+  final spring = springStart(target, settings.lat);
+  if (spring == null || plan.verdict != DayVerdict.zonnig) return false;
+  final kwh = frozenExpectedKwh(settings, byDay, target, log);
+  if (kwh == null || !brightEnoughDay(kwh, settings.toPvSystem().ratedAcKw)) {
+    return false;
+  }
+  final longAgo = lastCame != null &&
+      lastCame.isBefore(spring) &&
+      DateTime.utc(target.year, target.month, target.day)
+              .difference(
+                  DateTime.utc(lastCame.year, lastCame.month, lastCame.day))
+              .inDays >=
+          sunBackMinGapDays;
+  return longAgo ||
+      sunBackMessageDue(settings, byDay, target, plan, log,
+          lastPlanned: lastPlanned);
+}
+
+/// The one message while the messages are quiet by themselves: "De zon is
+/// terug", on the first really sunny day in spring ([quietSpringDue]), at
+/// the morning time. Never a second one in the same silence
+/// ([NudgeLog.springAt]); it does not count as a message without a tap, so
+/// the silence goes on after it until the app is opened. Looks as far
+/// ahead as a forecast may be for times ([forecastTooOldAt]), for phones
+/// that seldom run the app in the background; a later run plans it anew.
+Future<void> _scheduleQuietSpring(Settings settings,
+    Map<DateTime, List<WeatherStep>> byDay, DateTime now, WeekOutlook week,
+    DateTime? lockAtUtc,
+    {DateTime? fetchedUtc,
+    DateTime? runUtc}) async {
+  if (!springMessagePossible(settings, lockAtUtc: null)) return;
+  // One came in this silence (one still ahead was just taken away).
+  if (await NudgeLog.springAt() != null) return;
+  final first = await morningTarget(settings, now);
+  if (springStart(first, settings.lat) == null) return;
+  final log = await YieldLog.load();
+  final prefs = SharedPreferencesAsync();
+  final lastPlanned =
+      DateTime.tryParse(await prefs.getString(sunBackMessageKey) ?? '');
+  final lastCame = await NudgeLog.lastCameSinceOpened(now);
+  for (var i = 0; i < aheadMaxDays; i++) {
+    final target = DateTime(first.year, first.month, first.day + i);
+    final notifyUtc = placeDateUtc(target.year, target.month, target.day,
+        settings.notifyHour, settings.notifyMinute);
+    if (forecastTooOldAt(notifyUtc, fetchedUtc: fetchedUtc, runUtc: runUtc) ||
+        !beforeLock(lockAtUtc, notifyUtc)) {
+      return;
+    }
+    if (settings.quietOn(target)) continue;
+    // The morning time is hidden with only "De avond ervoor": then not
+    // inside "Niet 's nachts plannen".
+    if (!settings.morningNotification &&
+        (settings.quietRange?.containsWall(placeTime(notifyUtc)) ?? false)) {
+      return;
+    }
+    final plan = planFor(settings, byDay, target);
+    if (plan == null) return;
+    if (!quietSpringDue(settings, byDay, target, plan, log,
+        lastCame: lastCame, lastPlanned: lastPlanned)) {
+      continue;
+    }
+    final built = buildMorningMessage(plan, notifyUtc,
+        greyAfter:
+            week.grabDay(dayIndex(now, target), nowUtc: notifyUtc) != null,
+        unknownIds: settings.timerUnknownIds,
+        unknownAll: timerUnknown(settings));
+    if (built == null) continue;
+    final msg = sunBackMessage(settings, built, plan, notifyUtc,
+        byHand: handStartsFor(settings, plan, target, fromUtc: notifyUtc));
+    // On record first: without it a second one could follow.
+    await NudgeLog.springPlanned(target, notifyUtc);
+    if (!await Notifications.scheduleMorning(
+      title: msg.title,
+      body: msg.body,
+      hour: settings.notifyHour,
+      minute: settings.notifyMinute,
+      expiresUtc: plan.doneByUtc,
+      day: target,
+      runs: morningActionRuns(plan, notifyUtc,
+          unknownIds: settings.timerUnknownIds,
+          unknownAll: timerUnknown(settings)),
+    )) {
+      await NudgeLog.forgetFutureSpring();
+      return;
+    }
+    await prefs.setString(sunBackMessageKey, isoDay(target));
+    await MorningWhyLog.record(target, MorningWhy.planned,
+        at: DateTime(target.year, target.month, target.day,
+            settings.notifyHour, settings.notifyMinute));
+    return;
+  }
 }
 
 /// [sunBackMessageDue] with the stored record; when due, the day is kept.
@@ -1159,18 +1313,7 @@ Future<DateTime?> _scheduleMorningDay(
   final msg0 = built != null && old
       ? (title: S.vooruitTitel, body: S.vooruitTekst)
       : sunBack
-          ? (
-              title: S.zonTerugTitel,
-              // Kernflow B1: the act is the regular title; here it
-              // leads the text.
-              body: morningBodyWithPlan(
-                  // update 4: the language's own full stop and gap.
-                  '${built.title}${S.zinPunt}${S.zinTussen}${built.body}',
-                  plan, notifyUtc,
-                  unknownIds: settings.timerUnknownIds,
-                  unknownAll: timerUnknown(settings),
-                  byHand: byHand)
-            )
+          ? sunBackMessage(settings, built, plan, notifyUtc, byHand: byHand)
           : built == null
               // Nobody home and nothing on a timer: what to switch on
               // before leaving.
@@ -1318,6 +1461,7 @@ Future<DateTime?> _scheduleMorningDay(
       ? underFirstLine(msg.body, S.gisterenAlGezet)
       : msg.body;
   final scheduled = await Notifications.scheduleMorning(
+    springAfter: springMessagePossible(settings, lockAtUtc: lockAtUtc),
     lockAtUtc: lockAtUtc,
     title: msg.title,
     body: opens
@@ -1432,6 +1576,7 @@ Future<DateTime?> _schedulePriceMorning(Settings settings, DateTime now,
     return null;
   }
   final scheduled = await Notifications.scheduleMorning(
+    springAfter: springMessagePossible(settings, lockAtUtc: lockAtUtc),
     lockAtUtc: lockAtUtc,
     title: msg.title,
     // Fixer 26: as the sun message ([morningBodyWithPlan]): every run
@@ -1585,6 +1730,7 @@ Future<bool> _firstWeekMorning(Settings settings, WeekOutlook week,
         day: target, tooLittle: tooLittle, offGrid: offGrid, hours: hours);
   }
   return Notifications.scheduleMorning(
+    springAfter: springMessagePossible(settings, lockAtUtc: lockAtUtc),
     lockAtUtc: lockAtUtc,
     title: msg.title,
     body: msg.body,
@@ -1730,6 +1876,7 @@ Future<bool> _scheduleEvening(
   if (warning != null) {
     // Review 64: not planned (the phone's night abroad): none tonight.
     if (!await Notifications.scheduleEvening(
+        springAfter: springMessagePossible(settings, lockAtUtc: lockAtUtc),
         lockAtUtc: lockAtUtc,
         title: warning.title,
         body: warning.body,
@@ -1850,6 +1997,7 @@ Future<bool> _scheduleEvening(
   // Review 64: not planned (the phone's night abroad): the day does not
   // count for the rhythm, nor as a message that was not tapped.
   if (!await Notifications.scheduleEvening(
+      springAfter: springMessagePossible(settings, lockAtUtc: lockAtUtc),
       lockAtUtc: lockAtUtc,
       title: msg.title,
       body: withEveningBattery(
@@ -1992,6 +2140,7 @@ Future<bool> _schedulePriceEvening(Settings settings, DateTime now,
   }
   // Review 64: not planned (the phone's night abroad): as no message.
   if (!await Notifications.scheduleEvening(
+      springAfter: springMessagePossible(settings, lockAtUtc: lockAtUtc),
       lockAtUtc: lockAtUtc,
       title: msg.title,
       body: msg.body,

@@ -269,7 +269,6 @@ void main() {
           s.netUrenVanafDag(short),
           s.contractLiepKop(full),
           s.contractEindeKop(full),
-          s.regelUiterlijkVanaf(full),
           s.regelVanaf(full),
           s.regelTotEnMet(full),
           s.regelNagekeken(full),

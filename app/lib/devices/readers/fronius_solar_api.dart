@@ -6,12 +6,17 @@
 //   Body.Data.Site.P_Akku  "− charge, + discharge", null if no battery
 //   Body.Data.Inverters.<id>.SOC  % (optional); on GEN24 without a battery
 //     falsely 0 until 1.17.x, so it is only used when P_Akku is not null.
+//   Body.Data.Site.E_Total  "AC Energy [Wh] ever since" (edition 017 of
+//     26 August 2021, read 26 December 2026; on GEN24 since 1.14, null
+//     before). With a battery behind the same inverter it holds what the
+//     battery gave too. E_Day is not used: always null on GEN24.
 // Head.Status.Code 0 is OK. §3: on GEN24 a disabled Solar API answers 404.
 // The Solar API is read-only; only GET.
 library;
 
 import 'package:clock/clock.dart';
 import '../../core/live_reading.dart';
+import '../../core/panel_counter.dart';
 import '../device_reader.dart';
 
 class FroniusSolarApiReader implements DeviceReader, DeviceInfoSource {
@@ -82,6 +87,19 @@ class FroniusSolarApiReader implements DeviceReader, DeviceInfoSource {
       pvW: pv,
       batteryW: akku,
       batterySocPct: soc,
+      counter:
+          akku != null ? null : _counter(numOrNull(site['E_Total'])),
     );
   }
+
+  /// E_Total comes in whole tens, hundreds or thousands of Wh from some
+  /// inverters: the round end is taken as the step.
+  static PanelCounter? _counter(double? wh) => PanelCounter.of(wh,
+      stepWh: wh == null || wh % 10 != 0
+          ? 1
+          : wh % 1000 == 0
+              ? 1000
+              : wh % 100 == 0
+                  ? 100
+                  : 10);
 }

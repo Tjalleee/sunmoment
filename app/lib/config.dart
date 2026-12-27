@@ -36,9 +36,18 @@ String privacySiteUrl = privacyUrl;
 /// The terms of use on the privacy site (tool/privacy_site.py: terms.md in
 /// English, binding; voorwaarden.md the Dutch translation), next to the
 /// start page, as GitHub Pages serves them (terms.md → terms.html). Empty
-/// without a privacy site.
-String termsUrl({required bool dutch}) =>
-    _sitePage(dutch ? 'voorwaarden.html' : 'terms.html');
+/// without a privacy site. In French only when [kFrenchLegalOnline].
+String termsUrl({required bool dutch, bool french = false}) => _sitePage(dutch
+    ? 'voorwaarden.html'
+    : french && kFrenchLegalOnline
+        ? 'conditions.html'
+        : 'terms.html');
+
+/// The French terms (conditions.html) and "delete your data"
+/// (supprimer.html) are on the site. Off until they really are: the pages
+/// are a draft (internal notes), and an app
+/// with this on would open a page that does not exist.
+const kFrenchLegalOnline = false;
 
 /// The privacy statement in the app's language on the privacy site
 /// (tool/privacy_site.py writes one page per language: nl.html,
@@ -352,6 +361,25 @@ bool get androidKeystoreVaultEnabled =>
 set androidKeystoreVaultEnabled(bool on) => _androidKeystoreVaultEnabled = on;
 bool _androidKeystoreVaultEnabled = kAndroidKeystoreVault;
 
+/// The store's age signal (data/age_signal.dart): where Google Play or the
+/// App Store says that a law makes it mandatory, the app asks in which age
+/// range the user falls. Nowhere else, and never with a question of its
+/// own. The answer is kept in memory only, never stored or sent; under 13
+/// hides linking housemates and feedback by mail. The planner never waits
+/// for it.
+///
+/// Off: no channel, no library and no entitlement in the app. This line is
+/// the one switch: android/app/build.gradle.kts reads it, and
+/// tool/age_signal.py --apply puts the iOS side in step (--check guards
+/// it). First the capability "Declared Age Range" in the Apple developer
+/// account, or signing the iOS app fails.
+const kAgeSignal = false;
+
+/// What the app reads for [kAgeSignal]; tests set it.
+bool get ageSignalEnabled => kReleaseBuild ? kAgeSignal : _ageSignalEnabled;
+set ageSignalEnabled(bool on) => _ageSignalEnabled = on;
+bool _ageSignalEnabled = kAgeSignal;
+
 /// The household sync (lib/sync, server: sync/edge.ts): the Bunny Edge
 /// Script, e.g. `https://sunmoment-sync.b-cdn.net`. Empty: no sync, and the
 /// "housemates" part of Settings is hidden.
@@ -498,10 +526,11 @@ bool get homeConnectOn =>
 
 /// KOPPEL-4: the brands (DeviceBrand.key in ui/devices_screen.dart) that
 /// passed the real-device protocol in internal notes. Only these
-/// lose the "Proef" label. Add a key only with a passed test report.
+/// lose the note "new, little tested" (the line above the list goes once
+/// every brand on it passed). Add a key only with a passed test report.
 const kDeviceLinkTested = <String>{};
 
-/// Whether [brandKey] still shows "Proef".
+/// Whether [brandKey] has no passed test report yet.
 bool deviceBrandTrial(String brandKey, {Set<String> tested = kDeviceLinkTested}) =>
     !tested.contains(brandKey);
 
@@ -587,6 +616,18 @@ bool get measuredSavingsEnabled =>
     kReleaseBuild ? kMeasuredSavings : _measuredSavings;
 set measuredSavingsEnabled(bool on) => _measuredSavings = on;
 bool _measuredSavings = kMeasuredSavings;
+
+/// "Leren van je omvormer" (data/device_yield.dart): a switch on the devices
+/// screen, off until the user turns it on, only with a linked device that
+/// has a lifetime counter of the panels. Whole days from that counter then
+/// teach the forecast as typed days do. Read only in the rounds Today does
+/// anyway; nothing in the background.
+const kDeviceYield = true;
+
+/// What the app reads for [kDeviceYield]; tests may turn it off.
+bool get deviceYieldEnabled => kReleaseBuild ? kDeviceYield : _deviceYield;
+set deviceYieldEnabled(bool on) => _deviceYield = on;
+bool _deviceYield = kDeviceYield;
 
 // FLAGS agent (16 November 2026, internal notes):
 // three after-launch items from the backlog (internal notes
@@ -2243,8 +2284,10 @@ bool _gridVoltsByCountryEnabled = kGridVoltsByCountry;
 // shedding schedule. The owner enters the daily slots of the published
 // schedule by hand ([OutageWindows], core/outage_windows.dart); no run
 // on the plan may touch one. The app still does not notice an outage
-// itself. Off: new model, no setting or screen yet.
-const kOutageWindows = false;
+// itself. "Thuis en weg" has a row for it ([Settings.outages]); without
+// hours filled in nothing changes.
+// Aan sinds 26 december 2026 (productbesluit).
+const kOutageWindows = true;
 
 /// What the planner reads for [kOutageWindows]; tests set it.
 bool get outageWindowsEnabled =>

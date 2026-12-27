@@ -59,6 +59,9 @@ void main() {
       privacySiteUrl = _site;
       expect(termsUrl(dutch: false), '${_site}terms.html');
       expect(termsUrl(dutch: true), '${_site}voorwaarden.html');
+      // The French page is a draft: no link before it is online.
+      expect(termsUrl(dutch: false, french: true),
+          '$_site${kFrenchLegalOnline ? 'conditions' : 'terms'}.html');
     });
 
     test('the same folder with or without a slash or index.html', () {
@@ -171,6 +174,7 @@ void main() {
       (AppLanguage.nl, 'voorwaarden.html'),
       (AppLanguage.en, 'terms.html'),
       (AppLanguage.de, 'terms.html'),
+      (AppLanguage.fr, kFrenchLegalOnline ? 'conditions.html' : 'terms.html'),
       (AppLanguage.ar, 'terms.html'),
     ]) {
       testWidgets('${lang.name}: opens $page', (t) async {

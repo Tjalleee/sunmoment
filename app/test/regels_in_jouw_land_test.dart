@@ -305,7 +305,7 @@ void main() {
       final at = _rules(Country.at)
           .firstWhere((e) => e.kind == RuleKind.capacity);
       expect(at.future, isTrue);
-      expect(at.meta.validFrom, '2028-07-01');
+      expect(at.meta.validFrom, '2028-01-01');
     });
 
     test('Wallonia: the old scheme as the word for netting, until 2030', () {

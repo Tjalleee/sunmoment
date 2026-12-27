@@ -1083,7 +1083,8 @@ List<CheapRun> _cheapest({
     // Not in the quiet hours, also not when the timer starts it one step
     // later (r4-b2): always with the step, also where the rest of the
     // search lets it go ([slack] zero).
-    if (quiet != null && quiet.touches(start, end.add(timerSlackOf(a)))) {
+    if (quiet != null &&
+        quiet.touchesRun(start, end.add(timerSlackOf(a)))) {
       return false;
     }
     final byHand = a.timerKind == TimerKind.none;

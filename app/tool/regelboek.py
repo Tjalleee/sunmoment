@@ -107,7 +107,7 @@ REGIONS = {"flanders", "wallonia", "brussels", "greatBritain", "northernIreland"
 # Regions of the ten countries (the app's own codes).
 # u1price (C20): Northern Ireland ("GB-NIR"), whose plug-in rule is not
 # Great Britain's.
-OWN_REGIONS = {"BE-VLG", "BE-WAL", "BE-BRU", "GB-NIR"}
+OWN_REGIONS = {"BE-VLG", "BE-WAL", "BE-BRU", "GB-NIR", "AT-2", "AT-5", "AT-KWT"}
 # The ten worked-out countries (and Liechtenstein, Luxembourg): their
 # rules are asked through Country in the app, never as a world place.
 OWN_COUNTRIES = {"NL", "BE", "DE", "AT", "CH", "LI", "LU", "GB", "FR", "DK"}

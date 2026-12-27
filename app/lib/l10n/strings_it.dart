@@ -1587,6 +1587,9 @@ class StringsIt extends Strings {
   @override
   String get laatsteVoorStil =>
       "Vuoi continuare a ricevere notifiche? Tocca qui o apri l’app. Altrimenti le notifiche si fermano da sole.";
+  @override
+  String get laatsteVoorStilLente =>
+      "Dopo ne riceverai al massimo un’altra, quando in primavera torna il sole.";
   // BACKLOG-DEVICES agent (16 November 2026): behind switches that are off in 1.0.
   @override
   String liveTweeBatterijen(int a, int b) =>
@@ -5237,6 +5240,9 @@ class StringsIt extends Strings {
   String get teWeinigZonKort =>
       'I tuoi pannelli producono troppo poco per i tuoi elettrodomestici.';
   @override
+  String get huisOnder16 =>
+      'Hai meno di 16 anni? Chiedi prima a un genitore.';
+  @override
   String get huisQrUitleg =>
       'Siete insieme? Scansiona questo codice con l’altro telefono: $huisHebCode, poi $huisScan.';
   @override
@@ -6113,6 +6119,41 @@ class StringsIt extends Strings {
   @override
   String leerFactor(int pct, int dagen, {required bool lager}) =>
       'L’app ora prevede ${_art('il', pct)} ${lager ? 'in meno' : 'in più'}. Lo ha ricavato dai dati di ${_plural(dagen, one: '$dagen giorno', other: '$dagen giorni')} che hai inserito.';
+  // begin il
+  @override
+  String get ilTitel =>
+      'Imparare dal tuo inverter';
+  @override
+  String get ilUitleg =>
+      'La sera l’app legge quanta corrente hanno prodotto i tuoi pannelli quel giorno. Così la previsione si adatta sempre meglio al tuo tetto. Il dispositivo deve misurare tutti i tuoi pannelli.';
+  @override
+  String get ilWacht =>
+      'Ancora nessun giorno intero misurato. Apri l’app due sere di fila, dopo il tramonto e a casa.';
+  @override
+  String ilControle(int n) =>
+      'Giorni misurati: $n su 5. Poi l’app impara da questi giorni.';
+  @override
+  String ilAnders(String paneel) =>
+      'La misura è molto lontana da quello che l’app prevede. Per questo l’app non ne impara nulla. Il dispositivo misura tutti i tuoi pannelli? I tuoi dati in «$paneel» sono giusti?';
+  @override
+  String ilLeert(int n) =>
+      'L’app impara dai tuoi pannelli. Giorni misurati: $n.';
+  @override
+  String get ilWeg =>
+      'I giorni misurati sono stati tolti. Quello che hai inserito resta.';
+  @override
+  String ilFactor(int pct, {required bool lager}) =>
+      'L’app ora prevede ${_art('il', pct)} ${lager ? 'in meno' : 'in più'}. Lo ha ricavato dalla tua produzione misurata.';
+  @override
+  String get ilFactorGoed =>
+      'La previsione corrisponde alla tua produzione misurata.';
+  @override
+  String ilMarge(int pct) =>
+      'In 4 giorni su 5 i tuoi pannelli hanno prodotto al massimo ${_art('il', pct)} in più o in meno del previsto.';
+  @override
+  String ilWaakhond(String titel) =>
+      '«$titel» è attivo? Allora conta anche quello che misura l’app. Quello che inserisci ha la precedenza.';
+  // end il
   @override
   String leerFactorGoed(int dagen) =>
       'La previsione corrisponde a quello che hai inserito (${_plural(dagen, one: '$dagen giorno', other: '$dagen giorni')}).';
@@ -8223,6 +8264,16 @@ class StringsIt extends Strings {
   String zelfdePanelenUitleg({required bool batterij}) =>
       "Stessi pannelli? Allora l’app cancella l’ombra e ciò che ha imparato sui tuoi pannelli. I pannelli${batterij ? ' e la batteria' : ''} restano.";
   @override
+  String get verhuisKoppelVraag =>
+      "Porti con te i dispositivi collegati?";
+  @override
+  String verhuisKoppelUitleg(String namen, String plek) =>
+      "Collegati: $namen.\n\nSe li porti con te, mantieni i collegamenti. Restano lì? Allora l’app smette di leggerli e cancella le loro chiavi e password da questo telefono. Ne porti solo una parte? Per ora mantienili e scollega gli altri in «$plek».";
+  @override
+  String get verhuisKoppelHoud => "Mantieni i collegamenti";
+  @override
+  String get verhuisKoppelWeg => "Cancella i collegamenti";
+  @override
   String verhuisOokGewist(String namen) => 'Si cancella anche: $namen.';
   @override
   String verhuisDakOokGewist(String ja, String namen) =>
@@ -8286,10 +8337,6 @@ class StringsIt extends Strings {
   @override
   String get regelPiekReferentie =>
       "Tariffa di rete oltre la tua potenza di riferimento";
-  // Fixer 63: a rule whose start differs per grid area (capacity-at).
-  @override
-  String regelUiterlijkVanaf(String datum) =>
-      "Vale al più tardi ${_prep('dal', datum)}. In alcune zone di rete prima.";
 
   // fixer 66 (review 169): why the grid company list opens by itself
   // after a move in Denmark.
@@ -8948,7 +8995,7 @@ class StringsIt extends Strings {
       "Disattiva di nuovo l’interfaccia sul tuo apparecchio quando non la usi più.";
   @override
   String get koppelNieuwLabel =>
-      "Nuovo – ancora poco testato con questa marca";
+      "Il collegamento è nuovo e ancora poco testato. La prova mostra subito se funziona da te.";
   @override
   String get koppelNieuwUitleg =>
       "Questo collegamento è stato fatto seguendo la documentazione del produttore, ma non è ancora confermato da un rapporto di prova su un apparecchio vero; la prova qui sotto mostra subito se funziona da te.";
@@ -9119,4 +9166,37 @@ class StringsIt extends Strings {
   @override
   String bespaardBekend(String bedrag) =>
       "Risparmiato nei cicli con un prezzo noto: $bedrag.";
+  // The hours without power on a schedule.
+  @override
+  String get stroomuitvalTitel =>
+      'Ore fisse senza corrente';
+  @override
+  String get stroomuitvalHint =>
+      'La corrente viene tolta a orari prestabiliti? Indica le ore.';
+  @override
+  String get stroomuitvalUitleg =>
+      'Da te la corrente viene tolta a orari prestabiliti? Indica qui quelle ore. L’app non pianifica nulla in quelle ore, né nel quarto d’ora prima e dopo. Gli orari cambiano? Modificali qui, perché l’app non li recupera da sola.';
+  @override
+  String get stroomuitvalDagen =>
+      'In quali giorni?';
+  @override
+  String get stroomuitvalNacht =>
+      'Continua dopo mezzanotte? Allora scegli il giorno in cui comincia.';
+  @override
+  String get stroomuitvalGeenDag =>
+      'Scegli almeno un giorno.';
+  @override
+  String uitvalTimer(String namen, String tijd) =>
+      '$namen: la corrente manca prima dell’avvio. Il timer può perdere l’impostazione. Meglio impostarlo dopo le $tijd.';
+  @override
+  String uitvalZon(String uren) =>
+      'Secondo i tuoi orari, la corrente manca nelle ore di sole ($uren). Per questo l’app allora non pianifica nulla.';
+  @override
+  String uitvalPastNiet(String namen, String uren, {required bool isToday}) =>
+      isToday
+          ? 'Oggi nessun momento per: $namen. L’app non pianifica nulla nelle tue ore senza corrente ($uren).'
+          : 'Domani nessun momento per: $namen. L’app non pianifica nulla nelle tue ore senza corrente ($uren).';
+  @override
+  String uitvalUren(String uren) =>
+      'Senza corrente secondo i tuoi orari: $uren.';
 }

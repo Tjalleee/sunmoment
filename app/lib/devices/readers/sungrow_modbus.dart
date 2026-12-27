@@ -19,6 +19,7 @@ library;
 
 import 'package:clock/clock.dart';
 import '../../core/live_reading.dart';
+import '../../core/panel_counter.dart';
 import '../device_reader.dart';
 import '../modbus/modbus_tcp_client.dart';
 
@@ -77,6 +78,10 @@ class SungrowModbusReader
     final bat = await opt(5213, 2);
     final grid = await opt(5600, 2);
     final soc = await opt(13022, 1);
+    // "Total PV generation" (0.1 kWh, the panels only), same source,
+    // read again on 26 December 2026. Not 5003: that one counts the
+    // battery's discharging too.
+    final total = askPanelCounter ? await opt(13002, 2) : null;
     if (pv == null && bat == null && grid == null && soc == null) {
       throw const DeviceException(DeviceFault.unknownAnswer, 'no values');
     }
@@ -91,6 +96,10 @@ class SungrowModbusReader
       gridW: g,
       batteryW: bat == null ? null : s32(bat, 0, order).toDouble(),
       batterySocPct: soc == null ? null : soc.first / 10,
+      counter: total == null || u32(total, 0, order) >= 0x7FFFFFFF
+          ? null
+          : PanelCounter.of(u32(total, 0, order) * 100.0,
+              stepWh: 100, atPanels: true),
     );
   }
 }

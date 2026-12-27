@@ -24,7 +24,7 @@ import 'package:sunmoment/data/yield_log.dart';
 import 'package:sunmoment/sync/household.dart';
 import 'package:sunmoment/sync/shared_settings.dart';
 
-const _builds = [92];
+const _builds = [92, 93];
 
 /// The first start of the new version: the evening after the fixtures.
 final _now = DateTime.utc(2026, 12, 25, 18);
@@ -131,10 +131,11 @@ void main() {
               if (jsonEncode(old[k]) != jsonEncode(now[k]))
                 k: '${jsonEncode(old[k])} -> ${jsonEncode(now[k])}',
           };
-          // This version knows the state of a Brazilian town.
+          // From 1.0.35 (93) on the state of a Brazilian town is known; an
+          // older build's home gets it at the first start.
           expect(differ.keys.toSet().difference({'placeAdm'}), isEmpty,
               reason: '$differ');
-          expect(differ, hasLength(name == 'br_open' ? 1 : 0));
+          expect(differ, hasLength(name == 'br_open' && b < 93 ? 1 : 0));
           final says = await _says(s);
           final was = jsonDecode(jsonEncode(h['says'])) as Map;
           if (name == 'us_arizona') {

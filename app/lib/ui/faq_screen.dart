@@ -10,6 +10,7 @@ library;
 
 import 'package:flutter/material.dart';
 
+import '../data/age_signal.dart';
 import '../config.dart' show explainCardsEnabled, sitePage;
 import '../core/place_clock.dart';
 import '../data/countries.dart';
@@ -485,8 +486,9 @@ class _FaqScreenState extends State<FaqScreen> {
                     textDirection: TextDirection.ltr, child: list)
                 : list,
             const SizedBox(height: 12),
-            Text(S.faqNietErbij, style: theme.textTheme.bodyLarge),
-            Align(
+            NotUnderThirteen(
+                child: Text(S.faqNietErbij, style: theme.textTheme.bodyLarge)),
+            NotUnderThirteen(child: Align(
               alignment: AlignmentDirectional.centerStart,
               child: TextButton.icon(
                 key: const ValueKey('faq_bericht'),
@@ -501,7 +503,7 @@ class _FaqScreenState extends State<FaqScreen> {
                         builder: (_) => const FeedbackScreen(
                             initialKind: FeedbackKind.anders))),
               ),
-            ),
+            )),
           ],
         ),
       ),

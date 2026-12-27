@@ -4,6 +4,7 @@ import '../core/day_plan.dart';
 import '../core/day_sentence.dart';
 import '../core/off_grid.dart';
 import '../core/place_clock.dart';
+import '../core/outage_text.dart';
 import '../core/price_advice.dart' show QuietHours, kAwakeUntilHour;
 import '../core/price_plan.dart';
 import '../core/run_clock.dart';
@@ -187,6 +188,13 @@ String withEveningBattery(String body, String? line) {
   final pct = tomorrowPlan.afterSunPct(first.applianceId);
   // Group H (72): Japanese writes no space after 。 ([Strings.zinTussen]).
   final dekt = pct == null ? '' : '${S.zinTussen}${S.dektMetZon(pct)}';
+  // The power goes off before the start: the timer may lose its setting.
+  final cut = unknown
+      ? ''
+      : timerCutLines(
+              [first], deliveryUtc, tomorrowPlan.quiet?.allOutages)
+          .map((l) => '\n$l')
+          .join();
   // More appliances: the plan in the app has them all.
   final more = greyAfter
       ? S.grijsNa
@@ -195,7 +203,7 @@ String withEveningBattery(String body, String? line) {
           : '';
   // Beyond the timer's reach tonight: no act to lead with.
   if (first.settableFromUtc != null && !unknown) {
-    return (title: title, body: '$body$dekt$more');
+    return (title: title, body: '$body$dekt$more$cut');
   }
   // Kernflow B1 (§1, "De avond ervoor"): the act is the title ("Wasmachine:
   // zet vanavond de timer op 15 uur"), then when it is done and the one
@@ -244,7 +252,7 @@ String withEveningBattery(String body, String? line) {
   final reason = '$title${S.zinPunt}';
   return (
     title: head,
-    body: '${[tail, klaar, later, reason].where((t) => t.isNotEmpty).join(S.zinTussen)}$dekt$more'
+    body: '${[tail, klaar, later, reason].where((t) => t.isNotEmpty).join(S.zinTussen)}$dekt$more$cut'
   );
 }
 
@@ -396,7 +404,11 @@ String leaveLine(LeaveStart l) => S.voorVertrek(S.applianceName(l.applianceId),
 ({String title, String body})? buildLeaveMessage(
     Settings s, DayPlan plan, DateTime day, DateTime notifyUtc,
     {Set<String> except = const {}}) {
-  if (plan.runs.isNotEmpty || plan.windowStartUtc == null) return null;
+  if (plan.runs.isNotEmpty ||
+      plan.windowStartUtc == null ||
+      plan.windowCuts.isNotEmpty) {
+    return null;
+  }
   final starts = [
     for (final l in leaveStarts(s, plan, day, except: except))
       if (notifyUtc.isBefore(l.startUtc.add(const Duration(hours: 1)))) l
@@ -492,6 +504,11 @@ String morningBodyWithPlan(String body, DayPlan plan, DateTime nowUtc,
       : relative.instr.kind == TimerKind.readyIn
           ? S.meldingLaterKlaar(clockAt(relative.readyUtc))
           : S.meldingLaterStart(clockAt(relative.shownStartUtc));
+  Iterable<String> cutLines(List<RunView> views) =>
+      timerCutLines(views, nowUtc, plan.quiet?.allOutages, except: {
+        for (final v in views)
+          if (_unknown(v, unknownIds, unknownAll)) v.applianceId,
+      });
   final lines = [
     if (later != null && identical(relative, shown.first)) later,
     for (final v in shown.skip(1)) ...[
@@ -508,6 +525,8 @@ String morningBodyWithPlan(String body, DayPlan plan, DateTime nowUtc,
       if (later != null && identical(relative, v)) later,
     ],
     for (final e in byHand.entries) handSentence(e.key, e.value).line(''),
+    // The power goes off before a start: the timer may lose its setting.
+    ...cutLines(shown),
   ];
   // The way to the plan never falls away (also after "Daarna minder
   // zon."); it stands last.
@@ -640,9 +659,14 @@ const maxMorningLines = 3;
   return (
     title: S.prijsVannachtTitel(windowText(from, cheap.toUtc)),
     body: _fit(upcoming.first, deliveryUtc, more,
-        night: true,
-        unknown: runTimerUnknown(upcoming.first,
-            unknownIds: unknownIds, unknownAll: unknownAll)),
+            night: true,
+            unknown: runTimerUnknown(upcoming.first,
+                unknownIds: unknownIds, unknownAll: unknownAll)) +
+        timerCutLines(
+                [upcoming.first], deliveryUtc, plan.quiet?.allOutages,
+                except: unknownAll ? {upcoming.first.applianceId} : unknownIds)
+            .map((l) => '\n$l')
+            .join(),
   );
 }
 

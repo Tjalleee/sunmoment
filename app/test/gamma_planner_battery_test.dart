@@ -129,7 +129,11 @@ void main() {
         expect(overlaps, isFalse, reason: '$b vs ${ev.fromUtc}-${ev.toUtc}');
       }
       // Off again: the same input gives the whole day's stretch.
+      // (carWaitFor hands over the runs only with the switch on; hours
+      // without power count on their own switch.)
       oneHousePlanEnabled = false;
+      outageWindowsEnabled = false;
+      addTearDown(() => outageWindowsEnabled = kOutageWindows);
       final free = evAdvice(
           steps: steps,
           residual: flat(steps),

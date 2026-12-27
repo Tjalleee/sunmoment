@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 
+import '../data/age_signal.dart';
 import '../config.dart';
 import '../feedback/feedback_kind.dart';
 import '../feedback/feedback_screen.dart';
@@ -102,7 +103,8 @@ class LanguagePicker extends StatelessWidget {
         mainAxisSize: MainAxisSize.min,
         children: [
           _field(context, theme),
-          _feedbackTap(
+          NotUnderThirteen(
+              child: _feedbackTap(
             context,
             Padding(
               padding: const EdgeInsets.symmetric(horizontal: 4, vertical: 8),
@@ -113,7 +115,7 @@ class LanguagePicker extends StatelessWidget {
                       decoration: TextDecoration.underline,
                       decorationColor: theme.colorScheme.primary)),
             ),
-          ),
+          )),
         ],
       );
     }
@@ -130,7 +132,10 @@ class LanguagePicker extends StatelessWidget {
       mainAxisSize: MainAxisSize.min,
       children: [
         _field(context, theme),
-        if (reviewNoteOpensFeedback) _feedbackTap(context, note) else note,
+        if (reviewNoteOpensFeedback)
+          NotUnderThirteen(instead: note, child: _feedbackTap(context, note))
+        else
+          note,
       ],
     );
   }

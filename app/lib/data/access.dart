@@ -213,6 +213,19 @@ class Access {
   bool trialEndingSoon(DateTime nowUtc) =>
       inTrial(nowUtc) && trialDaysLeft(nowUtc) <= 2;
 
+  /// Days after the end of the trial from which Today shows one calm line
+  /// instead of the big purchase card.
+  static const calmAfterTrialDays = 30;
+
+  /// The trial ended at least [calmAfterTrialDays] days ago and the full
+  /// version is still closed. Never for a trial that did not start.
+  bool trialLongOver(DateTime nowUtc) {
+    final end = trialEndUtc;
+    return end != null &&
+        !unlocked(nowUtc) &&
+        !nowUtc.isBefore(end.add(const Duration(days: calmAfterTrialDays)));
+  }
+
   /// When everything closes: the end of the trial ([trialEndUtc]), or
   /// null when bought or free on this phone.
   DateTime? get lockAtUtc {
@@ -739,9 +752,14 @@ String? greyCheapWindows(Settings s, int tab,
 List<({DateTime fromUtc, DateTime toUtc})>? greyCheapSpans(Settings s, int tab,
     {List<PriceHour> hours = const [], DateTime? day, DateTime? fromUtc}) {
   final nowUtc = fromUtc ?? utcNow();
-  final quiet = s.quietRange;
+  final quiet = s.quietRange, cuts = s.outageWindows;
   bool free(({DateTime fromUtc, DateTime toUtc}) w) =>
       quiet == null || !quiet.touches(w.fromUtc, w.toUtc);
+  // The hours without power on a schedule come off a stretch; what is left
+  // of it stays cheap.
+  List<({DateTime fromUtc, DateTime toUtc})> withPower(
+          Iterable<({DateTime fromUtc, DateTime toUtc})> spans) =>
+      [for (final w in spans) ...(cuts?.freeIn(w.fromUtc, w.toUtc) ?? [w])];
   if (s.dynamicContract && hours.isNotEmpty && s.offGrid == null) {
     final spans = <({DateTime fromUtc, DateTime toUtc})>[];
     for (final h in hours) {
@@ -755,7 +773,7 @@ List<({DateTime fromUtc, DateTime toUtc})>? greyCheapSpans(Settings s, int tab,
     if (spans.isEmpty || hours.every((h) => h.rank == PriceRank.cheap)) {
       return null;
     }
-    final open = [for (final w in spans) if (free(w)) w];
+    final open = [for (final w in withPower(spans)) if (free(w)) w];
     if (open.isEmpty) return null;
     return open.take(2).toList();
   }
@@ -777,7 +795,7 @@ List<({DateTime fromUtc, DateTime toUtc})>? greyCheapSpans(Settings s, int tab,
   final dayStart = placeDateUtc(date.year, date.month, date.day);
   final readEarlier = nowUtc.isBefore(dayStart);
   final spans = [
-    for (final w in cheap.spans)
+    for (final w in withPower(cheap.spans))
       if (w.toUtc.isAfter(nowUtc) &&
           free(w) &&
           !(readEarlier && !w.fromUtc.isAfter(dayStart)))

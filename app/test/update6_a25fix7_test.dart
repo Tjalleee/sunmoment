@@ -116,15 +116,15 @@ void main() {
       expect(Country.nl.nettingEnds, DateTime(2027, 1, 1));
     });
 
-    test('rules-3: Austria\'s quarter-hour peak holds for everyone from '
-        '1 July 2028 only', () {
+    test('rules-3: Austria\'s quarter-hour peak holds from '
+        '1 January 2028 only', () {
       final feb = rulesFor(['AT'], const TariffPlace(Country.at),
           now: DateTime(2027, 2, 1, 12));
       final e = feb.firstWhere((e) => e.meta.id == 'capacity-at');
       expect(e.future, isTrue, reason: 'not a plain rule in force in 2027');
-      expect(e.meta.validFrom, '2028-07-01');
+      expect(e.meta.validFrom, '2028-01-01');
       final later = rulesFor(['AT'], const TariffPlace(Country.at),
-          now: DateTime(2028, 7, 2, 12));
+          now: DateTime(2028, 1, 2, 12));
       expect(
           later.firstWhere((e) => e.meta.id == 'capacity-at').future, isFalse);
       expect(Country.at.hasPeakChargeIn(null), isFalse);

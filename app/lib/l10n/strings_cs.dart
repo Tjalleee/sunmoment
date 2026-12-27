@@ -1576,6 +1576,9 @@ class StringsCs extends Strings {
   @override
   String get laatsteVoorStil =>
       "Chcete dál dostávat oznámení? Klepněte sem nebo otevřete aplikaci. Jinak oznámení sama přestanou chodit.";
+  @override
+  String get laatsteVoorStilLente =>
+      "Potom vám přijde nejvýš jedno, až bude na jaře slunce zpátky.";
   // BACKLOG-DEVICES agent (16 November 2026): behind switches that are off in 1.0.
   @override
   String liveTweeBatterijen(int a, int b) =>
@@ -5227,6 +5230,9 @@ class StringsCs extends Strings {
   String get teWeinigZonKort =>
       'Vaše panely dodají pro spotřebiče příliš málo elektřiny.';
   @override
+  String get huisOnder16 =>
+      'Je vám méně než 16 let? Zeptejte se nejdřív rodiče.';
+  @override
   String get huisQrUitleg =>
       'Jste vedle sebe? Naskenujte tento kód druhým telefonem: Mám kód, pak Naskenovat kód.';
   @override
@@ -6100,6 +6106,41 @@ class StringsCs extends Strings {
   String leerFactor(int pct, int dagen, {required bool lager}) =>
       'Aplikace teď počítá s výrobou o ${percent(pct)} ${lager ? 'nižší' : 'vyšší'}. '
       'Naučila se to ${_plural(dagen, one: 'z $dagen zadaného dne', few: 'z $dagen zadaných dnů', other: 'z $dagen zadaných dnů')}.';
+  // begin il
+  @override
+  String get ilTitel =>
+      'Učení se ze střídače';
+  @override
+  String get ilUitleg =>
+      'Večer aplikace přečte, kolik elektřiny vaše panely ten den vyrobily. Předpověď tak stále lépe odpovídá vaší střeše. Zařízení musí měřit všechny vaše panely.';
+  @override
+  String get ilWacht =>
+      'Zatím není změřený žádný celý den. Otevřete aplikaci dva večery po sobě, po západu slunce a doma.';
+  @override
+  String ilControle(int n) =>
+      'Změřené dny: $n z 5. Potom se z nich aplikace učí.';
+  @override
+  String ilAnders(String paneel) =>
+      'Měření se hodně liší od toho, co aplikace čeká. Proto se z něj aplikace neučí. Měří zařízení všechny vaše panely? Jsou vaše údaje v části „$paneel“ správně?';
+  @override
+  String ilLeert(int n) =>
+      'Aplikace se učí z vašich panelů. Změřené dny: $n.';
+  @override
+  String get ilWeg =>
+      'Změřené dny jsou pryč. Co jste zadali sami, zůstává.';
+  @override
+  String ilFactor(int pct, {required bool lager}) =>
+      'Aplikace teď počítá s výrobou o ${percent(pct)} ${lager ? 'nižší' : 'vyšší'}. Naučila se to z vaší změřené výroby.';
+  @override
+  String get ilFactorGoed =>
+      'Předpověď odpovídá vaší změřené výrobě.';
+  @override
+  String ilMarge(int pct) =>
+      'Ve 4 dnech z 5 vyrobily vaše panely nejvýš o ${percent(pct)} více nebo méně, než se čekalo.';
+  @override
+  String ilWaakhond(String titel) =>
+      'Je zapnuté „$titel“? Pak se počítá i to, co změří sama aplikace. Co zadáte sami, má přednost.';
+  // end il
   @override
   String leerFactorGoed(int dagen) =>
       'Předpověď odpovídá tomu, co jste zadali (${_dny(dagen)}).';
@@ -8210,6 +8251,16 @@ class StringsCs extends Strings {
   String zelfdePanelenUitleg({required bool batterij}) =>
       "Stejné panely? Pak aplikace smaže stín a to, co se naučila o vašich panelech. Vaše panely${batterij ? ' a baterie' : ''} zůstanou.";
   @override
+  String get verhuisKoppelVraag =>
+      "Berete si propojená zařízení s sebou?";
+  @override
+  String verhuisKoppelUitleg(String namen, String plek) =>
+      "Propojeno: $namen.\n\nPokud si je berete s sebou, propojení ponechte. Zůstanou na místě? Pak je aplikace přestane číst a smaže jejich klíče a hesla z tohoto telefonu. Berete si jen některá? Teď je ponechte a zbytek odpojte v části „$plek“.";
+  @override
+  String get verhuisKoppelHoud => "Ponechat propojení";
+  @override
+  String get verhuisKoppelWeg => "Smazat propojení";
+  @override
   String verhuisOokGewist(String namen) => 'Smaže se také: $namen.';
   @override
   String verhuisDakOokGewist(String ja, String namen) =>
@@ -8273,10 +8324,6 @@ class StringsCs extends Strings {
   @override
   String get regelPiekReferentie =>
       "Síťový poplatek nad referenčním výkonem";
-  // Fixer 63: a rule whose start differs per grid area (capacity-at).
-  @override
-  String regelUiterlijkVanaf(String datum) =>
-      "Platí nejpozději od $datum. V některých oblastech sítě dříve.";
 
   // fixer 66 (review 169): why the grid company list opens by itself
   // after a move in Denmark.
@@ -8935,7 +8982,7 @@ class StringsCs extends Strings {
       "Až rozhraní přestanete používat, vypněte ho ve svém zařízení.";
   @override
   String get koppelNieuwLabel =>
-      "Nové – s touto značkou zatím málo vyzkoušeno";
+      "Propojení je nové a zatím málo vyzkoušené. Test hned ukáže, zda u vás funguje.";
   @override
   String get koppelNieuwUitleg =>
       "Toto spojení vzniklo podle dokumentace výrobce, ale zatím ho nepotvrdila zpráva z testu na skutečném zařízení; test níže hned ukáže, zda u vás funguje.";
@@ -9106,4 +9153,37 @@ class StringsCs extends Strings {
   @override
   String bespaardBekend(String bedrag) =>
       "Ušetřeno v cyklech se známou cenou: $bedrag.";
+  // The hours without power on a schedule.
+  @override
+  String get stroomuitvalTitel =>
+      'Pevné hodiny bez proudu';
+  @override
+  String get stroomuitvalHint =>
+      'Vypínají vám proud podle rozpisu? Zadejte hodiny.';
+  @override
+  String get stroomuitvalUitleg =>
+      'Vypínají vám proud podle rozpisu? Zadejte ty hodiny tady. Aplikace pak v nich nic neplánuje, ani čtvrt hodiny předtím a potom. Změní se rozpis? Upravte ho tady, protože aplikace si ho sama nestahuje.';
+  @override
+  String get stroomuitvalDagen =>
+      'Ve které dny?';
+  @override
+  String get stroomuitvalNacht =>
+      'Trvá to přes půlnoc? Pak vyberte den, kdy to začíná.';
+  @override
+  String get stroomuitvalGeenDag =>
+      'Vyberte aspoň jeden den.';
+  @override
+  String uitvalTimer(String namen, String tijd) =>
+      '$namen: před spuštěním vypadne proud. Nastavení časovače se tím může ztratit. Raději ho nastavte až po $tijd.';
+  @override
+  String uitvalZon(String uren) =>
+      'Podle rozpisu v slunečných hodinách nejde proud ($uren). Proto na ně aplikace nic neplánuje.';
+  @override
+  String uitvalPastNiet(String namen, String uren, {required bool isToday}) =>
+      isToday
+          ? 'Dnes není vhodná doba pro: $namen. Aplikace nic neplánuje ve vašich hodinách bez proudu ($uren).'
+          : 'Zítra není vhodná doba pro: $namen. Aplikace nic neplánuje ve vašich hodinách bez proudu ($uren).';
+  @override
+  String uitvalUren(String uren) =>
+      'Podle rozpisu bez proudu: $uren.';
 }

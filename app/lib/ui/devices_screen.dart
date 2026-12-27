@@ -15,6 +15,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter/services.dart' show Clipboard, ClipboardData;
 import 'package:shared_preferences/shared_preferences.dart';
 
+import '../data/age_signal.dart';
 import '../config.dart';
 
 import '../core/live_reading.dart';
@@ -65,6 +66,7 @@ import 'theme.dart' show startEdgeLink;
 import 'whole_words.dart';
 import 'app_icon.dart';
 import 'smart_plug_screen.dart';
+import 'device_yield_card.dart';
 import 'home_connect_screen.dart' show HomeConnectCard;
 import '../devices/smart_plug.dart' show smartPlugAvailable;
 import 'modal_motion.dart';
@@ -2558,6 +2560,11 @@ class _DevicesScreenState extends State<DevicesScreen> {
   }
 
   /// Verbeteringen A20: a cloud link has no address of the user's own.
+  /// Whether a device of [b] is linked: only a good reading in the test
+  /// makes a link ([_save]), so this brand works for this user.
+  bool _worksHere(DeviceBrand b) => s.devices.items
+      .any((d) => b.protocol == d.protocol && deviceBrandKey(d) == b.key);
+
   static String _cardTitle(DeviceConfig d) => deviceProtocolCloud(d.protocol)
       ? '${d.label} · ${S.koppelViaInternetKort}'
       : '${d.label} · ${d.host}';
@@ -2824,6 +2831,7 @@ class _DevicesScreenState extends State<DevicesScreen> {
                 ),
               ),
             if (hwLinked) _homeWizardHint(theme),
+            if (!readOnly) DeviceYieldCard(s: s, edit: widget.edit),
             // Afgewezen-C ([kSmartPlugSwitch], off): plugs per appliance.
             if (smartPlugAvailable)
               Card(
@@ -2916,6 +2924,14 @@ class _DevicesScreenState extends State<DevicesScreen> {
             // Spacing standard (21 Nov 2026): 8 under a section title (the
             // first group's label has no space above it).
             const SizedBox(height: 8),
+            // KOPPEL-4, K9: once above the list, not under every brand, for
+            // as long as a brand in it has no passed test report.
+            if (offered.any((b) => deviceBrandTrial(b.key))) ...[
+              Text(S.koppelNieuwLabel,
+                  key: const ValueKey('koppel_nieuw'),
+                  style: theme.textTheme.bodyMedium?.copyWith(color: muted)),
+              const SizedBox(height: 12),
+            ],
             // KOPPEL-FLOW: about 50 brands; a search above the groups.
             TextField(
               key: const ValueKey('koppel_zoek_merk'),
@@ -3041,14 +3057,6 @@ class _DevicesScreenState extends State<DevicesScreen> {
                       ? Icons.radio_button_checked
                       : Icons.radio_button_unchecked),
                   title: Text(p.title),
-                  // KOPPEL-4: only brands that passed lose the label.
-                  // K9 (owner): per brand "Nieuw – nog weinig getest met
-                  // dit merk", never "bèta"; a tap on the brand says why
-                  // in one sentence under its steps.
-                  subtitle: deviceBrandTrial(p.key)
-                      ? Text(S.koppelNieuwLabel,
-                          key: ValueKey('merk_nieuw_${p.key}'))
-                      : null,
                   onTap: () => _pick(p),
                 ),
               ),
@@ -3062,8 +3070,9 @@ class _DevicesScreenState extends State<DevicesScreen> {
                         key: const ValueKey('koppel_menu'),
                         style: theme.textTheme.bodyMedium),
                   ),
-                // K9: what "Nieuw" means, for the brand the user tapped.
-                if (deviceBrandTrial(p.key))
+                // K9: what "new" means, for the brand the user tapped; not
+                // where a linked device of that brand works already.
+                if (deviceBrandTrial(p.key) && !_worksHere(p))
                   Padding(
                     padding: const EdgeInsets.only(top: 8),
                     child: Text(S.koppelNieuwUitleg,
@@ -3300,7 +3309,7 @@ class _DevicesScreenState extends State<DevicesScreen> {
                           style: theme.textTheme.bodyMedium
                               ?.copyWith(color: muted)),
                     ),
-                  Align(
+                  NotUnderThirteen(child: Align(
                     alignment: AlignmentDirectional.centerStart,
                     child: TextButton.icon(
                       key: const ValueKey('koppel_verslag'),
@@ -3309,7 +3318,7 @@ class _DevicesScreenState extends State<DevicesScreen> {
                       label: Text(S.koppelStuurVerslag),
                       onPressed: _sendReport,
                     ),
-                  ),
+                  )),
                 ],
               ],
               ],

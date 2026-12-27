@@ -19,6 +19,7 @@ import 'package:clock/clock.dart';
 import 'dart:async';
 
 import '../../core/live_reading.dart';
+import '../../core/panel_counter.dart';
 import '../device_reader.dart';
 import '../modbus/modbus_tcp_client.dart';
 import '../modbus/sunspec_map.dart';
@@ -128,7 +129,7 @@ class SunSpecReader implements DeviceReader, DeviceInfoSource {
       var read = 0;
       ModbusException? refused;
       for (final m in models) {
-        final need = sunSpecNeeded(m.id);
+        final need = sunSpecNeeded(m.id, counter: askPanelCounter);
         if (need == 0) continue;
         var n = need < m.length + 2 ? need : m.length + 2;
         // Logic cycle 2, round 7: a model near the end of the register
@@ -222,6 +223,10 @@ class SunSpecReader implements DeviceReader, DeviceInfoSource {
       inverterFault: v.inverterState == null
           ? null
           : v.inverterState == kSunSpecStFault,
+      counter: v.hasStorage
+          ? null
+          : PanelCounter.of(v.inverterWh,
+              stepWh: v.inverterWhStep, heldBack: v.throttled),
     );
   }
 }

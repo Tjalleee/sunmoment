@@ -50,12 +50,13 @@ void main() {
   });
 
   group('§7.3: no buy card where the time saves nothing', () {
-    Future<void> after(WidgetTester t, Settings s) async {
+    const offer = ValueKey('proef_voorbij_grijs');
+    Future<void> after(WidgetTester t, Settings s, {int days = 30}) async {
       t.view.physicalSize = const Size(1080, 5000);
       t.view.devicePixelRatio = 2.5;
       addTearDown(t.view.reset);
       await Access.startTrialIfNeeded(
-          nowUtc: clock.now().toUtc().subtract(const Duration(days: 30)));
+          nowUtc: clock.now().toUtc().subtract(Duration(days: days)));
       final now = roofToday();
       await t.pumpWidget(_app(TodayScreen(
         settings: s,
@@ -80,7 +81,32 @@ void main() {
               expect(find.byType(PaywallCard), findsNothing);
               expect(find.byKey(const ValueKey('zelf_gebruik_geen_winst')),
                   findsOneWidget);
+              // The full version stays on offer, in one calm line.
+              expect(find.byKey(offer), findsOneWidget);
+              expect(find.text(S.volledigTitel), findsWidgets);
             }));
+
+    for (final (days, shown) in [(30, 1), (5, 0)]) {
+      testWidgets('net metering confirmed, day $days: the sentence, the '
+          'offer only after the trial',
+          (t) => atRoofTime(8, 0, () async {
+                await after(
+                    t,
+                    Settings(
+                        placeName: 'Utrecht',
+                        lat: 52.1,
+                        lon: 5.1,
+                        placeCc: 'US',
+                        placeAdm: 'US-FL',
+                        applianceIds: {'wasmachine'})
+                      ..nettingSaid = true,
+                    days: days);
+                expect(find.byKey(const ValueKey('salderen_zin')),
+                    findsOneWidget);
+                expect(find.byType(PaywallCard), findsNothing);
+                expect(find.byKey(offer), findsNWidgets(shown));
+              }));
+    }
 
     testWidgets('the same day with a gain: the buy card stays',
         (t) => atRoofTime(8, 0, () async {

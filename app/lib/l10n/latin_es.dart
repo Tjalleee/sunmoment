@@ -1241,6 +1241,22 @@ class StringsEsLatinWords extends StringsEs {
       latinSpanish(super.opbrengstLeert);
 
   @override
+  String get ilUitleg =>
+      latinSpanish(super.ilUitleg);
+
+  @override
+  String ilAnders(String paneel) =>
+      latinSpanish(super.ilAnders(paneel));
+
+  @override
+  String ilLeert(int n) =>
+      latinSpanish(super.ilLeert(n));
+
+  @override
+  String ilMarge(int pct) =>
+      latinSpanish(super.ilMarge(pct));
+
+  @override
   String dakVerwacht(String kwh, {required bool isToday}) =>
       latinSpanish(super.dakVerwacht(kwh, isToday: isToday));
 

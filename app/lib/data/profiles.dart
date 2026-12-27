@@ -640,6 +640,7 @@ class Houses {
     'contractEnd',
     'contractSince',
     'powerLimitKw',
+    'outages',
     'homeBatteryLevel',
     'machineNotes',
     'runsPerWeek',
@@ -648,6 +649,7 @@ class Houses {
     'yieldFactor',
     'yieldFactorFor',
     'yieldFactorDays',
+    'learnFromDevice',
   };
 
   static String _withoutOwn(String settings) {

@@ -1,6 +1,21 @@
 {
   "@@locale": "de",
   "@@x-source": "app/lib/l10n/strings_de.dart",
+  "stroomuitvalTitel": "Feste Stunden ohne Strom",
+  "stroomuitvalHint": "Fällt der Strom bei dir nach Plan aus? Trag die Stunden ein.",
+  "stroomuitvalUitleg": "Fällt der Strom bei dir nach einem festen Plan aus? Trag diese Stunden hier ein. Die App plant dann nichts in diesen Stunden, auch nicht in der Viertelstunde davor und danach. Ändert sich der Plan? Pass ihn hier an, denn die App ruft ihn nicht selbst ab.",
+  "stroomuitvalDagen": "An welchen Tagen?",
+  "stroomuitvalNacht": "Geht es über Mitternacht hinaus? Dann wähle den Tag, an dem es beginnt.",
+  "stroomuitvalGeenDag": "Wähle mindestens einen Tag.",
+  "uitvalTimer": "{namen}: Vor dem Start fällt der Strom aus. Dabei kann die Timereinstellung verloren gehen. Stell den Timer besser erst nach {tijd} ein.",
+  "uitvalZon": "In den sonnigen Stunden fällt der Strom laut deinem Plan aus ({uren}). Deshalb plant die App dann nichts.",
+  "uitvalPastNiet": "",
+  "@uitvalPastNiet": {
+    "x-dart-only": true,
+    "x-dart-reason": "parameter isToday (bool)",
+    "x-dart": "String uitvalPastNiet(String namen, String uren, {required bool isToday}) =>\n      isToday\n          ? 'Heute kein Zeitpunkt für: $namen. Die App plant nichts in deinen Stunden ohne Strom ($uren).'\n          : 'Morgen kein Zeitpunkt für: $namen. Die App plant nichts in deinen Stunden ohne Strom ($uren).';"
+  },
+  "uitvalUren": "Laut deinem Plan kein Strom: {uren}.",
   "zonAlleenStil": "Sonne gibt es nur in den Stunden, in denen die App nichts plant ({van}–{tot}).",
   "besteKansGeenBeter": "",
   "@besteKansGeenBeter": {
@@ -981,6 +996,7 @@
   "allesWissenHuizen": "Auch deine anderen Häuser werden gelöscht: {namen}.",
   "allesWissenHuishouden": "Dieses Handy verlässt auch deinen Haushalt. Die anderen im Haushalt behalten ihre eigenen Daten.",
   "laatsteVoorStil": "Möchtest du weiter Benachrichtigungen bekommen? Tippe hierauf oder öffne die App. Sonst hören die Benachrichtigungen von selbst auf.",
+  "laatsteVoorStilLente": "Danach kommt höchstens noch eine, wenn die Sonne im Frühling wieder da ist.",
   "liveTweeBatterijen": "",
   "@liveTweeBatterijen": {
     "x-dart-only": true,
@@ -2964,6 +2980,7 @@
     "x-dart": "String netbedrijfAndereZone({required bool oost}) => oost\n      ? 'Dein Netzbetreiber liegt in Ostdänemark (DK2), dein Ort in Westdänemark (DK1). Die App nimmt die Preise deines Netzbetreibers.'\n      : 'Dein Netzbetreiber liegt in Westdänemark (DK1), dein Ort in Ostdänemark (DK2). Die App nimmt die Preise deines Netzbetreibers.';"
   },
   "teWeinigZonKort": "Deine Solarmodule liefern zu wenig Strom für deine Geräte.",
+  "huisOnder16": "Bist du unter 16? Dann frag zuerst einen Elternteil.",
   "huisQrUitleg": "",
   "@huisQrUitleg": {
     "x-dart-only": true,
@@ -3573,6 +3590,27 @@
     "x-dart": "String leerFactor(int pct, int dagen, {required bool lager}) =>\n      'Die App erwartet jetzt ${percent(pct)} ${lager ? 'weniger' : 'mehr'}. Das hat sie aus $dagen Tagen gelernt, die du eingetragen hast.';"
   },
   "leerFactorGoed": "Die Vorhersage passt gut zu deinen Einträgen ({dagen} Tage).",
+  "ilTitel": "Vom Wechselrichter lernen",
+  "ilUitleg": "Abends liest die App ab, wie viel Strom deine Module an dem Tag erzeugt haben. So passt die Vorhersage immer besser zu deinem Dach. Das Gerät muss alle deine Module messen.",
+  "ilWacht": "Noch kein ganzer Tag gemessen. Öffne die App an zwei Abenden hintereinander, nach Sonnenuntergang und zu Hause.",
+  "ilControle": "Gemessene Tage: {n} von 5. Danach lernt die App daraus.",
+  "ilAnders": "Die Messung weicht stark von dem ab, was die App erwartet. Deshalb lernt die App nicht daraus. Misst das Gerät alle deine Module? Stimmen deine Angaben unter „{paneel}“?",
+  "ilLeert": "Die App lernt von deinen Modulen. Gemessene Tage: {n}.",
+  "ilWeg": "Die gemessenen Tage sind weg. Was du selbst eingetragen hast, bleibt.",
+  "ilFactor": "",
+  "@ilFactor": {
+    "x-dart-only": true,
+    "x-dart-reason": "parameter lager (bool)",
+    "x-dart": "String ilFactor(int pct, {required bool lager}) =>\n      'Die App erwartet jetzt ${percent(pct)} ${lager ? 'weniger' : 'mehr'}. Das hat sie aus deinem gemessenen Ertrag gelernt.';"
+  },
+  "ilFactorGoed": "Die Vorhersage passt gut zu deinem gemessenen Ertrag.",
+  "ilMarge": "",
+  "@ilMarge": {
+    "x-dart-only": true,
+    "x-dart-reason": "call to percent",
+    "x-dart": "String ilMarge(int pct) =>\n      'An 4 von 5 Tagen hat deine Anlage höchstens ${percent(pct)} mehr oder weniger erzeugt als erwartet.';"
+  },
+  "ilWaakhond": "Ist „{titel}“ an? Dann zählt auch, was die App selbst misst. Was du selbst einträgst, hat Vorrang.",
   "pakDag": "",
   "@pakDag": {
     "x-dart-only": true,
@@ -4189,6 +4227,10 @@
   "accuLaadPas": "Lass deinen Speicher heute erst gegen {tijd} laden. Dann hat er noch Platz, wenn deine Module mehr liefern, als du einspeisen darfst. Nicht jede Speicher-App kann eine Startzeit einstellen.",
   "accuLaadPasMorgen": "Lass deinen Speicher morgen erst gegen {tijd} laden. Dann hat er noch Platz, wenn deine Module mehr liefern, als du einspeisen darfst. Nicht jede Speicher-App kann eine Startzeit einstellen.",
   "accuLaadPasWinst": "Wenn die Sonne wie erwartet kommt, behältst du so etwa {kwh} kWh Sonnenstrom, der sonst über deiner Einspeisegrenze von {watt} W verloren ginge.",
+  "verhuisKoppelVraag": "Kommen deine verbundenen Geräte mit?",
+  "verhuisKoppelUitleg": "Verbunden: {namen}.\n\nNimmst du sie mit, dann behalte die Verbindungen. Bleiben sie zurück? Dann hört die App auf zu lesen und löscht ihre Schlüssel und Passwörter von diesem Handy. Kommt nur ein Teil mit? Behalte sie jetzt und trenne den Rest unter „{plek}“.",
+  "verhuisKoppelHoud": "Verbindungen behalten",
+  "verhuisKoppelWeg": "Verbindungen löschen",
   "huisCameraUit": "SunMoment darf die Kamera noch nicht nutzen. Erlaube die Kamera in den Einstellungen deines Handys. Oder füge den Code ein oder tippe ihn ab.",
   "allInNetzentgelt": "",
   "@allInNetzentgelt": {
@@ -4278,7 +4320,6 @@
   "regelStekkerVlaanderen": "Unter {watts} Watt und mit einem digitalen Zähler musst du dein Set nicht anmelden. Ab {watts} Watt oder mit einem alten Zähler meldest du es bei deinem Netzbetreiber an.",
   "nlDalNietAltijdGoedkoper": "Schau auch, ob dein Niedertarif wirklich günstiger ist. Bei vielen Anbietern kostet er gleich viel.",
   "regelPiekReferentie": "Netzentgelt über deiner Referenzleistung",
-  "regelUiterlijkVanaf": "Gilt spätestens ab {datum}. In manchen Netzbereichen früher.",
   "netbedrijfVerhuisd": "Du bist umgezogen. Vielleicht hast du jetzt einen anderen Netzbetreiber.",
   "autoFaseUitleg": "",
   "@autoFaseUitleg": {
@@ -4551,7 +4592,7 @@
   "koppelGevorderdenUitleg": "Diese Geräte werden über Modbus oder eine andere Schnittstelle ohne Passwort gelesen. Die schaltest du oder dein Installateur selbst ein. Lies zuerst die Warnung.",
   "koppelOpenWaarschuwing": "Lies das, bevor du diese Schnittstelle einschaltest. Sie hat kein Passwort. Solange sie an ist, kann jedes Gerät in deinem Heimnetz, auch das eines Gastes oder ein infiziertes Gerät, dein Gerät auslesen und manchmal auch steuern. Öffne in deinem Router keinen Port zu diesem Gerät. Schalte die Schnittstelle wieder aus, wenn du die Verbindung nicht mehr nutzt: Trennen in SunMoment tut das nicht. Unsicher? Lass sie aus; die App funktioniert auch ohne Verbindung.",
   "koppelOpenUit": "Schalte die Schnittstelle auf deinem Gerät wieder aus, wenn du sie nicht mehr nutzt.",
-  "koppelNieuwLabel": "Neu – mit dieser Marke noch wenig getestet",
+  "koppelNieuwLabel": "Verbinden ist neu und noch wenig getestet. Der Test zeigt sofort, ob es bei dir funktioniert.",
   "koppelNieuwUitleg": "Diese Verbindung wurde nach der Dokumentation des Herstellers gebaut, aber noch nicht durch einen Testbericht von einem echten Gerät bestätigt; der Test unten zeigt sofort, ob sie bei dir funktioniert.",
   "koppelGarantieAlgemeen": "Die App liest nur Messwerte und sendet keine Einstellungen an dein Gerät. Für die Garantie ist der Hersteller zuständig; schau im Zweifel in deine Garantiebedingungen.",
   "koppelGarantieMaker": "Die App liest nur; schau im Zweifel in deine Garantiebedingungen.",

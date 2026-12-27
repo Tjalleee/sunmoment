@@ -1,4 +1,5 @@
 import 'place_clock.dart';
+import 'outage_windows.dart';
 import 'price_advice.dart'
     show CheapRun, PriceHour, PriceRank, kFlatDaySpread;
 import 'tariff.dart' show TariffSchedule, tariffQuarters;
@@ -213,12 +214,93 @@ enum EvNoAdvice {
 /// Without: the longest cheap stretch around a cheapest moment ("van 23:00
 /// tot 07:00"). Null when the time makes no difference or the prices do
 /// not reach [readyByUtc] ([evNoAdviceReason]).
+///
+/// [off]: the hours without power on a schedule. The window then lies
+/// between them: the cheapest stretch free of them that is long enough,
+/// or the longest one, [EvCheapAdvice.tooShort].
 EvCheapAdvice? evCheapAdvice({
   required List<PriceHour> slots,
   required DateTime nowUtc,
   required DateTime readyByUtc,
   Duration? need,
   Iterable<CheapRun> avoid = const [],
+  OutageWindows? off,
+}) {
+  final plain = _evCheap(
+      slots: slots,
+      nowUtc: nowUtc,
+      readyByUtc: readyByUtc,
+      need: need,
+      avoid: avoid);
+  if (plain == null ||
+      off == null ||
+      !off.touches(plain.fromUtc, plain.toUtc)) {
+    return plain;
+  }
+  final q = _quarters(slots, nowUtc, readyByUtc)!;
+  const weight = 1e6;
+  bool overRun(PriceHour p) => avoid.any(
+      (r) => r.startUtc.isBefore(p.endUtc) && r.endUtc.isAfter(p.startUtc));
+  final n = need == null || need <= Duration.zero
+      ? null
+      : (need.inMinutes / 15).ceil();
+  double costOf(PriceHour p) => p.cost + (p.tariffPeak ? weight : 0);
+  // Without [need]: only the quarters at the lowest price or ranked cheap.
+  final open = [for (final p in q) !off.touches(p.startUtc, p.endUtc)];
+  final lo = [
+    for (var i = 0; i < q.length; i++)
+      if (open[i]) costOf(q[i])
+  ].fold(double.infinity, (double a, b) => a < b ? a : b);
+  bool good(int i) =>
+      open[i] &&
+      (n != null ||
+          costOf(q[i]) <= lo + 1e-9 ||
+          (q[i].rank == PriceRank.cheap && !q[i].tariffPeak));
+  int? at, len, longAt, longLen;
+  var best = double.infinity;
+  for (var i = 0; i < q.length;) {
+    if (!good(i)) {
+      i++;
+      continue;
+    }
+    var j = i;
+    while (j < q.length && good(j)) {
+      j++;
+    }
+    if (longLen == null || j - i > longLen) {
+      longAt = i;
+      longLen = j - i;
+    }
+    if (n != null) {
+      for (var k = i; k + n <= j; k++) {
+        var sum = 0.0;
+        for (var m = k; m < k + n; m++) {
+          // Beside the appliances only when it costs the same.
+          sum += costOf(q[m]) + (overRun(q[m]) ? 1e-6 : 0);
+        }
+        if (sum < best - 1e-9) {
+          best = sum;
+          at = k;
+          len = n;
+        }
+      }
+    }
+    i = j;
+  }
+  if (longAt == null) return null;
+  final from = at ?? longAt, count = len ?? longLen!;
+  return EvCheapAdvice(
+      fromUtc: q[from].startUtc,
+      toUtc: q[from + count - 1].endUtc,
+      tooShort: n != null && at == null);
+}
+
+EvCheapAdvice? _evCheap({
+  required List<PriceHour> slots,
+  required DateTime nowUtc,
+  required DateTime readyByUtc,
+  required Duration? need,
+  required Iterable<CheapRun> avoid,
 }) {
   final q = _quarters(slots, nowUtc, readyByUtc);
   if (q == null || q.isEmpty) return null;
@@ -416,10 +498,12 @@ EvNoAdvice evNoAdviceReason({
   required int maxAmps,
   String? cc,
   int minAmps = kEvMinAmps,
+  OutageWindows? off,
 }) {
   if (minAmps < kEvMinAmps) minAmps = kEvMinAmps;
   if (kwh <= 0 || phases <= 0 || maxAmps <= minAmps) return null;
   final fast = evCheapAdvice(
+      off: off,
       slots: slots,
       nowUtc: nowUtc,
       readyByUtc: readyByUtc,
@@ -431,7 +515,10 @@ EvNoAdvice evNoAdviceReason({
   var j = q.lastIndexWhere((p) => p.endUtc == fast.toUtc);
   if (i < 0 || j < i) return null;
   final price = q[i].cost;
-  bool same(PriceHour p) => !p.tariffPeak && (p.cost - price).abs() < 1e-9;
+  bool same(PriceHour p) =>
+      !p.tariffPeak &&
+      (p.cost - price).abs() < 1e-9 &&
+      !(off?.touches(p.startUtc, p.endUtc) ?? false);
   for (var k = i; k <= j; k++) {
     if (!same(q[k])) return null;
   }

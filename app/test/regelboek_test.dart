@@ -167,11 +167,11 @@ void main() {
       }
     });
 
-    test('Austria: "one after another" from 1 July 2028, without Flanders',
+    test('Austria: "one after another" from 1 January 2028, without Flanders',
         () {
-      expect(Country.at.hasPeakChargeIn(null, now: _d('2028-06-30')), isFalse);
-      expect(Country.at.hasPeakChargeIn(null, now: _d('2028-07-01')), isTrue);
-      final r = peakChargeRuleFor(Country.at, now: _d('2028-07-01'))!;
+      expect(Country.at.hasPeakChargeIn(null, now: _d('2027-12-31')), isFalse);
+      expect(Country.at.hasPeakChargeIn(null, now: _d('2028-01-01')), isTrue);
+      final r = peakChargeRuleFor(Country.at, now: _d('2028-01-01'))!;
       // Today shows S.piekNotitie for this form outside Flanders.
       expect(r.form, CapacityForm.measuredPeak);
       for (final lang in AppLanguage.values) {
@@ -653,12 +653,12 @@ void main() {
       final lu = ruleAt(capacityRules, ruleWhere(Country.lu), ruleDay(now))!;
       expect(lu.form, CapacityForm.referencePower);
       expect(lu.advice, isFalse);
-      // a25fix7 (rules-3): in force for everyone from 1 July 2028 (the
-      // start per grid area from 2027 is in the weetje only).
+      // From 1 January 2028; some grid areas have a day of their own
+      // (oostenrijk_piek_test.dart).
       final at = ruleAt(
-          capacityRules, ruleWhere(Country.at), ruleDay(_d('2028-07-01')))!;
+          capacityRules, ruleWhere(Country.at), ruleDay(_d('2028-01-01')))!;
       expect(at.form, CapacityForm.measuredPeak);
-      expect(ruleAt(capacityRules, ruleWhere(Country.at), ruleDay(_d('2028-06-30'))), isNull);
+      expect(ruleAt(capacityRules, ruleWhere(Country.at), ruleDay(_d('2027-12-31'))), isNull);
       expect(ruleAt(capacityRules, ruleWhere(Country.at), ruleDay(now)), isNull);
       expect(Country.lu.hasPeakChargeIn(null, now: now), isFalse);
       expect(Country.at.hasPeakChargeIn(null, now: now), isFalse);

@@ -95,7 +95,11 @@ SimpleAdvice? simpleAdviceOf(PlanRows rows, {String? heroId}) {
 class SimpleAdviceCard extends StatelessWidget {
   final SimpleAdvice advice;
   final Widget? button;
-  const SimpleAdviceCard({super.key, required this.advice, this.button});
+
+  /// One more sentence under the act ([timerCutLines]), or null.
+  final String? note;
+  const SimpleAdviceCard(
+      {super.key, required this.advice, this.button, this.note});
 
   @override
   Widget build(BuildContext context) {
@@ -137,6 +141,12 @@ class SimpleAdviceCard extends StatelessWidget {
               Text(ready,
                   key: const ValueKey('eenvoudig_klaar'),
                   style: theme.textTheme.titleLarge),
+            ],
+            if (note case final n?) ...[
+              const SizedBox(height: 12),
+              Text(n,
+                  key: const ValueKey('eenvoudig_stroomuitval'),
+                  style: theme.textTheme.bodyLarge),
             ],
             if (button case final b?) ...[
               const SizedBox(height: 24),

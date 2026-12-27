@@ -44,6 +44,7 @@ import 'package:clock/clock.dart';
 import 'package:flutter/foundation.dart' show visibleForTesting;
 
 import '../../core/live_reading.dart';
+import '../../core/panel_counter.dart';
 import '../device_reader.dart';
 import '../lan_hash.dart';
 import '../lan_tls.dart';
@@ -230,6 +231,10 @@ class SunStrongPvsReader implements DeviceReader {
     return null;
   }
 
+  static PanelCounter? _counter(double? kwh, Object? written) =>
+      PanelCounter.of(kwh == null ? null : kwh * 1000,
+          stepWh: stepOf(written) * 1000, atPanels: true);
+
   /// [json]: the body of /vars?match=livedata&fmt=obj.
   static LiveReading parse(Object json, DateTime atUtc) {
     if (json is! Map) {
@@ -259,6 +264,8 @@ class SunStrongPvsReader implements DeviceReader {
       // A fraction in the maker's examples (0.86); pypvs' own model calls
       // it a "percentage": a value above 1 is taken as % already.
       batterySocPct: soc == null ? null : (soc <= 1 ? soc * 100 : soc),
+      // "Production Energy (kWh)" of the panels, in the same answer.
+      counter: _counter(kw('pv_en'), json['/sys/livedata/pv_en']),
     );
   }
 }

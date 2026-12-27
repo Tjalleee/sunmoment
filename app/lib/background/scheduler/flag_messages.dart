@@ -53,6 +53,8 @@ String priceLimitText(String iso, double v) => S.moneyEstimate(iso, v,
 /// "Niet 's nachts plannen" when that is on (as "Nu goedkoop",
 /// [cheapNowFor]).
 bool _awake(Settings s, DateTime w) {
+  // Nothing to switch on while the power is cut on a schedule.
+  if (s.outageWindows?.containsWall(w) ?? false) return false;
   final q = s.quietRange;
   return q != null
       ? !q.containsWall(w)
@@ -117,6 +119,8 @@ bool _awake(Settings s, DateTime w) {
       if (sorted[j].startUtc != end || !low(sorted[j])) break;
       end = sorted[j].endUtc;
     }
+    // Up to where the power is cut on a schedule.
+    end = s.outageWindows?.between(at, end).firstOrNull?.fromUtc ?? end;
     final window = windowText(at, end);
     return f == null
         ? (

@@ -159,6 +159,7 @@
 [tekst] Wat je zelf aanzet en de droger, plant de app alleen tussen 07:00 en 22:00.
 [invoerveld; dicht] Van 07:00
 [invoerveld; dicht] Tot 22:00
+[knop] Vaste uren zonder stroom / Valt de stroom bij jou volgens een rooster uit? Vul de uren in.
 [knop] App / Nederlands · Zoals je telefoon (hint: Uitgevouwen)
 [kop] Taal en weergave
 [knop] Taal / Language Nederlands

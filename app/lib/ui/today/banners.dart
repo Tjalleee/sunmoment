@@ -6,6 +6,7 @@ import 'dart:async';
 import 'package:flutter/material.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
+import '../../data/age_signal.dart';
 import '../../config.dart';
 import '../../core/place_clock.dart';
 import '../../data/brightsky.dart'
@@ -473,7 +474,7 @@ class ErrorView extends StatelessWidget {
                 // way to tell us (the report Today offers only once a plan
                 // is shown), as the crash card does.
                 const SizedBox(height: 4),
-                TextButton.icon(
+                NotUnderThirteen(child: TextButton.icon(
                   key: const ValueKey('fout_rapport'),
                   icon: const AppIcon(Icons.mail_outline),
                   label: Text(S.crashKaartKnop),
@@ -481,7 +482,7 @@ class ErrorView extends StatelessWidget {
                       MaterialPageRoute<void>(
                           builder: (_) => const FeedbackScreen(
                               initialKind: FeedbackKind.fout))),
-                ),
+                )),
               ],
             ),
           ),

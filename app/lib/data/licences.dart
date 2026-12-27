@@ -51,7 +51,9 @@ SPDX-License-Identifier: Unicode-3.0
 /// read from their Maven POM files on 6 November 2026 (L14 in
 /// internal notes). Google Play Billing, Google
 /// Play services and Play In-App Review are under Google's own terms, not
-/// an open-source licence, and are not listed here.
+/// an open-source licence, and are not listed here. Nor is Play Age
+/// Signals, which is only in a build with kAgeSignal on (Android Software
+/// Development Kit License, its Maven POM file of version 0.0.6).
 const androidLibraries =
     'The Android app also contains these libraries, licensed under the '
     'Apache License, Version 2.0 (text below): AndroidX (Android Jetpack, '

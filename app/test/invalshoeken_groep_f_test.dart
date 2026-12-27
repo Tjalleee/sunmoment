@@ -119,7 +119,7 @@ void main() {
         'and how to keep the messages', () async {
       final m = await morningAfter(kAutoQuietAfter - 1);
       expect(m, isNotNull);
-      expect(m!['body'] as String, endsWith(S.laatsteVoorStil));
+      expect(m!['body'] as String, endsWith(lastBeforeQuietLine(spring: true)));
       // The act stays first: the title is untouched.
       expect(m['title'] as String, contains(S.applianceName('wasmachine')));
     });

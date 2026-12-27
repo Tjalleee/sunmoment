@@ -1,6 +1,21 @@
 {
   "@@locale": "it",
   "@@x-source": "app/lib/l10n/strings_it.dart",
+  "stroomuitvalTitel": "Ore fisse senza corrente",
+  "stroomuitvalHint": "La corrente viene tolta a orari prestabiliti? Indica le ore.",
+  "stroomuitvalUitleg": "Da te la corrente viene tolta a orari prestabiliti? Indica qui quelle ore. L’app non pianifica nulla in quelle ore, né nel quarto d’ora prima e dopo. Gli orari cambiano? Modificali qui, perché l’app non li recupera da sola.",
+  "stroomuitvalDagen": "In quali giorni?",
+  "stroomuitvalNacht": "Continua dopo mezzanotte? Allora scegli il giorno in cui comincia.",
+  "stroomuitvalGeenDag": "Scegli almeno un giorno.",
+  "uitvalTimer": "{namen}: la corrente manca prima dell’avvio. Il timer può perdere l’impostazione. Meglio impostarlo dopo le {tijd}.",
+  "uitvalZon": "Secondo i tuoi orari, la corrente manca nelle ore di sole ({uren}). Per questo l’app allora non pianifica nulla.",
+  "uitvalPastNiet": "",
+  "@uitvalPastNiet": {
+    "x-dart-only": true,
+    "x-dart-reason": "parameter isToday (bool)",
+    "x-dart": "String uitvalPastNiet(String namen, String uren, {required bool isToday}) =>\n      isToday\n          ? 'Oggi nessun momento per: $namen. L’app non pianifica nulla nelle tue ore senza corrente ($uren).'\n          : 'Domani nessun momento per: $namen. L’app non pianifica nulla nelle tue ore senza corrente ($uren).';"
+  },
+  "uitvalUren": "Senza corrente secondo i tuoi orari: {uren}.",
   "zonAlleenStil": "C’è sole solo nelle ore in cui l’app non pianifica nulla ({van}–{tot}).",
   "besteKansGeenBeter": "",
   "@besteKansGeenBeter": {
@@ -991,6 +1006,7 @@
   "allesWissenHuizen": "Vengono cancellate anche le tue altre case: {namen}.",
   "allesWissenHuishouden": "Questo telefono esce anche dalla tua famiglia. Gli altri conservano i loro dati.",
   "laatsteVoorStil": "Vuoi continuare a ricevere notifiche? Tocca qui o apri l’app. Altrimenti le notifiche si fermano da sole.",
+  "laatsteVoorStilLente": "Dopo ne riceverai al massimo un’altra, quando in primavera torna il sole.",
   "liveTweeBatterijen": "",
   "@liveTweeBatterijen": {
     "x-dart-only": true,
@@ -3000,6 +3016,7 @@
     "x-dart": "String netbedrijfAndereZone({required bool oost}) => oost\n      ? 'Il tuo gestore di rete è nella Danimarca orientale (DK2), la tua località in quella occidentale (DK1). L’app usa i prezzi del tuo gestore di rete.'\n      : 'Il tuo gestore di rete è nella Danimarca occidentale (DK1), la tua località in quella orientale (DK2). L’app usa i prezzi del tuo gestore di rete.';"
   },
   "teWeinigZonKort": "I tuoi pannelli producono troppo poco per i tuoi elettrodomestici.",
+  "huisOnder16": "Hai meno di 16 anni? Chiedi prima a un genitore.",
   "huisQrUitleg": "",
   "@huisQrUitleg": {
     "x-dart-only": true,
@@ -3624,6 +3641,27 @@
     "x-dart": "String leerFactor(int pct, int dagen, {required bool lager}) =>\n      'L’app ora prevede ${_art('il', pct)} ${lager ? 'in meno' : 'in più'}. Lo ha ricavato dai dati di ${_plural(dagen, one: '$dagen giorno', other: '$dagen giorni')} che hai inserito.';"
   },
   "leerFactorGoed": "La previsione corrisponde a quello che hai inserito ({dagen, plural, one{{dagen} giorno} other{{dagen} giorni}}).",
+  "ilTitel": "Imparare dal tuo inverter",
+  "ilUitleg": "La sera l’app legge quanta corrente hanno prodotto i tuoi pannelli quel giorno. Così la previsione si adatta sempre meglio al tuo tetto. Il dispositivo deve misurare tutti i tuoi pannelli.",
+  "ilWacht": "Ancora nessun giorno intero misurato. Apri l’app due sere di fila, dopo il tramonto e a casa.",
+  "ilControle": "Giorni misurati: {n} su 5. Poi l’app impara da questi giorni.",
+  "ilAnders": "La misura è molto lontana da quello che l’app prevede. Per questo l’app non ne impara nulla. Il dispositivo misura tutti i tuoi pannelli? I tuoi dati in «{paneel}» sono giusti?",
+  "ilLeert": "L’app impara dai tuoi pannelli. Giorni misurati: {n}.",
+  "ilWeg": "I giorni misurati sono stati tolti. Quello che hai inserito resta.",
+  "ilFactor": "",
+  "@ilFactor": {
+    "x-dart-only": true,
+    "x-dart-reason": "parameter lager (bool)",
+    "x-dart": "String ilFactor(int pct, {required bool lager}) =>\n      'L’app ora prevede ${_art('il', pct)} ${lager ? 'in meno' : 'in più'}. Lo ha ricavato dalla tua produzione misurata.';"
+  },
+  "ilFactorGoed": "La previsione corrisponde alla tua produzione misurata.",
+  "ilMarge": "",
+  "@ilMarge": {
+    "x-dart-only": true,
+    "x-dart-reason": "call to _art",
+    "x-dart": "String ilMarge(int pct) =>\n      'In 4 giorni su 5 i tuoi pannelli hanno prodotto al massimo ${_art('il', pct)} in più o in meno del previsto.';"
+  },
+  "ilWaakhond": "«{titel}» è attivo? Allora conta anche quello che misura l’app. Quello che inserisci ha la precedenza.",
   "pakDag": "",
   "@pakDag": {
     "x-dart-only": true,
@@ -4250,6 +4288,10 @@
   "accuLaadPas": "Oggi fai caricare la batteria solo dalle {tijd} circa. Così ha ancora spazio quando il tuo sole supera il tuo limite. Non tutte le app della batteria permettono di impostare un’ora di inizio.",
   "accuLaadPasMorgen": "Domani fai caricare la batteria solo dalle {tijd} circa. Così ha ancora spazio quando il tuo sole supera il tuo limite. Non tutte le app della batteria permettono di impostare un’ora di inizio.",
   "accuLaadPasWinst": "Se il sole arriva come previsto, così conservi circa {kwh} kWh di sole che altrimenti andrebbero persi oltre il tuo limite di immissione di {watt} W.",
+  "verhuisKoppelVraag": "Porti con te i dispositivi collegati?",
+  "verhuisKoppelUitleg": "Collegati: {namen}.\n\nSe li porti con te, mantieni i collegamenti. Restano lì? Allora l’app smette di leggerli e cancella le loro chiavi e password da questo telefono. Ne porti solo una parte? Per ora mantienili e scollega gli altri in «{plek}».",
+  "verhuisKoppelHoud": "Mantieni i collegamenti",
+  "verhuisKoppelWeg": "Cancella i collegamenti",
   "huisCameraUit": "SunMoment non può ancora usare la fotocamera. Attiva la fotocamera nelle impostazioni del telefono. Oppure incolla o scrivi il codice.",
   "allInNetzentgelt": "",
   "@allInNetzentgelt": {
@@ -4334,12 +4376,6 @@
   "regelStekkerVlaanderen": "Sotto i {watts} watt e con un contatore digitale non devi comunicare il tuo kit. Da {watts} watt in su, o con un contatore vecchio, comunicalo al tuo gestore di rete.",
   "nlDalNietAltijdGoedkoper": "Controlla anche se le ore economiche costano davvero meno. Molti fornitori fanno pagare lo stesso prezzo.",
   "regelPiekReferentie": "Tariffa di rete oltre la tua potenza di riferimento",
-  "regelUiterlijkVanaf": "",
-  "@regelUiterlijkVanaf": {
-    "x-dart-only": true,
-    "x-dart-reason": "call to _prep",
-    "x-dart": "String regelUiterlijkVanaf(String datum) =>\n      \"Vale al più tardi ${_prep('dal', datum)}. In alcune zone di rete prima.\";"
-  },
   "netbedrijfVerhuisd": "Hai traslocato. Forse ora hai un altro gestore di rete.",
   "autoFaseUitleg": "",
   "@autoFaseUitleg": {
@@ -4617,7 +4653,7 @@
   "koppelGevorderdenUitleg": "Questi apparecchi si leggono tramite Modbus o un’altra interfaccia senza password. La attivi tu o il tuo installatore. Leggi prima l’avviso.",
   "koppelOpenWaarschuwing": "Leggi questo prima di attivare questa interfaccia. Non ha password. Finché è attiva, qualsiasi apparecchio della tua rete di casa, anche quello di un ospite o uno infetto, può leggere il tuo apparecchio e a volte anche comandarlo. Non aprire nel router nessuna porta verso questo apparecchio. Disattiva di nuovo l’interfaccia quando non usi più il collegamento: scollegare in SunMoment non lo fa. Hai dubbi? Lasciala spenta; l’app funziona anche senza collegamento.",
   "koppelOpenUit": "Disattiva di nuovo l’interfaccia sul tuo apparecchio quando non la usi più.",
-  "koppelNieuwLabel": "Nuovo – ancora poco testato con questa marca",
+  "koppelNieuwLabel": "Il collegamento è nuovo e ancora poco testato. La prova mostra subito se funziona da te.",
   "koppelNieuwUitleg": "Questo collegamento è stato fatto seguendo la documentazione del produttore, ma non è ancora confermato da un rapporto di prova su un apparecchio vero; la prova qui sotto mostra subito se funziona da te.",
   "koppelGarantieAlgemeen": "L’app legge solo misure e non invia impostazioni al tuo apparecchio. Della garanzia si occupa il produttore; in caso di dubbio, guarda le tue condizioni di garanzia.",
   "koppelGarantieMaker": "L’app legge soltanto; in caso di dubbio, guarda le tue condizioni di garanzia.",

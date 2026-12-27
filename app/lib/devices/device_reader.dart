@@ -140,6 +140,13 @@ const kConnectTimeout = Duration(seconds: 2);
 /// The largest answer read (§6).
 const kMaxAnswerBytes = 64 * 1024;
 
+/// Whether the next reads also ask for the panels' lifetime counter where
+/// that takes a question of its own (FENECON, Sungrow, ECHONET Lite, Home
+/// Assistant). Set by the live service for one round, only while
+/// "Leren van je omvormer" is on and the sun of the day is over; other
+/// readers find it in the answer they get anyway.
+bool askPanelCounter = false;
+
 /// The reader for [d]; null for a protocol this app does not read.
 DeviceReader? readerFor(DeviceConfig d) => switch (d.protocol) {
       DeviceProtocol.homewizardV1 => HomeWizardV1Reader(d.host, port: d.port),

@@ -298,6 +298,33 @@ void main() {
       }
     });
 
+    test('the lifetime counter only when asked for (0.1 kWh, panels only)',
+        () async {
+      final fake = FakeModbus2(input: {
+        1: {
+          ...regsOf(fixture('sungrow_input_registers.json')),
+          13002: 50123,
+          13003: 0
+        }
+      });
+      await fake.start();
+      addTearDown(() => askPanelCounter = false);
+      try {
+        final r = SungrowModbusReader('127.0.0.1', port: fake.port);
+        expect((await r.read()).counter, isNull);
+        final before = fake.frames.length;
+        askPanelCounter = true;
+        final c = (await r.read()).counter!;
+        expect(c.wh, 5012300);
+        expect(c.stepWh, 100);
+        expect(c.atPanels, isTrue);
+        expect(fake.frames.length, before * 2 + 1);
+        expect(fake.frames.every((f) => f[7] == 0x04), isTrue);
+      } finally {
+        await fake.close();
+      }
+    });
+
     test('the word order is a setting', () async {
       final fake = FakeModbus2(input: {
         1: {5016: 0, 5017: 2500}

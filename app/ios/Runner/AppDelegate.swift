@@ -130,6 +130,10 @@ class SunMomentPlugin: NSObject, FlutterPlugin, FlutterSceneLifeCycleDelegate,
     let http = FlutterMethodChannel(
       name: "app.sunmoment/http", binaryMessenger: registrar.messenger())
     http.setMethodCallHandler { call, result in OsHttp.handle(call, result) }
+    #if AGE_SIGNAL
+      // The App Store's age signal (AgeSignal.swift; kAgeSignal, off).
+      AgeSignalChannel.register(with: registrar.messenger())
+    #endif
     // R13B (review 13 #1): finding the meter with the system's Bonjour
     // (lib/devices/discovery.dart); raw multicast needs an entitlement.
     let bonjour = FlutterMethodChannel(

@@ -107,6 +107,7 @@ const _appWide = <String, String>{
   'steady_sun_v1': 'messages',
   'steady_quiet_days_v1': 'messages',
   'auto_quiet_v1': 'messages',
+  'quiet_spring_v1': 'messages',
   'ahead_set_v1': 'messages',
   'missed_messages_v1': 'messages',
   'messages_blocked_v1': 'messages',

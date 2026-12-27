@@ -3,6 +3,8 @@
 // Pure: no I/O, no Flutter.
 library;
 
+import 'panel_counter.dart';
+
 /// How old a reading may be and still be "nu" (§1.5): never older.
 const kLiveFreshFor = Duration(minutes: 2);
 
@@ -70,6 +72,12 @@ class LiveReading {
   /// once; null: [source] alone.
   final List<String>? sources;
 
+  /// The panels' lifetime counter, when the device gave one with this
+  /// answer. Never shown: only a whole day's yield is made of it
+  /// (data/device_yield.dart), from the device's own answer. A merged or
+  /// corrected reading has none.
+  final PanelCounter? counter;
+
   /// The brands that measured this reading: [sources], else [source].
   List<String> get allSources => sources ?? [source];
 
@@ -88,6 +96,7 @@ class LiveReading {
     double? dhwTempC,
     int? evChargers,
     List<String>? sources,
+    this.counter,
   })  : gridW = _w(gridW),
         evChargers = evChargers == null || evChargers < 0 ? null : evChargers,
         sources = sources == null || sources.length < 2

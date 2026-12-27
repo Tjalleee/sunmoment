@@ -1592,6 +1592,9 @@ class StringsEl extends Strings {
   @override
   String get laatsteVoorStil =>
       "Θέλεις να συνεχίσεις να λαμβάνεις ειδοποιήσεις; Πάτησε εδώ ή άνοιξε την εφαρμογή. Αλλιώς οι ειδοποιήσεις σταματούν μόνες τους.";
+  @override
+  String get laatsteVoorStilLente =>
+      "Μετά θα λάβεις το πολύ άλλη μία, όταν ο ήλιος επιστρέψει την άνοιξη.";
   // BACKLOG-DEVICES agent (16 November 2026): behind switches that are off in 1.0.
   @override
   String liveTweeBatterijen(int a, int b) =>
@@ -5242,6 +5245,9 @@ class StringsEl extends Strings {
   String get teWeinigZonKort =>
       'Τα πάνελ σου δίνουν πολύ λίγο ρεύμα για τις συσκευές σου.';
   @override
+  String get huisOnder16 =>
+      'Είσαι κάτω των 16; Ρώτησε πρώτα έναν γονέα.';
+  @override
   String get huisQrUitleg =>
       'Είστε δίπλα δίπλα; Σάρωσε αυτόν τον κωδικό με το άλλο τηλέφωνο: Έχω κωδικό, μετά Σάρωση κωδικού.';
   @override
@@ -6104,6 +6110,41 @@ class StringsEl extends Strings {
   @override
   String leerFactor(int pct, int dagen, {required bool lager}) =>
       'Η εφαρμογή περιμένει τώρα ${percent(pct)} ${lager ? 'λιγότερα' : 'περισσότερα'}. Το έμαθε από ${_dagen(dagen)} που συμπλήρωσες.';
+  // begin il
+  @override
+  String get ilTitel =>
+      'Εκμάθηση από τον μετατροπέα σου';
+  @override
+  String get ilUitleg =>
+      'Το βράδυ η εφαρμογή διαβάζει πόσο ρεύμα έδωσαν τα πάνελ σου εκείνη τη μέρα. Έτσι η πρόγνωση ταιριάζει όλο και καλύτερα στη στέγη σου. Η συσκευή πρέπει να μετρά όλα τα πάνελ σου.';
+  @override
+  String get ilWacht =>
+      'Δεν έχει μετρηθεί ακόμα ολόκληρη μέρα. Άνοιξε την εφαρμογή δύο βράδια στη σειρά, μετά τη δύση και στο σπίτι.';
+  @override
+  String ilControle(int n) =>
+      'Μέρες που μετρήθηκαν: $n από 5. Μετά η εφαρμογή μαθαίνει από αυτές.';
+  @override
+  String ilAnders(String paneel) =>
+      'Η μέτρηση απέχει πολύ από αυτό που περιμένει η εφαρμογή. Γι’ αυτό η εφαρμογή δεν μαθαίνει από αυτήν. Μετρά η συσκευή όλα τα πάνελ σου; Είναι σωστά τα στοιχεία σου στο «$paneel»;';
+  @override
+  String ilLeert(int n) =>
+      'Η εφαρμογή μαθαίνει από τα πάνελ σου. Μέρες που μετρήθηκαν: $n.';
+  @override
+  String get ilWeg =>
+      'Οι μετρημένες μέρες διαγράφηκαν. Όσα συμπλήρωσες εσύ μένουν.';
+  @override
+  String ilFactor(int pct, {required bool lager}) =>
+      'Η εφαρμογή περιμένει τώρα ${percent(pct)} ${lager ? 'λιγότερα' : 'περισσότερα'}. Το έμαθε από τη μετρημένη παραγωγή σου.';
+  @override
+  String get ilFactorGoed =>
+      'Η πρόγνωση ταιριάζει με τη μετρημένη παραγωγή σου.';
+  @override
+  String ilMarge(int pct) =>
+      'Σε 4 από τις 5 μέρες τα πάνελ σου έδωσαν το πολύ ${percent(pct)} περισσότερο ή λιγότερο από το αναμενόμενο.';
+  @override
+  String ilWaakhond(String titel) =>
+      'Είναι ανοιχτό το «$titel»; Τότε μετρά και ό,τι μετράει η ίδια η εφαρμογή. Όσα συμπληρώνεις εσύ έχουν προτεραιότητα.';
+  // end il
   @override
   String leerFactorGoed(int dagen) =>
       'Η πρόγνωση ταιριάζει με όσα συμπλήρωσες (${_dagen(dagen)}).';
@@ -8219,6 +8260,16 @@ class StringsEl extends Strings {
   String zelfdePanelenUitleg({required bool batterij}) =>
       "Τα ίδια πάνελ; Τότε η εφαρμογή σβήνει τη σκιά και ό,τι έμαθε για τα πάνελ σου. Τα πάνελ σου${batterij ? ' και η μπαταρία σου' : ''} μένουν.";
   @override
+  String get verhuisKoppelVraag =>
+      "Έρχονται μαζί σου οι συνδεδεμένες συσκευές;";
+  @override
+  String verhuisKoppelUitleg(String namen, String plek) =>
+      "Συνδεδεμένες: $namen.\n\nΑν τις παίρνεις μαζί σου, κράτησε τις συνδέσεις. Μένουν πίσω; Τότε η εφαρμογή σταματά να τις διαβάζει και σβήνει τα κλειδιά και τους κωδικούς τους από αυτό το τηλέφωνο. Παίρνεις μόνο μερικές; Κράτησέ τες προς το παρόν και αποσύνδεσε τις υπόλοιπες στο «$plek».";
+  @override
+  String get verhuisKoppelHoud => "Κράτησε τις συνδέσεις";
+  @override
+  String get verhuisKoppelWeg => "Σβήσε τις συνδέσεις";
+  @override
   String verhuisOokGewist(String namen) => 'Σβήνονται επίσης: $namen.';
   @override
   String verhuisDakOokGewist(String ja, String namen) =>
@@ -8282,10 +8333,6 @@ class StringsEl extends Strings {
   @override
   String get regelPiekReferentie =>
       "Χρέωση δικτύου πάνω από την ισχύ αναφοράς σου";
-  // Fixer 63: a rule whose start differs per grid area (capacity-at).
-  @override
-  String regelUiterlijkVanaf(String datum) =>
-      "Ισχύει το αργότερο από $datum. Σε ορισμένες περιοχές δικτύου νωρίτερα.";
 
   // fixer 66 (review 169): why the grid company list opens by itself
   // after a move in Denmark.
@@ -8944,7 +8991,7 @@ class StringsEl extends Strings {
       "Απενεργοποίησε ξανά τη διεπαφή στη συσκευή σου όταν δεν τη χρησιμοποιείς πια.";
   @override
   String get koppelNieuwLabel =>
-      "Νέο – ακόμα λίγο δοκιμασμένο με αυτή τη μάρκα";
+      "Η σύνδεση είναι νέα και ακόμα λίγο δοκιμασμένη. Η δοκιμή δείχνει αμέσως αν λειτουργεί σε σένα.";
   @override
   String get koppelNieuwUitleg =>
       "Αυτή η σύνδεση φτιάχτηκε με βάση την τεκμηρίωση του κατασκευαστή, αλλά δεν έχει επιβεβαιωθεί ακόμα από αναφορά δοκιμής σε πραγματική συσκευή· η δοκιμή παρακάτω δείχνει αμέσως αν λειτουργεί σε σένα.";
@@ -9115,4 +9162,37 @@ class StringsEl extends Strings {
   @override
   String bespaardBekend(String bedrag) =>
       "Εξοικονόμηση στους κύκλους με γνωστή τιμή: $bedrag.";
+  // The hours without power on a schedule.
+  @override
+  String get stroomuitvalTitel =>
+      'Σταθερές ώρες χωρίς ρεύμα';
+  @override
+  String get stroomuitvalHint =>
+      'Κόβεται το ρεύμα με πρόγραμμα; Συμπλήρωσε τις ώρες.';
+  @override
+  String get stroomuitvalUitleg =>
+      'Κόβεται το ρεύμα σε εσένα με πρόγραμμα; Συμπλήρωσε εδώ αυτές τις ώρες. Η εφαρμογή τότε δεν προγραμματίζει τίποτα σε αυτές, ούτε στο τέταρτο πριν και μετά. Αλλάζει το πρόγραμμα; Άλλαξέ το εδώ, γιατί η εφαρμογή δεν το βρίσκει μόνη της.';
+  @override
+  String get stroomuitvalDagen =>
+      'Ποιες μέρες;';
+  @override
+  String get stroomuitvalNacht =>
+      'Συνεχίζεται μετά τα μεσάνυχτα; Τότε διάλεξε τη μέρα που αρχίζει.';
+  @override
+  String get stroomuitvalGeenDag =>
+      'Διάλεξε τουλάχιστον μία μέρα.';
+  @override
+  String uitvalTimer(String namen, String tijd) =>
+      '$namen: το ρεύμα κόβεται πριν από την έναρξη. Ο χρονοδιακόπτης μπορεί να χάσει τη ρύθμισή του. Καλύτερα ρύθμισέ τον μετά τις $tijd.';
+  @override
+  String uitvalZon(String uren) =>
+      'Σύμφωνα με το πρόγραμμά σου, τις ηλιόλουστες ώρες δεν έχει ρεύμα ($uren). Γι’ αυτό η εφαρμογή δεν προγραμματίζει τίποτα τότε.';
+  @override
+  String uitvalPastNiet(String namen, String uren, {required bool isToday}) =>
+      isToday
+          ? 'Δεν υπάρχει στιγμή σήμερα για: $namen. Η εφαρμογή δεν προγραμματίζει τίποτα στις ώρες σου χωρίς ρεύμα ($uren).'
+          : 'Δεν υπάρχει στιγμή αύριο για: $namen. Η εφαρμογή δεν προγραμματίζει τίποτα στις ώρες σου χωρίς ρεύμα ($uren).';
+  @override
+  String uitvalUren(String uren) =>
+      'Χωρίς ρεύμα σύμφωνα με το πρόγραμμά σου: $uren.';
 }

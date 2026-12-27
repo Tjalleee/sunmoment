@@ -55,6 +55,7 @@ import 'dart:typed_data';
 import 'package:clock/clock.dart';
 import 'package:flutter/foundation.dart' show visibleForTesting;
 import '../../core/live_reading.dart';
+import '../../core/panel_counter.dart';
 import '../device_reader.dart';
 
 const kEchonetPort = 3610;
@@ -106,6 +107,11 @@ Map<(int, int, int, int), List<int>>? echonetParse(List<int> data, int tid) {
   return out;
 }
 
+/// "Measured cumulative amount of electric energy generated" of the solar
+/// class, 0.001 kWh in 4 bytes (Appendix Release R, read 26 December
+/// 2026). Asked only for the panels' counter ([askPanelCounter]).
+const kEchonetGenerated = 0xE1;
+
 class EchonetLiteReader implements DeviceReader {
   final String host;
   final int port;
@@ -150,7 +156,11 @@ class EchonetLiteReader implements DeviceReader {
     });
     try {
       for (var i = 0; i < kEchonetAsks.length; i++) {
-        final (g, c, epcs) = kEchonetAsks[i];
+        final (g, c, asked) = kEchonetAsks[i];
+        final epcs = [
+          ...asked,
+          if (askPanelCounter && c == 0x79) kEchonetGenerated,
+        ];
         try {
           sock.send(echonetGet(tids[i], g, c, epcs), ip, port);
         } on SocketException catch (e) {
@@ -248,6 +258,19 @@ class EchonetLiteReader implements DeviceReader {
         break;
       }
     }
+    // Every unit's own counter, or none: a part is not the roof.
+    double? wh;
+    final made = all(0x02, 0x79, kEchonetGenerated);
+    if (made.isNotEmpty && made.length == all(0x02, 0x79, 0xE0).length) {
+      for (final e1 in made) {
+        final v = e1.length != 4 ? null : _s32(e1) & 0xFFFFFFFF;
+        if (v == null || v > 999999999) {
+          wh = null;
+          break;
+        }
+        wh = add(wh, v.toDouble());
+      }
+    }
     if (pv != null && pv > kLiveMaxW) pv = null;
     if (pv == null && bat == null && soc == null && grid == null) {
       throw const DeviceException(DeviceFault.unknownAnswer, 'nothing');
@@ -258,7 +281,8 @@ class EchonetLiteReader implements DeviceReader {
         pvW: pv,
         batteryW: bat,
         batterySocPct: soc,
-        gridW: grid);
+        gridW: grid,
+        counter: PanelCounter.of(wh, atPanels: true));
   }
 
   static int _s32(List<int> b) =>

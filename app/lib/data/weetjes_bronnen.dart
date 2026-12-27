@@ -262,7 +262,7 @@ List<WeetjeInfo> weetjesInfo(Country c) => switch (c) {
           WeetjeInfo.ofRule('plug-at', [Bron('E-Control', 'https://www.e-control.at/documents/1785851/1811582/faq-mini-pv-anlagen.pdf/4ae8d201-921c-70f5-86e8-99bc4c68c240?t=1662024790027')]),
           // The rule book (app/regels/capacity.json, capacity-at; owner
           // decision 6 of 13 November 2026).
-          WeetjeInfo.ofRule('capacity-at', [Bron('E-Control', 'https://www.e-control.at/documents/d/guest/2026-10-12-presseunterlage_sne-g-v-pdf')]),
+          WeetjeInfo.ofRule('capacity-at', [Bron('RIS', 'https://www.ris.bka.gv.at/Dokumente/BgblAuth/BGBLA_2026_II_372/BGBLA_2026_II_372.pdf')]),
         ],
       Country.ch => const [
           // Research of 24 November 2026: the 2026 median (27.7 Rp) holds

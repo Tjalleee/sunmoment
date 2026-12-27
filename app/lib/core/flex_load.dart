@@ -4,10 +4,12 @@ import '../config.dart'
     show
         gridVoltsByCountryEnabled,
         oneHousePlanEnabled,
+        outageWindowsEnabled,
         ownPowerLimitEnabled,
         stickyPlanEnabled;
 import 'ev_charge.dart' show evChargeKw, evPhaseVolts;
 import 'day_plan.dart';
+import 'outage_windows.dart';
 import 'place_clock.dart';
 import 'pv_model.dart';
 import 'pv_system.dart';
@@ -488,7 +490,8 @@ FlexAdvice? _evAdvice({
   residual = _fromNow(steps, residual, nowUtc);
   // A-13 (kOneHousePlan) and A-14 (kOwnPowerLimit): no charging while a
   // heavy run heats or the boiler's block runs ([carBusy]).
-  if (busy.isNotEmpty && (oneHousePlanEnabled || ownPowerLimitEnabled)) {
+  if (busy.isNotEmpty &&
+      (oneHousePlanEnabled || ownPowerLimitEnabled || outageWindowsEnabled)) {
     residual = [
       for (var i = 0; i < residual.length; i++)
         _touches(busy, steps[i]) ? 0.0 : residual[i]
@@ -1024,6 +1027,9 @@ int boilerClockHours(BoilerKind kind, {BoilerProfile? profile}) =>
 /// night only wins where it wins even then. In December and January
 /// that is often the case (BE, FR heures creuses); in summer the block
 /// stays.
+///
+/// [off]: the hours without power on a schedule; a block never lies in
+/// one, on no day of the week.
 BoilerClock? boilerClock({
   required PvSystem system,
   required double latitude,
@@ -1036,6 +1042,7 @@ BoilerClock? boilerClock({
   BoilerProfile? profile,
   double? Function(DateTime wall)? priceAt,
   bool anySun = false,
+  OutageWindows? off,
 }) {
   if (kind == BoilerKind.none) return null;
   final n = boilerClockHours(kind, profile: profile);
@@ -1051,7 +1058,10 @@ BoilerClock? boilerClock({
   double sum(List<double> l, int from) =>
       l.sublist(from, from + n).fold(0.0, (a, b) => a + b);
   var best = -1.0, bestRaw = -1.0, bestI = -1;
+  // One setting for every day of the week: free on each of them.
+  bool cut(int from) => off?.cutsHours(from, from + n) ?? false;
   for (var i = 0; i + n <= 24; i++) {
+    if (cut(i)) continue;
     final c = sum(hours.capped, i), r = sum(hours.raw, i);
     if (c > best + 1e-6 || (c > best - 1e-6 && r > bestRaw)) {
       best = c;
@@ -1061,6 +1071,7 @@ BoilerClock? boilerClock({
   }
   final p = profile ?? boilerProfile(kind);
   final need = p.kw * p.duration.inMinutes / 60;
+  if (bestI < 0) return null;
   if (best < need * (anySun ? kBoilerAnySunShare : 0.5)) return null;
   if (priceAt != null &&
       _cheapHoursWin(
@@ -1077,6 +1088,7 @@ BoilerClock? boilerClock({
       keep.hours == n &&
       keep.fromHour >= 0 &&
       keep.toHour <= 24 &&
+      !cut(keep.fromHour) &&
       sum(hours.capped, keep.fromHour) >= 0.95 * best &&
       sum(hours.raw, keep.fromHour) >= 0.85 * bestRaw) {
     return keep;

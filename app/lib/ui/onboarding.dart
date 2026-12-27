@@ -2,6 +2,7 @@ import 'dart:async';
 
 import 'package:flutter/material.dart';
 
+import '../data/age_signal.dart';
 import '../background/scheduler.dart';
 import '../billing/shop.dart';
 import '../config.dart'
@@ -888,14 +889,14 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
                 title: Text(S.verhuisStart),
                 onTap: () => Navigator.pop(context, 0),
               ),
-              ListTile(
+              NotUnderThirteen(child: ListTile(
                 key: const ValueKey('huisgenoot_start'),
                 // Fixer 55 (review 137): the code often comes as text, so
                 // not a camera icon.
                 leading: const AppIcon(Icons.group_outlined),
                 title: Text(S.huisgenootStart),
                 onTap: () => Navigator.pop(context, 1),
-              ),
+              )),
               const SizedBox(height: 8),
             ],
           ),

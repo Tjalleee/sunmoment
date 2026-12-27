@@ -127,15 +127,48 @@ bool regionNets(Country c, String? adm,
 /// state [adm], else its country [cc].
 /// Cluster kappa (29 November 2026): [town], for a rule of some towns only
 /// (Southern Nevada's daily demand).
+///
+/// [adm] for Austria: the state with a start day of its own
+/// ([austrianState]), before the country's rule.
 CapacityRule? peakChargeRuleFor(Country c,
     {Region? region, String? cc, String? adm, DateTime? now, String? town}) {
   final day = ruleDay(now);
   final r = c == Country.world
       ? (ruleAt(capacityRules, adm, day, town: town, adm: adm) ??
           ruleAt(capacityRules, cc, day, town: town, adm: adm))
-      : ruleAt(capacityRules, ruleWhere(c, region), day);
+      : (ruleAt(capacityRules, adm, day) ??
+          ruleAt(capacityRules, ruleWhere(c, region), day, adm: adm));
   return r != null && r.advice && stackingForms.contains(r.form) ? r : null;
 }
+
+/// The Austrian states with rules of their own, by a village's
+/// [Place.area] and for the towns of [placesAt], which carry no area.
+const _austrianAreas = {'Carinthia': 'AT-2', 'Salzburg': 'AT-5'};
+const _austrianTowns = {
+  'Klagenfurt': 'AT-2',
+  'Villach': 'AT-2',
+  'Wolfsberg': 'AT-2',
+  'Salzburg': 'AT-5',
+  'Zell am See': 'AT-5',
+};
+
+/// The villages of the Kleinwalsertal (the municipality of Mittelberg in
+/// Vorarlberg), a grid area of its own: the app's code is AT-KWT.
+const _kleinwalsertal = {
+  'Baad', 'Hirschegg', 'Höfle', 'Mittelberg', 'Riezlern', 'Schwende',
+  'Westegg', //
+};
+
+/// The code of the Austrian state (ISO 3166-2) or grid area [placeName] is
+/// in, for those with rules of their own; null in the others. The [area]
+/// goes first: there is a Wolfsberg in four states. Two other villages in
+/// Vorarlberg are called Mittelberg, both west of 10° E ([lon]).
+String? austrianState(String placeName, String? area, double lon) =>
+    area == 'Vorarlberg' && lon > 10 && _kleinwalsertal.contains(placeName)
+        ? 'AT-KWT'
+        : area != null
+            ? _austrianAreas[area]
+            : _austrianTowns[placeName];
 
 /// European countries by ISO code (outside the ten detailed ones too).
 const europeCodes = {
@@ -289,8 +322,8 @@ enum Country {
   /// capaciteitstarief; Liechtenstein's LKW from 1 January 2027): then
   /// the plan reminds people not to stack runs. In Belgium it applies in
   /// Flanders only: Belgium without a region has no rule ('BE').
-  bool hasPeakChargeIn(Region? region, {DateTime? now}) =>
-      peakChargeRuleFor(this, region: region, now: now) != null;
+  bool hasPeakChargeIn(Region? region, {String? adm, DateTime? now}) =>
+      peakChargeRuleFor(this, region: region, adm: adm, now: now) != null;
 
   /// The most a plug-in (balcony) solar set may deliver here, in watts
   /// (app/regels/plug_in.json): Switzerland and Liechtenstein 600 W, the
