@@ -106,7 +106,7 @@ void samePanelsNewPlace(Settings s) {
   // E14: a feed-in limit belongs to the old address's connection. The
   // suggested one for a new German system belongs to the panels, which
   // move along: it stays with the answer it came from.
-  if (s.de60LimitW == null || s.exportLimitW != s.de60LimitW) {
+  if (s.deCapLimitW == null || s.exportLimitW != s.deCapLimitW) {
     s.exportLimitW = null;
   }
   // A-14 (cluster gamma): so does the fuse or agreed power, and the
@@ -197,6 +197,7 @@ void startRoofOver(Settings s) {
   s.exportLimitW = null;
   // "Since 25 February 2025?" was about the old roof's system.
   s.deNewSystem = null;
+  s.deFrom2027 = false;
   // So was the old scheme, the kWh fed in last year and who installed it.
   s
     ..legacyNetting = false
@@ -570,7 +571,7 @@ class PlaceGroup extends SettingsGroup {
     final names = [
       if (s.powerLimitKw != null) S.eigenGrens,
       if (s.outages.isNotEmpty) S.stroomuitvalTitel,
-      if (s.exportLimitW != null && s.exportLimitW != s.de60LimitW)
+      if (s.exportLimitW != null && s.exportLimitW != s.deCapLimitW)
         S.terugleverGrens,
     ];
     final roofOnly = [
@@ -740,6 +741,7 @@ class _CountryUndo {
   // E14: the feed-in limit, emptied with the roof.
   final int? exportLimitW;
   final bool? deNewSystem;
+  final bool deFrom2027;
   // A-14 (cluster gamma): the own power limit, emptied with a move.
   final double? powerLimitKw;
   final List<OutageSlot> outages;
@@ -797,6 +799,7 @@ class _CountryUndo {
       this.inverterKw,
       this.exportLimitW,
       this.deNewSystem,
+      this.deFrom2027,
       this.yearly,
       this.countryAnswers,
       this.nettingSaid,
@@ -848,6 +851,7 @@ class _CountryUndo {
         s.inverterKw,
         s.exportLimitW,
         s.deNewSystem,
+        s.deFrom2027,
         g.yearlyCtrl.text,
         s.countryAnswers,
         s.nettingSaid,
@@ -920,7 +924,8 @@ class _CountryUndo {
       ..gridFeeId = gridFeeId
       ..yourSystem = yourSystem
       ..exportedKwhLastYear = exportedKwhLastYear
-      ..deNewSystem = deNewSystem;
+      ..deNewSystem = deNewSystem
+      ..deFrom2027 = deFrom2027;
     g.yearlyCtrl.text = yearly;
     s.countryAnswers = countryAnswers;
     s.nettingSaid = nettingSaid;

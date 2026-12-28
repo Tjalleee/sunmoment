@@ -55,6 +55,8 @@ void main() {
       kBackupSecretsForAll,
       kLegalChangeNotice,
       kJepxPrices,
+      // New Zealand's price forecast: on since 27 December 2026.
+      kNzPrices,
     ]) {
       expect(on, isTrue);
     }
@@ -68,10 +70,12 @@ void main() {
       kPriceCardWithPanels,
       // Dutch prices: built ahead, off until a written licence.
       kNlPrices,
-      // New Zealand and Ontario: built 22 December 2026, off until
-      // the owner turns them on (internal notes, item 14b).
-      kNzPrices,
+      // Ontario: built 22 December 2026, off until IESO answers about
+      // the zonal price (internal notes, item 14b).
       kIesoPrices,
+      // Poland: built 27 December 2026, off until PSE confirms that its
+      // rule for reuse covers the API.
+      kPlPrices,
       // Our own estimate of the Dutch price: off until the owner decides.
       kPriceEstimate,
     ]) {

@@ -96,7 +96,11 @@ void main() {
     expect(kEnerginetPrices, isFalse);
     energinetPricesEnabled = kEnerginetPrices;
     for (final z in PriceZone.values) {
-      if (z.europeanDay) {
+      // Poland (kPlPrices) is off; its zloty are no formula currency.
+      if (z == PriceZone.pl) {
+        expect(kPlPrices, isFalse);
+        expect(allInCurrencies, isNot(contains(z.currency)));
+      } else if (z.europeanDay) {
         expect(z.energinetBased || z == PriceZone.nl, isTrue, reason: z.name);
       } else {
         expect(allInCurrencies, isNot(contains(z.currency)), reason: z.name);

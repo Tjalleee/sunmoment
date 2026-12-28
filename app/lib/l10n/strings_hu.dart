@@ -1305,6 +1305,18 @@ class StringsHu extends Strings {
   String de60Voorstel(String watt) =>
       "Javaslat: a teljesítmény 60%-a, $watt. Az okosmérő nélküli új rendszerek gyakran nem táplálhatnak be többet. Módosítsd, ha nálad másképp van.";
   @override
+  String get deVanaf2027Vraag =>
+      "A rendszer 2027. január 1-jén vagy később indult";
+  @override
+  String get deVanaf2027Uitleg =>
+      "Ilyenkor gyakran legfeljebb a teljesítmény 50%-a táplálható be 60% helyett.";
+  @override
+  String de50Voorstel(String watt) =>
+      "Javaslat: a teljesítmény 50%-a, $watt. A 2027-től induló rendszerek gyakran nem táplálhatnak be többet, amíg nincs vezérlődobozos okosmérő. Módosítsd, ha nálad másképp van.";
+  @override
+  String de50VoorstelGroot(String watt) =>
+      "Javaslat: a teljesítmény 50%-a, $watt. A 2027-től induló, legalább 20\u00A0kWp-s rendszerek gyakran okosmérővel sem táplálhatnak be többet. Módosítsd, ha nálad másképp van.";
+  @override
   String get netUrenTitel =>
       "Olcsó hálózati órák (§ 14a, 3. modul)";
   @override
@@ -2595,6 +2607,51 @@ class StringsHu extends Strings {
   @override
   String get eigenPrijsOntkoppelVraag =>
       "Az app törli a Tibber bejelentkezési adataidat és az áraidat erről a telefonról. Utána újra a saját árad nélkül tervez.";
+  @override
+  String thuisPrijsNiet(String bron) =>
+      "Az árak forrása: $bron";
+  @override
+  String thuisPrijsBron(String bron) =>
+      "Forrás: $bron (nálad otthon)";
+  @override
+  String thuisPrijsSchakelaar(String bron) =>
+      "Tervezés az $bron áraival";
+  @override
+  String get thuisPrijsVoor =>
+      "Az app ekkor ezekkel az árakkal tervez, nem az órás árakkal, amelyeket maga tölt le.";
+  @override
+  String thuisPrijsUitleg(String bron) =>
+      "Az app a saját wifidben olvassa ki az áramáraidat, közvetlenül innen: $bron. Ezen a telefonon maradnak. Az app úgy veszi át az árat, ahogy az $bron megadja. Nincs benne adó és felár? Akkor az appban látható összegekben sincs.";
+  @override
+  String thuisPrijsLezen(String bron) =>
+      "Az app lekéri az árakat innen: $bron.";
+  @override
+  String thuisPrijsGeen(String bron) =>
+      "Az $bron nem ad árakat. Először ott állítsd be az áramáradat.";
+  @override
+  String thuisPrijsVast(String bron) =>
+      "Az $bron szerint az ár egész nap ugyanannyi. Az ár szempontjából így mindegy, mikor kapcsolsz be valamit.";
+  @override
+  String thuisPrijsWachtwoord(String bron) =>
+      "Az $bron jelszót kér. Az app így nem tudja kiolvasni az árakat.";
+  @override
+  String thuisPrijsBereik(String bron) =>
+      "Az $bron most nem érhető el. Az app csak otthon, a saját wifidben tudja kiolvasni az árakat.";
+  @override
+  String thuisPrijsOnleesbaar(String bron) =>
+      "Az app nem tudja értelmezni a választ innen: $bron.";
+  @override
+  String thuisPrijsMuntNiet(String bron, String munt) =>
+      "Az $bron árainak pénzneme $munt. Ezzel a pénznemmel az app nem tud tervezni.";
+  @override
+  String thuisPrijsMuntAnders(String bron, String munt, String hier) =>
+      "Az $bron árainak pénzneme $munt, de az app itt ebben számol: $hier. Nézd meg, jó-e ott a pénznem.";
+  @override
+  String get thuisPrijsDagNiet =>
+      "Ennek a napnak az árai még nincsenek ezen a telefonon.";
+  @override
+  String get thuisPrijsOpen =>
+      "Nyisd meg az appot otthon, a saját wifidben. Akkor letölti őket.";
   @override
   String get onlineEigenPrijs =>
       "A saját áramárad, a Tibbernél";
@@ -5933,8 +5990,14 @@ class StringsHu extends Strings {
   String get schattingAchtervoegsel =>
       " (becslés)";
   @override
+  String get uurprijzenNzOpDeDag =>
+      "Új-Zélandon az óránkénti árak csak aznap érkeznek, általában a délelőtt folyamán.";
+  @override
   String get prijsBronNz =>
       "Óránkénti árak Új-Zélandon: az Electricity Authority előrejelzése, CC BY 4.0. Az app naponta rangsorolja őket.";
+  @override
+  String prijsBronPse(String dag) =>
+      "Óránkénti árak Lengyelországban: RCE, PSE S.A. (raporty.pse.pl), letöltve: $dag. Az app feldolgozta az adatokat, és naponta rangsorolja őket.";
   @override
   String get prijsOntarioRpp =>
       "Az ontariói háztartások többsége fix, napszakos tarifát fizet. Csak akkor válaszd ezt, ha az áramárad óránként a piaccal együtt változik.";
@@ -7653,7 +7716,13 @@ class StringsHu extends Strings {
       "Legfeljebb 60% a hálózatba";
   @override
   String get regelFeitExportgrens =>
-      "Amíg nincs okosmérő, a betáplálási díjas napelemek hálózatba táplálását a teljesítményük 60%-ára korlátozhatják. Ami fölötte van, elvész: napos délben használd el magad, például az autóra, a bojlerre vagy a házi akkumulátorra.";
+      "Amíg nincs okosmérő, a 2027 előtt indult, betáplálási díjas napelemek hálózatba táplálását a teljesítményük 60%-ára korlátozhatják. Ami fölötte van, elvész: napos délben használd el magad, például az autóra, a bojlerre vagy a házi akkumulátorra.";
+  @override
+  String get regelFeitExportHelftTitel =>
+      "Napelemek 2027-től: legfeljebb 50% betáplálás";
+  @override
+  String get regelFeitExportHelft =>
+      "A 2027-ben vagy később induló napelemek hálózatba táplálását a teljesítményük 50%-ára korlátozhatják, amíg nincs vezérlődobozos okosmérő. 20\u00A0kWp-től a korlát utána is megmaradhat. 2\u00A0kWp-ig ez a korlát nem érvényes. A többit napos délben használd el magad.";
   @override
   String get regelFeitNettariefTijdTitel =>
       "Napszaktól függő hálózati díj";
@@ -7794,6 +7863,9 @@ class StringsHu extends Strings {
   @override
   String regelFeitMeldNa(String naam) =>
       "Jelentsd be az új napelemet: $naam. Ha az indulás utáni négy héten belül megteszed, időben vagy.";
+  @override
+  String get regelNetbeheerderDno =>
+      "a regionális hálózatüzemeltetőnél (DNO)";
   @override
   String get regelFeitMeldVoorTitel =>
       "Előbb bejelentés, aztán bekapcsolás";

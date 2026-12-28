@@ -41,7 +41,7 @@ final class StringsDe extends Strings {
       "Der Start hat sich verschoben: Deine Benachrichtigung um $tijd Uhr entfällt.";
   @override
   String get pHerinneringMislukt =>
-      "Die Erinnerung konnte nicht gestellt werden. Versuch es bitte noch einmal.";
+      "Die Erinnerung konnte nicht eingerichtet werden. Versuch es bitte noch einmal.";
   @override
   String get pHeroAllesGeregeld =>
       "Für heute ist alles erledigt.";
@@ -900,7 +900,7 @@ final class StringsDe extends Strings {
       "Hast du einen Warmwasserspeicher mit Zeitschaltuhr oder eine Wärmepumpe mit Warmwasserspeicher?";
   @override
   String get boilerGeen =>
-      "Nein, oder weiß ich nicht";
+      "Nein oder weiß ich nicht";
   @override
   String get boilerElektrisch =>
       "Elektroboiler";
@@ -1233,7 +1233,7 @@ final class StringsDe extends Strings {
   @override
   String gesaldeerdTelt(int jaar, {required bool kosten}) => kosten
       ? "Bis einschließlich $jaar hast du noch saldiert. Was du damals gemacht hast, zählt nur für die Einspeisekosten."
-      : "Bis einschließlich $jaar hast du noch saldiert. Was du damals gemacht hast, zählt nicht in Geld.";
+      : "Bis einschließlich $jaar hast du noch saldiert. Was du damals gemacht hast, wird nicht als Geldersparnis angerechnet.";
   @override
   String get koopPuntAuto => "Auto laden in den günstigen Stunden";
   @override
@@ -1247,10 +1247,10 @@ final class StringsDe extends Strings {
   // u4price (update 4, a50 #19 #28)
   @override
   String prijsNegatiefKaal(String van, String tot, {required bool isToday}) =>
-      "Der Börsenpreis ist ${isToday ? "heute" : "morgen"} von $van bis $tot unter null. Trotzdem ist ein anderer Zeitpunkt günstiger, weil die Netzkosten dann höher sind.";
+      "Der Börsenpreis ist ${isToday ? "heute" : "morgen"} von $van bis $tot unter null. Trotzdem ist ein anderer Zeitpunkt günstiger, weil die Netzkosten in diesen Stunden höher sind.";
   @override
   String prijsNegatiefNuKaal(String tot) =>
-      "Der Börsenpreis ist jetzt unter null, bis $tot. Trotzdem ist ein anderer Zeitpunkt günstiger, weil die Netzkosten dann höher sind.";
+      "Der Börsenpreis ist jetzt unter null, bis $tot. Trotzdem ist ein anderer Zeitpunkt günstiger, weil die Netzkosten in diesen Stunden höher sind.";
   @override
   String deNegatief(String uren, {required bool isToday}) =>
       "In Deutschland ist der Börsenpreis ${isToday ? "heute" : "morgen"} $uren unter null.";
@@ -1297,6 +1297,18 @@ final class StringsDe extends Strings {
   @override
   String de60Voorstel(String watt) =>
       "Vorschlag: 60\u00A0% der Leistung, $watt. Neue Anlagen ohne Smart Meter dürfen oft nicht mehr einspeisen. Ändere es, wenn es bei dir anders ist.";
+  @override
+  String get deVanaf2027Vraag =>
+      "Anlage am 1. Januar 2027 oder später in Betrieb genommen";
+  @override
+  String get deVanaf2027Uitleg =>
+      "Dann darfst du oft höchstens 50\u00A0% der Leistung einspeisen statt 60\u00A0%.";
+  @override
+  String de50Voorstel(String watt) =>
+      "Vorschlag: 50\u00A0% der Leistung, $watt. Anlagen ab 2027 dürfen oft nicht mehr einspeisen, bis ein Smart Meter mit Steuerbox eingebaut ist. Ändere es, wenn es bei dir anders ist.";
+  @override
+  String de50VoorstelGroot(String watt) =>
+      "Vorschlag: 50\u00A0% der Leistung, $watt. Anlagen ab 2027 mit 20\u00A0kWp oder mehr dürfen oft nicht mehr einspeisen, auch mit Smart Meter. Ändere es, wenn es bei dir anders ist.";
   @override
   String get netUrenTitel =>
       "Günstige Netzstunden (§ 14a, Modul 3)";
@@ -2588,6 +2600,51 @@ final class StringsDe extends Strings {
   @override
   String get eigenPrijsOntkoppelVraag =>
       "Die App löscht deine Tibber-Anmeldung und deine Preise auf diesem Handy. Danach plant sie wieder ohne deinen eigenen Preis.";
+  @override
+  String thuisPrijsNiet(String bron) =>
+      "Mit den Preisen aus $bron";
+  @override
+  String thuisPrijsBron(String bron) =>
+      "Quelle: $bron (bei dir zu Hause)";
+  @override
+  String thuisPrijsSchakelaar(String bron) =>
+      "Mit den Preisen aus $bron planen";
+  @override
+  String get thuisPrijsVoor =>
+      "Die App plant dann mit diesen Preisen, nicht mit den Stundenpreisen, die sie selbst abruft.";
+  @override
+  String thuisPrijsUitleg(String bron) =>
+      "Die App liest deine Strompreise in deinem eigenen WLAN, direkt aus $bron. Sie bleiben auf diesem Handy. Die App übernimmt den Preis so, wie $bron ihn angibt. Sind Steuern und Aufschlag nicht enthalten? Dann fehlen sie auch in den Beträgen in der App.";
+  @override
+  String thuisPrijsLezen(String bron) =>
+      "Die App fragt die Preise bei $bron ab.";
+  @override
+  String thuisPrijsGeen(String bron) =>
+      "$bron liefert keine Preise. Stelle dort zuerst deinen Strompreis ein.";
+  @override
+  String thuisPrijsVast(String bron) =>
+      "In $bron ist der Preis den ganzen Tag gleich. Für den Preis ist es dann egal, wann du etwas einschaltest.";
+  @override
+  String thuisPrijsWachtwoord(String bron) =>
+      "$bron verlangt ein Passwort. Die App kann die Preise dann nicht lesen.";
+  @override
+  String thuisPrijsBereik(String bron) =>
+      "$bron ist gerade nicht erreichbar. Die App kann die Preise nur zu Hause lesen, in deinem eigenen WLAN.";
+  @override
+  String thuisPrijsOnleesbaar(String bron) =>
+      "Die App kann die Antwort von $bron nicht lesen.";
+  @override
+  String thuisPrijsMuntNiet(String bron, String munt) =>
+      "$bron gibt die Preise in $munt an. Mit dieser Währung kann die App nicht planen.";
+  @override
+  String thuisPrijsMuntAnders(String bron, String munt, String hier) =>
+      "$bron gibt die Preise in $munt an, aber die App rechnet hier in $hier. Prüfe, ob die Währung in $bron stimmt.";
+  @override
+  String get thuisPrijsDagNiet =>
+      "Die Preise für diesen Tag sind noch nicht auf diesem Handy.";
+  @override
+  String get thuisPrijsOpen =>
+      "Öffne die App zu Hause, in deinem eigenen WLAN. Dann ruft sie die Preise ab.";
   @override
   String get onlineEigenPrijs =>
       "Dein eigener Strompreis, bei Tibber";
@@ -5933,8 +5990,14 @@ final class StringsDe extends Strings {
   String get schattingAchtervoegsel =>
       " (Schätzung)";
   @override
+  String get uurprijzenNzOpDeDag =>
+      "Die Stundenpreise in Neuseeland kommen erst am Tag selbst, meist im Laufe des Vormittags.";
+  @override
   String get prijsBronNz =>
       "Stundenpreise in Neuseeland: Prognose der Electricity Authority, CC BY 4.0. Die App ordnet sie pro Tag.";
+  @override
+  String prijsBronPse(String dag) =>
+      "Stundenpreise in Polen: RCE von PSE S.A. (raporty.pse.pl), abgerufen am $dag. Die App hat die Daten bearbeitet und ordnet sie pro Tag.";
   @override
   String get prijsOntarioRpp =>
       "Die meisten Haushalte in Ontario zahlen einen festen Zeitzonentarif. Wähle das nur, wenn sich dein Strompreis jede Stunde mit dem Markt bewegt.";
@@ -7649,7 +7712,13 @@ final class StringsDe extends Strings {
       "Höchstens 60\u00A0% einspeisen";
   @override
   String get regelFeitExportgrens =>
-      "Bis ein intelligentes Messsystem eingebaut ist, dürfen Solaranlagen mit Einspeisevergütung unter Umständen nur 60\u00A0% ihrer Leistung einspeisen. Was darüber liegt, geht verloren: Nutze es an sonnigen Mittagen selbst, zum Beispiel für das Auto, den Warmwasserspeicher oder den Heimspeicher.";
+      "Bis ein intelligentes Messsystem eingebaut ist, dürfen Solaranlagen aus der Zeit vor 2027 mit Einspeisevergütung unter Umständen nur 60\u00A0% ihrer Leistung einspeisen. Was darüber liegt, geht verloren: Nutze es an sonnigen Mittagen selbst, zum Beispiel für das Auto, den Warmwasserspeicher oder den Heimspeicher.";
+  @override
+  String get regelFeitExportHelftTitel =>
+      "Anlagen ab 2027: höchstens 50\u00A0% einspeisen";
+  @override
+  String get regelFeitExportHelft =>
+      "Solaranlagen, die 2027 oder später in Betrieb gehen, dürfen unter Umständen nur 50\u00A0% ihrer Leistung einspeisen, bis ein intelligentes Messsystem mit Steuerbox eingebaut ist. Ab 20\u00A0kWp kann die Grenze auch danach bleiben. Bis 2\u00A0kWp gilt diese Grenze nicht. Nutze den Rest an sonnigen Mittagen selbst.";
   @override
   String get regelFeitNettariefTijdTitel =>
       "Netzentgelt je nach Uhrzeit";
@@ -7790,6 +7859,9 @@ final class StringsDe extends Strings {
   @override
   String regelFeitMeldNa(String naam) =>
       "Melde eine neue Solaranlage an: $naam. Machst du das innerhalb von vier Wochen nach dem Start, bist du rechtzeitig dran.";
+  @override
+  String get regelNetbeheerderDno =>
+      "bei deinem regionalen Netzbetreiber (DNO)";
   @override
   String get regelFeitMeldVoorTitel =>
       "Erst anmelden, dann einschalten";

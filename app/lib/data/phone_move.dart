@@ -401,6 +401,7 @@ const Set<String> phoneMoveHouseNotCarried = {
   'forecast_cache_v1',
   'price_files_v1',
   'tibber_prices_v1',
+  'home_prices_v1',
   'world_pack_v1',
   'world_pack_v3',
   // Tester kHouses / L12 (30 Nov 2026): house keys since then, left out of
@@ -948,6 +949,7 @@ const Map<String, String> phoneMoveLeftOut = {
   'world_pack_v3': '(c) cache, fetched again',
   'price_files_v1': '(c) cache, fetched again',
   'tibber_prices_v1': '(c) cache of the own Tibber prices, fetched again',
+  'home_prices_v1': '(c) cache of the prices of evcc or an AMS reader at home, read again',
   'dk_grid_file_v1': '(c) cache, fetched again',
   'typical_year_v1': '(c) cache, worked out again',
   'rule_revocations_v1': '(c) signed list, fetched again',

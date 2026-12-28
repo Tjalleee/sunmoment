@@ -1289,6 +1289,18 @@ class StringsIt extends Strings {
   String de60Voorstel(String watt) =>
       "Proposta: il 60% della potenza, $watt. Gli impianti nuovi senza contatore intelligente spesso non possono immettere di più. Modificalo se per te è diverso.";
   @override
+  String get deVanaf2027Vraag =>
+      "Impianto entrato in funzione il 1º gennaio 2027 o dopo";
+  @override
+  String get deVanaf2027Uitleg =>
+      "Allora spesso puoi immettere al massimo il 50% della potenza, invece del 60%.";
+  @override
+  String de50Voorstel(String watt) =>
+      "Proposta: il 50% della potenza, $watt. Gli impianti in funzione dal 2027 spesso non possono immettere di più finché non c’è un contatore intelligente con unità di controllo. Modificalo se per te è diverso.";
+  @override
+  String de50VoorstelGroot(String watt) =>
+      "Proposta: il 50% della potenza, $watt. Gli impianti da 20\u00A0kWp in su in funzione dal 2027 spesso non possono immettere di più, nemmeno con un contatore intelligente. Modificalo se per te è diverso.";
+  @override
   String get netUrenTitel =>
       "Ore di rete economiche (§ 14a, modulo 3)";
   @override
@@ -2579,6 +2591,51 @@ class StringsIt extends Strings {
   @override
   String get eigenPrijsOntkoppelVraag =>
       "L’app cancella il tuo accesso a Tibber e i tuoi prezzi su questo telefono. Poi pianifica di nuovo senza il tuo prezzo.";
+  @override
+  String thuisPrijsNiet(String bron) =>
+      "Con i prezzi di $bron";
+  @override
+  String thuisPrijsBron(String bron) =>
+      "Fonte: $bron (a casa tua)";
+  @override
+  String thuisPrijsSchakelaar(String bron) =>
+      "Pianifica con i prezzi di $bron";
+  @override
+  String get thuisPrijsVoor =>
+      "L’app pianifica allora con questi prezzi, non con i prezzi orari che scarica da sola.";
+  @override
+  String thuisPrijsUitleg(String bron) =>
+      "L’app legge i tuoi prezzi dell’elettricità sul tuo wifi, direttamente da $bron. Restano su questo telefono. L’app prende il prezzo così come lo dà $bron. Tasse e ricarico non sono inclusi? Allora mancano anche negli importi dell’app.";
+  @override
+  String thuisPrijsLezen(String bron) =>
+      "L’app sta chiedendo i prezzi a $bron.";
+  @override
+  String thuisPrijsGeen(String bron) =>
+      "$bron non dà prezzi. Imposta prima lì il tuo prezzo dell’elettricità.";
+  @override
+  String thuisPrijsVast(String bron) =>
+      "In $bron il prezzo è uguale tutto il giorno. Per il prezzo non importa quindi quando accendi qualcosa.";
+  @override
+  String thuisPrijsWachtwoord(String bron) =>
+      "$bron chiede una password. Così l’app non può leggere i prezzi.";
+  @override
+  String thuisPrijsBereik(String bron) =>
+      "$bron non è raggiungibile in questo momento. L’app può leggere i prezzi solo a casa, sul tuo wifi.";
+  @override
+  String thuisPrijsOnleesbaar(String bron) =>
+      "L’app non riesce a leggere la risposta di $bron.";
+  @override
+  String thuisPrijsMuntNiet(String bron, String munt) =>
+      "$bron dà i prezzi in $munt. L’app non può pianificare con questa valuta.";
+  @override
+  String thuisPrijsMuntAnders(String bron, String munt, String hier) =>
+      "$bron dà i prezzi in $munt, ma qui l’app calcola in $hier. Controlla che la valuta in $bron sia giusta.";
+  @override
+  String get thuisPrijsDagNiet =>
+      "I prezzi di questo giorno non sono ancora su questo telefono.";
+  @override
+  String get thuisPrijsOpen =>
+      "Apri l’app a casa, sul tuo wifi. Allora li scarica.";
   @override
   String get onlineEigenPrijs =>
       "Il tuo prezzo dell’elettricità, da Tibber";
@@ -5917,8 +5974,14 @@ class StringsIt extends Strings {
   String get schattingAchtervoegsel =>
       " (stima)";
   @override
+  String get uurprijzenNzOpDeDag =>
+      "In Nuova Zelanda i prezzi orari arrivano solo il giorno stesso, di solito nel corso della mattina.";
+  @override
   String get prijsBronNz =>
       "Prezzi orari in Nuova Zelanda: previsione dell’Electricity Authority, CC BY 4.0. L’app li ordina per giorno.";
+  @override
+  String prijsBronPse(String dag) =>
+      "Prezzi orari in Polonia: RCE di PSE S.A. (raporty.pse.pl), scaricati il $dag. L’app ha elaborato i dati e li ordina per giorno.";
   @override
   String get prijsOntarioRpp =>
       "La maggior parte delle famiglie in Ontario paga una tariffa fissa per fasce orarie. Scegli questa opzione solo se il tuo prezzo dell’elettricità segue il mercato ora per ora.";
@@ -7641,7 +7704,13 @@ class StringsIt extends Strings {
       "Al massimo il 60% immesso";
   @override
   String get regelFeitExportgrens =>
-      "Finché non c’è un contatore intelligente, i pannelli con tariffa di immissione possono essere limitati a immettere il 60% della loro potenza. Il resto va perso: nelle ore centrali dei giorni di sole usalo tu, per esempio per l’auto, lo scaldabagno o la batteria.";
+      "Finché non c’è un contatore intelligente, i pannelli entrati in funzione prima del 2027 con tariffa di immissione possono essere limitati a immettere il 60% della loro potenza. Il resto va perso: nelle ore centrali dei giorni di sole usalo tu, per esempio per l’auto, lo scaldabagno o la batteria.";
+  @override
+  String get regelFeitExportHelftTitel =>
+      "Pannelli dal 2027: immettere al massimo il 50%";
+  @override
+  String get regelFeitExportHelft =>
+      "I pannelli che entrano in funzione nel 2027 o dopo possono essere limitati a immettere il 50% della loro potenza finché non c’è un contatore intelligente con unità di controllo. Da 20\u00A0kWp in su il limite può restare anche dopo. Fino a 2\u00A0kWp non vale. Nelle ore centrali dei giorni di sole usa tu il resto.";
   @override
   String get regelFeitNettariefTijdTitel =>
       "Tariffa di rete secondo l’ora";
@@ -7782,6 +7851,9 @@ class StringsIt extends Strings {
   @override
   String regelFeitMeldNa(String naam) =>
       "Registra i nuovi pannelli solari: $naam. Se lo fai entro quattro settimane dall’avvio, sei in tempo.";
+  @override
+  String get regelNetbeheerderDno =>
+      "presso il tuo gestore di rete regionale (DNO)";
   @override
   String get regelFeitMeldVoorTitel =>
       "Prima registrare, poi accendere";

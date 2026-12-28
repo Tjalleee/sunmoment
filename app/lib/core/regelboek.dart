@@ -415,6 +415,11 @@ enum FactKind {
   /// at most 60% of their power (Germany, EEG § 9 Abs. 2).
   exportCap,
 
+  /// The same limit for panels from 2027: 50%, up to 20 kWp until a smart
+  /// meter with a control box is in, from 20 kWp also after that (Germany,
+  /// EEG 2027 § 9 Abs. 2 and 2b).
+  exportCapHalf,
+
   /// A grid fee that changes with the time of day for a controllable
   /// heat pump, wallbox or battery with a smart meter (Germany, § 14a
   /// EnWG, Modul 3, since April 2025).

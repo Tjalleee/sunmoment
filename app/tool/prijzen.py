@@ -51,13 +51,16 @@ Australia (since 6-12-2026): the same run also writes the NEM regions
 NSW1, QLD1, VIC1, SA1 and TAS1 from AEMO NEMWEB (prijzen_nem.py), in AUD
 per MWh per half hour, credited "Bron: AEMO" in the app.
 
-New Zealand, Japan and Ontario (built 22-12-2026, OFF): only with
+New Zealand, Japan and Ontario (built 22-12-2026): only with
 --markt nz, jepx and/or ieso the same run also writes the files of
 prijzen_nz.py (EMI, NZNI and NZSI), prijzen_jepx.py (JEPX, JP1..JP9; also
 needs JEPX_MIRROR_OK=1) and prijzen_ieso.py (IESO, ON). Without --markt
 nothing changes. Adding it to the workflow is a product decision
 (internal notes); the app switches are kNzPrices, kJepxPrices and
 kIesoPrices.
+
+Poland (built 27-12-2026, OFF): --markt pl writes the file of prijzen_pl.py
+(PSE, zone PL), only with PSE_REUSE_OK=1; the app switch is kPlPrices.
 
 The stop list (since 23-12-2026, prijzen_stop.py): zones named in the
 environment variable PRIJZEN_STOP (the repository variable of the same
@@ -544,11 +547,13 @@ def missing_tomorrow(written: list[str], now: dt.datetime,
 # --markt name -> (module, name in the warnings).
 MARKETS = {"nz": ("prijzen_nz", "Nieuw-Zeeland (EMI)"),
            "jepx": ("prijzen_jepx", "Japan (JEPX)"),
-           "ieso": ("prijzen_ieso", "Ontario (IESO)")}
+           "ieso": ("prijzen_ieso", "Ontario (IESO)"),
+           "pl": ("prijzen_pl", "Polen (PSE)")}
 # --markt name -> its zones (for the stop list, prijzen_stop.py).
 MARKET_ZONES = {"nz": ("NZNI", "NZSI"),
                 "jepx": tuple(f"JP{i}" for i in range(1, 10)),
-                "ieso": ("ON",)}
+                "ieso": ("ON",),
+                "pl": ("PL",)}
 NEM_ZONES = ("NSW1", "QLD1", "VIC1", "SA1", "TAS1")
 
 
@@ -640,7 +645,7 @@ def main(argv: list[str] | None = None) -> int:
     ap.add_argument("--no-nem", action="store_true",
                     help="skip Australia's NEM regions (AEMO NEMWEB, prijzen_nem.py)")
     ap.add_argument("--markt", nargs="*", default=[], choices=sorted(MARKETS),
-                    help="also these markets (off unless named): nz (EMI), jepx (JEPX), ieso (IESO)")
+                    help="also these markets (off unless named): nz (EMI), jepx (JEPX), ieso (IESO), pl (PSE)")
     args = ap.parse_args(argv)
 
     # The stop list (repository variable PRIJZEN_STOP, prijzen_stop.py):

@@ -477,6 +477,19 @@ class RoofGroup extends SettingsGroup {
                         save();
                       },
                     ),
+                    // A system from 2027 has a lower limit (50 %).
+                    if (s.asksDeFrom2027)
+                      SunSwitchTile(
+                        key: const ValueKey('de_vanaf_2027'),
+                        contentPadding: EdgeInsets.zero,
+                        title: Text(S.deVanaf2027Vraag),
+                        subtitle: Text(S.deVanaf2027Uitleg),
+                        value: s.deFrom2027,
+                        onChanged: (v) {
+                          setState(() => s.answerDeFrom2027(v));
+                          save();
+                        },
+                      ),
                     const SizedBox(height: 12),
                   ],
                   // A-12 (cluster gamma, kExportLimitPlan): the feed-in
@@ -487,13 +500,18 @@ class RoofGroup extends SettingsGroup {
                     // Persona audit F2: built anew when the German
                     // answer fills the limit in.
                     KeyedSubtree(
-                      key: ValueKey('teruglevergrens|${s.deNewSystem}'),
+                      key: ValueKey(
+                          'teruglevergrens|${s.deNewSystem}|${s.deFrom2027}'),
                       child: DetailNumberField(
                       key: const ValueKey('detail_teruglevergrens_plan'),
                       label: S.terugleverGrens,
-                      helper: s.de60LimitW == null
-                          ? S.terugleverGrensUitlegPlan
-                          : S.de60Voorstel(S.watt(s.de60LimitW!)),
+                      helper: switch (s.deCapLimitW) {
+                        null => S.terugleverGrensUitlegPlan,
+                        final w when !s.deFrom2027 => S.de60Voorstel(S.watt(w)),
+                        final w when s.deCapStays =>
+                          S.de50VoorstelGroot(S.watt(w)),
+                        final w => S.de50Voorstel(S.watt(w)),
+                      },
                       suffix: 'W',
                       whole: true,
                       value: s.exportLimitW?.toDouble(),

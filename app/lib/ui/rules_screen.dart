@@ -239,6 +239,7 @@ String _kindText(RuleEntry e) => switch (e.kind) {
           FactKind.surplusCapped => S.regelFeitOverschotTitel,
           FactKind.negativePriceNoPayment => S.regelFeitNegatiefTitel,
           FactKind.exportCap => S.regelFeitExportgrensTitel,
+          FactKind.exportCapHalf => S.regelFeitExportHelftTitel,
           FactKind.timeVariableGridFee => S.regelFeitNettariefTijdTitel,
           FactKind.exportCreditLocked => S.regelFeitExportVastTitel,
           FactKind.complaintHelp => S.regelFeitHulpTitel,
@@ -326,6 +327,7 @@ List<String> ruleLines(RuleEntry e) {
           FactKind.surplusCapped => S.regelFeitOverschot,
           FactKind.negativePriceNoPayment => S.regelFeitNegatief,
           FactKind.exportCap => S.regelFeitExportgrens,
+          FactKind.exportCapHalf => S.regelFeitExportHelft,
           FactKind.timeVariableGridFee => S.regelFeitNettariefTijd,
           FactKind.exportCreditLocked => S.regelFeitExportVast,
           FactKind.complaintHelp => S.regelFeitHulp(r.name!),
@@ -348,7 +350,9 @@ List<String> ruleLines(RuleEntry e) {
           FactKind.sellUpToHalf => S.regelFeitHelft,
           FactKind.taxCreditLeft => S.regelFeitKortingOver,
           FactKind.oldSchemeDate => S.regelFeitOudeDatum,
-          FactKind.registerAfter => S.regelFeitMeldNa(r.name!),
+          // Great Britain's rule names no company, only the abbreviation.
+          FactKind.registerAfter => S.regelFeitMeldNa(
+              r.name == 'DNO' ? S.regelNetbeheerderDno : r.name!),
           FactKind.registerBefore => S.regelFeitMeldVoor(r.name!),
           FactKind.noVatHome => S.regelFeitNulBtw,
           FactKind.smallSolarTaxFree => S.regelFeitKleinBelastingvrij,

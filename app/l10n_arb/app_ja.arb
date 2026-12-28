@@ -993,6 +993,10 @@
   "deNieuwVraag": "2025年2月25日以降に運転開始した設備",
   "deNieuwUitleg": "その場合、市場価格がマイナスの時間帯は送電した電気の対価を受け取れないことがあります。",
   "de60Voorstel": "提案：出力の60%、{watt}。スマートメーターのない新しい設備は、多くの場合これ以上送電できません。異なる場合は変更してください。",
+  "deVanaf2027Vraag": "2027年1月1日以降に運転開始した設備",
+  "deVanaf2027Uitleg": "この場合、送電できるのは多くの場合、出力の60%ではなく50%までです。",
+  "de50Voorstel": "提案：出力の50%、{watt}。2027年以降に運転開始した設備は、制御装置付きのスマートメーターが付くまで、多くの場合これ以上送電できません。異なる場合は変更してください。",
+  "de50VoorstelGroot": "提案：出力の50%、{watt}。2027年以降に運転開始した20 kWp以上の設備は、スマートメーターがあっても、多くの場合これ以上送電できません。異なる場合は変更してください。",
   "netUrenTitel": "託送料金が安い時間帯（§ 14a、モジュール3）",
   "netUrenUitleg": "ヒートポンプ、EV充電器、家庭用蓄電池向けに、送配電会社の時間帯別の託送料金がありますか？一覧から送配電会社を選んでください。一覧にない場合は、その会社の料金表にある安い時間帯を入力してください。",
   "netUrenOpRekening": "電気の請求書で「Netzbetreiber」の欄を見てください。電力の契約先とは別の会社のことがあります。",
@@ -1742,6 +1746,76 @@
   "eigenPrijsPlakken": "貼り付け",
   "eigenPrijsOntkoppelTitel": "接続を解除しますか？",
   "eigenPrijsOntkoppelVraag": "アプリはこのスマートフォンからTibberのログイン情報と料金を削除します。その後は、あなたの料金を使わずに計画します。",
+  "thuisPrijsNiet": "",
+  "@thuisPrijsNiet": {
+    "x-dart-only": true,
+    "x-dart-reason": "$bronの料金を使う is not a simple parameter",
+    "x-dart": "String thuisPrijsNiet(String bron) =>\n      \"$bronの料金を使う\";"
+  },
+  "thuisPrijsBron": "出典：{bron}（ご自宅）",
+  "thuisPrijsSchakelaar": "",
+  "@thuisPrijsSchakelaar": {
+    "x-dart-only": true,
+    "x-dart-reason": "$bronの料金で計画する is not a simple parameter",
+    "x-dart": "String thuisPrijsSchakelaar(String bron) =>\n      \"$bronの料金で計画する\";"
+  },
+  "thuisPrijsVoor": "その場合、アプリは自分で取得する1時間ごとの料金ではなく、この料金で計画します。",
+  "thuisPrijsUitleg": "",
+  "@thuisPrijsUitleg": {
+    "x-dart-only": true,
+    "x-dart-reason": "$bronから直接電気料金を読み取ります is not a simple parameter",
+    "x-dart": "String thuisPrijsUitleg(String bron) =>\n      \"アプリは自宅のWi-Fiで、$bronから直接電気料金を読み取ります。料金はこのスマートフォンに残ります。アプリは$bronが示す料金をそのまま使います。税金や上乗せ分が含まれていない場合は、アプリの金額にも含まれません。\";"
+  },
+  "thuisPrijsLezen": "",
+  "@thuisPrijsLezen": {
+    "x-dart-only": true,
+    "x-dart-reason": "$bronに料金を問い合わせています is not a simple parameter",
+    "x-dart": "String thuisPrijsLezen(String bron) =>\n      \"アプリが$bronに料金を問い合わせています。\";"
+  },
+  "thuisPrijsGeen": "",
+  "@thuisPrijsGeen": {
+    "x-dart-only": true,
+    "x-dart-reason": "$bronに料金がありません is not a simple parameter",
+    "x-dart": "String thuisPrijsGeen(String bron) =>\n      \"$bronに料金がありません。まずそちらで電気料金を設定してください。\";"
+  },
+  "thuisPrijsVast": "",
+  "@thuisPrijsVast": {
+    "x-dart-only": true,
+    "x-dart-reason": "$bronの料金は一日中同じです is not a simple parameter",
+    "x-dart": "String thuisPrijsVast(String bron) =>\n      \"$bronの料金は一日中同じです。料金の面では、いつ機器を使っても変わりません。\";"
+  },
+  "thuisPrijsWachtwoord": "",
+  "@thuisPrijsWachtwoord": {
+    "x-dart-only": true,
+    "x-dart-reason": "$bronがパスワードを求めています is not a simple parameter",
+    "x-dart": "String thuisPrijsWachtwoord(String bron) =>\n      \"$bronがパスワードを求めています。そのためアプリは料金を読み取れません。\";"
+  },
+  "thuisPrijsBereik": "",
+  "@thuisPrijsBereik": {
+    "x-dart-only": true,
+    "x-dart-reason": "$bronに接続できません is not a simple parameter",
+    "x-dart": "String thuisPrijsBereik(String bron) =>\n      \"今は$bronに接続できません。アプリが料金を読み取れるのは、自宅のWi-Fiだけです。\";"
+  },
+  "thuisPrijsOnleesbaar": "",
+  "@thuisPrijsOnleesbaar": {
+    "x-dart-only": true,
+    "x-dart-reason": "$bronの応答を読み取れません is not a simple parameter",
+    "x-dart": "String thuisPrijsOnleesbaar(String bron) =>\n      \"アプリは$bronの応答を読み取れません。\";"
+  },
+  "thuisPrijsMuntNiet": "",
+  "@thuisPrijsMuntNiet": {
+    "x-dart-only": true,
+    "x-dart-reason": "$bronの料金の通貨は is not a simple parameter",
+    "x-dart": "String thuisPrijsMuntNiet(String bron, String munt) =>\n      \"$bronの料金の通貨は$muntです。この通貨ではアプリは計画できません。\";"
+  },
+  "thuisPrijsMuntAnders": "",
+  "@thuisPrijsMuntAnders": {
+    "x-dart-only": true,
+    "x-dart-reason": "$bronの料金の通貨は is not a simple parameter",
+    "x-dart": "String thuisPrijsMuntAnders(String bron, String munt, String hier) =>\n      \"$bronの料金の通貨は$muntですが、アプリはここでは$hierで計算します。$bronの通貨が正しいか確認してください。\";"
+  },
+  "thuisPrijsDagNiet": "この日の料金は、まだこのスマートフォンにありません。",
+  "thuisPrijsOpen": "自宅のWi-Fiでアプリを開いてください。そのときに料金を取得します。",
   "onlineEigenPrijs": "自分の電気料金（Tibber）",
   "onlineStuurtEigenAccount": "送信：自分のTibberログイン。受信：自分の料金。",
   "onlineViaInternet": "インターネット経由で自分のキーを使ってつないだ機器は、この一覧に出ます。",
@@ -4266,7 +4340,14 @@
     "x-dart": "String schattingTop3Vooruit(int n) =>\n      \"数日先について、どの時間が最も安くなるかを言い当てるのは難しいです。1日のうち最も安い3時間のうち、推定が当たったのは平均で10回中$n回だけで、単純に前の週を見るのとほぼ同じでした。推定がおもに示すのは、その日が安いか高いかです。\";"
   },
   "schattingAchtervoegsel": "（推定）",
+  "uurprijzenNzOpDeDag": "ニュージーランドの1時間ごとの料金は当日にならないと届きません。ふつうは午前中に届きます。",
   "prijsBronNz": "ニュージーランドの時間別価格：Electricity Authorityの予測、CC BY 4.0。アプリが1日ごとに並べ替えています。",
+  "prijsBronPse": "",
+  "@prijsBronPse": {
+    "x-dart-only": true,
+    "x-dart-reason": "$dag取得 is not a simple parameter",
+    "x-dart": "String prijsBronPse(String dag) =>\n      \"ポーランドの時間別価格：PSE S.A.（raporty.pse.pl）のRCE、$dag取得。アプリがデータを加工し、1日ごとに並べ替えています。\";"
+  },
   "prijsBronIeso": "オンタリオ州の時間別価格：IESO。© Independent Electricity System Operator。利用規約はwww.ieso.caを参照。アプリが1日ごとに並べ替えています。",
   "prijsOntarioRpp": "オンタリオ州のほとんどの家庭は、時間帯別の固定料金を払っています。電気料金が1時間ごとに市場に合わせて変わる場合だけ、これを選んでください。",
   "prijsVerwachtGoedkoop": "",
@@ -5025,7 +5106,9 @@
   "regelFeitNegatiefTitel": "価格がマイナスのときは売電収入なし",
   "regelFeitNegatief": "新しい太陽光パネルでは、市場価格がマイナスの間、売電の支払いを受けられない場合があります。その時間帯は自家発電の電気を使いましょう。たとえば洗濯機に。",
   "regelFeitExportgrensTitel": "売電は出力の60%まで",
-  "regelFeitExportgrens": "スマートメーターが付くまで、固定価格買取のある太陽光パネルは、売電が出力の60%までに制限されることがあります。それを超える分は失われます。晴れた日の昼は、車、電気温水器、蓄電池などで自分で使いましょう。",
+  "regelFeitExportgrens": "スマートメーターが付くまで、2027年より前に運転開始した、固定価格買取のある太陽光パネルは、売電が出力の60%までに制限されることがあります。それを超える分は失われます。晴れた日の昼は、車、電気温水器、蓄電池などで自分で使いましょう。",
+  "regelFeitExportHelftTitel": "2027年以降のパネル：送電は50%まで",
+  "regelFeitExportHelft": "2027年以降に運転を始める太陽光パネルは、制御装置付きのスマートメーターが付くまで、売電が出力の50%までに制限されることがあります。20 kWp以上では、その後も制限が続くことがあります。2 kWpまではこの制限はありません。晴れた日の昼は、残りを自分で使いましょう。",
   "regelFeitNettariefTijdTitel": "時間帯で変わる託送料金",
   "regelFeitNettariefTijd": "送配電会社が制御できるヒートポンプ、充電器、家庭用蓄電池（§ 14a）とスマートメーターがあれば、時間帯で変わる託送料金を選べます。時間帯は送配電会社が毎年決めます。",
   "regelFeitExportVastTitel": "9年間、売電の単価が少し高い",
@@ -5082,6 +5165,7 @@
   "regelFeitOudeDatum": "売った電気を使用量から差し引く以前の制度をまだ使っていますか？ここに表示された日に、すべての人で終わります。その後は自宅で使うほうがお得です。",
   "regelFeitMeldNaTitel": "新しい太陽光パネルは登録を",
   "regelFeitMeldNa": "新しい太陽光パネルを登録してください：{naam}。運転開始から4週間以内なら間に合います。",
+  "regelNetbeheerderDno": "地域の送配電会社（DNO）",
   "regelFeitMeldVoorTitel": "先に届け出、それから運転",
   "regelFeitMeldVoor": "太陽光パネルは、発電を始める前に届け出てください：{naam}。設置業者が行うことも多いので、確認しましょう。",
   "regelFeitNulBtwTitel": "自宅の太陽光パネルは付加価値税なし",

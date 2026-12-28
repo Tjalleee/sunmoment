@@ -36,7 +36,9 @@ import '../../data/brightsky.dart';
 import '../../data/day_skips.dart';
 import '../../data/plan_anchor_store.dart';
 import '../../data/day_prices.dart';
-import '../../data/tibber_prices.dart' show tibberActive;
+import '../../data/home_prices.dart'
+    show homePricesRefresh, homePricesStamp, kHomePricesWait;
+import '../../data/own_price.dart' show homePriceActive, ownPriceActive;
 import '../../data/dk_grid_store.dart';
 import '../../data/earn_back.dart' show noteHourlyGap, noteTrialResult;
 import '../../data/forecast_cache.dart';
@@ -940,12 +942,12 @@ class TodayController extends ChangeNotifier {
     // goes back follows the zone's exchange price of the hour, from the
     // zone's own file (exportHourlyHere is off without a zone).
     final zone = priceZoneFor(s);
-    final exchange = s.exportHourlyHere && tibberActive(s) && zone != null
+    final exchange = s.exportHourlyHere && ownPriceActive(s) && zone != null
         ? await _exchangeHours(zone, today)
         : null;
     s.hourlyGap = s.exportHourlyHere &&
             formula != null &&
-            (!tibberActive(s) || exchange != null)
+            (!ownPriceActive(s) || exchange != null)
         ? hourlyGapOf(prices.first, formula,
             exchangeHours: exchange,
             fromUtc: plan0.windowStartUtc,
@@ -1181,7 +1183,25 @@ class TodayController extends ChangeNotifier {
     final on =
         s.dynamicContract && s.offGrid == null && offersDynamicPrices(s);
     return '${isoDay(today)}|${on ? hourlySourceCode(s) : '-'}|'
-        '${placeNow().hour >= tomorrowPricesFromHour(s)}';
+        '${placeNow().hour >= tomorrowPricesFromHour(s)}'
+        // UURPRIJS THUIS: prices a box at home brought meanwhile.
+        '${homePriceActive(s) ? '|$homePricesStamp' : ''}';
+  }
+
+  /// UURPRIJS THUIS: asks the box at home when it is time
+  /// ([homePricesRefresh]), before the kept prices are read. With today's
+  /// prices kept already the screen hardly waits: away from home there is
+  /// no answer. What comes later makes a new plan by itself.
+  Future<void> _homePrices(DateTime today) async {
+    if (!homePriceActive(s)) return;
+    final stamp = homePricesStamp;
+    final asking = homePricesRefresh(s);
+    if (await fetchHourlyDayPrices(s, isoDay(today)) == null) return asking;
+    await asking.timeout(kHomePricesWait, onTimeout: () {
+      unawaited(asking.then((_) {
+        if (homePricesStamp != stamp) recompute(keepTab: true);
+      }));
+    });
   }
 
   /// The price files of today and tomorrow for "Ik heb een dynamisch
@@ -1192,9 +1212,10 @@ class TodayController extends ChangeNotifier {
     if (!s.dynamicContract || s.offGrid != null || !offersDynamicPrices(s)) {
       return const [];
     }
-    // EIGEN-PRIJS: the user's own Tibber price when linked, else the
+    // EIGEN-PRIJS: the user's own price when linked, else the
     // zone's files (fetchHourlyDayPrices).
     final source = hourlySourceCode(s)!;
+    await _homePrices(today);
     final tomorrow = DateTime(today.year, today.month, today.day + 1);
     final files = await Future.wait([
       fetchHourlyDayPrices(s, isoDay(today)),

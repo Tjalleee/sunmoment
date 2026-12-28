@@ -1808,9 +1808,9 @@
     "description": "[prijsNegatief] without \"cheapest of the day, run it then\": another moment the plan looks at costs less (Denmark's grid tariff).",
     "x-dart-only": true,
     "x-dart-reason": "parameter isToday (bool)",
-    "x-dart": "String prijsNegatiefKaal(String van, String tot, {required bool isToday}) =>\n      \"${isToday ? \"Vandaag\" : \"Morgen\"} tussen $van en $tot is de beursprijs onder nul. Toch is een ander moment goedkoper, want de netkosten zijn dan hoger.\";"
+    "x-dart": "String prijsNegatiefKaal(String van, String tot, {required bool isToday}) =>\n      \"${isToday ? \"Vandaag\" : \"Morgen\"} tussen $van en $tot is de beursprijs onder nul. Toch is een ander moment goedkoper, want in die uren zijn de netkosten hoger.\";"
   },
-  "prijsNegatiefNuKaal": "De beursprijs is nu onder nul, tot {tot}. Toch is een ander moment goedkoper, want de netkosten zijn dan hoger.",
+  "prijsNegatiefNuKaal": "De beursprijs is nu onder nul, tot {tot}. Toch is een ander moment goedkoper, want in die uren zijn de netkosten hoger.",
   "@prijsNegatiefNuKaal": {
     "description": "[prijsNegatiefNu] the same way.",
     "placeholders": {
@@ -1884,6 +1884,32 @@
   "de60Voorstel": "Voorstel: 60% van het vermogen, {watt}. Nieuwe installaties zonder slimme meter mogen vaak niet meer terugleveren. Pas het aan als het bij jou anders is.",
   "@de60Voorstel": {
     "description": "Persona audit F2: the helper under the feed-in limit in Germany for a system since 25 February 2025 (EEG § 9 Abs. 2, \"often\": the transitional rules were not checked).",
+    "placeholders": {
+      "watt": {
+        "type": "String"
+      }
+    }
+  },
+  "deVanaf2027Vraag": "Installatie in gebruik genomen op 1 januari 2027 of later",
+  "@deVanaf2027Vraag": {
+    "description": "Germany, shown from 1 January 2027 under [deNieuwVraag] once that is yes: the system started in 2027 or later ([Settings.deFrom2027])."
+  },
+  "deVanaf2027Uitleg": "Dan mag je vaak hooguit 50% van het vermogen terugleveren, in plaats van 60%.",
+  "@deVanaf2027Uitleg": {
+    "description": "Under [deVanaf2027Vraag]: what the yes changes (EEG 2027 § 9)."
+  },
+  "de50Voorstel": "Voorstel: 50% van het vermogen, {watt}. Installaties vanaf 2027 mogen vaak niet meer terugleveren tot er een slimme meter met stuurkastje is. Pas het aan als het bij jou anders is.",
+  "@de50Voorstel": {
+    "description": "The helper under the feed-in limit for such a system under 20 kWp.",
+    "placeholders": {
+      "watt": {
+        "type": "String"
+      }
+    }
+  },
+  "de50VoorstelGroot": "Voorstel: 50% van het vermogen, {watt}. Installaties vanaf 2027 met 20 kWp of meer mogen vaak niet meer terugleveren, ook met een slimme meter. Pas het aan als het bij jou anders is.",
+  "@de50VoorstelGroot": {
+    "description": "The same from 20 kWp: the limit stays with a smart meter too.",
     "placeholders": {
       "watt": {
         "type": "String"
@@ -3463,6 +3489,135 @@
   "eigenPrijsOntkoppelVraag": "De app wist je Tibber-inlog en je prijzen op deze telefoon. Daarna plant de app weer zonder je eigen prijs.",
   "@eigenPrijsOntkoppelVraag": {
     "description": "The unlink confirm's text."
+  },
+  "thuisPrijsNiet": "Met de prijzen uit {bron}",
+  "@thuisPrijsNiet": {
+    "description": "The way to the switch while it is off; [bron] 'evcc' or 'AMS reader'.",
+    "placeholders": {
+      "bron": {
+        "type": "String"
+      }
+    }
+  },
+  "thuisPrijsBron": "Bron: {bron} (bij je thuis)",
+  "@thuisPrijsBron": {
+    "description": "Whose hours the plan uses.",
+    "placeholders": {
+      "bron": {
+        "type": "String"
+      }
+    }
+  },
+  "thuisPrijsSchakelaar": "Plan met de prijzen uit {bron}",
+  "@thuisPrijsSchakelaar": {
+    "description": "The switch, off until the user turns it on.",
+    "placeholders": {
+      "bron": {
+        "type": "String"
+      }
+    }
+  },
+  "thuisPrijsVoor": "De app plant dan met deze prijzen, niet met de uurprijzen die hij zelf ophaalt.",
+  "@thuisPrijsVoor": {
+    "description": "Under the switch where the app has hourly prices of its own."
+  },
+  "thuisPrijsUitleg": "De app leest je stroomprijzen op je eigen wifi, rechtstreeks uit {bron}. Ze blijven op deze telefoon. De app neemt de prijs over zoals {bron} hem geeft. Zitten belasting en opslag er niet in? Dan zijn de bedragen in de app ook zonder.",
+  "@thuisPrijsUitleg": {
+    "description": "Above the switch: where the prices come from and what is in them.",
+    "placeholders": {
+      "bron": {
+        "type": "String"
+      }
+    }
+  },
+  "thuisPrijsLezen": "De app vraagt de prijzen op bij {bron}.",
+  "@thuisPrijsLezen": {
+    "description": "While the box is asked.",
+    "placeholders": {
+      "bron": {
+        "type": "String"
+      }
+    }
+  },
+  "thuisPrijsGeen": "{bron} geeft geen prijzen. Stel daar eerst je stroomprijs in.",
+  "@thuisPrijsGeen": {
+    "description": "The box answers without prices.",
+    "placeholders": {
+      "bron": {
+        "type": "String"
+      }
+    }
+  },
+  "thuisPrijsVast": "In {bron} is de prijs de hele dag gelijk. Voor de prijs maakt het dan niet uit wanneer je iets aanzet.",
+  "@thuisPrijsVast": {
+    "description": "One price all day.",
+    "placeholders": {
+      "bron": {
+        "type": "String"
+      }
+    }
+  },
+  "thuisPrijsWachtwoord": "{bron} vraagt om een wachtwoord. De app kan de prijzen dan niet lezen.",
+  "@thuisPrijsWachtwoord": {
+    "description": "An AMS reader with a login.",
+    "placeholders": {
+      "bron": {
+        "type": "String"
+      }
+    }
+  },
+  "thuisPrijsBereik": "{bron} is nu niet bereikbaar. De app kan de prijzen alleen thuis lezen, op je eigen wifi.",
+  "@thuisPrijsBereik": {
+    "description": "No answer from the box.",
+    "placeholders": {
+      "bron": {
+        "type": "String"
+      }
+    }
+  },
+  "thuisPrijsOnleesbaar": "De app kan het antwoord van {bron} niet lezen.",
+  "@thuisPrijsOnleesbaar": {
+    "description": "An answer the app does not know.",
+    "placeholders": {
+      "bron": {
+        "type": "String"
+      }
+    }
+  },
+  "thuisPrijsMuntNiet": "{bron} geeft de prijzen in {munt}. Met die munt kan de app niet plannen.",
+  "@thuisPrijsMuntNiet": {
+    "description": "[munt] (ISO code) is not a currency the planner takes.",
+    "placeholders": {
+      "bron": {
+        "type": "String"
+      },
+      "munt": {
+        "type": "String"
+      }
+    }
+  },
+  "thuisPrijsMuntAnders": "{bron} geeft de prijzen in {munt}, maar de app rekent hier in {hier}. Kijk of de munt in {bron} klopt.",
+  "@thuisPrijsMuntAnders": {
+    "description": "[munt] at the box, [hier] in the app.",
+    "placeholders": {
+      "bron": {
+        "type": "String"
+      },
+      "munt": {
+        "type": "String"
+      },
+      "hier": {
+        "type": "String"
+      }
+    }
+  },
+  "thuisPrijsDagNiet": "De prijzen van deze dag staan nog niet op deze telefoon.",
+  "@thuisPrijsDagNiet": {
+    "description": "Today without prices on this phone."
+  },
+  "thuisPrijsOpen": "Open de app thuis, op je eigen wifi. Dan haalt hij ze op.",
+  "@thuisPrijsOpen": {
+    "description": "How to get the missing prices."
   },
   "onlineEigenPrijs": "Je eigen stroomprijs, bij Tibber",
   "onlineStuurtEigenAccount": "Gestuurd: je eigen Tibber-inlog. Terug: je eigen prijzen.",
@@ -8530,9 +8685,22 @@
   "@schattingAchtervoegsel": {
     "description": "Legal review 23-12-2026 (C10): appended to a cheapest moment on the home-screen widget when it lies on our own estimate: \" (schatting)\", with its leading space (none where the language writes brackets without one)."
   },
+  "uurprijzenNzOpDeDag": "De uurprijzen in Nieuw-Zeeland komen pas op de dag zelf, meestal in de loop van de ochtend.",
+  "@uurprijzenNzOpDeDag": {
+    "description": "New Zealand ([kNzPrices]): the hourly prices of a day only come on that day, in the morning (a forecast put online once a day). Instead of [uurprijzenNogNiet] and, in the morning, [uurprijzenVandaagNiet]."
+  },
   "prijsBronNz": "Uurprijzen in Nieuw-Zeeland: verwachting van de Electricity Authority, CC BY 4.0. De app rangschikt ze per dag.",
   "@prijsBronNz": {
     "description": "The source line for New Zealand's prices ([kNzPrices]; legal review 23-12-2026, section 1.9): the Electricity Authority's forecast, CC BY 4.0, ranked per day by the app (modified). As [prijsBronAemo]."
+  },
+  "prijsBronPse": "Uurprijzen in Polen: RCE van PSE S.A. (raporty.pse.pl), opgehaald op {dag}. De app heeft de gegevens bewerkt en rangschikt ze per dag.",
+  "@prijsBronPse": {
+    "description": "The source line for Poland's prices ([kPlPrices]): RCE, the market price of electricity that the grid operator PSE publishes. PSE's rule for reuse asks for the source, the date it was fetched ([dag] as [datumMetJaar]) and that the data was processed. As [prijsBronNz].",
+    "placeholders": {
+      "dag": {
+        "type": "String"
+      }
+    }
   },
   "prijsBronIeso": "Uurprijzen in Ontario: IESO. © Independent Electricity System Operator; zie de voorwaarden op www.ieso.ca. De app rangschikt ze per dag.",
   "@prijsBronIeso": {
@@ -9834,7 +10002,12 @@
   "@regelFeitExportgrensTitel": {
     "description": "facts.json export_cap (EEG § 9 Abs. 2, Germany): title and sentence."
   },
-  "regelFeitExportgrens": "Tot er een slimme meter is, mogen zonnepanelen met een terugleververgoeding soms hooguit 60% van hun vermogen terugleveren. Wat erboven komt, gaat verloren: gebruik het op zonnige middagen zelf, bijvoorbeeld voor de auto, de boiler of de thuisbatterij.",
+  "regelFeitExportgrens": "Tot er een slimme meter is, mogen zonnepanelen van vóór 2027 met een terugleververgoeding soms hooguit 60% van hun vermogen terugleveren. Wat erboven komt, gaat verloren: gebruik het op zonnige middagen zelf, bijvoorbeeld voor de auto, de boiler of de thuisbatterij.",
+  "regelFeitExportHelftTitel": "Panelen vanaf 2027: hooguit 50% terugleveren",
+  "@regelFeitExportHelftTitel": {
+    "description": "facts.json export_cap_half (EEG 2027 § 9 Abs. 2 and 2b, Germany): title and sentence."
+  },
+  "regelFeitExportHelft": "Zonnepanelen die in 2027 of later starten, mogen soms hooguit 50% van hun vermogen terugleveren tot er een slimme meter met stuurkastje is. Vanaf 20 kWp kan de grens ook daarna blijven. Tot 2 kWp geldt deze grens niet. Gebruik de rest op zonnige middagen zelf.",
   "regelFeitNettariefTijdTitel": "Nettarief per tijdstip",
   "@regelFeitNettariefTijdTitel": {
     "description": "facts.json time_variable_grid_fee (§ 14a EnWG, Modul 3, Germany)."
@@ -9970,6 +10143,10 @@
         "type": "String"
       }
     }
+  },
+  "regelNetbeheerderDno": "bij je regionale netbeheerder (de DNO)",
+  "@regelNetbeheerderDno": {
+    "description": "The name in [regelFeitMeldNa] for Great Britain, where the rule only says \"DNO\": the regional network operator."
   },
   "regelFeitMeldVoorTitel": "Eerst aanmelden, dan aanzetten",
   "@regelFeitMeldVoorTitel": {

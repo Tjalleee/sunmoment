@@ -1289,6 +1289,18 @@ final class StringsDa extends Strings {
   String de60Voorstel(String watt) =>
       "Forslag: 60\u00A0% af effekten, $watt. Nye anlæg uden smartmåler må ofte ikke sende mere ud. Ret det, hvis det er anderledes hos dig.";
   @override
+  String get deVanaf2027Vraag =>
+      "Anlæg taget i brug den 1. januar 2027 eller senere";
+  @override
+  String get deVanaf2027Uitleg =>
+      "Så må du ofte højst sende 50\u00A0% af effekten ud på nettet i stedet for 60\u00A0%.";
+  @override
+  String de50Voorstel(String watt) =>
+      "Forslag: 50\u00A0% af effekten, $watt. Anlæg fra 2027 må ofte ikke sende mere ud, før der er sat en smartmåler med styreboks op. Ret det, hvis det er anderledes hos dig.";
+  @override
+  String de50VoorstelGroot(String watt) =>
+      "Forslag: 50\u00A0% af effekten, $watt. Anlæg fra 2027 på 20\u00A0kWp eller mere må ofte ikke sende mere ud, heller ikke med smartmåler. Ret det, hvis det er anderledes hos dig.";
+  @override
   String get netUrenTitel =>
       "Billige nettimer (§ 14a, modul 3)";
   @override
@@ -2579,6 +2591,51 @@ final class StringsDa extends Strings {
   @override
   String get eigenPrijsOntkoppelVraag =>
       "Appen sletter dit Tibber-login og dine priser på denne telefon. Derefter planlægger den igen uden din egen pris.";
+  @override
+  String thuisPrijsNiet(String bron) =>
+      "Med priserne fra $bron";
+  @override
+  String thuisPrijsBron(String bron) =>
+      "Kilde: $bron (hjemme hos dig)";
+  @override
+  String thuisPrijsSchakelaar(String bron) =>
+      "Planlæg med priserne fra $bron";
+  @override
+  String get thuisPrijsVoor =>
+      "Appen planlægger så med disse priser, ikke med de timepriser, den selv henter.";
+  @override
+  String thuisPrijsUitleg(String bron) =>
+      "Appen læser dine elpriser på dit eget wifi, direkte fra $bron. De bliver på denne telefon. Appen bruger prisen, som $bron giver den. Er afgifter og tillæg ikke med? Så er beløbene i appen også uden.";
+  @override
+  String thuisPrijsLezen(String bron) =>
+      "Appen beder $bron om priserne.";
+  @override
+  String thuisPrijsGeen(String bron) =>
+      "$bron giver ingen priser. Indstil først din elpris der.";
+  @override
+  String thuisPrijsVast(String bron) =>
+      "I $bron er prisen den samme hele dagen. For prisen er det så lige meget, hvornår du tænder for noget.";
+  @override
+  String thuisPrijsWachtwoord(String bron) =>
+      "$bron beder om en adgangskode. Så kan appen ikke læse priserne.";
+  @override
+  String thuisPrijsBereik(String bron) =>
+      "$bron kan ikke nås lige nu. Appen kan kun læse priserne hjemme, på dit eget wifi.";
+  @override
+  String thuisPrijsOnleesbaar(String bron) =>
+      "Appen kan ikke læse svaret fra $bron.";
+  @override
+  String thuisPrijsMuntNiet(String bron, String munt) =>
+      "$bron giver priserne i $munt. Appen kan ikke planlægge med den valuta.";
+  @override
+  String thuisPrijsMuntAnders(String bron, String munt, String hier) =>
+      "$bron giver priserne i $munt, men appen regner her i $hier. Se efter, om valutaen i $bron er rigtig.";
+  @override
+  String get thuisPrijsDagNiet =>
+      "Priserne for denne dag er ikke på denne telefon endnu.";
+  @override
+  String get thuisPrijsOpen =>
+      "Åbn appen hjemme, på dit eget wifi. Så henter den dem.";
   @override
   String get onlineEigenPrijs =>
       "Din egen elpris, hos Tibber";
@@ -5918,8 +5975,14 @@ final class StringsDa extends Strings {
   String get schattingAchtervoegsel =>
       " (skøn)";
   @override
+  String get uurprijzenNzOpDeDag =>
+      "Timepriserne i New Zealand kommer først på selve dagen, som regel i løbet af formiddagen.";
+  @override
   String get prijsBronNz =>
       "Timepriser i New Zealand: prognose fra Electricity Authority, CC BY 4.0. Appen rangerer dem pr. dag.";
+  @override
+  String prijsBronPse(String dag) =>
+      "Timepriser i Polen: RCE fra PSE S.A. (raporty.pse.pl), hentet $dag. Appen har bearbejdet dataene og rangerer dem pr. dag.";
   @override
   String get prijsOntarioRpp =>
       "De fleste husstande i Ontario betaler en fast tidstarif. Vælg kun dette, hvis din elpris følger markedet time for time.";
@@ -7632,7 +7695,13 @@ final class StringsDa extends Strings {
       "Højst 60\u00A0% ud på nettet";
   @override
   String get regelFeitExportgrens =>
-      "Indtil der er sat en smart måler op, kan solceller med afregning for overskudsstrøm være begrænset til at sende 60\u00A0% af deres effekt ud på nettet. Resten går tabt: brug den selv på solrige middage, for eksempel til bilen, varmtvandsbeholderen eller hjemmebatteriet.";
+      "Indtil der er sat en smart måler op, kan solceller fra før 2027 med afregning for overskudsstrøm være begrænset til at sende 60\u00A0% af deres effekt ud på nettet. Resten går tabt: brug den selv på solrige middage, for eksempel til bilen, varmtvandsbeholderen eller hjemmebatteriet.";
+  @override
+  String get regelFeitExportHelftTitel =>
+      "Solceller fra 2027: højst 50\u00A0% ud på nettet";
+  @override
+  String get regelFeitExportHelft =>
+      "Solceller, der tages i brug i 2027 eller senere, kan være begrænset til at sende 50\u00A0% af deres effekt ud på nettet, indtil der er sat en smart måler med styreboks op. Fra 20\u00A0kWp kan grænsen også blive ved bagefter. Op til 2\u00A0kWp gælder den ikke. Brug selv resten på solrige middage.";
   @override
   String get regelFeitNettariefTijdTitel =>
       "Nettarif efter tidspunkt";
@@ -7773,6 +7842,9 @@ final class StringsDa extends Strings {
   @override
   String regelFeitMeldNa(String naam) =>
       "Tilmeld nye solceller: $naam. Gør du det inden for fire uger efter start, overholder du fristen.";
+  @override
+  String get regelNetbeheerderDno =>
+      "hos dit regionale netselskab (DNO)";
   @override
   String get regelFeitMeldVoorTitel =>
       "Tilmeld først, tænd bagefter";

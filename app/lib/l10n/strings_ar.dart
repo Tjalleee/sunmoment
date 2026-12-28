@@ -1331,6 +1331,18 @@ class StringsAr extends Strings {
   String de60Voorstel(String watt) =>
       "اقتراح: 60% من القدرة، $watt. غالبًا لا يُسمح للأنظمة الجديدة بلا عداد ذكي بضخ أكثر من ذلك. غيّره إن كان الأمر مختلفًا لديك.";
   @override
+  String get deVanaf2027Vraag =>
+      "بدأ النظام العمل في 1 يناير 2027 أو بعده";
+  @override
+  String get deVanaf2027Uitleg =>
+      "عندها غالبًا لا يُسمح بضخ أكثر من 50% من القدرة بدلًا من 60%.";
+  @override
+  String de50Voorstel(String watt) =>
+      "اقتراح: 50% من القدرة، $watt. غالبًا لا يُسمح للأنظمة التي تبدأ العمل من 2027 بضخ أكثر من ذلك إلى أن يُركَّب عداد ذكي مع وحدة تحكم. غيّره إن كان الأمر مختلفًا لديك.";
+  @override
+  String de50VoorstelGroot(String watt) =>
+      "اقتراح: 50% من القدرة، $watt. غالبًا لا يُسمح للأنظمة بقدرة \u206620\u00A0kWp\u2069 أو أكثر التي تبدأ العمل من 2027 بضخ أكثر من ذلك، حتى مع عداد ذكي. غيّره إن كان الأمر مختلفًا لديك.";
+  @override
   String get netUrenTitel =>
       "ساعات الشبكة الرخيصة (§ 14a، الوحدة 3)";
   @override
@@ -2621,6 +2633,51 @@ class StringsAr extends Strings {
   @override
   String get eigenPrijsOntkoppelVraag =>
       "يحذف التطبيق بيانات تسجيل دخولك إلى Tibber وأسعارك من هذا الهاتف. بعد ذلك يخطط مجددًا دون سعرك الخاص.";
+  @override
+  String thuisPrijsNiet(String bron) =>
+      "بالأسعار من $bron";
+  @override
+  String thuisPrijsBron(String bron) =>
+      "المصدر: $bron (في بيتك)";
+  @override
+  String thuisPrijsSchakelaar(String bron) =>
+      "خطّط بالأسعار من $bron";
+  @override
+  String get thuisPrijsVoor =>
+      "يخطط التطبيق عندها بهذه الأسعار، لا بأسعار الساعات التي يجلبها بنفسه.";
+  @override
+  String thuisPrijsUitleg(String bron) =>
+      "يقرأ التطبيق أسعار الكهرباء لديك في شبكة الواي فاي الخاصة بك، مباشرةً من $bron. تبقى على هذا الهاتف. يأخذ التطبيق السعر كما يعطيه $bron. هل الضرائب والهامش غير مشمولة؟ إذن لا تشملها المبالغ في التطبيق أيضًا.";
+  @override
+  String thuisPrijsLezen(String bron) =>
+      "يطلب التطبيق الأسعار من $bron.";
+  @override
+  String thuisPrijsGeen(String bron) =>
+      "لا يعطي $bron أسعارًا. اضبط هناك أولًا سعر الكهرباء لديك.";
+  @override
+  String thuisPrijsVast(String bron) =>
+      "السعر في $bron هو نفسه طوال اليوم. لذا لا يهم من ناحية السعر متى تشغّل شيئًا.";
+  @override
+  String thuisPrijsWachtwoord(String bron) =>
+      "يطلب $bron كلمة مرور. لذلك لا يستطيع التطبيق قراءة الأسعار.";
+  @override
+  String thuisPrijsBereik(String bron) =>
+      "لا يمكن الوصول إلى $bron الآن. لا يستطيع التطبيق قراءة الأسعار إلا في البيت، على شبكة الواي فاي الخاصة بك.";
+  @override
+  String thuisPrijsOnleesbaar(String bron) =>
+      "لا يستطيع التطبيق قراءة الرد من $bron.";
+  @override
+  String thuisPrijsMuntNiet(String bron, String munt) =>
+      "يعطي $bron الأسعار بعملة $munt. لا يستطيع التطبيق التخطيط بهذه العملة.";
+  @override
+  String thuisPrijsMuntAnders(String bron, String munt, String hier) =>
+      "يعطي $bron الأسعار بعملة $munt، لكن التطبيق يحسب هنا بعملة $hier. تحقق من أن العملة في $bron صحيحة.";
+  @override
+  String get thuisPrijsDagNiet =>
+      "أسعار هذا اليوم ليست على هذا الهاتف بعد.";
+  @override
+  String get thuisPrijsOpen =>
+      "افتح التطبيق في البيت، على شبكة الواي فاي الخاصة بك. عندها يجلبها.";
   @override
   String get onlineEigenPrijs =>
       "سعر الكهرباء الخاص بك، لدى Tibber";
@@ -5960,8 +6017,14 @@ class StringsAr extends Strings {
   String get schattingAchtervoegsel =>
       " (تقدير)";
   @override
+  String get uurprijzenNzOpDeDag =>
+      "لا تصل أسعار الساعات في نيوزيلندا إلا في اليوم نفسه، وعادةً خلال فترة الصباح.";
+  @override
   String get prijsBronNz =>
       "الأسعار بالساعة في نيوزيلندا: توقعات Electricity Authority، CC BY 4.0. يرتبها التطبيق لكل يوم.";
+  @override
+  String prijsBronPse(String dag) =>
+      "الأسعار بالساعة في بولندا: RCE من PSE S.A. (raporty.pse.pl)، بتاريخ $dag. عالج التطبيق البيانات ويرتبها لكل يوم.";
   @override
   String get prijsOntarioRpp =>
       "تدفع معظم الأسر في أونتاريو تعرفة ثابتة حسب الفترة الزمنية. اختر هذا فقط إذا كان سعر الكهرباء لديك يتغير كل ساعة مع السوق.";
@@ -7663,7 +7726,13 @@ class StringsAr extends Strings {
       "60% كحد أقصى إلى الشبكة";
   @override
   String get regelFeitExportgrens =>
-      "إلى أن يُركَّب عداد ذكي، قد تُقيَّد الألواح التي لها تعرفة تغذية بأن تضخ 60% فقط من قدرتها في الشبكة. ما يزيد على ذلك يضيع: استخدمه بنفسك في الظهيرة المشمسة، مثلًا للسيارة أو سخان الماء أو البطارية المنزلية.";
+      "إلى أن يُركَّب عداد ذكي، قد تُقيَّد الألواح التي بدأت العمل قبل 2027 ولها تعرفة تغذية بأن تضخ 60% فقط من قدرتها في الشبكة. ما يزيد على ذلك يضيع: استخدمه بنفسك في الظهيرة المشمسة، مثلًا للسيارة أو سخان الماء أو البطارية المنزلية.";
+  @override
+  String get regelFeitExportHelftTitel =>
+      "الألواح من 2027: ضخ 50% على الأكثر";
+  @override
+  String get regelFeitExportHelft =>
+      "الألواح التي تبدأ العمل في 2027 أو بعده قد تُقيَّد بأن تضخ 50% فقط من قدرتها في الشبكة إلى أن يُركَّب عداد ذكي مع وحدة تحكم. من \u206620\u00A0kWp\u2069 قد يبقى الحد بعد ذلك أيضًا. حتى \u20662\u00A0kWp\u2069 لا ينطبق هذا الحد. استخدم الباقي بنفسك في الظهيرة المشمسة.";
   @override
   String get regelFeitNettariefTijdTitel =>
       "رسوم الشبكة حسب الوقت";
@@ -7804,6 +7873,9 @@ class StringsAr extends Strings {
   @override
   String regelFeitMeldNa(String naam) =>
       "سجّل الألواح الشمسية الجديدة: $naam. إذا فعلت ذلك خلال أربعة أسابيع من بدء التشغيل فأنت ضمن المهلة.";
+  @override
+  String get regelNetbeheerderDno =>
+      "لدى شركة الشبكة في منطقتك (DNO)";
   @override
   String get regelFeitMeldVoorTitel =>
       "التسجيل أولًا ثم التشغيل";

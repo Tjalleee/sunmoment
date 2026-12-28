@@ -17,6 +17,7 @@ import 'config.dart'
         knmiForecastNlEnabled,
         meteoSwissWeatherEnabled,
         nzPricesEnabled,
+        plPricesEnabled,
         priceEstimateEnabled,
         wideTextSpacingEnabled;
 import 'feedback/start_time.dart';
@@ -285,20 +286,18 @@ Future<void> main() async {
           'does not endorse SunMoment or the estimate.',
         )));
   }
-  // kNzPrices (off), section 1.9 line 3: CC BY 4.0 with the licence link
+  // kNzPrices, section 1.9 line 3: CC BY 4.0 with the licence link
   // and that the data is modified.
   if (nzPricesEnabled) {
     LicenseRegistry.addLicense(() => Stream.value(const LicenseEntryWithLineBreaks(
           ['Electricity prices New Zealand: Electricity Authority'],
-          'Wholesale price forecasts (PRSL) and final energy prices at '
-          'Otahuhu (OTA2201) and Benmore (BEN2201): Electricity Authority, '
-          'Electricity Market Information (EMI), https://www.emi.ea.govt.nz/. '
+          'Wholesale price forecasts (PRSL) at Otahuhu (OTA2201) and '
+          'Benmore (BEN2201): Electricity Authority, https://www.ea.govt.nz/'
+          'data-and-insights/datasets/wholesale/forecast-prices/prsl/. '
           'Licensed under Creative Commons Attribution 4.0 International '
           '(CC BY 4.0), https://creativecommons.org/licenses/by/4.0/. '
           'Modified: SunMoment keeps one file per island and day and ranks '
-          "the hours; SunMoment's own forecast for later days is made from "
-          'these prices. The Electricity Authority does not endorse '
-          'SunMoment.',
+          'the hours. The Electricity Authority does not endorse SunMoment.',
         )));
   }
   // kIesoPrices (off), section 1.9 line 4.
@@ -316,6 +315,19 @@ Future<void> main() async {
           'Copyright © 2004-2026 Independent Electricity System Operator, '
           'all rights reserved. This information is subject to the Terms of '
           "Use set out in the IESO's website (www.ieso.ca).",
+        )));
+  }
+  // kPlPrices (off): PSE's rule for reuse asks for the source, the date
+  // (in the app's own source line) and that the data was processed.
+  if (plPricesEnabled) {
+    LicenseRegistry.addLicense(() => Stream.value(const LicenseEntryWithLineBreaks(
+          ['Electricity prices Poland: PSE'],
+          'Market price of electricity (Rynkowa cena energii elektrycznej, '
+          'RCE): PSE S.A., https://raporty.pse.pl/. Reused under PSE\'s rule '
+          'for reuse of public information, '
+          'https://www.pse.pl/bip/ponowne-wykorzystanie-informacji-publicznej. '
+          'The information was processed: SunMoment keeps one file per day '
+          'and ranks the hours. PSE does not endorse SunMoment.',
         )));
   }
   // kJepxPrices, section 1.9 line 5: "Source: JEPX", no suggestion of a

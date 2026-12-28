@@ -243,13 +243,13 @@
       "where": "CA-QC",
       "scheme": "everyone_nets",
       "source": {
-        "name": "Hydro-Québec, Autoproduction (English: hydroquebec.com/self-generation)",
+        "name": "Hydro-Québec, Autoproduction",
         "url": "https://www.hydroquebec.com/residentiel/espace-clients/travaux/autoproduction/",
         "doc": "internal notes",
         "checked": "2026-12-25"
       },
       "review_by": "2027-11-01",
-      "note": "French page (official language of Québec), re-read 4 December 2026: \"crédits en échange de vos surplus de production\" (mesurage net)."
+      "note": "French page (official language of Québec), re-read 4 December 2026: \"crédits en échange de vos surplus de production\" (mesurage net). In English: hydroquebec.com/self-generation."
     },
     {
       "id": "everyone-nets-ca-ns",
@@ -280,6 +280,12 @@
     {
       "id": "everyone-nets-us-nv",
       "where": "US-NV",
+      "towns": [
+        "Reno",
+        "Sparks, NV",
+        "Carson City",
+        "Elko"
+      ],
       "scheme": "everyone_nets",
       "source": {
         "name": "Sierra Pacific Power Company d/b/a NV Energy, Schedule No. NMR-405, Net Metering Rider-405 (PUCN Sheet No. 81D(3)(ac), Advice No. 680-E, effective 1 October 2025)",
@@ -289,7 +295,7 @@
       },
       "review_by": "2027-02-01",
       "valid_until": "2025-09-30",
-      "note": "\"The PUCN approved a 15-minute netting interval for new Sierra Pacific Power (Northern Nevada) net metering customers\" whose applications are approved on or after 1 October 2025; existing customers and Nevada Power (south) keep monthly netting. So \"everyone nets\" stopped being true for new northern customers on that day; customers approved before keep monthly netting (see below), so the app shows no \"netting has stopped\" notice. The rule keeps a review_by because the open points below (demand charge, court case) still need a check. Not confirmed: the start of the daily demand charge in the south (see capacity-us-nv-s: a delay to 1 July 2027 is asked); the court case comes from a radio report, not from this page: KNPR, 20 July 2026 (knpr.org, \"NV Energy customers brace for impact of new daily demand charges\"): lawsuits were not admitted so far and the attorney general wants the state supreme court to hear it. Check at puc.nv.gov before it changes anything. Cluster kappa (29 November 2026): the northern tariff sheet says the rider is for customers with an approved application \"before October 1, 2025\" and \"This Rider will be closed to new customers as of October 1, 2025\"; NV Energy's notice for docket 25-03006: \"current NEM customers will not be impacted by the proposed tariff. NMR-2025 will only apply to customers who add solar after the tariff is approved.\" PUCN (Net Metering in Nevada): \"The credits will be automatically applied in the next billing period\". So who was in before keeps monthly netting: ends_for_new_only (no \"netting has stopped\" notice). Earlier source: WIEB (westernenergyboard.org), \"for new Sierra Pacific Power (Northern Nevada) net metering customers whose applications are approved on or after October 1, 2025\". The south (Nevada Power) keeps netting for everyone: everyone-nets-us-nv-s.",
+      "note": "Northern Nevada only (Sierra Pacific Power). The towns are the cities it names as its own (prospectus of 2006, SEC: \"including the cities of Reno, Sparks, Carson City and Elko\"); other towns are not listed, because no source read here names their company, so there the app says nothing. \"The PUCN approved a 15-minute netting interval for new Sierra Pacific Power (Northern Nevada) net metering customers\" whose applications are approved on or after 1 October 2025; existing customers and Nevada Power (south) keep monthly netting. So \"everyone nets\" stopped being true for new northern customers on that day; customers approved before keep monthly netting (see below), so the app shows no \"netting has stopped\" notice. The rule keeps a review_by because the open points below (demand charge, court case) still need a check. Not confirmed: the start of the daily demand charge in the south (see capacity-us-nv-s: a delay to 1 July 2027 is asked); the court case comes from a radio report, not from this page: KNPR, 20 July 2026 (knpr.org, \"NV Energy customers brace for impact of new daily demand charges\"): lawsuits were not admitted so far and the attorney general wants the state supreme court to hear it. Check at puc.nv.gov before it changes anything. Cluster kappa (29 November 2026): the northern tariff sheet says the rider is for customers with an approved application \"before October 1, 2025\" and \"This Rider will be closed to new customers as of October 1, 2025\"; NV Energy's notice for docket 25-03006: \"current NEM customers will not be impacted by the proposed tariff. NMR-2025 will only apply to customers who add solar after the tariff is approved.\" PUCN (Net Metering in Nevada): \"The credits will be automatically applied in the next billing period\". So who was in before keeps monthly netting: ends_for_new_only (no \"netting has stopped\" notice). Earlier source: WIEB (westernenergyboard.org), \"for new Sierra Pacific Power (Northern Nevada) net metering customers whose applications are approved on or after October 1, 2025\". The south (Nevada Power) keeps netting for everyone: everyone-nets-us-nv-s.",
       "ends_for_new_only": true
     },
     {
@@ -301,7 +307,6 @@
         "North Las Vegas, NV"
       ],
       "scheme": "everyone_nets",
-      "valid_from": "2025-10-01",
       "source": {
         "official": true,
         "name": "Public Utilities Commission of Nevada, Net Metering in Nevada",
@@ -310,7 +315,7 @@
         "checked": "2026-12-24"
       },
       "review_by": "2027-06-01",
-      "note": "Southern Nevada (Nevada Power): the towns of its service area in the app. Nevada Power Form 10-K (SEC): \"primarily in the Las Vegas, North Las Vegas, Henderson and adjoining areas\"; the adjoining unincorporated areas (Paradise, Spring Valley, Enterprise ...) are not named, so not listed. PUCN: \"The credits will be automatically applied in the next billing period in which a customer consumes more energy than produced\"; \"TIER 4 - 75% of the retail rate\"; \"The net metering rate will remain 75% of the retail rate unless modified by legislative action.\" WIEB (re-read 29 November 2026): \"the 15-minute netting interval was not adopted for Nevada Power\". A daily demand charge follows (capacity-us-nv-s), expected 1 July 2027. Rules check 6 December 2026: PUCN: \"The net metering rate will remain 75% of the retail rate unless modified by legislative action.\""
+      "note": "No start day: the state's rates hold since 2017 (PUCN: \"Effective June 15, 2017\") and the change of 1 October 2025 was for the north only. Southern Nevada (Nevada Power): the towns of its service area in the app. Nevada Power Form 10-K (SEC): \"primarily in the Las Vegas, North Las Vegas, Henderson and adjoining areas\"; the adjoining unincorporated areas (Paradise, Spring Valley, Enterprise ...) are not named, so not listed. PUCN: \"The credits will be automatically applied in the next billing period in which a customer consumes more energy than produced\"; \"TIER 4 - 75% of the retail rate\"; \"The net metering rate will remain 75% of the retail rate unless modified by legislative action.\" WIEB (re-read 29 November 2026): \"the 15-minute netting interval was not adopted for Nevada Power\". A daily demand charge follows (capacity-us-nv-s), expected 1 July 2027. Rules check 6 December 2026: PUCN: \"The net metering rate will remain 75% of the retail rate unless modified by legislative action.\""
     },
     {
       "id": "everyone-nets-us-nc",
@@ -479,7 +484,7 @@
       "scheme": "export_pays_more",
       "valid_from": "2024-05-14",
       "source": {
-        "name": "Kahramaa, BeSolar (net billing) en KM-PW-PL01 versie 1 (14-05-2024)",
+        "name": "Kahramaa, BeSolar (net billing) and KM-PW-PL01 version 1 (14 May 2024)",
         "url": "https://www.km.qa/RenewableEnergy/Pages/BeSolar.aspx",
         "doc": "internal notes",
         "checked": "2026-12-25"
@@ -802,7 +807,7 @@
       "scheme": "everyone_nets",
       "source": {
         "official": true,
-        "name": "EgyptERA, net metering (نظام صافي القياس) en circulaires 2026",
+        "name": "EgyptERA, net metering (نظام صافي القياس) and circulars 2026",
         "url": "https://egyptera.org/ar/PeriodicalBooks2026.aspx",
         "doc": "internal notes",
         "checked": "2026-11-29"
@@ -816,13 +821,13 @@
       "scheme": "everyone_nets",
       "source": {
         "official": true,
-        "name": "DOF, CRE Resolución RES/142/2017 (Disposiciones administrativas, generación distribuida), still in force by Transitorio Tercero of the Ley del Sector Eléctrico (DOF 18-03-2025)",
+        "name": "DOF, CRE Resolución RES/142/2017 (Disposiciones administrativas, generación distribuida)",
         "url": "https://dof.gob.mx/nota_detalle_popup.php?codigo=5474790",
         "doc": "internal notes",
         "checked": "2026-12-24"
       },
       "review_by": "2027-05-01",
-      "note": "Medición neta: a negative balance \"se considerará como un crédito a favor del Generador Exento, el cual se abonará automáticamente a la medición de energía facturada en cada periodo posterior de facturación, hasta un máximo de 12 meses\"; after that paid at the average local marginal price. The CNE must still issue new rules under the 2025 law (LSE art. 27); none found on 29 November 2026."
+      "note": "Medición neta: a negative balance \"se considerará como un crédito a favor del Generador Exento, el cual se abonará automáticamente a la medición de energía facturada en cada periodo posterior de facturación, hasta un máximo de 12 meses\"; after that paid at the average local marginal price. The CNE must still issue new rules under the 2025 law (LSE art. 27); none found on 29 November 2026. The resolution is still in force by Transitorio Tercero of the Ley del Sector Eléctrico (DOF 18-03-2025)."
     },
     {
       "id": "everyone-nets-pa",
@@ -885,13 +890,13 @@
       "where": "TR",
       "scheme": "everyone_nets",
       "source": {
-        "name": "Elektrik Piyasasında Lisanssız Elektrik Üretim Yönetmeliği, consolidated text with the amendments of RG 2/4/2026-33212 and 19/10/2026 (Alomaliye copy); EPDK Kurul Kararı 14531 (RG 5/5/2026-33244)",
+        "name": "Elektrik Piyasasında Lisanssız Elektrik Üretim Yönetmeliği; EPDK Kurul Kararı 14531 (RG 5/5/2026-33244)",
         "url": "https://www.alomaliye.com/wp-content/uploads/2019/05/elektrik-piy-lisanssiz-19-10-2026.pdf",
         "doc": "internal notes",
         "checked": "2026-12-04"
       },
       "review_by": "2027-06-01",
-      "note": "Art. 26(20): for plants tied to a household connection (call letter from 12 May 2019) \"mesken abonelikleriyle ilişkili olan üretim tesislerinin mahsuplaşma işlemleri, piyasa işletmecisi tarafından aylık olarak yürütülür\": netting per month, while other groups net per hour since the April 2026 amendment. Art. 28(11): the surplus of a household (Mesken AG) is priced at the \"yüksek kademeli tarife fiyatı\". Art. 26(17), the yearly cap of twice the consumption, does not apply to households. EPDK decision 14531 art. 9(2)(f) keeps the monthly rule for these groups. Re-read 4 December 2026. Sources before (Para Dergi, Bloomberg HT) disagreed; the regulation text settles it."
+      "note": "Art. 26(20): for plants tied to a household connection (call letter from 12 May 2019) \"mesken abonelikleriyle ilişkili olan üretim tesislerinin mahsuplaşma işlemleri, piyasa işletmecisi tarafından aylık olarak yürütülür\": netting per month, while other groups net per hour since the April 2026 amendment. Art. 28(11): the surplus of a household (Mesken AG) is priced at the \"yüksek kademeli tarife fiyatı\". Art. 26(17), the yearly cap of twice the consumption, does not apply to households. EPDK decision 14531 art. 9(2)(f) keeps the monthly rule for these groups. Re-read 4 December 2026. Sources before (Para Dergi, Bloomberg HT) disagreed; the regulation text settles it. The source is the consolidated text with the amendments of RG 2/4/2026-33212 and 19/10/2026 (copy at Alomaliye)."
     },
     {
       "id": "export-earns-nothing-sb",
@@ -1344,13 +1349,13 @@
       "scheme": "monthly_blocks",
       "valid_from": "2025-01-01",
       "source": {
-        "name": "Oman Observer, \"New electricity tariffs come into effect on Wednesday\" (29-12-2024, APSR)",
+        "name": "Oman Observer, \"New electricity tariffs come into effect on Wednesday\" (29 December 2024)",
         "url": "https://www.omanobserver.om/article/1164130/oman/community/new-electricity-tariffs-come-into-effect-on-wednesday",
         "doc": "internal notes",
         "checked": "2026-12-24"
       },
       "review_by": "2027-05-29",
-      "note": "\"Primary Account Tariffs: 14 Baisa per kWh for consumption up to 4,000 kWh. 18 Baisa ... between 4,001 and 6,000 kWh. 32 Baisa ... exceeding 6,000 kWh.\" Additional accounts 22/26/32. Surplus is paid at the bulk supply tariff (AER, 2018), whose 2026 periods range about 12-45 baisa: sometimes more, sometimes less than the household price, so no export_pays_more. Second source: Oman Economic Review (https://oerlive.com/?p=187372, 2026): \"standard primary residential tariff structure of 14 baisa per kWh for 0–4,000 kWh, 18 baisa per kWh for 4,001–6,000 kWh, and approximately 32 baisa per kWh above 6,000 kWh\". APSR page itself not opened (apsr.om shows no text without scripts)."
+      "note": "\"Primary Account Tariffs: 14 Baisa per kWh for consumption up to 4,000 kWh. 18 Baisa ... between 4,001 and 6,000 kWh. 32 Baisa ... exceeding 6,000 kWh.\" Additional accounts 22/26/32. Surplus is paid at the bulk supply tariff (AER, 2018), whose 2026 periods range about 12-45 baisa: sometimes more, sometimes less than the household price, so no export_pays_more. Second source: Oman Economic Review (https://oerlive.com/?p=187372, 2026): \"standard primary residential tariff structure of 14 baisa per kWh for 0–4,000 kWh, 18 baisa per kWh for 4,001–6,000 kWh, and approximately 32 baisa per kWh above 6,000 kWh\". APSR page itself not opened (apsr.om shows no text without scripts). The article quotes the regulator, APSR."
     },
     {
       "id": "everyone-nets-us-ak",

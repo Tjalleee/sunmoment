@@ -1235,10 +1235,10 @@ final class StringsNl extends Strings {
   // u4price (update 4, a50 #19 #28)
   @override
   String prijsNegatiefKaal(String van, String tot, {required bool isToday}) =>
-      "${isToday ? "Vandaag" : "Morgen"} tussen $van en $tot is de beursprijs onder nul. Toch is een ander moment goedkoper, want de netkosten zijn dan hoger.";
+      "${isToday ? "Vandaag" : "Morgen"} tussen $van en $tot is de beursprijs onder nul. Toch is een ander moment goedkoper, want in die uren zijn de netkosten hoger.";
   @override
   String prijsNegatiefNuKaal(String tot) =>
-      "De beursprijs is nu onder nul, tot $tot. Toch is een ander moment goedkoper, want de netkosten zijn dan hoger.";
+      "De beursprijs is nu onder nul, tot $tot. Toch is een ander moment goedkoper, want in die uren zijn de netkosten hoger.";
   @override
   String deNegatief(String uren, {required bool isToday}) =>
       "In Duitsland is de beursprijs ${isToday ? "vandaag" : "morgen"} $uren onder nul.";
@@ -1285,6 +1285,18 @@ final class StringsNl extends Strings {
   @override
   String de60Voorstel(String watt) =>
       "Voorstel: 60% van het vermogen, $watt. Nieuwe installaties zonder slimme meter mogen vaak niet meer terugleveren. Pas het aan als het bij jou anders is.";
+  @override
+  String get deVanaf2027Vraag =>
+      "Installatie in gebruik genomen op 1 januari 2027 of later";
+  @override
+  String get deVanaf2027Uitleg =>
+      "Dan mag je vaak hooguit 50% van het vermogen terugleveren, in plaats van 60%.";
+  @override
+  String de50Voorstel(String watt) =>
+      "Voorstel: 50% van het vermogen, $watt. Installaties vanaf 2027 mogen vaak niet meer terugleveren tot er een slimme meter met stuurkastje is. Pas het aan als het bij jou anders is.";
+  @override
+  String de50VoorstelGroot(String watt) =>
+      "Voorstel: 50% van het vermogen, $watt. Installaties vanaf 2027 met 20\u00A0kWp of meer mogen vaak niet meer terugleveren, ook met een slimme meter. Pas het aan als het bij jou anders is.";
   @override
   String get netUrenTitel =>
       "Goedkope neturen (§ 14a, module 3)";
@@ -2575,6 +2587,51 @@ final class StringsNl extends Strings {
   @override
   String get eigenPrijsOntkoppelVraag =>
       "De app wist je Tibber-inlog en je prijzen op deze telefoon. Daarna plant de app weer zonder je eigen prijs.";
+  @override
+  String thuisPrijsNiet(String bron) =>
+      "Met de prijzen uit $bron";
+  @override
+  String thuisPrijsBron(String bron) =>
+      "Bron: $bron (bij je thuis)";
+  @override
+  String thuisPrijsSchakelaar(String bron) =>
+      "Plan met de prijzen uit $bron";
+  @override
+  String get thuisPrijsVoor =>
+      "De app plant dan met deze prijzen, niet met de uurprijzen die hij zelf ophaalt.";
+  @override
+  String thuisPrijsUitleg(String bron) =>
+      "De app leest je stroomprijzen op je eigen wifi, rechtstreeks uit $bron. Ze blijven op deze telefoon. De app neemt de prijs over zoals $bron hem geeft. Zitten belasting en opslag er niet in? Dan zijn de bedragen in de app ook zonder.";
+  @override
+  String thuisPrijsLezen(String bron) =>
+      "De app vraagt de prijzen op bij $bron.";
+  @override
+  String thuisPrijsGeen(String bron) =>
+      "$bron geeft geen prijzen. Stel daar eerst je stroomprijs in.";
+  @override
+  String thuisPrijsVast(String bron) =>
+      "In $bron is de prijs de hele dag gelijk. Voor de prijs maakt het dan niet uit wanneer je iets aanzet.";
+  @override
+  String thuisPrijsWachtwoord(String bron) =>
+      "$bron vraagt om een wachtwoord. De app kan de prijzen dan niet lezen.";
+  @override
+  String thuisPrijsBereik(String bron) =>
+      "$bron is nu niet bereikbaar. De app kan de prijzen alleen thuis lezen, op je eigen wifi.";
+  @override
+  String thuisPrijsOnleesbaar(String bron) =>
+      "De app kan het antwoord van $bron niet lezen.";
+  @override
+  String thuisPrijsMuntNiet(String bron, String munt) =>
+      "$bron geeft de prijzen in $munt. Met die munt kan de app niet plannen.";
+  @override
+  String thuisPrijsMuntAnders(String bron, String munt, String hier) =>
+      "$bron geeft de prijzen in $munt, maar de app rekent hier in $hier. Kijk of de munt in $bron klopt.";
+  @override
+  String get thuisPrijsDagNiet =>
+      "De prijzen van deze dag staan nog niet op deze telefoon.";
+  @override
+  String get thuisPrijsOpen =>
+      "Open de app thuis, op je eigen wifi. Dan haalt hij ze op.";
   @override
   String get onlineEigenPrijs =>
       "Je eigen stroomprijs, bij Tibber";
@@ -5903,8 +5960,14 @@ final class StringsNl extends Strings {
   String get schattingAchtervoegsel =>
       " (schatting)";
   @override
+  String get uurprijzenNzOpDeDag =>
+      "De uurprijzen in Nieuw-Zeeland komen pas op de dag zelf, meestal in de loop van de ochtend.";
+  @override
   String get prijsBronNz =>
       "Uurprijzen in Nieuw-Zeeland: verwachting van de Electricity Authority, CC BY 4.0. De app rangschikt ze per dag.";
+  @override
+  String prijsBronPse(String dag) =>
+      "Uurprijzen in Polen: RCE van PSE S.A. (raporty.pse.pl), opgehaald op $dag. De app heeft de gegevens bewerkt en rangschikt ze per dag.";
   @override
   String get prijsOntarioRpp =>
       "De meeste huishoudens in Ontario betalen een vast tijdvak-tarief. Kies dit alleen als je stroomprijs per uur meebeweegt met de markt.";
@@ -7622,7 +7685,13 @@ final class StringsNl extends Strings {
       "Hooguit 60% terugleveren";
   @override
   String get regelFeitExportgrens =>
-      "Tot er een slimme meter is, mogen zonnepanelen met een terugleververgoeding soms hooguit 60% van hun vermogen terugleveren. Wat erboven komt, gaat verloren: gebruik het op zonnige middagen zelf, bijvoorbeeld voor de auto, de boiler of de thuisbatterij.";
+      "Tot er een slimme meter is, mogen zonnepanelen van vóór 2027 met een terugleververgoeding soms hooguit 60% van hun vermogen terugleveren. Wat erboven komt, gaat verloren: gebruik het op zonnige middagen zelf, bijvoorbeeld voor de auto, de boiler of de thuisbatterij.";
+  @override
+  String get regelFeitExportHelftTitel =>
+      "Panelen vanaf 2027: hooguit 50% terugleveren";
+  @override
+  String get regelFeitExportHelft =>
+      "Zonnepanelen die in 2027 of later starten, mogen soms hooguit 50% van hun vermogen terugleveren tot er een slimme meter met stuurkastje is. Vanaf 20\u00A0kWp kan de grens ook daarna blijven. Tot 2\u00A0kWp geldt deze grens niet. Gebruik de rest op zonnige middagen zelf.";
   @override
   String get regelFeitNettariefTijdTitel =>
       "Nettarief per tijdstip";
@@ -7763,6 +7832,9 @@ final class StringsNl extends Strings {
   @override
   String regelFeitMeldNa(String naam) =>
       "Meld nieuwe zonnepanelen aan: $naam. Doe je dat binnen vier weken na de start, dan ben je op tijd.";
+  @override
+  String get regelNetbeheerderDno =>
+      "bij je regionale netbeheerder (de DNO)";
   @override
   String get regelFeitMeldVoorTitel =>
       "Eerst aanmelden, dan aanzetten";

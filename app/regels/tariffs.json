@@ -140,7 +140,7 @@
         "url": "https://www.boe.es/buscar/act.php?id=BOE-A-2020-1066"
       },
       "review_by": "2027-05-02",
-      "note": "Ceuta and Melilla: the peak hours an hour later. BOE, read 24 December 2026: \"Ceuta y Melilla\" P1 11–15 and 19–23, P2 8–11, 15–19 and 23–24, P3 0–8."
+      "note": "Ceuta and Melilla: the peak hours an hour later. Both cities are in \"towns\"; \"areas\" is for villages, and the list of places has villages in Ceuta (Benzú, Principe) but none in Melilla. BOE, read 24 December 2026: \"Ceuta y Melilla\" P1 11–15 and 19–23, P2 8–11, 15–19 and 23–24, P3 0–8."
     },
     {
       "id": "it_f123",
@@ -35560,6 +35560,265 @@
       },
       "review_by": "2027-12-01",
       "note": "Grid fee per time of day (§ 14a EnWG, Modul 3), next to a fixed price and only for a home that chose it. offPeak is Niedriglast (NT), mid is Standard (ST), peak is Hochlast (HT). Quarters 1 and 4 of 2027; in quarters 2 and 3 the standard fee all day. Hours only, no prices."
+    },
+    {
+      "id": "tw_tou2",
+      "name": "簡易型時間電價 二段式",
+      "label": "台電 Taipower",
+      "where": [
+        {
+          "cc": "TW",
+          "auto": false
+        }
+      ],
+      "bands": [
+        "offPeak",
+        "peak"
+      ],
+      "cheap_hours": "00:00–06:00",
+      "weekend_cheap": true,
+      "periods": [
+        {
+          "rows": [
+            {
+              "days": [
+                "sat",
+                "sun"
+              ],
+              "else": "offPeak"
+            },
+            {
+              "days": [
+                "weekday"
+              ],
+              "months": [
+                6,
+                7,
+                8,
+                9
+              ],
+              "hours": [
+                [
+                  "09:00",
+                  "24:00",
+                  "peak"
+                ]
+              ],
+              "else": "offPeak"
+            },
+            {
+              "days": [
+                "weekday"
+              ],
+              "months": [
+                1,
+                2,
+                3,
+                4,
+                5,
+                10,
+                11,
+                12
+              ],
+              "hours": [
+                [
+                  "06:00",
+                  "11:00",
+                  "peak"
+                ],
+                [
+                  "14:00",
+                  "24:00",
+                  "peak"
+                ]
+              ],
+              "else": "offPeak"
+            }
+          ]
+        }
+      ],
+      "prices": {
+        "currency": "TWD",
+        "label": "台電 Taipower, 2025-10-01",
+        "rows": [
+          {
+            "band": "peak",
+            "months": [
+              6,
+              7,
+              8,
+              9
+            ],
+            "price": 5.16
+          },
+          {
+            "band": "offPeak",
+            "months": [
+              6,
+              7,
+              8,
+              9
+            ],
+            "price": 2.06
+          },
+          {
+            "band": "peak",
+            "price": 4.93
+          },
+          {
+            "band": "offPeak",
+            "price": 1.99
+          }
+        ]
+      },
+      "source": {
+        "official": true,
+        "name": "台灣電力公司 (Taipower), 各類電價表及計算範例, data.gov.tw 17060, 政府資料開放授權條款-第1版",
+        "url": "https://data.gov.tw/dataset/17060",
+        "checked": "2026-12-27"
+      },
+      "review_by": "2027-04-15",
+      "note": "Taipower's simple time-of-use tariff for homes with two prices. Summer is 1 June to 30 September (\"夏月 (6月1日至9月30日)\"). \"週六、週日及離峰日\": off-peak all day. Hours, seasons and prices from Taipower's own open data (in force since 1 October 2025; https://service.taipower.com.tw/data/opendata/apply/file/d007008/001.json and the ODT of the same dataset, both opened 27 December 2026; dataset changed 22 December 2026). The list of off-peak days (離峰日, public holidays) is not in that data and Taipower's own site could not be opened, so there is no holiday set: such a day counts as a working day (the safe side: it can only be cheaper than shown). Not in the prices: NT$75 a month per home and NT$1.04 per kWh more above 2,000 kWh a month. Opt-in, so never chosen at once; the normal household tariff has no hours."
+    },
+    {
+      "id": "tw_tou3",
+      "name": "簡易型時間電價 三段式",
+      "label": "台電 Taipower",
+      "where": [
+        {
+          "cc": "TW",
+          "auto": false
+        }
+      ],
+      "bands": [
+        "offPeak",
+        "mid",
+        "peak"
+      ],
+      "cheap_hours": "00:00–06:00",
+      "weekend_cheap": true,
+      "periods": [
+        {
+          "rows": [
+            {
+              "days": [
+                "sat",
+                "sun"
+              ],
+              "else": "offPeak"
+            },
+            {
+              "days": [
+                "weekday"
+              ],
+              "months": [
+                6,
+                7,
+                8,
+                9
+              ],
+              "hours": [
+                [
+                  "09:00",
+                  "16:00",
+                  "mid"
+                ],
+                [
+                  "16:00",
+                  "22:00",
+                  "peak"
+                ],
+                [
+                  "22:00",
+                  "24:00",
+                  "mid"
+                ]
+              ],
+              "else": "offPeak"
+            },
+            {
+              "days": [
+                "weekday"
+              ],
+              "months": [
+                1,
+                2,
+                3,
+                4,
+                5,
+                10,
+                11,
+                12
+              ],
+              "hours": [
+                [
+                  "06:00",
+                  "11:00",
+                  "mid"
+                ],
+                [
+                  "14:00",
+                  "24:00",
+                  "mid"
+                ]
+              ],
+              "else": "offPeak"
+            }
+          ]
+        }
+      ],
+      "prices": {
+        "currency": "TWD",
+        "label": "台電 Taipower, 2025-10-01",
+        "rows": [
+          {
+            "band": "peak",
+            "months": [
+              6,
+              7,
+              8,
+              9
+            ],
+            "price": 7.13
+          },
+          {
+            "band": "mid",
+            "months": [
+              6,
+              7,
+              8,
+              9
+            ],
+            "price": 4.69
+          },
+          {
+            "band": "offPeak",
+            "months": [
+              6,
+              7,
+              8,
+              9
+            ],
+            "price": 2.06
+          },
+          {
+            "band": "mid",
+            "price": 4.48
+          },
+          {
+            "band": "offPeak",
+            "price": 1.99
+          }
+        ]
+      },
+      "source": {
+        "official": true,
+        "name": "台灣電力公司 (Taipower), 各類電價表及計算範例, data.gov.tw 17060, 政府資料開放授權條款-第1版",
+        "url": "https://data.gov.tw/dataset/17060",
+        "checked": "2026-12-27"
+      },
+      "review_by": "2027-04-15",
+      "note": "Taipower's simple time-of-use tariff for homes with three prices; the dearest band (尖峰) is there in summer only. Summer is 1 June to 30 September (\"夏月 (6月1日至9月30日)\"). \"週六、週日及離峰日\": off-peak all day. Hours, seasons and prices from Taipower's own open data (in force since 1 October 2025; https://service.taipower.com.tw/data/opendata/apply/file/d007008/001.json and the ODT of the same dataset, both opened 27 December 2026; dataset changed 22 December 2026). The list of off-peak days (離峰日, public holidays) is not in that data and Taipower's own site could not be opened, so there is no holiday set: such a day counts as a working day (the safe side: it can only be cheaper than shown). Not in the prices: NT$75 a month per home and NT$1.04 per kWh more above 2,000 kWh a month. Opt-in, so never chosen at once; the normal household tariff has no hours."
     }
   ]
 }

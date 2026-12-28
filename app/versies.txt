@@ -85,3 +85,6 @@ ios 93 1.0.35 2026-12-26
 android 94 1.0.36 2026-12-27
 # iOS 94 (1.0.36): TestFlight 27 December 2026 (run 52142703028); App Store version 1.0.36 with build 94 made the same day (run 52161775574).
 ios 94 1.0.36 2026-12-27
+
+# Android 95 (1.0.37): built 28 December 2026 (run 52390948138, internal track); production rollout to 100% the same day (run 52410051859).
+android 95 1.0.37 2026-12-28

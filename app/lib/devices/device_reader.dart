@@ -11,6 +11,7 @@ import 'package:flutter/foundation.dart';
 
 import '../core/live_reading.dart';
 import 'device_config.dart';
+import 'home_price_page.dart';
 import 'readers/fronius_solar_api.dart';
 import 'readers/homewizard_v1.dart';
 import 'readers/homewizard_v2.dart';
@@ -139,6 +140,15 @@ const kConnectTimeout = Duration(seconds: 2);
 
 /// The largest answer read (§6).
 const kMaxAnswerBytes = 64 * 1024;
+
+/// UURPRIJS THUIS: a reader of a box that also knows the electricity prices
+/// (evcc, an AMS reader): the hours the user's own contract has, as the user
+/// set them up in that box. Asked apart from [DeviceReader.read] and far less
+/// often (data/home_prices.dart).
+abstract interface class HomePriceSource {
+  /// Reads once; null: the box knows no prices. Throws [DeviceException].
+  Future<HomePricePage?> readPrices({Duration timeout = kReadTimeout});
+}
 
 /// Whether the next reads also ask for the panels' lifetime counter where
 /// that takes a question of its own (FENECON, Sungrow, ECHONET Lite, Home
@@ -510,12 +520,13 @@ Uri lanUri(String scheme, String host, int? port, String path,
 
 /// GETs [uri] and decodes its JSON. Throws [DeviceException]: never a
 /// request to a host outside [isPrivateHost], no redirects, at most
-/// [kMaxAnswerBytes]. Returns the status code with the JSON (null when not
-/// JSON).
+/// [maxBytes]. Returns the status code with the JSON (null when not JSON).
 Future<(int, Object?)> getLanJson(Uri uri,
-    {Duration timeout = kReadTimeout, Map<String, String>? headers}) async {
-  final (status, bytes) =
-      await _lanGet(uri, timeout: timeout, headers: headers);
+    {Duration timeout = kReadTimeout,
+    Map<String, String>? headers,
+    int maxBytes = kMaxAnswerBytes}) async {
+  final (status, bytes) = await _lanGet(uri,
+      timeout: timeout, headers: headers, maxBytes: maxBytes);
   return (status, lanJsonOf(bytes));
 }
 
@@ -546,8 +557,11 @@ Future<(int, String?)> getLanText(Uri uri,
 }
 
 Future<(int, List<int>)> _lanGet(Uri uri,
-    {required Duration timeout, Map<String, String>? headers}) async {
-  final a = await lanGetFull(uri, timeout: timeout, headers: headers);
+    {required Duration timeout,
+    Map<String, String>? headers,
+    int maxBytes = kMaxAnswerBytes}) async {
+  final a = await lanGetFull(uri,
+      timeout: timeout, headers: headers, maxBytes: maxBytes);
   return (a.status, a.bytes);
 }
 
@@ -558,7 +572,9 @@ Future<(int, List<int>)> _lanGet(Uri uri,
 /// to HTTPS). The redirect itself is never followed here.
 Future<({int status, List<int> bytes, String? authenticate, String? location})>
     lanGetFull(Uri uri,
-    {required Duration timeout, Map<String, String>? headers}) async {
+    {required Duration timeout,
+    Map<String, String>? headers,
+    int maxBytes = kMaxAnswerBytes}) async {
   if (!isPrivateHost(uri.host)) {
     throw const DeviceException(DeviceFault.notPrivate);
   }
@@ -579,7 +595,7 @@ Future<({int status, List<int> bytes, String? authenticate, String? location})>
       final bytes = <int>[];
       await for (final chunk in rs) {
         bytes.addAll(chunk);
-        if (bytes.length > kMaxAnswerBytes) {
+        if (bytes.length > maxBytes) {
           throw const DeviceException(DeviceFault.unknownAnswer, 'too big');
         }
       }

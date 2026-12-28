@@ -1213,6 +1213,18 @@ class StringsJa extends Strings {
   String de60Voorstel(String watt) =>
       "提案：出力の60%、$watt。スマートメーターのない新しい設備は、多くの場合これ以上送電できません。異なる場合は変更してください。";
   @override
+  String get deVanaf2027Vraag =>
+      "2027年1月1日以降に運転開始した設備";
+  @override
+  String get deVanaf2027Uitleg =>
+      "この場合、送電できるのは多くの場合、出力の60%ではなく50%までです。";
+  @override
+  String de50Voorstel(String watt) =>
+      "提案：出力の50%、$watt。2027年以降に運転開始した設備は、制御装置付きのスマートメーターが付くまで、多くの場合これ以上送電できません。異なる場合は変更してください。";
+  @override
+  String de50VoorstelGroot(String watt) =>
+      "提案：出力の50%、$watt。2027年以降に運転開始した20\u00A0kWp以上の設備は、スマートメーターがあっても、多くの場合これ以上送電できません。異なる場合は変更してください。";
+  @override
   String get netUrenTitel =>
       "託送料金が安い時間帯（§ 14a、モジュール3）";
   @override
@@ -2503,6 +2515,51 @@ class StringsJa extends Strings {
   @override
   String get eigenPrijsOntkoppelVraag =>
       "アプリはこのスマートフォンからTibberのログイン情報と料金を削除します。その後は、あなたの料金を使わずに計画します。";
+  @override
+  String thuisPrijsNiet(String bron) =>
+      "$bronの料金を使う";
+  @override
+  String thuisPrijsBron(String bron) =>
+      "出典：$bron（ご自宅）";
+  @override
+  String thuisPrijsSchakelaar(String bron) =>
+      "$bronの料金で計画する";
+  @override
+  String get thuisPrijsVoor =>
+      "その場合、アプリは自分で取得する1時間ごとの料金ではなく、この料金で計画します。";
+  @override
+  String thuisPrijsUitleg(String bron) =>
+      "アプリは自宅のWi-Fiで、$bronから直接電気料金を読み取ります。料金はこのスマートフォンに残ります。アプリは$bronが示す料金をそのまま使います。税金や上乗せ分が含まれていない場合は、アプリの金額にも含まれません。";
+  @override
+  String thuisPrijsLezen(String bron) =>
+      "アプリが$bronに料金を問い合わせています。";
+  @override
+  String thuisPrijsGeen(String bron) =>
+      "$bronに料金がありません。まずそちらで電気料金を設定してください。";
+  @override
+  String thuisPrijsVast(String bron) =>
+      "$bronの料金は一日中同じです。料金の面では、いつ機器を使っても変わりません。";
+  @override
+  String thuisPrijsWachtwoord(String bron) =>
+      "$bronがパスワードを求めています。そのためアプリは料金を読み取れません。";
+  @override
+  String thuisPrijsBereik(String bron) =>
+      "今は$bronに接続できません。アプリが料金を読み取れるのは、自宅のWi-Fiだけです。";
+  @override
+  String thuisPrijsOnleesbaar(String bron) =>
+      "アプリは$bronの応答を読み取れません。";
+  @override
+  String thuisPrijsMuntNiet(String bron, String munt) =>
+      "$bronの料金の通貨は$muntです。この通貨ではアプリは計画できません。";
+  @override
+  String thuisPrijsMuntAnders(String bron, String munt, String hier) =>
+      "$bronの料金の通貨は$muntですが、アプリはここでは$hierで計算します。$bronの通貨が正しいか確認してください。";
+  @override
+  String get thuisPrijsDagNiet =>
+      "この日の料金は、まだこのスマートフォンにありません。";
+  @override
+  String get thuisPrijsOpen =>
+      "自宅のWi-Fiでアプリを開いてください。そのときに料金を取得します。";
   @override
   String get onlineEigenPrijs =>
       "自分の電気料金（Tibber）";
@@ -5835,8 +5892,14 @@ class StringsJa extends Strings {
   String get schattingAchtervoegsel =>
       "（推定）";
   @override
+  String get uurprijzenNzOpDeDag =>
+      "ニュージーランドの1時間ごとの料金は当日にならないと届きません。ふつうは午前中に届きます。";
+  @override
   String get prijsBronNz =>
       "ニュージーランドの時間別価格：Electricity Authorityの予測、CC BY 4.0。アプリが1日ごとに並べ替えています。";
+  @override
+  String prijsBronPse(String dag) =>
+      "ポーランドの時間別価格：PSE S.A.（raporty.pse.pl）のRCE、$dag取得。アプリがデータを加工し、1日ごとに並べ替えています。";
   @override
   String get prijsOntarioRpp =>
       "オンタリオ州のほとんどの家庭は、時間帯別の固定料金を払っています。電気料金が1時間ごとに市場に合わせて変わる場合だけ、これを選んでください。";
@@ -7514,7 +7577,13 @@ class StringsJa extends Strings {
       "売電は出力の60%まで";
   @override
   String get regelFeitExportgrens =>
-      "スマートメーターが付くまで、固定価格買取のある太陽光パネルは、売電が出力の60%までに制限されることがあります。それを超える分は失われます。晴れた日の昼は、車、電気温水器、蓄電池などで自分で使いましょう。";
+      "スマートメーターが付くまで、2027年より前に運転開始した、固定価格買取のある太陽光パネルは、売電が出力の60%までに制限されることがあります。それを超える分は失われます。晴れた日の昼は、車、電気温水器、蓄電池などで自分で使いましょう。";
+  @override
+  String get regelFeitExportHelftTitel =>
+      "2027年以降のパネル：送電は50%まで";
+  @override
+  String get regelFeitExportHelft =>
+      "2027年以降に運転を始める太陽光パネルは、制御装置付きのスマートメーターが付くまで、売電が出力の50%までに制限されることがあります。20\u00A0kWp以上では、その後も制限が続くことがあります。2\u00A0kWpまではこの制限はありません。晴れた日の昼は、残りを自分で使いましょう。";
   @override
   String get regelFeitNettariefTijdTitel =>
       "時間帯で変わる託送料金";
@@ -7655,6 +7724,9 @@ class StringsJa extends Strings {
   @override
   String regelFeitMeldNa(String naam) =>
       "新しい太陽光パネルを登録してください：$naam。運転開始から4週間以内なら間に合います。";
+  @override
+  String get regelNetbeheerderDno =>
+      "地域の送配電会社（DNO）";
   @override
   String get regelFeitMeldVoorTitel =>
       "先に届け出、それから運転";

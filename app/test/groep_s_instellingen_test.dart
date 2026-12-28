@@ -102,17 +102,17 @@ void main() {
     test('the suggested limit follows the panels, a typed one stays', () {
       final s = _frankfurt()..answerDeNewSystem(true);
       expect(s.exportLimitW, 2580);
-      var before = s.de60LimitW;
+      var before = s.deCapLimitW;
       s
         ..panels = 12
-        ..followDe60(before);
-      expect(s.exportLimitW, s.de60LimitW);
+        ..followDeCap(before);
+      expect(s.exportLimitW, s.deCapLimitW);
       expect(s.exportLimitW, 3096);
       s.exportLimitW = 2000;
-      before = s.de60LimitW;
+      before = s.deCapLimitW;
       s
         ..panels = 14
-        ..followDe60(before);
+        ..followDeCap(before);
       expect(s.exportLimitW, 2000);
     });
 
@@ -138,8 +138,8 @@ void main() {
       await t.tap(find.byTooltip(S.paneelMeer).first);
       await t.pumpAndSettle();
       expect(s.panels, 11);
-      expect(s.exportLimitW, s.de60LimitW);
-      expect(_text(t, 'detail_teruglevergrens_plan'), '${s.de60LimitW}');
+      expect(s.exportLimitW, s.deCapLimitW);
+      expect(_text(t, 'detail_teruglevergrens_plan'), '${s.deCapLimitW}');
     });
   });
 

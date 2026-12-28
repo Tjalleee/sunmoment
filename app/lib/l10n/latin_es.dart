@@ -407,6 +407,18 @@ class StringsEsLatinWords extends StringsEs {
       latinSpanish(super.de60Voorstel(watt));
 
   @override
+  String get deVanaf2027Uitleg =>
+      latinSpanish(super.deVanaf2027Uitleg);
+
+  @override
+  String de50Voorstel(String watt) =>
+      latinSpanish(super.de50Voorstel(watt));
+
+  @override
+  String de50VoorstelGroot(String watt) =>
+      latinSpanish(super.de50VoorstelGroot(watt));
+
+  @override
   String get netUrenOpRekening =>
       latinSpanish(super.netUrenOpRekening);
 
@@ -1383,6 +1395,14 @@ class StringsEsLatinWords extends StringsEs {
   @override
   String get regelFeitExportgrens =>
       latinSpanish(super.regelFeitExportgrens);
+
+  @override
+  String get regelFeitExportHelftTitel =>
+      latinSpanish(super.regelFeitExportHelftTitel);
+
+  @override
+  String get regelFeitExportHelft =>
+      latinSpanish(super.regelFeitExportHelft);
 
   @override
   String get regelFeitNettariefTijdTitel =>

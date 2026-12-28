@@ -11,6 +11,7 @@ import '../data/brightsky.dart' show coversDaylight;
 import '../data/day_prices.dart'
     show hasHourlyPriceSource, hourlySourceCode, priceZoneFor;
 import '../data/savings.dart' show asksExportCost;
+import '../data/own_price.dart' show ownPriceActive;
 import '../data/settings.dart';
 import 'appliance_spec.dart';
 import 'battery.dart';
@@ -421,8 +422,12 @@ MoneyRates? _hourlyRates(Settings s, DateTime day, double? exportLimitKw) {
   if (hours.isEmpty || hours.any((h) => h.est != null)) return null;
   final gap = s.ownUseGapOn(day);
   if (gap == null) return null;
-  // In the home's own money only (the app knows no exchange rates).
-  if (priceZoneFor(s)?.currency != s.currency) return null;
+  // In the home's own money only (the app knows no exchange rates). An own
+  // price is in it already, but Danish kroner count as euros there.
+  final money = ownPriceActive(s)
+      ? (s.currency == 'DKK' ? 'EUR' : s.currency)
+      : priceZoneFor(s)?.currency;
+  if (money != s.currency) return null;
   final night = known.days[
           isoDay(DateTime(day.year, day.month, day.day + 1))] ??
       const <PriceHour>[];

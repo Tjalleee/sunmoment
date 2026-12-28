@@ -7,7 +7,7 @@ import '../core/place_clock.dart';
 import '../feedback/error_log.dart';
 import 'day_prices.dart';
 import 'settings.dart';
-import 'tibber_prices.dart' show tibberActive;
+import 'own_price.dart' show ownPriceActive;
 import 'net_log.dart';
 import 'os_http.dart';
 
@@ -235,11 +235,11 @@ const kGridRetryAfter = Duration(minutes: 30);
 /// company's grid tariff of the hour starting at a UTC moment, in EUR per
 /// MWh. Null without a picked company (then 17–21 counts as expensive).
 ///
-/// EIGEN-PRIJS: none with the own Tibber price: that is what the user
+/// EIGEN-PRIJS: none with the own price: that is what the user
 /// pays, all in (the grid included, through Tibber's own or third-party
 /// part), as [Settings.allInHere] adds nothing to it either.
 double? Function(DateTime utc)? gridAdderFor(Settings s) {
-  if (tibberActive(s)) return null;
+  if (ownPriceActive(s)) return null;
   final g = s.dkGridFor;
   if (g == null) return null;
   return (u) {

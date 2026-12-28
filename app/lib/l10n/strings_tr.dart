@@ -1255,6 +1255,18 @@ class StringsTr extends Strings {
   String de60Voorstel(String watt) =>
       "Öneri: gücün %60'ı, $watt. Akıllı sayacı olmayan yeni sistemler çoğu zaman daha fazlasını şebekeye veremez. Sizde farklıysa değiştirin.";
   @override
+  String get deVanaf2027Vraag =>
+      "Sistem 1 Ocak 2027'de veya daha sonra çalışmaya başladı";
+  @override
+  String get deVanaf2027Uitleg =>
+      "O zaman çoğu zaman gücün %60'ı yerine en fazla %50'si şebekeye verilebilir.";
+  @override
+  String de50Voorstel(String watt) =>
+      "Öneri: gücün %50'si, $watt. 2027'den itibaren çalışmaya başlayan sistemler, kontrol kutulu akıllı sayaç takılana kadar çoğu zaman daha fazlasını şebekeye veremez. Sizde farklıysa değiştirin.";
+  @override
+  String de50VoorstelGroot(String watt) =>
+      "Öneri: gücün %50'si, $watt. 2027'den itibaren çalışmaya başlayan 20\u00A0kWp ve üzeri sistemler, akıllı sayaçla bile çoğu zaman daha fazlasını şebekeye veremez. Sizde farklıysa değiştirin.";
+  @override
   String get netUrenTitel =>
       "Ucuz şebeke saatleri (§ 14a, modül 3)";
   @override
@@ -2545,6 +2557,51 @@ class StringsTr extends Strings {
   @override
   String get eigenPrijsOntkoppelVraag =>
       "Uygulama Tibber giriş bilgilerinizi ve fiyatlarınızı bu telefondan siler. Sonra yeniden kendi fiyatınız olmadan plan yapar.";
+  @override
+  String thuisPrijsNiet(String bron) =>
+      "$bron fiyatlarıyla";
+  @override
+  String thuisPrijsBron(String bron) =>
+      "Kaynak: $bron (evinizde)";
+  @override
+  String thuisPrijsSchakelaar(String bron) =>
+      "$bron fiyatlarıyla planla";
+  @override
+  String get thuisPrijsVoor =>
+      "Uygulama o zaman kendi aldığı saatlik fiyatlarla değil, bu fiyatlarla planlar.";
+  @override
+  String thuisPrijsUitleg(String bron) =>
+      "Uygulama elektrik fiyatlarınızı kendi wifi ağınızda, doğrudan $bron cihazından okur. Fiyatlar bu telefonda kalır. Uygulama fiyatı $bron nasıl veriyorsa öyle alır. Vergiler ve ek ücret dahil değil mi? O zaman uygulamadaki tutarlarda da yoktur.";
+  @override
+  String thuisPrijsLezen(String bron) =>
+      "Uygulama fiyatları $bron cihazından istiyor.";
+  @override
+  String thuisPrijsGeen(String bron) =>
+      "$bron fiyat vermiyor. Önce orada elektrik fiyatınızı ayarlayın.";
+  @override
+  String thuisPrijsVast(String bron) =>
+      "$bron fiyatı gün boyu aynı. Yani fiyat açısından bir şeyi ne zaman çalıştırdığınız fark etmez.";
+  @override
+  String thuisPrijsWachtwoord(String bron) =>
+      "$bron bir şifre istiyor. O zaman uygulama fiyatları okuyamaz.";
+  @override
+  String thuisPrijsBereik(String bron) =>
+      "$bron şu anda ulaşılamıyor. Uygulama fiyatları yalnızca evde, kendi wifi ağınızda okuyabilir.";
+  @override
+  String thuisPrijsOnleesbaar(String bron) =>
+      "Uygulama $bron yanıtını okuyamıyor.";
+  @override
+  String thuisPrijsMuntNiet(String bron, String munt) =>
+      "$bron fiyatları $munt olarak veriyor. Uygulama bu para birimiyle planlayamaz.";
+  @override
+  String thuisPrijsMuntAnders(String bron, String munt, String hier) =>
+      "$bron fiyatları $munt olarak veriyor ama uygulama burada $hier ile hesaplıyor. Oradaki para biriminin doğru olup olmadığına bakın.";
+  @override
+  String get thuisPrijsDagNiet =>
+      "Bu günün fiyatları henüz bu telefonda değil.";
+  @override
+  String get thuisPrijsOpen =>
+      "Uygulamayı evde, kendi wifi ağınızda açın. O zaman fiyatları alır.";
   @override
   String get onlineEigenPrijs =>
       "Kendi elektrik fiyatınız, Tibber'da";
@@ -5886,8 +5943,14 @@ class StringsTr extends Strings {
   String get schattingAchtervoegsel =>
       " (tahmin)";
   @override
+  String get uurprijzenNzOpDeDag =>
+      "Yeni Zelanda'da saatlik fiyatlar ancak aynı gün, genellikle sabah saatlerinde gelir.";
+  @override
   String get prijsBronNz =>
       "Yeni Zelanda'da saatlik fiyatlar: Electricity Authority tahmini, CC BY 4.0. Uygulama bunları gün içinde sıralar.";
+  @override
+  String prijsBronPse(String dag) =>
+      "Polonya'da saatlik fiyatlar: PSE S.A. (raporty.pse.pl) RCE verileri, alındığı tarih: $dag. Uygulama verileri işledi ve gün içinde sıralar.";
   @override
   String get prijsOntarioRpp =>
       "Ontario'daki hanelerin çoğu sabit, zaman dilimine göre bir tarife öder. Bunu yalnızca elektrik fiyatınız her saat piyasayla birlikte değişiyorsa seçin.";
@@ -7585,7 +7648,13 @@ class StringsTr extends Strings {
       "Şebekeye en fazla %60";
   @override
   String get regelFeitExportgrens =>
-      "Akıllı sayaç takılana kadar, alım garantili güneş panellerinin şebekeye verdiği güç kurulu gücün %60'ıyla sınırlanabilir. Fazlası boşa gider: güneşli öğlenlerde onu kendiniz kullanın, örneğin araba, termosifon veya ev bataryası için.";
+      "Akıllı sayaç takılana kadar, 2027'den önce çalışmaya başlayan alım garantili güneş panellerinin şebekeye verdiği güç kurulu gücün %60'ıyla sınırlanabilir. Fazlası boşa gider: güneşli öğlenlerde onu kendiniz kullanın, örneğin araba, termosifon veya ev bataryası için.";
+  @override
+  String get regelFeitExportHelftTitel =>
+      "2027'den itibaren paneller: şebekeye en fazla %50";
+  @override
+  String get regelFeitExportHelft =>
+      "2027'de veya daha sonra çalışmaya başlayan güneş panellerinin şebekeye verdiği güç, kontrol kutulu akıllı sayaç takılana kadar kurulu gücün %50'siyle sınırlanabilir. 20\u00A0kWp ve üzerinde sınır sonra da kalabilir. 2\u00A0kWp'ye kadar bu sınır geçerli değildir. Kalanını güneşli öğlenlerde kendiniz kullanın.";
   @override
   String get regelFeitNettariefTijdTitel =>
       "Saate göre şebeke ücreti";
@@ -7726,6 +7795,9 @@ class StringsTr extends Strings {
   @override
   String regelFeitMeldNa(String naam) =>
       "Yeni güneş panellerini kaydettirin: $naam. Bunu başlangıçtan sonraki dört hafta içinde yaparsanız zamanında olur.";
+  @override
+  String get regelNetbeheerderDno =>
+      "bölgenizdeki dağıtım şirketine (DNO)";
   @override
   String get regelFeitMeldVoorTitel =>
       "Önce kayıt, sonra çalıştırma";

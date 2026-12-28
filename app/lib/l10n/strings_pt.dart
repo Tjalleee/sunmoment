@@ -1226,10 +1226,10 @@ class StringsPt extends Strings {
   // u4price (update 4, a50 #19 #28)
   @override
   String prijsNegatiefKaal(String van, String tot, {required bool isToday}) =>
-      "O preço de mercado está abaixo de zero ${isToday ? "hoje" : "amanhã"} ${_das(van)} ${_as(tot)}. Mesmo assim, outro momento é mais barato, porque os custos de rede são então mais altos.";
+      "O preço de mercado está abaixo de zero ${isToday ? "hoje" : "amanhã"} ${_das(van)} ${_as(tot)}. Mesmo assim, outro momento é mais barato, porque nessas horas os custos de rede são mais altos.";
   @override
   String prijsNegatiefNuKaal(String tot) =>
-      "O preço de mercado está abaixo de zero agora, até ${_as(tot)}. Mesmo assim, outro momento é mais barato, porque os custos de rede são então mais altos.";
+      "O preço de mercado está abaixo de zero agora, até ${_as(tot)}. Mesmo assim, outro momento é mais barato, porque nessas horas os custos de rede são mais altos.";
   @override
   String deNegatief(String uren, {required bool isToday}) =>
       "Na Alemanha, o preço de mercado está abaixo de zero ${isToday ? "hoje" : "amanhã"} $uren.";
@@ -1276,6 +1276,18 @@ class StringsPt extends Strings {
   @override
   String de60Voorstel(String watt) =>
       "Sugestão: 60\u00A0% da potência, $watt. As instalações novas sem contador inteligente muitas vezes não podem injetar mais. Altere-o se no seu caso for diferente.";
+  @override
+  String get deVanaf2027Vraag =>
+      "Instalação ligada em 1 de janeiro de 2027 ou depois";
+  @override
+  String get deVanaf2027Uitleg =>
+      "Então muitas vezes só pode injetar até 50\u00A0% da potência, em vez de 60\u00A0%.";
+  @override
+  String de50Voorstel(String watt) =>
+      "Sugestão: 50\u00A0% da potência, $watt. As instalações ligadas a partir de 2027 muitas vezes não podem injetar mais até haver um contador inteligente com caixa de controlo. Altere-o se no seu caso for diferente.";
+  @override
+  String de50VoorstelGroot(String watt) =>
+      "Sugestão: 50\u00A0% da potência, $watt. As instalações de 20\u00A0kWp ou mais ligadas a partir de 2027 muitas vezes não podem injetar mais, mesmo com contador inteligente. Altere-o se no seu caso for diferente.";
   @override
   String get netUrenTitel =>
       "Horas de rede baratas (§ 14a, módulo 3)";
@@ -2567,6 +2579,51 @@ class StringsPt extends Strings {
   @override
   String get eigenPrijsOntkoppelVraag =>
       "A app apaga a sua sessão Tibber e os seus preços neste telemóvel. Depois volta a planear sem o seu próprio preço.";
+  @override
+  String thuisPrijsNiet(String bron) =>
+      "Com os preços de $bron";
+  @override
+  String thuisPrijsBron(String bron) =>
+      "Fonte: $bron (em sua casa)";
+  @override
+  String thuisPrijsSchakelaar(String bron) =>
+      "Planear com os preços de $bron";
+  @override
+  String get thuisPrijsVoor =>
+      "A app planeia então com estes preços, e não com os preços por hora que ela própria vai buscar.";
+  @override
+  String thuisPrijsUitleg(String bron) =>
+      "A app lê os seus preços da eletricidade na sua própria rede Wi-Fi, diretamente de $bron. Ficam neste telemóvel. A app usa o preço tal como $bron o dá. Os impostos e a margem não estão incluídos? Então também faltam nos valores da app.";
+  @override
+  String thuisPrijsLezen(String bron) =>
+      "A app está a pedir os preços a $bron.";
+  @override
+  String thuisPrijsGeen(String bron) =>
+      "$bron não dá preços. Defina primeiro aí o seu preço da eletricidade.";
+  @override
+  String thuisPrijsVast(String bron) =>
+      "Em $bron o preço é igual todo o dia. Para o preço, tanto faz quando liga alguma coisa.";
+  @override
+  String thuisPrijsWachtwoord(String bron) =>
+      "$bron pede uma palavra-passe. Assim a app não consegue ler os preços.";
+  @override
+  String thuisPrijsBereik(String bron) =>
+      "$bron não está acessível agora. A app só consegue ler os preços em casa, na sua própria rede Wi-Fi.";
+  @override
+  String thuisPrijsOnleesbaar(String bron) =>
+      "A app não consegue ler a resposta de $bron.";
+  @override
+  String thuisPrijsMuntNiet(String bron, String munt) =>
+      "$bron dá os preços em $munt. A app não consegue planear com essa moeda.";
+  @override
+  String thuisPrijsMuntAnders(String bron, String munt, String hier) =>
+      "$bron dá os preços em $munt, mas aqui a app calcula em $hier. Veja se a moeda em $bron está certa.";
+  @override
+  String get thuisPrijsDagNiet =>
+      "Os preços deste dia ainda não estão neste telemóvel.";
+  @override
+  String get thuisPrijsOpen =>
+      "Abra a app em casa, na sua própria rede Wi-Fi. A app vai então buscá-los.";
   @override
   String get onlineEigenPrijs =>
       "O seu próprio preço da eletricidade, na Tibber";
@@ -5905,8 +5962,14 @@ class StringsPt extends Strings {
   String get schattingAchtervoegsel =>
       " (estimativa)";
   @override
+  String get uurprijzenNzOpDeDag =>
+      "Os preços por hora na Nova Zelândia só chegam no próprio dia, normalmente ao longo da manhã.";
+  @override
   String get prijsBronNz =>
       "Preços por hora na Nova Zelândia: previsão da Electricity Authority, CC BY 4.0. A app ordena-os por dia.";
+  @override
+  String prijsBronPse(String dag) =>
+      "Preços por hora na Polónia: RCE da PSE S.A. (raporty.pse.pl), obtidos em $dag. A app tratou os dados e ordena-os por dia.";
   @override
   String get prijsOntarioRpp =>
       "A maioria das casas no Ontário paga uma tarifa fixa por períodos horários. Escolha isto só se o seu preço da eletricidade acompanhar o mercado hora a hora.";
@@ -7636,7 +7699,13 @@ class StringsPt extends Strings {
       "No máximo 60\u00A0% injetado na rede";
   @override
   String get regelFeitExportgrens =>
-      "Até ser instalado um contador inteligente, painéis com tarifa de venda à rede podem ficar limitados a injetar 60\u00A0% da sua potência. O resto perde-se: a meio do dia, quando há sol, use-o, por exemplo para o carro, o termoacumulador ou a bateria.";
+      "Até ser instalado um contador inteligente, painéis anteriores a 2027 com tarifa de venda à rede podem ficar limitados a injetar 60\u00A0% da sua potência. O resto perde-se: a meio do dia, quando há sol, use-o, por exemplo para o carro, o termoacumulador ou a bateria.";
+  @override
+  String get regelFeitExportHelftTitel =>
+      "Painéis a partir de 2027: injetar até 50\u00A0%";
+  @override
+  String get regelFeitExportHelft =>
+      "Os painéis que entrem em funcionamento em 2027 ou depois podem ficar limitados a injetar 50\u00A0% da sua potência até haver um contador inteligente com caixa de controlo. A partir de 20\u00A0kWp, o limite pode manter-se depois disso. Até 2\u00A0kWp, não se aplica. A meio do dia, quando há sol, use o resto em casa.";
   @override
   String get regelFeitNettariefTijdTitel =>
       "Tarifa de rede conforme a hora";
@@ -7777,6 +7846,9 @@ class StringsPt extends Strings {
   @override
   String regelFeitMeldNa(String naam) =>
       "Registe os painéis solares novos: $naam. Se o fizer nas quatro semanas após a entrada em funcionamento, está dentro do prazo.";
+  @override
+  String get regelNetbeheerderDno =>
+      "junto do seu operador de rede regional (DNO)";
   @override
   String get regelFeitMeldVoorTitel =>
       "Primeiro registar, depois ligar";

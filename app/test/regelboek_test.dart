@@ -4,6 +4,8 @@
 // day before and the day after, per rule); an amount or hour whose review
 // day is more than six months past is no longer shown; a kind of scheme
 // never expires.
+import 'dart:io';
+
 import 'package:clock/clock.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'helpers_preset.dart';
@@ -338,7 +340,20 @@ void main() {
 
     test('Nevada: no "everyone nets" since new northern customers are '
         'netted per quarter-hour (1 October 2025)', () {
-      expect(regionNets(Country.world, 'US-NV', now: _d('2025-09-30')), isTrue);
+      // The source of the north's rule is about its own towns only: a town
+      // that no rule names gets no answer, not even for before that day.
+      for (final (town, before, after) in [
+        ('Reno', true, false),
+        ('Carson City', true, false),
+        ('Las Vegas (Nevada)', true, true),
+        ('Pahrump, NV', false, false),
+        (null, false, false),
+      ]) {
+        bool nets(String day) => regionNets(Country.world, 'US-NV',
+            now: _d(day), town: town);
+        expect((nets('2025-09-30'), nets('2025-10-01')), (before, after),
+            reason: '$town');
+      }
       expect(regionNets(Country.world, 'US-NV', now: _d('2026-11-13')), isFalse);
       // Cluster kappa (29 November 2026): the south (Nevada Power) still
       // nets for everyone; the north's end is for new customers only.
@@ -357,6 +372,25 @@ void main() {
           isTrue);
       // Florida still nets.
       expect(regionNets(Country.world, 'US-FL', now: _d('2026-11-13')), isTrue);
+    });
+
+    test('Ceuta and Melilla: both are in the list, with their own hours', () {
+      final towns = File('assets/places_world.tsv').readAsLinesSync();
+      for (final (town, area) in [
+        ('Ceuta', null), ('Melilla', null), ('Benzú', 'Ceuta'), //
+      ]) {
+        if (area == null) {
+          expect(towns.where((l) => l.startsWith('$town\t')), hasLength(1));
+        }
+        expect(
+            [
+              for (final p in presetsFor(TariffPlace(Country.world,
+                  cc: 'ES', placeName: town, area: area)))
+                if (p.id.startsWith('es_20td')) p.id
+            ],
+            ['es_20td_ceuta'],
+            reason: town);
+      }
     });
 
     test('Portugal: the new hours in the second half of 2027', () {

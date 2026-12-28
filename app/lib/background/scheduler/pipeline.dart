@@ -27,7 +27,9 @@ import '../../data/brightsky.dart';
 import '../../data/day_prices.dart';
 import '../../data/dk_grid_store.dart';
 import '../../data/forecast_fetch.dart';
+import '../../data/home_prices.dart';
 import '../../data/hour_prices.dart';
+import '../../data/own_price.dart' show homePriceActive;
 import '../../data/plan_anchor_store.dart';
 import '../../data/profiles.dart';
 import '../../data/rule_revocations.dart';
@@ -311,6 +313,9 @@ Future<void> _runMorningPipeline(
   // 30 s in all.
   final grid = DkGridStore.refreshFor(settings, timeout: timeout)
       .catchError((Object _) {});
+  // UURPRIJS THUIS: a box at home is asked only with the app open; the
+  // background plans with what is kept (data/home_prices.dart).
+  if (!background) await homePricesRefresh(settings);
   // Housemates (lib/sync): also from the background, so a phone that is
   // rarely opened still shares its runs. Never holds up the rest: it runs
   // next to the weather fetch, and is awaited before the log is read.
@@ -625,8 +630,13 @@ Future<void> _runMorningPipeline(
   // must plan them again, also within the hour ([pipelineRanRecently]).
   // Fixer 29 (review 72): nor when tomorrow's hourly prices were asked
   // for but not in yet: an app start once they are plans the cheap night.
+  // UURPRIJS THUIS: a box at home is looked up at any hour; before
+  // [kHomeTomorrowFromHour] a missing tomorrow is nothing to wait for.
   final tomorrowMissing = hourlyOffered(settings) &&
-      placeNow().hour >= tomorrowPricesFromHour(settings) &&
+      placeNow().hour >=
+          (homePriceActive(settings)
+              ? kHomeTomorrowFromHour
+              : tomorrowPricesFromHour(settings)) &&
       prices.length > 1 &&
       prices[1].isEmpty;
   lastRunTomorrowMissing = tomorrowMissing;

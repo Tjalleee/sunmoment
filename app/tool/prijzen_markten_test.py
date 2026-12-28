@@ -1,6 +1,7 @@
 """Tests for the price mirrors of New Zealand (prijzen_nz.py, EMI), Japan
-(prijzen_jepx.py, JEPX) and Ontario (prijzen_ieso.py, IESO), each behind
-its own app switch (kNzPrices, kJepxPrices, kIesoPrices; all off).
+(prijzen_jepx.py, JEPX), Ontario (prijzen_ieso.py, IESO) and Poland
+(prijzen_pl.py, PSE), each behind its own app switch (kNzPrices,
+kJepxPrices, kIesoPrices, kPlPrices).
 
     python3 -I -B -m unittest discover -s app/tool -p 'prijzen_markten_test.py'
 
@@ -15,8 +16,7 @@ Fixtures (app/test/fixtures/):
 - ieso_da_ozp_2026-12-22.xml: IESO's real report
   PUB_DAHourlyOntarioZonalPrice_20261222.xml (fetched 22-12-2026).
 - emi_prsl_2026-12-21_sample.csv: CONSTRUCTED in the documented PRSL
-  format (six columns, no header): EMI's zip links redirect to Azure blob
-  storage, which this build environment could not reach.
+  format (six columns, no header).
 """
 
 import contextlib
@@ -36,6 +36,7 @@ import prijzen_ieso  # noqa: E402
 import prijzen_jepx  # noqa: E402
 import prijzen_nem  # noqa: E402
 import prijzen_nz  # noqa: E402
+import prijzen_pl  # noqa: E402
 
 FIX = os.path.join(HERE, "..", "test", "fixtures")
 UTC = dt.timezone.utc
@@ -207,12 +208,17 @@ class NzTest(unittest.TestCase):
         with self.assertRaises(RuntimeError):
             prijzen_nz.build([""], self.NOW, MADE)
 
-    def test_listing_and_zip(self):
-        html = ('<a href="/Wholesale/Datasets/ForecastPrices/PRSL/2026/PRSL20261221.zip">x</a>'
-                '<a href="/Wholesale/Datasets/ForecastPrices/PRSL/2026/PRSL20261220.zip">y</a>'
-                '<a href="/Wholesale/Datasets/ForecastPrices/NRSL/2026/NRSL20261221.zip">z</a>')
-        self.assertEqual(prijzen_nz.listing(html)[-1],
-                         "/Wholesale/Datasets/ForecastPrices/PRSL/2026/PRSL20261221.zip")
+    def test_addresses_and_zip(self):
+        # The storage first, the old EMI address second; then the day
+        # before's.
+        urls = prijzen_nz.zip_urls(self.NOW)
+        self.assertEqual([u.rsplit("/", 2)[1:] for u in urls],
+                         [["2026", "PRSL20261221.zip"]] * 2 + [["2026", "PRSL20261220.zip"]] * 2)
+        self.assertEqual([u.split("/")[2] for u in urls[:2]],
+                         ["emidatasets.blob.core.windows.net", "www.emi.ea.govt.nz"])
+        # On 1 January New Zealand time last year's folder.
+        new_year = dt.datetime(2027, 1, 1, 8, 0, tzinfo=prijzen_nz.NZ)
+        self.assertTrue(prijzen_nz.zip_urls(new_year)[0].endswith("/2026/PRSL20261231.zip"))
         buf = io.BytesIO()
         with zipfile.ZipFile(buf, "w") as z:
             z.writestr("PRSL20261221221029.csv", _read("emi_prsl_2026-12-21_sample.csv"))
@@ -225,6 +231,96 @@ class NzTest(unittest.TestCase):
                 z.writestr("PRSL20261221221029.csv", _read("emi_prsl_2026-12-21_sample.csv"))
             written = prijzen_nz.run(os.path.join(d, "out"), MADE, [zp], self.NOW)
             self.assertEqual(len(written), 2)
+
+
+class PlTest(unittest.TestCase):
+    """PSE's answers are constructed here, in the shape of the API of
+    27-12-2026; the prices are invented."""
+
+    def answer(self, *days, skip=()):
+        rows = []
+        for day in days:
+            t, end = prijzen_pl.midnight_utc(day), prijzen_pl.midnight_utc(day + dt.timedelta(1))
+            k = 0
+            while t < end:
+                t += dt.timedelta(minutes=15)
+                if k not in skip:
+                    rows.append({"dtime": "02a:15 is not read", "period": "x",
+                                 "rce_pln": round(300.0 + k - 200 * (40 <= k < 44) * 2, 2),
+                                 "dtime_utc": t.strftime("%Y-%m-%d %H:%M:%S"),
+                                 "business_date": day.isoformat()})
+                k += 1
+        return json.dumps({"value": rows})
+
+    def test_a_winter_day(self):
+        day = dt.date(2026, 12, 28)
+        made = dt.datetime(2026, 12, 27, 23, 30, tzinfo=UTC)
+        files = prijzen_pl.build(self.answer(day), [day], made)
+        f = files["prijs/v1/PL/2026-12-28.json"]
+        # Polish midnight (CET, UTC+1); the first row ends at 23:15 UTC.
+        self.assertEqual(f["start"], "2026-12-27T23:00:00Z")
+        self.assertEqual((f["zone"], f["step"], f["unit"]), ("PL", 15, "PLN/MWh"))
+        self.assertEqual(len(f["p"]), 96)
+        self.assertEqual((f["p"][0], f["p"][40], f["p"][95]), (300.0, -60.0, 395.0))
+        # PSE's rule: source, the day it was fetched (Polish), processed.
+        self.assertIn("PSE S.A.", f["src"])
+        self.assertIn("według stanu na dzień 2026-12-28", f["src"])
+        self.assertIn("przetworzona", f["lic"])
+
+    def test_clock_change_days(self):
+        for day, quarters, start in ((dt.date(2026, 10, 25), 100, "2026-10-24T22:00:00Z"),
+                                     (dt.date(2026, 3, 29), 92, "2026-03-28T23:00:00Z")):
+            f = prijzen_pl.build(self.answer(day), [day], MADE)[f"prijs/v1/PL/{day}.json"]
+            self.assertEqual((len(f["p"]), f["start"]), (quarters, start))
+        url = prijzen_pl.url_for([dt.date(2026, 10, 24), dt.date(2026, 10, 25)])
+        self.assertIn("first=200", url)
+        self.assertIn("2026-10-24", url)
+
+    def test_no_tomorrow_yet_or_a_gap(self):
+        d, n = dt.date(2026, 12, 27), dt.date(2026, 12, 28)
+        self.assertEqual(list(prijzen_pl.build(self.answer(d), [d, n], MADE)),
+                         ["prijs/v1/PL/2026-12-27.json"])
+        self.assertEqual(prijzen_pl.build(self.answer(d, skip=(17,)), [d], MADE), {})
+        self.assertEqual(prijzen_pl.build('{"value": []}', [d], MADE), {})
+        bad = json.loads(self.answer(d))
+        bad["value"][3]["rce_pln"] = None
+        self.assertEqual(prijzen_pl.build(json.dumps(bad), [d], MADE), {})
+        with self.assertRaises(ValueError):
+            prijzen_pl.parse('{"error": "busy"}')
+
+    def test_refuses_until_pse_confirms(self):
+        self.assertIn(prijzen_pl.REUSE_ENV, prijzen_pl.refusal({}))
+        self.assertIsNone(prijzen_pl.refusal({prijzen_pl.REUSE_ENV: "1"}))
+        with tempfile.TemporaryDirectory() as out, \
+                mock.patch.dict(os.environ, {prijzen_pl.REUSE_ENV: ""}), \
+                mock.patch.object(prijzen_pl, "fetch") as fetch:
+            err = io.StringIO()
+            with contextlib.redirect_stderr(err):
+                self.assertEqual(prijzen_pl.main(["--out", out]), 2)
+            fetch.assert_not_called()
+            self.assertIn("Geweigerd", err.getvalue())
+            self.assertEqual(os.listdir(out), [])
+
+    def test_the_workflow_names_poland_only_with_the_variable(self):
+        if not __import__('os').path.exists(__import__('os').path.join(__import__('os').path.dirname(__import__('os').path.abspath(__file__)), '..', '../.github')):
+            raise __import__('unittest').SkipTest('needs workflow files that are not in the open export')
+        with open(os.path.join(HERE, "..", "..", ".github", "workflows", "prijzen.yml"),
+                  encoding="utf-8") as fh:
+            lines = fh.read().split("\n")
+        adds = [l for l in lines if l.strip().startswith("if ") and l.rstrip().endswith('pl"; fi')]
+        self.assertEqual(len(adds), 2)
+        for l in adds:
+            self.assertIn('[ "$PSE_REUSE_OK" = 1 ]', l)
+        self.assertNotIn('PSE_REUSE_OK: "1"', "\n".join(lines))
+
+    def test_run_from_a_saved_answer(self):
+        with tempfile.TemporaryDirectory() as out:
+            p = os.path.join(out, "a.json")
+            with open(p, "w", encoding="utf-8") as fh:
+                fh.write(self.answer(dt.date(2026, 12, 27), dt.date(2026, 12, 28)))
+            now = dt.datetime(2026, 12, 27, 14, 30, tzinfo=prijzen_pl.PL)
+            self.assertEqual(prijzen_pl.run(out, MADE, p, now),
+                             ["prijs/v1/PL/2026-12-27.json", "prijs/v1/PL/2026-12-28.json"])
 
 
 class OneBadFileTest(unittest.TestCase):
@@ -266,36 +362,63 @@ class OneBadFileTest(unittest.TestCase):
         return buf.getvalue()
 
     def nz_get(self, bodies):
+        """[bodies]: per part of the address (host or file name) the
+        answer; the first that fits counts."""
+        asked = []
+
         def get(url, **_):
-            for key, body in bodies.items():
-                if url.endswith(key):
+            asked.append(url)
+            for key, body in bodies:
+                if all(part in url for part in key.split()):
                     if isinstance(body, Exception):
                         raise body
                     return body
             raise AssertionError(url)
-        return mock.patch.object(prijzen_nz, "_get", get)
+        return asked, mock.patch.object(prijzen_nz, "_get", get)
 
-    def page(self, year, *days):
-        return "".join(f'<a href="/Wholesale/Datasets/ForecastPrices/PRSL/{year}/'
-                       f'PRSL{d}.zip">' for d in days).encode()
+    NZ_NOW = dt.datetime(2026, 12, 21, 19, 0, tzinfo=UTC)
 
-    def test_nz_first_days_of_january(self):
-        # 1 January 2027 in New Zealand: the page of 2027 answers 404.
-        now = dt.datetime(2026, 12, 31, 14, 0, tzinfo=UTC)
-        with self.nz_get({"PRSL/2027": OSError("404"),
-                          "PRSL/2026": self.page(2026, "20261230", "20261231"),
-                          "PRSL20261231.zip": self.zipped("x")}):
-            self.assertEqual(prijzen_nz.fetch(now), ["x"])
-        with self.nz_get({"PRSL/2027": OSError("404"), "PRSL/2026": OSError("503")}), \
-                self.assertRaises(OSError):
-            prijzen_nz.fetch(now)
+    def test_nz_storage_is_enough_without_emi(self):
+        asked, patch = self.nz_get([("blob PRSL20261221.zip", self.zipped("x"))])
+        with patch:
+            texts, err = self.quiet(prijzen_nz.fetch, self.NZ_NOW)
+        self.assertEqual((texts, len(asked), err), (["x"], 1, ""))
+
+    def test_nz_emi_when_the_storage_fails(self):
+        _, patch = self.nz_get([("blob", OSError("503")),
+                                ("www.emi PRSL20261221.zip", self.zipped("x"))])
+        with patch:
+            texts, err = self.quiet(prijzen_nz.fetch, self.NZ_NOW)
+        self.assertEqual(texts, ["x"])
+        self.assertIn("::warning::", err)
+
+    def test_nz_emi_answers_a_page_instead_of_a_zip(self):
+        _, patch = self.nz_get([("www.emi", b"<html>This site has moved</html>"),
+                                ("PRSL20261221.zip", OSError("503")),
+                                ("PRSL20261220.zip", self.zipped("y"))])
+        with patch:
+            texts, _ = self.quiet(prijzen_nz.fetch, self.NZ_NOW)
+        self.assertEqual(texts, ["y"])
+
+    def test_nz_not_there_yet_is_no_warning_and_nothing_is_an_error(self):
+        import urllib.error
+        gone = urllib.error.HTTPError("https://example.test/", 404, "nf", {}, None)
+        _, patch = self.nz_get([("PRSL20261221.zip", gone),
+                                ("PRSL20261220.zip", self.zipped("y"))])
+        with patch:
+            texts, err = self.quiet(prijzen_nz.fetch, self.NZ_NOW)
+        self.assertEqual(texts, ["y"])
+        self.assertNotIn("::warning::", err)
+        self.assertIn("PRSL20261221.zip", err)
+        _, patch = self.nz_get([("PRSL", OSError("503"))])
+        with patch, contextlib.redirect_stderr(io.StringIO()), self.assertRaises(OSError):
+            prijzen_nz.fetch(self.NZ_NOW)
 
     def test_nz_newest_zip_cut_off(self):
-        now = dt.datetime(2026, 12, 21, 14, 0, tzinfo=UTC)
-        with self.nz_get({"PRSL/2026": self.page(2026, "20261220", "20261221"),
-                          "PRSL20261221.zip": self.zipped("x")[:30],
-                          "PRSL20261220.zip": self.zipped("y")}):
-            texts, err = self.quiet(prijzen_nz.fetch, now)
+        _, patch = self.nz_get([("PRSL20261221.zip", self.zipped("x")[:30]),
+                                ("PRSL20261220.zip", self.zipped("y"))])
+        with patch:
+            texts, err = self.quiet(prijzen_nz.fetch, self.NZ_NOW)
         self.assertEqual(texts, ["y"])
         self.assertIn("PRSL20261221.zip", err)
 
@@ -340,7 +463,7 @@ class OneBadFileTest(unittest.TestCase):
 class PrijzenMarktTest(unittest.TestCase):
     def test_off_unless_named_and_failures_are_warnings(self):
         import prijzen
-        self.assertEqual(sorted(prijzen.MARKETS), ["ieso", "jepx", "nz"])
+        self.assertEqual(sorted(prijzen.MARKETS), ["ieso", "jepx", "nz", "pl"])
         with tempfile.TemporaryDirectory() as out:
             self.assertEqual(prijzen.run_markets([], out, MADE), [])
             err = io.StringIO()

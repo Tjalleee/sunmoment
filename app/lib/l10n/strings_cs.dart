@@ -1278,6 +1278,18 @@ class StringsCs extends Strings {
   String de60Voorstel(String watt) =>
       "Návrh: 60\u00A0% výkonu, $watt. Nové instalace bez chytrého měřiče často nesmějí dodávat víc. Změňte to, pokud je to u vás jinak.";
   @override
+  String get deVanaf2027Vraag =>
+      "Instalace uvedená do provozu 1. ledna 2027 nebo později";
+  @override
+  String get deVanaf2027Uitleg =>
+      "Pak často smíte do sítě dodávat nejvýš 50\u00A0% výkonu místo 60\u00A0%.";
+  @override
+  String de50Voorstel(String watt) =>
+      "Návrh: 50\u00A0% výkonu, $watt. Instalace spuštěné od roku 2027 často nesmějí dodávat víc, dokud nemají chytrý elektroměr s řídicí jednotkou. Změňte to, pokud je to u vás jinak.";
+  @override
+  String de50VoorstelGroot(String watt) =>
+      "Návrh: 50\u00A0% výkonu, $watt. Instalace od 20\u00A0kWp spuštěné od roku 2027 často nesmějí dodávat víc ani s chytrým elektroměrem. Změňte to, pokud je to u vás jinak.";
+  @override
   String get netUrenTitel =>
       "Levné hodiny sítě (§ 14a, modul 3)";
   @override
@@ -2568,6 +2580,51 @@ class StringsCs extends Strings {
   @override
   String get eigenPrijsOntkoppelVraag =>
       "Aplikace smaže vaše přihlašovací údaje k Tibberu a vaše ceny v tomto telefonu. Potom zase plánuje bez vaší vlastní ceny.";
+  @override
+  String thuisPrijsNiet(String bron) =>
+      "S cenami z $bron";
+  @override
+  String thuisPrijsBron(String bron) =>
+      "Zdroj: $bron (u vás doma)";
+  @override
+  String thuisPrijsSchakelaar(String bron) =>
+      "Plánovat s cenami z $bron";
+  @override
+  String get thuisPrijsVoor =>
+      "Aplikace pak plánuje s těmito cenami, ne s hodinovými cenami, které si stahuje sama.";
+  @override
+  String thuisPrijsUitleg(String bron) =>
+      "Aplikace čte vaše ceny elektřiny ve vaší vlastní wifi, přímo z $bron. Zůstávají v tomto telefonu. Aplikace bere cenu tak, jak ji $bron uvádí. Nejsou v ní daně a přirážka? Pak jsou bez nich i částky v aplikaci.";
+  @override
+  String thuisPrijsLezen(String bron) =>
+      "Aplikace žádá $bron o ceny.";
+  @override
+  String thuisPrijsGeen(String bron) =>
+      "$bron neposkytuje žádné ceny. Nejdřív tam nastavte svou cenu elektřiny.";
+  @override
+  String thuisPrijsVast(String bron) =>
+      "V $bron je cena celý den stejná. Kvůli ceně je tedy jedno, kdy něco zapnete.";
+  @override
+  String thuisPrijsWachtwoord(String bron) =>
+      "$bron chce heslo. Aplikace pak ceny nemůže číst.";
+  @override
+  String thuisPrijsBereik(String bron) =>
+      "$bron teď není k zastižení. Aplikace může ceny číst jen doma, ve vaší vlastní wifi.";
+  @override
+  String thuisPrijsOnleesbaar(String bron) =>
+      "Aplikace nedokáže přečíst odpověď z $bron.";
+  @override
+  String thuisPrijsMuntNiet(String bron, String munt) =>
+      "$bron uvádí ceny v měně $munt. S touto měnou aplikace plánovat neumí.";
+  @override
+  String thuisPrijsMuntAnders(String bron, String munt, String hier) =>
+      "$bron uvádí ceny v měně $munt, ale aplikace tu počítá v měně $hier. Zkontrolujte, zda je měna v $bron správná.";
+  @override
+  String get thuisPrijsDagNiet =>
+      "Ceny pro tento den ještě v tomto telefonu nejsou.";
+  @override
+  String get thuisPrijsOpen =>
+      "Otevřete aplikaci doma, ve své vlastní wifi. Pak si je stáhne.";
   @override
   String get onlineEigenPrijs =>
       "Vaše vlastní cena elektřiny, u Tibberu";
@@ -5907,8 +5964,14 @@ class StringsCs extends Strings {
   String get schattingAchtervoegsel =>
       " (odhad)";
   @override
+  String get uurprijzenNzOpDeDag =>
+      "Hodinové ceny na Novém Zélandu přicházejí až v daný den, obvykle během dopoledne.";
+  @override
   String get prijsBronNz =>
       "Hodinové ceny na Novém Zélandu: předpověď Electricity Authority, CC BY 4.0. Aplikace je řadí po dnech.";
+  @override
+  String prijsBronPse(String dag) =>
+      "Hodinové ceny v Polsku: RCE od PSE S.A. (raporty.pse.pl), staženo $dag. Aplikace data zpracovala a řadí je po dnech.";
   @override
   String get prijsOntarioRpp =>
       "Většina domácností v Ontariu platí pevný tarif podle denní doby. Zvolte to jen tehdy, když se vaše cena elektřiny každou hodinu mění s trhem.";
@@ -7625,7 +7688,13 @@ class StringsCs extends Strings {
       "Nejvýš 60\u00A0% do sítě";
   @override
   String get regelFeitExportgrens =>
-      "Dokud nemáte chytrý elektroměr, mohou mít panely s výkupní cenou dodávku do sítě omezenou na 60\u00A0% výkonu. Co je nad tím, propadá: v poledne za slunečných dnů ho využijte sami, například pro auto, bojler nebo domácí baterii.";
+      "Dokud nemáte chytrý elektroměr, mohou mít panely spuštěné před rokem 2027 s výkupní cenou dodávku do sítě omezenou na 60\u00A0% výkonu. Co je nad tím, propadá: v poledne za slunečných dnů ho využijte sami, například pro auto, bojler nebo domácí baterii.";
+  @override
+  String get regelFeitExportHelftTitel =>
+      "Panely od roku 2027: do sítě nejvýš 50\u00A0%";
+  @override
+  String get regelFeitExportHelft =>
+      "Panely spuštěné v roce 2027 nebo později mohou mít dodávku do sítě omezenou na 50\u00A0% výkonu, dokud nemají chytrý elektroměr s řídicí jednotkou. Od 20\u00A0kWp může omezení platit i potom. Do 2\u00A0kWp toto omezení neplatí. Zbytek využijte v poledne za slunečných dnů sami.";
   @override
   String get regelFeitNettariefTijdTitel =>
       "Síťový poplatek podle hodiny";
@@ -7766,6 +7835,9 @@ class StringsCs extends Strings {
   @override
   String regelFeitMeldNa(String naam) =>
       "Zaregistrujte nové solární panely: $naam. Když to uděláte do čtyř týdnů od spuštění, stihnete to včas.";
+  @override
+  String get regelNetbeheerderDno =>
+      "u svého regionálního provozovatele sítě (DNO)";
   @override
   String get regelFeitMeldVoorTitel =>
       "Nejdřív ohlásit, potom zapnout";

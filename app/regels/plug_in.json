@@ -119,13 +119,13 @@
       "watts": 800,
       "below": true,
       "source": {
-        "name": "Klima-Agence, Centrale électrique sur balcon (article in the Waldbillig municipal paper, 2023)",
+        "name": "Klima-Agence, Centrale électrique sur balcon (2023)",
         "doc": "internal notes",
         "checked": "2026-12-24",
         "url": "https://waldbillig.lu/_res/uploads/article-solarenergie-waldbillig.pdf"
       },
       "review_by": "2027-11-01",
-      "note": "Klima-Agence: \"la puissance d'une telle centrale ne doit pas dépasser 799 W (Puissance de l'onduleur)\" / \"maximal 799 W (Wechselrichterleistung)\". So in practice below 800 W (masterplan §9); Klimabonus only when a professional installs it. Not on a ministry or ILR page."
+      "note": "Klima-Agence: \"la puissance d'une telle centrale ne doit pas dépasser 799 W (Puissance de l'onduleur)\" / \"maximal 799 W (Wechselrichterleistung)\". So in practice below 800 W (masterplan §9); Klimabonus only when a professional installs it. Not on a ministry or ILR page. The source is an article in the municipal paper of Waldbillig."
     },
     {
       "id": "plug-gb",
@@ -483,13 +483,13 @@
       "watts": 1200,
       "valid_from": "2027-01-01",
       "source": {
-        "name": "KQED, \"California officially legalizes balcony solar\" (SB 868, Chapter 985, Statutes of 2026), with the Assembly Utilities and Energy Committee analysis",
+        "name": "KQED, \"California officially legalizes balcony solar\" (SB 868, Chapter 985, Statutes of 2026)",
         "url": "https://kqed.org/science/2002120/california-officially-legalizes-balcony-solar-opening-the-market-to-the-new-technology",
         "doc": "internal notes",
         "checked": "2026-12-03"
       },
       "review_by": "2027-03-01",
-      "note": "KQED: \"The balcony solar systems must not generate more than 1,200 watts per home\"; \"The legislation goes into effect in 2027, and sunsets Jan. 1, 2030\"; registration is \"free, straightforward, and immediate\". Assembly committee analysis (June 2026, https://autl.assembly.ca.gov/system/files/2026-06/sb-868-wiener_0.pdf): \"Has a maximum aggregated AC output of 1,200 watts per dwelling\"; a utility may require registration \"via a simple online registration form\". pv magazine (2 October 2026) says the same. leginfo (final law text) refuses our reader: open it when it can be reached.",
+      "note": "KQED: \"The balcony solar systems must not generate more than 1,200 watts per home\"; \"The legislation goes into effect in 2027, and sunsets Jan. 1, 2030\"; registration is \"free, straightforward, and immediate\". Assembly committee analysis (June 2026, https://autl.assembly.ca.gov/system/files/2026-06/sb-868-wiener_0.pdf): \"Has a maximum aggregated AC output of 1,200 watts per dwelling\"; a utility may require registration \"via a simple online registration form\". pv magazine (2 October 2026) says the same. leginfo (final law text) refuses our reader: open it when it can be reached. Read with the analysis of the Assembly Utilities and Energy Committee.",
       "valid_until": "2029-12-31"
     },
     {

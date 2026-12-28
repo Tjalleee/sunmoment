@@ -125,6 +125,7 @@ const List<SettingsKeyInfo> settingsRegistry = [
   // EIGEN-PRIJS (21 Dec 2026): the Tibber home of this phone's own login;
   // not shared (the token stays on this phone, a housemate has none).
   SettingsKeyInfo('tibberHome', _h, ResetGroup.price),
+  SettingsKeyInfo('homePrice', _h, ResetGroup.price),
   SettingsKeyInfo('exportedKwh', _h, ResetGroup.price, shared: true),
   SettingsKeyInfo('noPanels', _h, ResetGroup.roof, shared: true, csv: true),
   SettingsKeyInfo('priceContract', _h, ResetGroup.price, shared: true),
@@ -164,6 +165,8 @@ const List<SettingsKeyInfo> settingsRegistry = [
   SettingsKeyInfo('exportLimitW', _h, ResetGroup.roof, shared: true),
   // Persona audit F1/F2: Germany, system since 25 February 2025.
   SettingsKeyInfo('deNewSystem', _h, ResetGroup.roof, shared: true),
+  // Germany: that system started in 2027 or later (50 %).
+  SettingsKeyInfo('deFrom2027', _h, ResetGroup.roof, shared: true),
   // Persona audit F3: Germany, the grid operator's cheap hours (§ 14a).
   SettingsKeyInfo('gridCheapBlocks', _h, ResetGroup.price, shared: true),
   SettingsKeyInfo('gridFeeId', _h, ResetGroup.price, shared: true),

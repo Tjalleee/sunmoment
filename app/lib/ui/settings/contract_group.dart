@@ -40,7 +40,7 @@ import '../../config.dart'
         energinetPricesEnabled,
         priceChangeEnabled,
         tibberOn;
-import '../../data/tibber_prices.dart' show tibberActive;
+import '../../data/own_price.dart' show homePriceSources, ownPriceActive;
 import '../own_price_screen.dart';
 import 'epsilon_fields.dart' show ContractEndRow;
 import 'price_change.dart';
@@ -199,38 +199,32 @@ class ContractGroup extends SettingsGroup {
             trailing: const AppIcon(Icons.chevron_right),
             onTap: _pickGridCompany,
           ),
-        // EIGEN-PRIJS (21 Dec 2026, test builds only): "Je eigen
-        // stroomprijs" with the user's own Tibber account, for a dynamic
+        // EIGEN-PRIJS (21 Dec 2026): "Je eigen stroomprijs": with a linked
+        // box that can tell the prices (evcc, an AMS reader), or, in test
+        // builds, with the user's own Tibber account for a dynamic
         // contract (also where the app has no zone prices, as in the
         // Netherlands).
-        if (tibberOn &&
-            s.offGrid == null &&
-            (s.contract?.kind == ContractKind.dynamic ||
-                s.tibberHomeId != null))
-          ListTile(
-            key: const ValueKey('instellingen_eigen_prijs'),
-            contentPadding: EdgeInsets.zero,
-            leading: const AppIcon(Icons.bolt),
-            title: Text(S.eigenPrijsTitel),
-            // When Tibber no longer takes the login: "log in again".
-            subtitle: s.tibberHomeId != null
-                ? TibberSourceText(settings: s)
-                : Text(S.eigenPrijsNiet),
-            trailing: const AppIcon(Icons.chevron_right),
-            onTap: () async {
-              await Navigator.of(context).push<void>(MaterialPageRoute(
-                  builder: (_) => OwnPriceScreen(settings: s, save: save)));
-              if (mounted) setState(() {});
-            },
-          ),
+        if (s.offGrid == null &&
+            (homePriceSources(s).isNotEmpty ||
+                tibberOn &&
+                    (s.contract?.kind == ContractKind.dynamic ||
+                        s.tibberHomeId != null)))
+          OwnPriceTile(
+              key: const ValueKey('instellingen_eigen_prijs'),
+              settings: s,
+              save: save,
+              padding: EdgeInsets.zero,
+              onBack: () {
+                if (mounted) setState(() {});
+              }),
         // r4-d: "Je eigen prijs per kWh" (all-in), as from the price strip
         // and the contract check: only for hourly prices, in EUR (the
         // exchange prices are in EUR) or DKK (review 5, §2.18).
         // Fixer 21 (review r49): only where the app shows hourly prices,
         // as the hint under "Je stroomprijs" ([_priceHint]).
-        // EIGEN-PRIJS: not with the own Tibber price (that is all in).
+        // EIGEN-PRIJS: not with an own price (that is what the user pays).
         if (s.dynamicContract &&
-            !tibberActive(s) &&
+            !ownPriceActive(s) &&
             compareKindFor(s) == CompareKind.hourly &&
             allInCurrencies.contains(s.currency))
           ListTile(
@@ -252,7 +246,7 @@ class ContractGroup extends SettingsGroup {
         // R3-C (review 6, §1.11, E-11; Germany and Denmark): paid per
         // hour for what goes back? Then the feed-in value follows the
         // exchange price of the hour.
-        // EIGEN-PRIJS: with the own Tibber price only where the place has
+        // EIGEN-PRIJS: with the own price only where the place has
         // a price zone ([Settings.exportHourlyAsked]).
         if (s.exportHourlyAsked)
           // Review 9 #12 (R9B): the same large switch as the others.

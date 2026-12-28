@@ -1214,10 +1214,10 @@ class StringsFi extends Strings {
   // u4price (update 4, a50 #19 #28)
   @override
   String prijsNegatiefKaal(String van, String tot, {required bool isToday}) =>
-      "Pörssihinta on negatiivinen ${isToday ? "tänään" : "huomenna"} klo $van–$tot. Silti jokin muu aika on halvempi, koska siirtomaksut ovat silloin korkeammat.";
+      "Pörssihinta on negatiivinen ${isToday ? "tänään" : "huomenna"} klo $van–$tot. Silti jokin muu aika on halvempi, koska siirtomaksut ovat näinä tunteina korkeammat.";
   @override
   String prijsNegatiefNuKaal(String tot) =>
-      "Pörssihinta on nyt negatiivinen, klo $tot asti. Silti jokin muu aika on halvempi, koska siirtomaksut ovat silloin korkeammat.";
+      "Pörssihinta on nyt negatiivinen, klo $tot asti. Silti jokin muu aika on halvempi, koska siirtomaksut ovat näinä tunteina korkeammat.";
   @override
   String deNegatief(String uren, {required bool isToday}) =>
       "Saksassa pörssihinta on negatiivinen ${isToday ? "tänään" : "huomenna"} $uren.";
@@ -1264,6 +1264,18 @@ class StringsFi extends Strings {
   @override
   String de60Voorstel(String watt) =>
       "Ehdotus: 60\u00A0% tehosta, $watt. Uudet järjestelmät ilman älymittaria eivät usein saa syöttää enempää. Muuta sitä, jos sinulla on toisin.";
+  @override
+  String get deVanaf2027Vraag =>
+      "Järjestelmä käytössä 1.1.2027 tai myöhemmin";
+  @override
+  String get deVanaf2027Uitleg =>
+      "Silloin verkkoon saa usein syöttää enintään 50\u00A0% tehosta eikä 60\u00A0%.";
+  @override
+  String de50Voorstel(String watt) =>
+      "Ehdotus: 50\u00A0% tehosta, $watt. Vuonna 2027 tai myöhemmin käyttöön otetut järjestelmät eivät usein saa syöttää enempää, ennen kuin älymittari ja ohjausyksikkö on asennettu. Muuta sitä, jos sinulla on toisin.";
+  @override
+  String de50VoorstelGroot(String watt) =>
+      "Ehdotus: 50\u00A0% tehosta, $watt. Vuonna 2027 tai myöhemmin käyttöön otetut vähintään 20\u00A0kWp:n järjestelmät eivät usein saa syöttää enempää edes älymittarin kanssa. Muuta sitä, jos sinulla on toisin.";
   @override
   String get netUrenTitel =>
       "Edulliset verkkotunnit (§ 14a, moduuli 3)";
@@ -2555,6 +2567,51 @@ class StringsFi extends Strings {
   @override
   String get eigenPrijsOntkoppelVraag =>
       "Sovellus poistaa Tibber-kirjautumisesi ja hintasi tästä puhelimesta. Sen jälkeen se suunnittelee taas ilman omaa hintaasi.";
+  @override
+  String thuisPrijsNiet(String bron) =>
+      "Hinnat lähteestä $bron";
+  @override
+  String thuisPrijsBron(String bron) =>
+      "Lähde: $bron (kotonasi)";
+  @override
+  String thuisPrijsSchakelaar(String bron) =>
+      "Suunnittele hinnoilla lähteestä $bron";
+  @override
+  String get thuisPrijsVoor =>
+      "Sovellus suunnittelee silloin näillä hinnoilla eikä tuntihinnoilla, jotka se hakee itse.";
+  @override
+  String thuisPrijsUitleg(String bron) =>
+      "Sovellus lukee sähkön hintasi omassa wifissäsi, suoraan lähteestä $bron. Ne pysyvät tässä puhelimessa. Sovellus käyttää hintaa sellaisena kuin $bron sen antaa. Eivätkö verot ja marginaali ole mukana? Silloin ne puuttuvat myös sovelluksen summista.";
+  @override
+  String thuisPrijsLezen(String bron) =>
+      "Sovellus pyytää hintoja lähteestä $bron.";
+  @override
+  String thuisPrijsGeen(String bron) =>
+      "$bron ei anna hintoja. Aseta siellä ensin sähkön hintasi.";
+  @override
+  String thuisPrijsVast(String bron) =>
+      "$bron: hinta on sama koko päivän. Hinnan kannalta ei siis ole väliä, milloin laitat jotain päälle.";
+  @override
+  String thuisPrijsWachtwoord(String bron) =>
+      "$bron pyytää salasanaa. Silloin sovellus ei voi lukea hintoja.";
+  @override
+  String thuisPrijsBereik(String bron) =>
+      "$bron ei ole nyt tavoitettavissa. Sovellus voi lukea hinnat vain kotona, omassa wifissäsi.";
+  @override
+  String thuisPrijsOnleesbaar(String bron) =>
+      "Sovellus ei osaa lukea vastausta, jonka $bron antoi.";
+  @override
+  String thuisPrijsMuntNiet(String bron, String munt) =>
+      "$bron antaa hinnat valuutassa $munt. Sovellus ei voi suunnitella sillä valuutalla.";
+  @override
+  String thuisPrijsMuntAnders(String bron, String munt, String hier) =>
+      "$bron antaa hinnat valuutassa $munt, mutta sovellus laskee täällä valuutassa $hier. Tarkista, onko valuutta oikein: $bron.";
+  @override
+  String get thuisPrijsDagNiet =>
+      "Tämän päivän hinnat eivät ole vielä tässä puhelimessa.";
+  @override
+  String get thuisPrijsOpen =>
+      "Avaa sovellus kotona, omassa wifissäsi. Silloin se hakee ne.";
   @override
   String get onlineEigenPrijs =>
       "Oma sähkön hintasi, Tibberiltä";
@@ -5899,8 +5956,14 @@ class StringsFi extends Strings {
   String get schattingAchtervoegsel =>
       " (arvio)";
   @override
+  String get uurprijzenNzOpDeDag =>
+      "Uuden-Seelannin tuntihinnat tulevat vasta samana päivänä, yleensä aamupäivän aikana.";
+  @override
   String get prijsBronNz =>
       "Tuntihinnat Uudessa-Seelannissa: Electricity Authorityn ennuste, CC BY 4.0. Sovellus järjestää ne päivittäin.";
+  @override
+  String prijsBronPse(String dag) =>
+      "Tuntihinnat Puolassa: RCE, PSE S.A. (raporty.pse.pl), haettu $dag. Sovellus on käsitellyt tietoja ja järjestää ne päivittäin.";
   @override
   String get prijsOntarioRpp =>
       "Useimmat kotitaloudet Ontariossa maksavat kiinteää aikatariffia. Valitse tämä vain, jos sähkösi hinta muuttuu markkinoiden mukana tunneittain.";
@@ -7614,7 +7677,13 @@ class StringsFi extends Strings {
       "Verkkoon enintään 60\u00A0%";
   @override
   String get regelFeitExportgrens =>
-      "Kunnes älymittari on asennettu, syöttötariffin piirissä olevien paneelien verkkoon syöttö voi olla rajattu 60 prosenttiin tehosta. Yli menevä osa menee hukkaan: käytä se aurinkoisina keskipäivinä itse, esimerkiksi autoon, lämminvesivaraajaan tai kotiakkuun.";
+      "Kunnes älymittari on asennettu, ennen vuotta 2027 käyttöön otettujen, syöttötariffin piirissä olevien paneelien verkkoon syöttö voi olla rajattu 60 prosenttiin tehosta. Yli menevä osa menee hukkaan: käytä se aurinkoisina keskipäivinä itse, esimerkiksi autoon, lämminvesivaraajaan tai kotiakkuun.";
+  @override
+  String get regelFeitExportHelftTitel =>
+      "Paneelit vuodesta 2027: syöttö enintään 50\u00A0%";
+  @override
+  String get regelFeitExportHelft =>
+      "Vuonna 2027 tai myöhemmin käyttöön otettavien paneelien syöttö verkkoon voi olla rajattu 50 prosenttiin tehosta, kunnes älymittari ja ohjausyksikkö on asennettu. Vähintään 20\u00A0kWp:n järjestelmissä raja voi jäädä voimaan senkin jälkeen. Enintään 2\u00A0kWp:n järjestelmiä raja ei koske. Käytä loput itse aurinkoisina keskipäivinä.";
   @override
   String get regelFeitNettariefTijdTitel =>
       "Siirtomaksu kellonajan mukaan";
@@ -7755,6 +7824,9 @@ class StringsFi extends Strings {
   @override
   String regelFeitMeldNa(String naam) =>
       "Rekisteröi uudet aurinkopaneelit: $naam. Jos teet sen neljän viikon kuluessa käyttöönotosta, olet ajoissa.";
+  @override
+  String get regelNetbeheerderDno =>
+      "alueesi verkkoyhtiölle (DNO)";
   @override
   String get regelFeitMeldVoorTitel =>
       "Ilmoita ensin, kytke sitten";

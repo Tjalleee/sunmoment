@@ -24,7 +24,7 @@ import '../data/day_prices.dart';
 import '../data/prices_reminder.dart';
 import '../data/savings.dart';
 import '../data/settings.dart';
-import '../data/tibber_prices.dart' show tibberActive;
+import '../data/own_price.dart' show ownPriceActive;
 import '../data/shift_log.dart';
 import '../data/sun_log.dart';
 import '../l10n/strings.dart';
@@ -50,7 +50,8 @@ import 'whole_words.dart';
 import 'why_sheet.dart';
 import 'why_text.dart';
 import 'today/extras.dart' show enterYesterdayYield;
-import 'today/tariff_day.dart' show trivialMoney; // u1price (S5)
+import 'today/tariff_day.dart'
+    show missingHourlyPricesNote, trivialMoney; // u1price (S5)
 import 'latin_digits.dart';
 import 'month_history_screen.dart';
 import 'app_icon.dart';
@@ -1278,7 +1279,7 @@ class _ContractCompareCardState extends State<ContractCompareCard> {
           today,
           if (today.hour >= tomorrowPricesFromHour(s)) tomorrow,
         ])
-          // EIGEN-PRIJS: the own Tibber price when linked.
+          // EIGEN-PRIJS: the own price when linked.
           fetchHourlyDayPrices(s, isoDay(d)),
       ]);
     } finally {
@@ -1700,10 +1701,10 @@ class _ContractCompareCardState extends State<ContractCompareCard> {
               _field(_b, hourly ? S.vergelijkVast : S.vergelijkDuur,
                   'vergelijk_b'),
             ],
-            // EIGEN-PRIJS: not with the own Tibber price (all in).
+            // EIGEN-PRIJS: not with the own price (all in).
             if (hourly &&
                 allInCurrencies.contains(s.currency) &&
-                !tibberActive(s))
+                !ownPriceActive(s))
               Wrap(spacing: 8, children: [
                 TextButton.icon(
                   key: const ValueKey('vergelijk_formule_open'),
@@ -1732,7 +1733,7 @@ class _ContractCompareCardState extends State<ContractCompareCard> {
                   // missing too: an outage or no internet, not "later
                   // today" (as Today says it, group T).
                   _formulaHours == 0
-                      ? S.uurprijzenVandaagNiet
+                      ? missingHourlyPricesNote(s, placeNow(), isToday: true)
                       : S.vergelijkFormuleUitleg(_formulaHours!),
                   key: const ValueKey('vergelijk_formule_uitleg'),
                   style: muted),

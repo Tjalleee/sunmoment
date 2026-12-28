@@ -1267,6 +1267,18 @@ class StringsPl extends Strings {
   String de60Voorstel(String watt) =>
       "Propozycja: 60% mocy, $watt. Nowe instalacje bez inteligentnego licznika często nie mogą oddawać więcej. Zmień to, jeśli u ciebie jest inaczej.";
   @override
+  String get deVanaf2027Vraag =>
+      "Instalacja uruchomiona 1 stycznia 2027 lub później";
+  @override
+  String get deVanaf2027Uitleg =>
+      "Wtedy często można oddawać do sieci najwyżej 50% mocy zamiast 60%.";
+  @override
+  String de50Voorstel(String watt) =>
+      "Propozycja: 50% mocy, $watt. Instalacje uruchomione od 2027 roku często nie mogą oddawać więcej, dopóki nie ma inteligentnego licznika z modułem sterującym. Zmień to, jeśli u ciebie jest inaczej.";
+  @override
+  String de50VoorstelGroot(String watt) =>
+      "Propozycja: 50% mocy, $watt. Instalacje od 20\u00A0kWp uruchomione od 2027 roku często nie mogą oddawać więcej, nawet z inteligentnym licznikiem. Zmień to, jeśli u ciebie jest inaczej.";
+  @override
   String get netUrenTitel =>
       "Tanie godziny sieciowe (§ 14a, moduł 3)";
   @override
@@ -2557,6 +2569,51 @@ class StringsPl extends Strings {
   @override
   String get eigenPrijsOntkoppelVraag =>
       "Aplikacja usunie twoje dane logowania do Tibber i ceny z tego telefonu. Potem znów będzie planować bez twojej ceny.";
+  @override
+  String thuisPrijsNiet(String bron) =>
+      "Z cenami z $bron";
+  @override
+  String thuisPrijsBron(String bron) =>
+      "Źródło: $bron (u ciebie w domu)";
+  @override
+  String thuisPrijsSchakelaar(String bron) =>
+      "Planuj z cenami z $bron";
+  @override
+  String get thuisPrijsVoor =>
+      "Aplikacja planuje wtedy z tymi cenami, a nie z cenami godzinowymi, które pobiera sama.";
+  @override
+  String thuisPrijsUitleg(String bron) =>
+      "Aplikacja odczytuje twoje ceny prądu w twojej własnej sieci Wi-Fi, prosto z $bron. Zostają na tym telefonie. Aplikacja bierze cenę taką, jaką podaje $bron. Nie ma w niej podatków i marży? Wtedy kwoty w aplikacji też są bez nich.";
+  @override
+  String thuisPrijsLezen(String bron) =>
+      "Aplikacja prosi $bron o ceny.";
+  @override
+  String thuisPrijsGeen(String bron) =>
+      "$bron nie podaje cen. Najpierw ustaw tam swoją cenę prądu.";
+  @override
+  String thuisPrijsVast(String bron) =>
+      "W $bron cena jest taka sama przez cały dzień. Dla ceny nie ma więc znaczenia, kiedy coś włączysz.";
+  @override
+  String thuisPrijsWachtwoord(String bron) =>
+      "$bron wymaga hasła. Aplikacja nie może wtedy odczytać cen.";
+  @override
+  String thuisPrijsBereik(String bron) =>
+      "$bron jest teraz poza zasięgiem. Aplikacja może odczytać ceny tylko w domu, w twojej własnej sieci Wi-Fi.";
+  @override
+  String thuisPrijsOnleesbaar(String bron) =>
+      "Aplikacja nie może odczytać odpowiedzi z $bron.";
+  @override
+  String thuisPrijsMuntNiet(String bron, String munt) =>
+      "$bron podaje ceny w walucie $munt. Z tą walutą aplikacja nie może planować.";
+  @override
+  String thuisPrijsMuntAnders(String bron, String munt, String hier) =>
+      "$bron podaje ceny w walucie $munt, ale aplikacja liczy tu w walucie $hier. Sprawdź, czy waluta w $bron jest właściwa.";
+  @override
+  String get thuisPrijsDagNiet =>
+      "Cen na ten dzień nie ma jeszcze na tym telefonie.";
+  @override
+  String get thuisPrijsOpen =>
+      "Otwórz aplikację w domu, w swojej sieci Wi-Fi. Wtedy je pobierze.";
   @override
   String get onlineEigenPrijs =>
       "Twoja własna cena prądu, w Tibber";
@@ -5912,8 +5969,14 @@ class StringsPl extends Strings {
   String get schattingAchtervoegsel =>
       " (szacunek)";
   @override
+  String get uurprijzenNzOpDeDag =>
+      "Ceny godzinowe w Nowej Zelandii pojawiają się dopiero w danym dniu, zwykle w ciągu przedpołudnia.";
+  @override
   String get prijsBronNz =>
       "Ceny godzinowe w Nowej Zelandii: prognoza Electricity Authority, CC BY 4.0. Aplikacja szereguje je w ramach dnia.";
+  @override
+  String prijsBronPse(String dag) =>
+      "Ceny godzinowe w Polsce: RCE, PSE S.A. (raporty.pse.pl), według stanu na dzień $dag. Informacja została przetworzona: aplikacja szereguje ceny w ramach dnia.";
   @override
   String get prijsOntarioRpp =>
       "Większość gospodarstw domowych w Ontario płaci stałą taryfę strefową. Wybierz to tylko wtedy, gdy twoja cena prądu zmienia się co godzinę razem z rynkiem.";
@@ -7645,7 +7708,13 @@ class StringsPl extends Strings {
       "Najwyżej 60% do sieci";
   @override
   String get regelFeitExportgrens =>
-      "Dopóki nie ma inteligentnego licznika, oddawanie prądu z paneli z taryfą za oddawaną energię bywa ograniczone do 60% ich mocy. Reszta przepada: w słoneczne południa zużyj ją na miejscu, na przykład na samochód, bojler lub domowy magazyn energii.";
+      "Dopóki nie ma inteligentnego licznika, oddawanie prądu z paneli sprzed 2027 roku z taryfą za oddawaną energię bywa ograniczone do 60% ich mocy. Reszta przepada: w słoneczne południa zużyj ją na miejscu, na przykład na samochód, bojler lub domowy magazyn energii.";
+  @override
+  String get regelFeitExportHelftTitel =>
+      "Panele od 2027 roku: do sieci najwyżej 50%";
+  @override
+  String get regelFeitExportHelft =>
+      "Oddawanie prądu z paneli uruchomionych w 2027 roku lub później bywa ograniczone do 50% ich mocy, dopóki nie ma inteligentnego licznika z modułem sterującym. Od 20\u00A0kWp limit może zostać także później. Do 2\u00A0kWp ten limit nie obowiązuje. Resztę zużyj na miejscu w słoneczne południa.";
   @override
   String get regelFeitNettariefTijdTitel =>
       "Opłata sieciowa zależna od godziny";
@@ -7786,6 +7855,9 @@ class StringsPl extends Strings {
   @override
   String regelFeitMeldNa(String naam) =>
       "Zgłoś nowe panele słoneczne: $naam. Jeśli zrobisz to w ciągu czterech tygodni od uruchomienia, zdążysz na czas.";
+  @override
+  String get regelNetbeheerderDno =>
+      "u regionalnego operatora sieci (DNO)";
   @override
   String get regelFeitMeldVoorTitel =>
       "Najpierw zgłoś, potem włącz";

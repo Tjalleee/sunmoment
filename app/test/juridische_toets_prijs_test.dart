@@ -58,9 +58,9 @@ void main() {
     priceEstimateEnabled = kPriceEstimate;
   });
 
-  test('the switches stay off', () {
+  test('the switches: New Zealand on, the others stay off', () {
     expect(kPriceEstimate, isFalse);
-    expect(kNzPrices, isFalse);
+    expect(kNzPrices, isTrue);
     expect(kIesoPrices, isFalse);
     expect(kNlPrices, isFalse);
   });

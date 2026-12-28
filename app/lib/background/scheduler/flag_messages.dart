@@ -20,7 +20,7 @@ import '../../data/day_prices.dart' show priceZoneFor;
 import '../../data/savings.dart' show currencyDecimals;
 import '../../data/settings.dart';
 import '../../data/sun_log.dart';
-import '../../data/tibber_prices.dart' show tibberActive;
+import '../../data/own_price.dart' show ownPriceActive;
 import '../../data/yield_log.dart';
 import '../../feedback/error_log.dart';
 import '../../l10n/strings.dart';
@@ -80,11 +80,11 @@ bool _awake(Settings s, DateTime w) {
         required DateTime? lockAtUtc,
         List<PriceHour> hours = const []}) {
   if (!s.priceAlert || !hourlyOffered(s) || s.quietOn(day)) return null;
-  // EIGEN-PRIJS: with the own Tibber price and no own limit, the hours
+  // EIGEN-PRIJS: with the own price and no own limit, the hours
   // are what the user pays: "under nul" is that price under 0, said as
   // the own price, not as the exchange price.
   final limit = s.priceAlertLimit ??
-      (tibberActive(s) && s.allInHere != null ? 0.0 : null);
+      (ownPriceActive(s) && s.allInHere != null ? 0.0 : null);
   final f = limit == null ? null : s.allInHere;
   bool low(PriceHour h) {
     // Group AO (round 7): never on our own estimate ([PriceHour.est],

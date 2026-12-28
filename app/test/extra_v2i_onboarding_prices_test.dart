@@ -464,8 +464,13 @@ void main() {
       secrets = debugTibberSecrets;
       debugTibberSecrets = const _NoDelete();
       debugTibberReset();
+      // The Tibber part shows only in a build with a client id.
+      debugTibberClientId = 'client-x';
     });
-    tearDown(() => debugTibberSecrets = secrets);
+    tearDown(() {
+      debugTibberSecrets = secrets;
+      debugTibberClientId = null;
+    });
 
     testWidgets('an unlink the phone refuses says so and keeps the link',
         (t) async {

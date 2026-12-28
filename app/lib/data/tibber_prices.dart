@@ -44,15 +44,11 @@ import '../devices/cloud_http.dart';
 import '../devices/device_reader.dart' show DeviceException;
 import '../devices/device_secrets.dart';
 import '../feedback/error_log.dart';
-import '../core/dk_grid.dart' show kDkkPerEur;
 import 'day_prices.dart' show DayPrices, kMaxPlausiblePrice, placeDaySlice;
+import 'own_price.dart';
 import 'net_log.dart' show NetService, NetSent;
 import 'settings.dart';
 import '../sync/crypto.dart' show SyncCrypto;
-
-/// What the hourly prices are known under (in place of a price zone's
-/// code): the user's own Tibber price.
-const kTibberZone = 'TIBBER';
 
 /// Tibber: tomorrow's prices are published "from about 13:00 Central
 /// European time".
@@ -68,18 +64,6 @@ const kTibberMinGap = Duration(hours: 2);
 /// is always passing, and the plan has no prices while it lasts.
 const kTibberTodayGap = Duration(minutes: 15);
 
-/// A gap in the middle of a day of at most this many quarters (an hour)
-/// is filled with the quarter before it ([tibberFillGaps]); a longer one
-/// stays a gap.
-const kTibberMaxFill = 4;
-
-/// The currencies whose Tibber prices the planner takes: its fixed
-/// limits are in EUR per MWh (core/price_advice.dart), and DKK is held
-/// at the euro by the fixed peg the app already uses (core/dk_grid.dart,
-/// kDkkPerEur). Any other currency: no own price (no exchange rate is
-/// invented), and "Je eigen stroomprijs" says so.
-const kTibberCurrencies = {'EUR', 'DKK'};
-
 /// The smallest set of scopes (https://data-api.tibber.com/docs/auth/).
 const kTibberScopes = 'offline_access data-api-homes-read data-api-prices-read';
 
@@ -90,8 +74,9 @@ const kTibberSecretKey = 'tibber.oauth';
 const kTibberPricesKey = 'tibber_prices_v1';
 
 /// Whether the plan uses the user's own Tibber price: the feature is on
-/// in this build and a Tibber home is chosen.
-bool tibberActive(Settings s) => tibberOn && s.tibberHomeId != null;
+/// in this build, a Tibber home is chosen and no box at home tells the
+/// price ([ownPriceSourceOf]).
+bool tibberActive(Settings s) => ownPriceSourceOf(s) == OwnPriceSource.tibber;
 
 // ---------------------------------------------------------------------------
 // PKCE and the login address.
@@ -444,34 +429,6 @@ TibberPricePage parseTibberPrices(Object? j) {
   return (currency: cur, perKwh: out);
 }
 
-/// The kept prices as [DayPrices] runs (each without gaps), zone
-/// [kTibberZone], per MWh (×1000 of [perKwh]; tibberDayPrices first
-/// turns them into EUR, the unit the planner's prices are in).
-List<DayPrices> tibberRuns(Map<int, double> perKwh) {
-  final keys = perKwh.keys.toList()..sort();
-  final runs = <DayPrices>[];
-  var start = -1;
-  var vals = <double>[];
-  void close() {
-    if (vals.isEmpty) return;
-    runs.add(DayPrices(
-        zone: kTibberZone,
-        day: '',
-        startUtc: DateTime.fromMillisecondsSinceEpoch(start * 1000, isUtc: true),
-        step: const Duration(minutes: 15),
-        prices: vals));
-    vals = <double>[];
-  }
-
-  for (final k in keys) {
-    if (vals.isNotEmpty && k != start + vals.length * 900) close();
-    if (vals.isEmpty) start = k;
-    vals.add(perKwh[k]! * 1000);
-  }
-  close();
-  return runs;
-}
-
 /// What is kept: the home, the currency, when last asked, the prices.
 class _Kept {
   final String? home;
@@ -648,77 +605,29 @@ Future<void> _refreshPrices(Settings s, {required bool force}) async {
   }
 }
 
-/// [perKwh] with each gap of at most [kTibberMaxFill] quarters inside the
-/// town's day [y]-[m]-[d] filled with the quarter before it: only between
-/// two known quarters of that day, so one missing quarter does not end
-/// the day's prices there (placeDaySlice keeps the first stretch).
-Map<int, double> tibberFillGaps(Map<int, double> perKwh, int y, int m, int d) {
-  final from = placeDateUtc(y, m, d).millisecondsSinceEpoch ~/ 1000;
-  final to = placeDateUtc(y, m, d + 1).millisecondsSinceEpoch ~/ 1000;
-  final out = {...perKwh};
-  int? lastKnown;
-  for (var t = from; t < to; t += 900) {
-    if (perKwh.containsKey(t)) {
-      final l = lastKnown;
-      final missing = l == null ? 0 : (t - l) ~/ 900 - 1;
-      if (l != null && missing > 0 && missing <= kTibberMaxFill) {
-        for (var g = l + 900; g < t; g += 900) {
-          out[g] = perKwh[l]!;
-        }
-      }
-      lastKnown = t;
-    }
-  }
-  return out;
-}
-
-/// The planner's unit for a Tibber price per kWh in [currency]: EUR per
-/// MWh (×1000); DKK at the peg ([kDkkPerEur]), as the zone prices with
-/// the Danish formula. Null for a currency the planner cannot take
-/// ([kTibberCurrencies]).
-double Function(double perKwh)? _toPlanner(String? currency) =>
-    switch (currency) {
-      'EUR' => (v) => v,
-      'DKK' => (v) => v / kDkkPerEur,
-      _ => null,
-    };
-
-/// What "Je eigen stroomprijs" says about the kept prices: until when
-/// they go (the end of the last quarter, null without any), and in which
-/// currency (null before the first fetch).
-typedef TibberKeptStatus = ({DateTime? untilUtc, String? currency});
-
 /// The kept prices of the chosen home: how far they go, and their
 /// currency. Never throws.
-Future<TibberKeptStatus> tibberKeptStatus(Settings s) async {
+Future<OwnPriceKept> tibberKeptStatus(Settings s) async {
   final kept = await _PriceStore.load();
   if (kept.home == null || kept.home != s.tibberHomeId) {
     return (untilUtc: null, currency: null);
   }
-  final keys = kept.perKwh.keys;
-  final last = keys.isEmpty ? null : keys.reduce(max);
-  return (
-    untilUtc: last == null
-        ? null
-        : DateTime.fromMillisecondsSinceEpoch((last + 900) * 1000,
-            isUtc: true),
-    currency: kept.currency,
-  );
+  return (untilUtc: ownPriceUntil(kept.perKwh), currency: kept.currency);
 }
 
 /// The user's own Tibber prices of [day] ('yyyy-mm-dd', the town's day)
-/// as [DayPrices] (zone [kTibberZone], per quarter hour, in EUR per MWh
-/// like the zone files; DKK at the peg), fetched first when needed
+/// as [DayPrices] ([ownPriceZone], per quarter hour, per MWh in their own
+/// currency; DKK as euros at the peg), fetched first when needed
 /// ([tibberRefreshPrices]). A gap of up to an hour inside the day is
-/// filled ([tibberFillGaps]). Null when there are none, when they are in
+/// filled ([ownPriceFillGaps]). Null when there are none, when they are in
 /// another currency than the app's for this place, or in one the planner
-/// cannot take ([kTibberCurrencies]). Never throws.
+/// cannot take ([kOwnPriceScale]). Never throws.
 Future<DayPrices?> tibberDayPrices(Settings s, String day) async {
   if (!tibberActive(s)) return null;
   try {
     await tibberRefreshPrices(s);
     final kept = await _PriceStore.load();
-    final unit = _toPlanner(kept.currency);
+    final unit = ownPriceUnit(kept.currency);
     if (kept.home != s.tibberHomeId ||
         kept.currency != s.currency ||
         unit == null) {
@@ -726,19 +635,12 @@ Future<DayPrices?> tibberDayPrices(Settings s, String day) async {
     }
     final dm = RegExp(r'^(\d{4})-(\d{2})-(\d{2})$').firstMatch(day);
     if (dm == null) return null;
-    final filled = tibberFillGaps(kept.perKwh, int.parse(dm[1]!),
+    final filled = ownPriceFillGaps(kept.perKwh, int.parse(dm[1]!),
         int.parse(dm[2]!), int.parse(dm[3]!));
-    final p = placeDaySlice(
-        tibberRuns({for (final e in filled.entries) e.key: unit(e.value)}),
+    return placeDaySlice(
+        ownPriceRuns({for (final e in filled.entries) e.key: unit(e.value)},
+            ownPriceZone(OwnPriceSource.tibber, kept.currency)),
         day);
-    return p == null
-        ? null
-        : DayPrices(
-            zone: kTibberZone,
-            day: day,
-            startUtc: p.startUtc,
-            step: p.step,
-            prices: p.prices);
   } catch (e) {
     await logError('tibber.day', e, typeOnly: true);
     return null;

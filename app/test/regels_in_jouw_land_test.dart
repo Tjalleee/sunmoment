@@ -90,6 +90,8 @@ const _expected = <String, Set<String>>{
   'de': {
     'gap-de', 'de-negative-price-no-payment', 'plug-de', //
     'de-export-cap-60', 'de-14a-time-variable-grid',
+    // Decided, from 1 January 2027 (shown with its date).
+    'de-export-cap-50',
     // Persona audit F4: the old EEG payment above the price.
     'old-de-eeg-fixed',
     // Free help, registering, tax, sharing and support (facts.json).

@@ -20,7 +20,7 @@ variable PRIJZEN_STOP. Codes separated by commas (spaces are fine too),
 upper or lower case:
 
     zone codes      DE, DK1, NL, ON, NZNI, NSW1, JP3, ...  (ZONE_CODES)
-    source groups   energinet, aemo, ea, ieso, jepx, schatting, alles
+    source groups   energinet, aemo, ea, ieso, jepx, pse, schatting, alles
 
 A zone code stops the zone's price files (prijs/v1/<ZONE>/) AND its
 estimate files (prijs/v1/schatting/<ZONE>/). Every European estimate is
@@ -33,6 +33,7 @@ every European estimate (NL now). Groups:
     ea          NZNI NZSI (Electricity Authority; prices and forecast)
     ieso        ON (prices and forecast)
     jepx        JP1 .. JP9 (prices; there is no JEPX estimate)
+    pse         PL (prices, prijzen_pl.py; the estimate for PL is energinet's)
     schatting   every estimate, no price files
     alles       everything above
 
@@ -68,6 +69,7 @@ AEMO = ("NSW1", "QLD1", "VIC1", "SA1", "TAS1")
 EA = ("NZNI", "NZSI")
 IESO = ("ON",)
 JEPX = tuple(f"JP{i}" for i in range(1, 10))
+PSE = ("PL",)
 # prijzen_nl.py (built ahead, in no workflow) would write prijs/v1/NL/.
 OTHER_PRICES = ("NL",)
 # The European estimate zones (prijsschatting/zones.py ESTIMATE_ZONES) and
@@ -76,7 +78,7 @@ EUROPE_ESTIMATES = ("NL", "BE", "AT", "CH", "CZ", "PL", "FR", "SK", "HU", "SI",
                     "IT_NORD", "ES", "PT")
 AHEAD_ESTIMATES = IESO + EA + AEMO
 
-PRICE_ZONES = ENERGINET + AEMO + EA + IESO + JEPX + OTHER_PRICES
+PRICE_ZONES = ENERGINET + AEMO + EA + IESO + JEPX + PSE + OTHER_PRICES
 ESTIMATE_ZONES = EUROPE_ESTIMATES + AHEAD_ESTIMATES
 ZONE_CODES = tuple(dict.fromkeys(PRICE_ZONES + ESTIMATE_ZONES))
 
@@ -87,6 +89,7 @@ GROUPS: dict[str, tuple[tuple[str, ...], tuple[str, ...]]] = {
     "ea": (EA, EA),
     "ieso": (IESO, IESO),
     "jepx": (JEPX, ()),
+    "pse": (PSE, ()),
     "schatting": ((), ESTIMATE_ZONES),
     "alles": (PRICE_ZONES, ESTIMATE_ZONES),
 }

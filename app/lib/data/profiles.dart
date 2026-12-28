@@ -86,6 +86,7 @@ const List<HouseKey> houseKeys = [
   (key: 'price_files_v1', legacy: false),
   // EIGEN-PRIJS (21 Dec 2026): the own Tibber prices of the house's home.
   (key: 'tibber_prices_v1', legacy: false),
+  (key: 'home_prices_v1', legacy: false),
   (key: 'world_pack_v1', legacy: false),
   // kFineWeather: the cell memo of the v3 packs (data/world_weather.dart).
   (key: 'world_pack_v3', legacy: false),
@@ -629,6 +630,7 @@ class Houses {
     'devices',
     'homeConnect',
     'tibberHome',
+    'homePrice',
     'yourSystem',
     'exportedKwh',
     'yearlyKwh',

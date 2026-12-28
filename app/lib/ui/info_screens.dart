@@ -43,6 +43,7 @@ import 'loaded_once.dart';
 import 'open_link.dart';
 import 'price_estimate_info.dart' show PriceEstimateInfoScreen;
 import 'section_heading.dart';
+import 'why_text.dart' show psePriceSource;
 import 'whole_words.dart';
 import 'modal_motion.dart' show FoldInView;
 
@@ -623,8 +624,8 @@ class PrivacyScreen extends StatelessWidget {
             const NlPriceCredit(),
             // Our own estimate of the Dutch price ([kPriceEstimate], off).
             const PriceEstimateCredit(),
-            // New Zealand, Japan, Ontario (kNzPrices, kJepxPrices,
-            // kIesoPrices; off): the operator's own name, only for whom
+            // New Zealand, Japan, Ontario, Poland (kNzPrices, kJepxPrices,
+            // kIesoPrices, kPlPrices): the operator's own name, only for whom
             // the app uses its prices.
             const OperatorPriceCredit(),
           ],
@@ -1026,6 +1027,7 @@ class OperatorPriceCredit extends StatelessWidget {
               switch (zone!.market) {
                 PriceMarket.nz => S.prijsBronNz,
                 PriceMarket.ieso => S.prijsBronIeso,
+                PriceMarket.pse => psePriceSource(),
                 _ => S.bron(name),
               },
               key: const ValueKey('bron_markt')),

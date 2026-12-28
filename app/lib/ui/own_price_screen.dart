@@ -1,7 +1,11 @@
-// EIGEN-PRIJS (21 December 2026, test builds only, [tibberOn]): "Je eigen
-// stroomprijs": log in with your own Tibber account; the plan then uses
-// your own price per quarter hour, all in (data/tibber_prices.dart).
-// The prices go from Tibber straight to this phone; no server of ours.
+// EIGEN-PRIJS (21 December 2026): "Je eigen stroomprijs".
+//  * UURPRIJS THUIS (27 December 2026): a linked box at home that knows
+//    the prices (evcc, an AMS reader): one switch, off until the user
+//    turns it on (home_price_section.dart, data/home_prices.dart).
+//  * Test builds only ([tibberOn]): log in with your own Tibber account;
+//    the plan then uses your own price per quarter hour, all in
+//    (data/tibber_prices.dart). From Tibber straight to this phone.
+// No server of ours in either.
 library;
 
 import 'dart:async';
@@ -9,17 +13,20 @@ import 'dart:async';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart' show Clipboard, ClipboardData;
 
-import '../config.dart' show kTibberRedirectUri;
+import '../config.dart' show kTibberRedirectUri, tibberOn;
 import '../core/place_clock.dart';
 import '../data/day_prices.dart' show offersDynamicPrices;
+import '../data/own_price.dart';
 import '../data/settings.dart';
 import '../data/tibber_prices.dart';
 import '../feedback/error_log.dart';
 import '../l10n/strings.dart';
 import 'app_icon.dart';
 import 'content_width.dart';
+import 'home_price_section.dart';
 import 'modal_motion.dart';
 import 'open_link.dart';
+import 'own_price_text.dart';
 import 'whole_words.dart';
 
 /// The words for a failed login ([TibberException.fault]): a wrong
@@ -38,9 +45,9 @@ String tibberFaultText(Object e) => switch (e) {
 /// What the kept prices say, under "Gekoppeld": how far they go, none
 /// yet, or that their currency is not one the app can use here. [nowUtc]
 /// for "vandaag" and "morgen".
-String tibberStatusText(TibberKeptStatus st, Settings s, DateTime nowUtc) {
+String tibberStatusText(OwnPriceKept st, Settings s, DateTime nowUtc) {
   final cur = st.currency;
-  if (cur != null && !kTibberCurrencies.contains(cur)) {
+  if (cur != null && !kOwnPriceScale.containsKey(cur)) {
     return S.eigenPrijsMuntNiet(cur);
   }
   if (cur != null && s.currency != null && cur != s.currency) {
@@ -48,14 +55,7 @@ String tibberStatusText(TibberKeptStatus st, Settings s, DateTime nowUtc) {
   }
   final until = st.untilUtc;
   if (until == null || !until.isAfter(nowUtc)) return S.eigenPrijsGeenPrijzen;
-  final now = placeTime(nowUtc);
-  final tomorrow = placeDateUtc(now.year, now.month, now.day + 1);
-  final dayAfter = placeDateUtc(now.year, now.month, now.day + 2);
-  if (!until.isBefore(dayAfter)) return S.eigenPrijsBekendMorgen;
-  if (until == tomorrow) return S.eigenPrijsBekendVandaag;
-  return S.eigenPrijsBekendTot(until.isBefore(tomorrow)
-      ? S.vandaagTijd(clockAt(until))
-      : S.morgenTijd(clockAt(until)));
+  return ownPriceKnownText(until, nowUtc);
 }
 
 /// The subtitle of "Je eigen stroomprijs" in Settings: the source, or
@@ -83,6 +83,46 @@ class _TibberSourceTextState extends State<TibberSourceText> {
   Widget build(BuildContext context) => Text(
       _again ? S.eigenPrijsOpnieuw : S.eigenPrijsBron,
       key: const ValueKey('eigen_prijs_bron'));
+}
+
+/// The way to "Je eigen stroomprijs", in Settings and under the linked
+/// devices: with whose price the plan uses, or could use.
+class OwnPriceTile extends StatelessWidget {
+  const OwnPriceTile(
+      {super.key,
+      required this.settings,
+      required this.save,
+      this.padding,
+      this.onBack});
+  final Settings settings;
+  final Future<void> Function() save;
+  final EdgeInsetsGeometry? padding;
+  final VoidCallback? onBack;
+
+  @override
+  Widget build(BuildContext context) {
+    final on = ownPriceSourceOf(settings);
+    final boxes = homePriceSources(settings);
+    return ListTile(
+      contentPadding: padding,
+      leading: const AppIcon(Icons.bolt),
+      title: Text(S.eigenPrijsTitel),
+      // When Tibber no longer takes the login: "log in again".
+      subtitle: on == OwnPriceSource.tibber
+          ? TibberSourceText(settings: settings)
+          : Text(on != null
+              ? ownPriceSourceText(on)
+              : boxes.isNotEmpty
+                  ? S.thuisPrijsNiet(ownPriceBoxName(boxes.first))
+                  : S.eigenPrijsNiet),
+      trailing: const AppIcon(Icons.chevron_right),
+      onTap: () async {
+        await Navigator.of(context).push<void>(MaterialPageRoute(
+            builder: (_) => OwnPriceScreen(settings: settings, save: save)));
+        onBack?.call();
+      },
+    );
+  }
 }
 
 /// On Today, when the plan uses the own Tibber price, today has none, and
@@ -273,6 +313,7 @@ class _OwnPriceScreenState extends State<OwnPriceScreen> {
   Future<void> _chooseNow(String id) async {
     setState(() {
       s.tibberHomeId = id;
+      s.homePriceFrom = null;
       if (s.offGrid == null && offersDynamicPrices(s)) {
         s.dynamicContract = true;
       }
@@ -333,8 +374,6 @@ class _OwnPriceScreenState extends State<OwnPriceScreen> {
   @override
   Widget build(BuildContext context) {
     final theme = Theme.of(context);
-    final linked = s.tibberHomeId != null;
-    final homes = _homes;
     return Scaffold(
       appBar: ContentAppBar(AppBar(title: appBarTitle(S.eigenPrijsTitel))),
       body: ContentWidth(
@@ -342,114 +381,130 @@ class _OwnPriceScreenState extends State<OwnPriceScreen> {
           padding: EdgeInsets.fromLTRB(
               16, 12, 16, 16 + MediaQuery.viewPaddingOf(context).bottom),
           children: [
-            Text(S.eigenPrijsUitleg, style: theme.textTheme.bodyMedium),
-            Align(
-              alignment: AlignmentDirectional.centerStart,
-              child: Semantics(
-                expanded: _why,
-                child: TextButton(
-                  key: const ValueKey('eigen_prijs_waarom'),
-                  onPressed: () => setState(() => _why = !_why),
-                  child: Text(S.eigenPrijsWaarom),
-                ),
-              ),
-            ),
-            if (_why)
-              Text(S.eigenPrijsWaaromTekst,
-                  key: const ValueKey('eigen_prijs_waarom_tekst'),
-                  style: theme.textTheme.bodyMedium),
-            const SizedBox(height: 16),
-            if (linked && !_loginNeeded) ...[
-              Semantics(
-                liveRegion: true,
-                child: Text(S.eigenPrijsGekoppeld,
-                    key: const ValueKey('eigen_prijs_gekoppeld'),
-                    style: theme.textTheme.bodyMedium
-                        ?.copyWith(fontWeight: FontWeight.w600)),
-              ),
-              const SizedBox(height: 4),
-              Text(S.eigenPrijsBron, style: theme.textTheme.bodySmall),
-              if (_status case final st?) ...[
-                const SizedBox(height: 4),
-                Text(st,
-                    key: const ValueKey('eigen_prijs_status'),
-                    style: theme.textTheme.bodyMedium),
-              ],
-            ],
-            if (linked && _loginNeeded)
-              Text(S.eigenPrijsOpnieuw,
-                  key: const ValueKey('eigen_prijs_opnieuw'),
-                  style: theme.textTheme.bodyMedium),
-            if (!linked || _loginNeeded) ...[
-              const SizedBox(height: 8),
-              FilledButton(
-                key: const ValueKey('eigen_prijs_inloggen'),
-                onPressed: _busy ? null : _start,
-                child: Text(S.eigenPrijsInloggen),
-              ),
-            ],
-            if (_login != null && homes == null) ...[
-              const SizedBox(height: 16),
-              Text(S.eigenPrijsPlakUitleg, style: theme.textTheme.bodyMedium),
-              const SizedBox(height: 8),
-              TextField(
-                key: const ValueKey('eigen_prijs_adres'),
-                controller: _pasted,
-                keyboardType: TextInputType.url,
-                autocorrect: false,
-                enableSuggestions: false,
-                onTapOutside: (_) =>
-                    FocusManager.instance.primaryFocus?.unfocus(),
-                decoration: InputDecoration(
-                  labelText: S.eigenPrijsPlakVeld,
-                  suffixIcon: IconButton(
-                    key: const ValueKey('eigen_prijs_plak'),
-                    tooltip: S.eigenPrijsPlakken,
-                    icon: const AppIcon(Icons.content_paste),
-                    onPressed: _busy ? null : () => unawaited(_paste()),
-                  ),
-                ),
-                onSubmitted: (_) => _finish(),
-              ),
-              const SizedBox(height: 8),
-              FilledButton(
-                key: const ValueKey('eigen_prijs_koppel'),
-                onPressed: _busy ? null : _finish,
-                child: Text(S.eigenPrijsKoppel),
-              ),
-            ],
-            if (homes != null) ...[
-              const SizedBox(height: 16),
-              Text(S.eigenPrijsKiesHuis, style: theme.textTheme.titleSmall),
-              for (final h in homes)
-                ListTile(
-                  key: ValueKey('eigen_prijs_huis_${h.id}'),
-                  contentPadding: EdgeInsets.zero,
-                  title: Text(h.name.isEmpty ? h.id : h.name),
-                  onTap: _busy ? null : () => _choose(h.id),
-                ),
-            ],
-            if (_fault != null) ...[
-              const SizedBox(height: 8),
-              Semantics(
-                liveRegion: true,
-                child: Text(_fault!,
-                    key: const ValueKey('eigen_prijs_fout'),
-                    style: theme.textTheme.bodyMedium
-                        ?.copyWith(color: theme.colorScheme.error)),
-              ),
-            ],
-            if (linked) ...[
-              const SizedBox(height: 24),
-              OutlinedButton(
-                key: const ValueKey('eigen_prijs_ontkoppel'),
-                onPressed: _busy ? null : _unlink,
-                child: Text(S.eigenPrijsOntkoppel),
-              ),
-            ],
+            for (final o in homePriceSources(s))
+              HomePriceSection(
+                  key: ValueKey('thuis_prijs_${o.name}'),
+                  source: o,
+                  settings: s,
+                  save: widget.save,
+                  onChanged: () => setState(() {})),
+            // Tibber: only in a build that has it.
+            if (tibberOn) ..._tibber(theme),
           ],
         ),
       ),
     );
+  }
+
+  List<Widget> _tibber(ThemeData theme) {
+    final linked = s.tibberHomeId != null;
+    final homes = _homes;
+    return [
+      Text(S.eigenPrijsUitleg, style: theme.textTheme.bodyMedium),
+      Align(
+        alignment: AlignmentDirectional.centerStart,
+        child: Semantics(
+          expanded: _why,
+          child: TextButton(
+            key: const ValueKey('eigen_prijs_waarom'),
+            onPressed: () => setState(() => _why = !_why),
+            child: Text(S.eigenPrijsWaarom),
+          ),
+        ),
+      ),
+      if (_why)
+        Text(S.eigenPrijsWaaromTekst,
+            key: const ValueKey('eigen_prijs_waarom_tekst'),
+            style: theme.textTheme.bodyMedium),
+      const SizedBox(height: 16),
+      if (linked && !_loginNeeded) ...[
+        Semantics(
+          liveRegion: true,
+          child: Text(S.eigenPrijsGekoppeld,
+              key: const ValueKey('eigen_prijs_gekoppeld'),
+              style: theme.textTheme.bodyMedium
+                  ?.copyWith(fontWeight: FontWeight.w600)),
+        ),
+        const SizedBox(height: 4),
+        Text(S.eigenPrijsBron, style: theme.textTheme.bodySmall),
+        if (_status case final st?) ...[
+          const SizedBox(height: 4),
+          Text(st,
+              key: const ValueKey('eigen_prijs_status'),
+              style: theme.textTheme.bodyMedium),
+        ],
+      ],
+      if (linked && _loginNeeded)
+        Text(S.eigenPrijsOpnieuw,
+            key: const ValueKey('eigen_prijs_opnieuw'),
+            style: theme.textTheme.bodyMedium),
+      if (!linked || _loginNeeded) ...[
+        const SizedBox(height: 8),
+        FilledButton(
+          key: const ValueKey('eigen_prijs_inloggen'),
+          onPressed: _busy ? null : _start,
+          child: Text(S.eigenPrijsInloggen),
+        ),
+      ],
+      if (_login != null && homes == null) ...[
+        const SizedBox(height: 16),
+        Text(S.eigenPrijsPlakUitleg, style: theme.textTheme.bodyMedium),
+        const SizedBox(height: 8),
+        TextField(
+          key: const ValueKey('eigen_prijs_adres'),
+          controller: _pasted,
+          keyboardType: TextInputType.url,
+          autocorrect: false,
+          enableSuggestions: false,
+          onTapOutside: (_) =>
+              FocusManager.instance.primaryFocus?.unfocus(),
+          decoration: InputDecoration(
+            labelText: S.eigenPrijsPlakVeld,
+            suffixIcon: IconButton(
+              key: const ValueKey('eigen_prijs_plak'),
+              tooltip: S.eigenPrijsPlakken,
+              icon: const AppIcon(Icons.content_paste),
+              onPressed: _busy ? null : () => unawaited(_paste()),
+            ),
+          ),
+          onSubmitted: (_) => _finish(),
+        ),
+        const SizedBox(height: 8),
+        FilledButton(
+          key: const ValueKey('eigen_prijs_koppel'),
+          onPressed: _busy ? null : _finish,
+          child: Text(S.eigenPrijsKoppel),
+        ),
+      ],
+      if (homes != null) ...[
+        const SizedBox(height: 16),
+        Text(S.eigenPrijsKiesHuis, style: theme.textTheme.titleSmall),
+        for (final h in homes)
+          ListTile(
+            key: ValueKey('eigen_prijs_huis_${h.id}'),
+            contentPadding: EdgeInsets.zero,
+            title: Text(h.name.isEmpty ? h.id : h.name),
+            onTap: _busy ? null : () => _choose(h.id),
+          ),
+      ],
+      if (_fault != null) ...[
+        const SizedBox(height: 8),
+        Semantics(
+          liveRegion: true,
+          child: Text(_fault!,
+              key: const ValueKey('eigen_prijs_fout'),
+              style: theme.textTheme.bodyMedium
+                  ?.copyWith(color: theme.colorScheme.error)),
+        ),
+      ],
+      if (linked) ...[
+        const SizedBox(height: 24),
+        OutlinedButton(
+          key: const ValueKey('eigen_prijs_ontkoppel'),
+          onPressed: _busy ? null : _unlink,
+          child: Text(S.eigenPrijsOntkoppel),
+        ),
+      ],
+    ];
   }
 }

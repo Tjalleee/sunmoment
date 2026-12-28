@@ -2670,15 +2670,14 @@ set nlPricesEnabled(bool on) => _nlPricesEnabled = on;
 bool _nlPricesEnabled = kNlPrices;
 
 /// New Zealand's wholesale price forecast for "Ik heb een dynamisch
-/// contract", built 22 December 2026 and OFF: the Electricity Authority
-/// (EMI) allows it in a paid app with the credit "Bron: Electricity
+/// contract", built 22 December 2026, ON since 27 December 2026: the
+/// Electricity Authority (EMI) allows it in a paid app with the credit "Bron: Electricity
 /// Authority" (internal notes). Two zones, NZNI (Otahuhu) and NZSI
 /// (Benmore), by island; today's forecast only, from early morning (EMI
-/// publishes the forecast runs once a day; app/tool/prijzen_nz.py). Turn
-/// on only once the files are on Bunny (the price workflow with
-/// `--markt nz` and an early-morning run, product decision) and the
-/// privacy text names New Zealand (internal notes).
-const kNzPrices = false;
+/// publishes the forecast runs once a day; app/tool/prijzen_nz.py). The
+/// files are on Bunny every day (the price workflow with `--markt nz`)
+/// and the privacy text names New Zealand (internal notes).
+const kNzPrices = true;
 
 /// What the app reads for [kNzPrices]; tests set it.
 bool get nzPricesEnabled => kReleaseBuild ? kNzPrices : _nzPricesEnabled;
@@ -2720,6 +2719,25 @@ const kIesoPrices = false;
 bool get iesoPricesEnabled => kReleaseBuild ? kIesoPrices : _iesoPricesEnabled;
 set iesoPricesEnabled(bool on) => _iesoPricesEnabled = on;
 bool _iesoPricesEnabled = kIesoPrices;
+
+/// Poland's market price of electricity (RCE, per quarter hour, PLN per
+/// MWh, published by the grid operator PSE; app/tool/prijzen_pl.py) for
+/// "Ik heb een dynamisch contract", built 27 December 2026 and OFF until
+/// PSE confirms that its rule for reuse
+/// (https://www.pse.pl/bip/ponowne-wykorzystanie-informacji-publicznej:
+/// also commercially, with the source, the date and "processed") covers
+/// the API at api.raporty.pse.pl: the rule names its BIP pages and
+/// www.pse.pl. One zone, PL. Turn on only with that answer in
+/// internal notes, the repository variable PSE_REUSE_OK=1 (then
+/// .github/workflows/prijzen.yml makes the files) and the privacy text
+/// naming Poland and zone PL. A supplier may use another exchange price
+/// than RCE.
+const kPlPrices = false;
+
+/// What the app reads for [kPlPrices]; tests set it.
+bool get plPricesEnabled => kReleaseBuild ? kPlPrices : _plPricesEnabled;
+set plPricesEnabled(bool on) => _plPricesEnabled = on;
+bool _plPricesEnabled = kPlPrices;
 
 /// Our OWN estimate of the hourly day-ahead price in the Netherlands and
 /// Belgium (app/tool/prijsschatting, internal notes),
@@ -2823,3 +2841,15 @@ String get tibberClientId =>
 
 /// Tests set a client id here (never read in a release build).
 String? debugTibberClientId;
+
+/// "Plan met de prijs van thuis" (data/home_prices.dart, 27 December 2026):
+/// a linked evcc or AMS reader that knows the prices of the user's own
+/// contract can give them to the plan, once the user turns that on under
+/// "Je eigen stroomprijs". Read in the home network only, with the app
+/// open, kept on this phone; nothing goes to a server of ours.
+const kHomePrices = true;
+
+/// What the app reads for [kHomePrices]; tests may turn it off.
+bool get homePricesEnabled => kReleaseBuild ? kHomePrices : _homePrices;
+set homePricesEnabled(bool on) => _homePrices = on;
+bool _homePrices = kHomePrices;

@@ -1287,6 +1287,18 @@ class StringsHe extends Strings {
   String de60Voorstel(String watt) =>
       "הצעה: 60% מההספק, $watt. מערכות חדשות בלי מונה חכם לרוב לא רשאיות להזרים יותר. אפשר לשנות אם אצלך זה אחרת.";
   @override
+  String get deVanaf2027Vraag =>
+      "המערכת התחילה לפעול ב-1 בינואר 2027 או אחריו";
+  @override
+  String get deVanaf2027Uitleg =>
+      "אז לרוב מותר להזרים עד 50% מההספק במקום 60%.";
+  @override
+  String de50Voorstel(String watt) =>
+      "הצעה: 50% מההספק, $watt. מערכות שהתחילו לפעול משנת 2027 לרוב לא רשאיות להזרים יותר עד שמותקן מונה חכם עם יחידת בקרה. אפשר לשנות אם אצלך זה אחרת.";
+  @override
+  String de50VoorstelGroot(String watt) =>
+      "הצעה: 50% מההספק, $watt. מערכות של \u206620\u00A0kWp\u2069 ומעלה שהתחילו לפעול משנת 2027 לרוב לא רשאיות להזרים יותר, גם עם מונה חכם. אפשר לשנות אם אצלך זה אחרת.";
+  @override
   String get netUrenTitel =>
       "שעות רשת זולות (§ 14a, מודול 3)";
   @override
@@ -2577,6 +2589,51 @@ class StringsHe extends Strings {
   @override
   String get eigenPrijsOntkoppelVraag =>
       "האפליקציה תמחק את פרטי ההתחברות ל-Tibber ואת המחירים שלך מהטלפון הזה. אחר כך היא תתכנן שוב בלי המחיר שלך.";
+  @override
+  String thuisPrijsNiet(String bron) =>
+      "עם המחירים מ-$bron";
+  @override
+  String thuisPrijsBron(String bron) =>
+      "מקור: $bron (אצלך בבית)";
+  @override
+  String thuisPrijsSchakelaar(String bron) =>
+      "תכנון עם המחירים מ-$bron";
+  @override
+  String get thuisPrijsVoor =>
+      "האפליקציה מתכננת אז עם המחירים האלה, ולא עם המחירים לפי שעה שהיא מביאה בעצמה.";
+  @override
+  String thuisPrijsUitleg(String bron) =>
+      "האפליקציה קוראת את מחירי החשמל שלך ברשת ה-wifi שלך, ישירות מ-$bron. הם נשארים בטלפון הזה. האפליקציה לוקחת את המחיר כמו ש-$bron נותן אותו. המסים והתוספת לא כלולים? אז גם הסכומים באפליקציה הם בלעדיהם.";
+  @override
+  String thuisPrijsLezen(String bron) =>
+      "האפליקציה מבקשת את המחירים מ-$bron.";
+  @override
+  String thuisPrijsGeen(String bron) =>
+      "אין מחירים ב-$bron. צריך להגדיר שם קודם את מחיר החשמל שלך.";
+  @override
+  String thuisPrijsVast(String bron) =>
+      "ב-$bron המחיר זהה כל היום. מבחינת המחיר לא משנה מתי מפעילים משהו.";
+  @override
+  String thuisPrijsWachtwoord(String bron) =>
+      "צריך סיסמה ל-$bron. לכן האפליקציה לא יכולה לקרוא את המחירים.";
+  @override
+  String thuisPrijsBereik(String bron) =>
+      "אין כרגע חיבור ל-$bron. האפליקציה יכולה לקרוא את המחירים רק בבית, ברשת ה-wifi שלך.";
+  @override
+  String thuisPrijsOnleesbaar(String bron) =>
+      "האפליקציה לא מצליחה לקרוא את התשובה מ-$bron.";
+  @override
+  String thuisPrijsMuntNiet(String bron, String munt) =>
+      "המחירים ב-$bron הם ב-$munt. האפליקציה לא יכולה לתכנן עם המטבע הזה.";
+  @override
+  String thuisPrijsMuntAnders(String bron, String munt, String hier) =>
+      "המחירים ב-$bron הם ב-$munt, אבל האפליקציה מחשבת כאן ב-$hier. כדאי לבדוק שהמטבע ב-$bron נכון.";
+  @override
+  String get thuisPrijsDagNiet =>
+      "המחירים ליום הזה עוד לא בטלפון הזה.";
+  @override
+  String get thuisPrijsOpen =>
+      "צריך לפתוח את האפליקציה בבית, ברשת ה-wifi שלך. אז היא מביאה אותם.";
   @override
   String get onlineEigenPrijs =>
       "מחיר החשמל שלך, ב-Tibber";
@@ -5898,8 +5955,14 @@ class StringsHe extends Strings {
   String get schattingAchtervoegsel =>
       " (הערכה)";
   @override
+  String get uurprijzenNzOpDeDag =>
+      "בניו זילנד המחירים לפי שעה מגיעים רק ביום עצמו, בדרך כלל במהלך הבוקר.";
+  @override
   String get prijsBronNz =>
       "מחירים לפי שעה בניו זילנד: תחזית של Electricity Authority, CC BY 4.0. האפליקציה מדרגת אותם לפי יום.";
+  @override
+  String prijsBronPse(String dag) =>
+      "מחירים לפי שעה בפולין: RCE של PSE S.A.‏ (raporty.pse.pl), נכון לתאריך $dag. האפליקציה עיבדה את הנתונים ומדרגת אותם לפי יום.";
   @override
   String get prijsOntarioRpp =>
       "רוב משקי הבית באונטריו משלמים תעריף קבוע לפי שעות היום. יש לבחור בזה רק אם מחיר החשמל שלך משתנה כל שעה יחד עם השוק.";
@@ -7594,7 +7657,13 @@ class StringsHe extends Strings {
       "לכל היותר 60% לרשת";
   @override
   String get regelFeitExportgrens =>
-      "עד שמותקן מונה חכם, פאנלים עם תעריף הזנה עשויים להיות מוגבלים להזנה של 60% מההספק שלהם. מה שמעבר לזה הולך לאיבוד: בצהריים שטופי שמש כדאי להשתמש בו בעצמך, למשל לרכב, לדוד המים או לסוללה הביתית.";
+      "עד שמותקן מונה חכם, פאנלים שפעלו לפני 2027 עם תעריף הזנה עשויים להיות מוגבלים להזנה של 60% מההספק שלהם. מה שמעבר לזה הולך לאיבוד: בצהריים שטופי שמש כדאי להשתמש בו בעצמך, למשל לרכב, לדוד המים או לסוללה הביתית.";
+  @override
+  String get regelFeitExportHelftTitel =>
+      "פאנלים משנת 2027: הזרמה של עד 50%";
+  @override
+  String get regelFeitExportHelft =>
+      "פאנלים שמתחילים לפעול בשנת 2027 או אחריה עשויים להיות מוגבלים להזנה של 50% מההספק שלהם עד שמותקן מונה חכם עם יחידת בקרה. מ-\u206620\u00A0kWp\u2069 המגבלה עשויה להישאר גם אחר כך. עד \u20662\u00A0kWp\u2069 המגבלה הזאת לא חלה. בצהריים שטופי שמש כדאי להשתמש בשאר בעצמך.";
   @override
   String get regelFeitNettariefTijdTitel =>
       "תעריף רשת לפי שעה";
@@ -7735,6 +7804,9 @@ class StringsHe extends Strings {
   @override
   String regelFeitMeldNa(String naam) =>
       "צריך לרשום פאנלים סולאריים חדשים: $naam. רישום בתוך ארבעה שבועות מההפעלה הוא בזמן.";
+  @override
+  String get regelNetbeheerderDno =>
+      "אצל חברת הרשת באזור שלך (DNO)";
   @override
   String get regelFeitMeldVoorTitel =>
       "קודם רושמים, אחר כך מפעילים";

@@ -140,6 +140,7 @@ import 'today/week_strip.dart';
 import 'today/german_price_card.dart';
 import '../data/german_proxy.dart';
 import '../data/day_prices.dart' show priceZoneFor;
+import '../data/own_price.dart' show ownPriceActive;
 import '../data/tibber_prices.dart' show tibberActive;
 import 'app_icon.dart';
 import 'section_heading.dart';
@@ -823,8 +824,8 @@ class _TodayScreenState extends State<TodayScreen>
           // R6-C (review 6, §1.12): the real price below zero.
           allIn: s.allInHere,
           hours: loaded.prices[_tab],
-          // EIGEN-PRIJS: the hours are the own Tibber price.
-          own: tibberActive(s),
+          // EIGEN-PRIJS: the hours are the own price.
+          own: ownPriceActive(s),
           // Our own estimate: the badge "Schatting" opens its explanation.
           estimateZone: priceZoneFor(s)?.code,
           // Legal review 23-12-2026, section 3.5: New Zealand's hours
@@ -832,11 +833,11 @@ class _TodayScreenState extends State<TodayScreen>
           forecast: priceZoneFor(s)?.forecastPrices ?? false,
           // R3-C (review 6, §7.5): below zero inside the sun window, for
           // who is paid per hour for what goes back. Not with the own
-          // Tibber price: below zero there is the own price, not what a
+          // price: below zero there is the own price, not what a
           // kWh fed in brings.
           sunWindow: s.hasPanels &&
                   s.exportHourlyHere &&
-                  !tibberActive(s) &&
+                  !ownPriceActive(s) &&
                   day.plan.windowStartUtc != null &&
                   day.plan.windowEndUtc != null
               ? (
@@ -920,7 +921,7 @@ class _TodayScreenState extends State<TodayScreen>
     final fixed = hourly &&
         _tab == 1 &&
         tomorrowPriceFixedEnabled &&
-        (tibberActive(s) || !(priceZoneFor(s)?.market.remade ?? false));
+        (ownPriceActive(s) || !(priceZoneFor(s)?.market.remade ?? false));
     if (negative.isEmpty && !fixed) return rows;
     final theme = Theme.of(context);
     return Column(

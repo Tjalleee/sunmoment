@@ -9,13 +9,13 @@
       "high": 0.3,
       "currency": "EUR",
       "source": {
-        "name": "CBS StatLine 85592NED (leveringstarief) en Staatscourant 2026, 41510 (energiebelasting 2027); the range is a calculation",
+        "name": "CBS StatLine 85592NED (leveringstarief) en Staatscourant 2026, 41510 (energiebelasting 2027)",
         "url": "https://www.cbs.nl/nl-nl/cijfers/detail/85592NED",
         "doc": "internal notes",
         "checked": "2026-12-24"
       },
       "review_by": "2027-02-01",
-      "note": "Counts from the end of net metering (schemes.json, national-netting-nl). The range is a calculation from official figures, redone on 24 December 2026; the amounts did not change. (1) Energy tax 2027: Staatscourant 2026, 41510 (Bijstellingsregeling indirecte belastingen, de Provinciewet en de Belastingwet BES 2027, 22 December 2026, https://zoek.officielebekendmakingen.nl/stcrt-2026-41510.html), Artikel V, the row for art. 59 lid 1 onder c, \"1e bedrag | € 0,08579 | € 0,08802\"; \"Deze regeling treedt in werking met ingang van 1 januari 2027.\" So € 0,08802 per kWh without VAT, about € 0,1065 with 21% VAT (2026: € 0,09161 and € 0,11085, CBS). The Belastingdienst page had no 2027 table yet on 24 December 2026: compare it at the review. (2) Supply tariff: CBS StatLine 85592NED (changed 8 December 2026), electricity, variable supply tariff of contract prices with VAT: € 0,1487 (September 2026) to € 0,1700 (November 2026) per kWh. With the energy tax a kWh from the grid costs about € 0,255–0,277 in 2027. (3) A kWh fed in: by law at least half the agreed supply price (facts.json, nl-feed-in-minimum), and the supplier may charge feed-in costs (nl-feed-in-costs). A large supplier's own example for a one-year fixed contract (Eneco, rekenvoorbeelden einde salderen, \"peildatum 25 februari 2026\", https://www.eneco.nl/klantenservice/einde-salderen/rekenvoorbeelden/): \"Vanaf 1 januari 2027\" a terugleververgoeding of \"€ 0,05058\" and terugleverkosten of \"€ 0,03865\", net about € 0,012. Keuze.nl (secondary, 30 April 2026, https://www.keuze.nl/nieuws/nu-weten-we-het-echt-zeker-je-zonnestroom-is-vanaf-2027-niks-meer-waard) found net −€ 0,011 to +€ 0,026 across suppliers. Gap: 0,255–0,277 minus −0,011 to 0,026 gives about € 0,23–0,29, so 0.22–0.30 holds. Rijksoverheid (Opbouw energierekening): \"U betaalt 21% btw over de volledige energierekening.\" Review by 1 February 2027: the first bills without netting and the Belastingdienst table."
+      "note": "Counts from the end of net metering (schemes.json, national-netting-nl). The range is a calculation from official figures, redone on 24 December 2026; the amounts did not change. (1) Energy tax 2027: Staatscourant 2026, 41510 (Bijstellingsregeling indirecte belastingen, de Provinciewet en de Belastingwet BES 2027, 22 December 2026, https://zoek.officielebekendmakingen.nl/stcrt-2026-41510.html), Artikel V, the row for art. 59 lid 1 onder c, \"1e bedrag | € 0,08579 | € 0,08802\"; \"Deze regeling treedt in werking met ingang van 1 januari 2027.\" So € 0,08802 per kWh without VAT, about € 0,1065 with 21% VAT (2026: € 0,09161 and € 0,11085, CBS). The Belastingdienst page had no 2027 table yet on 24 December 2026: compare it at the review. (2) Supply tariff: CBS StatLine 85592NED (changed 8 December 2026), electricity, variable supply tariff of contract prices with VAT: € 0,1487 (September 2026) to € 0,1700 (November 2026) per kWh. With the energy tax a kWh from the grid costs about € 0,255–0,277 in 2027. (3) A kWh fed in: by law at least half the agreed supply price (facts.json, nl-feed-in-minimum), and the supplier may charge feed-in costs (nl-feed-in-costs). A large supplier's own example for a one-year fixed contract (Eneco, rekenvoorbeelden einde salderen, \"peildatum 25 februari 2026\", https://www.eneco.nl/klantenservice/einde-salderen/rekenvoorbeelden/): \"Vanaf 1 januari 2027\" a terugleververgoeding of \"€ 0,05058\" and terugleverkosten of \"€ 0,03865\", net about € 0,012. Keuze.nl (secondary, 30 April 2026, https://www.keuze.nl/nieuws/nu-weten-we-het-echt-zeker-je-zonnestroom-is-vanaf-2027-niks-meer-waard) found net −€ 0,011 to +€ 0,026 across suppliers. Gap: 0,255–0,277 minus −0,011 to 0,026 gives about € 0,23–0,29, so 0.22–0.30 holds. Rijksoverheid (Opbouw energierekening): \"U betaalt 21% btw over de volledige energierekening.\" Review by 1 February 2027: the first bills without netting and the Belastingdienst table. The range is a calculation."
     },
     {
       "id": "gap-be",
@@ -24,13 +24,13 @@
       "high": 0.35,
       "currency": "EUR",
       "source": {
-        "name": "Eneco, tariefkaart Eneco Power Fix One, Vlaanderen en Wallonië (december 2026; main input, the range is a calculation)",
+        "name": "Eneco, tariefkaart Eneco Power Fix One, Vlaanderen en Wallonië (december 2026)",
         "url": "https://cdn.eneco.be/downloads/nl/general/tk/BC_032_012612_NL_ENECO_POWER_FIX_ONE.pdf",
         "doc": "internal notes",
         "checked": "2026-12-06"
       },
       "review_by": "2027-01-31",
-      "note": "Without a region (the first screen): spans all three regions. Rules check 6 December 2026: Eneco \"Tariefkaart versie 012612 voor Vlaanderen en Wallonië. / Geldig van 1 december 2026 t.e.m uiterlijk 31 december 2026\": energy single rate 22,80 c€/kWh; injection \"Geschatte jaarprijs\" 7,27 c€/kWh. With network costs, levies and VAT the range still holds. The card changes every month."
+      "note": "Without a region (the first screen): spans all three regions. Rules check 6 December 2026: Eneco \"Tariefkaart versie 012612 voor Vlaanderen en Wallonië. / Geldig van 1 december 2026 t.e.m uiterlijk 31 december 2026\": energy single rate 22,80 c€/kWh; injection \"Geschatte jaarprijs\" 7,27 c€/kWh. With network costs, levies and VAT the range still holds. The card changes every month. The source is the main input; the range is a calculation."
     },
     {
       "id": "gap-be-vlg",
@@ -39,13 +39,13 @@
       "high": 0.28,
       "currency": "EUR",
       "source": {
-        "name": "Eneco, tariefkaart Eneco Power Fix One, Vlaanderen en Wallonië (december 2026; main input, the range is a calculation)",
+        "name": "Eneco, tariefkaart Eneco Power Fix One, Vlaanderen en Wallonië (december 2026)",
         "url": "https://cdn.eneco.be/downloads/nl/general/tk/BC_032_012612_NL_ENECO_POWER_FIX_ONE.pdf",
         "doc": "internal notes",
         "checked": "2026-12-06"
       },
       "review_by": "2027-01-31",
-      "note": "Flanders: most grid costs are in the capacity charge (per kW). Rules check 6 December 2026: Eneco \"Tariefkaart versie 012612 voor Vlaanderen en Wallonië. / Geldig van 1 december 2026 t.e.m uiterlijk 31 december 2026\": energy single rate 22,80 c€/kWh; injection \"Geschatte jaarprijs\" 7,27 c€/kWh. With network costs, levies and VAT the range still holds. The card changes every month."
+      "note": "Flanders: most grid costs are in the capacity charge (per kW). Rules check 6 December 2026: Eneco \"Tariefkaart versie 012612 voor Vlaanderen en Wallonië. / Geldig van 1 december 2026 t.e.m uiterlijk 31 december 2026\": energy single rate 22,80 c€/kWh; injection \"Geschatte jaarprijs\" 7,27 c€/kWh. With network costs, levies and VAT the range still holds. The card changes every month. The source is the main input; the range is a calculation."
     },
     {
       "id": "gap-be-wal",
@@ -54,13 +54,13 @@
       "high": 0.35,
       "currency": "EUR",
       "source": {
-        "name": "Eneco, tariefkaart Eneco Power Fix One, Vlaanderen en Wallonië (december 2026; main input, the range is a calculation)",
+        "name": "Eneco, tariefkaart Eneco Power Fix One, Vlaanderen en Wallonië (december 2026)",
         "url": "https://cdn.eneco.be/downloads/nl/general/tk/BC_032_012612_NL_ENECO_POWER_FIX_ONE.pdf",
         "doc": "internal notes",
         "checked": "2026-12-06"
       },
       "review_by": "2027-01-31",
-      "note": "Wallonia: grid costs per kWh. Rules check 6 December 2026: Eneco \"Tariefkaart versie 012612 voor Vlaanderen en Wallonië. / Geldig van 1 december 2026 t.e.m uiterlijk 31 december 2026\": energy single rate 22,80 c€/kWh; injection \"Geschatte jaarprijs\" 7,27 c€/kWh. With network costs, levies and VAT the range still holds. The card changes every month."
+      "note": "Wallonia: grid costs per kWh. Rules check 6 December 2026: Eneco \"Tariefkaart versie 012612 voor Vlaanderen en Wallonië. / Geldig van 1 december 2026 t.e.m uiterlijk 31 december 2026\": energy single rate 22,80 c€/kWh; injection \"Geschatte jaarprijs\" 7,27 c€/kWh. With network costs, levies and VAT the range still holds. The card changes every month. The source is the main input; the range is a calculation."
     },
     {
       "id": "gap-be-bru",
@@ -69,13 +69,13 @@
       "high": 0.35,
       "currency": "EUR",
       "source": {
-        "name": "TotalEnergies, carte tarifaire Electricité Fixe, Bruxelles (octobre 2026; import price only, the range is a calculation)",
+        "name": "TotalEnergies, carte tarifaire Electricité Fixe, Bruxelles (octobre 2026)",
         "url": "https://totalenergies.be/static/marketing-documents/b2c/tariff-card/latest/ELECTRICITE-FIXE_ELECTRICITY_BXL_FR.pdf",
         "doc": "internal notes",
         "checked": "2026-12-06"
       },
       "review_by": "2027-02-15",
-      "note": "Brussels: no export price found; the export side is an assumption of 3-7 ct (internal notes, which computed EUR 0.28-0.36); the app keeps the more cautious 0.27-0.35. Rules check 6 December 2026: TotalEnergies: \"Ces conditions sont applicables aux nouveaux contrats établis en décembre 2026\"; compteur simple 26,31 c€/kWh; SIBELGA distribution monohoraire 9,96, transport 2,27. Range unchanged."
+      "note": "Brussels: no export price found; the export side is an assumption of 3-7 ct (internal notes, which computed EUR 0.28-0.36); the app keeps the more cautious 0.27-0.35. Rules check 6 December 2026: TotalEnergies: \"Ces conditions sont applicables aux nouveaux contrats établis en décembre 2026\"; compteur simple 26,31 c€/kWh; SIBELGA distribution monohoraire 9,96, transport 2,27. Range unchanged. The source gives the import price only; the range is a calculation."
     },
     {
       "id": "gap-de",
@@ -162,13 +162,13 @@
       "currency": "GBP",
       "source": {
         "official": true,
-        "name": "Ofgem, energy price cap unit rates by region (main input; the range is a calculation)",
+        "name": "Ofgem, energy price cap unit rates by region",
         "doc": "internal notes",
-        "checked": "2026-12-24",
+        "checked": "2026-12-28",
         "url": "https://www.ofgem.gov.uk/your-energy-supply/your-energy-bill/energy-price-cap-unit-rates-and-standing-charges"
       },
       "review_by": "2027-01-15",
-      "note": "Price cap 1 October to 31 December 2026: average electricity unit rate 26.32 pence per kWh (Direct Debit, Ofgem, re-read 3 December 2026). Gap 26.32 - 15 = 11.3p to 26.32 - 3 = 23.3p (export 3p to 15p: Which?, SEG rates; Octopus SEG 4.1p): the 0.11-0.24 range is a calculation from the research, not on this page. From 1 January 2027: gap-gb-2027 (product decision, 3 December 2026). Also used for Northern Ireland on purpose (no rule of its own; no Ofgem cap there): the research (controle-2026-10-25/ch-li-gb-fr.md) puts the NI gap at about £0.20-0.24, inside this range (update 4). Rules check 6 December 2026: Ofgem now shows \"From 1 January to 31 March 2027\", average 32.69 pence per kWh (Direct Debit); that matches gap-gb-2027 (0.18–0.30). This rule ends on 31 December 2026 as planned.",
+      "note": "Price cap 1 October to 31 December 2026: average electricity unit rate 26.32 pence per kWh (Direct Debit, Ofgem, re-read 3 December 2026). Gap 26.32 - 15 = 11.3p to 26.32 - 3 = 23.3p (export 3p to 15p: Which?, SEG rates; Octopus SEG 4.1p): the 0.11-0.24 range is a calculation from the research, not on this page. From 1 January 2027: gap-gb-2027 (product decision, 3 December 2026). Also used for Northern Ireland on purpose (no rule of its own; no Ofgem cap there): the research (controle-2026-10-25/ch-li-gb-fr.md) puts the NI gap at about £0.20-0.24, inside this range (update 4). Rules check 6 December 2026: Ofgem now shows \"From 1 January to 31 March 2027\", average 32.69 pence per kWh (Direct Debit); that matches gap-gb-2027 (0.18–0.30). This rule ends on 31 December 2026 as planned. The source is the main input; the range is a calculation.",
       "valid_until": "2026-12-31"
     },
     {
@@ -180,13 +180,13 @@
       "valid_from": "2027-01-01",
       "source": {
         "official": true,
-        "name": "Ofgem, energy price cap unit rates by region (main input; the range is a calculation)",
+        "name": "Ofgem, energy price cap unit rates by region",
         "url": "https://www.ofgem.gov.uk/your-energy-supply/your-energy-bill/energy-price-cap-unit-rates-and-standing-charges",
         "doc": "internal notes",
-        "checked": "2026-12-24"
+        "checked": "2026-12-28"
       },
       "review_by": "2027-02-24",
-      "note": "Ofgem (re-read 3 December 2026): \"Energy price cap per unit and standing charge 1 January to 31 March 2027 Electricity ... 32.69 pence per kWh\" (average, Direct Debit; \"There is no VAT on electricity from 1 October 2026 to 30 June 2027\"). Export as in the research: 3p (EDF SEG Export Variable, Utilita; British Gas 3.02p; Octopus SEG 4.1p, octopus.energy re-read 3 December 2026) to 15p (EDF Export 12m, British Gas Export and Earn Plus 15.1p, Good Energy 15p; Which?, re-read 3 December 2026). Gap 32.69 - 15 = 17.7p to 32.69 - 3 = 29.7p, so 0.18-0.30 (a calculation; product decision of 3 December 2026). The cap holds until 31 March 2027; Ofgem announces the April cap in late February: review before then. Also used for Northern Ireland on purpose: Power NI about 34.1p minus 11.88p export is about 22p, inside this range (the Power NI figure was not re-checked against the GB VAT relief, which applies to Great Britain bills; re-check at review)."
+      "note": "Ofgem (re-read 3 December 2026): \"Energy price cap per unit and standing charge 1 January to 31 March 2027 Electricity ... 32.69 pence per kWh\" (average, Direct Debit; \"There is no VAT on electricity from 1 October 2026 to 30 June 2027\"). Export as in the research: 3p (EDF SEG Export Variable, Utilita; British Gas 3.02p; Octopus SEG 4.1p, octopus.energy re-read 3 December 2026) to 15p (EDF Export 12m, British Gas Export and Earn Plus 15.1p, Good Energy 15p; Which?, re-read 3 December 2026). Gap 32.69 - 15 = 17.7p to 32.69 - 3 = 29.7p, so 0.18-0.30 (a calculation; product decision of 3 December 2026). The cap holds until 31 March 2027; Ofgem announces the April cap in late February: review before then. Also used for Northern Ireland on purpose: Power NI about 34.1p minus 11.88p export is about 22p, inside this range (the Power NI figure was not re-checked against the GB VAT relief, which applies to Great Britain bills; re-check at review). The source is the main input; the range is a calculation."
     },
     {
       "id": "gap-fr",
@@ -244,13 +244,13 @@
       "valid_from": "2027-01-01",
       "source": {
         "official": true,
-        "name": "MECO, State aid to reduce electricity bills (electricity price subsidy for households; the range is a calculation)",
+        "name": "MECO, State aid to reduce electricity bills (electricity price subsidy for households)",
         "url": "https://meco.gouvernement.lu/en/domaines-activites/energie/marches-de-lenergie/subvention-electricite.html",
         "doc": "internal notes",
         "checked": "2026-12-25"
       },
       "review_by": "2027-06-30",
-      "note": "MECO (\"Last update 14.12.2026\", read 22 December 2026): \"an electricity price subsidy of EUR 0.04 (VAT included) per kWh. The measure will be applied automatically to all residential customers with an annual electricity consumption of less than 25,000 kWh, from 1 August 2026 to 31 December 2027.\" The same page: the subsidy on network charges and \"the State's financing of the compensation mechanism for 2026, 2027 and 2028\"; ILR lists the \"Loi du 18 décembre 2026 relative à une contribution de l’État aux coûts à transposer en tarifs pour l’utilisation des réseaux électriques pour l’année 2027\". So the input that gap-lu named for January 2027 (\"if the subsidy is not extended, the research range 0.06–0.15 may hold again\") holds for all of 2027, and the range stays the careful 0.03–0.12 of gap-lu: retail about €0.20 (Eurostat 2026-S1, the newest) − €0.04 ≈ €0.16; minus feed-in about €0.133 ≈ €0.03, minus a market price about €0.04 ≈ €0.12 (a calculation, as in gap-lu). Not yet known: the ILR 2027 tariff sheet for the distribution networks (not on ilr.lu on 22 December 2026). Review once ILR publishes it (late December or January). Re-read 24 December 2026: the MECO page is unchanged (\"Last update 14.12.2026\", \"from 1 August 2026 to 31 December 2027\"). The government (communiqué of 17 December 2026, https://gouvernement.lu/fr/actualites/toutes_actualites/communiques/2026/12-decembre/16-roth-resilienzpak.html): \"Le 16 décembre 2026, la Chambre des députés a adopté deux projets de loi\" and \"la subvention temporaire de 4 centimes d'euro TTC par kWh sera maintenue du 1er janvier au 31 décembre 2027\". The publication of that law in the Journal officiel was not found yet; an ILR decision on the 2027 network tariffs neither (the newest found is ILR/E25/42 of 22 December 2025, for 2026). Read 25 December 2026: ILR published the 2027 grid tariffs (decisions ILR/E26/55 to E26/58 of 18 December 2026, https://www.ilr.lu/cadre-legal/decision-ilr-e26-58-du-18-decembre-2026/; list https://www.ilr.lu/wp-content/uploads/ilr-elc-dec-2026-12-18-E26-55-58-liste-tarifs-GRDelec-2027.pdf): the same for every grid operator, low voltage 0.0597 €/kWh (2026: 0.0562). That is a third of a cent more, so the range holds. What is still open: the publication of the subsidy law itself in the Journal officiel.",
+      "note": "MECO (\"Last update 14.12.2026\", read 22 December 2026): \"an electricity price subsidy of EUR 0.04 (VAT included) per kWh. The measure will be applied automatically to all residential customers with an annual electricity consumption of less than 25,000 kWh, from 1 August 2026 to 31 December 2027.\" The same page: the subsidy on network charges and \"the State's financing of the compensation mechanism for 2026, 2027 and 2028\"; ILR lists the \"Loi du 18 décembre 2026 relative à une contribution de l’État aux coûts à transposer en tarifs pour l’utilisation des réseaux électriques pour l’année 2027\". So the input that gap-lu named for January 2027 (\"if the subsidy is not extended, the research range 0.06–0.15 may hold again\") holds for all of 2027, and the range stays the careful 0.03–0.12 of gap-lu: retail about €0.20 (Eurostat 2026-S1, the newest) − €0.04 ≈ €0.16; minus feed-in about €0.133 ≈ €0.03, minus a market price about €0.04 ≈ €0.12 (a calculation, as in gap-lu). Not yet known: the ILR 2027 tariff sheet for the distribution networks (not on ilr.lu on 22 December 2026). Review once ILR publishes it (late December or January). Re-read 24 December 2026: the MECO page is unchanged (\"Last update 14.12.2026\", \"from 1 August 2026 to 31 December 2027\"). The government (communiqué of 17 December 2026, https://gouvernement.lu/fr/actualites/toutes_actualites/communiques/2026/12-decembre/16-roth-resilienzpak.html): \"Le 16 décembre 2026, la Chambre des députés a adopté deux projets de loi\" and \"la subvention temporaire de 4 centimes d'euro TTC par kWh sera maintenue du 1er janvier au 31 décembre 2027\". The publication of that law in the Journal officiel was not found yet; an ILR decision on the 2027 network tariffs neither (the newest found is ILR/E25/42 of 22 December 2025, for 2026). Read 25 December 2026: ILR published the 2027 grid tariffs (decisions ILR/E26/55 to E26/58 of 18 December 2026, https://www.ilr.lu/cadre-legal/decision-ilr-e26-58-du-18-decembre-2026/; list https://www.ilr.lu/wp-content/uploads/ilr-elc-dec-2026-12-18-E26-55-58-liste-tarifs-GRDelec-2027.pdf): the same for every grid operator, low voltage 0.0597 €/kWh (2026: 0.0562). That is a third of a cent more, so the range holds. What is still open: the publication of the subsidy law itself in the Journal officiel. The range is a calculation.",
       "valid_until": "2027-12-31"
     },
     {
@@ -261,13 +261,13 @@
       "currency": "EUR",
       "source": {
         "official": true,
-        "name": "ARERA, I numeri della Relazione Annuale 2025 (press release, 2026): average household price 2025 35.12 c€/kWh",
+        "name": "ARERA, I numeri della Relazione Annuale 2025",
         "url": "https://www.arera.it/fileadmin/allegati/com_stampa/26/Comunicato_stampa_ARERA__I_numeri_della_Relazione_Annuale_2025.pdf",
         "doc": "internal notes",
         "checked": "2026-12-04"
       },
       "review_by": "2027-04-25",
-      "note": "Retail: ARERA, \"In Italia si è registrata una moderata riduzione del prezzo totale (-1,6%), che è sceso a 35,12 c€/kWh\" (all household classes, 2025; DB 35.13, DC 31.32), and \"le famiglie nel mercato libero pagano di più rispetto a quelle nei servizi di tutela\". Earlier base: the vulnerable-customer price (maggior tutela, 43.4 c Q4 2026, https://www.arera.it/comunicati-stampa/dettaglio/elettricita-maggior-tutela-373-nel-iv-trimestre-2026-per-i-clienti-vulnerabili), which only a minority pays. With 31–35 c retail the range 0.10–0.20 stays on the careful side; export follows the market price upward."
+      "note": "Retail: ARERA, \"In Italia si è registrata una moderata riduzione del prezzo totale (-1,6%), che è sceso a 35,12 c€/kWh\" (all household classes, 2025; DB 35.13, DC 31.32), and \"le famiglie nel mercato libero pagano di più rispetto a quelle nei servizi di tutela\". Earlier base: the vulnerable-customer price (maggior tutela, 43.4 c Q4 2026, https://www.arera.it/comunicati-stampa/dettaglio/elettricita-maggior-tutela-373-nel-iv-trimestre-2026-per-i-clienti-vulnerabili), which only a minority pays. With 31–35 c retail the range 0.10–0.20 stays on the careful side; export follows the market price upward. The source is a press release of 2026: average household price 2025 35.12 c€/kWh."
     },
     {
       "id": "gap-es",
@@ -402,13 +402,13 @@
       "high": 0.9,
       "currency": "SEK",
       "source": {
-        "name": "Skatteverket, Mikroproduktion av förnybar el (main input; the range is a calculation)",
+        "name": "Skatteverket, Mikroproduktion av förnybar el",
         "doc": "internal notes",
         "checked": "2026-12-04",
         "url": "https://www.skatteverket.se/privat/fastigheterbostad/mikroproduktionavfornybarel.4.12815e4f14a62bc048f41a7.html"
       },
       "review_by": "2027-04-25",
-      "note": "No tax reduction on export since 1 January 2026 (Skatteverket). The URL confirms the note (\"Från och med 1 januari 2026 försvinner skattereduktionen\"); the range itself is the research's calculation. Rules check 4 December 2026: the page still says \"Från och med 1 januari 2026 försvinner skattereduktionen för mikroproduktion av förnybar el.\""
+      "note": "No tax reduction on export since 1 January 2026 (Skatteverket). The URL confirms the note (\"Från och med 1 januari 2026 försvinner skattereduktionen\"); the range itself is the research's calculation. Rules check 4 December 2026: the page still says \"Från och med 1 januari 2026 försvinner skattereduktionen för mikroproduktion av förnybar el.\" The source is the main input; the range is a calculation."
     },
     {
       "id": "gap-no",
@@ -495,13 +495,13 @@
       "high": 0.08,
       "currency": "EUR",
       "source": {
-        "name": "Sadales tīkls, tarifi (values set by SPRK)",
+        "name": "Sadales tīkls, tarifi",
         "url": "https://sadalestikls.lv/lv/tarifi",
         "doc": "internal notes",
         "checked": "2026-12-25"
       },
       "review_by": "2027-05-03",
-      "note": "Neither the old net metering nor net billing nets the distribution charge (Pamata 0.03962 €/kWh + 21% VAT, Sadales tīkls); export at the Nord Pool price less up to 20 €/MWh (Elektrum). 2027 (Ministry of Climate and Energy, https://www.kem.gov.lv/lv/jaunums/sadales-tikls-piedava-jaunu-tarifu-planu-elektrifikacijas-veicinasanai): a new grid plan \"Jaudīgais\" from 1 January 2027, more per month and less per kWh; the usual plan Pamata does not change in 2027, so the range stays. With Jaudīgais the gap is smaller."
+      "note": "Neither the old net metering nor net billing nets the distribution charge (Pamata 0.03962 €/kWh + 21% VAT, Sadales tīkls); export at the Nord Pool price less up to 20 €/MWh (Elektrum). 2027 (Ministry of Climate and Energy, https://www.kem.gov.lv/lv/jaunums/sadales-tikls-piedava-jaunu-tarifu-planu-elektrifikacijas-veicinasanai): a new grid plan \"Jaudīgais\" from 1 January 2027, more per month and less per kWh; the usual plan Pamata does not change in 2027, so the range stays. With Jaudīgais the gap is smaller. The values are set by SPRK."
     },
     {
       "id": "gap-au",
@@ -727,13 +727,13 @@
       "high": 0.1,
       "currency": "SGD",
       "source": {
-        "name": "SP Group, tariff information Q4 2026 (31.16 c/kWh incl. GST; network 6.10 c)",
+        "name": "SP Group, tariff information Q4 2026",
         "url": "https://www.spgroup.com.sg/our-services/utilities/tariff-information",
         "doc": "internal notes",
         "checked": "2026-12-25"
       },
       "review_by": "2027-05-01",
-      "note": "SP tariff 31.16 c incl. GST; SCT pays the tariff less 6.10 c network cost."
+      "note": "SP tariff 31.16 c incl. GST; SCT pays the tariff less 6.10 c network cost. Used from the source: 31.16 c/kWh incl. GST; network 6.10 c."
     },
     {
       "id": "gap-bg",
@@ -806,14 +806,14 @@
       "high": 130,
       "currency": "CLP",
       "source": {
-        "name": "SEC, Generación Ciudadana (Ley 20.571); text of DFL 4 art. 149 bis via iura.cl",
+        "name": "SEC, Generación Ciudadana (Ley 20.571)",
         "doc": "internal notes",
         "checked": "2026-12-24",
         "url": "https://www.sec.cl/GDA/",
         "official": true
       },
       "review_by": "2027-02-01",
-      "note": "Net billing: export at the energy price (DFL 4 art. 149 bis), ~133–158 CLP, against ~262 CLP for a kWh bought (BT1, Santiago, August 2026). Research of 29 November 2026: new regulated prices from 1 January 2027 (−4.4% on average, Emol 17 November 2026): look at the amount again in January 2027. SEC: users can \"vender sus excedentes directamente a la distribuidora eléctrica a un precio regulado\"; law text: https://iura.cl/norm-4dfl-ministerio-de-economa-fomento-y-reconstruccin/149-bis. How the range is made: 262 - 158 = 104 and 262 - 133 = 129 CLP per kWh; 90-130 is that span with room below for regions with a cheaper BT1 price (a calculation). Rules check 6 December 2026: SEC: export \"a un precio regulado, el cual está publicado en el sitio web de cada empresa distribuidora\". The CLP amount is not on that page and was not re-verified."
+      "note": "Net billing: export at the energy price (DFL 4 art. 149 bis), ~133–158 CLP, against ~262 CLP for a kWh bought (BT1, Santiago, August 2026). Research of 29 November 2026: new regulated prices from 1 January 2027 (−4.4% on average, Emol 17 November 2026): look at the amount again in January 2027. SEC: users can \"vender sus excedentes directamente a la distribuidora eléctrica a un precio regulado\"; law text: https://iura.cl/norm-4dfl-ministerio-de-economa-fomento-y-reconstruccin/149-bis. How the range is made: 262 - 158 = 104 and 262 - 133 = 129 CLP per kWh; 90-130 is that span with room below for regions with a cheaper BT1 price (a calculation). Rules check 6 December 2026: SEC: export \"a un precio regulado, el cual está publicado en el sitio web de cada empresa distribuidora\". The CLP amount is not on that page and was not re-verified. Text of DFL 4 art. 149 bis read via iura.cl."
     },
     {
       "id": "gap-pe",
@@ -822,13 +822,13 @@
       "high": 0.72,
       "currency": "PEN",
       "source": {
-        "name": "Luz del Sur, tariff sheet December 2026 (BT5B residential, with IGV)",
+        "name": "Luz del Sur, tariff sheet December 2026",
         "url": "https://cdn.luzdelsur.com.pe/weblds/nuestraempresa/lds_tarifas.pdf",
         "doc": "internal notes",
         "checked": "2026-12-25"
       },
       "review_by": "2027-06-10",
-      "note": "No export scheme in force: what you export earns nothing. BT5B Lima, energy charge with IGV. 25 December 2026: the rules exist now, but are not in use yet. Decreto Supremo N° 031-2026-EM (El Peruano, 8 December 2026, https://busquedas.elperuano.pe/api/archivo/file/DPZlu5p04VT8pvqbHOVnSn/*/2582376-7.PDF): surplus is \"valorizados utilizando exclusivamente la componente de generación\", in money on the bill; Osinergmin has \"ciento ochenta (180) días calendario\" for the rules on metering and settling. Until then an exported kWh earns nothing. Price: Luz del Sur, December 2026, BT5B residential with IGV: 70.47 cents (31-140 kWh a month), 72.02 (above 140). After Osinergmin's rules the gap becomes smaller: recompute then."
+      "note": "No export scheme in force: what you export earns nothing. BT5B Lima, energy charge with IGV. 25 December 2026: the rules exist now, but are not in use yet. Decreto Supremo N° 031-2026-EM (El Peruano, 8 December 2026, https://busquedas.elperuano.pe/api/archivo/file/DPZlu5p04VT8pvqbHOVnSn/*/2582376-7.PDF): surplus is \"valorizados utilizando exclusivamente la componente de generación\", in money on the bill; Osinergmin has \"ciento ochenta (180) días calendario\" for the rules on metering and settling. Until then an exported kWh earns nothing. Price: Luz del Sur, December 2026, BT5B residential with IGV: 70.47 cents (31-140 kWh a month), 72.02 (above 140). After Osinergmin's rules the gap becomes smaller: recompute then. Used from the source: BT5B residential, with IGV."
     },
     {
       "id": "gap-ar",
@@ -967,13 +967,13 @@
       "high": 0.1,
       "currency": "USD",
       "source": {
-        "name": "Tucson Electric Power, RCP export rate ($0.0462, 1 October 2026 to 30 September 2027)",
+        "name": "Tucson Electric Power, RCP export rate (1 October 2026 to 30 September 2027)",
         "url": "https://www.tep.com/rcp/",
         "doc": "internal notes",
         "checked": "2026-12-25"
       },
       "review_by": "2027-05-01",
-      "note": "TEP export (RCP) $0.0462 until 30 September 2027; EIA average 15 ¢."
+      "note": "TEP export (RCP) $0.0462 until 30 September 2027; EIA average 15 ¢. Used from the source: $0.0462."
     },
     {
       "id": "gap-us-ut",
@@ -982,13 +982,13 @@
       "high": 0.09,
       "currency": "USD",
       "source": {
-        "name": "Rocky Mountain Power, Schedule 137 (Utah PSC docket 26-035-T03, from 1 March 2026: 4.033–4.855 ¢)",
+        "name": "Rocky Mountain Power, Schedule 137 (Utah PSC docket 26-035-T03, from 1 March 2026)",
         "url": "https://pscdocs.utah.gov/electric/26docs/26035T03/343554Trf1-26-2026.pdf",
         "doc": "internal notes",
         "checked": "2026-12-25"
       },
       "review_by": "2027-05-01",
-      "note": "Rocky Mountain Power Schedule 137: 4.0–4.9 ¢; EIA average 13 ¢."
+      "note": "Rocky Mountain Power Schedule 137: 4.0–4.9 ¢; EIA average 13 ¢. Used from the source: 4.033–4.855 ¢."
     },
     {
       "id": "gap-us-in",
@@ -997,13 +997,13 @@
       "high": 0.12,
       "currency": "USD",
       "source": {
-        "name": "AES Indiana, Rider 16 EDG (5.4325 ¢, effective 27 July 2026)",
+        "name": "AES Indiana, Rider 16 EDG (effective 27 July 2026)",
         "url": "https://www.aesindiana.com/sites/aesvault.com/files/2026-07/Rider-16-EDG-46258-Effective-07-27-26.pdf",
         "doc": "internal notes",
         "checked": "2026-12-25"
       },
       "review_by": "2027-05-01",
-      "note": "AES Indiana EDG rider 5.43 ¢ (from 27 July 2026); EIA average 17 ¢."
+      "note": "AES Indiana EDG rider 5.43 ¢ (from 27 July 2026); EIA average 17 ¢. Used from the source: 5.4325 ¢."
     },
     {
       "id": "gap-ca-bc",
@@ -1012,13 +1012,13 @@
       "high": 0.05,
       "currency": "CAD",
       "source": {
-        "name": "BC Hydro, Self-generation (RS 2289: 10 cents per exported kWh)",
+        "name": "BC Hydro, Self-generation (RS 2289)",
         "url": "https://app.bchydro.com/accounts-billing/electrical-connections/customer-generation/self-generation.html",
         "doc": "internal notes",
         "checked": "2026-12-25"
       },
       "review_by": "2027-05-01",
-      "note": "BC Hydro RS 2289 (from 1 July 2026): $0.10 per exported kWh, against 11.87 ¢ (tier 1) to 14.08 ¢ (tier 2) plus 5% GST: 12.46 ¢ to 14.78 ¢ with GST, minus 10 ¢ gives 2.5 ¢ to 4.8 ¢, so high 0.05. Cluster kappa (29 November 2026): not in the FortisBC area and its city utilities (Kelowna, Creston, Osoyoos, Trail, Castlegar, Rossland direct; Penticton, Nelson, Summerland, Grand Forks through their own utilities). FortisBC, electricity service area: \"Our electricity service area is in the Southern Interior of BC, including Kelowna, Osoyoos, Trail, Castlegar, Rossland and Creston. We also serve customers through wholesale power supply to municipal distributors in Summerland, Penticton, Grand Forks and Nelson.\" (servicerequestportal.fortisbc.com, re-read 29 November 2026).",
+      "note": "BC Hydro RS 2289 (from 1 July 2026): $0.10 per exported kWh, against 11.87 ¢ (tier 1) to 14.08 ¢ (tier 2) plus 5% GST: 12.46 ¢ to 14.78 ¢ with GST, minus 10 ¢ gives 2.5 ¢ to 4.8 ¢, so high 0.05. Cluster kappa (29 November 2026): not in the FortisBC area and its city utilities (Kelowna, Creston, Osoyoos, Trail, Castlegar, Rossland direct; Penticton, Nelson, Summerland, Grand Forks through their own utilities). FortisBC, electricity service area: \"Our electricity service area is in the Southern Interior of BC, including Kelowna, Osoyoos, Trail, Castlegar, Rossland and Creston. We also serve customers through wholesale power supply to municipal distributors in Summerland, Penticton, Grand Forks and Nelson.\" (servicerequestportal.fortisbc.com, re-read 29 November 2026). Used from the source: 10 cents per exported kWh.",
       "not_towns": [
         "Kelowna",
         "Creston",
@@ -1060,13 +1060,13 @@
       "high": 0.1,
       "currency": "CAD",
       "source": {
-        "name": "SaskPower, Net Metering (7.5 cents per kWh until 31 March 2029)",
+        "name": "SaskPower, Net Metering",
         "url": "https://saskpower.com/our-power-future/our-electricity/connecting-to-the-power-grid/renewable-energy-solutions/net-metering/before-you-install-net-metering",
         "doc": "internal notes",
         "checked": "2026-12-25"
       },
       "review_by": "2027-02-01",
-      "note": "SaskPower: 7.5 ¢ credit until 31 March 2029, against an energy charge of 15.476 ¢ (1 February 2026) before taxes. 25 December 2026: SaskPower asked for +3.9% from 1 February 2027; the review panel wanted newer figures first, no decision found. With it the energy charge is about 16.1 ¢ and the gap about 8.6 ¢: inside the range."
+      "note": "SaskPower: 7.5 ¢ credit until 31 March 2029, against an energy charge of 15.476 ¢ (1 February 2026) before taxes. 25 December 2026: SaskPower asked for +3.9% from 1 February 2027; the review panel wanted newer figures first, no decision found. With it the energy charge is about 16.1 ¢ and the gap about 8.6 ¢: inside the range. Used from the source: 7.5 cents per kWh until 31 March 2029."
     },
     {
       "id": "gap-us-id",
@@ -1090,13 +1090,13 @@
       "high": 0.08,
       "currency": "USD",
       "source": {
-        "name": "Illinois Shines (Illinois Power Agency), FAQ: supply-only net metering since 2025",
+        "name": "Illinois Shines (Illinois Power Agency), FAQ",
         "url": "https://illinoisshines.com/faqs/",
         "doc": "internal notes",
         "checked": "2026-12-06"
       },
       "review_by": "2027-06-01",
-      "note": "Since 2025 net metering credits supply only; delivery (ComEd about 5.9 ¢ in 2026) is paid on every kWh drawn (Illinois Shines FAQ). Re-read 3 December 2026: \"Projects installed after 1/1/2025 operate under supply-only net metering ... customers still pay for delivery charges on all electricity pulled from the grid. (Updated January 2026)\"; the cent amount is not on this page. Rules check 6 December 2026: Illinois Shines: \"With supply-only net metering, electric delivery charges are no longer included in net metering.\" \"Projects installed after 1/1/2025 operate under supply-only net metering.\""
+      "note": "Since 2025 net metering credits supply only; delivery (ComEd about 5.9 ¢ in 2026) is paid on every kWh drawn (Illinois Shines FAQ). Re-read 3 December 2026: \"Projects installed after 1/1/2025 operate under supply-only net metering ... customers still pay for delivery charges on all electricity pulled from the grid. (Updated January 2026)\"; the cent amount is not on this page. Rules check 6 December 2026: Illinois Shines: \"With supply-only net metering, electric delivery charges are no longer included in net metering.\" \"Projects installed after 1/1/2025 operate under supply-only net metering.\" The source: supply-only net metering since 2025."
     },
     {
       "id": "gap-ca-mb",
@@ -1105,13 +1105,13 @@
       "high": 0.04,
       "currency": "CAD",
       "source": {
-        "name": "Manitoba Hydro, Generate your own electricity (excess energy price $0.07173 until 31 March 2027)",
+        "name": "Manitoba Hydro, Generate your own electricity",
         "url": "https://www.hydro.mb.ca/service/generate-your-own-electricity/",
         "doc": "internal notes",
         "checked": "2026-12-25"
       },
       "review_by": "2027-03-01",
-      "note": "Manitoba Hydro net billing: 7.173 ¢ until 31 March 2027, against an energy charge of 9.970 ¢ (1 January 2026) before taxes. 25 December 2026: the Public Utilities Board allowed on average +3.5% from January 2027 (CBC, March 2026); the household share was not found. At 3.5% the energy charge is about 10.3 ¢ and the gap about 3.1 ¢: inside the range."
+      "note": "Manitoba Hydro net billing: 7.173 ¢ until 31 March 2027, against an energy charge of 9.970 ¢ (1 January 2026) before taxes. 25 December 2026: the Public Utilities Board allowed on average +3.5% from January 2027 (CBC, March 2026); the household share was not found. At 3.5% the energy charge is about 10.3 ¢ and the gap about 3.1 ¢: inside the range. Used from the source: excess energy price $0.07173 until 31 March 2027."
     },
     {
       "id": "gap-au-wa",
@@ -1136,13 +1136,13 @@
       "high": 0.18,
       "currency": "AUD",
       "source": {
-        "name": "Office of the Tasmanian Economic Regulator, feed-in tariffs (9.276 c from 1 July 2026)",
+        "name": "Office of the Tasmanian Economic Regulator, feed-in tariffs (from 1 July 2026)",
         "url": "https://www.economicregulator.tas.gov.au/electricity/pricing/feed-in-tariffs",
         "doc": "internal notes",
         "checked": "2026-12-25"
       },
       "review_by": "2027-05-02",
-      "note": "Aurora 17.02 c (T93 off-peak) to 27.95 c (T31) incl. GST, against the regulated minimum feed-in tariff of 9.276 c (OTTER, 2026-27)."
+      "note": "Aurora 17.02 c (T93 off-peak) to 27.95 c (T31) incl. GST, against the regulated minimum feed-in tariff of 9.276 c (OTTER, 2026-27). Used from the source: 9.276 c."
     },
     {
       "id": "gap-us-ga",
@@ -1181,13 +1181,13 @@
       "high": 0.07,
       "currency": "CAD",
       "source": {
-        "name": "Government of Alberta, Micro-generation (small micro-generators credited at the retail rate)",
+        "name": "Government of Alberta, Micro-generation",
         "url": "https://www.alberta.ca/micro-generation",
         "doc": "internal notes",
         "checked": "2026-12-06"
       },
       "review_by": "2027-06-01",
-      "note": "Micro-generation Regulation: export credited at the retail energy rate only; per-kWh distribution + transmission 5.45 ¢ (ENMAX, Calgary) to 5.83 ¢ (EPCOR, Edmonton) in 2026, plus GST and riders. Rules check 6 December 2026: Alberta: credited \"for the electricity sent back to the grid on a monthly basis at their retail rates\" (under 150 kW)."
+      "note": "Micro-generation Regulation: export credited at the retail energy rate only; per-kWh distribution + transmission 5.45 ¢ (ENMAX, Calgary) to 5.83 ¢ (EPCOR, Edmonton) in 2026, plus GST and riders. Rules check 6 December 2026: Alberta: credited \"for the electricity sent back to the grid on a monthly basis at their retail rates\" (under 150 kW). The source: small micro-generators are credited at the retail rate."
     },
     {
       "id": "gap-il",
@@ -1198,7 +1198,7 @@
       "valid_from": "2026-07-01",
       "source": {
         "official": true,
-        "name": "Electricity Authority (Rashut HaHashmal), tarievenboek juli 2026, tabel 5.3-1 en 6.7-5",
+        "name": "Electricity Authority (Rashut HaHashmal), tariff book July 2026, tables 5.3-1 and 6.7-5",
         "url": "https://www.gov.il/BlobFolder/generalpage/tarriffbook/he/sefer_tariff_07_2026.pdf",
         "doc": "internal notes",
         "checked": "2026-12-24"
@@ -1250,13 +1250,13 @@
       "currency": "GHS",
       "source": {
         "official": true,
-        "name": "PURC, press release of 22 December 2026 (tariffs from 1 January 2027; main input, the range is a calculation)",
+        "name": "PURC, press release of 22 December 2026 (tariffs from 1 January 2027)",
         "url": "https://purc.com.gh/attachment/68779-20261222111201.pdf",
         "checked": "2026-12-25"
       },
       "valid_from": "2027-01-01",
       "review_by": "2027-03-31",
-      "note": "Electricity +3.80% from 1 January 2027: residential 0–300 kWh 211.4972, 301 kWh and more 279.4590 GHp/kWh (were 203.7509 and 269.2235). In the net metering tariffs of 1 July 2026 (gap-gh) the Import Tariff, which self-use saves and export does not, was 60% of the retail price in both blocks. The same share gives 126.90 to 167.68 GHp: a calculation, as the net metering tariffs for 2027 themselves were not published on 25 December 2026. Only for customers in a net-metering arrangement. PURC reviews every quarter."
+      "note": "Electricity +3.80% from 1 January 2027: residential 0–300 kWh 211.4972, 301 kWh and more 279.4590 GHp/kWh (were 203.7509 and 269.2235). In the net metering tariffs of 1 July 2026 (gap-gh) the Import Tariff, which self-use saves and export does not, was 60% of the retail price in both blocks. The same share gives 126.90 to 167.68 GHp: a calculation, as the net metering tariffs for 2027 themselves were not published on 25 December 2026. Only for customers in a net-metering arrangement. PURC reviews every quarter. The source is the main input; the range is a calculation."
     },
     {
       "id": "gap-bs",
@@ -1281,13 +1281,13 @@
       "high": 0.11,
       "currency": "USD",
       "source": {
-        "name": "Entergy Louisiana, Net Metering (Rider Schedule DG avoided cost $0.0259331/kWh)",
+        "name": "Entergy Louisiana, Net Metering (Rider Schedule DG)",
         "url": "https://www.entergylouisiana.com/net-metering",
         "doc": "internal notes",
         "checked": "2026-12-24"
       },
       "review_by": "2027-05-01",
-      "note": "Systems after 31 December 2019: surplus \"credited on the customer's bill at the current Avoided Cost rate of $0.0259331 per kWh, effective April 1, 2025\" (updated yearly; the page still showed it on 29 November 2026). EIA Electric Power Monthly table 5.6.A: residential average Louisiana 13.33 ¢ (September 2026). Entergy Louisiana only."
+      "note": "Systems after 31 December 2019: surplus \"credited on the customer's bill at the current Avoided Cost rate of $0.0259331 per kWh, effective April 1, 2025\" (updated yearly; the page still showed it on 29 November 2026). EIA Electric Power Monthly table 5.6.A: residential average Louisiana 13.33 ¢ (September 2026). Entergy Louisiana only. Used from the source: avoided cost $0.0259331/kWh."
     },
     {
       "id": "gap-us-ms",

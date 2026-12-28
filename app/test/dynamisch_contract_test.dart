@@ -4,6 +4,7 @@
 // the card on Today. Research: internal notes.
 import 'dart:convert';
 import 'dart:io';
+import 'dart:io' as export_io;
 
 import 'package:clock/clock.dart';
 import 'package:flutter/material.dart';
@@ -225,16 +226,21 @@ void main() {
     });
 
     test('the mirror keeps every zone the app offers', () {
+      if (!export_io.File('tool/prijzen_pl.py').existsSync()) {
+        markTestSkipped('needs tool/prijzen_pl.py, which is not in the open export');
+        return;
+      }
       // Australia's NEM regions come from tool/prijzen_nem.py, the
       // Netherlands (kNlPrices, off) from tool/prijzen_nl.py; New
-      // Zealand, Japan and Ontario (off) from prijzen_nz.py,
-      // prijzen_jepx.py and prijzen_ieso.py.
+      // Zealand, Japan, Ontario and Poland (off) from prijzen_nz.py,
+      // prijzen_jepx.py, prijzen_ieso.py and prijzen_pl.py.
       final py = File('tool/prijzen.py').readAsStringSync() +
           File('tool/prijzen_nem.py').readAsStringSync() +
           File('tool/prijzen_nl.py').readAsStringSync() +
           File('tool/prijzen_nz.py').readAsStringSync() +
           File('tool/prijzen_jepx.py').readAsStringSync() +
-          File('tool/prijzen_ieso.py').readAsStringSync();
+          File('tool/prijzen_ieso.py').readAsStringSync() +
+          File('tool/prijzen_pl.py').readAsStringSync();
       // Our own estimates come from tool/prijsschatting (zones.py).
       final est = File('tool/prijsschatting/zones.py').readAsStringSync();
       for (final z in PriceZone.values) {

@@ -33,6 +33,7 @@ import 'package:sunmoment/core/price_advice.dart';
 import 'package:sunmoment/data/day_prices.dart';
 import 'package:sunmoment/data/net_log.dart';
 import 'package:sunmoment/data/settings.dart';
+import 'package:sunmoment/data/own_price.dart';
 import 'package:sunmoment/data/tibber_prices.dart';
 import 'package:sunmoment/devices/cloud_http.dart';
 import 'package:sunmoment/devices/device_reader.dart';
@@ -133,7 +134,7 @@ void main() {
       expect(priceZoneFor(s), isNull);
       expect(tibberActive(s), isTrue);
       expect(offersDynamicPrices(s), isTrue);
-      expect(hourlySourceCode(s), kTibberZone);
+      expect(hourlySourceCode(s), OwnPriceSource.tibber.zone);
       expect(tomorrowPricesFromHour(s), 13);
       expect(offersDynamicPrices(_home(tibber: null)), isFalse);
     });
@@ -331,7 +332,7 @@ void main() {
       final today = await withClock(
           Clock.fixed(_t0), () => tibberDayPrices(s, '2026-12-21'));
       expect(today, isNotNull);
-      expect(today!.zone, kTibberZone);
+      expect(today!.zone, OwnPriceSource.tibber.zone);
       expect(today.day, '2026-12-21');
       expect(today.step, const Duration(minutes: 15));
       expect(today.prices.length, 96);
@@ -437,7 +438,7 @@ void main() {
       _serve((rq) => _json(_page(2026, 12, 21)));
       final p = await withClock(Clock.fixed(_t0),
           () => fetchHourlyDayPrices(_home(), '2026-12-21'));
-      expect(p?.zone, kTibberZone);
+      expect(p?.zone, OwnPriceSource.tibber.zone);
     });
 
     test('unlinking wipes the tokens and the prices', () async {
@@ -639,9 +640,9 @@ void main() {
         for (var i = 0; i < 96; i++)
           if (i < 40 || i > 44) k0 + i * 900: 0.2,
       };
-      expect(tibberFillGaps(perKwh, 2026, 12, 21), hasLength(91));
+      expect(ownPriceFillGaps(perKwh, 2026, 12, 21), hasLength(91));
       perKwh.remove(k0 + 50 * 900);
-      expect(tibberFillGaps(perKwh, 2026, 12, 21), hasLength(91));
+      expect(ownPriceFillGaps(perKwh, 2026, 12, 21), hasLength(91));
     });
 
     test('D32: DKK at the fixed peg, back to kroner in the formula; other '
@@ -679,14 +680,29 @@ void main() {
           tibberHomeId: 'home-1')
         ..dynamicContract = true;
       expect(no.currency, 'NOK');
+      // 27 December 2026: kroner stay kroner, with limits in kroner
+      // (data/own_price.dart, kOwnPriceScale).
+      final nok = await withClock(
+          Clock.fixed(_t0), () => tibberDayPrices(no, '2026-12-21'));
+      expect(nok!.zone, 'TIBBER-NOK');
+      expect(nok.prices.first, closeTo(200, 1e-9));
+      expect(rankHours(nok).first.spreadScale, 10);
+      expect(no.allInHere!.currency, 'NOK');
+      expect(no.allInHere!.perKwhAt(nok.prices.first, nok.startUtc),
+          closeTo(0.2, 1e-9));
+
+      // A currency the planner has no limits for: no own price.
+      debugTibberReset();
+      await tibberUnlink();
+      await _tokens(expires: DateTime.utc(2027));
+      _serve((rq) => _json(_page(2026, 12, 21, currency: 'XAF')));
       expect(
           await withClock(
               Clock.fixed(_t0), () => tibberDayPrices(no, '2026-12-21')),
           isNull);
-      expect(no.allInHere, isNull);
       final st = await tibberKeptStatus(no);
-      expect(st.currency, 'NOK');
-      expect(tibberStatusText(st, no, _t0), S.eigenPrijsMuntNiet('NOK'));
+      expect(st.currency, 'XAF');
+      expect(tibberStatusText(st, no, _t0), S.eigenPrijsMuntNiet('XAF'));
     });
 
     test('D26, D30: with Tibber, paid per hour for what goes back only '
@@ -721,7 +737,7 @@ void main() {
           startUtc: placeDateUtc(2026, 12, 21),
           step: const Duration(minutes: 15),
           prices: List.filled(96, v));
-      final own = rankHours(day(300, kTibberZone));
+      final own = rankHours(day(300, OwnPriceSource.tibber.zone));
       final zone = rankHours(day(100, 'DE'));
       expect(hourlyGapOf(own, f, exchangeHours: zone), closeTo(0.20, 1e-9));
       // Without the exchange hours it would be about 0: the old mistake.

@@ -303,12 +303,12 @@ class _SettingsScreenState extends State<SettingsScreen>
   }
 
   /// Every change here goes through this: the suggested German feed-in
-  /// limit follows the panels ([Settings.followDe60]).
+  /// limit follows the panels ([Settings.followDeCap]).
   @override
   void setState(VoidCallback fn) => super.setState(() {
-        final suggested = s.de60LimitW;
+        final suggested = s.deCapLimitW;
         fn();
-        s.followDe60(suggested);
+        s.followDeCap(suggested);
       });
 
   void _onPhoneBlocks() {

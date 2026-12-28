@@ -129,6 +129,7 @@ FACTS = {
     "negative_price_no_payment": "negativePriceNoPayment",
     # Rule book gaps of 5 December 2026 (EEG § 9, § 14a EnWG, CPUC NBT).
     "export_cap": "exportCap",
+    "export_cap_half": "exportCapHalf",
     "time_variable_grid_fee": "timeVariableGridFee",
     "export_credit_locked": "exportCreditLocked",
     # More countries (25 December 2026).

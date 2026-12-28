@@ -1294,6 +1294,18 @@ class StringsRo extends Strings {
   String de60Voorstel(String watt) =>
       "Propunere: 60% din putere, $watt. Sistemele noi fără contor inteligent adesea nu pot livra mai mult. Schimbă valoarea dacă la tine e altfel.";
   @override
+  String get deVanaf2027Vraag =>
+      "Sistem pus în funcțiune pe 1 ianuarie 2027 sau mai târziu";
+  @override
+  String get deVanaf2027Uitleg =>
+      "Atunci poți livra adesea cel mult 50% din putere, în loc de 60%.";
+  @override
+  String de50Voorstel(String watt) =>
+      "Propunere: 50% din putere, $watt. Sistemele pornite din 2027 adesea nu pot livra mai mult până la montarea unui contor inteligent cu unitate de control. Schimbă valoarea dacă la tine e altfel.";
+  @override
+  String de50VoorstelGroot(String watt) =>
+      "Propunere: 50% din putere, $watt. Sistemele de cel puțin 20\u00A0kWp pornite din 2027 adesea nu pot livra mai mult, nici cu contor inteligent. Schimbă valoarea dacă la tine e altfel.";
+  @override
   String get netUrenTitel =>
       "Ore de rețea ieftine (§ 14a, modulul 3)";
   @override
@@ -2584,6 +2596,51 @@ class StringsRo extends Strings {
   @override
   String get eigenPrijsOntkoppelVraag =>
       "Aplicația îți șterge datele de conectare la Tibber și prețurile de pe acest telefon. După aceea planifică din nou fără prețul tău.";
+  @override
+  String thuisPrijsNiet(String bron) =>
+      "Cu prețurile din $bron";
+  @override
+  String thuisPrijsBron(String bron) =>
+      "Sursa: $bron (la tine acasă)";
+  @override
+  String thuisPrijsSchakelaar(String bron) =>
+      "Planifică cu prețurile din $bron";
+  @override
+  String get thuisPrijsVoor =>
+      "Aplicația planifică atunci cu aceste prețuri, nu cu prețurile pe oră pe care le ia singură.";
+  @override
+  String thuisPrijsUitleg(String bron) =>
+      "Aplicația citește prețurile tale la curent în propria ta rețea Wi-Fi, direct din $bron. Ele rămân pe acest telefon. Aplicația ia prețul așa cum îl dă $bron. Nu include taxele și adaosul? Atunci nici sumele din aplicație nu le includ.";
+  @override
+  String thuisPrijsLezen(String bron) =>
+      "Aplicația cere prețurile de la $bron.";
+  @override
+  String thuisPrijsGeen(String bron) =>
+      "$bron nu dă prețuri. Setează mai întâi acolo prețul tău la curent.";
+  @override
+  String thuisPrijsVast(String bron) =>
+      "În $bron prețul este același toată ziua. Pentru preț nu contează deci când pornești ceva.";
+  @override
+  String thuisPrijsWachtwoord(String bron) =>
+      "$bron cere o parolă. Aplicația nu poate citi atunci prețurile.";
+  @override
+  String thuisPrijsBereik(String bron) =>
+      "$bron nu poate fi contactat acum. Aplicația poate citi prețurile doar acasă, în propria ta rețea Wi-Fi.";
+  @override
+  String thuisPrijsOnleesbaar(String bron) =>
+      "Aplicația nu poate citi răspunsul de la $bron.";
+  @override
+  String thuisPrijsMuntNiet(String bron, String munt) =>
+      "$bron dă prețurile în $munt. Aplicația nu poate planifica cu această monedă.";
+  @override
+  String thuisPrijsMuntAnders(String bron, String munt, String hier) =>
+      "$bron dă prețurile în $munt, dar aici aplicația calculează în $hier. Verifică dacă moneda din $bron este corectă.";
+  @override
+  String get thuisPrijsDagNiet =>
+      "Prețurile pentru această zi nu sunt încă pe acest telefon.";
+  @override
+  String get thuisPrijsOpen =>
+      "Deschide aplicația acasă, în propria ta rețea Wi-Fi. Atunci le ia.";
   @override
   String get onlineEigenPrijs =>
       "Propriul tău preț al curentului, la Tibber";
@@ -5925,8 +5982,14 @@ class StringsRo extends Strings {
   String get schattingAchtervoegsel =>
       " (estimare)";
   @override
+  String get uurprijzenNzOpDeDag =>
+      "În Noua Zeelandă, prețurile pe oră vin abia în ziua respectivă, de obicei în cursul dimineții.";
+  @override
   String get prijsBronNz =>
       "Prețuri orare în Noua Zeelandă: prognoza Electricity Authority, CC BY 4.0. Aplicația le ordonează pe zile.";
+  @override
+  String prijsBronPse(String dag) =>
+      "Prețuri orare în Polonia: RCE de la PSE S.A. (raporty.pse.pl), preluate la $dag. Aplicația a prelucrat datele și le ordonează pe zile.";
   @override
   String get prijsOntarioRpp =>
       "Majoritatea gospodăriilor din Ontario plătesc un tarif fix pe intervale orare. Alege asta doar dacă prețul tău la curent urmează piața oră de oră.";
@@ -7662,7 +7725,13 @@ class StringsRo extends Strings {
       "Cel mult 60% livrat în rețea";
   @override
   String get regelFeitExportgrens =>
-      "Până la montarea unui contor inteligent, panourile cu tarif de injecție pot fi limitate să livreze 60% din puterea lor. Restul se pierde: la prânz, în zilele însorite, folosește-l tu, de exemplu pentru mașină, boiler sau baterie.";
+      "Până la montarea unui contor inteligent, panourile pornite înainte de 2027, cu tarif de injecție, pot fi limitate să livreze 60% din puterea lor. Restul se pierde: la prânz, în zilele însorite, folosește-l tu, de exemplu pentru mașină, boiler sau baterie.";
+  @override
+  String get regelFeitExportHelftTitel =>
+      "Panouri din 2027: cel mult 50% livrat în rețea";
+  @override
+  String get regelFeitExportHelft =>
+      "Panourile pornite în 2027 sau mai târziu pot fi limitate să livreze 50% din puterea lor până la montarea unui contor inteligent cu unitate de control. De la 20\u00A0kWp, limita poate rămâne și după aceea. Până la 2\u00A0kWp, limita nu se aplică. Folosește tu restul la prânz, în zilele însorite.";
   @override
   String get regelFeitNettariefTijdTitel =>
       "Tarif de rețea după oră";
@@ -7803,6 +7872,9 @@ class StringsRo extends Strings {
   @override
   String regelFeitMeldNa(String naam) =>
       "Înregistrează panourile solare noi: $naam. Dacă faci asta în patru săptămâni de la pornire, te încadrezi în termen.";
+  @override
+  String get regelNetbeheerderDno =>
+      "la operatorul de rețea din regiunea ta (DNO)";
   @override
   String get regelFeitMeldVoorTitel =>
       "Întâi înregistrezi, apoi pornești";

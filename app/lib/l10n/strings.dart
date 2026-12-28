@@ -1212,6 +1212,19 @@ abstract class Strings {
   /// transitional rules were not checked).
   String de60Voorstel(String watt);
 
+  /// Germany, shown from 1 January 2027 under [deNieuwVraag] once that is
+  /// yes: the system started in 2027 or later ([Settings.deFrom2027]).
+  String get deVanaf2027Vraag;
+
+  /// Under [deVanaf2027Vraag]: what the yes changes (EEG 2027 § 9).
+  String get deVanaf2027Uitleg;
+
+  /// The helper under the feed-in limit for such a system under 20 kWp.
+  String de50Voorstel(String watt);
+
+  /// The same from 20 kWp: the limit stays with a smart meter too.
+  String de50VoorstelGroot(String watt);
+
   /// Persona audit F3: Germany, the grid operator's cheap hours (§ 14a EnWG
   /// Modul 3) next to a fixed price ([Settings.gridCheapBlocks]).
   String get netUrenTitel;
@@ -2168,6 +2181,38 @@ abstract class Strings {
   String get eigenPrijsOntkoppelTitel;
   /// The unlink confirm's text.
   String get eigenPrijsOntkoppelVraag;
+  // UURPRIJS THUIS (27 Dec 2026): the prices of a box in the user's own
+  // home (ui/home_price_section.dart).
+  /// The way to the switch while it is off; [bron] 'evcc' or 'AMS reader'.
+  String thuisPrijsNiet(String bron);
+  /// Whose hours the plan uses.
+  String thuisPrijsBron(String bron);
+  /// The switch, off until the user turns it on.
+  String thuisPrijsSchakelaar(String bron);
+  /// Under the switch where the app has hourly prices of its own.
+  String get thuisPrijsVoor;
+  /// Above the switch: where the prices come from and what is in them.
+  String thuisPrijsUitleg(String bron);
+  /// While the box is asked.
+  String thuisPrijsLezen(String bron);
+  /// The box answers without prices.
+  String thuisPrijsGeen(String bron);
+  /// One price all day.
+  String thuisPrijsVast(String bron);
+  /// An AMS reader with a login.
+  String thuisPrijsWachtwoord(String bron);
+  /// No answer from the box.
+  String thuisPrijsBereik(String bron);
+  /// An answer the app does not know.
+  String thuisPrijsOnleesbaar(String bron);
+  /// [munt] (ISO code) is not a currency the planner takes.
+  String thuisPrijsMuntNiet(String bron, String munt);
+  /// [munt] at the box, [hier] in the app.
+  String thuisPrijsMuntAnders(String bron, String munt, String hier);
+  /// Today without prices on this phone.
+  String get thuisPrijsDagNiet;
+  /// How to get the missing prices.
+  String get thuisPrijsOpen;
   String get onlineEigenPrijs;
   String get onlineStuurtEigenAccount;
   String get onlineViaInternet;
@@ -4231,8 +4276,12 @@ abstract class Strings {
   String schattingTop3Vooruit(int n);
   /// Legal review 23-12-2026 (C10): appended to a cheapest moment on the home-screen widget when it lies on our own estimate: " (schatting)", with its leading space (none where the language writes brackets without one).
   String get schattingAchtervoegsel;
+  /// New Zealand ([kNzPrices]): the hourly prices of a day only come on that day, in the morning (a forecast put online once a day). Instead of [uurprijzenNogNiet] and, in the morning, [uurprijzenVandaagNiet].
+  String get uurprijzenNzOpDeDag;
   /// The source line for New Zealand's prices ([kNzPrices]; legal review 23-12-2026, section 1.9): the Electricity Authority's forecast, CC BY 4.0, ranked per day by the app (modified). As [prijsBronAemo].
   String get prijsBronNz;
+  /// The source line for Poland's prices ([kPlPrices]): RCE, the market price of electricity that the grid operator PSE publishes. PSE's rule for reuse asks for the source, the date it was fetched ([dag] as [datumMetJaar]) and that the data was processed. As [prijsBronNz].
+  String prijsBronPse(String dag);
   /// The source line for Ontario's prices ([kIesoPrices]; legal review 23-12-2026, section 1.7, and its review, E2): "IESO", the short copyright notice the IESO Terms of Use ask for on every reproduction, and that the app ranks them per day.
   String get prijsBronIeso;
   /// Under the contract choice in Ontario ([kIesoPrices]; legal review 23-12-2026, section 3.5): most households pay a fixed time-of-use rate; choose the dynamic contract only if the price moves with the market every hour.
@@ -4754,6 +4803,10 @@ abstract class Strings {
   /// facts.json export_cap (EEG § 9 Abs. 2, Germany): title and sentence.
   String get regelFeitExportgrensTitel;
   String get regelFeitExportgrens;
+  /// facts.json export_cap_half (EEG 2027 § 9 Abs. 2 and 2b, Germany):
+  /// title and sentence.
+  String get regelFeitExportHelftTitel;
+  String get regelFeitExportHelft;
   /// facts.json time_variable_grid_fee (§ 14a EnWG, Modul 3, Germany).
   String get regelFeitNettariefTijdTitel;
   String get regelFeitNettariefTijd;
@@ -4825,6 +4878,9 @@ abstract class Strings {
   /// facts.json register_after: title and sentence.
   String get regelFeitMeldNaTitel;
   String regelFeitMeldNa(String naam);
+  /// The name in [regelFeitMeldNa] for Great Britain, where the rule only
+  /// says "DNO": the regional network operator.
+  String get regelNetbeheerderDno;
   /// facts.json register_before: title and sentence.
   String get regelFeitMeldVoorTitel;
   String regelFeitMeldVoor(String naam);
@@ -6018,6 +6074,9 @@ TariefSoort? tariefSoort(String id) => switch (id) {
       'za_eskom_homeflex' || 'bc_tod' || 'us_xcel_co_tou' ||
       'us_sce_tou_d_4_9pm' || 'us_aps_tou_4_7' =>
         TariefSoort.tijdvakken,
+      // Taiwan (27 December 2026).
+      'tw_tou2' => TariefSoort.tweeTijden,
+      'tw_tou3' => TariefSoort.tijdvakken,
       // Rule book of 25 December 2026: more grid companies and utilities.
       'se_vattenfall_tid' || 'fi_yosiirto' || 'fi_kausisiirto' ||
       'no_bkk' || 'no_glitre_arva' =>

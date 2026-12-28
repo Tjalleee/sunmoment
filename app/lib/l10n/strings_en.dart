@@ -1240,10 +1240,10 @@ class StringsEn extends Strings {
   // u4price (update 4, a50 #19 #28)
   @override
   String prijsNegatiefKaal(String van, String tot, {required bool isToday}) =>
-      "The wholesale price is below zero ${isToday ? "today" : "tomorrow"} from $van to $tot. Even so, another time is cheaper, because grid costs are higher then.";
+      "The wholesale price is below zero ${isToday ? "today" : "tomorrow"} from $van to $tot. Even so, another time is cheaper, because grid costs are higher in those hours.";
   @override
   String prijsNegatiefNuKaal(String tot) =>
-      "The wholesale price is below zero now, until $tot. Even so, another time is cheaper, because grid costs are higher then.";
+      "The wholesale price is below zero now, until $tot. Even so, another time is cheaper, because grid costs are higher in those hours.";
   @override
   String deNegatief(String uren, {required bool isToday}) =>
       "In Germany the wholesale price is below zero ${isToday ? "today" : "tomorrow"} $uren.";
@@ -1290,6 +1290,18 @@ class StringsEn extends Strings {
   @override
   String de60Voorstel(String watt) =>
       "Suggested: 60% of the system's power, $watt. New systems without a smart meter often may not feed in more. Change it if yours is different.";
+  @override
+  String get deVanaf2027Vraag =>
+      "System started on or after 1 January 2027";
+  @override
+  String get deVanaf2027Uitleg =>
+      "Then you may often feed in no more than 50% of the system's power, instead of 60%.";
+  @override
+  String de50Voorstel(String watt) =>
+      "Suggested: 50% of the system's power, $watt. Systems started in 2027 or later often may not feed in more until a smart meter with a control box is fitted. Change it if yours is different.";
+  @override
+  String de50VoorstelGroot(String watt) =>
+      "Suggested: 50% of the system's power, $watt. Systems of 20\u00A0kWp or more started in 2027 or later often may not feed in more, even with a smart meter. Change it if yours is different.";
   @override
   String get netUrenTitel =>
       "Cheap grid hours (§ 14a, module 3)";
@@ -2581,6 +2593,51 @@ class StringsEn extends Strings {
   @override
   String get eigenPrijsOntkoppelVraag =>
       "The app deletes your Tibber login and your prices on this phone. After that it plans without your own price again.";
+  @override
+  String thuisPrijsNiet(String bron) =>
+      "With the prices from $bron";
+  @override
+  String thuisPrijsBron(String bron) =>
+      "Source: $bron (in your home)";
+  @override
+  String thuisPrijsSchakelaar(String bron) =>
+      "Plan with the prices from $bron";
+  @override
+  String get thuisPrijsVoor =>
+      "The app then plans with these prices, not with the hourly prices it fetches itself.";
+  @override
+  String thuisPrijsUitleg(String bron) =>
+      "The app reads your electricity prices on your own wifi, straight from $bron. They stay on this phone. The app takes the price as $bron gives it. Are taxes and markup not in it? Then the amounts in the app are without them too.";
+  @override
+  String thuisPrijsLezen(String bron) =>
+      "The app is asking $bron for the prices.";
+  @override
+  String thuisPrijsGeen(String bron) =>
+      "$bron gives no prices. Set up your electricity price there first.";
+  @override
+  String thuisPrijsVast(String bron) =>
+      "In $bron the price is the same all day. So for the price it does not matter when you switch something on.";
+  @override
+  String thuisPrijsWachtwoord(String bron) =>
+      "$bron asks for a password. The app cannot read the prices then.";
+  @override
+  String thuisPrijsBereik(String bron) =>
+      "$bron cannot be reached right now. The app can only read the prices at home, on your own wifi.";
+  @override
+  String thuisPrijsOnleesbaar(String bron) =>
+      "The app cannot read the answer from $bron.";
+  @override
+  String thuisPrijsMuntNiet(String bron, String munt) =>
+      "$bron gives the prices in $munt. The app cannot plan with that currency.";
+  @override
+  String thuisPrijsMuntAnders(String bron, String munt, String hier) =>
+      "$bron gives the prices in $munt, but the app works in $hier here. Check that the currency in $bron is right.";
+  @override
+  String get thuisPrijsDagNiet =>
+      "The prices for this day are not on this phone yet.";
+  @override
+  String get thuisPrijsOpen =>
+      "Open the app at home, on your own wifi. It then fetches them.";
   @override
   String get onlineEigenPrijs =>
       "Your own electricity price, at Tibber";
@@ -5913,8 +5970,14 @@ class StringsEn extends Strings {
   String get schattingAchtervoegsel =>
       " (estimate)";
   @override
+  String get uurprijzenNzOpDeDag =>
+      "Hourly prices in New Zealand only come on the day itself, usually during the morning.";
+  @override
   String get prijsBronNz =>
       "Hourly prices in New Zealand: Electricity Authority forecast, CC BY 4.0. The app ranks them per day.";
+  @override
+  String prijsBronPse(String dag) =>
+      "Hourly prices in Poland: RCE from PSE S.A. (raporty.pse.pl), retrieved on $dag. The app has processed the data and ranks it per day.";
   @override
   String get prijsOntarioRpp =>
       "Most households in Ontario pay a fixed time-of-use rate. Only choose this if your electricity price moves with the market every hour.";
@@ -7624,7 +7687,13 @@ class StringsEn extends Strings {
       "At most 60% fed in";
   @override
   String get regelFeitExportgrens =>
-      "Until a smart meter is fitted, panels with a feed-in tariff may be limited to feeding in 60% of their power. Anything above that is lost: on sunny middays, use it yourself, for example for the car, the water heater or the home battery.";
+      "Until a smart meter is fitted, panels from before 2027 with a feed-in tariff may be limited to feeding in 60% of their power. Anything above that is lost: on sunny middays, use it yourself, for example for the car, the water heater or the home battery.";
+  @override
+  String get regelFeitExportHelftTitel =>
+      "Panels from 2027: at most 50% fed in";
+  @override
+  String get regelFeitExportHelft =>
+      "Panels that start in 2027 or later may be limited to feeding in 50% of their power until a smart meter with a control box is fitted. From 20\u00A0kWp the limit may stay after that too. Up to 2\u00A0kWp this limit does not apply. Use the rest yourself on sunny middays.";
   @override
   String get regelFeitNettariefTijdTitel =>
       "Grid fee by time of day";
@@ -7765,6 +7834,9 @@ class StringsEn extends Strings {
   @override
   String regelFeitMeldNa(String naam) =>
       "Register new solar panels: $naam. Do it within four weeks of the start and you are on time.";
+  @override
+  String get regelNetbeheerderDno =>
+      "with your regional grid company (the DNO)";
   @override
   String get regelFeitMeldVoorTitel =>
       "Register first, then switch on";

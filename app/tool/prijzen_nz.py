@@ -5,15 +5,16 @@ app/tool/prijzen.py:
 
     <out>/prijs/v1/<ZONE>/<YYYY-MM-DD>.json      (NZNI, NZSI)
 
-Behind the app switch kNzPrices (off: a product decision). The price
-workflow (.github/workflows/prijzen.yml) already runs it every day through
-prijzen.py --markt nz, so the files are there; the app reads them only
-with the switch on (internal notes, row EMI).
+Behind the app switch kNzPrices (on since 27 December 2026). The price
+workflow (.github/workflows/prijzen.yml) runs it every day through
+prijzen.py --markt nz (internal notes, row EMI).
 
 New Zealand has no day-ahead market: the spot price is set in real time,
 per node and half hour (trading period). What is known ahead is the
 pricing manager's forecast. Source: EMI wholesale datasets (read
-22-12-2026), https://www.emi.ea.govt.nz/Wholesale/Datasets/ForecastPrices :
+22-12-2026; the Authority is moving them from www.emi.ea.govt.nz to
+https://www.ea.govt.nz/data-and-insights/datasets/wholesale/forecast-prices/prsl/ ,
+read 27-12-2026):
 
 - PRSL, the long price-responsive schedule: "produced every two hours at
   about ten minutes past the hour. It extends for up to 72 trading periods
@@ -22,8 +23,11 @@ pricing manager's forecast. Source: EMI wholesale datasets (read
   early in the morning of the following day". The CSVs have no header and
   six columns: point of connection, trading date (dd/mm/yyyy), trading
   period (1..50), price ($/MWh), run time (dd/mm/yyyy hh:mm:ss) and price
-  type (G for PRSL). The zip link redirects to Azure blob storage
-  (emidatasets.blob.core.windows.net), which must be reachable.
+  type (G for PRSL). The zips themselves are in Azure blob storage
+  (emidatasets.blob.core.windows.net): the new page links to them there
+  and the old EMI address redirects to them. This script asks the storage
+  itself first and the EMI address only when that fails, so the end of
+  www.emi.ea.govt.nz changes nothing.
 
 So the last run of yesterday (about 22:10) reaches about 10:00 tomorrow:
 it covers TODAY whole. Tomorrow's prices are never complete in the
@@ -63,15 +67,18 @@ import io
 import json
 import math
 import os
-import re
 import sys
-import time
+import urllib.error
 import urllib.request
 import zipfile
 from zoneinfo import ZoneInfo
 
-BASE = "https://www.emi.ea.govt.nz"
-PRSL_DIR = "/Wholesale/Datasets/ForecastPrices/PRSL/"
+# The folders with the day zips (<year>/PRSL<YYYYMMDD>.zip), in the order
+# they are asked. The second one is being taken down by the Authority.
+PRSL_DIRS = (
+    "https://emidatasets.blob.core.windows.net/publicdata/Datasets/Wholesale/ForecastPrices/PRSL/",
+    "https://www.emi.ea.govt.nz/Wholesale/Datasets/ForecastPrices/PRSL/",
+)
 
 NZ = ZoneInfo("Pacific/Auckland")
 UTC = dt.timezone.utc
@@ -205,23 +212,21 @@ def build(texts: list[str], now: dt.datetime, made: dt.datetime) -> dict[str, di
 
 # -- Network ---------------------------------------------------------------
 
-def _get(url: str, timeout: int = 120, tries: int = 3, wait: float = 10.0) -> bytes:
+def _get(url: str, timeout: int = 20) -> bytes:
+    """One try: [fetch] goes on to the next address itself, and the four
+    addresses together must fit in prijzen.py's MARKET_SECONDS."""
     req = urllib.request.Request(url, headers={"User-Agent": AGENT})
-    for k in range(tries):
-        try:
-            with urllib.request.urlopen(req, timeout=timeout) as res:
-                return res.read()
-        except Exception:  # noqa: BLE001 - any error: wait and ask again
-            if k == tries - 1:
-                raise
-            time.sleep(wait * (k + 1))
-    raise AssertionError("unreachable")
+    with urllib.request.urlopen(req, timeout=timeout) as res:
+        return res.read()
 
 
-def listing(html: str) -> list[str]:
-    """The PRSL day zips of a year page, as paths, oldest first."""
-    return sorted(set(re.findall(r'href="(/Wholesale/Datasets/ForecastPrices/PRSL/\d{4}/PRSL\d{8}\.zip)"',
-                                 html, flags=re.I)))
+def zip_urls(now: dt.datetime) -> list[str]:
+    """The addresses of the zips that can hold today's forecast, best
+    first: yesterday's (New Zealand's clock) in each folder, then the day
+    before's (in the night yesterday's is not there yet)."""
+    today = now.astimezone(NZ).date()
+    days = [today - dt.timedelta(days=k) for k in (1, 2)]
+    return [f"{d}{day.year}/PRSL{day:%Y%m%d}.zip" for day in days for d in PRSL_DIRS]
 
 
 def csvs_of(zipped: bytes) -> list[str]:
@@ -231,29 +236,17 @@ def csvs_of(zipped: bytes) -> list[str]:
 
 
 def fetch(now: dt.datetime) -> list[str]:
-    """The CSVs of the newest PRSL day zip (this year's folder, or last
-    year's in the first days of January)."""
-    year = now.astimezone(NZ).year
-    zips: list[str] = []
+    """The CSVs of the newest PRSL day zip that can be read ([zip_urls]);
+    build() refuses runs that are too old. Raises when none can."""
     last: Exception | None = None
-    for y in (year, year - 1):
+    for url in zip_urls(now):
         try:
-            zips = listing(_get(f"{BASE}{PRSL_DIR}{y}").decode("utf-8", errors="replace"))
-        except Exception as e:  # noqa: BLE001 - a new year's page may not be there yet
+            return csvs_of(_get(url))
+        except Exception as e:  # noqa: BLE001 - logged, the next address is tried
             last = e
-        if zips:
-            break
-    if not zips:
-        raise last or RuntimeError("geen PRSL-bestanden gevonden")
-    # The newest zip, or the one before when it cannot be read (still being
-    # written); build() refuses runs that are too old.
-    for path in reversed(zips[-2:]):
-        try:
-            return csvs_of(_get(BASE + path))
-        except Exception as e:  # noqa: BLE001 - logged, the day before is tried
-            last = e
-            print(f"::warning::{path.rsplit('/', 1)[-1]} niet te lezen: "
-                  f"{type(e).__name__}: {e}", file=sys.stderr)
+            # 404 is normal: in the night yesterday's zip is not there yet.
+            tag = "" if isinstance(e, urllib.error.HTTPError) and e.code == 404 else "::warning::"
+            print(f"{tag}{url} niet te lezen: {type(e).__name__}: {e}", file=sys.stderr)
     assert last is not None
     raise last
 

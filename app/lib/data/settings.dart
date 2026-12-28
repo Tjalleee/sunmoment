@@ -56,7 +56,7 @@ import 'day_prices.dart'
         hasHourlyPriceSource,
         priceZoneFor,
         usesPriceEstimate;
-import 'tibber_prices.dart' show kTibberCurrencies, tibberActive;
+import 'own_price.dart' show ownPriceActive, ownPriceFormula;
 import 'dk_grid_store.dart';
 import 'places.dart';
 import 'profiles.dart' show Houses;
@@ -773,6 +773,7 @@ class Settings {
     gridCheapBlocks = const [];
     gridFeeId = null;
     deNewSystem = null;
+    deFrom2027 = false;
   }
 
   /// Kernflow B8: [id] was answered less than [kQuestionAnswerMonths]
@@ -1024,16 +1025,22 @@ class Settings {
   bool exportHourly;
 
   /// Whether "Ik word per uur betaald voor wat ik teruglever" is asked:
-  /// an hourly contract, with panels, on the grid. EIGEN-PRIJS: with the
-  /// own Tibber price (all in, no exchange price) only where the place
-  /// has a price zone, whose file then gives the exchange price of the
-  /// hour for what goes back (today_controller.dart); without a zone the
-  /// switch is not shown and counts as off.
+  /// an hourly contract, with panels, on the grid. EIGEN-PRIJS: with an
+  /// own price (Tibber, evcc, an AMS reader) only where the place has a
+  /// price zone in the user's own currency (or DKK, at the peg), whose file
+  /// then gives the exchange price of the hour for what goes back
+  /// (today_controller.dart); else the switch is not shown and counts as
+  /// off.
   bool get exportHourlyAsked =>
       dynamicContract &&
       hasPanels &&
       offGrid == null &&
-      (!tibberActive(this) || priceZoneFor(this) != null);
+      (!ownPriceActive(this) || _exchangeInOwnMoney);
+
+  bool get _exchangeInOwnMoney {
+    final z = priceZoneFor(this)?.currency;
+    return z != null && (z == currency || z == 'EUR' && currency == 'DKK');
+  }
 
   /// [exportHourly] where it counts ([exportHourlyAsked]).
   bool get exportHourlyHere => exportHourly && exportHourlyAsked;
@@ -1058,24 +1065,10 @@ class Settings {
   /// plus that company's tariff of the hour. Without the tariff a Danish
   /// price would be far too low, so then none.
   AllInFormula? get allInHere {
-    // EIGEN-PRIJS: Tibber's price is already what the user pays per kWh
-    // ("what Tibber bills, including markup and fees"; data/
-    // tibber_prices.dart puts it where the exchange price goes), so the
+    // EIGEN-PRIJS: an own price (Tibber, evcc, an AMS reader;
+    // data/own_price.dart) stands where the exchange price goes, so the
     // formula adds nothing: no tax, no markup, no VAT on top.
-    // The Tibber hours are in EUR per MWh, DKK ones turned into that at
-    // the peg (tibberDayPrices), so DKK counts back at that same peg; no
-    // other currency (data/tibber_prices.dart, kTibberCurrencies).
-    if (tibberActive(this)) {
-      final cur = currency;
-      return cur == null || !kTibberCurrencies.contains(cur)
-          ? null
-          : AllInFormula(
-              taxPerKwh: 0,
-              markupPerKwh: 0,
-              vatPercent: 0,
-              currency: cur,
-              exchangeRate: cur == 'DKK' ? kDkkPerEur : 1);
-    }
+    if (ownPriceActive(this)) return ownPriceFormula(currency);
     final f = allInFormula;
     if (f == null || f.currency != currency) return null;
     // Our own price ESTIMATE ([kPriceEstimate]): never an amount of what
@@ -1098,6 +1091,13 @@ class Settings {
   /// here. Per phone: not shared with housemates (they have no token).
   /// JSON `tibberHome`.
   String? tibberHomeId;
+
+  /// UURPRIJS THUIS (27 December 2026): the linked box at home whose
+  /// electricity prices the plan uses (data/home_prices.dart), as its
+  /// [DeviceProtocol.code] ('evcc', 'ams_reader'); null: off, as it is
+  /// until the user turns it on. Per phone, as the linked devices. JSON
+  /// `homePrice`.
+  String? homePriceFrom;
 
   /// r4-m3 (review 4, #41, NL only): kWh exported last year, from the
   /// yearly bill; optional. JSON `exportedKwh`.
@@ -1810,55 +1810,92 @@ class Settings {
   /// de-negative-price-no-payment and de-export-cap-60): true yes, false
   /// no, null not answered. Yes words Today's negative-price notice for a
   /// new system and suggests 60 % of the panels' power as the feed-in
-  /// limit ([de60LimitW]); no leaves both out. JSON `deNewSystem`.
+  /// limit ([deCapLimitW]); no leaves both out. JSON `deNewSystem`.
   bool? deNewSystem;
 
   /// Persona audit F3: at most this many typed grid-hour blocks.
   static const kMaxGridBlocks = 4;
 
-  /// Persona audit F2 (EEG § 9 Abs. 2, facts.json de-export-cap-60): with
-  /// [deNewSystem] yes in Germany, 60 % of the panels' power in watts, the
-  /// most a new system without a smart meter may feed in ("may": the
-  /// transitional rules were not checked). Null elsewhere, for a plug-in
-  /// set, without panels, or from 100 kWp (the rule's upper bound).
-  int? get de60LimitW {
+  /// Germany, asked from 1 January 2027 under a yes to [deNewSystem]: the
+  /// system started in 2027 or later, so 50 % instead of 60 % (EEG 2027
+  /// § 9 Abs. 2 and 2b, facts.json de-export-cap-50). False: not said, so
+  /// a yes from before 2027 keeps its 60 %. JSON `deFrom2027`.
+  bool deFrom2027 = false;
+
+  /// Whether Settings asks [deFrom2027]: not before such a system can
+  /// exist (the date on the phone), and always once it is a yes.
+  bool get asksDeFrom2027 =>
+      deNewSystem == true &&
+      (deFrom2027 || factInForce('DE', FactKind.exportCapHalf));
+
+  /// The part of the panels' power, in percent, that a German system may
+  /// be held to: 60 (since 25 February 2025), 50 (since 2027), or null
+  /// where no limit is known: elsewhere, for a plug-in set, without
+  /// panels, from 100 kWp (the rules' upper bound), and up to 2 kWp for a
+  /// system from 2027.
+  int? get deCapPercent {
     if (country != Country.de ||
         deNewSystem != true ||
         !hasPanels ||
         plugInSolar ||
         offGrid != null ||
         !(totalKwp > 0) ||
-        totalKwp >= 100 ||
-        !factInForce('DE', FactKind.exportCap)) {
+        totalKwp >= 100) {
       return null;
     }
-    return (totalKwp * 600)
+    if (deFrom2027) {
+      return totalKwp > 2 && factInForce('DE', FactKind.exportCapHalf)
+          ? 50
+          : null;
+    }
+    return factInForce('DE', FactKind.exportCap) ? 60 : null;
+  }
+
+  /// From 20 kWp the limit of a system from 2027 stays with a smart meter
+  /// and control box too (EEG 2027 § 9 Abs. 2b).
+  bool get deCapStays => deFrom2027 && totalKwp >= 20;
+
+  /// [deCapPercent] of the panels' power in watts: the most a new system
+  /// may feed in until it has a smart meter ("may": the app does not know
+  /// whether there is one). Null without a limit.
+  int? get deCapLimitW {
+    final percent = deCapPercent;
+    if (percent == null) return null;
+    return (totalKwp * percent * 10)
         .round()
         .clamp(minExportLimitW, maxExportLimitW);
   }
 
   /// The answer to [deNewSystem]: a yes fills an empty feed-in limit with
-  /// [de60LimitW], shown and editable in "Teruglevergrens"; a limit the
+  /// [deCapLimitW], shown and editable in "Teruglevergrens"; a limit the
   /// user typed is never changed. A no after a yes clears the limit only
-  /// when it still is the suggested [de60LimitW] (area 17: the suggestion
+  /// when it still is the suggested [deCapLimitW] (area 17: the suggestion
   /// must not stay once the rule no longer applies).
-  void answerDeNewSystem(bool yes) {
-    final suggested = de60LimitW;
-    deNewSystem = yes;
-    if (yes && exportLimitW == null) exportLimitW = de60LimitW;
-    if (!yes && suggested != null && exportLimitW == suggested) {
-      exportLimitW = null;
+  void answerDeNewSystem(bool yes) => _answerDe(() {
+        deNewSystem = yes;
+        if (!yes) deFrom2027 = false;
+      });
+
+  /// The answer to [deFrom2027]: the suggestion becomes that of the other
+  /// rule; a limit the user typed stays.
+  void answerDeFrom2027(bool yes) => _answerDe(() => deFrom2027 = yes);
+
+  void _answerDe(void Function() answer) {
+    final suggested = deCapLimitW;
+    answer();
+    if (exportLimitW == null || exportLimitW == suggested) {
+      exportLimitW = deCapLimitW;
     }
   }
 
   /// The suggested limit follows the panels: with more or fewer of them
   /// (or other watts) an [exportLimitW] that still was the suggestion
-  /// [before] becomes the one of now. A limit the user typed stays.
-  void followDe60(int? before) {
-    final now = de60LimitW;
-    if (before != null && now != null && exportLimitW == before) {
-      exportLimitW = now;
-    }
+  /// [before] becomes the one of now. A limit the user typed stays. A
+  /// system from 2027 gets its limit above 2 kWp and loses it below.
+  void followDeCap(int? before) {
+    if (exportLimitW != before) return;
+    final now = deCapLimitW;
+    if (deFrom2027 || (before != null && now != null)) exportLimitW = now;
   }
 
   /// A-14 (cluster gamma, `kOwnPowerLimit`): the most the house may draw
@@ -2940,6 +2977,7 @@ class Settings {
     this.dynamicContract = false,
     this.allInFormula,
     this.tibberHomeId,
+    this.homePriceFrom,
     this.exportedKwhLastYear,
     this.hasPanels = true,
     this.contract,
@@ -2977,6 +3015,7 @@ class Settings {
     this.eveningLoadW,
     this.exportLimitW,
     this.deNewSystem,
+    this.deFrom2027 = false,
     this.gridCheapBlocks = const [],
     this.gridFeeId,
     this.powerLimitKw,
@@ -3601,6 +3640,7 @@ class Settings {
         if (exportHourly) 'exportHourly': true,
         if (allInFormula != null) 'allIn': allInFormula!.toJson(),
         if (tibberHomeId != null) 'tibberHome': tibberHomeId,
+        if (homePriceFrom != null) 'homePrice': homePriceFrom,
         if (exportedKwhLastYear != null) 'exportedKwh': exportedKwhLastYear,
         if (!hasPanels) 'noPanels': true,
         if (contract != null) 'priceContract': contract!.toJson(),
@@ -3669,6 +3709,7 @@ class Settings {
         if (eveningLoadW != null) 'eveningLoadW': eveningLoadW,
         if (exportLimitW != null) 'exportLimitW': exportLimitW,
         if (deNewSystem != null) 'deNewSystem': deNewSystem,
+        if (deFrom2027) 'deFrom2027': true,
         if (gridCheapBlocks.isNotEmpty)
           'gridCheapBlocks': [for (final b in gridCheapBlocks) b.toJson()],
         if (gridFeeId != null) 'gridFeeId': gridFeeId,
@@ -4026,6 +4067,10 @@ class Settings {
           final String id when id.isNotEmpty && id.length <= 200 => id,
           _ => null,
         },
+        homePriceFrom: switch (j['homePrice']) {
+          final String c when c.isNotEmpty && c.length <= 40 => c,
+          _ => null,
+        },
         exportedKwhLastYear: switch (j['exportedKwh']) {
           final num k when k >= 1 && k <= 100000 => k.round(),
           _ => null,
@@ -4113,6 +4158,7 @@ class Settings {
             ?.round(),
         deNewSystem:
             j['deNewSystem'] is bool ? j['deNewSystem'] as bool : null,
+        deFrom2027: j['deNewSystem'] == true && j['deFrom2027'] == true,
         gridCheapBlocks: [
           if (j['gridCheapBlocks'] case final List l)
             for (final b in l.take(Settings.kMaxGridBlocks)) ?HourBlock.fromJson(b),

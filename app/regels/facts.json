@@ -117,7 +117,21 @@
         "checked": "2026-12-05"
       },
       "review_by": "2027-06-01",
-      "note": "\"Bis zum Einbau von intelligenten Messsystemen und Steuerungseinrichtungen nach § 29 Absatz 1 Nummer 2 des Messstellenbetriebsgesetzes […] müssen […] 3. Betreiber von Anlagen, die der Einspeisevergütung oder dem Mieterstromzuschlag nach § 19 Absatz 1 Nummer 2 oder Nummer 3 zugeordnet sind und die eine installierte Leistung von weniger als 25 Kilowatt haben, […] am Verknüpfungspunkt dieser Anlagen mit dem Netz jeweils die maximale Wirkleistungseinspeisung auf 60 Prozent der installierten Leistung begrenzen.\" (Nr. 2 b says the same for 25 to under 100 kW; plug-in devices up to 2 kW are exempt.) Read on 5 December 2026. Which older plants this covers depends on the transitional rules (§ 100), not checked; the sentence therefore says \"may\". No amount."
+      "note": "\"Bis zum Einbau von intelligenten Messsystemen und Steuerungseinrichtungen nach § 29 Absatz 1 Nummer 2 des Messstellenbetriebsgesetzes […] müssen […] 3. Betreiber von Anlagen, die der Einspeisevergütung oder dem Mieterstromzuschlag nach § 19 Absatz 1 Nummer 2 oder Nummer 3 zugeordnet sind und die eine installierte Leistung von weniger als 25 Kilowatt haben, […] am Verknüpfungspunkt dieser Anlagen mit dem Netz jeweils die maximale Wirkleistungseinspeisung auf 60 Prozent der installierten Leistung begrenzen.\" (Nr. 2 b says the same for 25 to under 100 kW; plug-in devices up to 2 kW are exempt.) Read on 5 December 2026. Which older plants this covers depends on the transitional rules (§ 100), not checked; the sentence therefore says \"may\". No amount. Panels started in 2027 or later: de-export-cap-50."
+    },
+    {
+      "id": "de-export-cap-50",
+      "where": "DE",
+      "fact": "export_cap_half",
+      "valid_from": "2027-01-01",
+      "source": {
+        "official": true,
+        "name": "Deutscher Bundestag, Drucksache 21/9691 (EEG 2027, § 9 Abs. 2 und 2b)",
+        "url": "https://dserver.bundestag.de/btd/21/096/2109691.pdf",
+        "checked": "2026-12-27"
+      },
+      "review_by": "2027-02-01",
+      "note": "The text the Bundestag passed, read on 27 December 2026. § 9 Abs. 2 Satz 1 Nr. 3: plants under 20 kW that do not sell directly limit the feed-in, until the smart meter and control unit are in and tested, to \"a) Solaranlagen des zweiten Segments auf maximal 50 Prozent\"; Abs. 2b: from 20 to under 100 kW \"dauerhaft und unabhängig vom Einbau eines intelligentem Messsystems\". Plug-in sets up to 2 kW and 800 VA and plants that feed in nothing are exempt. Verbraucherzentrale (as of 21 December 2026, https://www.verbraucherzentrale.de/wissen/energie/erneuerbare-energien/eeg-2027-was-ab-januar-fuer-photovoltaikanlagen-gilt-75401): up to 2 kWp no duty to have a smart meter and control box; \"Bei Anlagen ab 20 Kilowattpeak gilt die Begrenzung unabhängig davon, ob ein intelligentes Messsystem vorhanden ist.\"; \"Für bestehende Anlagen gilt weiterhin die Gesetzesfassung, die zum Zeitpunkt der Inbetriebnahme gültig war.\" The payment (\"Die neuen Förderbedingungen\") waits for the approval of the European Commission: look again in January 2027. Trade press (cleanthinking.de): Bundesrat 18 December 2026, published 23 December 2026; the published law itself was not read. The sentence says \"may\" and names no amounts."
     },
     {
       "id": "de-14a-time-variable-grid",
@@ -1045,7 +1059,7 @@
         "checked": "2026-12-25"
       },
       "review_by": "2027-06-01",
-      "note": "\"within 28 days of commissioning\", to the local network operator (DNO). Northern Ireland: gb-nir-register-after."
+      "note": "\"within 28 days of commissioning\", to the local network operator (DNO). The app writes the name \"DNO\" out as the regional network operator, in its own language. Northern Ireland: gb-nir-register-after."
     },
     {
       "id": "gb-nir-register-after",

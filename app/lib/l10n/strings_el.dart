@@ -1294,6 +1294,18 @@ class StringsEl extends Strings {
   String de60Voorstel(String watt) =>
       "Πρόταση: 60% της ισχύος, $watt. Τα νέα συστήματα χωρίς έξυπνο μετρητή συχνά δεν επιτρέπεται να δίνουν περισσότερο. Άλλαξέ το αν σε σένα ισχύει κάτι άλλο.";
   @override
+  String get deVanaf2027Vraag =>
+      "Σύστημα σε λειτουργία από την 1η Ιανουαρίου 2027 ή αργότερα";
+  @override
+  String get deVanaf2027Uitleg =>
+      "Τότε συχνά επιτρέπεται να δίνεις στο δίκτυο έως το 50% της ισχύος αντί για το 60%.";
+  @override
+  String de50Voorstel(String watt) =>
+      "Πρόταση: 50% της ισχύος, $watt. Τα συστήματα από το 2027 και μετά συχνά δεν επιτρέπεται να δίνουν περισσότερο μέχρι να μπει έξυπνος μετρητής με μονάδα ελέγχου. Άλλαξέ το αν σε σένα ισχύει κάτι άλλο.";
+  @override
+  String de50VoorstelGroot(String watt) =>
+      "Πρόταση: 50% της ισχύος, $watt. Τα συστήματα από 20\u00A0kWp και πάνω, από το 2027 και μετά, συχνά δεν επιτρέπεται να δίνουν περισσότερο, ακόμη και με έξυπνο μετρητή. Άλλαξέ το αν σε σένα ισχύει κάτι άλλο.";
+  @override
   String get netUrenTitel =>
       "Φθηνές ώρες δικτύου (§ 14a, ενότητα 3)";
   @override
@@ -2584,6 +2596,51 @@ class StringsEl extends Strings {
   @override
   String get eigenPrijsOntkoppelVraag =>
       "Η εφαρμογή διαγράφει τα στοιχεία σύνδεσής σου στην Tibber και τις τιμές σου σε αυτό το τηλέφωνο. Μετά σχεδιάζει ξανά χωρίς τη δική σου τιμή.";
+  @override
+  String thuisPrijsNiet(String bron) =>
+      "Με τις τιμές από $bron";
+  @override
+  String thuisPrijsBron(String bron) =>
+      "Πηγή: $bron (στο σπίτι σου)";
+  @override
+  String thuisPrijsSchakelaar(String bron) =>
+      "Σχεδιασμός με τις τιμές από $bron";
+  @override
+  String get thuisPrijsVoor =>
+      "Η εφαρμογή σχεδιάζει τότε με αυτές τις τιμές, όχι με τις τιμές ανά ώρα που παίρνει μόνη της.";
+  @override
+  String thuisPrijsUitleg(String bron) =>
+      "Η εφαρμογή διαβάζει τις τιμές ρεύματος στο δικό σου wifi, απευθείας από $bron. Μένουν σε αυτό το τηλέφωνο. Η εφαρμογή παίρνει την τιμή όπως τη δίνει το $bron. Δεν περιλαμβάνει φόρους και προσαύξηση; Τότε λείπουν και από τα ποσά στην εφαρμογή.";
+  @override
+  String thuisPrijsLezen(String bron) =>
+      "Η εφαρμογή ζητά τις τιμές από $bron.";
+  @override
+  String thuisPrijsGeen(String bron) =>
+      "Το $bron δεν δίνει τιμές. Ρύθμισε πρώτα εκεί την τιμή του ρεύματός σου.";
+  @override
+  String thuisPrijsVast(String bron) =>
+      "Στο $bron η τιμή είναι ίδια όλη τη μέρα. Για την τιμή δεν έχει λοιπόν σημασία πότε ανάβεις κάτι.";
+  @override
+  String thuisPrijsWachtwoord(String bron) =>
+      "Το $bron ζητά κωδικό. Έτσι η εφαρμογή δεν μπορεί να διαβάσει τις τιμές.";
+  @override
+  String thuisPrijsBereik(String bron) =>
+      "Το $bron δεν είναι διαθέσιμο τώρα. Η εφαρμογή μπορεί να διαβάσει τις τιμές μόνο στο σπίτι, στο δικό σου wifi.";
+  @override
+  String thuisPrijsOnleesbaar(String bron) =>
+      "Η εφαρμογή δεν μπορεί να διαβάσει την απάντηση από $bron.";
+  @override
+  String thuisPrijsMuntNiet(String bron, String munt) =>
+      "Το $bron δίνει τις τιμές σε $munt. Με αυτό το νόμισμα η εφαρμογή δεν μπορεί να σχεδιάσει.";
+  @override
+  String thuisPrijsMuntAnders(String bron, String munt, String hier) =>
+      "Το $bron δίνει τις τιμές σε $munt, αλλά η εφαρμογή υπολογίζει εδώ σε $hier. Δες αν το νόμισμα στο $bron είναι σωστό.";
+  @override
+  String get thuisPrijsDagNiet =>
+      "Οι τιμές αυτής της μέρας δεν είναι ακόμα σε αυτό το τηλέφωνο.";
+  @override
+  String get thuisPrijsOpen =>
+      "Άνοιξε την εφαρμογή στο σπίτι, στο δικό σου wifi. Τότε τις παίρνει.";
   @override
   String get onlineEigenPrijs =>
       "Η δική σου τιμή ρεύματος, στην Tibber";
@@ -5922,8 +5979,14 @@ class StringsEl extends Strings {
   String get schattingAchtervoegsel =>
       " (εκτίμηση)";
   @override
+  String get uurprijzenNzOpDeDag =>
+      "Στη Νέα Ζηλανδία οι τιμές ανά ώρα έρχονται μόνο την ίδια μέρα, συνήθως μέσα στο πρωί.";
+  @override
   String get prijsBronNz =>
       "Ωριαίες τιμές στη Νέα Ζηλανδία: πρόβλεψη της Electricity Authority, CC BY 4.0. Η εφαρμογή τις κατατάσσει ανά ημέρα.";
+  @override
+  String prijsBronPse(String dag) =>
+      "Ωριαίες τιμές στην Πολωνία: RCE της PSE S.A. (raporty.pse.pl), ημερομηνία λήψης $dag. Η εφαρμογή έχει επεξεργαστεί τα δεδομένα και τα κατατάσσει ανά ημέρα.";
   @override
   String get prijsOntarioRpp =>
       "Τα περισσότερα νοικοκυριά στο Οντάριο πληρώνουν σταθερό τιμολόγιο ανά ζώνη ωρών. Διάλεξέ το μόνο αν η τιμή του ρεύματός σου ακολουθεί την αγορά κάθε ώρα.";
@@ -7633,7 +7696,13 @@ class StringsEl extends Strings {
       "Το πολύ 60% στο δίκτυο";
   @override
   String get regelFeitExportgrens =>
-      "Μέχρι να μπει έξυπνος μετρητής, τα πάνελ με εγγυημένη τιμή για το ρεύμα που δίνουν στο δίκτυο μπορεί να περιορίζονται στο 60% της ισχύος τους. Ό,τι είναι πάνω από αυτό χάνεται: τα ηλιόλουστα μεσημέρια χρησιμοποίησέ το εσύ, για παράδειγμα για το αυτοκίνητο, τον θερμοσίφωνα ή την μπαταρία.";
+      "Μέχρι να μπει έξυπνος μετρητής, τα πάνελ πριν από το 2027 με εγγυημένη τιμή για το ρεύμα που δίνουν στο δίκτυο μπορεί να περιορίζονται στο 60% της ισχύος τους. Ό,τι είναι πάνω από αυτό χάνεται: τα ηλιόλουστα μεσημέρια χρησιμοποίησέ το εσύ, για παράδειγμα για το αυτοκίνητο, τον θερμοσίφωνα ή την μπαταρία.";
+  @override
+  String get regelFeitExportHelftTitel =>
+      "Πάνελ από το 2027: έως 50% στο δίκτυο";
+  @override
+  String get regelFeitExportHelft =>
+      "Τα πάνελ που ξεκινούν το 2027 ή αργότερα μπορεί να περιορίζονται στο 50% της ισχύος τους μέχρι να μπει έξυπνος μετρητής με μονάδα ελέγχου. Από 20\u00A0kWp και πάνω το όριο μπορεί να μείνει και μετά. Έως 2\u00A0kWp το όριο αυτό δεν ισχύει. Τα ηλιόλουστα μεσημέρια χρησιμοποίησε εσύ το υπόλοιπο.";
   @override
   String get regelFeitNettariefTijdTitel =>
       "Τέλος δικτύου ανάλογα με την ώρα";
@@ -7774,6 +7843,9 @@ class StringsEl extends Strings {
   @override
   String regelFeitMeldNa(String naam) =>
       "Δήλωσε τα νέα φωτοβολταϊκά: $naam. Αν το κάνεις μέσα σε τέσσερις εβδομάδες από την έναρξη, είσαι εντός προθεσμίας.";
+  @override
+  String get regelNetbeheerderDno =>
+      "στον διαχειριστή δικτύου της περιοχής σου (DNO)";
   @override
   String get regelFeitMeldVoorTitel =>
       "Πρώτα δήλωση, μετά λειτουργία";

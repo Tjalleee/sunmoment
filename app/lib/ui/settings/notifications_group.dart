@@ -25,7 +25,7 @@ import '../../core/usual_start.dart';
 import '../../data/day_prices.dart';
 import '../../data/settings.dart';
 import '../../data/sun_log.dart' show SunLog;
-import '../../data/tibber_prices.dart' show tibberActive;
+import '../../data/own_price.dart' show ownPriceActive;
 import '../../l10n/strings.dart';
 import '../info_screens.dart';
 import '../safe_start_card.dart' show settingsPath;
@@ -491,9 +491,9 @@ class NotificationsGroup extends SettingsGroup {
         ? null
         : priceAlertLimits[cur];
     final limit = s.priceAlertLimit;
-    // EIGEN-PRIJS: with the own Tibber price "no limit" is the own price
+    // EIGEN-PRIJS: with the own price "no limit" is the own price
     // under 0 (flag_messages.dart), not the exchange price.
-    final own = tibberActive(s);
+    final own = ownPriceActive(s);
     String label(double? v) => cur == null || (v == null && !own)
         ? S.prijsMeldingNegatief
         : S.prijsMeldingOnder(priceLimitText(cur, v ?? 0));

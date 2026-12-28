@@ -347,7 +347,7 @@ void main() {
           ..country = Country.de
           ..setPlace(Country.de.places.firstWhere((p) => p.name == 'Hamburg'))
           ..deNewSystem = true;
-        s.followDe60(null);
+        s.followDeCap(null);
       }
       return s;
     }

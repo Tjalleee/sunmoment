@@ -243,6 +243,17 @@ const faqNl = <FaqItem>[
     ],
   ),
   (
+    'Kan de app mijn uurprijzen uit evcc of een AMS reader halen?',
+    [
+      'Ja, als evcc of je AMS reader je stroomprijzen kent. Koppel hem eerst: Instellingen → Plaats en panelen → "Koppel je meter of omvormer".',
+      'Ga dan naar Instellingen → Stroom en prijs → "Je eigen stroomprijs". Zet daar "Plan met de prijzen uit evcc" aan. Het staat uit tot je het zelf aanzet.',
+      'De app leest de prijzen alleen thuis, op je eigen wifi, met de app open. Hij bewaart ze op je telefoon. Open de app thuis in de loop van de middag. Dan zijn de prijzen van morgen er meestal.',
+      'De app neemt de prijs over zoals hij daar staat. Zitten belasting en opslag er niet in? Dan zijn de bedragen in de app ook zonder.',
+      'Is de prijs daar de hele dag gelijk? Dan maakt het voor de prijs niet uit wanneer je iets aanzet.',
+      'Dit is nieuw. Werkt het niet? Laat het ons weten via Instellingen → Hulp en info → Vragen en hulp.',
+    ],
+  ),
+  (
     'Hoe koppel ik de telefoons in huis?',
     [
       'Instellingen → App → Huisgenoten → "Toon mijn code". Stuur deze code naar de nieuwe telefoon of laat die de QR-code scannen. Die telefoon toont dan een getal; tik hier hetzelfde getal aan. Pas dan is hij gekoppeld.',
@@ -650,6 +661,17 @@ const faqDe = <FaqItem>[
     ],
   ),
   (
+    'Kann die App meine Stundenpreise aus evcc oder einem AMS reader holen?',
+    [
+      'Ja, wenn evcc oder dein AMS reader deine Strompreise kennt. Verbinde das Gerät zuerst: Einstellungen → Ort und Solaranlage → „Zähler oder Wechselrichter verbinden“.',
+      'Gehe dann zu Einstellungen → Strom und Preis → „Dein eigener Strompreis“. Schalte dort „Mit den Preisen aus evcc planen“ ein. Es ist aus, bis du es selbst einschaltest.',
+      'Die App liest die Preise nur zu Hause, in deinem eigenen WLAN, wenn die App offen ist. Sie speichert sie auf deinem Handy. Öffne die App zu Hause im Laufe des Nachmittags. Dann sind die Preise für morgen meistens da.',
+      'Die App übernimmt den Preis so, wie er dort steht. Sind Steuern und Aufschlag nicht enthalten? Dann fehlen sie auch in den Beträgen in der App.',
+      'Ist der Preis dort den ganzen Tag gleich? Dann ist es für den Preis egal, wann du etwas einschaltest.',
+      'Das ist neu. Klappt es nicht? Sag uns Bescheid über Einstellungen → Hilfe und Infos → Feedback und Hilfe.',
+    ],
+  ),
+  (
     'Wie verbinde ich die Handys in meinem Haushalt?',
     [
       'Einstellungen → App → Haushalt → „Meinen Code zeigen“. Schick diesen Code an das neue Handy oder lass es den QR-Code scannen. Das Handy zeigt dann eine Zahl; tippe hier dieselbe Zahl an. Erst dann ist es verbunden.',
@@ -1052,6 +1074,17 @@ const faqEn = <FaqItem>[
       'After 5 measured days the forecast adjusts. What you enter yourself always comes first.',
       'Were your panels perhaps held back that day? For example by an export limit or a negative electricity price. Then the app skips that day.',
       'Turn it off again? Then the app removes the measured days.',
+    ],
+  ),
+  (
+    'Can the app get my hourly prices from evcc or an AMS reader?',
+    [
+      'Yes, if evcc or your AMS reader knows your electricity prices. Link it first: Settings → Place and panels → "Link your meter or inverter".',
+      'Then go to Settings → Power and price → "Your own electricity price". Turn on "Plan with the prices from evcc". It is off until you turn it on yourself.',
+      'The app reads the prices only at home, on your own wifi, with the app open. It keeps them on your phone. Open the app at home in the course of the afternoon. Tomorrow\'s prices are usually there then.',
+      'The app takes the price as it stands there. Are taxes and markup not in it? Then the amounts in the app are without them too.',
+      'Is the price there the same all day? Then for the price it does not matter when you switch something on.',
+      'This is new. Not working? Let us know through Settings → Help and info → Feedback & help.',
     ],
   ),
   (
@@ -1462,6 +1495,17 @@ const faqFr = <FaqItem>[
     ],
   ),
   (
+    'L’app peut-elle reprendre mes prix horaires d’evcc ou d’un AMS reader\u00A0?',
+    [
+      'Oui, si evcc ou votre AMS reader connaît vos prix de l’électricité. Connectez-le d’abord\u00A0: Paramètres → Lieu et panneaux → «\u00A0Connecter votre compteur ou onduleur\u00A0».',
+      'Allez ensuite dans Paramètres → Électricité et prix → «\u00A0Votre propre prix de l’électricité\u00A0». Activez-y «\u00A0Planifier avec les prix d’evcc\u00A0». Ce réglage est désactivé tant que vous ne l’activez pas vous-même.',
+      'L’app lit les prix seulement chez vous, sur votre propre wifi, quand l’app est ouverte. Elle les garde sur votre téléphone. Ouvrez l’app chez vous dans l’après-midi. Les prix du lendemain sont alors en général là.',
+      'L’app reprend le prix tel qu’il y figure. Les taxes et la marge n’y sont pas\u00A0? Alors elles manquent aussi dans les montants de l’app.',
+      'Le prix y est le même toute la journée\u00A0? Alors, pour le prix, peu importe quand vous allumez un appareil.',
+      'C’est nouveau. Cela ne marche pas\u00A0? Dites-le-nous via Paramètres → Aide et infos → Avis et aide.',
+    ],
+  ),
+  (
     'Comment relier les téléphones de mon foyer\u00A0?',
     [
       'Paramètres → Application → Foyer → «\u00A0Afficher mon code\u00A0». Envoyez ce code au nouveau téléphone ou faites-lui scanner le code QR. Ce téléphone affiche alors un nombre\u00A0; touchez ici le même nombre. C’est seulement alors qu’il est relié.',
@@ -1866,6 +1910,17 @@ const faqDa = <FaqItem>[
       'Efter 5 målte dage retter prognosen sig ind. Det, du selv skriver ind, går altid forud.',
       'Kunne dine paneler måske ikke levere alt den dag? For eksempel på grund af en grænse for salg til nettet eller en negativ elpris. Så springer appen dagen over.',
       'Slår du det fra igen? Så fjerner appen de målte dage.',
+    ],
+  ),
+  (
+    'Kan appen hente mine timepriser fra evcc eller en AMS reader?',
+    [
+      'Ja, hvis evcc eller din AMS reader kender dine elpriser. Forbind den først: Indstillinger → Sted og solceller → »Forbind din måler eller inverter«.',
+      'Gå så til Indstillinger → Strøm og pris → »Din egen elpris«. Slå »Planlæg med priserne fra evcc« til der. Det er slået fra, indtil du selv slår det til.',
+      'Appen læser kun priserne hjemme, på dit eget wifi, mens appen er åben. Den gemmer dem på din telefon. Åbn appen hjemme i løbet af eftermiddagen. Så er priserne for i morgen der som regel.',
+      'Appen bruger prisen, som den står der. Er afgifter og tillæg ikke med? Så er beløbene i appen også uden.',
+      'Er prisen der den samme hele dagen? Så er det for prisen lige meget, hvornår du tænder for noget.',
+      'Det er nyt. Virker det ikke? Sig det til os via Indstillinger → Hjælp og info → Feedback og hjælp.',
     ],
   ),
   (
@@ -2276,6 +2331,17 @@ const faqSv = <FaqItem>[
     ],
   ),
   (
+    'Kan appen hämta mina timpriser från evcc eller en AMS reader?',
+    [
+      'Ja, om evcc eller din AMS reader känner till dina elpriser. Koppla den först: Inställningar → Ort och solpaneler → ”Koppla din mätare eller växelriktare”.',
+      'Gå sedan till Inställningar → El och pris → ”Ditt eget elpris”. Slå på ”Planera med priserna från evcc” där. Det är av tills du själv slår på det.',
+      'Appen läser priserna bara hemma, i ditt eget wifi, med appen öppen. Den sparar dem på din telefon. Öppna appen hemma under eftermiddagen. Då brukar priserna för i morgon finnas.',
+      'Appen tar priset som det står där. Ingår inte skatt och påslag? Då är beloppen i appen också utan.',
+      'Är priset detsamma där hela dagen? Då spelar det för priset ingen roll när du slår på något.',
+      'Det här är nytt. Fungerar det inte? Hör av dig via Inställningar → Hjälp och info → Feedback och hjälp.',
+    ],
+  ),
+  (
     'Hur kopplar jag ihop telefonerna hemma?',
     [
       'Inställningar → App → Hushåll → ”Visa min kod”. Skicka den här koden till den nya telefonen eller låt den skanna QR-koden. Den telefonen visar då ett tal; tryck på samma tal här. Först då är den kopplad.',
@@ -2680,6 +2746,17 @@ const faqNb = <FaqItem>[
       'Etter 5 målte dager tilpasser prognosen seg. Det du skriver inn selv, går alltid foran.',
       'Kunne kanskje ikke panelene dine levere alt den dagen? For eksempel på grunn av en grense for salg til nettet eller en negativ strømpris. Da hopper appen over dagen.',
       'Slår du det av igjen? Da fjerner appen de målte dagene.',
+    ],
+  ),
+  (
+    'Kan appen hente timeprisene mine fra evcc eller en AMS reader?',
+    [
+      'Ja, hvis evcc eller AMS reader-en din kjenner strømprisene dine. Koble den til først: Innstillinger → Sted og solceller → «Koble til måleren eller vekselretteren».',
+      'Gå så til Innstillinger → Strøm og pris → «Din egen strømpris». Slå på «Planlegg med prisene fra evcc» der. Det er av til du selv slår det på.',
+      'Appen leser prisene bare hjemme, på ditt eget wifi, med appen åpen. Den lagrer dem på telefonen din. Åpne appen hjemme i løpet av ettermiddagen. Da er prisene for i morgen som regel der.',
+      'Appen bruker prisen slik den står der. Er ikke avgifter og påslag med? Da er beløpene i appen også uten.',
+      'Er prisen der lik hele dagen? Da spiller det for prisen ingen rolle når du slår på noe.',
+      'Dette er nytt. Virker det ikke? Si fra til oss via Innstillinger → Hjelp og info → Tilbakemelding og hjelp.',
     ],
   ),
   (
@@ -3090,6 +3167,17 @@ const faqFi = <FaqItem>[
     ],
   ),
   (
+    'Voiko sovellus hakea tuntihintani evcc:stä tai AMS readerista?',
+    [
+      'Kyllä, jos evcc tai AMS reader tietää sähkön hintasi. Yhdistä se ensin: Asetukset → Paikka ja paneelit → ”Yhdistä mittari tai invertteri”.',
+      'Mene sitten kohtaan Asetukset → Sähkö ja hinta → ”Oma sähkön hintasi”. Laita siellä päälle ”Suunnittele hinnoilla lähteestä evcc”. Se on pois päältä, kunnes laitat sen itse päälle.',
+      'Sovellus lukee hinnat vain kotona, omassa wifissäsi, kun sovellus on auki. Se tallentaa ne puhelimeesi. Avaa sovellus kotona iltapäivän aikana. Silloin huomisen hinnat ovat yleensä jo siellä.',
+      'Sovellus käyttää hintaa sellaisena kuin se siellä on. Eivätkö verot ja marginaali ole mukana? Silloin ne puuttuvat myös sovelluksen summista.',
+      'Onko hinta siellä sama koko päivän? Silloin hinnan kannalta ei ole väliä, milloin laitat jotain päälle.',
+      'Tämä on uutta. Eikö se toimi? Kerro meille kohdassa Asetukset → Ohjeet ja tiedot → Palaute ja ohjeet.',
+    ],
+  ),
+  (
     'Miten yhdistän kodin puhelimet?',
     [
       'Asetukset → Sovellus → Kotiväki → ”Näytä koodini”. Lähetä tämä koodi uuteen puhelimeen tai anna sen skannata QR-koodi. Puhelin näyttää sitten luvun; napauta tässä samaa lukua. Vasta silloin se on yhdistetty.',
@@ -3494,6 +3582,17 @@ const faqEt = <FaqItem>[
       'Pärast 5 mõõdetud päeva prognoos kohaneb. Sinu enda sisestatu on alati tähtsam.',
       'Võib-olla ei saanud su paneelid sel päeval kõike anda? Näiteks võrku andmise piiri või negatiivse elektrihinna tõttu. Siis jätab rakendus selle päeva vahele.',
       'Lülitad selle jälle välja? Siis eemaldab rakendus mõõdetud päevad.',
+    ],
+  ),
+  (
+    'Kas rakendus saab mu tunnihinnad võtta evcc-st või AMS readerist?',
+    [
+      'Jah, kui evcc või sinu AMS reader teab sinu elektrihindu. Ühenda see kõigepealt: Seaded → Asukoht ja paneelid → „Ühenda arvesti või inverter“.',
+      'Mine siis kohta Seaded → Elekter ja hind → „Sinu oma elektrihind“. Lülita seal sisse „Planeeri hindadega allikast evcc“. See on väljas, kuni sa selle ise sisse lülitad.',
+      'Rakendus loeb hindu ainult kodus, sinu enda wifis, kui rakendus on avatud. Ta hoiab neid sinu telefonis. Ava rakendus kodus pärastlõuna jooksul. Siis on homsed hinnad tavaliselt olemas.',
+      'Rakendus võtab hinna nii, nagu see seal on. Kas maksud ja juurdehindlus puuduvad? Siis puuduvad need ka rakenduse summadest.',
+      'Kas hind on seal terve päeva sama? Siis pole hinna mõttes vahet, millal midagi sisse lülitad.',
+      'See on uus. Ei tööta? Anna meile teada: Seaded → Abi ja info → Tagasiside ja abi.',
     ],
   ),
   (
@@ -3904,6 +4003,17 @@ const faqLt = <FaqItem>[
     ],
   ),
   (
+    'Ar programėlė gali paimti mano valandines kainas iš evcc arba AMS reader?',
+    [
+      'Taip, jei evcc arba jūsų AMS reader žino jūsų elektros kainas. Pirmiausia jį prijunkite: Nustatymai → Vieta ir saulės moduliai → „Prijunkite skaitiklį ar inverterį“.',
+      'Tada eikite į Nustatymai → Elektra ir kaina → „Jūsų pačių elektros kaina“. Ten įjunkite „Planuoti pagal kainas iš evcc“. Tai išjungta, kol patys neįjungiate.',
+      'Programėlė skaito kainas tik namuose, jūsų pačių wifi tinkle, kai programėlė atidaryta. Ji laiko jas jūsų telefone. Atidarykite programėlę namuose per popietę. Tada rytojaus kainos paprastai jau yra.',
+      'Programėlė ima tokią kainą, kokia ten nurodyta. Mokesčiai ir antkainis neįtraukti? Tada jų nėra ir programėlės sumose.',
+      'Ar kaina ten visą dieną vienoda? Tada dėl kainos nesvarbu, kada ką nors įjungiate.',
+      'Tai nauja. Neveikia? Parašykite mums: Nustatymai → Pagalba ir informacija → Atsiliepimai ir pagalba.',
+    ],
+  ),
+  (
     'Kaip susieti namų telefonus?',
     [
       'Nustatymai → Programėlė → Namiškiai → „Rodyti mano kodą“. Nusiųskite šį kodą į naują telefoną arba leiskite jam nuskaityti QR kodą. Tas telefonas tada parodys skaičių; čia palieskite tą patį skaičių. Tik tada jis susietas.',
@@ -4308,6 +4418,17 @@ const faqPl = <FaqItem>[
       'Po 5 zmierzonych dniach prognoza się dostosowuje. Twoje własne wpisy zawsze mają pierwszeństwo.',
       'Może twoje panele nie mogły tego dnia oddać wszystkiego? Na przykład przez limit oddawania do sieci albo ujemną cenę prądu. Wtedy aplikacja pomija ten dzień.',
       'Wyłączasz to? Wtedy aplikacja usuwa zmierzone dni.',
+    ],
+  ),
+  (
+    'Czy aplikacja może pobrać moje ceny godzinowe z evcc lub AMS reader?',
+    [
+      'Tak, jeśli evcc lub twój AMS reader zna twoje ceny prądu. Najpierw go połącz: Ustawienia → Miejsce i panele → „Połącz licznik lub falownik”.',
+      'Potem przejdź do Ustawienia → Prąd i cena → „Twoja własna cena prądu”. Włącz tam „Planuj z cenami z evcc”. Jest wyłączone, dopóki sam tego nie włączysz.',
+      'Aplikacja odczytuje ceny tylko w domu, w twojej własnej sieci Wi-Fi, gdy jest otwarta. Przechowuje je na twoim telefonie. Otwórz aplikację w domu w ciągu popołudnia. Ceny na jutro zwykle już wtedy są.',
+      'Aplikacja bierze cenę taką, jaka tam jest. Nie ma w niej podatków i marży? Wtedy kwoty w aplikacji też są bez nich.',
+      'Cena jest tam taka sama przez cały dzień? Wtedy dla ceny nie ma znaczenia, kiedy coś włączysz.',
+      'To nowość. Nie działa? Daj nam znać: Ustawienia → Pomoc i informacje → Opinie i pomoc.',
     ],
   ),
   (
@@ -4718,6 +4839,17 @@ const faqCs = <FaqItem>[
     ],
   ),
   (
+    'Může aplikace převzít moje hodinové ceny z evcc nebo AMS reader?',
+    [
+      'Ano, pokud evcc nebo váš AMS reader zná vaše ceny elektřiny. Nejdřív ho propojte: Nastavení → Místo a panely → „Propojit elektroměr nebo střídač“.',
+      'Pak jděte do Nastavení → Elektřina a cena → „Vaše vlastní cena elektřiny“. Zapněte tam „Plánovat s cenami z evcc“. Je to vypnuté, dokud to sami nezapnete.',
+      'Aplikace čte ceny jen doma, ve vaší vlastní wifi, když je otevřená. Ukládá je do vašeho telefonu. Otevřete aplikaci doma během odpoledne. Zítřejší ceny tam pak obvykle už jsou.',
+      'Aplikace bere cenu tak, jak tam je. Nejsou v ní daně a přirážka? Pak jsou bez nich i částky v aplikaci.',
+      'Je tam cena celý den stejná? Pak je kvůli ceně jedno, kdy něco zapnete.',
+      'Je to novinka. Nefunguje to? Dejte nám vědět: Nastavení → Pomoc a informace → Zpětná vazba a pomoc.',
+    ],
+  ),
+  (
     'Jak propojím telefony v domácnosti?',
     [
       'Nastavení → Aplikace → Domácnost → „Zobrazit můj kód“. Pošlete tento kód do nového telefonu nebo ho nechte naskenovat QR kód. Ten telefon pak ukáže číslo; klepněte zde na stejné číslo. Teprve potom je propojen.',
@@ -5122,6 +5254,17 @@ const faqHu = <FaqItem>[
       '5 megmért nap után az előrejelzés igazodik. Amit te adsz meg, mindig elsőbbséget kap.',
       'Lehet, hogy a paneleid aznap nem adhattak le mindent? Például egy betáplálási korlát vagy negatív áramár miatt. Akkor az app kihagyja azt a napot.',
       'Újra kikapcsolod? Akkor az app törli a megmért napokat.',
+    ],
+  ),
+  (
+    'Át tudja venni az app az órás áraimat az evcc-ből vagy egy AMS readerből?',
+    [
+      'Igen, ha az evcc vagy az AMS readered ismeri az áramáraidat. Először csatlakoztasd: Beállítások → Hely és panelek → „Mérő vagy inverter csatlakoztatása”.',
+      'Utána menj ide: Beállítások → Áram és ár → „A saját áramárad”. Kapcsold be ott ezt: „Tervezés az evcc áraival”. Ki van kapcsolva, amíg te be nem kapcsolod.',
+      'Az app csak otthon, a saját wifidben olvassa ki az árakat, amikor nyitva van. A telefonodon tárolja őket. Nyisd meg az appot otthon a délután folyamán. Akkor általában már ott vannak a holnapi árak.',
+      'Az app úgy veszi át az árat, ahogy ott szerepel. Nincs benne adó és felár? Akkor az appban látható összegekben sincs.',
+      'Ott egész nap ugyanannyi az ár? Akkor az ár szempontjából mindegy, mikor kapcsolsz be valamit.',
+      'Ez új. Nem működik? Jelezd nekünk itt: Beállítások → Súgó és információ → Visszajelzés és súgó.',
     ],
   ),
   (
@@ -5532,6 +5675,17 @@ const faqIt = <FaqItem>[
     ],
   ),
   (
+    'L’app può prendere i miei prezzi orari da evcc o da un AMS reader?',
+    [
+      'Sì, se evcc o il tuo AMS reader conosce i tuoi prezzi dell’elettricità. Collegalo prima: Impostazioni → Luogo e pannelli → «Collega il contatore o l’inverter».',
+      'Vai poi in Impostazioni → Elettricità e prezzo → «Il tuo prezzo dell’elettricità». Attiva lì «Pianifica con i prezzi di evcc». Resta spento finché non lo attivi tu.',
+      'L’app legge i prezzi solo a casa, sul tuo wifi, con l’app aperta. Li conserva sul tuo telefono. Apri l’app a casa nel corso del pomeriggio. Di solito i prezzi di domani ci sono già.',
+      'L’app prende il prezzo così com’è lì. Tasse e ricarico non sono inclusi? Allora mancano anche negli importi dell’app.',
+      'Lì il prezzo è uguale tutto il giorno? Allora per il prezzo non importa quando accendi qualcosa.',
+      'È una novità. Non funziona? Faccelo sapere da Impostazioni → Aiuto e info → Feedback e aiuto.',
+    ],
+  ),
+  (
     'Come collego i telefoni di casa?',
     [
       'Impostazioni → App → Famiglia → «Mostra il mio codice». Invia questo codice al nuovo telefono o fagli scansionare il codice QR. Quel telefono mostrerà un numero; tocca qui lo stesso numero. Solo allora è collegato.',
@@ -5936,6 +6090,17 @@ const faqEs = <FaqItem>[
       'Tras 5 días medidos, la previsión se ajusta. Lo que introduces tú siempre tiene prioridad.',
       '¿Puede que tus placas no pudieran darlo todo ese día? Por ejemplo, por un límite de vertido o un precio negativo de la electricidad. Entonces la app se salta ese día.',
       '¿Lo desactivas? Entonces la app borra los días medidos.',
+    ],
+  ),
+  (
+    '¿Puede la app tomar mis precios por hora de evcc o de un AMS reader?',
+    [
+      'Sí, si evcc o tu AMS reader conoce tus precios de la luz. Conéctalo primero: Ajustes → Lugar y placas → «Conecta tu contador o inversor».',
+      'Ve después a Ajustes → Luz y precio → «Tu propio precio de la luz». Activa allí «Planificar con los precios de evcc». Está desactivado hasta que lo actives tú.',
+      'La app solo lee los precios en casa, en tu propio wifi, con la app abierta. Los guarda en tu teléfono. Abre la app en casa a lo largo de la tarde. Entonces suelen estar los precios de mañana.',
+      'La app toma el precio tal como está allí. ¿No incluye impuestos ni margen? Entonces los importes de la app tampoco los incluyen.',
+      '¿El precio es igual allí todo el día? Entonces, por el precio, da igual cuándo enciendas algo.',
+      'Esto es nuevo. ¿No funciona? Avísanos en Ajustes → Ayuda e información → Comentarios y ayuda.',
     ],
   ),
   (
@@ -6346,6 +6511,17 @@ const faqPt = <FaqItem>[
     ],
   ),
   (
+    'A app pode ir buscar os meus preços por hora ao evcc ou a um AMS reader?',
+    [
+      'Sim, se o evcc ou o seu AMS reader conhecer os seus preços da eletricidade. Ligue-o primeiro: Definições → Local e painéis → «Ligar o contador ou o inversor».',
+      'Vá depois a Definições → Eletricidade e preço → «O seu próprio preço da eletricidade». Ative aí «Planear com os preços de evcc». Está desativado até o ativar.',
+      'A app só lê os preços em casa, na sua própria rede Wi-Fi, com a app aberta. Guarda-os no seu telemóvel. Abra a app em casa ao longo da tarde. Os preços de amanhã costumam já estar lá.',
+      'A app usa o preço tal como está aí. Os impostos e a margem não estão incluídos? Então também faltam nos valores da app.',
+      'O preço aí é igual todo o dia? Então, para o preço, tanto faz quando liga alguma coisa.',
+      'É novo. Não funciona? Diga-nos em Definições → Ajuda e informação → Feedback e ajuda.',
+    ],
+  ),
+  (
     'Como ligo os telemóveis da minha casa?',
     [
       'Definições → App → Família → «Mostrar o meu código». Envie este código para o telemóvel novo ou deixe-o ler o código QR. Esse telemóvel mostra então um número; toque aqui no mesmo número. Só então fica ligado.',
@@ -6750,6 +6926,17 @@ const faqEl = <FaqItem>[
       'Μετά από 5 μετρημένες μέρες η πρόγνωση προσαρμόζεται. Όσα συμπληρώνεις εσύ έχουν πάντα προτεραιότητα.',
       'Μήπως τα πάνελ σου δεν μπορούσαν να τα δώσουν όλα εκείνη τη μέρα; Για παράδειγμα λόγω ορίου έγχυσης ή αρνητικής τιμής ρεύματος. Τότε η εφαρμογή παραλείπει εκείνη τη μέρα.',
       'Το κλείνεις ξανά; Τότε η εφαρμογή διαγράφει τις μετρημένες μέρες.',
+    ],
+  ),
+  (
+    'Μπορεί η εφαρμογή να πάρει τις τιμές ανά ώρα από evcc ή AMS reader;',
+    [
+      'Ναι, αν το evcc ή το AMS reader σου ξέρει τις τιμές ρεύματός σου. Σύνδεσέ το πρώτα: Ρυθμίσεις → Τοποθεσία και πάνελ → «Σύνδεσε τον μετρητή ή τον μετατροπέα».',
+      'Πήγαινε μετά στο Ρυθμίσεις → Ρεύμα και τιμή → «Η δική σου τιμή ρεύματος». Άνοιξε εκεί το «Σχεδιασμός με τις τιμές από evcc». Είναι κλειστό μέχρι να το ανοίξεις εσύ.',
+      'Η εφαρμογή διαβάζει τις τιμές μόνο στο σπίτι, στο δικό σου wifi, όταν είναι ανοιχτή. Τις κρατά στο τηλέφωνό σου. Άνοιξε την εφαρμογή στο σπίτι μέσα στο απόγευμα. Τότε οι αυριανές τιμές είναι συνήθως εκεί.',
+      'Η εφαρμογή παίρνει την τιμή όπως είναι εκεί. Δεν περιλαμβάνει φόρους και προσαύξηση; Τότε λείπουν και από τα ποσά στην εφαρμογή.',
+      'Η τιμή εκεί είναι ίδια όλη τη μέρα; Τότε για την τιμή δεν έχει σημασία πότε ανάβεις κάτι.',
+      'Αυτό είναι καινούργιο. Δεν λειτουργεί; Πες το μας από Ρυθμίσεις → Βοήθεια και πληροφορίες → Σχόλια και βοήθεια.',
     ],
   ),
   (
@@ -7160,6 +7347,17 @@ const faqRo = <FaqItem>[
     ],
   ),
   (
+    'Poate aplicația să ia prețurile mele pe oră din evcc sau dintr-un AMS reader?',
+    [
+      'Da, dacă evcc sau AMS reader-ul tău știe prețurile tale la curent. Conectează-l mai întâi: Setări → Loc și panouri → „Conectează contorul sau invertorul”.',
+      'Mergi apoi la Setări → Curent și preț → „Propriul tău preț al curentului”. Pornește acolo „Planifică cu prețurile din evcc”. Este oprit până îl pornești tu.',
+      'Aplicația citește prețurile doar acasă, în propria ta rețea Wi-Fi, cu aplicația deschisă. Le păstrează pe telefonul tău. Deschide aplicația acasă în cursul după-amiezii. Prețurile de mâine sunt de obicei acolo atunci.',
+      'Aplicația ia prețul așa cum este acolo. Nu include taxele și adaosul? Atunci nici sumele din aplicație nu le includ.',
+      'Prețul este același acolo toată ziua? Atunci pentru preț nu contează când pornești ceva.',
+      'Este ceva nou. Nu merge? Spune-ne la Setări → Ajutor și informații → Feedback și ajutor.',
+    ],
+  ),
+  (
     'Cum conectez telefoanele din casă?',
     [
       'Setări → Aplicația → Familie → „Arată codul meu”. Trimite acest cod pe telefonul nou sau lasă-l să scaneze codul QR. Telefonul acela arată apoi un număr; atinge aici același număr. Abia atunci este conectat.',
@@ -7564,6 +7762,17 @@ const faqJa = <FaqItem>[
       '5日分を計測すると、予報が調整されます。ご自分で入力した分がいつも優先です。',
       'その日はパネルが全部を出せなかったかもしれませんか？たとえば売電の上限や、マイナスの電気料金のためです。その場合、アプリはその日を飛ばします。',
       'オフに戻すと、計測した日はアプリから削除されます。',
+    ],
+  ),
+  (
+    'evccやAMS readerから1時間ごとの料金を取り込めますか？',
+    [
+      'はい。evccやAMS readerに電気料金が入っていれば取り込めます。まず接続してください：設定 → 場所とパネル → 「メーターやパワコンをつなぐ」。',
+      '次に設定 → 電気と料金 → 「自分の電気料金」を開きます。そこで「evccの料金で計画する」をオンにします。ご自身でオンにするまではオフのままです。',
+      'アプリが料金を読み取るのは、自宅のWi-Fiでアプリを開いているときだけです。料金はスマートフォンに保存されます。午後のうちに自宅でアプリを開いてください。その頃には明日の料金がふつう届いています。',
+      'アプリはそこにある料金をそのまま使います。税金や上乗せ分が含まれていない場合は、アプリの金額にも含まれません。',
+      'そこの料金が一日中同じですか？その場合、料金の面では、いつ機器を使っても変わりません。',
+      'これは新しい機能です。うまくいかないときは、「設定 → ヘルプと情報 → フィードバックとヘルプ」からお知らせください。',
     ],
   ),
   (
@@ -7974,6 +8183,17 @@ const faqPtBr = <FaqItem>[
     ],
   ),
   (
+    'O app pode buscar meus preços por hora no evcc ou em um AMS reader?',
+    [
+      'Sim, se o evcc ou seu AMS reader souber seus preços de energia. Conecte primeiro: Configurações → Local e painéis → “Conectar o medidor ou o inversor”.',
+      'Depois vá em Configurações → Energia e preço → “Seu próprio preço de energia”. Ative ali “Planejar com os preços de evcc”. Fica desativado até você ativar.',
+      'O app só lê os preços em casa, na sua própria rede Wi-Fi, com o app aberto. Ele guarda os preços no seu celular. Abra o app em casa ao longo da tarde. Os preços de amanhã costumam já estar lá.',
+      'O app usa o preço como está lá. Os impostos e a margem não estão incluídos? Então também faltam nos valores do app.',
+      'O preço lá é igual o dia todo? Então, para o preço, tanto faz quando você liga alguma coisa.',
+      'É novo. Não funciona? Avise a gente em Configurações → Ajuda e informações → Feedback e ajuda.',
+    ],
+  ),
+  (
     'Como conecto os celulares da minha casa?',
     [
       'Configurações → App → Família → “Mostrar meu código”. Envie este código para o celular novo ou deixe que ele leia o QR code. Esse celular mostra então um número; toque aqui no mesmo número. Só então ele fica conectado.',
@@ -8378,6 +8598,17 @@ const faqTr = <FaqItem>[
       '5 ölçülen günden sonra tahmin uyum sağlar. Kendi girdikleriniz her zaman önceliklidir.',
       'Panelleriniz o gün her şeyi veremedi mi? Örneğin şebekeye verme sınırı ya da negatif elektrik fiyatı yüzünden. O zaman uygulama o günü atlar.',
       'Yeniden kapatırsanız uygulama ölçülen günleri siler.',
+    ],
+  ),
+  (
+    'Uygulama saatlik fiyatlarımı evcc veya AMS reader cihazından alabilir mi?',
+    [
+      'Evet, evcc veya AMS reader cihazınız elektrik fiyatlarınızı biliyorsa. Önce onu bağlayın: Ayarlar → Yer ve paneller → “Sayacınızı veya invertörünüzü bağlayın”.',
+      'Sonra şuraya gidin: Ayarlar → Elektrik ve fiyat → “Kendi elektrik fiyatınız”. Orada şunu açın: “evcc fiyatlarıyla planla”. Siz açana kadar kapalıdır.',
+      'Uygulama fiyatları yalnızca evde, kendi wifi ağınızda ve uygulama açıkken okur. Onları telefonunuzda saklar. Uygulamayı öğleden sonra evde açın. Yarının fiyatları o zaman genellikle hazırdır.',
+      'Uygulama fiyatı orada nasılsa öyle alır. Vergiler ve ek ücret dahil değil mi? O zaman uygulamadaki tutarlarda da yoktur.',
+      'Fiyat orada gün boyu aynı mı? O zaman fiyat açısından bir şeyi ne zaman çalıştırdığınız fark etmez.',
+      'Bu yeni. Çalışmıyor mu? Bize şuradan bildirin: Ayarlar → Yardım ve bilgi → Geri bildirim ve yardım.',
     ],
   ),
   (
@@ -8788,6 +9019,17 @@ const faqAr = <FaqItem>[
     ],
   ),
   (
+    'هل يستطيع التطبيق جلب أسعار الساعات لديّ من evcc أو AMS reader؟',
+    [
+      'نعم، إذا كان evcc أو AMS reader لديك يعرف أسعار الكهرباء لديك. اربطه أولًا: الإعدادات ← المكان والألواح ← «اربط عدّادك أو العاكس».',
+      'اذهب بعدها إلى الإعدادات ← الكهرباء والسعر ← «سعر الكهرباء الخاص بك». فعّل هناك «خطّط بالأسعار من evcc». يبقى متوقفًا حتى تفعّله بنفسك.',
+      'يقرأ التطبيق الأسعار في البيت فقط، على شبكة الواي فاي الخاصة بك، وهو مفتوح. يحفظها على هاتفك. افتح التطبيق في البيت خلال فترة بعد الظهر. تكون أسعار الغد موجودة عندها عادةً.',
+      'يأخذ التطبيق السعر كما هو هناك. هل الضرائب والهامش غير مشمولة؟ إذن لا تشملها المبالغ في التطبيق أيضًا.',
+      'هل السعر هناك هو نفسه طوال اليوم؟ إذن لا يهم من ناحية السعر متى تشغّل شيئًا.',
+      'هذه ميزة جديدة. لا يعمل؟ أخبرنا عبر الإعدادات ← المساعدة والمعلومات ← الملاحظات والمساعدة.',
+    ],
+  ),
+  (
     'كيف أربط هواتف البيت؟',
     [
       'الإعدادات ← التطبيق ← أهل البيت ← «اعرض رمزي». أرسل هذا الرمز إلى الهاتف الجديد أو دعه يمسح رمز QR. سيعرض ذلك الهاتف رقمًا؛ اضغط هنا على الرقم نفسه. عندها فقط يصبح مرتبطًا.',
@@ -9195,6 +9437,17 @@ const faqHe = <FaqItem>[
     ],
   ),
   (
+    'האם האפליקציה יכולה להביא את המחירים לפי שעה מ-evcc או מ-AMS reader?',
+    [
+      'כן, אם מחירי החשמל שלך ידועים ב-evcc או ב-AMS reader. קודם צריך לחבר אותו: הגדרות ← מקום ופאנלים ← „חיבור המונה או הממיר”.',
+      'אחר כך עוברים אל הגדרות ← חשמל ומחיר ← „מחיר החשמל שלך”. שם אפשר להפעיל את „תכנון עם המחירים מ-evcc”. זה כבוי עד שמפעילים אותו.',
+      'האפליקציה קוראת את המחירים רק בבית, ברשת ה-wifi שלך, כשהיא פתוחה. היא שומרת אותם בטלפון שלך. כדאי לפתוח את האפליקציה בבית במהלך אחר הצהריים. אז המחירים של מחר בדרך כלל כבר שם.',
+      'האפליקציה לוקחת את המחיר כמו שהוא מופיע שם. המסים והתוספת לא כלולים? אז גם הסכומים באפליקציה הם בלעדיהם.',
+      'המחיר שם זהה כל היום? אז מבחינת המחיר לא משנה מתי מפעילים משהו.',
+      'זה חדש. לא עובד? אפשר לספר לנו דרך הגדרות ← עזרה ומידע ← משוב ועזרה.',
+    ],
+  ),
+  (
     'איך מקשרים את הטלפונים בבית?',
     [
       'הגדרות ← האפליקציה ← בני הבית ← „להציג את הקוד שלי”. אפשר לשלוח את הקוד הזה לטלפון החדש או לסרוק בו את קוד ה-QR. הטלפון ההוא יציג מספר; יש להקיש כאן על אותו מספר. רק אז הוא מקושר.',
@@ -9421,6 +9674,7 @@ const faqSearchWords = <AppLanguage, List<String>>{
     'accu thuisaccu powerwall batterij stekkerbatterij opladen',
     'verbinden slimme meter p1 homewizard ip-adres modbus inloggen koppelen merk solaredge enphase growatt sma fronius shelly',
     'automatisch opbrengst inlezen zelflerend nauwkeuriger voorspelling fronius opendtu sungrow',
+    'evcc amsleser han port dynamische prijs inlezen',
     'gezin partner kinderen delen samen qr code tweede telefoon huisgenoot',
     'startscherm beginscherm vergrendelscherm icoon',
     'ev laadpaal laden opladen auto boilervat warm water tijdschakelaar',
@@ -9467,6 +9721,7 @@ const faqSearchWords = <AppLanguage, List<String>>{
     'akku batterie powerwall stromspeicher steckerspeicher laden',
     'koppeln smart meter ip-adresse modbus anmelden marke stromzähler',
     'automatisch ertrag auslesen selbstlernend genauere vorhersage fronius opendtu sungrow',
+    'evcc amsleser han dynamischer preis einlesen',
     'familie partner kinder teilen zusammen qr code zweites handy mitbewohner',
     'homescreen sperrbildschirm symbol',
     'ev wallbox laden auto e-auto warmwasser zeitschaltuhr boiler',
@@ -9513,6 +9768,7 @@ const faqSearchWords = <AppLanguage, List<String>>{
     'powerwall storage accumulator charge battery',
     'connect smart meter p1 ip address modbus login pair brand solaredge enphase growatt sma homewizard shelly',
     'automatic yield read self-learning more accurate forecast fronius opendtu sungrow',
+    'evcc amsleser han port dynamic price import',
     'family partner children share together qr code second phone roommate',
     'home screen lock icon shortcut',
     'ev charger wallbox charging charge car hot water tank immersion heater time switch',
@@ -9559,6 +9815,7 @@ const faqSearchWords = <AppLanguage, List<String>>{
     'batterie domestique powerwall stockage charger',
     'connecter linky compteur communicant adresse ip modbus identifiant marque',
     'automatique production lire apprentissage prévision plus précise fronius opendtu',
+    'evcc amsleser han prix dynamique importer',
     'famille conjoint enfants partager ensemble qr code deuxième téléphone colocataire',
     'écran d’accueil verrouillage icône',
     've borne recharge charger voiture eau chaude ballon chauffe-eau cumulus programmateur',
@@ -9605,6 +9862,7 @@ const faqSearchWords = <AppLanguage, List<String>>{
     'solcellebatteri powerwall lager oplade batteri',
     'forbinde smart måler elmåler ip-adresse modbus login mærke',
     'automatisk produktion aflæse selvlærende mere præcis prognose fronius opendtu',
+    'evcc amsleser han dynamisk pris indlæse',
     'familie partner børn dele sammen qr kode anden telefon bofælle',
     'startskærm låseskærm ikon',
     'elbil ladestander lade bil varmt vand varmtvandsbeholder tidsur',
@@ -9651,6 +9909,7 @@ const faqSearchWords = <AppLanguage, List<String>>{
     'solcellsbatteri powerwall lagring ladda batteri',
     'ansluta smart elmätare ip-adress modbus inloggning märke',
     'automatisk produktion läsa av självlärande noggrannare prognos fronius opendtu',
+    'evcc amsleser han dynamiskt pris läsa in',
     'familj partner barn dela tillsammans qr kod andra telefon sambo',
     'startskärm låsskärm ikon',
     'elbil laddbox ladda bil varmvatten varmvattenberedare tidur',
@@ -9697,6 +9956,7 @@ const faqSearchWords = <AppLanguage, List<String>>{
     'solcellebatteri powerwall lagring lade batteri',
     'koble til smart strømmåler ams han ip-adresse modbus innlogging merke',
     'automatisk produksjon lese av selvlærende mer nøyaktig prognose fronius opendtu',
+    'evcc amsleser han dynamisk pris lese inn',
     'familie partner barn dele sammen qr kode annen telefon samboer',
     'startskjerm låseskjerm ikon',
     'elbil elbillader lade bil varmtvann varmtvannsbereder tidsur',
@@ -9743,6 +10003,7 @@ const faqSearchWords = <AppLanguage, List<String>>{
     'akku kotiakku powerwall varasto ladata',
     'yhdistää älymittari sähkömittari ip-osoite modbus kirjautuminen merkki',
     'automaattinen tuotto lukea tarkempi ennuste fronius opendtu',
+    'evcc amsleser han dynaaminen hinta tuonti',
     'perhe kumppani lapset jakaa yhdessä qr koodi toinen puhelin kämppäkaveri',
     'aloitusnäyttö lukitusnäyttö kuvake',
     'latausasema ladata auto lämmin vesi varaaja lämminvesivaraaja kellokytkin',
@@ -9789,6 +10050,7 @@ const faqSearchWords = <AppLanguage, List<String>>{
     'aku koduaku powerwall salvesti laadida',
     'ühendada nutiarvesti elektriarvesti ip-aadress modbus sisselogimine mark',
     'automaatne toodang lugeda täpsem prognoos fronius opendtu',
+    'evcc amsleser han dünaamiline hind import',
     'pere partner lapsed jagada koos qr kood teine telefon',
     'avakuva lukustuskuva ikoon',
     'laadija laadida auto soe vesi soojaveeboiler taimerlüliti',
@@ -9835,6 +10097,7 @@ const faqSearchWords = <AppLanguage, List<String>>{
     'baterija powerwall kaupiklis įkrauti',
     'prijungti išmanusis skaitiklis ip adresas modbus prisijungimas gamintojas',
     'automatiškai gamyba nuskaityti tikslesnė prognozė fronius opendtu',
+    'evcc amsleser han dinaminė kaina importas',
     'šeima partneris vaikai dalytis kartu qr kodas kitas telefonas',
     'pradžios ekranas užrakto piktograma',
     'įkrovimo stotelė įkrauti automobilis karštas vanduo šildytuvas laiko relė',
@@ -9881,6 +10144,7 @@ const faqSearchWords = <AppLanguage, List<String>>{
     'akumulator powerwall magazyn energii bateria ładować',
     'połączyć inteligentny licznik adres ip modbus logowanie marka',
     'automatycznie produkcja odczyt dokładniejsza prognoza fronius opendtu',
+    'evcc amsleser han cena dynamiczna import',
     'rodzina partner dzieci udostępnić razem kod qr drugi telefon współlokator',
     'ekran główny blokady ikona',
     'elektryk ładowarka ładować auto ciepła woda bojler programator',
@@ -9927,6 +10191,7 @@ const faqSearchWords = <AppLanguage, List<String>>{
     'akumulátor powerwall úložiště baterie nabíjet',
     'připojit chytrý elektroměr ip adresa modbus přihlášení značka',
     'automaticky výroba načíst přesnější předpověď fronius opendtu',
+    'evcc amsleser han dynamická cena import',
     'rodina partner děti sdílet společně qr kód druhý telefon spolubydlící',
     'domovská obrazovka zamykací ikona',
     'elektromobil wallbox nabíjet auto teplá voda bojler spínací hodiny',
@@ -9973,6 +10238,7 @@ const faqSearchWords = <AppLanguage, List<String>>{
     'akku powerwall tároló akkumulátor tölteni',
     'csatlakoztatni okosmérő villanyóra ip-cím modbus bejelentkezés márka',
     'automatikus termelés kiolvasás pontosabb előrejelzés fronius opendtu',
+    'evcc amsleser han dinamikus ár beolvasás',
     'család partner gyerekek megosztani együtt qr kód másik telefon lakótárs',
     'kezdőképernyő zárolási képernyő ikon',
     'villanyautó töltő tölteni autó meleg víz villanybojler időkapcsoló',
@@ -10019,6 +10285,7 @@ const faqSearchWords = <AppLanguage, List<String>>{
     'accumulo powerwall batteria caricare',
     'connettere contatore indirizzo ip modbus accesso marca',
     'automatico produzione leggere apprendimento previsione più precisa fronius opendtu',
+    'evcc amsleser han prezzo dinamico importare',
     'famiglia partner figli condividere insieme codice qr secondo telefono coinquilino',
     'schermata home blocco icona',
     'wallbox colonnina ricaricare auto acqua calda scaldabagno boiler interruttore orario',
@@ -10065,6 +10332,7 @@ const faqSearchWords = <AppLanguage, List<String>>{
     'almacenamiento powerwall batería cargar acumulador',
     'conectar contador inteligente dirección ip modbus acceso marca',
     'automático producción leer aprendizaje previsión más precisa fronius opendtu',
+    'evcc amsleser han precio dinámico importar',
     'familia pareja hijos compartir juntos código qr segundo teléfono compañero',
     'pantalla de inicio bloqueo icono',
     'cargador wallbox cargar coche agua caliente termo calentador reloj',
@@ -10111,6 +10379,7 @@ const faqSearchWords = <AppLanguage, List<String>>{
     'armazenamento powerwall bateria carregar acumulador',
     'ligar contador inteligente endereço ip modbus acesso marca',
     'automático produção ler aprendizagem previsão mais precisa fronius opendtu',
+    'evcc amsleser han preço dinâmico importar',
     'família parceiro filhos partilhar juntos código qr segundo telemóvel',
     'ecrã inicial bloqueio ícone',
     'carregador wallbox carregar carro água quente termoacumulador esquentador relógio',
@@ -10157,6 +10426,7 @@ const faqSearchWords = <AppLanguage, List<String>>{
     'αποθήκευση powerwall μπαταρία φόρτιση',
     'σύνδεση έξυπνος μετρητής διεύθυνση ip modbus είσοδος μάρκα',
     'αυτόματα παραγωγή ανάγνωση ακριβέστερη πρόγνωση fronius opendtu',
+    'evcc amsleser han δυναμική τιμή εισαγωγή',
     'οικογένεια σύντροφος παιδιά κοινή χρήση μαζί κωδικός qr δεύτερο τηλέφωνο',
     'αρχική οθόνη κλειδώματος εικονίδιο',
     'φορτιστής φόρτιση αυτοκίνητο ζεστό νερό θερμοσίφωνας',
@@ -10203,6 +10473,7 @@ const faqSearchWords = <AppLanguage, List<String>>{
     'stocare powerwall baterie încărcare acumulator',
     'conectare contor inteligent adresă ip modbus autentificare marcă',
     'automat producție citire prognoză mai precisă fronius opendtu',
+    'evcc amsleser han preț dinamic import',
     'familie partener copii partajare împreună cod qr al doilea telefon',
     'ecran principal blocare pictogramă',
     'stație încărcare mașină apă caldă boiler ceas',
@@ -10249,6 +10520,7 @@ const faqSearchWords = <AppLanguage, List<String>>{
     '蓄電池 バッテリー 充電 パワーウォール',
     '接続 スマートメーター 連携 ログイン IPアドレス メーカー',
     '自動 発電量 読み取り 予報 精度 fronius opendtu',
+    'evcc amsleser han ダイナミック 料金 取り込み',
     '家族 共有 QRコード 2台目 一緒に',
     'ホーム画面 ロック画面 アイコン',
     '電気自動車 EV 充電器 充電 車 お湯 給湯器 エコキュート',
@@ -10295,6 +10567,7 @@ const faqSearchWords = <AppLanguage, List<String>>{
     'armazenamento powerwall bateria carregar',
     'conectar medidor inteligente endereço ip modbus login marca',
     'automático geração ler aprendizado previsão mais precisa fronius opendtu',
+    'evcc amsleser han preço dinâmico importar',
     'família parceiro filhos compartilhar juntos código qr segundo celular',
     'tela inicial bloqueio ícone',
     'carregador wallbox carregar carro água quente aquecedor boiler',
@@ -10341,6 +10614,7 @@ const faqSearchWords = <AppLanguage, List<String>>{
     'akü depolama powerwall batarya şarj',
     'bağlama akıllı sayaç ip adresi modbus giriş marka',
     'otomatik üretim okuma daha doğru tahmin fronius opendtu',
+    'evcc amsleser han dinamik fiyat aktarma',
     'aile eş çocuklar paylaşma birlikte qr kod ikinci telefon',
     'ana ekran kilit ekranı simge',
     'şarj istasyonu araba sıcak su termosifon zaman saati',
@@ -10387,6 +10661,7 @@ const faqSearchWords = <AppLanguage, List<String>>{
     'تخزين powerwall بطارية شحن',
     'توصيل عداد ذكي عنوان ip modbus تسجيل الدخول علامة',
     'تلقائي إنتاج قراءة توقعات أدق fronius opendtu',
+    'evcc amsleser han سعر ديناميكي استيراد',
     'عائلة شريك أطفال مشاركة معًا رمز qr هاتف ثانٍ',
     'الشاشة الرئيسية شاشة القفل أيقونة',
     'شاحن شحن سيارة ماء ساخن سخان',
@@ -10433,6 +10708,7 @@ const faqSearchWords = <AppLanguage, List<String>>{
     'אגירה powerwall סוללה טעינה',
     'חיבור מונה חכם כתובת ip modbus כניסה יצרן',
     'אוטומטי ייצור קריאה תחזית מדויקת יותר fronius opendtu',
+    'evcc amsleser han מחיר דינמי ייבוא',
     'משפחה בן זוג ילדים שיתוף יחד קוד qr טלפון שני',
     'מסך הבית נעילה סמל',
     'עמדת טעינה לטעון מכונית מים חמים דוד בוילר שעון שבת',

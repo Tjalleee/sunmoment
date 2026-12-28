@@ -22,6 +22,8 @@ import '../core/live_reading.dart';
 import '../core/place_clock.dart';
 import '../core/solar_position.dart';
 import '../data/brand_revocations.dart';
+import '../data/home_prices.dart' show homePricesOff;
+import '../data/own_price.dart' show homePriceActive, homePriceSources;
 import '../data/settings.dart';
 import '../devices/device_config.dart';
 import '../devices/device_reader.dart';
@@ -70,6 +72,7 @@ import 'device_yield_card.dart';
 import 'home_connect_screen.dart' show HomeConnectCard;
 import '../devices/smart_plug.dart' show smartPlugAvailable;
 import 'modal_motion.dart';
+import 'own_price_screen.dart' show OwnPriceTile;
 import 'announce.dart' show announce, barTime, showSaidBar;
 
 /// KOPPEL-2: the brands in the list ("Of kies je merk"). Several brands
@@ -2514,6 +2517,13 @@ class _DevicesScreenState extends State<DevicesScreen> {
     final closeOpen = open != null &&
         links.any((o) => o.protocol == open.protocol && o.host == openHost);
     widget.edit(() => s.devices = s.devices.without(d));
+    // UURPRIJS THUIS: the plan used this box's prices: no longer.
+    if (s.homePriceFrom != null &&
+        s.homePriceFrom == d.protocol?.code &&
+        !homePriceActive(s)) {
+      await homePricesOff(s);
+      widget.edit(() {});
+    }
     // Restart reading the devices that are still linked.
     _live.reading.value = null;
     _live.start(s.devices,
@@ -2832,6 +2842,17 @@ class _DevicesScreenState extends State<DevicesScreen> {
               ),
             if (hwLinked) _homeWizardHint(theme),
             if (!readOnly) DeviceYieldCard(s: s, edit: widget.edit),
+            // UURPRIJS THUIS: a linked box that can tell the prices.
+            if (!readOnly &&
+                s.offGrid == null &&
+                homePriceSources(s).isNotEmpty)
+              Card(
+                margin: const EdgeInsets.only(bottom: 12),
+                child: OwnPriceTile(
+                    key: const ValueKey('koppel_eigen_prijs'),
+                    settings: s,
+                    save: () async => widget.edit(() {})),
+              ),
             // Afgewezen-C ([kSmartPlugSwitch], off): plugs per appliance.
             if (smartPlugAvailable)
               Card(

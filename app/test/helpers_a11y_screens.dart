@@ -13,9 +13,15 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 import 'package:shared_preferences_platform_interface/in_memory_shared_preferences_async.dart';
 import 'package:shared_preferences_platform_interface/shared_preferences_async_platform_interface.dart';
+import 'package:sunmoment/config.dart' show debugTibberClientId;
 import 'package:sunmoment/core/day_plan.dart';
+import 'package:sunmoment/core/place_clock.dart' show placeNow;
 import 'package:sunmoment/data/countries.dart';
+import 'package:sunmoment/data/home_prices.dart' show debugHomePriceRead;
+import 'package:sunmoment/data/own_price.dart' show ownPriceDay;
 import 'package:sunmoment/data/settings.dart';
+import 'package:sunmoment/devices/device_config.dart';
+import 'package:sunmoment/devices/home_price_page.dart';
 import 'package:sunmoment/feedback/copy_instead.dart';
 import 'package:sunmoment/feedback/help_improve.dart';
 import 'package:sunmoment/l10n/strings.dart';
@@ -82,6 +88,48 @@ Settings a11ySettings() {
   );
 }
 
+/// "Je eigen stroomprijs" with all its parts: a linked evcc that gives the
+/// prices of today (the switch), and the Tibber part of a test build.
+class _OwnPriceCase extends StatefulWidget {
+  const _OwnPriceCase();
+
+  @override
+  State<_OwnPriceCase> createState() => _OwnPriceCaseState();
+}
+
+class _OwnPriceCaseState extends State<_OwnPriceCase> {
+  final Settings _s = a11ySettings()
+    ..devices = DevicesConfig.empty.withDevice(DeviceConfig(
+        protocol: DeviceProtocol.evcc,
+        host: '192.168.1.20',
+        label: 'evcc',
+        addedAt: '2026-12-01'));
+
+  @override
+  void initState() {
+    super.initState();
+    debugTibberClientId = 'client-x';
+    debugHomePriceRead = (_) async {
+      final n = placeNow();
+      final (from, to) = ownPriceDay(n.year, n.month, n.day);
+      return HomePricePage(currency: 'EUR', perKwh: {
+        for (var t = from; t < to; t += 900) t: 0.2 + t % 7200 / 36000,
+      });
+    };
+  }
+
+  @override
+  void dispose() {
+    debugTibberClientId = null;
+    debugHomePriceRead = null;
+    super.dispose();
+  }
+
+  @override
+  Widget build(BuildContext context) =>
+      OwnPriceScreen(settings: _s, save: () async {});
+}
+
 class A11yCase {
   final String name;
 
@@ -124,9 +172,7 @@ final a11yCases = <A11yCase>[
   A11yCase('smart_plug',
       () => const SmartPlugScreen(
           appliances: [Appliance.washer, Appliance.dishwasher])),
-  A11yCase('own_price',
-      () => OwnPriceScreen(settings: a11ySettings(), save: () async {}),
-      height: 2400),
+  A11yCase('own_price', () => const _OwnPriceCase(), height: 2400),
   A11yCase('grid_hours',
       () => GridHoursScreen(settings: a11ySettings(), save: () async {}),
       height: 2400),

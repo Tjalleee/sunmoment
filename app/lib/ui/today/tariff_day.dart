@@ -31,7 +31,9 @@ import '../../data/day_prices.dart'
     show
         energinetPricesStopped,
         hourlyPricesOldSince,
+        pricesOnTheDayOnly,
         hourlyPricesUnreached;
+import '../../data/own_price.dart' show homePriceActive;
 import '../../data/places.dart' show Region;
 import '../../data/day_skips.dart';
 import '../../data/savings.dart' show currencyDecimals;
@@ -753,9 +755,21 @@ class _CheapDayHero extends StatelessWidget {
 /// are published the day before: an outage or no internet. Another day's
 /// usually come in the afternoon or evening; group AB (round 5): unless
 /// the ask for them got no answer, then it says so (and how to try again),
-/// instead of "not in yet" while they may well be.
+/// instead of "not in yet" while they may well be. New Zealand's only come
+/// on the day itself ([pricesOnTheDayOnly]): until noon that is why
+/// today's are missing, and tomorrow's are never "later today".
 String missingHourlyPricesNote(Settings s, DateTime day,
     {required bool isToday}) {
+  // UURPRIJS THUIS: only the phone at home can fetch them.
+  if (homePriceActive(s)) {
+    return S.zinnen(isToday ? S.thuisPrijsDagNiet : S.uurprijzenNogNiet,
+        S.thuisPrijsOpen);
+  }
+  if (pricesOnTheDayOnly(s) && (!isToday || placeNow().hour < 12)) {
+    return isToday && hourlyPricesUnreached(s, isoDay(day))
+        ? S.uurprijzenVandaagNiet
+        : S.uurprijzenNzOpDeDag;
+  }
   if (isToday) return S.uurprijzenVandaagNiet;
   return hourlyPricesUnreached(s, isoDay(day))
       ? S.zinnen(S.abUurprijzenGeenVerbinding, S.trekOmlaag)

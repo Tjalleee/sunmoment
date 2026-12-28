@@ -15,12 +15,18 @@ import '../core/week_ahead.dart';
 import '../core/why.dart';
 import '../data/brightsky.dart' show mostlyEstimated;
 import '../data/day_prices.dart'
-    show PriceMarket, PriceZone, kNlPriceSource, priceZoneFor;
-import '../data/tibber_prices.dart' show tibberActive;
+    show
+        PriceMarket,
+        PriceZone,
+        kNlPriceSource,
+        priceZoneFor,
+        pricesFetchedAt;
+import '../data/own_price.dart' show ownPriceSourceOf;
 import '../data/earn_back.dart'
     show hourlyKeptHere, shownAmount, sunWorthRows;
 import '../data/savings.dart';
 import '../data/settings.dart';
+import 'own_price_text.dart';
 import 'settings_screen.dart' show SettingsSpot;
 import '../l10n/strings.dart';
 import 'savings_screen.dart' show moneyText;
@@ -765,9 +771,9 @@ Why priceRunWhy(
     // ([PriceZone.currency]).
     final zone = priceZoneFor(settings);
     final nem = zone?.isNem ?? false;
-    // EIGEN-PRIJS: with the user's own Tibber price the hours hold what
+    // EIGEN-PRIJS: with the user's own price the hours hold what
     // the user pays (all in), no exchange price: no "Beursprijs" line.
-    final tibber = tibberActive(settings);
+    final ownSource = ownPriceSourceOf(settings);
     if (f != null) {
       // R6-C (review 6, §1.17): in the user's own currency (Denmark:
       // kroner at the fixed rate, as the own formula counts), and with the
@@ -826,7 +832,7 @@ Why priceRunWhy(
       // band ("waarschijnlijk tussen ... en ..."), never "Beursprijs".
       // Without a band (an older file) no estimated amount at all.
       final lo = f.loEurKwh, hi = f.hiEurKwh;
-      if (!tibber && (zone?.estimate ?? false)) {
+      if (ownSource == null && (zone?.estimate ?? false)) {
         if (lo != null && hi != null) {
           lines.add(WhyLine(
               oneStop(S.schattingBeurt(
@@ -839,7 +845,7 @@ Why priceRunWhy(
               strong: !withOwn));
           lines.add(WhyLine(S.beursZonder(net: f.withGrid)));
         }
-      } else if (!tibber) {
+      } else if (ownSource == null) {
         // Legal review 23-12-2026, section 3.5: New Zealand's hours are a
         // forecast: "Verwachte groothandelsprijs tijdens de beurt".
         lines.add(WhyLine(
@@ -861,12 +867,13 @@ Why priceRunWhy(
     }
     // AEMO's credit for a NEM region ("Bron: AEMO"), the Dutch prices'
     // own source behind [kNlPrices] ([kNlPriceSource]), else Energinet's.
-    // EIGEN-PRIJS: "Bron: Tibber (je eigen contract)".
+    // EIGEN-PRIJS: "Bron: Tibber (je eigen contract)", "Bron: evcc (bij
+    // je thuis)".
     // New Zealand, Japan, Ontario: "Bron: Electricity Authority", "Bron:
     // JEPX", "Bron: IESO" ([PriceZone.creditName]).
     final credit = zone?.creditName;
-    sources.add(tibber
-        ? S.eigenPrijsBron
+    sources.add(ownSource != null
+        ? ownPriceSourceText(ownSource)
         : nem
             ? S.prijsBronAemo
             // Our own estimate ([kPriceEstimate]): "geschatte prijs".
@@ -879,11 +886,13 @@ Why priceRunWhy(
                     // Its review (E2): the IESO's copyright notice.
                     : zone?.market == PriceMarket.ieso
                         ? S.prijsBronIeso
-                        : credit != null
-                            ? S.bron(credit)
-                            : zone == PriceZone.nl
-                                ? S.bron(kNlPriceSource)
-                                : S.prijsBron);
+                        : zone?.market == PriceMarket.pse
+                            ? psePriceSource()
+                            : credit != null
+                                ? S.bron(credit)
+                                : zone == PriceZone.nl
+                                    ? S.bron(kNlPriceSource)
+                                    : S.prijsBron);
   } else if (schedule != null) {
     final kwh = settings.planContext().runKwh(id);
     final f = cur == null
@@ -1179,4 +1188,13 @@ String batteryExplanation(
   if (plugKw == null) return text;
   final assumed = (plugKw - Settings.defaultPlugBatteryKw).abs() < 1e-9;
   return '$text ${S.accuStekkerAanname(assumed ? _kw(plugKw) : null)}';
+}
+
+/// Poland's source line ([Strings.prijsBronPse]) with the day our mirror
+/// fetched the prices shown. No prices yet, so no day: only PSE's name.
+String psePriceSource() {
+  final at = pricesFetchedAt(PriceZone.pl);
+  return at == null
+      ? S.bron(PriceZone.pl.creditName!)
+      : S.prijsBronPse(S.datumMetJaar(placeTime(at)));
 }

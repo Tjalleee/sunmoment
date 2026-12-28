@@ -1271,6 +1271,18 @@ class StringsLt extends Strings {
   String de60Voorstel(String watt) =>
       "Siūlymas: 60\u00A0% galios, $watt. Naujos sistemos be išmaniojo skaitiklio dažnai negali atiduoti daugiau. Pakeiskite, jei jūsų atveju kitaip.";
   @override
+  String get deVanaf2027Vraag =>
+      "Sistema pradėjo veikti 2027 m. sausio 1 d. ar vėliau";
+  @override
+  String get deVanaf2027Uitleg =>
+      "Tada dažnai galima atiduoti į tinklą tik iki 50\u00A0% galios, o ne 60\u00A0%.";
+  @override
+  String de50Voorstel(String watt) =>
+      "Siūlymas: 50\u00A0% galios, $watt. Nuo 2027 m. pradėjusios veikti sistemos dažnai negali atiduoti daugiau, kol neįrengtas išmanusis skaitiklis su valdymo įtaisu. Pakeiskite, jei jūsų atveju kitaip.";
+  @override
+  String de50VoorstelGroot(String watt) =>
+      "Siūlymas: 50\u00A0% galios, $watt. Nuo 2027 m. pradėjusios veikti 20\u00A0kWp ir didesnės sistemos dažnai negali atiduoti daugiau net su išmaniuoju skaitikliu. Pakeiskite, jei jūsų atveju kitaip.";
+  @override
   String get netUrenTitel =>
       "Pigios tinklo valandos (§ 14a, 3 modulis)";
   @override
@@ -2561,6 +2573,51 @@ class StringsLt extends Strings {
   @override
   String get eigenPrijsOntkoppelVraag =>
       "Programėlė ištrins jūsų Tibber prisijungimo duomenis ir kainas iš šio telefono. Po to ji vėl planuos be jūsų kainos.";
+  @override
+  String thuisPrijsNiet(String bron) =>
+      "Su kainomis iš $bron";
+  @override
+  String thuisPrijsBron(String bron) =>
+      "Šaltinis: $bron (jūsų namuose)";
+  @override
+  String thuisPrijsSchakelaar(String bron) =>
+      "Planuoti pagal kainas iš $bron";
+  @override
+  String get thuisPrijsVoor =>
+      "Tada programėlė planuoja pagal šias kainas, o ne pagal valandines kainas, kurias atsisiunčia pati.";
+  @override
+  String thuisPrijsUitleg(String bron) =>
+      "Programėlė skaito jūsų elektros kainas jūsų pačių wifi tinkle, tiesiai iš $bron. Jos lieka šiame telefone. Programėlė ima tokią kainą, kokią pateikia $bron. Mokesčiai ir antkainis neįtraukti? Tada jų nėra ir programėlės sumose.";
+  @override
+  String thuisPrijsLezen(String bron) =>
+      "Programėlė prašo kainų iš $bron.";
+  @override
+  String thuisPrijsGeen(String bron) =>
+      "$bron nepateikia kainų. Pirmiausia ten nustatykite savo elektros kainą.";
+  @override
+  String thuisPrijsVast(String bron) =>
+      "$bron: kaina visą dieną vienoda. Todėl dėl kainos nesvarbu, kada ką nors įjungiate.";
+  @override
+  String thuisPrijsWachtwoord(String bron) =>
+      "$bron prašo slaptažodžio. Tada programėlė negali perskaityti kainų.";
+  @override
+  String thuisPrijsBereik(String bron) =>
+      "$bron dabar nepasiekiamas. Programėlė gali skaityti kainas tik namuose, jūsų pačių wifi tinkle.";
+  @override
+  String thuisPrijsOnleesbaar(String bron) =>
+      "Programėlė negali perskaityti atsakymo iš $bron.";
+  @override
+  String thuisPrijsMuntNiet(String bron, String munt) =>
+      "$bron pateikia kainas valiuta $munt. Su šia valiuta programėlė planuoti negali.";
+  @override
+  String thuisPrijsMuntAnders(String bron, String munt, String hier) =>
+      "$bron pateikia kainas valiuta $munt, bet programėlė čia skaičiuoja valiuta $hier. Patikrinkite, ar ten nurodyta teisinga valiuta.";
+  @override
+  String get thuisPrijsDagNiet =>
+      "Šios dienos kainų šiame telefone dar nėra.";
+  @override
+  String get thuisPrijsOpen =>
+      "Atidarykite programėlę namuose, savo wifi tinkle. Tada ji jas atsisiųs.";
   @override
   String get onlineEigenPrijs =>
       "Jūsų pačių elektros kaina, Tibber";
@@ -5900,8 +5957,14 @@ class StringsLt extends Strings {
   String get schattingAchtervoegsel =>
       " (įvertis)";
   @override
+  String get uurprijzenNzOpDeDag =>
+      "Naujojoje Zelandijoje valandinės kainos paskelbiamos tik tą pačią dieną, paprastai per priešpietį.";
+  @override
   String get prijsBronNz =>
       "Valandinės kainos Naujojoje Zelandijoje: Electricity Authority prognozė, CC BY 4.0. Programėlė jas surikiuoja pagal dieną.";
+  @override
+  String prijsBronPse(String dag) =>
+      "Valandinės kainos Lenkijoje: RCE, PSE S.A. (raporty.pse.pl), gauta $dag. Programėlė apdorojo duomenis ir juos surikiuoja pagal dieną.";
   @override
   String get prijsOntarioRpp =>
       "Dauguma Ontarijo namų ūkių moka fiksuotą tarifą pagal paros laiką. Rinkitės tai tik tada, jei jūsų elektros kaina kas valandą kinta kartu su rinka.";
@@ -7638,7 +7701,13 @@ class StringsLt extends Strings {
       "Į tinklą ne daugiau kaip 60\u00A0%";
   @override
   String get regelFeitExportgrens =>
-      "Kol neįrengtas išmanusis skaitiklis, saulės moduliams su supirkimo tarifu gali būti leidžiama tiekti į tinklą tik iki 60\u00A0% savo galios. Kas viršija, prarandama: saulėtą vidurdienį sunaudokite patys, pavyzdžiui, automobiliui, vandens šildytuvui ar namų baterijai.";
+      "Kol neįrengtas išmanusis skaitiklis, iki 2027 m. pradėjusiems veikti saulės moduliams su supirkimo tarifu gali būti leidžiama tiekti į tinklą tik iki 60\u00A0% savo galios. Kas viršija, prarandama: saulėtą vidurdienį sunaudokite patys, pavyzdžiui, automobiliui, vandens šildytuvui ar namų baterijai.";
+  @override
+  String get regelFeitExportHelftTitel =>
+      "Moduliai nuo 2027 m.: į tinklą iki 50\u00A0%";
+  @override
+  String get regelFeitExportHelft =>
+      "Saulės moduliams, pradedantiems veikti 2027 m. ar vėliau, gali būti leidžiama tiekti į tinklą tik iki 50\u00A0% savo galios, kol neįrengtas išmanusis skaitiklis su valdymo įtaisu. Nuo 20\u00A0kWp riba gali likti ir po to. Iki 2\u00A0kWp ši riba netaikoma. Likusią dalį saulėtą vidurdienį sunaudokite patys.";
   @override
   String get regelFeitNettariefTijdTitel =>
       "Tinklo mokestis pagal valandą";
@@ -7779,6 +7848,9 @@ class StringsLt extends Strings {
   @override
   String regelFeitMeldNa(String naam) =>
       "Užregistruokite naują saulės elektrinę: $naam. Jei tai padarysite per keturias savaites nuo paleidimo, suspėsite laiku.";
+  @override
+  String get regelNetbeheerderDno =>
+      "pas savo regiono tinklo operatorių (DNO)";
   @override
   String get regelFeitMeldVoorTitel =>
       "Pirma registruokite, tada įjunkite";

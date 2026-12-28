@@ -21,6 +21,7 @@ import 'package:sunmoment/config.dart'
         kJepxPrices,
         kNlPrices,
         kNzPrices,
+        kPlPrices,
         kPriceEstimate;
 import 'package:sunmoment/core/day_sentence.dart';
 import 'package:sunmoment/core/place_clock.dart';
@@ -112,6 +113,7 @@ void main() {
           if (z.market == PriceMarket.nz && !kNzPrices) continue;
           if (z.market == PriceMarket.jepx && !kJepxPrices) continue;
           if (z.market == PriceMarket.ieso && !kIesoPrices) continue;
+          if (z.market == PriceMarket.pse && !kPlPrices) continue;
           expect(line, contains(z.code), reason: '${e.key}: ${z.code}');
         }
         // Nor Energinet as the source of the prices, nor the German price

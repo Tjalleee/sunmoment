@@ -16,8 +16,9 @@ import 'settings.dart';
 import 'net_log.dart';
 import 'price_quality.dart' show estimatePublished;
 import 'os_http.dart';
-import 'tibber_prices.dart'
-    show kTibberZone, kTibberTomorrowFromHour, tibberActive, tibberDayPrices;
+import 'home_prices.dart' show homeDayPrices;
+import 'own_price.dart';
+import 'tibber_prices.dart' show kTibberTomorrowFromHour, tibberDayPrices;
 import '../feedback/error_log.dart';
 
 /// Day-ahead prices for the option "Ik heb een dynamisch contract".
@@ -64,7 +65,7 @@ enum PriceZone {
   // The same for Belgium (weaker: Belgium follows France more than
   // Germany; the method doc says so, the file says "zeker": "laag").
   beEstimate('BE', estimate: true),
-  // New Zealand, behind [kNzPrices] (off): the Electricity Authority's
+  // New Zealand, behind [kNzPrices]: the Electricity Authority's
   // forecast (EMI, PRSL) at the reference node of the island, Otahuhu
   // (North) and Benmore (South), in NZD per MWh per half hour, the day on
   // New Zealand's clock (app/tool/prijzen_nz.py).
@@ -87,7 +88,14 @@ enum PriceZone {
   // Ontario, behind [kIesoPrices] (off): IESO's day-ahead Ontario Zonal
   // Price, in CAD per MWh per hour, the day on Eastern Standard Time
   // (UTC-5 all year) (app/tool/prijzen_ieso.py).
-  ontario('ON');
+  ontario('ON'),
+  // Poland, behind [kPlPrices] (off): RCE, the market price of
+  // electricity that PSE publishes, in PLN per MWh per quarter hour, the
+  // day on Central European time (app/tool/prijzen_pl.py). Also what a
+  // home on hourly net-billing gets for a kWh fed in, with zero for a
+  // price below zero (Act on renewable energy sources, art. 4b(2)), so
+  // [Settings.exportHourly] fits it as it is.
+  pl('PL');
 
   const PriceZone(this.code, {this.estimate = false});
   final String code;
@@ -119,14 +127,15 @@ enum PriceZone {
   /// Whether the zone's day is the European one (Central European time):
   /// a file's day is then the town's day. Every other zone's day is cut
   /// from its files on the town's clock ([fetchPlaceDayPrices]).
-  bool get europeanDay => market == PriceMarket.europe;
+  bool get europeanDay =>
+      market == PriceMarket.europe || market == PriceMarket.pse;
 
-  /// The currency of the zone's file (EUR, AUD, NZD, JPY or CAD).
+  /// The currency of the zone's file (EUR, AUD, NZD, JPY, CAD or PLN).
   String get currency => market.currency;
 
   /// The name in the line "Bron: …" ([Strings.bron]) for a zone whose
   /// operator asks for it by name: "Electricity Authority", "JEPX",
-  /// "IESO". Null for the others (Energinet's line, AEMO's own line, the
+  /// "IESO", "PSE S.A.". Null for the others (Energinet's line, AEMO's own line, the
   /// Dutch source in [kNlPriceSource]).
   String? get creditName => market.creditName;
 
@@ -144,7 +153,8 @@ enum PriceMarket {
   nem('AUD', null),
   nz('NZD', 'Electricity Authority'),
   jepx('JPY', 'JEPX'),
-  ieso('CAD', 'IESO');
+  ieso('CAD', 'IESO'),
+  pse('PLN', 'PSE S.A.');
 
   const PriceMarket(this.currency, this.creditName);
 
@@ -163,8 +173,14 @@ enum PriceMarket {
   /// the zone's own currency. For EUR, AUD, NZD and CAD they are left as
   /// they are (one unit is worth roughly the same there). A yen is about a
   /// hundredth of those, so for JPY they are taken 100 times larger: 0.5,
-  /// 5 and 20 yen per kWh where Europe has 0.5, 5 and 20 cent.
-  double get spreadScale => this == PriceMarket.jepx ? 100.0 : 1.0;
+  /// 5 and 20 yen per kWh where Europe has 0.5, 5 and 20 cent. A zloty is
+  /// about a quarter of a euro, so for PLN 4 times larger: 2, 20 and 80
+  /// grosz (27 December 2026).
+  double get spreadScale => switch (this) {
+        PriceMarket.jepx => 100.0,
+        PriceMarket.pse => 4.0,
+        _ => 1.0,
+      };
 
   /// Whether a fetched file of this market may change later the same day
   /// (it is remade from a forecast): then a copy is used without asking
@@ -179,12 +195,16 @@ PriceMarket marketOfZone(String code) {
   if (nemZoneCodes.contains(code)) return PriceMarket.nem;
   if (code == 'NZNI' || code == 'NZSI') return PriceMarket.nz;
   if (code == 'ON') return PriceMarket.ieso;
+  if (code == 'PL') return PriceMarket.pse;
   if (RegExp(r'^JP[1-9]$').hasMatch(code)) return PriceMarket.jepx;
   return PriceMarket.europe;
 }
 
-/// [PriceMarket.spreadScale] of the zone [code]: 1 except for the yen.
-double spreadScaleOfZone(String code) => marketOfZone(code).spreadScale;
+/// [PriceMarket.spreadScale] of the zone [code]: 1 except for the yen and
+/// the zloty. For the user's own price that of its currency
+/// ([kOwnPriceScale]).
+double spreadScaleOfZone(String code) =>
+    ownPriceZoneScale(code) ?? marketOfZone(code).spreadScale;
 
 /// The name of the licensed source of the Dutch prices, for the line
 /// "Bron: …" ([Strings.bron]) wherever they are used ([usesNlPrices]).
@@ -413,6 +433,12 @@ PriceZone? iesoZoneFor(Settings s) {
   return adm == 'CA-ON' ? PriceZone.ontario : null;
 }
 
+/// Poland (behind [kPlPrices]): one zone, PL, for the whole country.
+PriceZone? plZoneFor(Settings s) =>
+    plPricesEnabled && s.country == Country.world && s.placeCc == 'PL'
+        ? PriceZone.pl
+        : null;
+
 /// Denmark's towns by bidding zone. "DK1 is west of the Great Belt and DK2
 /// is east of the Great Belt" (Energi Data Service, column PriceArea of
 /// DayAheadPrices). West: Jutland and Funen (with Langeland); east:
@@ -529,7 +555,7 @@ PriceZone? priceZoneFor(Settings s) {
 /// place".
 bool energinetPricesStopped(Settings s) =>
     !energinetPricesEnabled &&
-    !tibberActive(s) &&
+    !ownPriceActive(s) &&
     (_zoneOfPlace(s)?.energinetBased ?? false);
 
 /// [priceZoneFor] before the Energinet switch.
@@ -569,6 +595,7 @@ PriceZone? _zoneOfPlace(Settings s) {
           nzZoneFor(s) ??
           jepxZoneFor(s) ??
           iesoZoneFor(s) ??
+          plZoneFor(s) ??
           nordicTownZones['${s.placeCc}|${s.placeName}'];
     default:
       return null;
@@ -684,41 +711,58 @@ String priceFilesUrl = weatherTilesUrl;
 http.Client Function() priceHttpClient = osHttpClient;
 
 /// Whether the option "Ik heb een dynamisch contract" can be offered for
-/// this roof: the zone's price files, or (EIGEN-PRIJS, test builds only)
-/// the user's own Tibber price ([tibberActive]).
+/// this roof: the zone's price files, or (EIGEN-PRIJS) the user's own
+/// price ([ownPriceActive]).
 bool offersDynamicPrices(Settings s) =>
-    (priceFilesUrl.isNotEmpty && priceZoneFor(s) != null) || tibberActive(s);
+    (priceFilesUrl.isNotEmpty && priceZoneFor(s) != null) || ownPriceActive(s);
 
 /// Whether the app has hourly prices for this roof at all: a price zone,
-/// or the user's own Tibber price.
+/// or the user's own price.
 bool hasHourlyPriceSource(Settings s) =>
-    priceZoneFor(s) != null || tibberActive(s);
+    priceZoneFor(s) != null || ownPriceActive(s);
 
 /// What the hourly prices of this roof are known under (the price history
-/// keeps a mean per source): the zone's code, or [kTibberZone] for the
-/// user's own Tibber price. Null: none.
-String? hourlySourceCode(Settings s) =>
-    tibberActive(s) ? kTibberZone : priceZoneFor(s)?.historyKey;
+/// keeps a mean per source): the zone's code, or [ownPriceZone] for the
+/// user's own price. Null: none.
+String? hourlySourceCode(Settings s) => switch (ownPriceSourceOf(s)) {
+      null => priceZoneFor(s)?.historyKey,
+      final o => ownPriceZone(o, s.currency),
+    };
 
 /// From this hour on the town's clock tomorrow's prices are asked for:
 /// the zone files from [kTomorrowPricesFromHour], Tibber's own prices from
 /// [kTibberTomorrowFromHour] ("from about 13:00 Central European time").
-int tomorrowPricesFromHour(Settings s) =>
-    tibberActive(s) ? kTibberTomorrowFromHour : kTomorrowPricesFromHour;
+/// 24, so never, in New Zealand: its forecast for a day only comes on that
+/// day (app/tool/prijzen_nz.py), so an ask would find nothing.
+/// A box at home: at any hour, as that only looks at what this phone keeps
+/// (and evcc knows fixed cheap hours days ahead).
+int tomorrowPricesFromHour(Settings s) => switch (ownPriceSourceOf(s)) {
+      null => pricesOnTheDayOnly(s) ? 24 : kTomorrowPricesFromHour,
+      OwnPriceSource.tibber => kTibberTomorrowFromHour,
+      _ => 0,
+    };
+
+/// Whether the hourly prices of a day only come on that day, in the
+/// morning: New Zealand's forecast ([Strings.uurprijzenNzOpDeDag]).
+bool pricesOnTheDayOnly(Settings s) =>
+    !ownPriceActive(s) && priceZoneFor(s)?.market == PriceMarket.nz;
 
 /// The hourly prices of [day] ('yyyy-mm-dd', the town's day) for this
-/// roof: the user's own Tibber price when linked (EIGEN-PRIJS: all-in,
-/// in the place's currency per MWh, data/tibber_prices.dart), else the
-/// zone's file ([fetchPlaceDayPrices]). Null: none. Never throws.
+/// roof: the user's own price when chosen (EIGEN-PRIJS: Tibber's,
+/// data/tibber_prices.dart, or the kept one of a box at home, without
+/// asking it, data/home_prices.dart), else the zone's file
+/// ([fetchPlaceDayPrices]). Null: none. Never throws.
 ///
 /// [timeout]: per price file (group AB, round 5): the background run
 /// passes what is left of its time, so the request itself is stopped
 /// then ([getWithTimeout]), not only no longer waited for.
 Future<DayPrices?> fetchHourlyDayPrices(Settings s, String day,
     {Duration? timeout}) async {
-  if (tibberActive(s)) {
+  if (ownPriceSourceOf(s) case final own?) {
     try {
-      return await tibberDayPrices(s, day);
+      return own == OwnPriceSource.tibber
+          ? await tibberDayPrices(s, day)
+          : await homeDayPrices(s, day);
     } catch (_) {
       return null;
     }
@@ -907,6 +951,7 @@ DateTime marketMidnightUtc(PriceMarket market, DateTime date) {
   final d = DateTime.utc(date.year, date.month, date.day);
   switch (market) {
     case PriceMarket.europe:
+    case PriceMarket.pse:
       return cetMidnightUtc(d);
     case PriceMarket.nem:
       return nemMidnightUtc(d);
@@ -935,6 +980,7 @@ String marketDayOf(PriceMarket market, DateTime utc) {
       return isoDay(u.subtract(const Duration(hours: 5)));
     case PriceMarket.nz:
     case PriceMarket.europe:
+    case PriceMarket.pse:
       // The day whose midnight is the last one at or before [utc].
       var d = DateTime.utc(u.year, u.month, u.day + 1);
       while (marketMidnightUtc(market, d).isAfter(u)) {
@@ -1286,9 +1332,9 @@ void debugResetUnreachedPrices() => _unreached.clear();
 /// Group AB (round 5): whether [day]'s ('yyyy-mm-dd', the town's day)
 /// zone prices for [s] are missing because the last ask for (one of) its
 /// file(s) got no answer: no connection, rather than "not published yet".
-/// False for the user's own Tibber price (it keeps its own tries).
+/// False for the user's own price (it keeps its own tries).
 bool hourlyPricesUnreached(Settings s, String day) {
-  if (tibberActive(s)) return false;
+  if (ownPriceActive(s)) return false;
   final zone = priceZoneFor(s);
   if (zone == null) return false;
   return _marketDays(zone, day)
@@ -1386,10 +1432,11 @@ Future<DayPrices?> fetchPlaceDayPrices(PriceZone zone, String day,
             timeout: timeout ?? kPriceFileTimeout));
 
 /// [fetchHourlyDayPrices] from the files this phone already has, however
-/// old, without asking the network. Null: none of that day, or the user's
-/// own Tibber price. Never throws.
+/// old, without asking the network; the kept ones of a box at home too.
+/// Null: none of that day, or the user's own Tibber price. Never throws.
 Future<DayPrices?> storedHourlyDayPrices(Settings s, String day) async {
-  final zone = tibberActive(s) ? null : priceZoneFor(s);
+  if (homePriceActive(s)) return homeDayPrices(s, day);
+  final zone = ownPriceActive(s) ? null : priceZoneFor(s);
   final base = priceFilesUrl.replaceAll(RegExp(r'/+$'), '');
   if (zone == null ||
       base.isEmpty ||
@@ -1411,7 +1458,14 @@ Future<DayPrices?> storedHourlyDayPrices(Settings s, String day) async {
 
 Future<DayPrices?> _placeDayPrices(PriceZone zone, String day,
     Future<DayPrices?> Function(String day) file) async {
-  if (zone.europeanDay) return file(day);
+  if (zone.europeanDay) {
+    final p = await file(day);
+    final made = p?.madeUtc;
+    if (made != null && !(_fetchedAt[zone.code]?.isAfter(made) ?? false)) {
+      _fetchedAt[zone.code] = made;
+    }
+    return p;
+  }
   final dm = RegExp(r'^(\d{4})-(\d{2})-(\d{2})$').firstMatch(day);
   if (dm == null) return null;
   final y = int.parse(dm[1]!), m = int.parse(dm[2]!), d = int.parse(dm[3]!);
@@ -1441,11 +1495,17 @@ const kRemadePricesOld = Duration(hours: 24);
 /// remade.
 final _remadeAt = <String, DateTime?>{};
 
+/// When our mirror fetched the newest prices of [zone] handed out in this
+/// process, for a source line that must name the date ([Strings.prijsBronPse]);
+/// null: none yet. Only for a zone with a European day.
+DateTime? pricesFetchedAt(PriceZone zone) => _fetchedAt[zone.code];
+final _fetchedAt = <String, DateTime>{};
+
 /// The moment [day]'s zone prices for [s] were forecast, when that is more
 /// than [kRemadePricesOld] ago (the mirror stood still, or the phone has
 /// been offline since); null: recent enough, fixed prices, or not known.
 DateTime? hourlyPricesOldSince(Settings s, String day) {
-  if (tibberActive(s)) return null;
+  if (ownPriceActive(s)) return null;
   final zone = priceZoneFor(s);
   if (zone == null || !zone.market.remade) return null;
   final made = _remadeAt['${zone.code}|$day'];

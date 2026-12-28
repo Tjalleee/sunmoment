@@ -6,7 +6,7 @@ import '../core/place_clock.dart';
 import '../core/price_advice.dart';
 import '../data/settings.dart';
 import '../data/day_prices.dart' show priceZoneFor;
-import '../data/tibber_prices.dart' show tibberActive;
+import '../data/own_price.dart' show ownPriceActive;
 import '../l10n/strings.dart';
 import 'theme.dart';
 import 'contract_fields.dart' show AllInFormulaScreen, perKwhMoney;
@@ -399,9 +399,9 @@ class PriceStrip extends StatelessWidget {
           // The own price per kWh: in EUR, as the exchange prices, and in
           // DKK with the grid tariff (review 5, §2.18). Words, not a bare
           // € icon (r5-b, review 5, §5.7).
-          // EIGEN-PRIJS: not with the own Tibber price (that is all in; the
+          // EIGEN-PRIJS: not with the own price (that is all in; the
           // formula counts for nothing then, as in Settings).
-          if (allInCurrencies.contains(cur) && !tibberActive(settings))
+          if (allInCurrencies.contains(cur) && !ownPriceActive(settings))
             Align(
               alignment: AlignmentDirectional.centerStart,
               child: TextButton.icon(

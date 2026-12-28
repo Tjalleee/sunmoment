@@ -30,9 +30,9 @@ void main() {
   test('10 kWp in Germany, new system: 6000 W suggested', () {
     final s = _home();
     expect(s.totalKwp, closeTo(10, 1e-9));
-    expect(s.de60LimitW, isNull, reason: 'not answered yet');
+    expect(s.deCapLimitW, isNull, reason: 'not answered yet');
     s.deNewSystem = true;
-    expect(s.de60LimitW, 6000);
+    expect(s.deCapLimitW, 6000);
   });
 
   test('the yes fills the empty limit in; the plan reads it', () {
@@ -51,21 +51,21 @@ void main() {
     final t = _home()..answerDeNewSystem(true);
     t.answerDeNewSystem(false);
     expect(t.exportLimitW, isNull, reason: 'the rule no longer applies');
-    expect(t.de60LimitW, isNull);
+    expect(t.deCapLimitW, isNull);
   });
 
   test('not elsewhere, not for a plug-in set, not without panels', () {
-    expect((_home(country: Country.nl)..deNewSystem = true).de60LimitW,
+    expect((_home(country: Country.nl)..deNewSystem = true).deCapLimitW,
         isNull);
     expect((_home()
               ..deNewSystem = true
               ..plugInSolar = true)
-            .de60LimitW,
+            .deCapLimitW,
         isNull);
     expect((_home()
               ..deNewSystem = true
               ..hasPanels = false)
-            .de60LimitW,
+            .deCapLimitW,
         isNull);
   });
 

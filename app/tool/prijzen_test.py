@@ -728,6 +728,7 @@ class StopListTest(unittest.TestCase):
         self.assertEqual(prijzen.MARKET_ZONES["jepx"], prijzen_stop.JEPX)
         self.assertEqual(prijzen.MARKET_ZONES["nz"], prijzen_stop.EA)
         self.assertEqual(prijzen.MARKET_ZONES["ieso"], prijzen_stop.IESO)
+        self.assertEqual(prijzen.MARKET_ZONES["pl"], prijzen_stop.PSE)
         self.assertEqual(set(prijzen.MARKET_ZONES), set(prijzen.MARKETS))
         from prijsschatting import zones
         self.assertEqual(prijzen_stop.EUROPE_ESTIMATES, zones.ESTIMATE_ZONES)
